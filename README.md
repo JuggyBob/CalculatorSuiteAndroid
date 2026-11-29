@@ -22,7 +22,7 @@ A curated gallery from the 4.0.0 capture set. Every image below is a 1080 × 240
 
 | Calculator page | Scientific calculator | Calculus graph |
 |---|---|---|
-| ![Calculator page with the everyday keypad, DEG/fx toolbar, round History and AI buttons and the three-page dock](docs/screenshots/01-main-menu.png) | ![Scientific calculator showing sin(30) + 2^10 = 1,024.5 with the DEG/RAD/GRAD toolbar and the fx layer](docs/screenshots/02-scientific-calculator.png) | ![Calculus graph plotting sin(x) with view controls, an f′ layer and shaded-area limits](docs/screenshots/03-calculus-graph.png) |
+| ![Calculator page with the everyday keypad, DEG/fx toolbar, round History and Copy buttons and the three-page dock](docs/screenshots/01-calculator.png) | ![Scientific calculator showing sin(30) + 2^10 = 1,024.5 with the DEG/RAD/GRAD toolbar and the fx layer](docs/screenshots/02-scientific-calculator.png) | ![Calculus graph plotting sin(x) with view controls, an f′ layer and shaded-area limits](docs/screenshots/03-calculus-graph.png) |
 | Quick arithmetic with a live preview; the dock switches between Calculator, Tools and Settings. | The `fx` chip opens the 18-key scientific layer with `2nd`, `ⁿ√` and `Ans`. | Pan, pinch-zoom, an optional `f′` layer and a shaded-area limit. |
 
 **Settings, circuits and explanations**
