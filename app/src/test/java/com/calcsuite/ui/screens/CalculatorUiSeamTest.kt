@@ -176,23 +176,14 @@ class CalculatorUiSeamTest {
     }
 
     @Test
-    fun everyOriginalFxKeyIsRestoredFromThePrePresetsBackup() {
-        val backup = File(
-            "A:/Projects/Archive/Backups/CalcSuite/" +
-                "CalcSuite-pre-calculator-presets-explanations-20261129-20261129-110048/" +
-                "app/src/main/java/com/calcsuite/ui/screens/CalculatorKeyLogic.kt",
+    fun everyOriginalFxKeyIsRestored() {
+        // The pre-presets keypad's 18 fx keys: 5+5+5 in three rows plus the 2nd / ( / ) row.
+        // Kept inline so CI does not depend on a local backup path outside the repository.
+        val originalIds = setOf(
+            "sin", "cos", "tan", "second", "paren_left", "paren_right",
+            "pi", "e", "x2", "xy", "ln", "log",
+            "sqrt", "inverse", "root", "ans", "fact", "mod",
         )
-        assertTrue("backup source of truth missing: ${backup.path}", backup.isFile)
-        val text = backup.readText()
-        val fxSource = text.substring(
-            text.indexOf("fun scientificRows"),
-            text.indexOf("fun basicRows"),
-        )
-        // The backup's 18 fx keys: 5+5+5 in three rows plus the 2nd / ( / ) utility row.
-        val originalIds = Regex("key\\(\"([a-z0-9_]+)\"")
-            .findAll(fxSource)
-            .map { it.groupValues[1] }
-            .toSet()
         assertEquals(18, originalIds.size)
         listOf(false, true).forEach { second ->
             val current = CalculatorKeymap.allScientificKeys(second).map { it.id }.toSet()
