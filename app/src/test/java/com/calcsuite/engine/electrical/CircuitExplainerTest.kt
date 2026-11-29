@@ -2,6 +2,7 @@ package com.calcsuite.engine.electrical
 
 import com.calcsuite.core.CalcResult
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -121,6 +122,27 @@ class CircuitExplainerTest {
         }
     }
 
+    @Test fun parallelBranchesAreNotSummedAsASeriesKvlLoop() {
+        val (_, explanation) = explain(example("parallel"))
+        assertTrue(
+            "parallel branches must not get a false series-loop KVL check",
+            explanation.checks.none { it.title == "The voltage drops add up to the source" },
+        )
+        assertTrue(explanation.checks.none { it.result?.contains("-12") == true })
+    }
+
+    @Test fun aSingleSeriesLoopStillGetsAKvlCheck() {
+        val (_, explanation) = explain(example("series"))
+        val kvl = explanation.checks.first { it.title == "The voltage drops add up to the source" }
+        assertTrue("the series-loop drops reconcile: ${kvl.result}", kvl.result!!.contains("0 V"))
+    }
+
+    @Test fun closedSwitchCurrentMakesTheKclCheckBalance() {
+        val (_, explanation) = explain(example("switch"))
+        val kcl = explanation.checks.first { it.title == "The current balances at every point" }
+        assertTrue("the switch current is included: ${kcl.result}", kcl.result!!.contains("0 A"))
+    }
+
     @Test fun theExplanationSaysWhyItApplies() {
         val example = example("series")
         val (_, explanation) = explain(example)
@@ -190,5 +212,73 @@ class CircuitExplainerTest {
             written.toDouble(),
             1e-6,
         )
+    }
+
+    @Test fun everyCircuitExplanationStatesTheStaticDcScope() {
+        val (_, explanation) = explain(example("battery"))
+        assertEquals(STATIC_DC_SCOPE, explanation.scope)
+        assertTrue(explanation.why.contains(STATIC_DC_SCOPE))
+    }
+
+    @Test fun mixedComponentCircuitsUseNodalAnalysisInsteadOfResistiveReduction() {
+        for (id in listOf("capacitor-dc", "inductor-dc", "meters-lamp")) {
+            val (_, explanation) = explain(example(id))
+            assertTrue("$id uses nodal analysis", explanation.why.contains("nodal analysis"))
+            assertTrue(
+                "$id must not show a resistive reduction",
+                explanation.steps.none { it.title.contains(" are in series") || it.title.contains(" are in parallel") },
+            )
+            assertTrue(explanation.steps.first().title.contains("nodal analysis"))
+        }
+    }
+
+    @Test fun idealShortCurrentsAreIncludedInTheKclCheck() {
+        for (id in listOf("inductor-dc", "meters-lamp")) {
+            val (_, explanation) = explain(example(id))
+            val kcl = explanation.checks.first { it.title == "The current balances at every point" }
+            assertTrue("$id includes ideal-short currents: ${kcl.result}", kcl.result!!.contains("0 A"))
+            assertTrue(kcl.note!!.contains("ideal-short"))
+        }
+    }
+
+    @Test fun everyNewComponentHasASpecificDcExplanation() {
+        for ((id, componentId) in listOf(
+            "capacitor-dc" to "C1",
+            "inductor-dc" to "L1",
+            "meters-lamp" to "A1",
+            "meters-lamp" to "VM1",
+            "meters-lamp" to "LMP1",
+        )) {
+            val sample = example(id)
+            val (solution, _) = explain(sample)
+            val component = sample.circuit.component(componentId)!!
+            val explanation = CircuitExplainer.explainComponent(
+                component,
+                solution.components.getValue(componentId),
+                solution,
+            )
+            assertTrue("$componentId has a formula", explanation.formula.isNotBlank())
+            assertTrue("$componentId has working", explanation.steps.isNotEmpty())
+            assertTrue("$componentId has a limitation", explanation.note.isNotBlank())
+            assertFalse(explanation.formula.contains("pending"))
+            when (component.kind) {
+                ComponentKind.CAPACITOR -> {
+                    assertEquals("0.0001 F", explanation.capacitance)
+                    assertTrue(explanation.formula.contains("I = 0"))
+                }
+                ComponentKind.INDUCTOR -> {
+                    assertEquals("0.01 H", explanation.inductance)
+                    assertTrue(explanation.formula.contains("v = L"))
+                }
+                ComponentKind.AMMETER -> assertTrue(explanation.note.contains("series"))
+                ComponentKind.VOLTMETER -> assertTrue(explanation.note.contains("parallel"))
+                ComponentKind.LAMP -> {
+                    assertEquals("120 Ω", explanation.resistance)
+                    assertTrue(explanation.note.contains("constant-resistance"))
+                    assertTrue(explanation.power.contains("1.2"))
+                }
+                else -> Unit
+            }
+        }
     }
 }

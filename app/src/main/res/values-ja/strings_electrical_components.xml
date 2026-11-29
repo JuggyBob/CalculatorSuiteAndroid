@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- 部品カタログの入力項目 -->
+    <string name="electrical_field_label">参照ラベル</string>
+    <string name="electrical_field_resistance">抵抗</string>
+    <string name="electrical_field_voltage">電源電圧</string>
+    <string name="electrical_field_current">電源電流</string>
+    <string name="electrical_field_switch">スイッチの状態</string>
+    <string name="electrical_field_capacitance">静電容量</string>
+    <string name="electrical_field_inductance">インダクタンス</string>
+    <string name="electrical_field_power_rating">定格電力</string>
+    <string name="electrical_error_label_blank">参照ラベルは空にできません。</string>
+    <string name="electrical_error_label_duplicate">同じ種類の部品には重複しない参照ラベルを指定してください。</string>
+    <string name="electrical_error_number">有限の数値を入力してください。</string>
+    <string name="electrical_error_positive">ゼロより大きい値を入力してください。</string>
+    <string name="electrical_error_nonnegative">ゼロ以上の値を入力してください。</string>
+
+    <!-- 情報シートの見出し -->
+    <string name="electrical_info_definition">定義</string>
+    <string name="electrical_info_use">主な用途</string>
+    <string name="electrical_info_terminals">端子と極性</string>
+    <string name="electrical_info_properties">編集可能なプロパティ</string>
+    <string name="electrical_info_no_editable_value">編集可能な電気的な値はありません。</string>
+    <string name="electrical_info_dc_behavior">直流定常状態での動作</string>
+    <string name="electrical_info_formulas">関連する公式</string>
+    <string name="electrical_info_tip">配線のコツ</string>
+    <string name="electrical_info_limitation">制限事項</string>
+    <string name="electrical_info_current_values">現在の計算値</string>
+
+    <!-- 抵抗器 -->
+    <string name="electrical_component_resistor_title">抵抗器</string>
+    <string name="electrical_component_resistor_short">抵抗器</string>
+    <string name="electrical_component_resistor_definition">抵抗器は電流を制限し、流れる電流に比例する電圧降下を生じさせます。</string>
+    <string name="electrical_component_resistor_use">抵抗器は電流の設定、分圧、回路のバイアス、電力の消費に使われます。</string>
+    <string name="electrical_component_resistor_terminals">極性のない端子が 2 つあります。電流は端子 1 から端子 2 の向きで定義されます。</string>
+    <string name="electrical_component_resistor_dc">直流定常状態では抵抗として動作します：V = I R。</string>
+    <string name="electrical_component_resistor_tip">電流や電圧降下を制御したい分岐に抵抗器を接続してください。</string>
+    <string name="electrical_component_resistor_limitation">理想的な一定抵抗です。温度、許容差、発熱はシミュレーションされません。</string>
+    <string name="electrical_component_resistor_example">簡単な例：12 V の電源と 100 Ω の抵抗器。</string>
+
+    <!-- 電圧源 -->
+    <string name="electrical_component_voltage_source_title">電圧源</string>
+    <string name="electrical_component_voltage_source_short">V 源</string>
+    <string name="electrical_component_voltage_source_definition">2 つの端子間の電圧を指定値に保つ理想電源です。</string>
+    <string name="electrical_component_voltage_source_use">電圧源は電池、電源装置、印加するテスト電圧を表します。</string>
+    <string name="electrical_component_voltage_source_terminals">ソースの値が正の場合、端子 1 が正、端子 2 が負になります。</string>
+    <string name="electrical_component_voltage_source_dc">電圧制約：端子電圧はソースの値に等しくなります。</string>
+    <string name="electrical_component_voltage_source_tip">ノード電圧を正にしたい場合は、負側に接地を配置してください。</string>
+    <string name="electrical_component_voltage_source_limitation">理想電圧源です。内部抵抗、電圧の垂れ、エネルギーの消耗はシミュレーションされません。</string>
+    <string name="electrical_component_voltage_source_example">簡単な例：12 V の電源で 100 Ω の抵抗器を駆動する場合。</string>
+
+    <!-- 電流源 -->
+    <string name="electrical_component_current_source_title">電流源</string>
+    <string name="electrical_component_current_source_short">I 源</string>
+    <string name="electrical_component_current_source_definition">第 1 端子から第 2 端子へ指定した電流を流す理想電源です。</string>
+    <string name="electrical_component_current_source_use">電流源は制御された電流の注入、バイアス、テスト信号をモデル化します。</string>
+    <string name="electrical_component_current_source_terminals">正の電流は内部で端子 1 から端子 2 へ流れます。</string>
+    <string name="electrical_component_current_source_dc">電流注入：分岐電流は指定したソース電流に等しくなります。</string>
+    <string name="electrical_component_current_source_tip">注入された電流が流れる場所を確保するため、帰還経路と接地を用意してください。</string>
+    <string name="electrical_component_current_source_limitation">理想電流源です。コンプライアンス電圧の制限とソース抵抗はシミュレーションされません。</string>
+    <string name="electrical_component_current_source_example">簡単な例：0.1 A の電源で 100 Ω の抵抗器を駆動する場合。</string>
+
+    <!-- スイッチ -->
+    <string name="electrical_component_switch_title">スイッチ</string>
+    <string name="electrical_component_switch_short">スイッチ</string>
+    <string name="electrical_component_switch_definition">端子同士を理想短絡でつなぐか、切り離すかの 2 状態を持つ制御部品です。</string>
+    <string name="electrical_component_switch_use">スイッチは教材用回路や制御の例で分岐のオン・オフを切り替えます。</string>
+    <string name="electrical_component_switch_terminals">極性のない端子が 2 つあります。</string>
+    <string name="electrical_component_switch_dc">閉じると理想短絡、開くと開放回路になります。</string>
+    <string name="electrical_component_switch_tip">制御したい分岐とスイッチを直列に接続してください。</string>
+    <string name="electrical_component_switch_limitation">理想の瞬時切替です。接点抵抗、バウンス、アーク放電はシミュレーションされません。</string>
+    <string name="electrical_component_switch_example">簡単な例：電源と抵抗器に直列に接続されたスイッチ。</string>
+
+    <!-- 接地 -->
+    <string name="electrical_component_ground_title">接地</string>
+    <string name="electrical_component_ground_short">接地</string>
+    <string name="electrical_component_ground_definition">他のノード電圧を測る基準となる 0 V の点です。</string>
+    <string name="electrical_component_ground_use">接地は回路の電圧基準を完成させます。</string>
+    <string name="electrical_component_ground_terminals">基準端子が 1 つあります。</string>
+    <string name="electrical_component_ground_dc">基準ノードは 0 V です。</string>
+    <string name="electrical_component_ground_tip">電源の帰還側や、電圧基準に選んだ点に接地を接続してください。</string>
+    <string name="electrical_component_ground_limitation">理想の基準です。接地抵抗、ノイズ、地絡はシミュレーションされません。</string>
+    <string name="electrical_component_ground_example">簡単な例：電源の帰還側が接地に接続されている場合。</string>
+
+    <!-- コンデンサ -->
+    <string name="electrical_component_capacitor_title">コンデンサ</string>
+    <string name="electrical_component_capacitor_short">コンデンサ</string>
+    <string name="electrical_component_capacitor_definition">電界に電荷とエネルギーを蓄える部品です。</string>
+    <string name="electrical_component_capacitor_use">コンデンサはエネルギーの蓄積、信号の結合、時定数の設定に使われます。時定数は別の静的計算ツールで扱います。</string>
+    <string name="electrical_component_capacitor_terminals">この理想化された教材モデルでは、極性のない端子が 2 つあります。</string>
+    <string name="electrical_component_capacitor_dc">直流定常状態では開放回路となるため、定常電流はゼロです。</string>
+    <string name="electrical_component_capacitor_tip">両方の端子を接続してください。抵抗と並列に接続したコンデンサには抵抗と同じ電圧がかかりますが、直流電流は流れません。</string>
+    <string name="electrical_component_capacitor_limitation">過渡解析や交流シミュレーションはありません。漏れ電流、誘電損失、極性はモデル化されていません。</string>
+    <string name="electrical_component_capacitor_example">簡単な例：抵抗と並列に接続されたコンデンサ。</string>
+
+    <!-- インダクタ -->
+    <string name="electrical_component_inductor_title">インダクタ</string>
+    <string name="electrical_component_inductor_short">インダクタ</string>
+    <string name="electrical_component_inductor_definition">磁界にエネルギーを蓄え、電流の変化に逆らう部品です。</string>
+    <string name="electrical_component_inductor_use">インダクタはフィルタ、チョーク、RL 回路に使われます。RL の時定数は計算ツール側で扱います。</string>
+    <string name="electrical_component_inductor_terminals">極性のない端子が 2 つあります。</string>
+    <string name="electrical_component_inductor_dc">直流定常状態では理想短絡となるため、定常電圧はゼロです。</string>
+    <string name="electrical_component_inductor_tip">直流電流を流したい分岐にインダクタを直列に挿入してください。</string>
+    <string name="electrical_component_inductor_limitation">過渡解析や交流シミュレーションはありません。巻線抵抗、飽和、損失はモデル化されていません。</string>
+    <string name="electrical_component_inductor_example">簡単な例：抵抗と直列に接続された理想インダクタ。</string>
+
+    <!-- 電流計 -->
+    <string name="electrical_component_ammeter_title">電流計</string>
+    <string name="electrical_component_ammeter_short">電流計</string>
+    <string name="electrical_component_ammeter_definition">分岐を流れる電流を表示する計器です。</string>
+    <string name="electrical_component_ammeter_use">直列分岐の電流を調べるには電流計を使います。</string>
+    <string name="electrical_component_ammeter_terminals">極性のない端子が 2 つあります。表示される電流は端子 1 から端子 2 の向きを正とします。</string>
+    <string name="electrical_component_ammeter_dc">電圧降下がゼロの理想短絡です。求めた分岐電流を表示します。</string>
+    <string name="electrical_component_ammeter_tip">電流計は必ず直列に接続してください。電圧源の両端に直接接続してはいけません。</string>
+    <string name="electrical_component_ammeter_limitation">理想の計器です。負担電圧、レンジ、負荷による誤差はありません。</string>
+    <string name="electrical_component_ammeter_example">簡単な例：抵抗と直列に接続された電流計。</string>
+
+    <!-- 電圧計 -->
+    <string name="electrical_component_voltmeter_title">電圧計</string>
+    <string name="electrical_component_voltmeter_short">電圧計</string>
+    <string name="electrical_component_voltmeter_definition">2 つのノード間の電圧を表示する計器です。</string>
+    <string name="electrical_component_voltmeter_use">分岐の両端の電位差を調べるには電圧計を使います。</string>
+    <string name="electrical_component_voltmeter_terminals">極性のない端子が 2 つあります。電圧は端子 1 から端子 2 の向きで測定されます。</string>
+    <string name="electrical_component_voltmeter_dc">電流がゼロの理想開放回路です。求めた端子電圧を表示します。</string>
+    <string name="electrical_component_voltmeter_tip">測定する部品やノードと並列に電圧計を接続してください。</string>
+    <string name="electrical_component_voltmeter_limitation">入力抵抗が無限大の理想計器です。レンジと負荷効果はシミュレーションされません。</string>
+    <string name="electrical_component_voltmeter_example">簡単な例：抵抗と並列に接続された電圧計。</string>
+
+    <!-- 電球 -->
+    <string name="electrical_component_lamp_title">電球</string>
+    <string name="electrical_component_lamp_short">電球</string>
+    <string name="electrical_component_lamp_definition">一定の抵抗値と任意の定格電力で表される抵抗性の負荷です。</string>
+    <string name="electrical_component_lamp_use">電球は抵抗、電流、電力の分かりやすい例になります。</string>
+    <string name="electrical_component_lamp_terminals">極性のない端子が 2 つあります。</string>
+    <string name="electrical_component_lamp_dc">直流定常状態では抵抗として動作します：V = I R、P = V I。</string>
+    <string name="electrical_component_lamp_tip">抵抗値で教材用の電流を設定し、消費電力を定格と比較してください。</string>
+    <string name="electrical_component_lamp_limitation">一定抵抗の近似です。光の出力、フィラメント温度、明るさはシミュレーションされません。</string>
+    <string name="electrical_component_lamp_example">簡単な例：12 V で駆動する 120 Ω の電球。</string>
+</resources>

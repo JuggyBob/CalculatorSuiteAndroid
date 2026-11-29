@@ -234,6 +234,26 @@ class InterestEngineTest {
     }
 
     @Test
+    fun annualContributionUsesTheEffectiveMonthlyCompoundingRate() {
+        val result = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal("6"),
+                BigDecimal("1"),
+                CompoundFrequency.MONTHLY,
+                // An annual payment that is invested for the year is an
+                // annuity-due; one end-of-year payment has no time to earn
+                // interest and would be exactly 100.
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.ANNUAL, atBeginning = true),
+            ),
+        )
+        val expected = BigDecimal("106.16778118644995687897")
+        assertNear(expected.toDouble(), result.finalAmount, 1e-12, "annual contribution, monthly compounding")
+        assertMoney("100", result.contributionsTotal, "one annual contribution")
+        assertFalse("the 12:1 frequency ratio is an integer power", result.approximate)
+    }
+
+    @Test
     fun continuousContributionFrequencyRejected() {
         val result = InterestEngine.compound(
             BigDecimal("1000"),

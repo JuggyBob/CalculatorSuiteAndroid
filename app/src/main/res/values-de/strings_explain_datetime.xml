@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für FormulaCard-Erklärungen zu Datum &amp; Uhrzeit.
+    Datumsangaben, die sprachneutral bleiben müssen, werden als Positionsargument
+    %1$s übergeben. Übersetzungen fügen dieselben Schlüssel unter values-<locale>
+    hinzu.
+-->
+<resources>
+    <string name="explain_datetime_age_explanation">Jahre und Monate werden nach dem Kalender berechnet (ein Monat hat keine feste Anzahl von Tagen). Die Gesamtwerte sind genau verstrichene Zeiträume vom Geburtsdatum bis zum Stichtag; der betreffende Tag wird erst als vollständig gezählt, wenn seine Tageszeit abgelaufen ist.</string>
+    <string name="explain_datetime_datemath_explanation">Monate und Jahre werden kalenderbasiert berechnet, daher ist der 31. Januar + 1 Monat im Schaltjahr der 29. Februar und sonst der 28. Februar (der Tag wird auf den letzten gültigen Tag begrenzt). Wochen, Tage und Uhrzeit werden anschließend exakt addiert. Wenn eine Startzeit angegeben ist, addiert das Ergebnis mit fester Dauer exakte Sekunden auf der Zeitleiste: Die beiden Ergebnisse unterscheiden sich nur, wenn innerhalb des Zeitraums eine Zeitumstellung liegt.</string>
+    <string name="explain_datetime_interval_explanation">Die beiden Zeilen beantworten unterschiedliche Fragen: Das Kalenderintervall entspricht der Art, wie Menschen Daten zählen (%1$s sind 2 Monate), während die Gesamtwerte die exakte Zeit zwischen den beiden Zeitpunkten messen. Werktage zählen die Daten von Montag–Freitag vom Anfang (einschließlich) bis zum Ende (ausschließlich); es gibt keinen Feiertagskalender, daher werden gesetzliche Feiertage nicht abgezogen.</string>
+
+    <!-- Maschinell erzeugte Prosa, am Compose-Übergang mit englischem Rückfallwert pro Eintrag aufgelöst -->
+    <string name="explain_datetime_age_note_calendar" formatted="false">Jahre, Monate und Tage sind ein Kalenderzeitraum (abgeschlossene Einheiten), keine Summe aus Monaten fester Länge.</string>
+    <string name="explain_datetime_age_note_totals" formatted="false">Die Gesamtwerte für Tage/Wochen/Monate sind exakt verstrichene Zeiträume; Kalendermonate haben zwischen 28 und 31 Tagen.</string>
+    <string name="explain_datetime_age_note_leap_day" formatted="false">Geboren am 29. Februar: In Gemeinjahren wird der nächste Geburtstag am 1. März gezählt (dokumentierte Konvention dieser Engine).</string>
+    <string name="explain_datetime_age_note_next_year">Der nächste Geburtstag fällt auf %1$s.</string>
+    <string name="explain_datetime_datemath_clamp_note" formatted="false">Die Jahres-/Monatsrechnung würde auf einen Tag fallen, der im Zielmonat nicht existiert; daher wird das Ergebnis auf den letzten Tag dieses Monats begrenzt.</string>
+    <string name="explain_datetime_datemath_note_calendar" formatted="false">Im Kalendermodus bleibt die lokale Uhrzeit erhalten: Das Addieren von Tagen führt zur gleichen Tageszeit, sodass ein Kalendertag über eine Zeitumstellung hinweg 23 oder 25 Stunden dauern kann.</string>
+    <string name="explain_datetime_datemath_note_fixed" formatted="false">Im Modus mit fester Dauer werden exakte Sekunden auf der Zeitleiste addiert (eine Woche sind 7 × 24 h, ein Tag 24 h); beide Modi ergeben dasselbe Ergebnis, sofern keine Zeitumstellung in den Zeitraum fällt.</string>
+    <string name="explain_datetime_datemath_note_no_fixed" formatted="false">Der Modus mit fester Dauer ist für Verschiebungen um Jahre oder Monate nicht definiert, da Kalendermonate keine feste Länge haben; hier wird nur der Kalendermodus angewendet.</string>
+    <string name="explain_datetime_datemath_note_dst">In %1$s ist das Kalenderergebnis %2$s der realen Zeit, während das Ergebnis mit fester Dauer %3$s nach dem Start liegt (Zeitumstellung innerhalb des Zeitraums).</string>
+    <string name="explain_datetime_datemath_note_coincide">In %1$s stimmen das Kalenderergebnis und das Ergebnis mit fester Dauer überein (keine Zeitumstellung innerhalb des Zeitraums).</string>
+    <string name="explain_datetime_datemath_note_zero" formatted="false">Die Verschiebung ist null, daher entspricht das Ergebnis dem Start.</string>
+    <string name="explain_datetime_interval_note_calendar" formatted="false">Das Kalenderintervall (Jahre/Monate/Tage) zählt ganze Kalendereinheiten; die Gesamtwerte für Tage/Stunden/Minuten/Sekunden zählen die exakte Zeit zwischen den beiden Zeitpunkten.</string>
+    <string name="explain_datetime_interval_note_weeks" formatted="false">Wochen und Tage teilen die insgesamt verstrichenen Tage auf (Wochen = Tage / 7, Rest = Tage % 7).</string>
+    <string name="explain_datetime_interval_note_business" formatted="false">Werktage zählen die Daten von Montag–Freitag vom Anfang (einschließlich) bis zum Ende (ausschließlich), ohne Feiertagskalender; gesetzliche Feiertage werden nicht abgezogen.</string>
+    <string name="explain_datetime_interval_note_same" formatted="false">Die beiden Zeitpunkte sind identisch, daher ist jede Differenz null.</string>
+    <string name="explain_datetime_interval_note_times" formatted="false">Das Kalenderintervall und die insgesamt verstrichenen Tage weichen hier voneinander ab, weil die Tageszeiten nicht beide Mitternacht sind.</string>
+    <string name="explain_datetime_interval_note_months" formatted="false">Monate sind Kalendermonate (28–31 Tage), daher ergibt der Jahres-/Monatsanteil des Kalenderintervalls keine ganze Zahl von Monaten fester Länge.</string>
+
+    <!-- Gerätebezogen C: Formelkörper für Alter, Intervall und Datumsrechnung -->
+    <string name="explain_datetime_age_formula">Genaues Alter = abgeschlossene Jahre, Monate und Tage zwischen den beiden Datumsangaben\nGesamtwerte = exakt verstrichene Tage / Wochen / Monate</string>
+    <string name="explain_datetime_interval_formula">Kalenderintervall = ganze Jahre / Monate / Tage zwischen den Datumsangaben\nInsgesamt verstrichen = exakte Tage / Stunden / Minuten / Sekunden</string>
+    <string name="explain_datetime_datemath_formula">Kalender: zuerst Jahre/Monate addieren, dann Wochen/Tage/Uhrzeit\nTag/Monat-Begrenzung: min(Tag, letzter Tag des Zielmonats)</string>
+</resources>

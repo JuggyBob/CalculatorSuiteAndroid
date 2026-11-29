@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    健康の解説カード用日本語テキスト。キー、単位、数式、記号は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$s）で渡されるため、単位や数値は変更せずにそのまま使用しています。
+-->
+<resources>
+    <string name="explain_health_bmi_explanation">ヤード・ポンド法の定数 %1$s には正確な単位の定義（%2$s）が織り込まれているため、どちらの式でも同じ人に対して同じ BMI が得られます。区分は小数点第 1 位に丸めた BMI に適用されます。</string>
+    <string name="explain_health_calorie_explanation">1 MET は安静時の代謝（%1$s）です。総消費量にはその安静時の分が含まれ、正味消費量は活動自体の消費です。</string>
+    <string name="explain_health_bodyfat_explanation">米海軍の周径推定式（ホドグドン＝ベケット式）です。公表された定数はインチ単位の測定値で定義されているため、センチメートルの入力は式を計算する前に変換されます（%1$s）。</string>
+
+    <!-- エンジン生成のテキスト（Compose 層で解決し、項目ごとに英語フォールバックを保持） -->
+    <string name="explain_health_bmi_note_who" formatted="false">WHO の成人分類：18.5 未満は低体重、18.5 – 24.9 は標準範囲、25.0 – 29.9 は過体重、30.0 – 34.9 は肥満度 1、35.0 – 39.9 は肥満度 2、40.0 以上は肥満度 3 です。</string>
+    <string name="explain_health_bmi_note_screening" formatted="false">BMI は身長と質量のみに基づくスクリーニング指標です。診断ではなく、体組成を表すものでもありません。</string>
+    <string name="explain_health_bmi_note_minor" formatted="false">成人のみを対象とする体重区分は 18 歳未満には適用されません。小児・青少年の BMI は年齢と性別ごとの成長曲線で解釈しますが、このツールには実装されていません。表示される値は同じ身長と質量の関係を示したもので、区分は付きません。</string>
+    <string name="explain_health_bmi_note_band">この値は「%1$s」の区分（%2$s）に該当します。</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">区分の境界は、小数点第 1 位に丸めた BMI に適用されます。</string>
+    <string name="explain_health_body_fat_method" formatted="false">米海軍の周径推定法（ホドグドン＝ベケット回帰式）</string>
+    <string name="explain_health_body_fat_limitation_0" formatted="false">周径による推定には約 ±3–4 パーセントポイントの測定誤差があります。</string>
+    <string name="explain_health_body_fat_limitation_1" formatted="false">精度は性別、年齢、人種によって異なります。回帰式は特定の集団を対象に適合されています。</string>
+    <string name="explain_health_body_fat_limitation_2" formatted="false">体脂肪率が極端に低いまたは高い場合、この式は統計的に信頼できません。</string>
+    <string name="explain_health_body_fat_limitation_3" formatted="false">この推定値は参考情報であり、診断や医療評価ではありません。</string>
+    <string name="explain_health_body_fat_note_inches" formatted="false">公表された定数はインチ単位の測定値に対して定義されています。センチメートルの入力は回帰式を計算する前に変換されます（1 in = 2.54 cm）。</string>
+    <string name="explain_health_body_fat_note_clamped">元の推定値（%1$s%%）は式の信頼できる下限を下回ったため、%2$s%% として表示しています。この極端な値は信頼できません。</string>
+    <string name="explain_health_body_fat_note_mass" formatted="false">除脂肪量と脂肪量は、推定された割合と入力された体重から求められます。</string>
+    <string name="explain_health_calorie_note_source">MET 値は %1$s から取得しています（活動の種類ごとの代表値）。</string>
+    <string name="explain_health_calorie_note_variability" formatted="false">消費エネルギーは体力、動作の技術、地形、体組成によって変わります。これは実測値ではなく、参考となる推定値として扱ってください。</string>
+    <string name="explain_health_calorie_note_gross_net" formatted="false">総消費量には安静時に消費していたエネルギーが含まれます。正味消費量は 1 MET（3.5 mL O₂/kg/min、≈ 1 kcal/kg/h）を差し引いたものです。</string>
+    <string name="explain_health_calorie_note_negative" formatted="false">MET 値が 1 未満（安静時の代謝より小さい）のため、正味消費量は負になります。</string>
+
+    <!-- デバイス固有 A/C/D：BMI の検証、体脂肪率の数式、トークン -->
+    <string name="explain_health_bmi_validation_height_range">身長は 50 cm から 250 cm の間でなければなりません。</string>
+    <string name="explain_health_bmi_validation_height_positive">身長はゼロより大きくなければなりません。</string>
+    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(abdomen − neck) − 70.041·log₁₀(height) + 36.76\n%2$s: %%BF = 163.205·log₁₀(waist + hip − neck) − 97.684·log₁₀(height) − 78.387</string>
+    <string name="explain_health_calorie_var_energy">エネルギー</string>
+</resources>

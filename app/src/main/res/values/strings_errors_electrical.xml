@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Electrical engine error messages (English / en-GB canonical values).
+    Electrical agents append strings here only; never change an existing value,
+    it is the byte-exact fallback for JVM assertions. Add the matching entry to
+    EngineErrorResElectrical.IDS in the same change.
+    Key naming: error_electrical_<tool>_<code>.
+-->
+<resources>
+    <string name="error_electrical_extras_value_negative">The value cannot be negative.</string>
+    <string name="error_electrical_extras_bands_min_three">A resistor needs at least three bands.</string>
+    <string name="error_electrical_extras_bands_first_two_digits">The first two bands must be the digits.</string>
+    <string name="error_electrical_extras_bands_third_multiplier">The third band is the multiplier.</string>
+    <string name="error_electrical_extras_resistance_positive">The resistance must be greater than zero.</string>
+    <string name="error_electrical_extras_bands_multiplier_unavailable">That value needs a multiplier the standard bands do not have.</string>
+    <string name="error_electrical_extras_capacitance_positive">The capacitance must be greater than zero.</string>
+    <string name="error_electrical_extras_voltage_negative">The voltage cannot be negative.</string>
+    <string name="error_electrical_extras_both_values_positive">Both values must be greater than zero.</string>
+    <string name="error_electrical_extras_timeconstant_kind">The kind of circuit must be RC or RL.</string>
+    <string name="error_electrical_extras_ac_frequency_positive">The frequency must be greater than zero.</string>
+    <string name="error_electrical_extras_ac_inductance_negative">The inductance cannot be negative.</string>
+
+    <string name="error_electrical_calculators_add_resistor">Add at least one resistor.</string>
+    <string name="error_electrical_component_resistance_positive">The resistance of %1$s must be greater than zero.</string>
+    <string name="error_electrical_calculators_series_resistance_positive">The series resistance must be greater than zero.</string>
+    <string name="error_electrical_calculators_add_parallel_resistor">Add at least one resistor to the parallel part.</string>
+    <string name="error_electrical_calculators_both_resistances_positive">Both resistances must be greater than zero.</string>
+    <string name="error_electrical_calculators_finite_numbers">The values must be finite numbers.</string>
+    <string name="error_electrical_calculators_network_resistance_positive">Every part needs a resistance greater than zero.</string>
+
+    <string name="error_electrical_circuit_parts_limit">This circuit has more than %1$s parts. Break it into smaller circuits.</string>
+    <string name="error_electrical_circuit_wires_limit">This circuit has more than %1$s wires. Break it into smaller circuits.</string>
+    <string name="error_electrical_circuit_needs_ground">The circuit needs a ground. Add one so that the voltages have a reference.</string>
+    <string name="error_electrical_circuit_resistance_number">The resistance of %1$s must be a positive number.</string>
+    <string name="error_electrical_circuit_voltage_number">The voltage of %1$s must be a number.</string>
+    <string name="error_electrical_circuit_current_number">The current of %1$s must be a number.</string>
+    <string name="error_electrical_circuit_short_circuited">%1$s is short-circuited: its two ends are joined by a wire, so it cannot hold %2$s V.</string>
+    <string name="error_electrical_circuit_nothing_to_solve">The circuit has nothing to solve. Add a source and a part to work out.</string>
+    <string name="error_electrical_circuit_unsolvable">The circuit cannot be solved as it stands. The most usual reasons are that part of it is not joined to the ground, or that two sources fight each other.</string>
+
+    <string name="error_electrical_validator_circuit_empty">The circuit is empty.</string>
+    <string name="error_electrical_validator_wire_broken">A wire does not end on a terminal.</string>
+    <string name="error_electrical_validator_dangling">%1$s is not joined to anything on one side.</string>
+    <string name="error_electrical_validator_no_ground">The circuit has no ground.</string>
+    <string name="error_electrical_validator_no_resistance">%1$s has no resistance yet.</string>
+    <string name="error_electrical_validator_no_voltage">%1$s has no voltage yet.</string>
+    <string name="error_electrical_validator_no_current">%1$s has no current yet.</string>
+
+    <string name="error_electrical_circuit_capacitance_number">The capacitance of %1$s must be a positive number.</string>
+    <string name="error_electrical_circuit_inductance_number">The inductance of %1$s must be a positive number.</string>
+    <string name="error_electrical_circuit_ideal_short_inconsistent">%1$s has both terminals in the same node, so its ideal-short branch current is undefined.</string>
+    <string name="error_electrical_circuit_numeric_overflow">The circuit values are too large or too small to solve reliably.</string>
+    <string name="error_electrical_circuit_integrity_invalid">The circuit structure is invalid: %1$s</string>
+    <string name="error_electrical_component_capacitance_positive">The capacitance of %1$s must be greater than zero.</string>
+    <string name="error_electrical_component_inductance_positive">The inductance of %1$s must be greater than zero.</string>
+    <string name="error_electrical_component_power_rating_finite">The power rating of %1$s must be a finite number.</string>
+    <string name="error_electrical_component_power_rating_nonnegative">The power rating of %1$s cannot be negative.</string>
+    <string name="error_electrical_circuit_component_id_required">A component has a blank id.</string>
+    <string name="error_electrical_circuit_wire_id_required">A wire has a blank id.</string>
+    <string name="error_electrical_circuit_duplicate_id">The id %1$s is used more than once.</string>
+    <string name="error_electrical_circuit_non_finite_position">%1$s has a non-finite %2$s coordinate.</string>
+    <string name="error_electrical_circuit_non_finite_rotation">%1$s has a non-finite rotation.</string>
+    <string name="error_electrical_circuit_rotation_out_of_range">%1$s has a rotation outside [0, 360).</string>
+    <string name="error_electrical_circuit_same_endpoint">A wire cannot have the same terminal at both ends.</string>
+    <string name="error_electrical_circuit_route_point_limit">A wire route has more than %1$s points.</string>
+    <string name="error_electrical_circuit_total_route_point_limit">The circuit has more than %1$s route points.</string>
+    <string name="error_electrical_circuit_route_too_short">A wire route needs at least two points.</string>
+    <string name="error_electrical_circuit_route_non_finite">Route point %1$s is not finite.</string>
+    <string name="error_electrical_circuit_route_duplicate_point">A wire route contains consecutive duplicate points.</string>
+    <string name="error_electrical_circuit_manual_route_not_orthogonal">A manual wire route must be orthogonal.</string>
+    <string name="error_electrical_validator_no_capacitance">%1$s has no capacitance yet.</string>
+    <string name="error_electrical_validator_no_inductance">%1$s has no inductance yet.</string>
+    <string name="error_electrical_validator_ammeter_series">%1$s is wired in parallel. An ammeter must be connected in series.</string>
+    <string name="error_electrical_validator_voltmeter_parallel">%1$s is not connected in parallel with the voltage to measure.</string>
+</resources>

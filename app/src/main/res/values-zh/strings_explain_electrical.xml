@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 电气计算解释卡片的简体中文（zh）版本。
+     公式、单位、信号名称、元件编号与记号保持原样，需要时以位置参数传入。
+     不可翻译的条目未在此列出。 -->
+<resources>
+    <string name="explain_electrical_common_meaning">%1$s: %2$s</string>
+    <string name="explain_electrical_common_check_title">核对答案</string>
+    <string name="explain_electrical_common_check_difference">差值为 %1$s</string>
+    <string name="explain_electrical_common_check_powers">各部分功率之和等于电源功率</string>
+    <string name="explain_electrical_common_step_source_current">电源提供的电流</string>
+    <string name="explain_electrical_common_step_used_next">此结果用于下一步。</string>
+    <string name="explain_electrical_common_step_power_heat_voltage">它转化为热量的功率为 P = V² ÷ R = %1$s W。</string>
+    <string name="explain_electrical_common_step_power_heat_current">它转化为热量的功率为 P = I² × R = %1$s W。</string>
+    <string name="explain_electrical_common_step_current_branch">流过 %1$s 的电流</string>
+    <string name="explain_electrical_common_step_final_voltage_63" formatted="false">= 最终电压的 63 %</string>
+    <string name="explain_electrical_common_step_final_voltage_99" formatted="false">= 最终电压的 99 %</string>
+    <string name="explain_electrical_ohms_explanation">欧姆定律描述电压、电流和电阻之间的关系，功率定律将它们联系起来。输入任意两个量，即可由这些关系求出另外两个量。SI 词头（µ、m、k、M）在计算前先行处理，因此 5 kΩ 会按 5000 Ω 传入。</string>
+    <string name="explain_electrical_ohms_assumption_0">理想直流电路：欧姆定律（V = I·R）和功率定律（P = V·I）适用于整个电路。</string>
+    <string name="explain_electrical_ohms_assumption_1">不考虑交流阻抗、随温度变化的电阻以及非线性器件（二极管、晶体管）。</string>
+    <string name="explain_electrical_ohms_assumption_2">所有量均为正值；需要开平方时取主根（正根）。</string>
+    <string name="explain_electrical_ohms_note_match">提供的 %1$s 与由 %2$s 和 %3$s 推出的值在 1e-6 的相对容差内一致。</string>
+    <string name="explain_electrical_ohms_note_base">四个量均以 SI 基本单位返回：伏特、安培、欧姆和瓦特。</string>
+    <string name="explain_electrical_series_title">串联电阻</string>
+    <string name="explain_electrical_series_row_total_resistance">总电阻</string>
+    <string name="explain_electrical_series_row_current">电流</string>
+    <string name="explain_electrical_series_row_drop">%1$s 两端的电压降</string>
+    <string name="explain_electrical_series_row_power">%1$s 的功率</string>
+    <string name="explain_electrical_series_row_total_power">总功率</string>
+    <string name="explain_electrical_series_var_0">电源电压</string>
+    <string name="explain_electrical_series_var_1">电路中的电流</string>
+    <string name="explain_electrical_series_var_2">总电阻</string>
+    <string name="explain_electrical_series_step_resistances_add">各电阻相加</string>
+    <string name="explain_electrical_series_step_resistances_add_note">各处流过相同的电流，因为电流无处分流。</string>
+    <string name="explain_electrical_series_step_current">电路中的电流</string>
+    <string name="explain_electrical_series_step_power">整个电路消耗的功率</string>
+    <string name="explain_electrical_series_why">各元件串联，因为流过每个元件的电流相同，因此电阻相加，电压降之和等于电源电压。</string>
+    <string name="explain_electrical_series_check_drops">各电压降之和等于电源电压</string>
+    <string name="explain_electrical_parallel_title">并联电阻</string>
+    <string name="explain_electrical_parallel_row_combined">等效电阻</string>
+    <string name="explain_electrical_parallel_row_current">总电流</string>
+    <string name="explain_electrical_parallel_row_branch_current">%1$s 支路中的电流</string>
+    <string name="explain_electrical_parallel_row_power">%1$s 的功率</string>
+    <string name="explain_electrical_parallel_row_total_power">总功率</string>
+    <string name="explain_electrical_parallel_var_0">电源电压</string>
+    <string name="explain_electrical_parallel_var_1">总电流</string>
+    <string name="explain_electrical_parallel_var_2">等效电阻</string>
+    <string name="explain_electrical_parallel_step_conductances">各电导相加</string>
+    <string name="explain_electrical_parallel_step_conductances_note">组合后的电阻等于该和的倒数。</string>
+    <string name="explain_electrical_parallel_step_combined">等效电阻</string>
+    <string name="explain_electrical_parallel_why">各元件并联，因为每条支路都接在相同的两点之间，因此每条支路承受全部电源电压，各支路电流相加。</string>
+    <string name="explain_electrical_parallel_check_branches">各支路电流之和等于总电流</string>
+    <string name="explain_electrical_mixed_title">串联部分与并联部分</string>
+    <string name="explain_electrical_mixed_row_parallel">并联部分</string>
+    <string name="explain_electrical_mixed_row_total_resistance">总电阻</string>
+    <string name="explain_electrical_mixed_row_total_current">总电流</string>
+    <string name="explain_electrical_mixed_row_drop">%1$s 两端的电压降</string>
+    <string name="explain_electrical_mixed_row_parallel_voltage">并联部分两端的电压</string>
+    <string name="explain_electrical_mixed_row_branch_current">%1$s 支路中的电流</string>
+    <string name="explain_electrical_mixed_row_total_power">总功率</string>
+    <string name="explain_electrical_mixed_var_0">电源电压</string>
+    <string name="explain_electrical_mixed_var_1">总电流</string>
+    <string name="explain_electrical_mixed_var_2">总电阻</string>
+    <string name="explain_electrical_mixed_step_parallel_first">先化简并联部分</string>
+    <string name="explain_electrical_mixed_step_parallel_first_note">并联的元件两端电压相同。</string>
+    <string name="explain_electrical_mixed_step_series_added">再加上串联部分</string>
+    <string name="explain_electrical_mixed_step_series_added_note">流过串联部分的电流即整个电路的电流，随后在各支路间分流。</string>
+    <string name="explain_electrical_mixed_step_series_current">流过串联部分的电流</string>
+    <string name="explain_electrical_mixed_step_series_drop">串联部分两端的电压降</string>
+    <string name="explain_electrical_mixed_step_series_drop_note">电源电压剩余的部分加在并联部分两端。</string>
+    <string name="explain_electrical_mixed_step_parallel_voltage">并联部分两端的电压</string>
+    <string name="explain_electrical_mixed_why">电流先流过 %1$s，然后在各支路间分流，因此将串联部分加到化简后的并联部分上。</string>
+    <string name="explain_electrical_mixed_check_branches">各支路电流之和等于串联部分中的电流</string>
+    <string name="explain_electrical_mixed_check_drops">各电压降之和等于电源电压</string>
+    <string name="explain_electrical_divider_title">分压器</string>
+    <string name="explain_electrical_divider_row_current">电流</string>
+    <string name="explain_electrical_divider_row_first_drop">第一个电阻两端的电压降</string>
+    <string name="explain_electrical_divider_row_total_resistance">总电阻</string>
+    <string name="explain_electrical_divider_var_0">输入电压</string>
+    <string name="explain_electrical_divider_var_1">输出电压</string>
+    <string name="explain_electrical_divider_var_2">输出端上方的电阻</string>
+    <string name="explain_electrical_divider_var_3">输出端下方的电阻</string>
+    <string name="explain_electrical_divider_step_current">流过分压器的电流</string>
+    <string name="explain_electrical_divider_step_output">输出电压，即第二个电阻两端的电压</string>
+    <string name="explain_electrical_divider_why">两个电阻串联，流过它们的电流相同，输出电压就是输入电压中落在第二个电阻上的部分。该公式假定输出端没有负载；接上负载后结果会改变。</string>
+    <string name="explain_electrical_divider_check_drops">两个电压降之和等于输入电压</string>
+    <string name="explain_electrical_current_title">分流器</string>
+    <string name="explain_electrical_current_row_first">第一条支路中的电流</string>
+    <string name="explain_electrical_current_row_second">第二条支路中的电流</string>
+    <string name="explain_electrical_current_row_combined">等效电阻</string>
+    <string name="explain_electrical_current_var_0">总电流</string>
+    <string name="explain_electrical_current_var_1">第一条支路中的电流</string>
+    <string name="explain_electrical_current_var_2">第一条支路的电阻</string>
+    <string name="explain_electrical_current_var_3">第二条支路的电阻</string>
+    <string name="explain_electrical_current_step_combined">两条支路的等效电阻</string>
+    <string name="explain_electrical_current_step_first">流过第一条支路的电流</string>
+    <string name="explain_electrical_current_step_first_note">电阻较小的支路分得较大的电流。</string>
+    <string name="explain_electrical_current_step_second">流过第二条支路的电流</string>
+    <string name="explain_electrical_current_why">两条支路并联，两端电压相同，电阻较小的一条分得较大的电流。</string>
+    <string name="explain_electrical_current_check_branches">各支路电流之和等于总电流</string>
+    <string name="explain_electrical_network_title">串并联网络</string>
+    <string name="explain_electrical_network_row_total_resistance">总电阻</string>
+    <string name="explain_electrical_network_row_current">电流</string>
+    <string name="explain_electrical_network_row_total_power">总功率</string>
+    <string name="explain_electrical_network_row_parts">元件数</string>
+    <string name="explain_electrical_network_var_0">整个网络的电阻</string>
+    <string name="explain_electrical_network_var_1">电源电压</string>
+    <string name="explain_electrical_network_step_built">按原样搭建的网络</string>
+    <string name="explain_electrical_network_step_final">这就是整个网络的电阻。</string>
+    <string name="explain_electrical_network_step_reduction_series">%1$s 串联</string>
+    <string name="explain_electrical_network_step_reduction_parallel">%1$s 并联</string>
+    <string name="explain_electrical_network_check_reductions">逐步化简得出结果</string>
+    <string name="explain_electrical_network_check_parts">网络中有 %1$s 个电阻</string>
+    <string name="explain_electrical_network_why">网络由内向外化简：先合并最小的一组，用其等效电阻替代，依此类推，直到只剩一个电阻。</string>
+    <string name="explain_electrical_convert_title">单位换算</string>
+    <string name="explain_electrical_convert_row_given">给定值</string>
+    <string name="explain_electrical_convert_row_base">用基本单位表示</string>
+    <string name="explain_electrical_convert_row_prefix">用新词头表示</string>
+    <string name="explain_electrical_convert_var_0">给定的数值</string>
+    <string name="explain_electrical_convert_var_1">词头代表的 10 的幂</string>
+    <string name="explain_electrical_convert_step_base">以基本单位表示的数值</string>
+    <string name="explain_electrical_convert_step_new_prefix">用新词头表示的同一数值</string>
+    <string name="explain_electrical_convert_why">每个词头都是 10 的幂，因此数值本身不变，只是写法不同。求解器始终以基本单位保存数值，所以这只是书写方式的改变，而非数值的改变。</string>
+    <string name="explain_electrical_convert_check_back">换回去得到原数值</string>
+    <string name="explain_electrical_colour_title">电阻色码</string>
+    <string name="explain_electrical_colour_row_bands">色环</string>
+    <string name="explain_electrical_colour_row_value">阻值</string>
+    <string name="explain_electrical_colour_row_tolerance">容差</string>
+    <string name="explain_electrical_colour_row_range">范围</string>
+    <string name="explain_electrical_colour_var_0">电阻值</string>
+    <string name="explain_electrical_colour_var_1">倍率环对应的 10 的幂</string>
+    <string name="explain_electrical_colour_step_digits">前两个色环给出数字</string>
+    <string name="explain_electrical_colour_step_multiplier">第三个色环是倍率</string>
+    <string name="explain_electrical_colour_step_multiplier_note">倍率环为 %1$s。</string>
+    <string name="explain_electrical_colour_step_tolerance">容差环</string>
+    <string name="explain_electrical_colour_step_range">= %1$s Ω 至 %2$s Ω</string>
+    <string name="explain_electrical_colour_why">色环从左向右读取。前两个给出数字，第三个给出所乘的 10 的幂，最后一个（如果有）表示实际电阻允许与色环所示值相差多少。</string>
+    <string name="explain_electrical_colour_check_tolerance">该阻值在容差范围内</string>
+    <string name="explain_electrical_colour_write_title">电阻色码</string>
+    <string name="explain_electrical_colour_write_var_0">电阻值</string>
+    <string name="explain_electrical_colour_write_row_closest">最接近的标准值</string>
+    <string name="explain_electrical_colour_write_step_digits">写出各位数字</string>
+    <string name="explain_electrical_colour_write_step_multiplier">写出倍率</string>
+    <string name="explain_electrical_colour_write_step_multiplier_note">倍率环为 %1$s。</string>
+    <string name="explain_electrical_colour_write_why">电阻用阻值的两位数字及其所乘的 10 的幂来标记，这样无需写出带许多零的数字即可读出阻值。</string>
+    <string name="explain_electrical_colour_write_check_back">反读色环得到相同的阻值</string>
+    <string name="explain_electrical_capacitor_title">电容器</string>
+    <string name="explain_electrical_capacitor_row_charge">电荷量</string>
+    <string name="explain_electrical_capacitor_row_energy">能量</string>
+    <string name="explain_electrical_capacitor_row_time_constant">时间常数</string>
+    <string name="explain_electrical_capacitor_row_one_tau">一个时间常数</string>
+    <string name="explain_electrical_capacitor_row_five_tau">五个时间常数</string>
+    <string name="explain_electrical_capacitor_var_0">电容</string>
+    <string name="explain_electrical_capacitor_var_1">其两端的电压</string>
+    <string name="explain_electrical_capacitor_var_2">它所储存的电荷量</string>
+    <string name="explain_electrical_capacitor_step_charge">电容器所储存的电荷量</string>
+    <string name="explain_electrical_capacitor_step_energy">其中储存的能量</string>
+    <string name="explain_electrical_capacitor_step_energy_note">能量储存在极板之间的电场中，电容器放电时释放。</string>
+    <string name="explain_electrical_capacitor_step_charging">充电所需的时间</string>
+    <string name="explain_electrical_capacitor_step_charging_note" formatted="false">经过一个时间常数后，电容器达到电源电压的 63 %；经过五个时间常数后，误差在 1 % 以内。</string>
+    <string name="explain_electrical_capacitor_why">电容器在两块极板上储存电荷，极板间有绝缘体。所储存的电荷量等于电容乘以电压，电场中的能量随电压的平方增长，因此电压加倍时储存的能量变为四倍。</string>
+    <string name="explain_electrical_capacitor_check_voltage">一个时间常数后的电压</string>
+    <string name="explain_electrical_timeconstant_rc_title">RC 电路</string>
+    <string name="explain_electrical_timeconstant_rc_row_tau">时间常数</string>
+    <string name="explain_electrical_timeconstant_rc_row_one">经过 1 τ</string>
+    <string name="explain_electrical_timeconstant_rc_row_five">经过 5 τ</string>
+    <string name="explain_electrical_timeconstant_rc_var_0">时间常数</string>
+    <string name="explain_electrical_timeconstant_rc_var_1">电阻</string>
+    <string name="explain_electrical_timeconstant_rc_var_2">电容</string>
+    <string name="explain_electrical_timeconstant_rc_step_tau">时间常数</string>
+    <string name="explain_electrical_timeconstant_rc_step_one">经过一个时间常数后</string>
+    <string name="explain_electrical_timeconstant_rc_step_five">经过五个时间常数后</string>
+    <string name="explain_electrical_timeconstant_rc_check_curve" formatted="false">经过一个时间常数后曲线达到 63 %</string>
+    <string name="explain_electrical_timeconstant_rl_title">RL 电路</string>
+    <string name="explain_electrical_timeconstant_rl_row_tau">时间常数</string>
+    <string name="explain_electrical_timeconstant_rl_row_one">经过 1 τ</string>
+    <string name="explain_electrical_timeconstant_rl_row_five">经过 5 τ</string>
+    <string name="explain_electrical_timeconstant_rl_var_0">时间常数</string>
+    <string name="explain_electrical_timeconstant_rl_var_1">电阻</string>
+    <string name="explain_electrical_timeconstant_rl_var_2">电感</string>
+    <string name="explain_electrical_timeconstant_rl_step_tau">时间常数</string>
+    <string name="explain_electrical_timeconstant_rl_step_one">经过一个时间常数后</string>
+    <string name="explain_electrical_timeconstant_rl_step_five">经过五个时间常数后</string>
+    <string name="explain_electrical_timeconstant_rl_check_curve" formatted="false">经过一个时间常数后曲线达到 63 %</string>
+    <string name="explain_electrical_timeconstant_rc_why">时间常数表示电容器通过电阻充电的快慢。电阻或电容越大，所需时间越长。</string>
+    <string name="explain_electrical_timeconstant_rl_why">时间常数表示电感中电流建立的快慢。电感越大，所需时间越长；电阻越大，越快达到稳定。</string>
+    <string name="explain_electrical_ac_title">交流电路</string>
+    <string name="explain_electrical_ac_row_angular">角频率</string>
+    <string name="explain_electrical_ac_row_inductive">感抗</string>
+    <string name="explain_electrical_ac_row_capacitive">容抗</string>
+    <string name="explain_electrical_ac_row_impedance">阻抗</string>
+    <string name="explain_electrical_ac_row_current">电流</string>
+    <string name="explain_electrical_ac_row_phase">相位</string>
+    <string name="explain_electrical_ac_row_power_factor">功率因数</string>
+    <string name="explain_electrical_ac_row_real_power">有功功率</string>
+    <string name="explain_electrical_ac_row_reactive_power">无功功率</string>
+    <string name="explain_electrical_ac_row_peak_voltage">峰值电压</string>
+    <string name="explain_electrical_ac_var_0">频率</string>
+    <string name="explain_electrical_ac_var_1">电压有效值</string>
+    <string name="explain_electrical_ac_var_2">电阻</string>
+    <string name="explain_electrical_ac_var_3">阻抗</string>
+    <string name="explain_electrical_ac_var_4">电压与电流之间的相位差</string>
+    <string name="explain_electrical_ac_step_angular">角频率</string>
+    <string name="explain_electrical_ac_step_inductive">感抗</string>
+    <string name="explain_electrical_ac_step_inductive_note">电感阻碍电流变化，其作用相当于一个阻值为此值的电阻。</string>
+    <string name="explain_electrical_ac_step_capacitive">容抗</string>
+    <string name="explain_electrical_ac_step_capacitive_note">电容阻碍电压变化，其作用相当于一个阻值为此值的电阻。</string>
+    <string name="explain_electrical_ac_step_impedance">电路的阻抗</string>
+    <string name="explain_electrical_ac_step_current">电路中的电流</string>
+    <string name="explain_electrical_ac_step_phase">电流的相位</string>
+    <string name="explain_electrical_ac_step_phase_lags">电流滞后于电压，因为电路感性大于容性。</string>
+    <string name="explain_electrical_ac_step_phase_leads">电流超前于电压，因为电路容性大于感性。</string>
+    <string name="explain_electrical_ac_why">交流电压以有效值给出，即普通仪表读到的数值。电阻与各电抗不能直接相加，但它们的平方可以相加，由此得到阻抗；就电流大小而言，阻抗相当于电阻。</string>
+    <string name="explain_electrical_ac_check_impedance">阻抗由电阻与电抗得出</string>
+    <string name="explain_electrical_ac_check_real_power">有功功率不能超过总功率</string>
+    <string name="explain_electrical_circuit_meaning">电源所见电阻为 %1$s Ω，因此提供 %2$s A 的电流和 %3$s W 的功率。</string>
+    <string name="explain_electrical_circuit_meaning_multi">电源提供 %1$s A 的电流和 %2$s W 的功率。电路中有多个电源，因此无法定义单一的等效电阻。</string>
+    <string name="explain_electrical_circuit_var_0">电源电压</string>
+    <string name="explain_electrical_circuit_var_1">电源提供的电流</string>
+    <string name="explain_electrical_circuit_var_2">电源所见电阻</string>
+    <string name="explain_electrical_circuit_step_reduction_series">%1$s 串联</string>
+    <string name="explain_electrical_circuit_step_reduction_parallel">%1$s 并联</string>
+    <string name="explain_electrical_circuit_step_reduction_note">此结果用于下一步。</string>
+    <string name="explain_electrical_circuit_step_current_series_note">该电流流过串联路径上的每个元件。</string>
+    <string name="explain_electrical_circuit_step_nodal">用节点分析法求各点电压</string>
+    <string name="explain_electrical_circuit_step_nodal_result">各点相对地的电压</string>
+    <string name="explain_electrical_circuit_step_nodal_note">随后由各元件的电压和电阻求出其电流。</string>
+    <string name="explain_electrical_circuit_step_current_branches_note">这是要在各支路间分配的电流。</string>
+    <string name="explain_electrical_circuit_why_reduced">该电路中的元件可以逐对化简：串联元件流过相同电流，因此电阻相加；并联元件两端电压相同，因此电导相加。</string>
+    <string name="explain_electrical_circuit_why_nodal">该电路中的某些支路无法用串并联规则化简，因为化简会改变各支路的分流方式。因此改用节点分析法求电压：对每个非地点列一个电流平衡方程，并结合各电源的电压。</string>
+    <string name="explain_electrical_circuit_check_current">各节点的电流守恒</string>
+    <string name="explain_electrical_circuit_check_current_note">这就是基尔霍夫电流定律，在电路上直接验证。</string>
+    <string name="explain_electrical_circuit_check_power">电源提供的功率等于各元件吸收的功率</string>
+    <string name="explain_electrical_circuit_check_drops">各电压降之和等于电源电压</string>
+    <string name="explain_electrical_circuit_check_drops_note">这就是沿回路的基尔霍夫电压定律。</string>
+    <string name="explain_electrical_validator_parts_limit">该电路的元件数超过 %1$d 个。请拆分为更小的电路。</string>
+    <string name="explain_electrical_validator_wires_limit">该电路的导线数超过 %1$d 条。请拆分为更小的电路。</string>
+    <string name="explain_electrical_validator_wire_broken">有一条导线未端接在接线端上。</string>
+    <string name="explain_electrical_validator_dangling">%1$s 的一侧未连接到任何元件。</string>
+    <string name="explain_electrical_validator_no_ground">电路中没有接地。</string>
+    <string name="explain_electrical_validator_no_resistance">%1$s 尚未设置电阻。</string>
+    <string name="explain_electrical_validator_no_voltage">%1$s 尚未设置电压。</string>
+    <string name="explain_electrical_validator_no_current">%1$s 尚未设置电流。</string>
+    <string name="explain_electrical_validator_resistance_positive">%1$s 的电阻必须大于零。</string>
+    <string name="explain_electrical_validator_needs_ground">电路需要接地。请添加一个接地点，以便电压有参考基准。</string>
+    <string name="explain_electrical_validator_resistance_number">%1$s 的电阻必须是正数。</string>
+    <string name="explain_electrical_validator_voltage_number">%1$s 的电压必须是数字。</string>
+    <string name="explain_electrical_validator_current_number">%1$s 的电流必须是数字。</string>
+    <string name="explain_electrical_validator_short_circuited">%1$s 被短路：其两端由导线直接相连，因此无法保持 %2$s V。</string>
+    <string name="explain_electrical_validator_nothing_to_solve">电路中没有可计算的内容。请添加一个电源和一个待求元件。</string>
+    <string name="explain_electrical_validator_unsolvable">当前电路无法求解。最常见的原因是某部分未接地，或两个电源相互冲突。</string>
+    <string name="explain_electrical_example_battery_title">一个电池和一个电阻</string>
+    <string name="explain_electrical_example_battery_teaching">最简单的电路。全部电源电压都加在电阻两端，因此可用欧姆定律求出电流。</string>
+    <string name="explain_electrical_example_series_title">两个串联电阻</string>
+    <string name="explain_electrical_example_series_teaching">流过两个电阻的电流相同，因此电阻相加，电压降之和等于电源电压。</string>
+    <string name="explain_electrical_example_parallel_title">两个并联电阻</string>
+    <string name="explain_electrical_example_parallel_teaching">每条支路承受全部电源电压，各支路电流之和等于电源提供的电流。</string>
+    <string name="explain_electrical_example_mixed_title">一个电阻与一对并联电阻</string>
+    <string name="explain_electrical_example_mixed_teaching">电流先流过第一个电阻，然后在两条支路间分流，因此先化简并联的一对电阻，再加上串联的电阻。</string>
+    <string name="explain_electrical_example_switch_title">电路中的开关</string>
+    <string name="explain_electrical_example_switch_teaching">断开开关后支路中断，没有电流流过，全部电源电压都加在开关两端。闭合开关后，电流与没有开关时相同。</string>
+    <string name="explain_electrical_example_branches_title">三条并联支路</string>
+    <string name="explain_electrical_example_branches_teaching">每条支路都承受电源电压，因此各自流过自己的电流，三者相加即为总电流。</string>
+    <string name="explain_electrical_example_divider_title">分压器</string>
+    <string name="explain_electrical_example_divider_teaching">两个电阻串联接在电源两端。输出是电源电压中落在第二个电阻上的部分。</string>
+
+    <!-- 设备限定 B/C/D：核对公式、色码公式与 RC 数值行 -->
+    <string name="explain_electrical_series_check_drops_formula">Σ 电压降之和 = 电源电压</string>
+    <string name="explain_electrical_common_check_powers_formula">Σ P = 电源的 P</string>
+    <string name="explain_electrical_colour_resistance_formula">R = (第一位数字 × 10 + 第二位数字) × 10ⁿ</string>
+    <string name="explain_electrical_common_rc_value_row">%1$s %% 的 %2$s V</string>
+    <string name="explain_electrical_common_and_substitution">%1$s %2$s %3$s</string>
+    <string name="explain_electrical_parallel_check_branches_formula">Σ I %1$s = I %2$s</string>
+    <string name="explain_electrical_error_third_band_multiplier">第三条色环是倍率环。</string>
+    <string name="explain_electrical_colour_write_step_digits_formula">数字 = R 的前两位数字</string>
+    <string name="explain_electrical_colour_write_step_digits_result">= %1$s – %2$s</string>
+    <!-- 补充：结果行、时间常数与网络检查 -->
+    <string name="explain_electrical_colour_row_range_value">%1$s Ω 至 %2$s Ω</string>
+    <string name="explain_electrical_timeconstant_row_final_63" formatted="false">最终值的 63 %</string>
+    <string name="explain_electrical_timeconstant_row_final_99" formatted="false">最终值的 99 %</string>
+    <plurals name="explain_electrical_network_check_parts_count">
+        <item quantity="other">网络中有 %1$d 个电阻</item>
+    </plurals>
+</resources>

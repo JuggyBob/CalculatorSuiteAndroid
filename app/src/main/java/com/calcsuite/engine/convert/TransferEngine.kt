@@ -2,8 +2,9 @@ package com.calcsuite.engine.convert
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigDecimal
 
 /**
@@ -105,29 +106,69 @@ object TransferEngine {
 
     /** Converts a rate between two rate units. */
     fun convert(value: BigDecimal, fromId: String, toId: String): CalcResult<BigDecimal> {
-        val from = unit(fromId) ?: return err(ErrorKind.InvalidInput, "Unknown source unit")
-        val to = unit(toId) ?: return err(ErrorKind.InvalidInput, "Unknown target unit")
-        if (value.signum() < 0) return err(ErrorKind.Domain, "Transfer rate must not be negative")
+        val from = unit(fromId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown source unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_SOURCE,
+            )
+        val to = unit(toId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown target unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
+            )
+        if (value.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Transfer rate must not be negative",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_RATE_NEGATIVE,
+            )
+        }
         val bits = value.multiply(from.bitsPerSecond, UnitFamily.CTX)
         return ok(bits.divide(to.bitsPerSecond, UnitFamily.CTX))
     }
 
     /** Bytes represented by [size] in a file-size unit. */
     fun sizeInBytes(size: BigDecimal, sizeUnitId: String, binaryFileSize: Boolean = true): CalcResult<BigDecimal> {
-        if (size.signum() < 0) return err(ErrorKind.Domain, "File size must not be negative")
+        if (size.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "File size must not be negative",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_FILE_SIZE_NEGATIVE,
+            )
+        }
         val unitSize = byteUnitSize(sizeUnitId, binaryFileSize)
-            ?: return err(ErrorKind.InvalidInput, "Unknown file size unit")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown file size unit",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_UNKNOWN_FILE_SIZE_UNIT,
+            )
         return ok(size.multiply(unitSize, UnitFamily.CTX))
     }
 
     /** Seconds to move [sizeBytes] over a link of [rateBitsPerSecond]. */
     fun transferTime(sizeBytes: BigDecimal, rateBitsPerSecond: BigDecimal): CalcResult<BigDecimal> {
-        if (sizeBytes.signum() < 0) return err(ErrorKind.Domain, "File size must not be negative")
+        if (sizeBytes.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "File size must not be negative",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_FILE_SIZE_NEGATIVE,
+            )
+        }
         if (rateBitsPerSecond.signum() == 0) {
-            return err(ErrorKind.DivisionByZero, "Transfer rate must be greater than zero")
+            return errLocalized(
+                ErrorKind.DivisionByZero,
+                "Transfer rate must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_RATE_NOT_POSITIVE,
+            )
         }
         if (rateBitsPerSecond.signum() < 0) {
-            return err(ErrorKind.Domain, "Transfer rate must be greater than zero")
+            return errLocalized(
+                ErrorKind.Domain,
+                "Transfer rate must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_RATE_NOT_POSITIVE,
+            )
         }
         val bits = sizeBytes.multiply(bd("8"), UnitFamily.CTX)
         return ok(bits.divide(rateBitsPerSecond, UnitFamily.CTX))
@@ -146,20 +187,40 @@ object TransferEngine {
     ): CalcResult<BigDecimal> {
         val sizeBytes = when (val sizeResult = sizeInBytes(size, sizeUnitId, binaryFileSize)) {
             is CalcResult.Ok -> sizeResult.value
-            is CalcResult.Err -> return err(sizeResult.error.kind, sizeResult.error.message)
+            // Forward the original Err so its localization carrier survives.
+            is CalcResult.Err -> return sizeResult
         }
-        val rateUnit = unit(rateUnitId) ?: return err(ErrorKind.InvalidInput, "Unknown rate unit")
+        val rateUnit = unit(rateUnitId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown rate unit",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_UNKNOWN_RATE_UNIT,
+            )
         return transferTime(sizeBytes, rate.multiply(rateUnit.bitsPerSecond, UnitFamily.CTX))
     }
 
     /** Bits per second needed to move [sizeBytes] in [durationSeconds]. */
     fun requiredRate(sizeBytes: BigDecimal, durationSeconds: BigDecimal): CalcResult<BigDecimal> {
-        if (sizeBytes.signum() < 0) return err(ErrorKind.Domain, "File size must not be negative")
+        if (sizeBytes.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "File size must not be negative",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_FILE_SIZE_NEGATIVE,
+            )
+        }
         if (durationSeconds.signum() == 0) {
-            return err(ErrorKind.DivisionByZero, "Duration must be greater than zero")
+            return errLocalized(
+                ErrorKind.DivisionByZero,
+                "Duration must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_DURATION_NOT_POSITIVE,
+            )
         }
         if (durationSeconds.signum() < 0) {
-            return err(ErrorKind.Domain, "Duration must be greater than zero")
+            return errLocalized(
+                ErrorKind.Domain,
+                "Duration must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_DURATION_NOT_POSITIVE,
+            )
         }
         return ok(sizeBytes.multiply(bd("8"), UnitFamily.CTX).divide(durationSeconds, UnitFamily.CTX))
     }
@@ -173,16 +234,27 @@ object TransferEngine {
     ): CalcResult<BigDecimal> {
         return when (val sizeResult = sizeInBytes(size, sizeUnitId, binaryFileSize)) {
             is CalcResult.Ok -> requiredRate(sizeResult.value, durationSeconds)
-            is CalcResult.Err -> err(sizeResult.error.kind, sizeResult.error.message)
+            // Forward the original Err so its localization carrier survives.
+            is CalcResult.Err -> sizeResult
         }
     }
 
     /** Bytes transferred at [rateBitsPerSecond] for [durationSeconds]. */
     fun sizeFor(rateBitsPerSecond: BigDecimal, durationSeconds: BigDecimal): CalcResult<BigDecimal> {
         if (rateBitsPerSecond.signum() < 0) {
-            return err(ErrorKind.Domain, "Transfer rate must not be negative")
+            return errLocalized(
+                ErrorKind.Domain,
+                "Transfer rate must not be negative",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_RATE_NEGATIVE,
+            )
         }
-        if (durationSeconds.signum() < 0) return err(ErrorKind.Domain, "Duration must not be negative")
+        if (durationSeconds.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Duration must not be negative",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_DURATION_NEGATIVE,
+            )
+        }
         return ok(
             rateBitsPerSecond.multiply(durationSeconds, UnitFamily.CTX)
                 .divide(bd("8"), UnitFamily.CTX),
@@ -200,13 +272,23 @@ object TransferEngine {
         displayUnitId: String,
         binaryFileSize: Boolean = true,
     ): CalcResult<BigDecimal> {
-        val rateUnit = unit(rateUnitId) ?: return err(ErrorKind.InvalidInput, "Unknown rate unit")
+        val rateUnit = unit(rateUnitId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown rate unit",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_UNKNOWN_RATE_UNIT,
+            )
         val bytes = when (val bytesResult = sizeFor(rate.multiply(rateUnit.bitsPerSecond, UnitFamily.CTX), durationSeconds)) {
             is CalcResult.Ok -> bytesResult.value
-            is CalcResult.Err -> return err(bytesResult.error.kind, bytesResult.error.message)
+            // Forward the original Err so its localization carrier survives.
+            is CalcResult.Err -> return bytesResult
         }
         val displaySize = byteUnitSize(displayUnitId, binaryFileSize)
-            ?: return err(ErrorKind.InvalidInput, "Unknown file size unit")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown file size unit",
+                EngineErrorKeysConvert.CONVERT_TRANSFER_UNKNOWN_FILE_SIZE_UNIT,
+            )
         return ok(bytes.divide(displaySize, UnitFamily.CTX))
     }
 }

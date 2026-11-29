@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    日時（日付と時刻）の解説カード用日本語テキスト。キーは英語版と同じです。
+    言語に依存しない日付表記は位置指定の引数（%1$s）で渡されるため、そのまま使用しています。
+-->
+<resources>
+    <string name="explain_datetime_age_explanation">年と月は暦計算を用います（1 か月は固定の日数ではありません）。合計は生年月日から基準日までの正確な経過数です。その日は、その日の時間が経過するまで完了したとは数えられません。</string>
+    <string name="explain_datetime_datemath_explanation">月と年は暦計算を用いるため、1 月 31 日 + 1 か月は閏年では 2 月 29 日、それ以外では 2 月 28 日になります（日はその月の末日に丸められます）。その後、週、日、時刻が正確に加算されます。開始時刻が指定された場合、一定時間の結果は時間軸上に正確な秒数を加えたものです。両者が異なるのは、区間内に夏時間の切り替えがあるときだけです。</string>
+    <string name="explain_datetime_interval_explanation">2 つの行は異なる問いに答えます。暦の間隔は人々が日付を数える方法に沿ったもので（%1$s は 2 か月）、経過時間の合計は 2 つの時点の間の正確な時間を数えます。営業日は開始日（含む）から終了日（含まない）までの月曜日から金曜日を数えます。祝日カレンダーはないため、祝日は差し引かれません。</string>
+
+    <!-- エンジン生成のテキスト（Compose 層で解決し、項目ごとに英語フォールバックを保持） -->
+    <string name="explain_datetime_age_note_calendar" formatted="false">年、月、日は暦の期間（完了した単位）であり、固定の長さの月を合計したものではありません。</string>
+    <string name="explain_datetime_age_note_totals" formatted="false">合計の日数・週数・月数は正確な経過数です。暦の 1 か月は 28 日から 31 日まで変わります。</string>
+    <string name="explain_datetime_age_note_leap_day" formatted="false">2 月 29 日生まれの場合、平年は翌年の誕生日を 3 月 1 日として数えます（このエンジンの規定どおりの扱いです）。</string>
+    <string name="explain_datetime_age_note_next_year">次の誕生日は %1$s です。</string>
+    <string name="explain_datetime_datemath_clamp_note" formatted="false">年・月の計算では、対象の月に存在しない日付になるため、結果はその月の末日に丸められます。</string>
+    <string name="explain_datetime_datemath_note_calendar" formatted="false">暦モードでは現地の時刻を保持します。日を加えると同じ時刻になるため、夏時間の切り替えをまたぐ 1 暦日は 23 時間または 25 時間になることがあります。</string>
+    <string name="explain_datetime_datemath_note_fixed" formatted="false">一定時間モードでは時間軸上に正確な秒数を加えます（1 週間は 7 × 24 h、1 日は 24 h）。区間内に夏時間の切り替えがなければ、2 つのモードの結果は同じです。</string>
+    <string name="explain_datetime_datemath_note_no_fixed" formatted="false">暦の月には固定の長さがないため、年・月の移動には一定時間モードは定義されません。暦モードのみが適用されます。</string>
+    <string name="explain_datetime_datemath_note_dst">%1$s では、暦の結果は実際の時間の %2$s ですが、一定時間の結果は開始時点から %3$s 後です（区間内に夏時間の切り替えがあります）。</string>
+    <string name="explain_datetime_datemath_note_coincide">%1$s では、暦の結果と一定時間の結果は一致します（区間内に夏時間の切り替えはありません）。</string>
+    <string name="explain_datetime_datemath_note_zero" formatted="false">移動量がゼロのため、結果は開始時点と同じです。</string>
+    <string name="explain_datetime_interval_note_calendar" formatted="false">暦の間隔（年/月/日）は暦の単位を整数で数えます。経過した日・時間・分・秒の合計は 2 つの時点の間の正確な時間を数えます。</string>
+    <string name="explain_datetime_interval_note_weeks" formatted="false">週と日は、経過日数の合計を分けたものです（週 = 日 / 7、残り = 日 % 7）。</string>
+    <string name="explain_datetime_interval_note_business" formatted="false">営業日は開始日（含む）から終了日（含まない）までの月曜日から金曜日を数えます。祝日カレンダーはなく、祝日は差し引かれません。</string>
+    <string name="explain_datetime_interval_note_same" formatted="false">2 つの時点は同一のため、すべての差はゼロです。</string>
+    <string name="explain_datetime_interval_note_times" formatted="false">時刻が両方とも午前 0 時ではないため、暦の間隔と経過日数の合計は異なります。</string>
+    <string name="explain_datetime_interval_note_months" formatted="false">月は暦の月（28–31 日）のため、暦の間隔の年・月部分は、固定の長さの月の整数個にはなりません。</string>
+
+    <!-- デバイス固有 C：数式カードの本文（表記はそのまま保持） -->
+    <string name="explain_datetime_age_formula">正確な年齢 = 2 つの日付の間の完了した年・月・日\n合計 = 正確な経過日数 / 週数 / 月数</string>
+    <string name="explain_datetime_interval_formula">暦の間隔 = 2 つの日付の間の年 / 月 / 日の整数\n総経過時間 = 正確な日数 / 時間数 / 分数 / 秒数</string>
+    <string name="explain_datetime_datemath_formula">暦：最初に年/月を加え、次に週/日/時刻を加える\n日/月の丸め：min(日, 対象月の末日)</string>
+</resources>

@@ -2,13 +2,19 @@ package com.calcsuite.ui.update
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,7 +23,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
@@ -25,10 +35,12 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.ui.components.ActionButton
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SettingRow
+import com.calcsuite.ui.screens.SettingsToggleRow
 import com.calcsuite.updater.NoteBlock
 import com.calcsuite.updater.NoteSpan
 import com.calcsuite.updater.ReleaseInfo
@@ -51,17 +63,37 @@ fun UpdateCard(
     onInstall: () -> Unit,
     onOpenReleasePage: (String) -> Unit,
     modifier: Modifier = Modifier,
+    checkOnStart: Boolean? = null,
+    onSetCheckOnStart: (Boolean) -> Unit = {},
 ) {
-    SectionCard(modifier = modifier, title = "Updates") {
+    SectionCard(modifier = modifier, title = stringResource(R.string.update_card_title)) {
+        if (checkOnStart != null) {
+            SettingsToggleRow(
+                icon = Icons.Filled.SystemUpdateAlt,
+                label = stringResource(R.string.update_check_on_start),
+                description = stringResource(R.string.update_check_on_start_description),
+                checked = checkOnStart,
+                onCheckedChange = onSetCheckOnStart,
+                modifier = Modifier.testTag("settings_check_on_start_toggle"),
+            )
+        }
         SettingRow(
-            label = "Check for updates",
+            label = stringResource(R.string.update_check_for_updates),
             description = statusLine(state, installedVersion),
         ) {
             TextButton(
                 onClick = onCheck,
                 enabled = state !is UpdateUiState.Checking && state !is UpdateUiState.Downloading,
             ) {
-                Text(if (state is UpdateUiState.Checking) "Checking…" else "Check")
+                Text(
+                    stringResource(
+                        if (state is UpdateUiState.Checking) {
+                            R.string.update_checking
+                        } else {
+                            R.string.update_check
+                        },
+                    ),
+                )
             }
         }
 
@@ -78,54 +110,64 @@ fun UpdateCard(
                 }
                 Text(
                     if (total > 0) {
-                        "Downloading ${megabytes(state.written)} of ${megabytes(total)}"
+                        stringResource(
+                            R.string.update_download_progress,
+                            megabytes(state.written),
+                            megabytes(total),
+                        )
                     } else {
-                        "Downloading ${megabytes(state.written)}"
+                        stringResource(
+                            R.string.update_download_progress_unknown_total,
+                            megabytes(state.written),
+                        )
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                ActionButton("Cancel the download", onClick = onCancel)
+                ActionButton(stringResource(R.string.update_cancel_download), onClick = onCancel)
             }
 
             is UpdateUiState.Available -> {
                 ActionButton(
-                    "Download the update",
+                    stringResource(R.string.update_download_update),
                     onClick = onDownload,
                     emphasised = true,
                 )
                 if (state.release.htmlUrl.isNotEmpty()) {
                     ActionButton(
-                        "Open the release page",
+                        stringResource(R.string.update_open_release_page),
                         onClick = { onOpenReleasePage(state.release.htmlUrl) },
                     )
                 }
             }
 
             is UpdateUiState.Ready -> {
-                ActionButton("Install the update", onClick = onInstall, emphasised = true)
-                InfoNote(
-                    "Android will ask you to confirm the installation. The app cannot install " +
-                        "anything by itself.",
+                ActionButton(
+                    stringResource(R.string.update_install_update),
+                    onClick = onInstall,
+                    emphasised = true,
                 )
+                InfoNote(stringResource(R.string.update_install_permission_note))
             }
 
             is UpdateUiState.NoPackage -> {
                 InfoNote(
-                    "The release was published, but it has no package that can be installed " +
-                        "without guessing which one is meant. The release page has the files.",
+                    stringResource(R.string.update_no_package_note),
                     tint = MaterialTheme.colorScheme.tertiary,
                 )
                 if (state.release.htmlUrl.isNotEmpty()) {
                     ActionButton(
-                        "Open the release page",
+                        stringResource(R.string.update_open_release_page),
                         onClick = { onOpenReleasePage(state.release.htmlUrl) },
                     )
                 }
             }
 
             is UpdateUiState.Failed -> {
-                InfoNote(state.message, tint = MaterialTheme.colorScheme.error)
+                InfoNote(
+                    localizedUpdateMessage(state.message),
+                    tint = MaterialTheme.colorScheme.error,
+                )
             }
 
             else -> Unit
@@ -140,6 +182,7 @@ fun UpdateCard(
  * release really says. When there is no connection the notes of the last
  * release that was read are shown instead, and the screen says so.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AboutDialog(
     installedVersion: String,
@@ -154,11 +197,11 @@ fun AboutDialog(
     onDismiss: () -> Unit,
     onNeverShowAgain: (() -> Unit)? = null,
     /** The primary action when a newer release can be downloaded. */
-    downloadLabel: String = "Download",
+    downloadLabel: String? = null,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("About Calc Suite") },
+        title = { Text(stringResource(R.string.update_about_title)) },
         text = {
             Column(
                 modifier = Modifier
@@ -167,7 +210,7 @@ fun AboutDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    "Installed version: $installedVersion",
+                    stringResource(R.string.update_installed_version, installedVersion),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 val latest = release?.version?.text
@@ -175,52 +218,59 @@ fun AboutDialog(
                     val published = formatPublishedAt(release.publishedAt)
                     Text(
                         if (published != null) {
-                            "Latest release: $latest · published $published"
+                            stringResource(R.string.update_latest_release, latest, published)
                         } else {
-                            "Latest release: $latest"
+                            stringResource(R.string.update_latest_release_no_date, latest)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else {
                     Text(
-                        "The latest release could not be read.",
+                        stringResource(R.string.update_latest_release_unreadable),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 if (fromCache) {
                     InfoNote(
-                        "These are the notes of the last release that was read on this device.",
+                        stringResource(R.string.update_cached_notes_note),
                     )
                 }
                 when (state) {
                     is UpdateUiState.UpToDate -> Text(
-                        "You have the newest version.",
+                        stringResource(R.string.update_up_to_date),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    is UpdateUiState.Available -> Text(
-                        "Version ${state.release.version?.text ?: ""} is available to download.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                    is UpdateUiState.Available -> {
+                        val version = state.release.version?.text
+                        Text(
+                            if (version != null) {
+                                stringResource(R.string.update_available, version)
+                            } else {
+                                stringResource(R.string.update_available_unknown)
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                     is UpdateUiState.Downloading -> Text(
-                        "Downloading the update…",
+                        stringResource(R.string.update_downloading),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     is UpdateUiState.Ready -> Text(
-                        "The update is ready to install.",
+                        stringResource(R.string.update_ready_to_install),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
                     is UpdateUiState.NoPackage -> Text(
-                        "The newest release has no package that can be installed from here.",
+                        stringResource(R.string.update_no_package_about),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.tertiary,
                     )
                     is UpdateUiState.Failed -> Text(
-                        state.message,
+                        localizedUpdateMessage(state.message),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                     )
@@ -229,14 +279,14 @@ fun AboutDialog(
 
                 if (release != null && release.body.isNotBlank()) {
                     Text(
-                        "What's new",
+                        stringResource(R.string.update_whats_new),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     ReleaseNoteBlocks(release.body)
                 } else if (release != null) {
                     Text(
-                        "This release has no notes.",
+                        stringResource(R.string.update_no_notes),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -249,34 +299,165 @@ fun AboutDialog(
                         onClick = { onOpenReleasePage(release.htmlUrl) },
                         modifier = Modifier.align(Alignment.End),
                     ) {
-                        Text("Release page", maxLines = 1, softWrap = false)
+                        Text(
+                            stringResource(R.string.update_release_page),
+                            // Let long localized labels wrap; ellipsis is a last
+                            // resort rather than a hard clip.
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
         },
         confirmButton = {
             when (state) {
-                is UpdateUiState.Available -> ActionButton(downloadLabel, onClick = onDownload)
-                is UpdateUiState.Downloading -> ActionButton("Cancel", onClick = onCancel)
-                is UpdateUiState.Ready -> ActionButton("Install", onClick = onInstall)
+                is UpdateUiState.Available -> ActionButton(
+                    downloadLabel ?: stringResource(R.string.update_download),
+                    onClick = onDownload,
+                )
+                is UpdateUiState.Downloading -> ActionButton(
+                    stringResource(R.string.update_cancel),
+                    onClick = onCancel,
+                )
+                is UpdateUiState.Ready -> ActionButton(
+                    stringResource(R.string.update_install),
+                    onClick = onInstall,
+                )
                 is UpdateUiState.UpToDate -> Unit
-                else -> ActionButton("Check for updates", onClick = onCheck)
+                else -> ActionButton(
+                    stringResource(R.string.update_check_for_updates),
+                    onClick = onCheck,
+                )
             }
         },
         dismissButton = {
-            // One row, two short actions only. Material measures this slot as a
-            // single button-height row; a second line here is what got clipped
-            // at the bottom of the dialog on narrow phones.
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            // RU "Больше не показывать" and DE "Nicht mehr anzeigen" are much
+            // wider than the English "Never show again". A FlowRow lets the two
+            // actions wrap onto a second line instead of being clipped; each
+            // label may wrap to two lines with an ellipsis as a final fallback.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (onNeverShowAgain != null) {
                     TextButton(onClick = onNeverShowAgain) {
-                        Text("Never show again", maxLines = 1, softWrap = false)
+                        Text(
+                            stringResource(R.string.update_never_show_again),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("Close", maxLines = 1, softWrap = false)
+                    Text(
+                        stringResource(R.string.update_close),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
+        },
+    )
+}
+
+/**
+ * The release-details prompt shown by the opt-in startup check.
+ *
+ * Notes use the same safe Markdown subset as the About dialog. The checkbox is
+ * only a choice: the caller persists it when Cancel is pressed, never when the
+ * dialog is dismissed with Back or an outside tap.
+ */
+@Composable
+fun StartupUpdateDialog(
+    release: ReleaseInfo,
+    dontShowChecked: Boolean,
+    onDontShowCheckedChange: (Boolean) -> Unit,
+    onUpdate: () -> Unit,
+    onCancel: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.testTag("update_startup_dialog"),
+        title = { Text(stringResource(R.string.update_startup_title)) },
+        text = {
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 420.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                val version = release.version?.text
+                    ?: release.tagName.trim().takeIf { it.isNotEmpty() }
+                val published = formatPublishedAt(release.publishedAt)
+                Text(
+                    when {
+                        version == null -> stringResource(R.string.update_latest_release_unreadable)
+                        published != null -> stringResource(
+                            R.string.update_latest_release,
+                            version,
+                            published,
+                        )
+                        else -> stringResource(R.string.update_latest_release_no_date, version)
+                    },
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+
+                if (release.body.isNotBlank()) {
+                    Text(
+                        stringResource(R.string.update_whats_new),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    ReleaseNoteBlocks(
+                        body = release.body,
+                        modifier = Modifier.testTag("update_startup_notes"),
+                    )
+                } else {
+                    Text(
+                        stringResource(R.string.update_no_notes),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .toggleable(
+                            value = dontShowChecked,
+                            role = Role.Checkbox,
+                            onValueChange = onDontShowCheckedChange,
+                        ),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(
+                        checked = dontShowChecked,
+                        onCheckedChange = null,
+                        modifier = Modifier.testTag("update_startup_dont_show_again"),
+                    )
+                    Text(
+                        stringResource(R.string.update_startup_dont_show_again),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            ActionButton(
+                stringResource(R.string.update_startup_update),
+                onClick = onUpdate,
+                emphasised = true,
+                modifier = Modifier.testTag("update_startup_update_button"),
+            )
+        },
+        dismissButton = {
+            ActionButton(
+                stringResource(R.string.update_cancel),
+                onClick = onCancel,
+                plain = true,
+                modifier = Modifier.testTag("update_startup_cancel_button"),
+            )
         },
     )
 }
@@ -288,9 +469,9 @@ fun AboutDialog(
  * everything is drawn as ordinary text: nothing in the notes can run.
  */
 @Composable
-private fun ReleaseNoteBlocks(body: String) {
+internal fun ReleaseNoteBlocks(body: String, modifier: Modifier = Modifier) {
     val blocks = remember(body) { ReleaseNotes.parse(body) }
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         for (block in blocks) {
             when (block) {
                 is NoteBlock.Heading -> Text(
@@ -341,21 +522,31 @@ private fun List<NoteSpan>.toAnnotated(): AnnotatedString = buildAnnotatedString
 }
 
 /** The one line that says what the updater is doing. */
+@Composable
 private fun statusLine(state: UpdateUiState, installedVersion: String): String = when (state) {
-    is UpdateUiState.Idle -> "See whether a newer version has been published on GitHub."
-    is UpdateUiState.Checking -> "Looking for a newer release…"
-    is UpdateUiState.UpToDate -> "You have the newest version ($installedVersion)."
+    is UpdateUiState.Idle -> stringResource(R.string.update_status_idle)
+    is UpdateUiState.Checking -> stringResource(R.string.update_status_checking)
+    is UpdateUiState.UpToDate ->
+        stringResource(R.string.update_status_up_to_date, installedVersion)
     is UpdateUiState.Available -> {
-        val version = state.release.version?.text ?: "A newer version"
-        "Version $version is available."
+        val version = state.release.version?.text
+        if (version != null) {
+            stringResource(R.string.update_status_available, version)
+        } else {
+            stringResource(R.string.update_status_available_unknown)
+        }
     }
-    is UpdateUiState.Downloading -> "Downloading the update…"
-    is UpdateUiState.Ready -> "The update is ready to install."
+    is UpdateUiState.Downloading -> stringResource(R.string.update_downloading)
+    is UpdateUiState.Ready -> stringResource(R.string.update_ready_to_install)
     is UpdateUiState.NoPackage -> {
-        val version = state.release.version?.text ?: "A newer version"
-        "Version $version is published, but it has no package that can be installed from here."
+        val version = state.release.version?.text
+        if (version != null) {
+            stringResource(R.string.update_status_no_package, version)
+        } else {
+            stringResource(R.string.update_status_no_package_unknown)
+        }
     }
-    is UpdateUiState.Failed -> state.message
+    is UpdateUiState.Failed -> localizedUpdateMessage(state.message)
 }
 
 /** A size in megabytes, for the progress of the download. */

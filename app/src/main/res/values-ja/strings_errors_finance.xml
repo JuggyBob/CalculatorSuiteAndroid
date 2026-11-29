@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    財務エンジンのエラーメッセージ（日本語）。
+    キーは英語版と同一です。%1$s などのプレースホルダーは変更しないでください。
+-->
+<resources>
+    <!-- CurrencyEngine -->
+    <string name="error_finance_currency_unknown_currency">通貨 %1$s は不明です。</string>
+    <string name="error_finance_currency_amount_negative">金額は負の値にできません。</string>
+    <string name="error_finance_currency_no_rate">%1$s の為替レートは利用できません。</string>
+    <string name="error_finance_currency_rate_not_positive">%1$s のレートは正の値ではありません。</string>
+    <string name="error_finance_currency_starting_rate_zero">開始レートがゼロです。</string>
+
+    <!-- CurrencyRepository / RateParser -->
+    <string name="error_finance_rates_provider_error">レート提供元がエラーを報告しました。</string>
+    <string name="error_finance_rates_data_missing">提供元の応答にレートデータが含まれていません。</string>
+    <string name="error_finance_rates_no_usable_rates">提供元から利用できるレートが返されませんでした。</string>
+    <string name="error_finance_rates_unreadable">為替レートデータを読み取れませんでした。</string>
+    <string name="error_finance_rates_no_rate">%1$s のレートは利用できません。</string>
+    <string name="error_finance_rates_rate_zero">%1$s のレートがゼロです。</string>
+    <string name="error_finance_rates_invalid_code">3文字の通貨コードを選択してください。</string>
+    <string name="error_finance_rates_http_error">為替レートサービスが HTTP %1$s を返しました。</string>
+    <string name="error_finance_rates_no_internet">インターネットに接続されていません。</string>
+    <string name="error_finance_rates_timeout">為替レートサービスがタイムアウトしました。</string>
+    <string name="error_finance_rates_unreachable">為替レートサービスに接続できませんでした。</string>
+
+    <!-- InterestEngine -->
+    <string name="error_finance_interest_contribution_negative">積立額は負の値にできません。</string>
+    <string name="error_finance_interest_contribution_continuous">定期的な積立には、連続複利ではなく周期的な頻度が必要です。</string>
+    <string name="error_finance_interest_result_overflow">結果が大きすぎて表現できません。</string>
+    <string name="error_finance_interest_contribution_rate_overflow">積立率を表現できません。</string>
+    <string name="error_finance_interest_effective_rate_overflow">実効レートを表現できません。</string>
+    <string name="error_finance_interest_rate_negative">レートは負の値にできません。</string>
+    <string name="error_finance_interest_principal_negative">元本は負の値にできません。</string>
+    <string name="error_finance_interest_duration_negative">期間は負の値にできません。</string>
+
+    <!-- LoanEngine -->
+    <string name="error_finance_loan_principal_positive">元本はゼロより大きくしてください。</string>
+    <string name="error_finance_loan_rate_negative">金利は負の値にできません。</string>
+    <string name="error_finance_loan_ppy_range">年間の返済回数は 1 〜 366 の範囲で指定してください。</string>
+    <string name="error_finance_loan_extra_negative">追加返済額は負の値にできません。</string>
+    <string name="error_finance_loan_oneoff_negative">単発の追加返済額は負の値にできません。</string>
+    <string name="error_finance_loan_term_or_payments">期間または返済回数を入力してください。</string>
+    <string name="error_finance_loan_term_negative">期間は負の値にできません。</string>
+    <string name="error_finance_loan_at_least_one_payment">ローンの返済は 1 回以上必要です。</string>
+    <string name="error_finance_loan_term_too_long">期間が長すぎます（最大 %1$s 回）。</string>
+    <string name="error_finance_loan_oneoff_period_range">単発の追加返済期は 1 から %1$s の間で指定してください。</string>
+    <string name="error_finance_loan_principal_min">元本は 0.01 以上にしてください。</string>
+    <string name="error_finance_loan_payment_rounds_to_zero">返済額が丸めるとゼロになります。元本を増やすか期間を短くしてください。</string>
+    <string name="error_finance_loan_payment_below_interest">毎回の返済額では利息を賄えません。金利と期間を確認してください。</string>
+    <string name="error_finance_loan_not_amortising">この返済額ではローンを完済できません。入力値を確認してください。</string>
+
+    <!-- TaxEngine -->
+    <string name="error_finance_tax_components_required">税金の項目を 1 つ以上追加してください。</string>
+    <string name="error_finance_tax_amount_negative">金額は負の値にできません。</string>
+    <string name="error_finance_tax_rate_negative">税率は負の値にできません。</string>
+
+    <!-- TipEngine -->
+    <string name="error_finance_tip_bill_negative">請求額は負の値にできません。</string>
+    <string name="error_finance_tip_tax_negative">税額は負の値にできません。</string>
+    <string name="error_finance_tip_percentage_negative">チップの割合は負の値にできません。</string>
+    <string name="error_finance_tip_at_least_one_person">1 人以上必要です。</string>
+    <string name="error_finance_tip_max_people">1 つの請求書を割り勘できるのは最大 %1$s 人です。</string>
+    <string name="error_finance_tip_total_overflow">請求額の合計が大きすぎて分割できません。</string>
+
+    <!-- UnitPriceEngine -->
+    <string name="error_finance_unit_price_quantity_positive">数量はゼロより大きくしてください。</string>
+    <string name="error_finance_unit_price_price_negative">価格は負の値にできません。</string>
+    <string name="error_finance_unit_price_discount_range">割引率は 0 から 100 の間で指定してください。</string>
+    <string name="error_finance_unit_price_products_required">比較する商品を 1 つ以上追加してください。</string>
+    <string name="error_finance_unit_price_cross_dimension">%1$s は %2$s（%3$s）で計測されるため、%4$s（%5$s）とは比較できません。</string>
+    <string name="error_finance_unit_price_rejected">%1$s: %2$s</string>
+    <string name="error_finance_unit_price_none_comparable">比較できる商品がありません。</string>
+</resources>

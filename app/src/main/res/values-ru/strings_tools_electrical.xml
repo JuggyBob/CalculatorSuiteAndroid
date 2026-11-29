@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared across electrical calculators -->
+    <string name="tools_electrical_fill_values">Введите значения, чтобы увидеть ход решения.</string>
+    <string name="tools_electrical_si_prefix">Приставка СИ</string>
+    <string name="tools_electrical_enter_valid_number">Введите корректное число</string>
+    <string name="tools_electrical_take_away_cd">Убрать %1$s</string>
+    <string name="tools_electrical_resistor_label">%1$s (Ω)</string>
+    <string name="tools_electrical_resistance_label">Сопротивление (Ω)</string>
+    <string name="tools_electrical_yes">Да</string>
+    <string name="tools_electrical_no">Нет</string>
+    <string name="tools_electrical_capacitor_title">Конденсатор</string>
+    <string name="tools_electrical_convert_title">Записать значение с другой приставкой</string>
+    <string name="tools_electrical_circuit">Схема</string>
+    <string name="tools_electrical_clear">Очистить</string>
+    <string name="tools_electrical_series_title">Резисторы последовательно</string>
+    <string name="tools_electrical_parallel_title">Резисторы параллельно</string>
+    <string name="tools_electrical_ac_title">Цепь переменного тока</string>
+    <string name="tools_electrical_inductance_label">Индуктивность (H)</string>
+    <string name="tools_electrical_capacitance_f_label">Ёмкость (F)</string>
+    <string name="tools_electrical_add_resistor">Добавить резистор</string>
+
+    <!-- Circuit builder screen -->
+    <string name="tools_electrical_tab_builder">Конструктор схем</string>
+    <string name="tools_electrical_tab_calculators">Калькуляторы</string>
+    <string name="tools_electrical_what_to_do_label">Что сделать</string>
+    <string name="tools_electrical_undo_cd">Отменить</string>
+    <string name="tools_electrical_redo_cd">Повторить</string>
+    <string name="tools_electrical_examples">Примеры</string>
+    <string name="tools_electrical_canvas_empty">Схема пуста. Выберите «Изменить схему», чтобы добавить компоненты.</string>
+    <string name="tools_electrical_circuit_incomplete">Схема ещё не готова.</string>
+    <string name="tools_electrical_circuit_invalid">Схему нельзя рассчитать в текущем виде.</string>
+    <string name="tools_electrical_circuit_caption">Расчёт по собственным уравнениям схемы</string>
+    <string name="tools_electrical_calculate_circuit">Рассчитать схему</string>
+    <string name="tools_electrical_stale_notice">Схема изменилась с момента последнего расчёта. Рассчитайте её снова, чтобы увидеть новые значения.</string>
+    <string name="tools_electrical_parts_title">Компоненты</string>
+    <string name="tools_electrical_palette_instructions">Выберите компонент и коснитесь поля, чтобы разместить его. Коснитесь контакта, чтобы начать провод, и коснитесь контакта, к которому его подключить.</string>
+    <string name="tools_electrical_every_part_title">Все компоненты</string>
+    <string name="tools_electrical_hide_values">Скрыть значения</string>
+    <string name="tools_electrical_show_values">Показать значения</string>
+    <string name="tools_electrical_press_calculate">Нажмите «Рассчитать схему», чтобы увидеть результат.</string>
+    <string name="tools_electrical_examples_title">Примеры схем</string>
+    <string name="tools_electrical_close">Закрыть</string>
+    <string name="tools_electrical_clear_dialog_title">Очистить схему?</string>
+    <string name="tools_electrical_clear_dialog_text">Все элементы на поле будут удалены. Это можно отменить.</string>
+    <string name="tools_electrical_keep_it">Оставить</string>
+
+    <!-- Calculators picker -->
+    <string name="tools_electrical_calculation_label">Расчёт</string>
+    <string name="tools_electrical_calc_ohms">Закон Ома и мощность</string>
+    <string name="tools_electrical_calc_mixed">Последовательный и параллельный участки</string>
+    <string name="tools_electrical_voltage_divider_option">Делитель напряжения</string>
+    <string name="tools_electrical_current_divider_option">Делитель тока</string>
+    <string name="tools_electrical_colour_option">Цветовой код резистора</string>
+    <string name="tools_electrical_calc_timeconstant_option">Время установления переходного процесса</string>
+    <string name="tools_electrical_group_basics">Основы</string>
+    <string name="tools_electrical_group_around">В схеме</string>
+
+    <!-- Ohm's law panel -->
+    <string name="tools_electrical_ohms_error_same">Выберите две разные величины</string>
+    <string name="tools_electrical_ohms_error_first">Первое значение не является корректным числом</string>
+    <string name="tools_electrical_ohms_error_second">Второе значение не является корректным числом</string>
+    <string name="tools_electrical_ohms_known_title">Известные величины (ровно две)</string>
+    <string name="tools_electrical_ohms_first_known">Первая известная величина</string>
+    <string name="tools_electrical_ohms_second_known">Вторая известная величина</string>
+    <string name="tools_electrical_ohms_derived_label">Вычисленные значения</string>
+    <string name="tools_electrical_ohms_record_label">Закон Ома: %1$s %2$s %3$s, %4$s %5$s %6$s</string>
+    <string name="tools_electrical_ohms_row_voltage">Напряжение V</string>
+    <string name="tools_electrical_ohms_row_current">Ток I</string>
+    <string name="tools_electrical_ohms_row_resistance">Сопротивление R</string>
+    <string name="tools_electrical_ohms_row_power">Мощность P</string>
+    <string name="tools_electrical_ohms_assumptions_title">Допущения</string>
+    <string name="tools_electrical_ohms_var_voltage">напряжение в вольтах</string>
+    <string name="tools_electrical_ohms_var_current">ток в амперах</string>
+    <string name="tools_electrical_ohms_var_resistance">сопротивление в омах</string>
+    <string name="tools_electrical_ohms_var_power">мощность в ваттах</string>
+    <string name="tools_electrical_ohms_enter_two">Введите две известные величины (например, 12 V и 6 Ω), чтобы увидеть решение.</string>
+    <string name="tools_electrical_ohms_value_label">Значение (%1$s)</string>
+
+    <!-- Divider panels -->
+    <string name="tools_electrical_values_title">Значения</string>
+    <string name="tools_electrical_check_title">Проверьте ответ</string>
+    <string name="tools_electrical_voltage_divider_title">Делитель напряжения</string>
+    <string name="tools_electrical_divider_input_voltage">Входное напряжение (V)</string>
+    <string name="tools_electrical_divider_top_resistor">Резистор выше точки выхода (Ω)</string>
+    <string name="tools_electrical_divider_bottom_resistor">Резистор ниже точки выхода (Ω)</string>
+    <string name="tools_electrical_current_divider_title">Делитель тока</string>
+    <string name="tools_electrical_current_divider_total">Общий ток (A)</string>
+    <string name="tools_electrical_current_divider_first">Сопротивление первой ветви (Ω)</string>
+    <string name="tools_electrical_current_divider_second">Сопротивление второй ветви (Ω)</string>
+
+    <!-- Resistor network panels -->
+    <string name="tools_electrical_source_voltage_label">Напряжение источника (V)</string>
+    <string name="tools_electrical_mixed_network_title">Смешанное соединение</string>
+    <string name="tools_electrical_mixed_network_note">Добавьте резисторы и укажите, как они соединены. Группа может содержать другие группы.</string>
+    <string name="tools_electrical_add_series_group">Добавить последовательную группу</string>
+    <string name="tools_electrical_add_parallel_group">Добавить параллельную группу</string>
+    <string name="tools_electrical_group_in_series">последовательно</string>
+    <string name="tools_electrical_group_series">Последовательное</string>
+    <string name="tools_electrical_group_in_parallel">параллельно</string>
+    <string name="tools_electrical_group_parallel">Параллельное</string>
+    <string name="tools_electrical_group_header">%1$s: группа %2$s</string>
+
+    <!-- Unit conversion and colour code -->
+    <string name="tools_electrical_convert_value_label">Значение</string>
+    <string name="tools_electrical_convert_quantity_label">Величина</string>
+    <string name="tools_electrical_group_electrical">Электричество</string>
+    <string name="tools_electrical_convert_from_prefix_label">Приставка в исходной записи</string>
+    <string name="tools_electrical_convert_to_prefix_label">Приставка для записи</string>
+    <string name="tools_electrical_group_prefixes">Приставки</string>
+    <string name="tools_electrical_convert_enter_value">Введите значение, чтобы увидеть его с другой приставкой.</string>
+    <string name="tools_electrical_colour_read_title">Определить резистор по цветам</string>
+    <string name="tools_electrical_colour_first_band">Первая полоса</string>
+    <string name="tools_electrical_colour_second_band">Вторая полоса</string>
+    <string name="tools_electrical_colour_multiplier_band">Полоса множителя</string>
+    <string name="tools_electrical_colour_tolerance_band">Полоса допуска</string>
+    <string name="tools_electrical_group_digits">Цифры</string>
+    <string name="tools_electrical_group_multipliers">Множители</string>
+    <string name="tools_electrical_group_tolerance">Допуск</string>
+    <string name="tools_electrical_colour_choose_bands">Выберите полосы в том порядке, в котором они нанесены.</string>
+    <string name="tools_electrical_colour_write_title">Записать резистор цветами</string>
+    <string name="tools_electrical_colour_enter_resistance">Введите сопротивление, чтобы увидеть полосы.</string>
+
+    <!-- Capacitor, time constant and AC panels -->
+    <string name="tools_electrical_capacitance_label">Ёмкость</string>
+    <string name="tools_electrical_capacitor_voltage_label">Напряжение на нём (V)</string>
+    <string name="tools_electrical_capacitor_charging_label">Заряд через сопротивление</string>
+    <string name="tools_electrical_capacitor_series_resistance">Последовательное сопротивление (Ω)</string>
+    <string name="tools_electrical_timeconstant_title">Время установления в цепи</string>
+    <string name="tools_electrical_timeconstant_kind_label">Тип цепи</string>
+    <string name="tools_electrical_ac_frequency_label">Частота (Hz)</string>
+    <string name="tools_electrical_ac_voltage_label">Среднеквадратичное напряжение (V)</string>
+    <string name="tools_electrical_ac_with_inductor">С индуктивностью</string>
+    <string name="tools_electrical_ac_with_capacitor">С конденсатором</string>
+
+    <!-- Component editor sheet -->
+    <string name="tools_electrical_error_resistance_positive">Сопротивление резистора должно быть больше нуля</string>
+    <string name="tools_electrical_name_label">Название</string>
+    <string name="tools_electrical_switch_label">Выключатель</string>
+    <string name="tools_electrical_switch_closed">Замкнут</string>
+    <string name="tools_electrical_switch_open">Разомкнут</string>
+    <string name="tools_electrical_value_label">Значение (%1$s)</string>
+    <string name="tools_electrical_power_rating_label">Номинальная мощность (W)</string>
+    <string name="tools_electrical_now_values">Сейчас: %1$s V, %2$s A, %3$s W</string>
+    <string name="tools_electrical_apply">Применить</string>
+    <string name="tools_electrical_turn">Повернуть</string>
+    <string name="tools_electrical_delete">Удалить</string>
+    <string name="tools_electrical_cancel">Отмена</string>
+    <!-- Устройство A/D: нелокализованная ошибка движка и токены полос резистора -->
+    <string name="tools_electrical_error_third_band_multiplier">Третья полоса — множитель.</string>
+    <string name="tools_electrical_band_black">Чёрный</string>
+    <string name="tools_electrical_band_brown">Коричневый</string>
+    <string name="tools_electrical_band_red">Красный</string>
+    <string name="tools_electrical_band_orange">Оранжевый</string>
+    <string name="tools_electrical_band_yellow">Жёлтый</string>
+    <string name="tools_electrical_band_green">Зелёный</string>
+    <string name="tools_electrical_band_blue">Синий</string>
+    <string name="tools_electrical_band_violet">Фиолетовый</string>
+    <string name="tools_electrical_band_grey">Серый</string>
+    <string name="tools_electrical_band_white">Белый</string>
+    <string name="tools_electrical_band_silver">Серебряный</string>
+    <string name="tools_electrical_band_gold">Золотой</string>
+    <string name="tools_electrical_token_branch">ветвь</string>
+    <string name="tools_electrical_token_total">общая</string>
+    <!-- Подписи четырёх величин закона Ома и названия компонентов по умолчанию -->
+    <string name="tools_electrical_ohms_quantity_voltage">Напряжение</string>
+    <string name="tools_electrical_ohms_quantity_current">Ток</string>
+    <string name="tools_electrical_ohms_quantity_resistance">Сопротивление</string>
+    <string name="tools_electrical_ohms_quantity_power">Мощность</string>
+    <string name="tools_electrical_part_resistor">Резистор</string>
+    <string name="tools_electrical_part_voltage_source">Источник напряжения</string>
+    <string name="tools_electrical_part_current_source">Источник тока</string>
+    <string name="tools_electrical_part_switch">Выключатель</string>
+    <string name="tools_electrical_part_ground">Земля</string>
+    <string name="tools_electrical_part_any">элемент</string>
+
+    <!-- Строки редактора схемы (фаза 4) -->
+    <string name="tools_electrical_edit_circuit">Изменить схему</string>
+    <string name="tools_electrical_circuit_preview_cd">Предпросмотр схемы только для чтения</string>
+    <string name="tools_electrical_static_dc_scope">Статический установившийся режим постоянного тока — без моделирования переходных процессов и сигналов переменного тока; нагрев и яркость не моделируются.</string>
+    <string name="tools_electrical_editor_title">Редактор схемы</string>
+    <string name="tools_electrical_fit_cd">Вписать схему</string>
+    <string name="tools_electrical_done">Готово</string>
+    <string name="tools_electrical_component_info_cd">Информация о %1$s</string>
+    <string name="tools_electrical_action_info">Инфо</string>
+    <string name="tools_electrical_action_edit">Изменить</string>
+    <string name="tools_electrical_rotate_45">Повернуть +45°</string>
+    <string name="tools_electrical_circuit_canvas_cd">Интерактивная область редактирования схемы</string>
+    <string name="tools_electrical_wire_editor_title">Изменить провод %1$s</string>
+    <string name="tools_electrical_route_mode">Режим прокладки</string>
+    <string name="tools_electrical_route_automatic">Автоматический</string>
+    <string name="tools_electrical_route_manual">Ручной</string>
+    <string name="tools_electrical_route_auto_help">Автоматическая прокладка обходит контуры компонентов и сохраняет точные точки подключения выводов.</string>
+    <string name="tools_electrical_route_manual_help">Изгибы привязываются к сетке с шагом 10 единиц и выравниваются по осям. Точки подключения выводов остаются точными.</string>
+    <string name="tools_electrical_waypoint_x">Изгиб %1$d: X</string>
+    <string name="tools_electrical_waypoint_y">Изгиб %1$d: Y</string>
+    <string name="tools_electrical_add_bend">Добавить изгиб</string>
+    <string name="tools_electrical_remove_bend">Удалить изгиб</string>
+    <string name="tools_electrical_manual_route_warning">Эта прокладка вручную пересекает компонент. Автоматическая прокладка обходит компоненты.</string>
+    <string name="tools_electrical_reroute">Проложить заново</string>
+    <string name="tools_electrical_route_invalid">Прокладка вручную некорректна. Проверьте координаты изгибов.</string>
+    <string name="tools_electrical_route_failed">Не удалось найти безопасный автоматический маршрут.</string>
+    <string name="tools_electrical_wire_info_title">Провод %1$s</string>
+    <string name="tools_electrical_wire_endpoints">Концы: %1$s → %2$s</string>
+    <string name="tools_electrical_wire_route_mode">Режим прокладки: %1$s</string>
+    <string name="tools_electrical_wire_point_count">Точек маршрута: %1$d</string>
+    <string name="tools_electrical_save_error_title">Схема не сохранена</string>
+    <string name="tools_electrical_save_size_error">Закодированная схема слишком велика для сохранения. Она остаётся в памяти; удалите компоненты или изгибы и попробуйте снова.</string>
+    <string name="tools_electrical_save_io_error">Не удалось записать схему в хранилище. Она остаётся в памяти; попробуйте снова.</string>
+    <!-- Сохранённые шаблоны схем -->
+    <string name="tools_electrical_presets">Шаблоны</string>
+    <string name="tools_electrical_presets_cd">Сохранённые схемы</string>
+    <string name="tools_electrical_preset_save_current">Сохранить текущую схему</string>
+    <string name="tools_electrical_preset_name_label">Название шаблона</string>
+    <string name="tools_electrical_preset_name_hint">Дайте этой схеме название</string>
+    <string name="tools_electrical_preset_save">Сохранить</string>
+    <string name="tools_electrical_preset_overwrite">Перезаписать</string>
+    <string name="tools_electrical_preset_empty">Сохранённых схем пока нет</string>
+    <string name="tools_electrical_preset_empty_body">Сохраните текущую схему, чтобы она появилась здесь.</string>
+    <string name="tools_electrical_preset_empty_circuit">Пустая схема</string>
+    <string name="tools_electrical_preset_rename_cd">Переименовать %1$s</string>
+    <string name="tools_electrical_preset_delete_cd">Удалить %1$s</string>
+    <string name="tools_electrical_preset_rename_title">Переименовать шаблон</string>
+    <string name="tools_electrical_preset_rename">Переименовать</string>
+    <string name="tools_electrical_preset_delete_title">Удалить шаблон?</string>
+    <string name="tools_electrical_preset_delete_text">Удалить %1$s? Это действие нельзя отменить.</string>
+    <string name="tools_electrical_preset_delete">Удалить</string>
+    <string name="tools_electrical_preset_replace_title">Заменить текущую схему?</string>
+    <string name="tools_electrical_preset_replace_text">Открытие %1$s заменит схему на этом экране. Отмена в редакторе может восстановить её, пока вы не выйдете из инструмента.</string>
+    <string name="tools_electrical_preset_replace_confirm">Заменить</string>
+    <string name="tools_electrical_preset_name_blank">Введите название</string>
+    <string name="tools_electrical_preset_name_too_long">Не более %1$d символов</string>
+    <string name="tools_electrical_preset_name_control">Название не может содержать переводы строк</string>
+    <string name="tools_electrical_preset_name_duplicate">Шаблон с таким названием уже существует</string>
+    <string name="tools_electrical_preset_size_error">Эта схема слишком большая, чтобы сохранить её как шаблон.</string>
+    <string name="tools_electrical_preset_count_error">Список шаблонов заполнен (%1$d). Удалите один, чтобы сохранить другой.</string>
+    <string name="tools_electrical_preset_decode_error">Этот шаблон не удалось прочитать. Он оставлен на месте, чтобы вы могли его удалить.</string>
+    <string name="tools_electrical_preset_corrupt_notice">Не удалось прочитать сохранённые шаблоны. Перед заменой была сохранена читаемая копия; повторное сохранение создаст новый список.</string>
+    <string name="tools_electrical_preset_io_error">Не удалось записать шаблоны в хранилище. Попробуйте ещё раз.</string>
+    <string name="tools_electrical_preset_discard_backup">Удалить резервную копию</string>
+</resources>

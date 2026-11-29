@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bildschirmtexte für Katalog, Kategorie, Suche und Werkzeugansicht.
+    Werkzeugtitel, -beschreibungen und Kategorienamen stehen in
+    strings_catalog.xml und werden über ToolText.kt aufgelöst.
+-->
+<resources>
+    <!-- Werkzeugkatalog -->
+    <string name="screen_tools_title">Werkzeuge</string>
+    <string name="screen_tools_search_placeholder">Werkzeuge suchen</string>
+    <string name="screen_tools_clear_search_cd">Suche löschen</string>
+    <string name="screen_tools_favourites_title">Favoriten</string>
+    <string name="screen_tools_recent_title">Zuletzt verwendet</string>
+    <string name="screen_tools_scientific_title">Wissenschaftlicher Rechner</string>
+    <string name="screen_tools_scientific_description">Das vollständige wissenschaftliche Tastenfeld mit Trigonometrie, Potenzen, Logarithmen und Konstanten</string>
+    <string name="screen_tools_categories_title">Kategorien</string>
+    <string name="screen_tools_ai_title">KI-Problemlöser</string>
+    <!-- Der Pfeil ist Notation, kein Text: er wird nicht übersetzt. -->
+    <string name="screen_tools_ai_description">Foto %1$s passendes Werkzeug</string>
+    <string name="screen_tools_no_results">Keine Werkzeuge entsprechen „%1$s“</string>
+    <string name="screen_tools_no_results_hint">Versuchen Sie einen Werkzeugnamen, ein Synonym oder eine Kategorie</string>
+    <plurals name="screen_tools_tool_count">
+        <item quantity="one">%1$d Werkzeug</item>
+        <item quantity="other">%1$d Werkzeuge</item>
+    </plurals>
+
+    <!-- Kategoriebildschirm -->
+    <string name="screen_category_back_cd">Zurück</string>
+    <string name="screen_category_favourite_cd">Favorit</string>
+    <plurals name="screen_category_tool_count">
+        <item quantity="one">%1$d Werkzeug</item>
+        <item quantity="other">%1$d Werkzeuge</item>
+    </plurals>
+
+    <!-- Suchbildschirm -->
+    <string name="screen_search_title">Suche</string>
+    <string name="screen_search_back_cd">Zurück</string>
+    <string name="screen_search_clear_cd">Löschen</string>
+    <!-- Beispielbegriffe für den Suchhinweis, passend zu den lokalisierten
+         Werkzeugtiteln und -beschreibungen. -->
+    <string name="screen_search_no_results">Keine Werkzeuge entsprechen „%1$s“</string>
+    <string name="screen_search_no_results_hint">Versuchen Sie %1$s</string>
+    <string name="screen_search_examples_terms">“Prozent”, “Hexadezimal”, “mpg”, “BMI”, “Watt” …</string>
+    <string name="screen_search_related_title">Auch in %1$s</string>
+    <string name="screen_search_favourite_cd">Favorit</string>
+    <plurals name="screen_search_placeholder">
+        <item quantity="one">%1$d Werkzeug suchen</item>
+        <item quantity="other">%1$d Werkzeuge suchen</item>
+    </plurals>
+
+    <!-- Werkzeugansicht: Schutzmeldungen für nicht verfügbare Werkzeuge -->
+    <string name="screen_tools_unavailable_title">Werkzeug nicht verfügbar</string>
+    <string name="screen_tools_unavailable_subtitle">Diese Berechnung wurde mit einem Werkzeug erstellt, das nicht in dieser Version enthalten ist</string>
+    <string name="screen_tools_unavailable_body">In dieser Version der App gibt es kein Werkzeug namens \"%1$s\".</string>
+    <string name="screen_tools_unavailable_history_note">Die Berechnung selbst ist weiterhin in Ihrem Verlauf.</string>
+    <string name="screen_tools_unavailable_dispatch_body">Für \"%1$s\" ist in dieser Version kein Bildschirm registriert.</string>
+</resources>

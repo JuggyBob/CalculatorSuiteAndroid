@@ -6,6 +6,8 @@ import com.calcsuite.core.Num
 import com.calcsuite.core.err
 import com.calcsuite.core.ok
 import java.math.BigDecimal
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 /**
  * A polynomial `a₂·x² + a₁·x + a₀` with [BigDecimal] coefficients.
@@ -46,7 +48,11 @@ data class Polynomial(
         val c4 = a2.multiply(other.a2, ALG_CTX)
         val c3 = a2.multiply(other.a1, ALG_CTX).add(a1.multiply(other.a2, ALG_CTX), ALG_CTX)
         if (c4.signum() != 0 || c3.signum() != 0) {
-            return err(ErrorKind.Domain, "The product is above degree 2, which this tool does not solve")
+            return errLocalized(
+            ErrorKind.Domain,
+            "The product is above degree 2, which this tool does not solve",
+            EngineErrorKeysAlgebra.EQUATION_PRODUCT_DEGREE_ABOVE_TWO,
+        )
         }
         val c2 = a2.multiply(other.a0, ALG_CTX)
             .add(a1.multiply(other.a1, ALG_CTX), ALG_CTX)
@@ -57,7 +63,9 @@ data class Polynomial(
     }
 
     fun divideByConstant(divisor: BigDecimal): CalcResult<Polynomial> {
-        if (divisor.signum() == 0) return err(ErrorKind.DivisionByZero, "Division by zero")
+        if (divisor.signum() == 0) return errLocalized(
+            ErrorKind.DivisionByZero, "Division by zero", EngineErrorKeysAlgebra.COMMON_DIVISION_BY_ZERO,
+        )
         return ok(
             Polynomial(
                 a2.divide(divisor, ALG_CTX),
@@ -71,7 +79,9 @@ data class Polynomial(
         0 -> ok(Polynomial(a0 = BigDecimal.ONE))
         1 -> ok(this)
         2 -> multiply(this)
-        else -> err(ErrorKind.Domain, "Only exponents 0, 1 and 2 are supported")
+        else -> errLocalized(
+        ErrorKind.Domain, "Only exponents 0, 1 and 2 are supported", EngineErrorKeysAlgebra.COMMON_EXPONENTS_ONLY_0_1_2,
+    )
     }
 
     fun evaluate(x: BigDecimal): BigDecimal =
@@ -187,15 +197,29 @@ object EquationEngine {
     // --------------------------------------------------------------- parsing
 
     fun parseExpression(text: String, variable: String = "x"): CalcResult<Polynomial> {
-        if (text.isBlank()) return err(ErrorKind.InvalidInput, "Enter an expression")
+        if (text.isBlank()) return errLocalized(
+            ErrorKind.InvalidInput, "Enter an expression", EngineErrorKeysAlgebra.EQUATION_ENTER_EXPRESSION,
+        )
         return try {
-            ok(EqParser(EqLexer.tokenize(text), variable).parse())
+            val tokens = EquationNormalizer.normalize(EqLexer.tokenize(text), variable)
+            ok(EqParser(tokens, variable).parse())
         } catch (failure: EqParseException) {
-            err(failure.kind, failure.message ?: "The expression could not be parsed")
+            if (failure.errorKey == null) {
+                err(failure.kind, failure.message ?: "The expression could not be parsed")
+            } else {
+                errLocalized(
+                    failure.kind,
+                    failure.message ?: "The expression could not be parsed",
+                    failure.errorKey,
+                    *failure.errorArgs.toTypedArray(),
+                )
+            }
         } catch (_: StackOverflowError) {
             // Every public entry that parses routes through this function, so
             // all of them return the same Err shape for pathologically deep input.
-            err(ErrorKind.Syntax, "The expression is nested too deeply")
+            errLocalized(
+                ErrorKind.Syntax, "The expression is nested too deeply", EngineErrorKeysAlgebra.COMMON_EXPRESSION_NESTED_TOO_DEEPLY,
+            )
         }
     }
 
@@ -203,8 +227,12 @@ object EquationEngine {
     fun splitEquation(text: String): CalcResult<Pair<String, String>> {
         val parts = text.split('=')
         return when {
-            parts.size == 1 -> err(ErrorKind.Syntax, "Include one \"=\" sign, for example 2x + 4 = 10")
-            parts.size > 2 -> err(ErrorKind.Syntax, "Include only one \"=\" sign")
+            parts.size == 1 -> errLocalized(
+            ErrorKind.Syntax, "Include one \"=\" sign, for example 2x + 4 = 10", EngineErrorKeysAlgebra.EQUATION_INCLUDE_ONE_EQUALS_EXAMPLE,
+        )
+            parts.size > 2 -> errLocalized(
+            ErrorKind.Syntax, "Include only one \"=\" sign", EngineErrorKeysAlgebra.EQUATION_INCLUDE_ONLY_ONE_EQUALS,
+        )
             else -> ok(Pair(parts[0].trim(), parts[1].trim()))
         }
     }
@@ -222,7 +250,10 @@ object EquationEngine {
         }
         val difference = leftPoly - rightPoly
         if (difference.degree > 1) {
-            return err(ErrorKind.Domain, "This equation is quadratic; switch to the Quadratic mode")
+            return errLocalized(
+            ErrorKind.Domain, "This equation is quadratic; switch to the Quadratic mode",
+            EngineErrorKeysAlgebra.EQUATION_QUADRATIC_SWITCH_MODE,
+        )
         }
         val a = difference.a1
         val b = difference.a0
@@ -277,9 +308,12 @@ object EquationEngine {
     ): CalcResult<QuadraticSolution> {
         val polynomial = Polynomial(a, b, c)
         if (a.signum() == 0) return linearFallback(variable, polynomial, includeComplex)
-        val disc = b.multiply(b, ALG_CTX)
-            .subtract(BigDecimal.valueOf(4).multiply(a, ALG_CTX).multiply(c, ALG_CTX), ALG_CTX)
-        val twoA = a.multiply(BigDecimal.valueOf(2), ALG_CTX)
+        // Keep the discriminant exact until the square root is actually needed.
+        // Rounding b² − 4ac first can erase the small term that determines the
+        // smaller root (for example x² − 10²⁰x + 1).
+        val disc = b.multiply(b)
+            .subtract(BigDecimal.valueOf(4).multiply(a).multiply(c))
+        val twoA = a.multiply(BigDecimal.valueOf(2))
         val negB = b.negate()
         val standardForm = "${polynomial.format(variable)} = 0"
         val steps = ArrayList<String>()
@@ -296,10 +330,21 @@ object EquationEngine {
         when {
             disc.signum() > 0 -> {
                 val sqrt = bigSqrt(disc)
-                    ?: return err(ErrorKind.Domain, "The discriminant could not be evaluated")
+                    ?: return errLocalized(
+                    ErrorKind.Domain, "The discriminant could not be evaluated",
+                    EngineErrorKeysAlgebra.EQUATION_DISCRIMINANT_UNDEFINED,
+                )
                 exact = sqrt.multiply(sqrt).compareTo(disc) == 0
-                val first = negB.add(sqrt, ALG_CTX).divide(twoA, ALG_CTX)
-                val second = negB.subtract(sqrt, ALG_CTX).divide(twoA, ALG_CTX)
+                // Stable quadratic formula: q is the root formed by adding
+                // same-signed terms, and c/q recovers the small root without
+                // subtracting two nearly equal 34-digit numbers.
+                val q = if (b.signum() >= 0) {
+                    negB.subtract(sqrt, ALG_CTX)
+                } else {
+                    negB.add(sqrt, ALG_CTX)
+                }.divide(BigDecimal.valueOf(2), ALG_CTX)
+                val first = q.divide(a, ALG_CTX)
+                val second = c.divide(q, ALG_CTX)
                 roots.addAll(listOf(first, second).sorted())
                 steps.add("\u0394 > 0 \u2192 two distinct real roots")
                 steps.add(
@@ -322,7 +367,10 @@ object EquationEngine {
                 steps.add("\u0394 < 0 \u2192 there is no real root")
                 if (includeComplex) {
                     val sqrt = bigSqrt(disc.negate())
-                        ?: return err(ErrorKind.Domain, "The discriminant could not be evaluated")
+                        ?: return errLocalized(
+                    ErrorKind.Domain, "The discriminant could not be evaluated",
+                    EngineErrorKeysAlgebra.EQUATION_DISCRIMINANT_UNDEFINED,
+                )
                     exact = sqrt.multiply(sqrt).compareTo(disc.negate()) == 0
                     val realPart = negB.divide(twoA, ALG_CTX)
                     val imaginary = sqrt.divide(twoA.abs(), ALG_CTX)
@@ -568,12 +616,15 @@ internal sealed interface EqToken {
     data object Caret : EqToken
     data object LParen : EqToken
     data object RParen : EqToken
+    data object Comma : EqToken
     data object End : EqToken
 }
 
 internal class EqParseException(
     message: String,
     val kind: ErrorKind = ErrorKind.Syntax,
+    val errorKey: String? = null,
+    val errorArgs: List<Any> = emptyList(),
 ) : Exception(message)
 
 internal object EqLexer {
@@ -587,9 +638,17 @@ internal object EqLexer {
 
                 char.isDigit() || (char == '.' && index + 1 < input.length && input[index + 1].isDigit()) -> {
                     val start = index
-                    while (index < input.length &&
-                        (input[index].isDigit() || input[index] == '.' || input[index] == ',')
-                    ) index++
+                    // A comma stays inside a number only when it separates two
+                    // digits ("2,5"); otherwise it separates function arguments.
+                    while (index < input.length) {
+                        val current = input[index]
+                        when {
+                            current.isDigit() || current == '.' -> index++
+                            current == ',' && index > start && input[index - 1].isDigit() &&
+                                index + 1 < input.length && input[index + 1].isDigit() -> index++
+                            else -> break
+                        }
+                    }
                     tokens.add(EqToken.Number(input.substring(start, index)))
                 }
 
@@ -606,7 +665,8 @@ internal object EqLexer {
                 char == '^' -> { tokens.add(EqToken.Caret); index++ }
                 char == '(' || char == '[' -> { tokens.add(EqToken.LParen); index++ }
                 char == ')' || char == ']' -> { tokens.add(EqToken.RParen); index++ }
-                else -> throw EqParseException("Unexpected character '$char'")
+                char == ',' -> { tokens.add(EqToken.Comma); index++ }
+                else -> throw EqParseException("Unexpected character '$char'", errorKey = EngineErrorKeysAlgebra.EQUATION_UNEXPECTED_CHARACTER, errorArgs = listOf(char.toString()))
             }
         }
         tokens.add(EqToken.End)
@@ -631,7 +691,7 @@ internal class EqParser(
     private inline fun <T> deeper(block: () -> T): T {
         nestingDepth++
         if (nestingDepth > MAX_NESTING_DEPTH) {
-            throw EqParseException("The expression is nested too deeply")
+            throw EqParseException("The expression is nested too deeply", errorKey = EngineErrorKeysAlgebra.COMMON_EXPRESSION_NESTED_TOO_DEEPLY)
         }
         return try {
             block()
@@ -644,9 +704,9 @@ internal class EqParser(
     private fun advance(): EqToken = tokens[position++]
 
     fun parse(): Polynomial {
-        if (peek() == EqToken.End) throw EqParseException("The expression is empty")
+        if (peek() == EqToken.End) throw EqParseException("The expression is empty", errorKey = EngineErrorKeysAlgebra.COMMON_EXPRESSION_EMPTY)
         val result = parseSum()
-        if (peek() != EqToken.End) throw EqParseException("Unexpected ${describe(peek())}")
+        if (peek() != EqToken.End) throw EqParseException("Unexpected ${describe(peek())}", errorKey = EngineErrorKeysAlgebra.EQUATION_UNEXPECTED_TOKEN, errorArgs = listOf(describe(peek())))
         return result
     }
 
@@ -660,12 +720,18 @@ internal class EqParser(
         EqToken.Caret -> "^"
         EqToken.LParen -> "("
         EqToken.RParen -> ")"
+        EqToken.Comma -> ","
         EqToken.End -> "the end of the expression"
     }
 
     private fun unwrap(result: CalcResult<Polynomial>): Polynomial = when (result) {
         is CalcResult.Ok -> result.value
-        is CalcResult.Err -> throw EqParseException(result.error.message, result.error.kind)
+        is CalcResult.Err -> throw EqParseException(
+            result.error.message,
+            result.error.kind,
+            result.error.l10n?.key,
+            result.error.l10n?.args ?: emptyList(),
+        )
     }
 
     private fun parseSum(): Polynomial {
@@ -691,7 +757,7 @@ internal class EqParser(
                     advance()
                     val divisor = parseUnary()
                     if (!divisor.isConstant) {
-                        throw EqParseException("Dividing by an expression containing $variable is not supported")
+                        throw EqParseException("Dividing by an expression containing $variable is not supported", errorKey = EngineErrorKeysAlgebra.EQUATION_DIVIDING_BY_VARIABLE, errorArgs = listOf(variable))
                     }
                     unwrap(left.divideByConstant(divisor.a0))
                 }
@@ -720,21 +786,21 @@ internal class EqParser(
             else -> false
         }
         val token = advance()
-        if (token !is EqToken.Number) throw EqParseException("The exponent must be a whole number")
+        if (token !is EqToken.Number) throw EqParseException("The exponent must be a whole number", errorKey = EngineErrorKeysAlgebra.EQUATION_EXPONENT_NOT_WHOLE_NUMBER)
         val value = Num.parseOrNull(token.text)
-            ?: throw EqParseException("Malformed exponent \"${token.text}\"")
+            ?: throw EqParseException("Malformed exponent \"${token.text}\"", errorKey = EngineErrorKeysAlgebra.EQUATION_MALFORMED_EXPONENT, errorArgs = listOf(token.text))
         // toInt() silently wraps large values (e.g. 4294967296 becomes 0), which
         // would turn x^4294967296 into the constant 1. Reject before narrowing.
         if (value > BigDecimal.valueOf(2)) {
-            throw EqParseException("Only exponents 0, 1 and 2 are supported")
+            throw EqParseException("Only exponents 0, 1 and 2 are supported", errorKey = EngineErrorKeysAlgebra.COMMON_EXPONENTS_ONLY_0_1_2)
         }
         val exponent = try {
             value.toBigIntegerExact().toInt()
         } catch (_: ArithmeticException) {
-            throw EqParseException("The exponent must be a whole number")
+            throw EqParseException("The exponent must be a whole number", errorKey = EngineErrorKeysAlgebra.EQUATION_EXPONENT_NOT_WHOLE_NUMBER)
         }
         if (negative || exponent < 0 || exponent > 2) {
-            throw EqParseException("Only exponents 0, 1 and 2 are supported")
+            throw EqParseException("Only exponents 0, 1 and 2 are supported", errorKey = EngineErrorKeysAlgebra.COMMON_EXPONENTS_ONLY_0_1_2)
         }
         return unwrap(base.power(exponent))
     }
@@ -744,7 +810,7 @@ internal class EqParser(
         return when (token) {
             is EqToken.Number -> {
                 val value = Num.parseOrNull(token.text)
-                    ?: throw EqParseException("Malformed number \"${token.text}\"")
+                    ?: throw EqParseException("Malformed number \"${token.text}\"", errorKey = EngineErrorKeysAlgebra.EQUATION_MALFORMED_NUMBER, errorArgs = listOf(token.text))
                 Polynomial(a0 = value)
             }
             is EqToken.Name -> when {
@@ -752,15 +818,17 @@ internal class EqParser(
                 token.text.equals(variable, ignoreCase = true) -> Polynomial(a1 = BigDecimal.ONE)
                 else -> throw EqParseException(
                     "Unknown name \"${token.text}\"; this tool solves expressions in \"$variable\"",
+                    errorKey = EngineErrorKeysAlgebra.EQUATION_UNKNOWN_NAME,
+                    errorArgs = listOf(token.text, variable),
                 )
             }
             EqToken.LParen -> {
                 val inner = deeper { parseSum() }
-                if (peek() != EqToken.RParen) throw EqParseException("Missing closing bracket")
+                if (peek() != EqToken.RParen) throw EqParseException("Missing closing bracket", errorKey = EngineErrorKeysAlgebra.EQUATION_MISSING_CLOSING_BRACKET)
                 advance()
                 inner
             }
-            else -> throw EqParseException("Unexpected ${describe(token)}")
+            else -> throw EqParseException("Unexpected ${describe(token)}", errorKey = EngineErrorKeysAlgebra.EQUATION_UNEXPECTED_TOKEN, errorArgs = listOf(describe(token)))
         }
     }
 }

@@ -7,6 +7,8 @@ import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 /**
  * A polynomial in two variables, of total degree at most two.
@@ -94,9 +96,10 @@ data class BivariatePolynomial(
             x3.signum() != 0 || x2y2.signum() != 0 || x2y.signum() != 0 ||
             xy2.signum() != 0 || y3.signum() != 0
         ) {
-            return err(
+            return errLocalized(
                 ErrorKind.Domain,
                 "That expression is of a degree above 2, which this solver does not reach",
+                EngineErrorKeysAlgebra.BIVARIATE_DEGREE_ABOVE_TWO,
             )
         }
         return ok(
@@ -120,7 +123,9 @@ data class BivariatePolynomial(
 
     /** Divides the polynomial by a number. */
     fun divide(divisor: BigDecimal): CalcResult<BivariatePolynomial> {
-        if (divisor.signum() == 0) return err(ErrorKind.DivisionByZero, "Division by zero")
+        if (divisor.signum() == 0) return errLocalized(
+            ErrorKind.DivisionByZero, "Division by zero", EngineErrorKeysAlgebra.COMMON_DIVISION_BY_ZERO,
+        )
         return ok(
             BivariatePolynomial(
                 x2.divide(divisor, CTX),

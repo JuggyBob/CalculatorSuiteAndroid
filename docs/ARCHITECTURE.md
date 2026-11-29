@@ -19,7 +19,7 @@ Source root: `app/src/main/java/com/calcsuite/`
 | Package | Responsibility | Android deps? |
 |---|---|---|
 | `core` | `CalcResult`/`CalcError`/`ErrorKind`, and `Num` — parsing, formatting, precision | No |
-| `expr` | The scientific calculator's expression language: lexer, parser, evaluator, `Functions` catalogue | No |
+| `expr` | The scientific calculator's expression language: lexer, parser, evaluator, and the shared `FunctionCatalog` of canonical names, aliases, arity, help and keypad labels | No |
 | `engine.calculus` | The calculus engines: `Node`, printer, parser, evaluator, differentiation, integration, calculus and equation engines | No |
 | `engine.calculus.ode` | The differential equation engine: the parser, the classifier, the separable, linear and constant-coefficient solvers, and the numerical one | No |
 | `engine.calculus.multivariable` | The multivariable operations, built on the same expression engine | No |
@@ -33,13 +33,13 @@ Source root: `app/src/main/java/com/calcsuite/`
 | `engine.other` | Mileage and trip cost | No |
 | `engine.electrical` | The circuit model, the topology, the DC solver (modified nodal analysis), the validator, the explainer, the series/parallel reducer, the units and the electrical calculators | No |
 | `engine.advanced` | The advanced mathematics: complex numbers and analysis, matrices and linear algebra, the Fourier engine, the finite-difference PDE engine, the measure and topology models, and the shared `Explanation` model | No |
-| `data` | `ToolRegistry` (the catalogue), `SettingsRepository`, `HistoryRepository`, `CurrencyRepository`, `CircuitRepository`, `ToolDestinations` (which AI tool opens which screen), icon definitions | Yes |
+| `data` | `ToolRegistry` (the catalogue), `SettingsRepository`, `HistoryRepository`, `CurrencyRepository`, `CircuitRepository`, `CircuitPresetRepository` and preset limits/names, `ToolDestinations` (which AI tool opens which screen), icon definitions | Yes |
 | `updater` | The in-app update: the version rules, the prompt policy, the release model and its JSON reader, the GitHub release client, safe-link checking, the download, the package checks and the notes reader | Partly (HTTP, the package manager) |
 | `ai` | The AI feature: the ten providers, the HTTP client, the credential store, the image loader, the tool registry and the pipeline | Yes (keystore, HTTP) |
-| `ui.components` | Shared Compose widgets: scaffolding, forms, result cards, inputs, formatting | Yes |
-| `ui.screens` | Main menu, categories, search, history, settings (a hub plus four pages), scientific, onboarding, the calculator panel | Yes |
+| `ui.components` | Shared Compose widgets: scaffolding, forms, result cards, inputs, formatting, and the `ExplainerCard` / `ExplanationCards` accordion | Yes |
+| `ui.screens` | The three-page shell (Calculator, Tools, Settings), the liquid-glass bottom dock, categories, search, history, settings (a hub plus five pages), onboarding, the calculator panel and the font/language pickers | Yes |
 | `ui.theme` | Colour, typography, shape, `CalcSuiteTheme`, the four theme modes and `AppNightMode` | Yes |
-| `ui.tools` | One screen per tool, grouped by category, plus per-domain dispatchers | Yes |
+| `ui.tools` | One screen per tool, grouped by category, plus per-domain dispatchers; the Electrical Circuits tool hosts a full-screen editor overlay, a read-only preview, a component shelf and a circuit preset sheet | Yes |
 | `ui.ai` | The AI problem solver: its screen, its settings screen and its view model | Yes |
 | `ui.update` | The startup `UpdateGate`, the update card on the About page and the About dialog, and the view model that drives them | Yes |
 
@@ -173,7 +173,17 @@ Every screen calls `rememberFmt()` and formats with `precision = maxOf(fmt.preci
 
 Parsing is deliberately independent of display settings — `Num.parseOrNull` always accepts `.`, `,`, `'` and spaces as grouping, whatever the user has chosen — so a display preference can never reinterpret a typed expression.
 
+## Localization and fonts
+
+The interface ships in **seven languages**: English (canonical, in `values/`) plus German, French, Italian, Japanese, Russian and Simplified Chinese in `values-de`, `values-fr`, `values-it`, `values-ja`, `values-ru` and `values-zh`. Tool names, search chips, keypad help, engine error messages and explanation cards follow the chosen language without a restart; English is the per-field fallback. Lint is run with `0 MissingTranslation` and `0 ExtraTranslation`, so key, placeholder and plural parity is enforced rather than assumed.
+
+The font picker offers **63 selectable typefaces**: four system faces and **59 bundled open-font families** (86 TTF files with 59 licences) under `res/font/`. `ui/theme/AppFont.kt` resolves the saved `font_id` and `ui/screens/FontPickerSheet.kt` applies a choice immediately; the choice survives process death. Fonts are local assets — there is no font download.
+
+Canonical function names, aliases and help text live in `expr/FunctionCatalog.kt` and are shared by the calculator expression stack, calculus normalization, inequalities, equations, the help panels and the AI grammar. The `ⁿ√` key inserts `root(x, n)` (radicand first, integer index second); `sqr`/`square`, `cube`, `cbrt`, `root`/`nroot`, `pow`, `p` = π, `log10` and `fact` are all accepted names. Function help is localized in all seven locales.
+
 ## Calculation engines
+
+Every explanation surface — the shared analysis panels, Electrical, Converters, Finance and the Scientific help — now renders through `ui/components/ExplainerCard.kt` / `ExplanationCards`: one normal-width card with hairline dividers, one dropdown section open at a time and a 200 ms chevron animation from the shared component. There is no second accordion implementation and no Markdown parser. The eight-panel Definition / Formula / Conditions / Method / Steps / Interpretation / Verification / Limitations set is unchanged.
 
 ### Unit conversion
 
@@ -229,12 +239,13 @@ Three repositories over one shared DataStore instance (`Context.appDataStore`, n
 
 | Repository | Keys | Shape |
 |---|---|---|
-| `SettingsRepository` | `theme_mode`, `accent`, `angle_mode`, `precision`, `grouping`, `thousands_separator`, `haptics`, `dynamic_color`, `onboarding_complete`, `favorites`, `recents` | Scalars and small collections |
+| `SettingsRepository` | `theme_mode`, `accent`, `font_id`, `language_tag`, `angle_mode`, `precision`, `grouping`, `thousands_separator`, `haptics`, `dynamic_color`, `onboarding_complete`, `favorites`, `recents` | Scalars and small collections |
 | `HistoryRepository` | `history` | A JSON array of entries, capped at 500, oldest dropped first |
 | `CurrencyRepository` | `currency_rates` | Rates plus the fetch timestamp, so results survive a restart and work offline |
+| `CircuitPresetRepository` | `circuit_presets_v1` (with `circuit_presets_v1_corrupt_backup`) | Named circuit snapshots, up to 24, with save-as, rename, delete and open; a corrupt document is quarantined rather than silently discarded |
 | `ReleaseCache` | `last_release`, `last_release_at`, `suppressed_release_tags`, `last_auto_check` | The last release that was read, so the About screen can show its notes offline; the tags the user chose not to see again; and the time of the last automatic check |
 
-History is a JSON array rather than a database because it is a bounded, flat list — a database would be more machinery than the problem needs.
+History is a JSON array rather than a database because it is a bounded, flat list — a database would be more machinery than the problem needs. Circuit presets are bounded in the same way (24 presets, 60-character names, 60,000-character encoded circuits and a 2 MB document); overflow is refused with a visible error.
 
 ## Networking
 
@@ -262,7 +273,7 @@ Locked to portrait twice over: `android:screenOrientation="portrait"` in the man
 
 ## Testing
 
-1779 JUnit 4 tests, all JVM — no emulator, no instrumentation, no Robolectric. That is possible precisely because engines are pure Kotlin.
+2,417 JUnit 4 tests, all JVM — no emulator, no instrumentation, no Robolectric. That is possible precisely because engines are pure Kotlin. Lint reports 0 errors, 0 MissingTranslation, 0 ExtraTranslation and 120 warnings.
 
 ```
 app/src/test/java/com/calcsuite/engine/

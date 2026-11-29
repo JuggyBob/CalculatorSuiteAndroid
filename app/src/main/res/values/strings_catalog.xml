@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Canonical English text for the tool catalogue. Mirrors ToolRegistry.kt
+    verbatim: ToolRegistry stays the source of truth for search and tests.
+    Translation agents add values-<locale>/strings_catalog.xml with the same
+    keys; never change the keys or the English defaults here.
+-->
+<resources>
+    <string name="category_algebra_label">Algebra</string>
+    <string name="category_geometry_label">Geometry</string>
+    <string name="category_convert_label">Converters</string>
+    <string name="category_finance_label">Finance</string>
+    <string name="category_health_label">Health</string>
+    <string name="category_datetime_label">Date &amp; Time</string>
+    <string name="category_calculus_label">Calculus</string>
+    <string name="category_advanced_label">Advanced Mathematics</string>
+    <string name="category_other_label">Other</string>
+
+    <!-- Tool titles -->
+    <string name="tool_algebra_percentage_title">Percentage</string>
+    <string name="tool_algebra_average_title">Average</string>
+    <string name="tool_algebra_proportion_title">Proportion</string>
+    <string name="tool_algebra_ratio_title">Ratio</string>
+    <string name="tool_algebra_equations_title">Equations</string>
+    <string name="tool_algebra_gcf_lcm_title">GCF &amp; LCM</string>
+    <string name="tool_algebra_combinations_title">Combinations</string>
+    <string name="tool_algebra_primes_title">Prime checker</string>
+    <string name="tool_algebra_random_title">Number generator</string>
+    <string name="tool_algebra_inequalities_title">Inequalities</string>
+    <string name="tool_geometry_shapes_title">2D Shapes</string>
+    <string name="tool_geometry_bodies_title">3D Bodies</string>
+    <string name="tool_convert_acceleration_title">Acceleration</string>
+    <string name="tool_convert_angle_title">Angle</string>
+    <string name="tool_convert_area_title">Area</string>
+    <string name="tool_convert_cooking_title">Cooking</string>
+    <string name="tool_convert_data_storage_title">Data storage</string>
+    <string name="tool_convert_data_transfer_title">Data transfer</string>
+    <string name="tool_convert_energy_title">Energy</string>
+    <string name="tool_convert_force_title">Force</string>
+    <string name="tool_convert_fuel_title">Fuel</string>
+    <string name="tool_convert_length_title">Length</string>
+    <string name="tool_convert_numeric_base_title">Numeric base</string>
+    <string name="tool_convert_power_title">Power</string>
+    <string name="tool_convert_pressure_title">Pressure</string>
+    <string name="tool_convert_ring_size_title">Ring size</string>
+    <string name="tool_convert_roman_title">Roman numerals</string>
+    <string name="tool_convert_shoe_size_title">Shoe size</string>
+    <string name="tool_convert_speed_title">Speed</string>
+    <string name="tool_convert_temperature_title">Temperature</string>
+    <string name="tool_convert_time_title">Time</string>
+    <string name="tool_convert_torque_title">Torque</string>
+    <string name="tool_convert_volume_title">Volume</string>
+    <string name="tool_convert_flow_title">Volumetric flow</string>
+    <string name="tool_convert_weight_title">Weight &amp; mass</string>
+    <string name="tool_finance_currency_title">Currency converter</string>
+    <string name="tool_finance_unit_price_title">Unit price</string>
+    <string name="tool_finance_tax_title">Sales tax</string>
+    <string name="tool_finance_tip_title">Tip</string>
+    <string name="tool_finance_loan_title">Loan</string>
+    <string name="tool_finance_interest_title">Interest</string>
+    <string name="tool_health_bmi_title">Body mass index</string>
+    <string name="tool_health_calories_title">Caloric burn</string>
+    <string name="tool_health_body_fat_title">Body fat</string>
+    <string name="tool_datetime_age_title">Age calculator</string>
+    <string name="tool_datetime_add_subtract_title">Add &amp; subtract time</string>
+    <string name="tool_datetime_interval_title">Time interval</string>
+    <string name="tool_calculus_derivatives_title">Derivatives</string>
+    <string name="tool_calculus_integrals_title">Integrals</string>
+    <string name="tool_calculus_limits_title">Limits</string>
+    <string name="tool_calculus_taylor_title">Taylor &amp; Maclaurin</string>
+    <string name="tool_calculus_summations_title">Summations &amp; Products</string>
+    <string name="tool_calculus_series_title">Infinite Series</string>
+    <string name="tool_calculus_roots_title">Equation Solving &amp; Roots</string>
+    <string name="tool_calculus_extrema_title">Extrema &amp; Optimization</string>
+    <string name="tool_calculus_graph_title">Function Graphing</string>
+    <string name="tool_calculus_differential_equations_title">Differential Equations</string>
+    <string name="tool_calculus_multivariable_title">Multivariable Calculus</string>
+    <string name="tool_calculus_fourier_title">Fourier Analysis</string>
+    <string name="tool_calculus_complex_title">Complex Analysis</string>
+    <string name="tool_calculus_pde_title">Partial Differential Equations</string>
+    <string name="tool_advanced_measure_title">Measure Theory</string>
+    <string name="tool_advanced_topology_title">Topology Explorer</string>
+    <string name="tool_advanced_functional_title">Functional Analysis</string>
+    <string name="tool_other_mileage_title">Mileage &amp; trips</string>
+    <string name="tool_other_electrical_circuits_title">Electrical Circuits</string>
+
+    <!-- Tool descriptions -->
+    <string name="tool_algebra_percentage_description">Percent of a number, percent change, percentage points</string>
+    <string name="tool_algebra_average_description">Mean, weighted mean, median, mode and geometric mean</string>
+    <string name="tool_algebra_proportion_description">Solve a/b = c/d for any unknown, direct or inverse</string>
+    <string name="tool_algebra_ratio_description">Simplify, scale, split totals and compare ratios</string>
+    <string name="tool_algebra_equations_description">Linear, quadratic and 2×2 systems with steps</string>
+    <string name="tool_algebra_gcf_lcm_description">Greatest common factor and least common multiple</string>
+    <string name="tool_algebra_combinations_description">nCr combinations, nPr permutations and probabilities</string>
+    <string name="tool_algebra_primes_description">Primality test, factorization, neighbours</string>
+    <string name="tool_algebra_random_description">Random integers or decimals with rules</string>
+    <string name="tool_algebra_inequalities_description">Solve inequalities and systems, with a sign chart and a number line</string>
+    <string name="tool_geometry_shapes_description">Area, perimeter and diagonals of 11 plane shapes</string>
+    <string name="tool_geometry_bodies_description">Volume and surface areas of 9 solids</string>
+    <string name="tool_convert_acceleration_description">m/s², ft/s², g and more</string>
+    <string name="tool_convert_angle_description">Degrees, radians, gradians, turns, arcminutes</string>
+    <string name="tool_convert_area_description">m², hectares, acres, square feet</string>
+    <string name="tool_convert_cooking_description">Cups, spoons, millilitres, grams with densities</string>
+    <string name="tool_convert_data_storage_description">Bytes, MB, MiB, bits and binary prefixes</string>
+    <string name="tool_convert_data_transfer_description">Bit/s and B/s rates plus transfer time</string>
+    <string name="tool_convert_energy_description">Joules, calories, kWh, BTU, electronvolts</string>
+    <string name="tool_convert_force_description">Newtons, pound-force, dyne, kgf</string>
+    <string name="tool_convert_fuel_description">L/100 km, mpg (US/UK), km/L and trip cost</string>
+    <string name="tool_convert_length_description">mm to miles, inches, nautical miles</string>
+    <string name="tool_convert_numeric_base_description">Binary, octal, hex, base 2–36, two\'s complement</string>
+    <string name="tool_convert_power_description">Watts, kilowatts, horsepower (mechanical/metric), BTU/h</string>
+    <string name="tool_convert_pressure_description">Pa, bar, atm, psi, torr, mmHg</string>
+    <string name="tool_convert_ring_size_description">US, UK, EU, JP sizes from circumference or diameter</string>
+    <string name="tool_convert_roman_description">Convert 1–3999 to and from Roman numerals</string>
+    <string name="tool_convert_shoe_size_description">EU, US, UK, JP shoe sizes (adult &amp; children)</string>
+    <string name="tool_convert_speed_description">km/h, mph, m/s, knots, ft/s</string>
+    <string name="tool_convert_temperature_description">Celsius, Fahrenheit, Kelvin with absolute zero</string>
+    <string name="tool_convert_time_description">ns to weeks, plus duration formatting</string>
+    <string name="tool_convert_torque_description">N·m, lbf·ft, lbf·in, kgf·m</string>
+    <string name="tool_convert_volume_description">Litres, gallons (US/Imperial), m³, cups</string>
+    <string name="tool_convert_flow_description">m³/s, L/min, gpm, cfs plus volume from time</string>
+    <string name="tool_convert_weight_description">kg, g, tonnes, ounces, pounds, stones</string>
+    <string name="tool_finance_currency_description">Live reference rates with offline cache</string>
+    <string name="tool_finance_unit_price_description">Compare price per kg, litre, item or metre</string>
+    <string name="tool_finance_tax_description">Add or extract tax, tax-inclusive prices</string>
+    <string name="tool_finance_tip_description">Tip, total and split with cent allocation</string>
+    <string name="tool_finance_loan_description">Payments, interest, amortization, extra payments</string>
+    <string name="tool_finance_interest_description">Simple and compound interest with EAR</string>
+    <string name="tool_health_bmi_description">BMI in metric or imperial units</string>
+    <string name="tool_health_calories_description">Energy burned by activity using MET values</string>
+    <string name="tool_health_body_fat_description">US Navy circumference method estimate</string>
+    <string name="tool_datetime_age_description">Exact age in years, months, days and totals</string>
+    <string name="tool_datetime_add_subtract_description">Add or subtract years, months, days, time</string>
+    <string name="tool_datetime_interval_description">Duration between two dates or timestamps</string>
+    <string name="tool_calculus_derivatives_description">Symbolic and numerical derivatives, higher orders and partials</string>
+    <string name="tool_calculus_integrals_description">Indefinite and definite integration, exact where it exists</string>
+    <string name="tool_calculus_limits_description">Finite, one-sided and infinite limits</string>
+    <string name="tool_calculus_taylor_description">Expansions around a centre, with every coefficient</string>
+    <string name="tool_calculus_summations_description">Finite sums and products in sigma and pi notation</string>
+    <string name="tool_calculus_series_description">Convergence of an infinite series and its closed form</string>
+    <string name="tool_calculus_roots_description">Find the real roots of an equation</string>
+    <string name="tool_calculus_extrema_description">Stationary points, local extrema and critical points</string>
+    <string name="tool_calculus_graph_description">Plot a function, its derivative and an area under the curve</string>
+    <string name="tool_calculus_differential_equations_description">Solve ODEs symbolically or numerically, and graph the solution</string>
+    <string name="tool_calculus_multivariable_description">Partial derivatives, gradients, Hessians and multiple integrals</string>
+    <string name="tool_calculus_fourier_description">Fourier series, harmonics and the discrete transform</string>
+    <string name="tool_calculus_complex_description">Complex numbers, functions, contours and residues</string>
+    <string name="tool_calculus_pde_description">Heat, wave, Laplace and Poisson equations, solved numerically</string>
+    <string name="tool_advanced_measure_description">Sets, measures, countable additivity and the two integrals</string>
+    <string name="tool_advanced_topology_description">Open sets, closures, connectedness and homeomorphisms</string>
+    <string name="tool_advanced_functional_description">Norms, inner products, operators and projections</string>
+    <string name="tool_other_mileage_description">Trip distance, fuel economy and trip cost</string>
+    <string name="tool_other_electrical_circuits_description">Build a circuit, wire it up, and work out the voltages, currents and power</string>
+</resources>

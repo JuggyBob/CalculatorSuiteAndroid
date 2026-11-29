@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к инструментам здоровья. Ключи совпадают с исходным
+    файлом values/strings_explain_health.xml. Единицы измерения, константы
+    и аргументы (%1$s, %2$s, ...) не переводятся.
+-->
+<resources>
+    <string name="explain_health_bmi_explanation">Имперская константа %1$s учитывает точные определения единиц (%2$s), поэтому обе формы дают один и тот же индекс массы тела (ИМТ) для одного и того же человека. Границы категорий применяются к ИМТ, округлённому до одного знака после запятой.</string>
+    <string name="explain_health_calorie_explanation">1 MET соответствует обмену веществ в состоянии покоя (%1$s). Валовая величина включает эту долю покоя, чистая показывает только расход самой активности.</string>
+    <string name="explain_health_bodyfat_explanation">Регрессии по обхватам тела, принятые в ВМС США (Ходгдон–Беккет). Опубликованные константы заданы для измерений в дюймах, поэтому введённые сантиметры переводятся (%1$s) до вычисления по формуле.</string>
+    <!-- Сгенерированные движком пояснения: подставляются в Compose с резервным английским текстом -->
+    <string name="explain_health_bmi_note_who" formatted="false">Классификация ВОЗ для взрослых: дефицит массы ниже 18.5, норма 18.5 – 24.9, избыточная масса 25.0 – 29.9, ожирение 1-й степени 30.0 – 34.9, 2-й степени 35.0 – 39.9, 3-й степени 40.0 и выше.</string>
+    <string name="explain_health_bmi_note_screening" formatted="false">ИМТ — это скрининговый показатель, основанный только на росте и массе; он не является диагнозом и не описывает состав тела.</string>
+    <string name="explain_health_bmi_note_minor" formatted="false">Классификация массы тела только для взрослых не применяется к лицам младше 18 лет. ИМТ у детей и подростков оценивается по кривым роста с учётом возраста и пола, которых в этом инструменте нет. Показанное значение — то же соотношение роста и массы, но без категории.</string>
+    <string name="explain_health_bmi_note_band">Это значение попадает в диапазон «%1$s» (%2$s).</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">Границы категорий применяются к ИМТ, округлённому до одного знака после запятой.</string>
+    <string name="explain_health_body_fat_method" formatted="false">Метод обхватов ВМС США (регрессии Ходгдона–Беккета)</string>
+    <string name="explain_health_body_fat_limitation_0" formatted="false">Оценки по обхватам имеют погрешность измерения примерно ±3–4 процентных пункта.</string>
+    <string name="explain_health_body_fat_limitation_1" formatted="false">Точность различается в зависимости от пола, возраста и этнической группы; регрессии строились на конкретных популяциях.</string>
+    <string name="explain_health_body_fat_limitation_2" formatted="false">Формула статистически ненадёжна на краях диапазона (очень низкий или очень высокий процент жира в организме).</string>
+    <string name="explain_health_body_fat_limitation_3" formatted="false">Эта оценка носит информационный характер и не является диагнозом или медицинским заключением.</string>
+    <string name="explain_health_body_fat_note_inches" formatted="false">Опубликованные константы заданы для измерений в дюймах; введённые сантиметры переводятся (1 in = 2.54 cm) до вычисления по регрессии.</string>
+    <string name="explain_health_body_fat_note_clamped">Первичная оценка (%1$s%%) оказалась ниже надёжной нижней границы формулы и сообщается как %2$s%%; на этом краю диапазона значение ненадёжно.</string>
+    <string name="explain_health_body_fat_note_mass" formatted="false">Безжировая масса и масса жира вычисляются из оценочного процента и заданной массы тела.</string>
+    <string name="explain_health_calorie_note_source">Значения MET взяты из %1$s (представительные значения по видам активности).</string>
+    <string name="explain_health_calorie_note_variability" formatted="false">Расход энергии зависит от физической подготовки, техники, рельефа и состава тела; рассматривайте его как информационную оценку, а не как измерение.</string>
+    <string name="explain_health_calorie_note_gross_net" formatted="false">Валовой расход включает энергию, которую вы потратили бы в покое; чистый расход вычитает 1 MET (3.5 mL O₂/kg/min, ≈ 1 kcal/kg/h).</string>
+    <string name="explain_health_calorie_note_negative" formatted="false">Чистый расход отрицателен, потому что значение MET меньше 1 (ниже обмена веществ в покое).</string>
+    <!-- Устройство A/C/D: проверка роста, формула процента жира и токены -->
+    <string name="explain_health_bmi_validation_height_range">Рост должен быть от 50 cm до 250 cm</string>
+    <string name="explain_health_bmi_validation_height_positive">Рост должен быть больше нуля</string>
+    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(живот − шея) − 70.041·log₁₀(рост) + 36.76\n%2$s: %%BF = 163.205·log₁₀(талия + бёдра − шея) − 97.684·log₁₀(рост) − 78.387</string>
+    <string name="explain_health_calorie_var_energy">энергия</string>
+</resources>

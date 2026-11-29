@@ -1,5 +1,6 @@
 package com.calcsuite.ui.tools.electrical
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,7 +23,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.electrical.CalculatorResult
@@ -37,15 +40,32 @@ import com.calcsuite.ui.components.SegmentedChoice
 import java.math.BigDecimal
 
 /**
+ * Practical bounds for a mixed network. A pasted or deeply nested tree must
+ * not be allowed to grow until walking it exhausts the stack or the heap.
+ */
+object NetworkLimits {
+    const val MAX_ITEMS_PER_LEVEL = 20
+    const val MAX_TOTAL_ITEMS = 60
+    const val MAX_DEPTH = 4
+
+    /** Whether another part may be added at this depth. */
+    fun canAdd(depth: Int, levelSize: Int, total: Int): Boolean =
+        depth < MAX_DEPTH && levelSize < MAX_ITEMS_PER_LEVEL && total < MAX_TOTAL_ITEMS
+
+    /** Counts resistors and groups in a whole tree. */
+    fun count(items: List<NetworkItem>): Int = items.sumOf { item ->
+        if (item is NetworkGroup) 1 + count(item.children) else 1
+    }
+}
+
+/**
  * One resistor in the list.
  *
  * The name it is given never changes, so that removing one resistor does
- * not rename the others.
+ * not rename the others. The value is immutable: edits replace the object in
+ * the list, so a remembered derivation cannot keep looking at a stale item.
  */
-class ResistorInput(label: String, value: String) {
-    val label: String = label
-    var value: String by mutableStateOf(value)
-}
+data class ResistorInput(val label: String, val value: String)
 
 /**
  * The list of resistors of a series or parallel calculation.
@@ -84,12 +104,12 @@ fun ResistorListPanel(
 
     SectionCard(title = title) {
         NumberField(
-            label = "The source voltage (V)",
+            label = stringResource(R.string.tools_electrical_source_voltage_label),
             value = voltage,
             onValueChange = { voltage = it },
         )
         SegmentedChoice(
-            label = "SI prefix",
+            label = stringResource(R.string.tools_electrical_si_prefix),
             options = ElectricalUnits.prefixes.map { it.id to it.shortLabel },
             selected = prefix,
             onSelect = { prefix = it },
@@ -101,9 +121,9 @@ fun ResistorListPanel(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 NumberField(
-                    label = "${resistor.label} (Ω)",
+                    label = stringResource(R.string.tools_electrical_resistor_label, resistor.label),
                     value = resistor.value,
-                    onValueChange = { resistors[index].value = it },
+                    onValueChange = { resistors[index] = ResistorInput(resistor.label, it) },
                     modifier = Modifier.weight(1f),
                 )
                 IconButton(
@@ -111,25 +131,26 @@ fun ResistorListPanel(
                 ) {
                     Icon(
                         Icons.Filled.Close,
-                        contentDescription = "Take away ${resistor.label}",
+                        contentDescription = stringResource(R.string.tools_electrical_take_away_cd, resistor.label),
                     )
                 }
             }
         }
         ActionButton(
-            text = "Add resistor",
+            text = stringResource(R.string.tools_electrical_add_resistor),
             onClick = {
                 resistors.add(ResistorInput("R$next", "100"))
                 next++
             },
             icon = Icons.Filled.Add,
+            enabled = resistors.size < NetworkLimits.MAX_ITEMS_PER_LEVEL,
             modifier = Modifier.fillMaxWidth(),
         )
     }
 
     when (result) {
-        null -> InfoNote("Fill in the values to see the working.")
-        is CalcResult.Err -> InfoNote(result.error.message)
+        null -> InfoNote(stringResource(R.string.tools_electrical_fill_values))
+        is CalcResult.Err -> InfoNote(localizedElectricalError(result.error))
         is CalcResult.Ok -> CalculatorResultCard(result.value)
     }
 }
@@ -137,9 +158,9 @@ fun ResistorListPanel(
 /**
  * How the parts of a mixed network are joined.
  */
-enum class GroupKind(val label: String, val shortLabel: String) {
-    SERIES("in series", "Series"),
-    PARALLEL("in parallel", "Parallel"),
+enum class GroupKind(@StringRes val labelRes: Int, @StringRes val shortLabelRes: Int) {
+    SERIES(R.string.tools_electrical_group_in_series, R.string.tools_electrical_group_series),
+    PARALLEL(R.string.tools_electrical_group_in_parallel, R.string.tools_electrical_group_parallel),
 }
 
 /**
@@ -149,10 +170,8 @@ sealed interface NetworkItem {
     val label: String
 }
 
-/** One resistor of a mixed network. */
-class NetworkResistor(override val label: String, value: String) : NetworkItem {
-    var value: String by mutableStateOf(value)
-}
+/** One resistor of a mixed network. Edits replace it in the owning list. */
+data class NetworkResistor(override val label: String, val value: String) : NetworkItem
 
 /** A group of parts, joined in series or in parallel. */
 class NetworkGroup(
@@ -177,17 +196,21 @@ fun MixedNetworkPanel() {
             add(NetworkResistor("R2", "200"))
         }
     }
+    // Editing a resistor inside a group leaves the top-level item count and
+    // contents unchanged, so a remembered derivation keyed on those used to
+    // stay stale. Every edit anywhere in the tree bumps this revision.
+    var revision by remember { mutableStateOf(0) }
+    val onChanged: () -> Unit = { revision++ }
 
-    val network = remember(items.size, items.toString()) { toNetwork(items) }
+    val network = remember(revision) { toNetwork(items) }
     val v = Num.parseOrNull(voltage)
     val result = remember(network, v) {
         if (network == null) null else ElectricalCalculators.network(network, v)
     }
 
-    SectionCard(title = "A series and parallel network") {
+    SectionCard(title = stringResource(R.string.tools_electrical_mixed_network_title)) {
         Text(
-            "Add resistors, and say how they are joined. A group may hold " +
-                "other groups.",
+            stringResource(R.string.tools_electrical_mixed_network_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -195,10 +218,11 @@ fun MixedNetworkPanel() {
             items = items,
             next = next,
             onNext = { next = it },
+            onChanged = onChanged,
             modifier = Modifier.padding(top = 8.dp),
         )
         NumberField(
-            label = "The source voltage (V)",
+            label = stringResource(R.string.tools_electrical_source_voltage_label),
             value = voltage,
             onValueChange = { voltage = it },
             modifier = Modifier.padding(top = 8.dp),
@@ -206,8 +230,8 @@ fun MixedNetworkPanel() {
     }
 
     when (result) {
-        null -> InfoNote("Fill in the values to see the working.")
-        is CalcResult.Err -> InfoNote(result.error.message)
+        null -> InfoNote(stringResource(R.string.tools_electrical_fill_values))
+        is CalcResult.Err -> InfoNote(localizedElectricalError(result.error))
         is CalcResult.Ok -> CalculatorResultCard(result.value)
     }
 }
@@ -220,6 +244,8 @@ private fun NetworkItems(
     items: SnapshotStateList<NetworkItem>,
     next: Int,
     onNext: (Int) -> Unit,
+    onChanged: () -> Unit,
+    depth: Int = 0,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -230,15 +256,21 @@ private fun NetworkItems(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     NumberField(
-                        label = "${item.label} (Ω)",
+                        label = stringResource(R.string.tools_electrical_resistor_label, item.label),
                         value = item.value,
-                        onValueChange = { items[index] = item.copyValue(it) },
+                        onValueChange = {
+                            items[index] = item.copyValue(it)
+                            onChanged()
+                        },
                         modifier = Modifier.weight(1f),
                     )
-                    IconButton(onClick = { items.removeAt(index) }) {
+                    IconButton(onClick = {
+                        items.removeAt(index)
+                        onChanged()
+                    }) {
                         Icon(
                             Icons.Filled.Close,
-                            contentDescription = "Take away ${item.label}",
+                            contentDescription = stringResource(R.string.tools_electrical_take_away_cd, item.label),
                         )
                     }
                 }
@@ -246,24 +278,32 @@ private fun NetworkItems(
                     group = item,
                     next = next,
                     onNext = onNext,
-                    onRemove = { items.removeAt(index) },
+                    onChanged = onChanged,
+                    depth = depth + 1,
+                    onRemove = {
+                        items.removeAt(index)
+                        onChanged()
+                    },
                 )
             }
         }
+        val canAdd = NetworkLimits.canAdd(depth, items.size, items.size)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ActionButton(
-                text = "Add resistor",
+                text = stringResource(R.string.tools_electrical_add_resistor),
                 onClick = {
                     items.add(NetworkResistor("R$next", "100"))
                     onNext(next + 1)
+                    onChanged()
                 },
                 icon = Icons.Filled.Add,
+                enabled = canAdd,
                 modifier = Modifier.weight(1f),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ActionButton(
-                text = "Add series group",
+                text = stringResource(R.string.tools_electrical_add_series_group),
                 onClick = {
                     items.add(
                         NetworkGroup(
@@ -275,12 +315,14 @@ private fun NetworkItems(
                         ),
                     )
                     onNext(next + 1)
+                    onChanged()
                 },
                 icon = Icons.Filled.Add,
+                enabled = canAdd,
                 modifier = Modifier.weight(1f),
             )
             ActionButton(
-                text = "Add parallel group",
+                text = stringResource(R.string.tools_electrical_add_parallel_group),
                 onClick = {
                     items.add(
                         NetworkGroup(
@@ -292,8 +334,10 @@ private fun NetworkItems(
                         ),
                     )
                     onNext(next + 1)
+                    onChanged()
                 },
                 icon = Icons.Filled.Add,
+                enabled = canAdd,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -308,6 +352,8 @@ private fun GroupBox(
     group: NetworkGroup,
     next: Int,
     onNext: (Int) -> Unit,
+    onChanged: () -> Unit,
+    depth: Int = 1,
     onRemove: () -> Unit,
 ) {
     Column(
@@ -321,7 +367,11 @@ private fun GroupBox(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "${group.label}: a group ${group.kind.label}",
+                stringResource(
+                    R.string.tools_electrical_group_header,
+                    group.label,
+                    stringResource(group.kind.labelRes),
+                ),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.weight(1f),
@@ -329,7 +379,7 @@ private fun GroupBox(
             IconButton(onClick = onRemove) {
                 Icon(
                     Icons.Filled.Close,
-                    contentDescription = "Take away ${group.label}",
+                    contentDescription = stringResource(R.string.tools_electrical_take_away_cd, group.label),
                 )
             }
         }
@@ -337,24 +387,24 @@ private fun GroupBox(
             items = group.children,
             next = next,
             onNext = onNext,
+            onChanged = onChanged,
+            depth = depth,
         )
     }
 }
 
 /**
- * A copy of a resistor with a new value, so that the list notices the
- * change.
+ * A new resistor object with the new value. Returning a new instance (rather
+ * than mutating and returning `this`) lets the list observe the change.
  */
-private fun NetworkResistor.copyValue(value: String): NetworkResistor {
-    this.value = value
-    return this
-}
+private fun NetworkResistor.copyValue(value: String): NetworkResistor =
+    NetworkResistor(label, value)
 
 /**
  * The list of parts, as the network the engine works with.
  */
 private fun toNetwork(items: List<NetworkItem>): ResistorNetwork? {
-    if (items.isEmpty()) return null
+    if (items.isEmpty() || NetworkLimits.count(items) > NetworkLimits.MAX_TOTAL_ITEMS) return null
     val parts = items.map { item ->
         when (item) {
             is NetworkResistor -> {

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) prose for Geometry FormulaCard explanations and the one
+    hard-coded legend meaning. Formula notation, symbols and numeric literals
+    are passed as explicit positional arguments (%1$s, %2$s, ...) so they stay
+    unchanged. Translation agents add the translatable keys under values-<locale>.
+-->
+<resources>
+    <!-- 2D shapes -->
+    <string name="explain_geometry_shape_square_explanation">A square with side %1$s: area, perimeter and diagonal.</string>
+    <string name="explain_geometry_shape_rectangle_explanation">A rectangle with width %1$s and height %2$s.</string>
+    <string name="explain_geometry_shape_triangle_base_height_explanation">A base and the matching height fix the area only: the perimeter and the angles are not determined by them.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_explanation">Heron\'s formula. The three sides determine the whole triangle; the angles follow from the law of cosines.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_angle_explanation">Two sides and the angle between them; the third side follows from the law of cosines.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_explanation">An equilateral triangle with side %1$s. The circumradius is exactly twice the inradius.</string>
+    <string name="explain_geometry_shape_parallelogram_explanation">The base and the perpendicular height give the area; the slanted side is needed for the perimeter and the angles.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_explanation">A rhombus with diagonals %1$s and %2$s; the diagonals bisect each other at a right angle.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_explanation">A rhombus with side %1$s and interior angle %2$s; the two diagonals have lengths %3$s and %4$s.</string>
+    <string name="explain_geometry_shape_trapezoid_explanation">Parallel sides %1$s and %2$s with height %3$s; the legs %4$s and %5$s are needed for the perimeter.</string>
+    <string name="explain_geometry_shape_circle_explanation">A circle with radius %1$s; give exactly one of radius, diameter or circumference.</string>
+    <string name="explain_geometry_shape_semicircle_explanation">Half of a disc: the perimeter includes the straight edge along the diameter.</string>
+    <string name="explain_geometry_shape_semicircle_var_arc" translatable="false">πr</string>
+    <string name="explain_geometry_shape_ellipse_explanation">Semi-axes %1$s and %2$s. The perimeter has no exact elementary form, so Ramanujan\'s second approximation is used.</string>
+    <string name="explain_geometry_shape_polygon_side_explanation">A regular %1$s-gon with side %2$s.</string>
+    <string name="explain_geometry_shape_polygon_circumradius_explanation">A regular %1$s-gon inscribed in a circle of radius %2$s.</string>
+
+    <!-- 3D bodies -->
+    <string name="explain_geometry_body_cube_explanation">A cube with edge %1$s: volume, total and lateral surface, diagonals.</string>
+    <string name="explain_geometry_body_rectangular_prism_explanation">A box with edges %1$s, %2$s and %3$s.</string>
+    <string name="explain_geometry_body_sphere_explanation">A sphere of radius %1$s; %2$s is the great-circle circumference.</string>
+    <string name="explain_geometry_body_hemisphere_explanation">Half a sphere with the flat circular base included in the total surface.</string>
+    <string name="explain_geometry_body_cylinder_explanation">A right circular cylinder with radius %1$s and height %2$s.</string>
+    <string name="explain_geometry_body_cone_explanation">A right circular cone; %1$s is the slant height along the side.</string>
+    <string name="explain_geometry_body_square_pyramid_explanation">A regular right square pyramid: the apex sits above the centre of the base.</string>
+    <string name="explain_geometry_body_triangular_prism_explanation">A right prism with an equilateral triangle of side %1$s as base.</string>
+    <string name="explain_geometry_body_tetrahedron_explanation">A regular tetrahedron: all four faces are equilateral triangles of side %1$s.</string>
+    <string name="explain_geometry_body_general_pyramid_explanation">Any triangular base with the perpendicular height %1$s; the lateral faces need the horizontal position of the apex as well.</string>
+
+    <!-- Engine-generated prose, resolved at the Compose seam with per-item English fallback -->
+    <string name="explain_geometry_shape_square_validation_0" formatted="false">The diagonal s√2 is irrational; the displayed value is rounded.</string>
+    <string name="explain_geometry_shape_rectangle_validation_0" formatted="false">The diagonal √(w² + h²) is rational only for special widths and heights; the displayed value is rounded.</string>
+    <string name="explain_geometry_shape_triangle_base_height_validation_0" formatted="false">A base and a height fix the area only: infinitely many triangles share them, so the side lengths, perimeter and angles are not determined.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_validation_0" formatted="false">The law of cosines is evaluated with inverse trigonometry, so the angles are approximate to about 15 significant digits.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_angle">C = %1$s° is the angle between sides a and b.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_precision" formatted="false">The third side follows from the law of cosines; the angles are approximate to about 15 significant digits.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_validation_0" formatted="false">All values except the perimeter involve √3 and are rounded; the circumradius is exactly twice the inradius (√3/3 = 2 × √3/6).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_angle">The angle follows from sin θ = height / slanted side = %1$s/%2$s ≈ %3$s° (the display is rounded).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_side" formatted="false">The slanted side is needed for the perimeter and angles only; the area uses base and height alone.</string>
+    <string name="explain_geometry_shape_parallelogram_validation_diagonals" formatted="false">The diagonals depend on which way the slanted side leans, which the inputs do not fix.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_0" formatted="false">A rhombus with diagonals p and q has side √((p/2)² + (q/2)²); the diagonals bisect each other at a right angle.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_1" formatted="false">The angles are approximate to about 15 significant digits.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_0" formatted="false">The two diagonals satisfy p² + q² = 4a² for the given side a.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_1" formatted="false">Values involving sin θ, cos θ and square roots are rounded.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_both_legs" formatted="false">Bases and height fix the area; provide both legs to obtain the perimeter.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_one_leg" formatted="false">Both legs are required for the perimeter; only one was given.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_area" formatted="false">The legs do not affect the area, and the height does not follow from the legs alone.</string>
+    <string name="explain_geometry_common_validation_pi" formatted="false">π is used at 34-digit precision; displayed values are rounded.</string>
+    <string name="explain_geometry_shape_semicircle_validation_0" formatted="false">The perimeter of a semicircle includes the straight diameter edge (arc + 2r = r(π + 2)).</string>
+    <string name="explain_geometry_shape_ellipse_validation_axes" formatted="false">Semi-axis a was smaller than b; the axes were used exactly as entered (the ellipse is the same shape, rotated).</string>
+    <string name="explain_geometry_shape_polygon_validation_0" formatted="false">The polygon is assumed regular (all sides and angles equal); trigonometric values are computed at 34-digit precision and displayed rounded.</string>
+    <string name="explain_geometry_body_cube_validation_0" formatted="false">The diagonals involve √2 and √3; the displayed values are rounded.</string>
+    <string name="explain_geometry_body_rectangular_prism_validation_0" formatted="false">The space diagonal √(a² + b² + c²) is shown rounded.</string>
+    <string name="explain_geometry_body_hemisphere_validation_0" formatted="false">Total surface area includes the flat circular base (3πr²).</string>
+    <string name="explain_geometry_body_cylinder_validation_0" formatted="false">A right circular cylinder is assumed: the axis is perpendicular to the circular bases.</string>
+    <string name="explain_geometry_body_cone_validation_0" formatted="false">A right circular cone is assumed; the apex angle is the full opening angle at the tip and is approximate to about 15 significant digits.</string>
+    <string name="explain_geometry_body_square_pyramid_validation_0" formatted="false">A regular right square pyramid is assumed: the apex sits vertically above the centre of the square base and all four triangular faces are congruent.</string>
+    <string name="explain_geometry_body_triangular_prism_validation_0" formatted="false">A right prism is assumed: the three rectangular side faces rise perpendicular to an equilateral base of side a.</string>
+    <string name="explain_geometry_body_tetrahedron_validation_0" formatted="false">A regular tetrahedron is assumed: all four faces are equilateral triangles of side a and the apex lies above the centroid of the base.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_height" formatted="false">The height is the perpendicular distance from the apex to the plane of the base; the volume does not depend on where the apex sits above the base.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_faces" formatted="false">The lateral faces are not determined by the base sides and the height alone — the horizontal position of the apex is needed as well.</string>
+
+    <!-- The five prose step templates (engine-generated). All other steps are
+         notation-only and stay English; formulas/symbols/values are %n$s args. -->
+    <string name="explain_geometry_shape_triangle_two_sides_step_perimeter">Perimeter = a + b + c ≈ %1$s, so s ≈ %2$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_p">Angle at the p-diagonal vertices = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_q">Angle at the q-diagonal vertices = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_long_diagonal">Diagonal across the θ vertices = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_short_diagonal">Diagonal across the other vertices = %1$s</string>
+</resources>

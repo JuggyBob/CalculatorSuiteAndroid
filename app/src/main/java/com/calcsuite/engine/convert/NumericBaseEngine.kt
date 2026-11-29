@@ -2,8 +2,9 @@ package com.calcsuite.engine.convert
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigInteger
 
 /**
@@ -53,13 +54,31 @@ object NumericBaseEngine {
      */
     fun parse(text: String, base: Int): CalcResult<BigInteger> {
         if (!validBase(base)) {
-            return err(ErrorKind.InvalidInput, "Base must be between $MIN_BASE and $MAX_BASE")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Base must be between $MIN_BASE and $MAX_BASE",
+                EngineErrorKeysConvert.CONVERT_BASE_OUT_OF_RANGE,
+                MIN_BASE.toString(),
+                MAX_BASE.toString(),
+            )
         }
         if (text.length > MAX_INPUT_LENGTH) {
-            return err(ErrorKind.InvalidInput, "Input is too long (at most $MAX_INPUT_LENGTH characters)")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Input is too long (at most $MAX_INPUT_LENGTH characters)",
+                EngineErrorKeysConvert.CONVERT_BASE_INPUT_TOO_LONG,
+                MAX_INPUT_LENGTH.toString(),
+            )
         }
         var body = text.trim()
-        if (body.isEmpty()) return err(ErrorKind.InvalidInput, "Enter a value in base $base")
+        if (body.isEmpty()) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Enter a value in base $base",
+                EngineErrorKeysConvert.CONVERT_BASE_EMPTY,
+                base.toString(),
+            )
+        }
 
         var negative = false
         when (body.first()) {
@@ -77,7 +96,14 @@ object NumericBaseEngine {
                 body = body.substring(2)
             }
         }
-        if (body.isEmpty()) return err(ErrorKind.InvalidInput, "Enter a value in base $base")
+        if (body.isEmpty()) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Enter a value in base $base",
+                EngineErrorKeysConvert.CONVERT_BASE_EMPTY,
+                base.toString(),
+            )
+        }
 
         var result = BigInteger.ZERO
         val radix = BigInteger.valueOf(base.toLong())
@@ -85,9 +111,13 @@ object NumericBaseEngine {
             if (c == ' ' || c == '_') continue // grouping separators are tolerated
             val digit = digitValue(c)
             if (digit < 0 || digit >= base) {
-                return err(
+                return errLocalized(
                     ErrorKind.InvalidInput,
                     "Character '$c' is not a valid digit in base $base (valid digits: ${digitRange(base)})",
+                    EngineErrorKeysConvert.CONVERT_BASE_INVALID_DIGIT,
+                    c.toString(),
+                    base.toString(),
+                    digitRange(base),
                 )
             }
             result = result.multiply(radix).add(BigInteger.valueOf(digit.toLong()))
@@ -156,30 +186,46 @@ object NumericBaseEngine {
      */
     fun toFixedWidth(value: BigInteger, bits: Int, signed: Boolean = true): CalcResult<String> {
         if (bits !in WIDTHS) {
-            return err(ErrorKind.InvalidInput, "Fixed width must be 8, 16, 32 or 64 bits")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Fixed width must be 8, 16, 32 or 64 bits",
+                EngineErrorKeysConvert.CONVERT_BASE_FIXED_WIDTH,
+            )
         }
         val two = BigInteger.ONE.shiftLeft(bits)
         val binary = if (signed) {
             val min = two.shiftRight(1).negate()
             val max = two.shiftRight(1).subtract(BigInteger.ONE)
             if (value < min || value > max) {
-                return err(
+                return errLocalized(
                     ErrorKind.Overflow,
                     "$value does not fit in a signed $bits-bit value (range ${rangeText(bits, true)})",
+                    EngineErrorKeysConvert.CONVERT_BASE_SIGNED_OVERFLOW,
+                    value.toString(),
+                    bits.toString(),
+                    rangeText(bits, true),
                 )
             }
             if (value.signum() < 0) two.add(value) else value
         } else {
             if (value.signum() < 0) {
-                return err(
+                return errLocalized(
                     ErrorKind.Overflow,
                     "$value is negative and cannot be an unsigned $bits-bit value (range ${rangeText(bits, false)})",
+                    EngineErrorKeysConvert.CONVERT_BASE_UNSIGNED_NEGATIVE,
+                    value.toString(),
+                    bits.toString(),
+                    rangeText(bits, false),
                 )
             }
             if (value >= two) {
-                return err(
+                return errLocalized(
                     ErrorKind.Overflow,
                     "$value does not fit in an unsigned $bits-bit value (range ${rangeText(bits, false)})",
+                    EngineErrorKeysConvert.CONVERT_BASE_UNSIGNED_OVERFLOW,
+                    value.toString(),
+                    bits.toString(),
+                    rangeText(bits, false),
                 )
             }
             value
@@ -198,23 +244,33 @@ object NumericBaseEngine {
      */
     fun fromTwosComplement(text: String, base: Int, bits: Int): CalcResult<BigInteger> {
         if (bits !in WIDTHS) {
-            return err(ErrorKind.InvalidInput, "Fixed width must be 8, 16, 32 or 64 bits")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Fixed width must be 8, 16, 32 or 64 bits",
+                EngineErrorKeysConvert.CONVERT_BASE_FIXED_WIDTH,
+            )
         }
         val parsed = when (val parsedResult = parse(text, base)) {
             is CalcResult.Ok -> parsedResult.value
-            is CalcResult.Err -> return err(parsedResult.error.kind, parsedResult.error.message)
+            // Forward the original Err so its localization carrier survives.
+            is CalcResult.Err -> return parsedResult
         }
         if (parsed.signum() < 0) {
-            return err(
+            return errLocalized(
                 ErrorKind.InvalidInput,
                 "Two's complement input is a bit pattern; remove the minus sign",
+                EngineErrorKeysConvert.CONVERT_BASE_TWOS_NEGATIVE,
             )
         }
         val two = BigInteger.ONE.shiftLeft(bits)
         if (parsed >= two) {
-            return err(
+            return errLocalized(
                 ErrorKind.Overflow,
                 "$parsed does not fit in $bits bits (maximum ${two.subtract(BigInteger.ONE)})",
+                EngineErrorKeysConvert.CONVERT_BASE_TWOS_OVERFLOW,
+                parsed.toString(),
+                bits.toString(),
+                two.subtract(BigInteger.ONE).toString(),
             )
         }
         return ok(if (parsed >= two.shiftRight(1)) parsed.subtract(two) else parsed)

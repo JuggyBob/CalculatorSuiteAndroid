@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Shared UI text for the common Compose components. English (en-GB)
+    baseline only; translation agents add these keys under values-<locale>.
+    Formula notation, unit symbols, animation labels and test tags are never
+    part of this file.
+-->
+<resources>
+    <!-- ToolScaffold / PageTopBar / ExpandablePanel -->
+    <string name="common_back_cd">Back</string>
+    <string name="common_favourite_add_cd">Add to favourites</string>
+    <string name="common_favourite_remove_cd">Remove from favourites</string>
+    <string name="common_collapse_cd">Collapse</string>
+    <string name="common_expand_cd">Expand</string>
+
+    <!-- Inputs: selector sheet and search -->
+    <string name="common_search">Search</string>
+    <string name="common_select">Select</string>
+    <string name="common_selected_cd">Selected</string>
+    <string name="common_close">Close</string>
+
+    <!-- Validation and local persistence fallbacks (shared by every tool) -->
+    <string name="common_invalid_number">Enter a valid number</string>
+    <string name="common_number_out_of_range">The number is outside the supported range</string>
+    <string name="common_storage_error">Settings could not be saved or read. Check that the device has free space; defaults may be in use.</string>
+    <string name="common_history_corrupt">Saved history could not be read. A readable copy was kept as a backup before replacement; a new calculation will start a fresh history.</string>
+
+    <!-- Results: clipboard, copy actions and step overflow -->
+    <string name="common_clipboard_label">Result</string>
+    <string name="common_copied">Copied</string>
+    <string name="common_copy_result_cd">Copy result</string>
+    <string name="common_copy_labelled">Copy %1$s</string>
+    <string name="common_save_to_history_cd">Save to history</string>
+    <plurals name="common_more_count">
+        <item quantity="one">… (%1$d more)</item>
+        <item quantity="other">… (%1$d more)</item>
+    </plurals>
+
+    <!-- Explainer section titles -->
+    <string name="explain_definition_title">Definition</string>
+    <string name="explain_formula_title">Formula</string>
+    <string name="explain_conditions_title">Conditions</string>
+    <string name="explain_method_title">Method</string>
+    <string name="explain_steps_title">Steps</string>
+    <string name="explain_step_by_step_work_title">Step-by-step work</string>
+    <string name="explain_working_title">Working</string>
+    <string name="explain_interpretation_title">Interpretation</string>
+    <string name="explain_verification_title">Verification</string>
+    <string name="explain_limitations_title">Limitations</string>
+    <string name="explain_result_and_meaning_title">Result and meaning</string>
+    <string name="explain_formula_and_variables_title">Formula and variables</string>
+    <string name="explain_where_title">Where</string>
+    <string name="explain_step_by_step_calculation_title">Step-by-step calculation</string>
+    <string name="explain_why_formula_applies_title">Why this formula applies</string>
+    <string name="explain_variable_symbol_meaning">%1$s — %2$s</string>
+    <string name="explain_used_value">Used: %1$s %2$s</string>
+</resources>

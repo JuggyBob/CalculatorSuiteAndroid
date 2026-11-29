@@ -33,12 +33,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.engine.algebra.inequality.InequalityMode
 import com.calcsuite.engine.algebra.inequality.InequalityResult
 import com.calcsuite.engine.algebra.inequality.InequalitySolver
 import com.calcsuite.ui.components.ExpandablePanel
+import com.calcsuite.ui.components.ExplainerCard
+import com.calcsuite.ui.components.ExplainerEntry
 import com.calcsuite.ui.components.FormulaCard
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.PlainField
@@ -48,6 +53,10 @@ import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
+import com.calcsuite.ui.i18n.InequalityExplanationL10n
+import com.calcsuite.ui.i18n.localizedInequalityNotes
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedInequalityString
 import com.calcsuite.ui.tools.ToolArgs
 import com.calcsuite.ui.tools.prefill
 
@@ -97,13 +106,17 @@ fun InequalityToolScreen(args: ToolArgs) {
             IconButton(onClick = { expanded = !expanded }) {
                 Icon(
                     if (expanded) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
+                    contentDescription = if (expanded) {
+                        stringResource(R.string.tools_algebra_collapse_cd)
+                    } else {
+                        stringResource(R.string.tools_algebra_expand_cd)
+                    },
                 )
             }
         },
     ) {
         if (!expanded) {
-            SectionCard(title = "Inequality") {
+            SectionCard(title = stringResource(R.string.tools_algebra_inequality_title)) {
                 // A system is written as one expression per field, so the
                 // keyboard never has to produce a new line.
                 val shown = if (mode == InequalityMode.SYSTEM) {
@@ -114,7 +127,11 @@ fun InequalityToolScreen(args: ToolArgs) {
                 for (index in 0 until shown) {
                     if (index >= expressions.size) expressions.add("")
                     PlainField(
-                        label = if (shown == 1) "Expression" else "Expression ${index + 1}",
+                        label = if (shown == 1) {
+                            stringResource(R.string.tools_algebra_inequality_expression)
+                        } else {
+                            stringResource(R.string.tools_algebra_inequality_expression_numbered, index + 1)
+                        },
                         value = expressions.getOrElse(index) { "" },
                         onValueChange = { expressions[index] = it },
                         placeholder = if (index == 0) "2x + 3 < 11" else "x - 4 > 0",
@@ -126,20 +143,29 @@ fun InequalityToolScreen(args: ToolArgs) {
                     TextButton(onClick = { expressions.add("") }) {
                         Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Add expression")
+                        Text(stringResource(R.string.tools_algebra_inequality_add_expression))
                     }
                 }
                 SegmentedChoice(
-                    label = "Mode",
-                    options = InequalityMode.entries.map { it to it.label },
+                    label = stringResource(R.string.tools_algebra_mode),
+                    options = InequalityMode.entries.map {
+                        it to localizedInequalityString(InequalityExplanationL10n.modeLabel(it.label), it.label)
+                    },
                     selected = mode,
                     onSelect = { modeName = it.name },
                 )
                 Text(
-                    mode.hint,
+                    localizedInequalityString(InequalityExplanationL10n.modeHint(mode.hint), mode.hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                ExpandablePanel(title = stringResource(R.string.tools_algebra_syntax_help)) {
+                    Text(
+                        stringResource(R.string.tools_algebra_inequality_syntax_functions),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = {
                         val example = EXAMPLES[mode] ?: "2x + 3 < 11"
@@ -149,7 +175,7 @@ fun InequalityToolScreen(args: ToolArgs) {
                     }) {
                         Icon(Icons.Filled.Lightbulb, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Example")
+                        Text(stringResource(R.string.tools_algebra_example))
                     }
                     TextButton(onClick = {
                         expressions.clear()
@@ -159,7 +185,7 @@ fun InequalityToolScreen(args: ToolArgs) {
                     }) {
                         Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Clear")
+                        Text(stringResource(R.string.tools_algebra_clear))
                     }
                 }
             }
@@ -169,9 +195,9 @@ fun InequalityToolScreen(args: ToolArgs) {
             null -> Unit
 
             is InequalityResult.Failed -> ResultCard(
-                label = "Could not solve",
+                label = stringResource(R.string.tools_algebra_inequality_could_not_solve),
                 value = null,
-                error = current.message,
+                error = localizedEngineError(current.l10n, current.message),
             )
 
             is InequalityResult.Plane -> PlaneResult(
@@ -205,23 +231,23 @@ private fun SolvedResult(
 ) {
     val solution = current.solution
     ResultCard(
-        label = "Solution in ${current.variable}",
+        label = stringResource(R.string.tools_algebra_inequality_solution_in, current.variable),
         value = solution.toIntervalNotation(),
         approx = current.approximate,
         caption = if (current.approximate) {
-            "Computed numerically, so the critical points are approximate."
+            stringResource(R.string.tools_algebra_inequality_approx_caption)
         } else {
             null
         },
     )
     ResultRow(
-        label = "Set-builder form",
+        label = stringResource(R.string.tools_algebra_inequality_set_builder),
         value = solution.toSetBuilder(current.variable),
         emphasis = false,
     )
 
     if (!expanded) {
-        SectionCard(title = "Number line") {
+        SectionCard(title = stringResource(R.string.tools_algebra_number_line)) {
             NumberLineView(
                 intervals = solution.intervals,
                 criticalPoints = current.criticalPoints,
@@ -230,39 +256,59 @@ private fun SolvedResult(
                 labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                "A filled circle is included, an open circle is excluded, and a ring in red is a " +
-                    "point where the expression is undefined.",
+                stringResource(R.string.tools_algebra_inequality_legend),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
 
-    if (current.domainNote != null) {
-        InfoNote(current.domainNote)
+    val domainNote = current.domainNote
+    if (domainNote != null) {
+        InfoNote(
+            localizedInequalityString(
+                InequalityExplanationL10n.domainNote(domainNote),
+                domainNote,
+            ),
+        )
     }
 
     if (!expanded) {
-        ExpandablePanel(title = "Step-by-step solution") {
-            StepsCard(steps = current.steps)
-        }
-        ExpandablePanel(title = "Why does this work?") {
-            Text(
-                current.principle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-        }
+        ExplainerCard(
+            entries = listOf(
+                ExplainerEntry(stringResource(R.string.tools_algebra_step_by_step)) {
+                    StepsCard(steps = localizedInequalityNotes(current.steps, InequalityExplanationL10n::step))
+                },
+                ExplainerEntry(stringResource(R.string.tools_algebra_why_it_works)) {
+                    Text(
+                        localizedInequalityString(
+                            InequalityExplanationL10n.principle(current.principle),
+                            current.principle,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                },
+            ),
+        )
     } else {
-        StepsCard(steps = current.steps)
+        StepsCard(steps = localizedInequalityNotes(current.steps, InequalityExplanationL10n::step))
     }
 
     if (current.signChart.isNotEmpty()) {
-        SectionCard(title = "Sign chart") {
+        SectionCard(title = stringResource(R.string.tools_algebra_sign_chart)) {
             current.signChart.forEach { row ->
                 ResultRow(
                     label = row.interval,
-                    value = "${row.sign} → ${if (row.accepted) "included" else "excluded"}",
+                    value = stringResource(
+                        R.string.tools_algebra_inequality_sign_row,
+                        localizedInequalityString(InequalityExplanationL10n.sign(row.sign), row.sign),
+                        if (row.accepted) {
+                            stringResource(R.string.tools_algebra_inequality_included)
+                        } else {
+                            stringResource(R.string.tools_algebra_inequality_excluded)
+                        },
+                    ),
                     emphasis = row.accepted,
                 )
             }
@@ -271,11 +317,10 @@ private fun SolvedResult(
 
     FormulaCard(
         formula = "a < b  ⟺  a − b < 0",
-        explanation = "Moving everything to one side turns the inequality into a comparison " +
-            "against zero, which is what makes a sign chart possible.",
+        explanation = stringResource(R.string.tools_algebra_inequality_formula_explanation),
         variables = listOf(
-            "a" to "the left-hand side of the inequality",
-            "b" to "the right-hand side",
+            "a" to stringResource(R.string.tools_algebra_inequality_var_left),
+            "b" to stringResource(R.string.tools_algebra_inequality_var_right),
         ),
     )
 }
@@ -294,21 +339,25 @@ private fun PlaneResult(
 ) {
     val system = current.system
     ResultCard(
-        label = "Feasible region",
+        label = stringResource(R.string.tools_algebra_feasible_region),
         value = if (system.region.isEmpty()) {
-            "No solution"
+            stringResource(R.string.tools_algebra_no_solution)
         } else {
-            "${system.region.size} corner points"
+            pluralStringResource(
+                R.plurals.tools_algebra_inequality_corner_points,
+                system.region.size,
+                system.region.size,
+            )
         },
         caption = if (system.region.isEmpty()) {
-            "The shaded sides do not overlap anywhere."
+            stringResource(R.string.tools_algebra_inequality_no_region_caption)
         } else {
-            "The region shown is clipped to the visible window; it may continue beyond it."
+            stringResource(R.string.tools_algebra_inequality_clipped_caption)
         },
     )
 
     if (!expanded) {
-        SectionCard(title = "Coordinate plane") {
+        SectionCard(title = stringResource(R.string.tools_algebra_inequality_coordinate_plane)) {
             var planeView by remember { mutableStateOf(PlaneView.Default) }
             PlaneView(
                 halfPlanes = system.halfPlanes,
@@ -330,13 +379,11 @@ private fun PlaneResult(
                 TextButton(onClick = { planeView = PlaneView.Default }) {
                     Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Reset view")
+                    Text(stringResource(R.string.tools_algebra_reset_view))
                 }
             }
             Text(
-                "A solid line is a boundary that may be included, a dashed one is strict. " +
-                    "The shaded region is where every inequality holds at once. Drag the plane to " +
-                    "pan it and pinch to zoom; a drag that starts beside the plane scrolls the page.",
+                stringResource(R.string.tools_algebra_inequality_plane_legend),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -344,21 +391,28 @@ private fun PlaneResult(
     }
 
     if (!expanded) {
-        ExpandablePanel(title = "Step-by-step solution") {
-            StepsCard(steps = system.steps)
-        }
-        ExpandablePanel(title = "Why does this work?") {
-            Text(
-                system.principle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-        }
+        ExplainerCard(
+            entries = listOf(
+                ExplainerEntry(stringResource(R.string.tools_algebra_step_by_step)) {
+                    StepsCard(steps = localizedInequalityNotes(system.steps, InequalityExplanationL10n::planeStep))
+                },
+                ExplainerEntry(stringResource(R.string.tools_algebra_why_it_works)) {
+                    Text(
+                        localizedInequalityString(
+                            InequalityExplanationL10n.principle(system.principle),
+                            system.principle,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                },
+            ),
+        )
     } else {
-        StepsCard(steps = system.steps)
+        StepsCard(steps = localizedInequalityNotes(system.steps, InequalityExplanationL10n::planeStep))
     }
 
-    SectionCard(title = "Check a point") {
+    SectionCard(title = stringResource(R.string.tools_algebra_inequality_check_point)) {
         PlainField(
             label = "x",
             value = probeX,
@@ -380,19 +434,27 @@ private fun PlaneResult(
             val all = checks.all { it.second }
             ResultRow(
                 label = "($x, $y)",
-                value = if (all) "satisfies every inequality" else "does not satisfy them all",
+                value = if (all) {
+                    stringResource(R.string.tools_algebra_inequality_satisfies_all)
+                } else {
+                    stringResource(R.string.tools_algebra_inequality_not_satisfy_all)
+                },
                 emphasis = all,
             )
             checks.forEach { (plane, ok) ->
                 ResultRow(
                     label = plane.original,
-                    value = if (ok) "holds" else "fails",
+                    value = if (ok) {
+                        stringResource(R.string.tools_algebra_inequality_holds)
+                    } else {
+                        stringResource(R.string.tools_algebra_inequality_fails)
+                    },
                     emphasis = ok,
                 )
             }
         } else {
             Text(
-                "Enter both coordinates to see whether that point satisfies the system.",
+                stringResource(R.string.tools_algebra_inequality_enter_coordinates),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    健康类 FormulaCard 解释文本的简体中文（zh）版本。单位等式和数值常数均作为显式
+    位置参数（%1$s、%2$s 等）传入，记号保持不变。本类别的变量含义已由字符串资源提供。
+-->
+<resources>
+    <string name="explain_health_bmi_explanation">英制常数 %1$s 已纳入精确的单位定义（%2$s），因此两种形式对同一个人给出相同的 BMI。分级区间按四舍五入到一位小数的 BMI 判定。</string>
+    <string name="explain_health_calorie_explanation">1 MET 相当于静息代谢率（%1$s）。总消耗包含这部分静息份额，净消耗仅为活动本身的消耗。</string>
+    <string name="explain_health_bodyfat_explanation">美国海军围度回归公式（Hodgdon–Beckett）。已公布的常数以英寸为测量单位定义，因此厘米输入在计算前会先换算（%1$s）。</string>
+
+    <!-- 引擎生成的说明文本，在 Compose 层按条目回退到英文 -->
+    <string name="explain_health_bmi_note_who" formatted="false">世界卫生组织成人分级：体重过低低于 18.5，正常范围 18.5 – 24.9，超重 25.0 – 29.9，肥胖一级 30.0 – 34.9，二级 35.0 – 39.9，三级 40.0 及以上。</string>
+    <string name="explain_health_bmi_note_screening" formatted="false">BMI 仅依据身高和体重进行筛查；它不是诊断，也不能反映身体成分。</string>
+    <string name="explain_health_bmi_note_minor" formatted="false">仅适用于成人的体重分级不适用于 18 岁以下人群。儿童和青少年的 BMI 需按年龄和性别特异的生长曲线解读，本工具未实现该曲线。所示数值仍为同样的身高与体重关系，但不附带分级。</string>
+    <string name="explain_health_bmi_note_band">该数值落在“%1$s”区间（%2$s）。</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">分级边界按四舍五入到一位小数的 BMI 判定。</string>
+    <string name="explain_health_body_fat_method" formatted="false">美国海军围度法（Hodgdon–Beckett 回归公式）</string>
+    <string name="explain_health_body_fat_limitation_0" formatted="false">围度估算存在约 ±3–4 个百分点的测量误差。</string>
+    <string name="explain_health_body_fat_limitation_1" formatted="false">准确度因性别、年龄和人种而异；回归公式基于特定人群拟合。</string>
+    <string name="explain_health_body_fat_limitation_2" formatted="false">在极端值（体脂率极低或极高）处，该公式在统计上不可靠。</string>
+    <string name="explain_health_body_fat_limitation_3" formatted="false">该估算仅供参考，不构成诊断或医学评估。</string>
+    <string name="explain_health_body_fat_note_inches" formatted="false">已公布的常数以英寸为测量单位定义；厘米输入在计算回归公式前会先换算（1 in = 2.54 cm）。</string>
+    <string name="explain_health_body_fat_note_clamped">原始估算值（%1$s%%）低于公式的可靠下限，故按 %2$s%% 报告；该极端值下的结果不可靠。</string>
+    <string name="explain_health_body_fat_note_mass" formatted="false">去脂质量和脂肪质量由估算百分比与输入的体重推算。</string>
+    <string name="explain_health_calorie_note_source">MET 值取自 %1$s（按活动类别给出的代表值）。</string>
+    <string name="explain_health_calorie_note_variability" formatted="false">能量消耗因体能、技术、地形和身体成分而异；请将其视为参考性估算，而非实测值。</string>
+    <string name="explain_health_calorie_note_gross_net" formatted="false">总消耗包含在静息状态下也会消耗的能量；净消耗减去 1 MET（3.5 mL O₂/kg/min，≈ 1 kcal/kg/h）。</string>
+    <string name="explain_health_calorie_note_negative" formatted="false">净消耗为负值，因为 MET 值低于 1（低于静息代谢）。</string>
+
+    <!-- 设备限定 A/C/D：BMI 校验、体脂公式与词元资源 -->
+    <string name="explain_health_bmi_validation_height_range">身高必须在 50 cm 至 250 cm 之间</string>
+    <string name="explain_health_bmi_validation_height_positive">身高必须大于零</string>
+    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(腹围 − 颈围) − 70.041·log₁₀(身高) + 36.76\n%2$s: %%BF = 163.205·log₁₀(腰围 + 臀围 − 颈围) − 97.684·log₁₀(身高) − 78.387</string>
+    <string name="explain_health_calorie_var_energy">能量</string>
+</resources>

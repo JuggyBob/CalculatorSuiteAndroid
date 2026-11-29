@@ -188,11 +188,16 @@ class ShapeEngineTest {
         exact("25", square.primary!!, "area")
         exact("20", quantity(square, "Perimeter (unit)"), "perimeter")
         assertClose(bd("5").multiply(sqrt2), quantity(square, "Diagonal across θ vertices (unit)"), 1e-9, "diagonal θ")
-        val expected = bd("5").multiply(bd("5")).multiply(
-            BigDecimal.valueOf(kotlin.math.sin(Math.toRadians(60.0))),
-        )
-        val sixty = okValue(ShapeEngine.rhombusFromSideAngle(bd("5"), bd("60")))
+        val expected = BigDecimal.valueOf(kotlin.math.sin(Math.toRadians(60.0)))
+        val sixty = okValue(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("60")))
         assertClose(expected, sixty.primary!!, 1e-9, "area at 60°")
+        assertClose(bd("1"), quantity(sixty, "Diagonal across θ vertices (unit)"), 1e-9, "60° diagonal")
+        assertClose(sqrt3, quantity(sixty, "Diagonal across other vertices (unit)"), 1e-9, "120° diagonal")
+        assertTrue(sixty.steps.any { it.contains("a√(2 − 2cos θ)") })
+
+        val obtuse = okValue(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("120")))
+        assertClose(sqrt3, quantity(obtuse, "Diagonal across θ vertices (unit)"), 1e-9, "120° diagonal")
+        assertClose(bd("1"), quantity(obtuse, "Diagonal across other vertices (unit)"), 1e-9, "60° diagonal")
     }
 
     @Test fun rhombusRejects() {
@@ -217,6 +222,19 @@ class ShapeEngineTest {
         assertTrue(r.unavailable.isEmpty())
         val oneLeg = okValue(ShapeEngine.trapezoid(bd("4"), bd("6"), bd("3"), bd("3")))
         assertTrue("one leg is not enough", oneLeg.unavailable.any { it.startsWith("Perimeter") })
+    }
+
+    @Test fun trapezoidRejectsLegsThatCannotSpanTheBaseDifference() {
+        val result = ShapeEngine.trapezoid(bd("1"), bd("100"), bd("1"), bd("1"), bd("1"))
+        val err = error(result)
+        assertEquals(ErrorKind.Inconsistent, err.kind)
+        assertTrue(err.message.contains("cannot span"))
+    }
+
+    @Test fun trapezoidAcceptsLegsWhoseReachExactlySpansTheBases() {
+        val r = okValue(ShapeEngine.trapezoid(bd("1"), bd("5"), bd("3"), bd("3"), bd("5")))
+        exact("9", r.primary!!, "area")
+        exact("14", quantity(r, "Perimeter (unit)"), "perimeter")
     }
 
     // ----------------------------------------------------------------- circle

@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) — testi delle schede di spiegazione del calcolo differenziale e integrale.
+    Le chiavi sono le stesse del file inglese. Notazione matematica, simboli,
+    nomi di variabili e valori numerici non vengono tradotti. I valori dinamici
+    arrivano come argomenti posizionali (%1$s, %2$d, ...) e vanno mantenuti tali.
+-->
+<resources>
+    <!-- Derivata -->
+    <string name="explain_calculus_derivative_definition">La derivata misura quanto velocemente cambia una funzione. È la pendenza della tangente alla curva in un punto, calcolata come limite della pendenza di una corda quando i due punti si avvicinano.</string>
+    <string name="explain_calculus_derivative_symbol_0">la derivata di f rispetto a x</string>
+    <string name="explain_calculus_derivative_symbol_1">deriva la seguente espressione rispetto a x</string>
+    <string name="explain_calculus_derivative_symbol_2">una piccola variazione di x, usata dal controllo della differenza centrale</string>
+    <string name="explain_calculus_derivative_symbol_3">il punto in cui viene misurata la pendenza</string>
+    <string name="explain_calculus_derivative_condition_0">L\'espressione deve essere analizzabile come funzione della variabile scelta.</string>
+    <string name="explain_calculus_derivative_condition_1">Il limite qui sopra deve esistere nel punto perché sia definita la pendenza della tangente.</string>
+    <string name="explain_calculus_derivative_condition_2">Una derivata parziale tiene fisse tutte le altre variabili.</string>
+    <string name="explain_calculus_derivative_method">L\'espressione viene scomposta in un albero e derivata con le regole della somma, del prodotto, del quoziente, della potenza e della catena. La derivata stampata viene semplificata prima di essere mostrata, e lo svolgimento indica la regola usata.</string>
+    <string name="explain_calculus_derivative_step_no_result">Non è stata prodotta alcuna derivata. Controlla che l\'espressione sia analizzabile e che usi una funzione che il derivatore conosce.</string>
+    <!-- Etichette dei passi del motore. La notazione matematica è un argomento
+         posizionale e non viene tradotta. -->
+    <string name="explain_calculus_derivative_step_rule_sum_difference">Regola della somma/differenza: deriva ogni termine separatamente.</string>
+    <string name="explain_calculus_derivative_step_rule_product">Regola del prodotto: %1$s</string>
+    <string name="explain_calculus_derivative_step_rule_quotient">Regola del quoziente: %1$s</string>
+    <string name="explain_calculus_derivative_step_rule_power_chain">Regola della potenza/composta: d/d%1$s a^b = a^b · (b\'·ln a + b·a\'/a).</string>
+    <string name="explain_calculus_derivative_step_rule_chain">Regola della catena: d/d%1$s f(g) = f\'(g)·g\'.</string>
+    <string name="explain_calculus_derivative_step_rule_constant">La derivata di una costante è 0.</string>
+    <string name="explain_calculus_derivative_interpretation">La risposta dà la pendenza di %1$s in ogni %2$s in cui è definita. La scheda Verifiche in un punto valuta sia f sia f′ nel valore scelto.</string>
+    <string name="explain_calculus_derivative_verification">La scheda Verifiche in un punto confronta la f′ stampata al valore scelto %1$s con una differenza centrale (f(%1$s+h) − f(%1$s−h)) ÷ 2h per h = 1e-6. Un accordo entro lo 0,1 per cento conferma la risposta simbolica in quel punto.</string>
+    <string name="explain_calculus_derivative_limitations">La derivazione è simbolica per le funzioni che il parser conosce; una funzione sconosciuta qui non può essere derivata. Il controllo numerico testa un solo punto, e le derivazioni ripetute appartengono allo strumento Serie di Taylor.</string>
+
+    <!-- Integrale -->
+    <string name="explain_calculus_integral_definition">Una primitiva inverte la derivazione: F′(x) = f(x). Un integrale definito somma aree con segno tra la curva e l\'asse orizzontale, quindi l\'area sotto l\'asse conta come negativa.</string>
+    <string name="explain_calculus_integral_symbol_0">l\'integrale indefinito, una famiglia di primitive</string>
+    <string name="explain_calculus_integral_symbol_1">una primitiva la cui derivata è f(x)</string>
+    <string name="explain_calculus_integral_symbol_2">la costante di integrazione, la stessa per ogni primitiva</string>
+    <string name="explain_calculus_integral_symbol_3">i limiti inferiore e superiore dell\'integrale definito</string>
+    <string name="explain_calculus_integral_symbol_4">la funzione da integrare, detta integrando</string>
+    <string name="explain_calculus_integral_condition_0">Il pannello indefinito segnala quando non viene riconosciuta alcuna primitiva elementare.</string>
+    <string name="explain_calculus_integral_condition_1">L\'integrale definito richiede che f sia definita in tutto l\'intervallo; una singolarità al suo interno viene segnalata invece di ricevere un valore.</string>
+    <string name="explain_calculus_integral_condition_2">Invertire i limiti cambia il segno della risposta definita.</string>
+    <string name="explain_calculus_integral_method">Il risultato indefinito si ottiene riconoscendo schemi noti e semplificando la primitiva. Il risultato definito viene integrato numericamente con un raffinamento adattivo di Simpson, quindi non si sostituisce in una primitiva.</string>
+    <string name="explain_calculus_integral_step_no_result">Non è stato prodotto alcun risultato definito. Controlla l\'espressione e i due limiti.</string>
+    <string name="explain_calculus_integral_interpretation">Il valore indefinito è una famiglia di funzioni che differiscono per una costante. Per %1$s il valore definito è l\'area con segno da %2$s a %3$s. Un valore negativo significa che una parte maggiore della curva sta sotto l\'asse.</string>
+    <string name="explain_calculus_integral_verification_zero_width">I due limiti sono uguali, quindi l\'intervallo ha larghezza zero e il valore 0 segue senza campionare la funzione.</string>
+    <string name="explain_calculus_integral_verification_simpson">Simpson adattivo confronta la stima sull\'intero intervallo con la somma delle due stime sui semintervalli. Suddivide finché la loro differenza relativa supera 1e-13, fino a una profondità di 24, e segnala una singolarità se un campione non è definito.</string>
+    <string name="explain_calculus_integral_limitations">Il pannello indefinito riconosce polinomi, 1/x, e^x, sin, cos e somme e multipli costanti di questi; altri input vengono segnalati come privi di primitiva elementare. I valori definiti sono numerici anche quando esiste una primitiva elementare. La banda ombreggiata sul grafico è un disegno, non questo valore calcolato.</string>
+
+    <!-- Limite -->
+    <string name="explain_calculus_limit_definition">Un limite è il valore a cui una funzione si avvicina mentre la sua variabile si avvicina a un punto. La funzione non deve necessariamente essere definita in quel punto perché il limite esista.</string>
+    <string name="explain_calculus_limit_symbol_0">l\'operatore limite</string>
+    <string name="explain_calculus_limit_symbol_1">la variabile si avvicina al punto dal lato o dai lati scelti</string>
+    <string name="explain_calculus_limit_symbol_2">la funzione il cui comportamento viene studiato</string>
+    <string name="explain_calculus_limit_symbol_3">il valore a cui la funzione si avvicina</string>
+    <string name="explain_calculus_limit_condition_0">Il punto deve essere un numero; Infinity e -Infinity chiedono un andamento all\'infinito.</string>
+    <string name="explain_calculus_limit_condition_1">La sostituzione diretta dà il limite solo dove la funzione è continua.</string>
+    <string name="explain_calculus_limit_condition_2">Per un limite bilatero i valori a sinistra e a destra devono concordare.</string>
+    <string name="explain_calculus_limit_method">Lo strumento prova prima la sostituzione diretta. Se non è definita, campiona i lati scelti a una piccola distanza dal punto, oppure campiona valori grandi della variabile per un limite all\'infinito.</string>
+    <string name="explain_calculus_limit_step_no_result">Non è stato prodotto alcun limite. Controlla l\'espressione e il punto a cui si avvicina.</string>
+    <string name="explain_calculus_limit_interpretation">Il valore è ciò a cui %1$s tende mentre %2$s si avvicina a %3$s. Le parole \'non esiste\' significano che i lati campionati discordano, oppure che non è stato trovato un andamento finito.</string>
+    <string name="explain_calculus_limit_verification">Lo strumento segnala quale metodo ha usato. Per un limite numerico bilatero valuta f in %1$s ± 1e-4 e accetta la risposta solo quando i due valori differiscono al massimo dell\'1 per cento in termini relativi. All\'infinito valuta in ±10⁶ e poi in un valore dieci volte più grande.</string>
+    <string name="explain_calculus_limit_limitations">Il limite numerico è una stima da un piccolo scostamento, quindi una funzione che cambia rapidamente o oscilla può ingannarlo. Lo strumento non semplifica l\'algebra a mano. Le risposte unilaterali dipendono dal lato selezionato.</string>
+
+    <!-- Serie -->
+    <string name="explain_calculus_series_definition">Una serie infinita è la somma dei termini di una successione. Converge quando le sue somme parziali si avvicinano a un valore finito, e diverge altrimenti.</string>
+    <string name="explain_calculus_series_symbol_0">somma i termini sull\'intervallo di indici indicato</string>
+    <string name="explain_calculus_series_symbol_1">il rapporto costante di una serie geometrica</string>
+    <string name="explain_calculus_series_symbol_2">l\'indice che va dal primo all\'ultimo termine</string>
+    <string name="explain_calculus_series_symbol_3">il primo e l\'ultimo indice inseriti</string>
+    <string name="explain_calculus_series_symbol_4">il valore di un termine all\'indice %1$s</string>
+    <string name="explain_calculus_series_condition_0">Una forma chiusa viene usata solo per un termine r^%1$s con un rapporto r numerico.</string>
+    <string name="explain_calculus_series_condition_1">La forma chiusa geometrica richiede |r| &lt; 1; altrimenti la serie diverge.</string>
+    <string name="explain_calculus_series_condition_2">Una somma parziale è limitata a 5000 termini.</string>
+    <string name="explain_calculus_series_method">Il motore riconosce r^%1$s e applica la somma geometrica, oppure controlla se i termini si riducono. Per qualsiasi altro termine somma un numero finito di termini e riporta quella somma parziale.</string>
+    <string name="explain_calculus_series_step_no_result">Non è stato prodotto alcun risultato di serie. Controlla l\'espressione e i due indici.</string>
+    <string name="explain_calculus_series_interpretation">Per %1$s il verdetto dice se la serie ha una somma finita e fornisce la forma chiusa quando è nota. Un verdetto di somma parziale è solo il totale sull\'intervallo inserito, non un\'affermazione sulla serie infinita.</string>
+    <string name="explain_calculus_series_verification">Per un termine geometrico lo svolgimento stampa il rapporto e confronta |r| con 1 prima di usare r^%1$s ÷ (1 − r). Per gli altri termini confronta il termine al primo indice con il termine 50 indici dopo per vedere se i termini tendono a zero.</string>
+    <string name="explain_calculus_series_limitations">Solo i termini geometrici hanno una forma chiusa qui. Gli altri verdetti derivano da un controllo finito della grandezza dei termini, non da una dimostrazione generale di convergenza, e gli intervalli oltre 5000 termini vengono rifiutati.</string>
+
+    <!-- Serie di Taylor -->
+    <string name="explain_calculus_taylor_definition">Una serie di Taylor scrive una funzione vicino a un punto come somma di potenze di (x − a). I coefficienti derivano dalle derivate della funzione in quel punto. Per a = 0 si chiama serie di Maclaurin.</string>
+    <string name="explain_calculus_taylor_symbol_0">il centro dello sviluppo, qui %1$s</string>
+    <string name="explain_calculus_taylor_symbol_1">la k-esima derivata valutata nel centro</string>
+    <string name="explain_calculus_taylor_symbol_2">il fattoriale di k, che divide quella derivata</string>
+    <string name="explain_calculus_taylor_symbol_3">la potenza massima conservata, da 0 a 12</string>
+    <string name="explain_calculus_taylor_symbol_4">il punto vicino al centro in cui viene usata la serie</string>
+    <string name="explain_calculus_taylor_condition_0">La funzione deve essere definita nel centro.</string>
+    <string name="explain_calculus_taylor_condition_1">Ogni derivata fino all\'ordine scelto deve essere derivabile simbolicamente.</string>
+    <string name="explain_calculus_taylor_condition_2">L\'ordine deve essere un numero intero tra 0 e 12.</string>
+    <string name="explain_calculus_taylor_method">Lo strumento deriva l\'espressione ripetutamente, semplifica dopo ogni passo, valuta ogni derivata nel centro e divide per k!. Ogni coefficiente viene stampato nella scheda Termini.</string>
+    <string name="explain_calculus_taylor_step_no_result">Non è stato prodotto alcuno sviluppo. Controlla l\'espressione, il centro e un ordine da 0 a 12.</string>
+    <string name="explain_calculus_taylor_interpretation">Per %1$s il verdetto indica l\'ordine, e la scheda Termini elenca il termine costante e ogni coefficiente. Fermarsi a quell\'ordine lascia un resto, quindi la serie è un\'approssimazione lontano dal centro.</string>
+    <string name="explain_calculus_taylor_verification">La scheda Termini stampa f(%1$s) e ogni coefficiente f⁽ᵏ⁾(%1$s) ÷ k!, così ciascuno può essere confrontato con la derivata della funzione inserita nel centro. Se una derivata non è definita lì, lo svolgimento lo segnala.</string>
+    <string name="explain_calculus_taylor_limitations">I coefficienti vengono valutati in doppia precisione, non esattamente. L\'ordine è limitato a 12, la serie è affidabile solo vicino al centro e lo strumento non stima il resto.</string>
+
+    <!-- Somma e prodotto -->
+    <string name="explain_calculus_sum_product_definition">La sommazione aggiunge i valori di un\'espressione per ogni indice intero in un intervallo. La notazione di prodotto moltiplica invece gli stessi valori.</string>
+    <string name="explain_calculus_sum_product_symbol_0">somma i termini sull\'intervallo di indici</string>
+    <string name="explain_calculus_sum_product_symbol_1">moltiplica i fattori sull\'intervallo di indici</string>
+    <string name="explain_calculus_sum_product_symbol_2">il termine o fattore valutato all\'indice %1$s</string>
+    <string name="explain_calculus_sum_product_symbol_3">il primo e l\'ultimo indice intero</string>
+    <string name="explain_calculus_sum_product_symbol_4">l\'indice che aumenta di uno ogni volta</string>
+    <string name="explain_calculus_sum_product_condition_0">Entrambi i limiti devono essere numeri interi e il limite superiore non deve essere inferiore a quello inferiore.</string>
+    <string name="explain_calculus_sum_product_condition_1">Ogni termine o fattore nell\'intervallo deve essere definito.</string>
+    <string name="explain_calculus_sum_product_condition_2">Una somma è limitata a 100000 termini e un prodotto a 5000 fattori.</string>
+    <string name="explain_calculus_sum_product_method">Il motore valuta l\'espressione per ogni indice intero e accumula una somma o un prodotto in doppia precisione. Lo svolgimento indica quanti valori sono stati usati.</string>
+    <string name="explain_calculus_sum_product_step_no_sum">Non è stata prodotta alcuna somma. Controlla l\'espressione e i due indici.</string>
+    <string name="explain_calculus_sum_product_interpretation">La risposta somma o moltiplica i valori di %1$s sull\'intervallo esatto inserito. Modificare uno dei due limiti cambia il numero di valori usati.</string>
+    <string name="explain_calculus_sum_product_verification">Lo svolgimento stampa il numero di termini o fattori valutati, così puoi controllare l\'intervallo rispetto all\'input. Il motore si ferma con un errore di dominio al primo indice in cui l\'espressione non è definita.</string>
+    <string name="explain_calculus_sum_product_limitations">I risultati sono accumulazioni in doppia precisione, non somme o prodotti esatti. È supportato un solo indice. Gli intervalli oltre 100000 termini per una somma o 5000 fattori per un prodotto vengono rifiutati.</string>
+
+    <!-- Radici -->
+    <string name="explain_calculus_roots_definition">Una radice di una funzione è un valore di x per cui f(x) = 0. Su un grafico è un attraversamento dell\'asse orizzontale, oppure un punto in cui la curva lo tocca.</string>
+    <string name="explain_calculus_roots_symbol_0">la funzione di cui si cercano gli zeri</string>
+    <string name="explain_calculus_roots_symbol_1">il valore che annulla la funzione</string>
+    <string name="explain_calculus_roots_symbol_2">gli estremi dell\'intervallo di ricerca</string>
+    <string name="explain_calculus_roots_symbol_3">un breve intervallo che si sa contenere una radice</string>
+    <string name="explain_calculus_roots_condition_0">L\'intervallo deve essere ordinato in senso crescente e f deve essere definita al suo interno.</string>
+    <string name="explain_calculus_roots_condition_1">La bisezione richiede che f cambi segno attraverso l\'intervallo.</string>
+    <string name="explain_calculus_roots_condition_2">La funzione dovrebbe essere continua sull\'intervallo; un salto può sembrare un attraversamento.</string>
+    <string name="explain_calculus_roots_method">Il motore scansiona l\'intervallo in 2000 punti, dimezza ogni intervallo in cui il segno cambia finché non è largo 1e-12, e rifinisce la radice con il metodo di Newton. I risultati più vicini di 1e-8 vengono uniti.</string>
+    <string name="explain_calculus_roots_step_no_result">Non sono state prodotte radici. Controlla l\'espressione e l\'intervallo di ricerca.</string>
+    <string name="explain_calculus_roots_interpretation">Ogni numero riportato annulla %1$s entro la tolleranza della scansione. Un risultato vuoto significa che non è stato trovato alcun cambio di segno in questo intervallo, non che la funzione non abbia radici altrove.</string>
+    <string name="explain_calculus_roots_verification">Ogni radice proviene da un intervallo in cui la funzione cambia segno, rifinito finché la sua larghezza non supera 1e-12. Lo svolgimento riporta quante radici sono state trovate e l\'intervallo scansionato.</string>
+    <string name="explain_calculus_roots_limitations">Una radice che tocca l\'asse senza cambiare segno non viene trovata. Radici molto vicine possono essere unite, e le radici complesse sono fuori dallo strumento. Viene cercato solo l\'intervallo scelto.</string>
+
+    <!-- Estremi -->
+    <string name="explain_calculus_extrema_definition">Un estremo è un massimo locale o un minimo locale. In un punto stazionario interno la prima derivata è zero, e la seconda derivata dice di che tipo di punto si tratta.</string>
+    <string name="explain_calculus_extrema_symbol_0">la prima derivata, zero in un punto stazionario</string>
+    <string name="explain_calculus_extrema_symbol_1">la seconda derivata, il cui segno classifica il punto</string>
+    <string name="explain_calculus_extrema_symbol_2">la posizione del punto stazionario</string>
+    <string name="explain_calculus_extrema_symbol_3">l\'intervallo in cui si cercano i punti stazionari</string>
+    <string name="explain_calculus_extrema_condition_0">La funzione deve essere derivabile simbolicamente nei punti considerati.</string>
+    <string name="explain_calculus_extrema_condition_1">Il punto deve stare dentro l\'intervallo scelto; gli estremi non vengono testati.</string>
+    <string name="explain_calculus_extrema_condition_2">Serve una seconda derivata non zero per etichettare un massimo o un minimo.</string>
+    <string name="explain_calculus_extrema_method">Lo strumento deriva f, cerca le radici di f′ dentro l\'intervallo e valuta f in ciascuna. Classifica ogni punto con f″ dove può essere valutata, e altrimenti con una differenza centrale di f′.</string>
+    <string name="explain_calculus_extrema_step_no_result">Non sono stati prodotti punti stazionari. Controlla l\'espressione e l\'intervallo.</string>
+    <string name="explain_calculus_extrema_interpretation">Ogni riga per %1$s dà x, il valore f(x) e la classificazione. Il risultato è locale: un punto vicino, o fuori dall\'intervallo, può essere più alto o più basso.</string>
+    <string name="explain_calculus_extrema_verification">Ogni punto è una radice della prima derivata stampata dentro l\'intervallo, e la sua etichetta segue il segno della seconda derivata lì. Lo svolgimento stampa f′ e il numero di punti trovati.</string>
+    <string name="explain_calculus_extrema_limitations">Gli estremi dell\'intervallo e gli angoli non stazionari non vengono considerati. La scansione può mancare un punto stazionario in cui f′ tocca zero senza cambiare segno, e f″ = 0 viene segnalato come punto stazionario piuttosto che come massimo o minimo definito.</string>
+
+    <!-- Grafico -->
+    <string name="explain_calculus_graph_definition">Un grafico disegna il valore di una funzione in funzione della sua variabile. La stessa immagine può mostrare la derivata come curva tratteggiata e ombreggiare l\'area sotto la funzione tra due limiti.</string>
+    <string name="explain_calculus_graph_symbol_0">la curva continua che viene tracciata</string>
+    <string name="explain_calculus_graph_symbol_1">la curva tratteggiata, la derivata simbolica di f</string>
+    <string name="explain_calculus_graph_symbol_2">l\'asse orizzontale; il grafico traccia sempre lungo x</string>
+    <string name="explain_calculus_graph_symbol_3">i limiti della banda ombreggiata sotto la curva</string>
+    <string name="explain_calculus_graph_condition_0">L\'espressione deve essere analizzabile; altrimenti lo strumento segnala che non c\'è nulla da tracciare.</string>
+    <string name="explain_calculus_graph_condition_1">Il grafico usa x come variabile indipendente, anche se l\'espressione contiene altre lettere.</string>
+    <string name="explain_calculus_graph_condition_2">Vengono disegnati solo i valori campionati finiti. Valori non definiti, infiniti o molto grandi interrompono la curva invece di creare un picco.</string>
+    <string name="explain_calculus_graph_method">La funzione viene campionata in tutta la larghezza visibile con un numero di punti tra 120 e 900, e il tracciato viene interrotto dove un valore non è utilizzabile. La derivata si trova simbolicamente e viene disegnata tratteggiata. La banda ombreggiata usa 240 campioni limitati alla finestra x visibile.</string>
+    <string name="explain_calculus_graph_step_parse_failure">L\'espressione non è stata analizzata, quindi non è stata tracciata alcuna curva.</string>
+    <string name="explain_calculus_graph_step_plotted">Tracciato f = %1$s in tutta la finestra x visibile.</string>
+    <string name="explain_calculus_graph_step_derivative">Disegnata la derivata tratteggiata f′ = %1$s.</string>
+    <string name="explain_calculus_graph_interpretation">La curva continua mostra %1$s nella vista attuale. Trascina per spostarti e pizzica per ingrandire attorno al punto che tocchi. Reimposta la vista riporta l\'intervallo da −10 a 10 su entrambi gli assi.</string>
+    <string name="explain_calculus_graph_verification">Il disegno campiona f in 120 ÷ 900 valori di x in tutta la vista e salta i valori non definiti, infiniti o superiori a 1e12. L\'ombreggiatura usa 240 campioni limitati alla finestra, e la lettura valuta f direttamente al limite inferiore. Sono controlli di tracciamento, non una risoluzione.</string>
+    <string name="explain_calculus_graph_limitations">Il grafico usa solo x. Il campionamento può mancare picchi stretti o oscillazioni rapide tra due punti, quindi l\'immagine è un\'illustrazione piuttosto che una dimostrazione. La banda ombreggiata è disegnata dai campioni e non è il valore di Simpson adattivo dello strumento Integrali.</string>
+
+    <!-- Complessi: aritmetica -->
+    <string name="explain_calculus_complex_arithmetic_definition">L\'aritmetica complessa estende i numeri reali aggiungendo una parte immaginaria, con i² = −1. È ciò di cui hanno bisogno il piano, i polinomi e la funzione esponenziale.</string>
+    <string name="explain_calculus_complex_arithmetic_symbol_0">l\'unità immaginaria, con i² = −1</string>
+    <string name="explain_calculus_complex_arithmetic_symbol_1">il coniugato di z, che è a − bi</string>
+    <string name="explain_calculus_complex_arithmetic_condition_0">La divisione richiede un divisore non nullo.</string>
+    <string name="explain_calculus_complex_arithmetic_method">Le regole sono quelle dell\'aritmetica ordinaria, tenendo conto di i² = −1, e il denominatore viene razionalizzato moltiplicando per il coniugato.</string>
+    <string name="explain_calculus_complex_arithmetic_step_a">a = %1$s e b = %2$s.</string>
+    <string name="explain_calculus_complex_arithmetic_step_result">Il risultato è %1$s.</string>
+    <string name="explain_calculus_complex_arithmetic_interpretation">Il modulo è la distanza dall\'origine e l\'argomento è l\'angolo, quindi un numero complesso è un punto e una lunghezza con una direzione.</string>
+    <string name="explain_calculus_complex_arithmetic_limitations">Il logaritmo, le radici e le potenze sono presi sul ramo principale, quindi un valore con parte immaginaria tra −π e π. Gli altri valori differiscono per multipli di 2πi.</string>
+
+    <!-- Complessi: olomorfia -->
+    <string name="explain_calculus_complex_holomorphic_definition">Una funzione complessa è olomorfa dove può essere derivata come funzione complessa. Le equazioni di Cauchy–Riemann sono la condizione necessaria.</string>
+    <string name="explain_calculus_complex_holomorphic_symbol_0">le parti reale e immaginaria della funzione</string>
+    <string name="explain_calculus_complex_holomorphic_condition_0">La funzione deve essere definita e derivabile in un intorno del punto, lontano da eventuali tagli di ramo.</string>
+    <string name="explain_calculus_complex_holomorphic_method">Le quattro derivate parziali vengono calcolate con differenze finite con un passo piccolo, e i due membri di ciascuna equazione vengono confrontati.</string>
+    <string name="explain_calculus_complex_holomorphic_step_derivatives">La funzione è stata valutata nel punto, e le derivate parziali sono state calcolate con un passo di %1$s.</string>
+    <string name="explain_calculus_complex_holomorphic_step_residual">Il residuo |uₓ − v_y| + |u_y + vₓ| è %1$s.</string>
+    <string name="explain_calculus_complex_holomorphic_interpretation">Quando il residuo è piccolo le due equazioni valgono entro la precisione del controllo, che è ciò che ti aspetteresti da una funzione olomorfa in quel punto.</string>
+    <string name="explain_calculus_complex_holomorphic_verification">Il residuo è un controllo numerico diretto delle due equazioni in quel punto.</string>
+    <string name="explain_calculus_complex_holomorphic_limitations">Questo è un controllo numerico in un solo punto, non una dimostrazione. Un punto in cui le equazioni capitano di valere non dice nulla sulla funzione altrove, e le differenze finite possono essere ingannate da una funzione non derivabile.</string>
+
+    <!-- Complessi: contorno -->
+    <string name="explain_calculus_complex_contour_definition">Un integrale di contorno somma i valori di una funzione complessa lungo una curva nel piano complesso.</string>
+    <string name="explain_calculus_complex_contour_symbol_0">il contorno, dato da z(t)</string>
+    <string name="explain_calculus_complex_contour_symbol_1">la derivata della curva, che porta la direzione e la lunghezza di ogni piccolo tratto</string>
+    <string name="explain_calculus_complex_contour_condition_0">La funzione deve essere definita lungo tutto il contorno.</string>
+    <string name="explain_calculus_complex_contour_condition_1">Il risultato dipende dal verso in cui viene percorso il contorno, e da quale contorno viene scelto.</string>
+    <string name="explain_calculus_complex_contour_method">La funzione viene riportata sulla curva, moltiplicata per la derivata della curva e integrata con la regola adattiva di Simpson.</string>
+    <string name="explain_calculus_complex_contour_step_curve">La curva è (x(t), y(t)) = (%1$s, %2$s).</string>
+    <string name="explain_calculus_complex_contour_step_integral">L\'integrale è stato valutato in %1$s.</string>
+    <string name="explain_calculus_complex_contour_interpretation">Quando la funzione ha un polo dentro un contorno chiuso semplice, l\'integrale è 2πi volte il residuo, e il valore non dipende dalla forma esatta del contorno.</string>
+    <string name="explain_calculus_complex_contour_limitations">Il risultato è un\'approssimazione numerica dell\'integrale di contorno, non una forma chiusa.</string>
+
+    <!-- Complessi: residuo -->
+    <string name="explain_calculus_complex_residue_definition">Un residuo è il coefficiente di (z − z₀)⁻¹ nello sviluppo di una funzione vicino a un polo. È ciò che il teorema dei residui conta.</string>
+    <string name="explain_calculus_complex_residue_symbol_0">il punto esaminato</string>
+    <string name="explain_calculus_complex_residue_symbol_1">l\'ordine del polo</string>
+    <string name="explain_calculus_complex_residue_condition_0">Il punto deve essere una singolarità della funzione perché il residuo conti qualcosa.</string>
+    <string name="explain_calculus_complex_residue_method">Il limite di (z − z₀)ᵏ·f(z) viene preso lungo diverse direzioni con un passo che si riduce, e i valori vengono mediati.</string>
+    <string name="explain_calculus_complex_residue_interpretation">Il teorema dei residui dice che l\'integrale della funzione attorno a un contorno chiuso semplice è 2πi volte la somma dei residui dei poli al suo interno.</string>
+    <string name="explain_calculus_complex_residue_limitations">Il residuo è una stima numerica da un limite, e il limite viene preso solo lungo poche direzioni. Non è un calcolo simbolico del coefficiente.</string>
+
+    <!-- PDE: una dimensione -->
+    <string name="explain_calculus_pde_1d_definition">L\'equazione del calore descrive come si diffonde il calore lungo un\'asta, e l\'equazione delle onde descrive come viaggia un\'onda lungo una corda.</string>
+    <string name="explain_calculus_pde_1d_symbol_0">la quantità modellata, ad esempio la temperatura</string>
+    <string name="explain_calculus_pde_1d_symbol_1">il passo spaziale</string>
+    <string name="explain_calculus_pde_1d_symbol_2">il passo temporale</string>
+    <string name="explain_calculus_pde_1d_condition_0">Il passo temporale deve soddisfare la condizione di stabilità, altrimenti i numeri crescono invece di stabilizzarsi.</string>
+    <string name="explain_calculus_pde_1d_condition_1">Devono essere forniti la condizione iniziale e i due valori al bordo.</string>
+    <string name="explain_calculus_pde_1d_interpretation">Ogni riga dell\'immagine è la forma dell\'asta in un dato istante, e le righe insieme mostrano come cambia quella forma.</string>
+    <string name="explain_calculus_pde_1d_verification">I valori al bordo vengono imposti a ogni passo, quindi sono soddisfatti esattamente dalla soluzione numerica.</string>
+    <string name="explain_calculus_pde_1d_limitations">Questa è un\'approssimazione numerica con un errore di troncamento di ordine Δx² nello spazio. Non è la soluzione esatta dell\'equazione.</string>
+
+    <!-- PDE: due dimensioni -->
+    <string name="explain_calculus_pde_2d_definition">L\'equazione di Laplace dice che il valore è una media dei suoi vicini, e l\'equazione di Poisson aggiunge un termine sorgente.</string>
+    <string name="explain_calculus_pde_2d_symbol_0">la quantità modellata</string>
+    <string name="explain_calculus_pde_2d_symbol_1">la sorgente, per l\'equazione di Poisson</string>
+    <string name="explain_calculus_pde_2d_condition_0">I valori al bordo devono essere forniti, altrimenti il problema non ha una soluzione unica.</string>
+    <string name="explain_calculus_pde_2d_condition_1">Il rilassamento si ferma quando i valori smettono di cambiare, quindi la risposta è precisa quanto permette la tolleranza.</string>
+    <string name="explain_calculus_pde_2d_interpretation">L\'immagine è lo stato stazionario: la forma che la quantità assume quando ha smesso di cambiare.</string>
+    <string name="explain_calculus_pde_2d_verification">I valori al bordo non vengono mai modificati dal rilassamento, quindi valgono esattamente.</string>
+    <string name="explain_calculus_pde_2d_limitations">Questa è un\'approssimazione numerica. La regione è un quadrato, e il bordo è dato da una sola espressione lungo tutti e quattro i lati.</string>
+
+    <!-- Serie di Fourier -->
+    <string name="explain_calculus_fourier_series_definition">Una serie di Fourier scrive una funzione periodica come somma di seni e coseni, i cui periodi sono sottomultipli interi del periodo della funzione.</string>
+    <string name="explain_calculus_fourier_series_symbol_0">il periodo della funzione</string>
+    <string name="explain_calculus_fourier_series_symbol_1">i coefficienti coseno e seno dell\'n-esima armonica</string>
+    <string name="explain_calculus_fourier_series_symbol_2">il numero di armoniche conservate</string>
+    <string name="explain_calculus_fourier_series_condition_0">La funzione deve essere periodica con periodo T perché la serie converga a essa.</string>
+    <string name="explain_calculus_fourier_series_condition_1">I coefficienti si trovano con integrazione numerica, quindi sono stime piuttosto che valori esatti.</string>
+    <string name="explain_calculus_fourier_series_method">Ogni coefficiente è l\'integrale della funzione moltiplicata per la funzione di base, diviso per il periodo. Gli integrali usano una regola composita fissa di Simpson con abbastanza pannelli per risolvere l\'armonica più alta conservata.</string>
+    <string name="explain_calculus_fourier_series_step_basis">La funzione viene sviluppata nella base cos(2πnx/T) e sin(2πnx/T), che si ripete con il periodo T = %1$s.</string>
+    <string name="explain_calculus_fourier_series_step_constant">Il termine costante è</string>
+    <string name="explain_calculus_fourier_series_step_a0">  a₀ = (2/T)·∫ f(x) dx = %1$s</string>
+    <string name="explain_calculus_fourier_series_step_a">  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_b">  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_truncated">La serie troncata è</string>
+    <string name="explain_calculus_fourier_series_step_rendered">  %1$s</string>
+    <string name="explain_calculus_fourier_series_step_rms">La differenza quadratica media tra la funzione e la serie troncata su un periodo è %1$s.</string>
+    <string name="explain_calculus_fourier_series_interpretation">Il termine costante è la media della funzione su un periodo, e la prima armonica è la più grande oscillazione della forma. Ogni armonica successiva aggiunge un dettaglio più fine.</string>
+    <string name="explain_calculus_fourier_series_verification">La differenza tra la funzione e la serie troncata è stata misurata su un periodo ed è %1$s.</string>
+    <string name="explain_calculus_fourier_series_limitations">I coefficienti sono numerici, e la serie converge alla funzione solo dove la funzione è periodica e ragionevolmente regolare. Vicino a un salto la serie supera il valore, che è il fenomeno di Gibbs, e il superamento non si riduce aggiungendo altri termini.</string>
+
+    <!-- Trasformata di Fourier -->
+    <string name="explain_calculus_fourier_transform_definition">La trasformata di Fourier discreta trasforma una lista di campioni in una lista di ampiezze e fasi, una per ogni frequenza della lista.</string>
+    <string name="explain_calculus_fourier_transform_symbol_0">il numero di campioni</string>
+    <string name="explain_calculus_fourier_transform_symbol_1">il valore della trasformata al bin k</string>
+    <string name="explain_calculus_fourier_transform_symbol_2">la spaziatura dei bin di frequenza, che è 1 diviso la lunghezza dell\'intervallo campionato</string>
+    <string name="explain_calculus_fourier_transform_condition_0">I campioni devono essere equidistanti nel tempo.</string>
+    <string name="explain_calculus_fourier_transform_condition_1">La trasformata descrive i campioni, non la funzione tra di essi.</string>
+    <string name="explain_calculus_fourier_transform_condition_2">Il numero di campioni deve essere una potenza di due per l\'algoritmo veloce; altrimenti viene usata la trasformata diretta, che dà la stessa risposta.</string>
+    <string name="explain_calculus_fourier_transform_method">La trasformata viene calcolata con l\'algoritmo veloce quando il numero di campioni lo consente, e con la somma diretta altrimenti.</string>
+    <string name="explain_calculus_fourier_transform_step_samples">I %1$d campioni vengono trattati come un periodo di lunghezza %2$s.</string>
+    <string name="explain_calculus_fourier_transform_step_formula">La trasformata è Xₖ = Σⱼ yⱼ·e^(−2πijk/n), che dà l\'ampiezza e la fase di ciascuna frequenza.</string>
+    <string name="explain_calculus_fourier_transform_step_largest">Il bin più grande è il bin %1$d, a una frequenza di %2$s con un\'ampiezza di %3$s.</string>
+    <string name="explain_calculus_fourier_transform_step_spacing">La spaziatura dei bin di frequenza è %1$s.</string>
+    <string name="explain_calculus_fourier_transform_interpretation">Un\'ampiezza grande a una particolare frequenza significa che il segnale ha una componente forte a quella frequenza.</string>
+    <string name="explain_calculus_fourier_transform_limitations">Questa è la trasformata discreta, non la trasformata di Fourier continua. I campioni non determinano la funzione tra di essi, e la risoluzione in frequenza è limitata dalla lunghezza della registrazione.</string>
+
+    <!-- Multivariabile: derivata parziale -->
+    <string name="explain_calculus_multi_partial_definition">Una derivata parziale misura come cambia una funzione di più variabili quando una di esse cambia e le altre restano ferme.</string>
+    <string name="explain_calculus_multi_partial_symbol_0">la funzione</string>
+    <string name="explain_calculus_multi_partial_symbol_1">la variabile rispetto a cui si deriva</string>
+    <string name="explain_calculus_multi_partial_symbol_2">una piccola variazione di quella variabile</string>
+    <string name="explain_calculus_multi_partial_condition_0">La funzione deve essere definita in un intorno del punto.</string>
+    <string name="explain_calculus_multi_partial_condition_1">Le altre variabili sono tenute fisse, quindi la risposta è funzione solo della variabile rispetto a cui si deriva.</string>
+    <string name="explain_calculus_multi_partial_method">Il motore deriva l\'albero dell\'espressione ponendo uguale a uno la variabile rispetto a cui si deriva e a zero le altre, che è esattamente la regola per una derivata parziale.</string>
+    <string name="explain_calculus_multi_partial_step_hold_single">La derivata parziale rispetto a %1$s si calcola tenendo ferma l\'altra variabile.</string>
+    <string name="explain_calculus_multi_partial_step_hold_plural">La derivata parziale rispetto a %1$s si calcola tenendo ferme le altre variabili.</string>
+    <string name="explain_calculus_multi_partial_step_value">In %1$s il valore è %2$s.</string>
+    <string name="explain_calculus_multi_partial_interpretation">Il risultato dice quanto velocemente f cambia con la sola %1$s, con le altre variabili congelate.</string>
+    <string name="explain_calculus_multi_partial_verification">La derivata è stata valutata in %1$s.</string>
+    <string name="explain_calculus_multi_partial_limitations">Il risultato è esatto quando la funzione è una combinazione delle operazioni che il motore sa derivare. Una funzione che il motore non sa derivare simbolicamente viene segnalata come tale, invece di essere indovinata.</string>
+
+    <!-- Multivariabile: gradiente -->
+    <string name="explain_calculus_multi_gradient_definition">Il gradiente raccoglie le derivate parziali in un unico vettore. La sua direzione è quella in cui la funzione cresce più velocemente, e la sua lunghezza dice quanto velocemente.</string>
+    <string name="explain_calculus_multi_gradient_symbol_0">il vettore gradiente di f</string>
+    <string name="explain_calculus_multi_gradient_condition_0">La funzione deve essere derivabile nel punto.</string>
+    <string name="explain_calculus_multi_gradient_method">Ogni derivata parziale viene calcolata tenendo ferme le altre variabili, e i risultati vengono messi insieme in un unico vettore.</string>
+    <string name="explain_calculus_multi_gradient_step_intro">Il gradiente è il vettore delle derivate parziali prime.</string>
+    <string name="explain_calculus_multi_gradient_step_vector">Quindi il gradiente è ∇f = (%1$s).</string>
+    <string name="explain_calculus_multi_gradient_step_at_point">In %1$s il gradiente è (%2$s).</string>
+    <string name="explain_calculus_multi_gradient_step_no_point">Non è stato possibile valutare il gradiente nel punto scelto.</string>
+    <string name="explain_calculus_multi_gradient_interpretation">Il gradiente punta dritto verso la salita più ripida della superficie, quindi seguirlo è il modo più rapido per aumentare il valore della funzione.</string>
+    <string name="explain_calculus_multi_gradient_verification">Il gradiente è stato valutato in %1$s.</string>
+    <string name="explain_calculus_multi_gradient_limitations">Il gradiente è definito solo dove la funzione è derivabile; in un punto in cui una derivata parziale non esiste la valutazione fallisce e questo viene segnalato.</string>
+
+    <!-- Multivariabile: derivata direzionale -->
+    <string name="explain_calculus_multi_directional_definition">La derivata direzionale è il tasso di variazione di una funzione in una data direzione.</string>
+    <string name="explain_calculus_multi_directional_symbol_0">il gradiente di f nel punto</string>
+    <string name="explain_calculus_multi_directional_symbol_1">la direzione, normalizzata quando la convenzione la richiede</string>
+    <string name="explain_calculus_multi_directional_condition_0">La direzione non deve essere il vettore nullo.</string>
+    <string name="explain_calculus_multi_directional_condition_1">Quando la direzione è normalizzata, il risultato è il tasso di variazione per unità di distanza; altrimenti è il tasso di variazione per unità del vettore direzione.</string>
+    <string name="explain_calculus_multi_directional_method">Prima si forma il gradiente, poi si prende il prodotto scalare con la direzione.</string>
+    <string name="explain_calculus_multi_directional_step_normalised">Il vettore direzione viene normalizzato, così il risultato è il tasso di variazione per unità di distanza:</string>
+    <string name="explain_calculus_multi_directional_step_as_given">Il vettore direzione viene usato così com\'è, senza normalizzarlo.</string>
+    <string name="explain_calculus_multi_directional_step_dot_product">La derivata direzionale è il prodotto scalare del gradiente e della direzione:</string>
+    <string name="explain_calculus_multi_directional_interpretation">Un valore positivo significa che la funzione cresce in quella direzione, uno negativo che diminuisce, e zero che la direzione è perpendicolare al gradiente, quindi la funzione non cambia al primo ordine in quel punto.</string>
+    <string name="explain_calculus_multi_directional_verification">Il prodotto scalare è stato valutato in %1$s.</string>
+    <string name="explain_calculus_multi_directional_limitations">Questo è il tasso di variazione al primo ordine. Lungo una curva il cambiamento effettivo dipende anche da come ruota la direzione.</string>
+
+    <!-- Multivariabile: jacobiana -->
+    <string name="explain_calculus_multi_jacobian_definition">La matrice jacobiana raccoglie le derivate parziali di una funzione a valori vettoriali.</string>
+    <string name="explain_calculus_multi_jacobian_symbol_0">le componenti della funzione a valori vettoriali</string>
+    <string name="explain_calculus_multi_jacobian_symbol_1">la matrice delle derivate parziali</string>
+    <string name="explain_calculus_multi_jacobian_condition_0">La funzione deve essere derivabile nel punto.</string>
+    <string name="explain_calculus_multi_jacobian_method">Ogni componente viene derivata rispetto a ogni variabile, tenendo ferme le altre.</string>
+    <string name="explain_calculus_multi_jacobian_step_intro">La jacobiana ha una riga per ogni componente della funzione e una colonna per ogni variabile.</string>
+    <string name="explain_calculus_multi_jacobian_interpretation">La jacobiana trasforma una piccola variazione delle variabili nella corrispondente variazione delle componenti, al primo ordine. Il suo determinante dice di quanto la mappa dilata le aree.</string>
+    <string name="explain_calculus_multi_jacobian_limitations">La jacobiana è la parte lineare della mappa; non descrive cosa accade lontano dal punto.</string>
+
+    <!-- Multivariabile: hessiana -->
+    <string name="explain_calculus_multi_hessian_definition">La matrice hessiana contiene le derivate parziali seconde. Descrive la curvatura della superficie e decide la classificazione di un punto critico.</string>
+    <string name="explain_calculus_multi_hessian_symbol_0">la matrice hessiana</string>
+    <string name="explain_calculus_multi_hessian_symbol_1">il determinante, che decide il segno della curvatura</string>
+    <string name="explain_calculus_multi_hessian_condition_0">Le derivate parziali seconde devono esistere nel punto.</string>
+    <string name="explain_calculus_multi_hessian_condition_1">Il criterio delle derivate seconde richiede che l\'hessiana sia non singolare nel punto critico.</string>
+    <string name="explain_calculus_multi_hessian_method">Ogni derivata parziale seconda si ottiene derivando due volte, una per ogni variabile.</string>
+    <string name="explain_calculus_multi_hessian_step_intro">L\'hessiana contiene le derivate parziali seconde.</string>
+    <string name="explain_calculus_multi_hessian_step_determinant">In %1$s il determinante dell\'hessiana è %2$s.</string>
+    <string name="explain_calculus_multi_hessian_step_no_point">Non è stato possibile valutare l\'hessiana nel punto scelto.</string>
+    <string name="explain_calculus_multi_hessian_interpretation">Un\'hessiana definita positiva significa che la superficie si curva verso l\'alto in quel punto, una definita negativa verso il basso, e una indefinita in due direzioni insieme — che è un punto di sella.</string>
+    <string name="explain_calculus_multi_hessian_limitations">Quando il determinante è zero il criterio delle derivate seconde non dice nulla, e lo strumento lo segnala invece di indovinare.</string>
+
+    <!-- Multivariabile: divergenza -->
+    <string name="explain_calculus_multi_divergence_definition">La divergenza di un campo vettoriale misura quanto il campo si espande, o si comprime, in un punto.</string>
+    <string name="explain_calculus_multi_divergence_symbol_0">il campo vettoriale</string>
+    <string name="explain_calculus_multi_divergence_symbol_1">la divergenza, uno scalare</string>
+    <string name="explain_calculus_multi_divergence_condition_0">Il campo deve avere una componente per ogni variabile.</string>
+    <string name="explain_calculus_multi_divergence_method">Si formano le derivate parziali sulla diagonale e le si somma.</string>
+    <string name="explain_calculus_multi_divergence_step_sum">Sommandole si ottiene la divergenza: %1$s</string>
+    <string name="explain_calculus_multi_divergence_interpretation">Una divergenza positiva significa che il campo si espande da quel punto, una negativa che vi converge, e zero che è in equilibrio.</string>
+    <string name="explain_calculus_multi_divergence_verification">La divergenza è stata valutata in %1$s.</string>
+    <string name="explain_calculus_multi_divergence_limitations">La divergenza è una misura locale; non dice quanto sia grande il campo.</string>
+
+    <!-- Multivariabile: rotore -->
+    <string name="explain_calculus_multi_curl_definition">Il rotore di un campo vettoriale misura quanto il campo ruota attorno a un punto.</string>
+    <string name="explain_calculus_multi_curl_symbol_0">il campo vettoriale, con componenti F₁, F₂, F₃</string>
+    <string name="explain_calculus_multi_curl_symbol_1">il rotore, un vettore</string>
+    <string name="explain_calculus_multi_curl_condition_0">Il campo deve avere tre componenti e devono esserci tre variabili.</string>
+    <string name="explain_calculus_multi_curl_method">Si formano le sei derivate parziali miste e le si accoppia.</string>
+    <string name="explain_calculus_multi_curl_step_intro">Il rotore è</string>
+    <string name="explain_calculus_multi_curl_step_at_point">In %1$s il rotore è (%2$s).</string>
+    <string name="explain_calculus_multi_curl_interpretation">Il rotore punta lungo l\'asse attorno a cui il campo ruota, e la sua lunghezza dice quanto ruota in quel punto.</string>
+    <string name="explain_calculus_multi_curl_verification">Il rotore è stato valutato in %1$s.</string>
+    <string name="explain_calculus_multi_curl_limitations">Il rotore è definito per campi tridimensionali; in due dimensioni si usa invece il rotore scalare ∂F₂/∂x − ∂F₁/∂y.</string>
+
+    <!-- Multivariabile: laplaciano -->
+    <string name="explain_calculus_multi_laplacian_definition">Il laplaciano è la somma delle derivate parziali seconde. È l\'operatore alla base dell\'equazione del calore e dell\'equazione di Laplace.</string>
+    <string name="explain_calculus_multi_laplacian_symbol_0">il laplaciano, uno scalare</string>
+    <string name="explain_calculus_multi_laplacian_condition_0">Le derivate parziali seconde devono esistere.</string>
+    <string name="explain_calculus_multi_laplacian_method">Ogni derivata parziale seconda viene calcolata e le si somma.</string>
+    <string name="explain_calculus_multi_laplacian_step_sum">Sommandole si ottiene il laplaciano: %1$s</string>
+    <string name="explain_calculus_multi_laplacian_interpretation">Un laplaciano positivo significa che la funzione si curva verso l\'alto in ogni direzione insieme, in media; uno negativo che si curva verso il basso.</string>
+    <string name="explain_calculus_multi_laplacian_verification">Il laplaciano è stato valutato in %1$s.</string>
+    <string name="explain_calculus_multi_laplacian_limitations">Il laplaciano è la traccia dell\'hessiana, quindi non dice nulla sulla direzione della curvatura.</string>
+
+    <!-- Multivariabile: punti critici -->
+    <string name="explain_calculus_multi_critical_definition">Un punto critico di una funzione di due variabili è un punto in cui entrambe le derivate parziali si annullano, quindi la superficie è piatta in quel punto.</string>
+    <string name="explain_calculus_multi_critical_condition_0">Deve essere fornita la regione da cercare; un punto critico fuori da essa non viene trovato.</string>
+    <string name="explain_calculus_multi_critical_condition_1">La classificazione richiede che l\'hessiana sia non singolare nel punto.</string>
+    <string name="explain_calculus_multi_critical_method">La griglia viene scansionata per individuare cambi di segno del gradiente, e ogni candidato viene rifinito con il metodo di Newton sul sistema del gradiente.</string>
+    <string name="explain_calculus_multi_critical_step_intro">Un punto critico è dove il gradiente è zero, quindi la superficie è piatta in entrambe le direzioni.</string>
+    <string name="explain_calculus_multi_critical_step_region">La regione %1$s è stata scansionata per cambi di segno del gradiente, e i candidati sono stati rifiniti con il metodo di Newton.</string>
+    <string name="explain_calculus_multi_critical_step_empty">Non è stato trovato alcun punto critico nella regione.</string>
+    <string name="explain_calculus_multi_critical_interpretation">Un minimo locale è un punto in cui tutti i punti vicini sono più alti, un massimo locale uno in cui tutti i punti vicini sono più bassi, e un punto di sella uno con punti vicini sia sopra sia sotto.</string>
+    <string name="explain_calculus_multi_critical_verification_none">La ricerca non ha trovato alcun punto critico nella regione, il che è un\'affermazione valida solo per la regione.</string>
+    <string name="explain_calculus_multi_critical_verification_classified">Ogni punto è stato classificato dall\'hessiana valutata in quel punto.</string>
+    <string name="explain_calculus_multi_critical_limitations">La scansione può mancare un punto critico che la griglia non riesce a vicinare, quindi la regione va scelta con cura. Quando il criterio dell\'hessiana non è conclusivo, il punto viene segnalato come non conclusivo.</string>
+
+    <!-- Multivariabile: integrale doppio -->
+    <string name="explain_calculus_multi_double_integral_definition">Un integrale doppio somma i valori di una funzione su una regione, con l\'area di ogni piccolo pezzo come peso.</string>
+    <string name="explain_calculus_multi_double_integral_symbol_0">la funzione da integrare</string>
+    <string name="explain_calculus_multi_double_integral_symbol_1">la regione, data come intervalli in ogni variabile</string>
+    <string name="explain_calculus_multi_double_integral_condition_0">La funzione deve essere definita e limitata in tutta la regione.</string>
+    <string name="explain_calculus_multi_double_integral_condition_1">La regione qui è un rettangolo, quindi i limiti sono indipendenti.</string>
+    <string name="explain_calculus_multi_double_integral_method">L\'integrale interno viene calcolato con la regola adattiva di Simpson per ogni valore della variabile esterna, e l\'integrale esterno viene calcolato nello stesso modo.</string>
+    <string name="explain_calculus_multi_double_integral_step_region">L\'integrale è sul rettangolo [%1$s, %2$s] × [%3$s, %4$s].</string>
+    <string name="explain_calculus_multi_double_integral_step_inner">L\'integrale interno si calcola prima in %1$s, e poi quello esterno in %2$s.</string>
+    <string name="explain_calculus_multi_double_integral_step_result">Il risultato è %1$s.</string>
+    <string name="explain_calculus_multi_double_integral_interpretation">Il valore è il totale della funzione sulla regione. Quando la funzione è positiva ovunque il valore è il volume sotto la superficie e sopra la regione.</string>
+    <string name="explain_calculus_multi_double_integral_verification">Il valore è stato calcolato due volte, una partendo da ciascun estremo, e i due risultati concordano.</string>
+    <string name="explain_calculus_multi_double_integral_limitations">Il risultato è un\'approssimazione numerica, non una forma chiusa. L\'errore è controllato dalla regola adattiva ed è ben al di sotto dell\'ultima cifra mostrata.</string>
+
+    <!-- Multivariabile: integrale triplo -->
+    <string name="explain_calculus_multi_triple_integral_definition">Un integrale triplo somma i valori di una funzione su una regione solida, con il volume di ogni piccolo pezzo come peso.</string>
+    <string name="explain_calculus_multi_triple_integral_symbol_0">la funzione da integrare</string>
+    <string name="explain_calculus_multi_triple_integral_symbol_1">l\'elemento di volume</string>
+    <string name="explain_calculus_multi_triple_integral_condition_0">La funzione deve essere definita e limitata in tutto il box.</string>
+    <string name="explain_calculus_multi_triple_integral_method">I tre integrali si calcolano uno dentro l\'altro, ciascuno con la regola adattiva di Simpson.</string>
+    <string name="explain_calculus_multi_triple_integral_step_box">L\'integrale è sul box %1$s.</string>
+    <string name="explain_calculus_multi_triple_integral_step_order">L\'integrale più interno si calcola in %1$s, poi in %2$s, e poi in %3$s.</string>
+    <string name="explain_calculus_multi_triple_integral_step_result">Il risultato è %1$s.</string>
+    <string name="explain_calculus_multi_triple_integral_interpretation">Il valore è il totale della funzione sul solido.</string>
+    <string name="explain_calculus_multi_triple_integral_limitations">Il risultato è un\'approssimazione numerica. Come regione è supportato solo un box; altre forme richiederebbero che i limiti fossero scritti separatamente.</string>
+
+    <!-- Multivariabile: integrale di linea -->
+    <string name="explain_calculus_multi_line_integral_definition">Un integrale di linea somma i valori di una funzione lungo una curva, con la lunghezza di ogni piccolo pezzo come peso.</string>
+    <string name="explain_calculus_multi_line_integral_symbol_0">la curva</string>
+    <string name="explain_calculus_multi_line_integral_symbol_1">l\'elemento di lunghezza d\'arco</string>
+    <string name="explain_calculus_multi_line_integral_condition_0">La curva deve essere data in forma parametrica, così da poterne calcolare la lunghezza.</string>
+    <string name="explain_calculus_multi_line_integral_method">La funzione viene riportata sulla curva, si moltiplica per la velocità √(x′² + y′²) e la funzione di t che ne risulta viene integrata.</string>
+    <string name="explain_calculus_multi_line_integral_step_curve">La curva è (x(t), y(t)) = (%1$s, %2$s), per t da %3$s a %4$s.</string>
+    <string name="explain_calculus_multi_line_integral_step_arc">L\'elemento di lunghezza d\'arco è ds = √(x′(t)² + y′(t)²)·dt, quindi l\'integrale diventa</string>
+    <string name="explain_calculus_multi_line_integral_step_result">Il risultato è %1$s.</string>
+    <string name="explain_calculus_multi_line_integral_interpretation">Il valore è il totale della funzione lungo la curva, contato con la lunghezza della curva piuttosto che con un\'area.</string>
+    <string name="explain_calculus_multi_line_integral_limitations">Il risultato è un\'approssimazione numerica dell\'integrale lungo la curva.</string>
+
+    <!-- Passaggi e limitazione delle equazioni differenziali separabili -->
+    <string name="explain_calculus_ode_separable_step_0">Il membro destro si separa: %1$s.</string>
+    <string name="explain_calculus_ode_separable_step_1">Dividendo per %1$s e moltiplicando per dx si ottiene l\'equazione separata dy ÷ %1$s = %2$s·dx.</string>
+    <string name="explain_calculus_ode_separable_step_2">Integrando entrambi i membri: %1$s, quindi %2$s.</string>
+    <string name="explain_calculus_ode_separable_step_3">Dividendo per %1$s perdi le soluzioni costanti in cui è zero. Sono y = %2$s e risolvono anche l\'equazione originale.</string>
+    <string name="explain_calculus_ode_separable_limitation_0">Il membro destro è il prodotto di un fattore che contiene solo %1$s e di un fattore che contiene solo %2$s.</string>
+    <string name="explain_calculus_ode_method_assumption_separable">Il membro destro si scompone in un fattore che contiene solo x e in uno che contiene solo y.</string>
+    <string name="explain_calculus_ode_method_assumption_first_order_linear">L\'equazione è y′ + P(x)·y = Q(x), quindi esiste un fattore integrante.</string>
+    <string name="explain_calculus_ode_method_assumption_constant_coefficient">I coefficienti delle derivate sono costanti, quindi si applica l\'equazione caratteristica.</string>
+    <string name="explain_calculus_ode_method_assumption_exact">M(x,y) + N(x,y)·y′ = 0 ha un fattore integrante uguale a 1.</string>
+    <string name="explain_calculus_ode_method_assumption_homogeneous">Il membro destro dipende solo dal rapporto y/x, quindi si può porre y = v·x.</string>
+    <string name="explain_calculus_ode_method_assumption_numerical">Non è stata prodotta alcuna forma chiusa, quindi la soluzione viene avanzata passo passo numericamente.</string>
+    <string name="explain_calculus_ode_linear_assumption_quadrature">La soluzione particolare è data solo in quadratura, perché l\'integrale rimasto non ha una primitiva elementare.</string>
+    <string name="explain_calculus_ode_assumption_undetermined">La soluzione particolare è stata ottenuta con il metodo dei coefficienti indeterminati.</string>
+    <string name="explain_calculus_ode_constant_assumption_homogeneous_only">Non è stata prodotta alcuna soluzione particolare, quindi la risposta comprende solo la soluzione omogenea.</string>
+    <string name="explain_calculus_ode_exact_assumption">L\'equazione è esatta, quindi i due membri possono essere integrati direttamente.</string>
+    <string name="explain_calculus_ode_homogeneous_assumption">Il membro destro dipende solo da y/x.</string>
+    <string name="explain_calculus_ode_numerical_assumption_approximated">La soluzione è un\'approssimazione, non una risoluzione esatta.</string>
+    <string name="explain_calculus_ode_linear_step_standard">Metti l\'equazione nella forma standard y′ + P(x)·y = Q(x).</string>
+    <string name="explain_calculus_ode_linear_step_multiplying">Moltiplicando l\'equazione per μ, il membro sinistro diventa la derivata di μ·y, perché (μ·y)′ = μ·y′ + μ′·y = μ·(y′ + P·y).</string>
+    <string name="explain_calculus_ode_linear_step_integrating">Integrando si ottiene μ·y = ∫ μ·Q dx + C, quindi y = (∫ μ·Q dx + C) ÷ μ.</string>
+    <string name="explain_calculus_ode_constant_step_intro">L\'equazione ha coefficienti costanti, quindi la soluzione omogenea viene dall\'equazione caratteristica.</string>
+    <string name="explain_calculus_ode_constant_step_zero_rhs">Il membro destro è zero, quindi l\'equazione è omogenea e la soluzione generale è la risposta.</string>
+    <string name="explain_calculus_ode_constant_step_no_particular">Non è stato possibile produrre una soluzione particolare per questo termine forzante, quindi viene data solo la soluzione omogenea.</string>
+    <string name="explain_calculus_ode_constant_step_conditions_failed">Non è stato possibile ricavare le costanti dalle condizioni.</string>
+    <string name="explain_calculus_ode_exact_step_intro">L\'equazione è esatta: le derivate parziali miste coincidono, quindi non serve alcun fattore integrante.</string>
+    <string name="explain_calculus_ode_homogeneous_step_intro">Il membro destro dipende solo dal rapporto y/x, quindi l\'equazione è omogenea.</string>
+    <string name="explain_calculus_ode_homogeneous_step_constant">Ne risulta x·dv/dx = 0, quindi v è costante e y = C·x.</string>
+    <string name="explain_calculus_ode_numerical_step_desc_euler">A ogni passo prende la pendenza nel punto corrente e avanza in linea retta.</string>
+    <string name="explain_calculus_ode_numerical_step_desc_heun">Prevedi con Eulero, poi correggi usando la pendenza nel punto previsto.</string>
+    <string name="explain_calculus_ode_numerical_step_desc_rk4">Combina quattro stime della pendenza a ogni passo, il che è molto più preciso a parità di lavoro.</string>
+    <string name="explain_calculus_ode_numerical_step_euler">Il metodo di Eulero usa y₁ = y₀ + h·f(x₀, y₀): prendi la pendenza nel punto corrente e avanza in linea retta per un passo.</string>
+    <string name="explain_calculus_ode_numerical_step_heun">Il metodo di Heun prevede con Eulero e poi corregge: y₁ = y₀ + h·(k₁ + k₂)/2, dove k₁ è la pendenza nel punto corrente e k₂ quella nel punto previsto.</string>
+    <string name="explain_calculus_ode_numerical_step_rk4">RK4 combina quattro stime della pendenza per passo — all\'inizio, a metà (due volte) e alla fine — e le combina con i pesi 1, 2, 2, 1.</string>
+    <string name="explain_calculus_ode_numerical_step_undefined_start">Il membro destro non è definito nel punto di partenza, quindi il metodo non può iniziare.</string>
+    <string name="explain_calculus_ode_numerical_step_predicted_out">%1$sil punto previsto esce dalla regione in cui l\'equazione è definita</string>
+    <string name="explain_calculus_ode_numerical_step_intermediate_out">%1$si punti intermedi escono dalla regione in cui l\'equazione è definita</string>
+    <string name="explain_calculus_ode_numerical_overflow">La soluzione numerica non è rappresentabile</string>
+    <string name="explain_calculus_ode_numerical_step_too_deep">L\'espressione è annidata troppo profondamente. Non è stato eseguito alcun passo.</string>
+    <string name="explain_calculus_ode_constant_interpretation">La parte omogenea è il moto che l\'equazione avrebbe senza alcun termine forzante; la parte particolare è la risposta al termine forzante.</string>
+    <string name="explain_calculus_ode_exact_interpretation">Il membro sinistro è la derivata di una funzione potenziale, quindi la soluzione è una curva di livello di quel potenziale.</string>
+    <string name="explain_calculus_ode_exact_limitation">La costante non è determinata senza una condizione, e la condizione andrebbe applicata alla forma implicita.</string>
+    <string name="explain_calculus_ode_homogeneous_interpretation_lines">Ogni retta passante per l\'origine è una soluzione.</string>
+    <string name="explain_calculus_ode_homogeneous_interpretation_family">Le curve soluzione sono le rette di una famiglia la cui forma è determinata dal rapporto nell\'equazione.</string>
+    <string name="explain_calculus_ode_numerical_interpretation">Questa è un\'approssimazione, non una soluzione esatta. I valori sono il meglio che il metodo scelto può dare con la dimensione del passo usata; dimezzare il passo li avvicina alla soluzione vera.</string>
+    <string name="explain_calculus_ode_numerical_limitation">Una soluzione numerica è valida quanto la sua dimensione del passo e il suo metodo.</string>
+    <string name="explain_calculus_ode_verification_what">La soluzione è stata derivata e il risultato confrontato con il membro destro dell\'equazione in diversi punti.</string>
+    <string name="explain_calculus_ode_verification_what_conditions">La soluzione è stata derivata e verificata rispetto all\'equazione e a ogni condizione iniziale.</string>
+    <string name="explain_calculus_ode_failure_none">Nessun metodo implementato si applica a questa equazione.</string>
+    <string name="explain_calculus_ode_failure_first_order">Questa equazione di primo ordine non è separabile, non è lineare in y e non è della forma a coefficienti costanti, quindi nessun metodo implementato si applica.</string>
+    <string name="explain_calculus_ode_failure_suggestion">La via numerica riesce comunque a risolvere questo problema di valore iniziale, avanzando la soluzione dal punto di partenza.</string>
+    <string name="explain_calculus_ode_separable_step_using">Con y(%1$s) = %2$s: C = %3$s in %4$s − %5$s in %6$s = %7$s.</string>
+    <string name="explain_calculus_ode_separable_step_using_explicit">Con y(%1$s) = %2$s: C = %3$s in %4$s − %5$s in %6$s = %7$s, che è %8$s nella forma esplicita qui sotto.</string>
+    <string name="explain_calculus_ode_linear_step_p">%1$sP(x) = %2$s</string>
+    <string name="explain_calculus_ode_linear_step_q">%1$sQ(x) = %2$s</string>
+    <string name="explain_calculus_ode_linear_step_integrating_factor">Il fattore integrante è μ(x) = e^(∫P dx) = e^(%1$s).</string>
+    <string name="explain_calculus_ode_linear_step_particular">Una soluzione particolare è y_p = %1$s.</string>
+    <string name="explain_calculus_ode_linear_step_using">Con y(%1$s) = %2$s: C = (%2$s − %3$s) ÷ %4$s = %5$s.</string>
+    <string name="explain_calculus_ode_linear_step_quadrature">L\'integrale rimasto ∫ e^(%1$s)·%2$s dx non ha una primitiva elementare, quindi la soluzione è data in questa forma.</string>
+    <string name="explain_calculus_ode_linear_assumption">L\'equazione è lineare in %1$s, quindi esiste un fattore integrante.</string>
+    <string name="explain_calculus_ode_constant_step_char">Equazione caratteristica: %1$s = 0</string>
+    <string name="explain_calculus_ode_constant_step_roots">Le sue radici sono %1$s.</string>
+    <string name="explain_calculus_ode_constant_step_homogeneous">Ne risulta la soluzione omogenea y_h = %1$s.</string>
+    <string name="explain_calculus_ode_constant_step_particular">Una soluzione particolare con i coefficienti indeterminati è y_p = %1$s.</string>
+    <string name="explain_calculus_ode_constant_step_conditions">Le condizioni danno %1$s equazioni per %2$s costanti, risolte ottenendo %3$s.</string>
+    <string name="explain_calculus_ode_constant_step_conditions_adjusted">Dopo aver sottratto le derivate della soluzione particolare, le condizioni danno %1$s equazioni per %2$s costanti, risolte ottenendo %3$s.</string>
+    <string name="explain_calculus_ode_exact_step_write">Scrivendola come M dx + N dy = 0 con M = %1$s e N = %2$s,</string>
+    <string name="explain_calculus_ode_exact_step_solution">la soluzione è ∫M dx + ∫N dy = C, cioè %1$s + %2$s = C.</string>
+    <string name="explain_calculus_ode_homogeneous_step_substitute">Poni y = v·x, quindi y′ = v + x·dv/dx e l\'equazione diventa x·dv/dx = %1$s·v + %2$s − v.</string>
+    <string name="explain_calculus_ode_homogeneous_step_separating">Separando si ottiene dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x.</string>
+    <string name="explain_calculus_ode_homogeneous_step_integrate">Integrando e risolvendo per y si ottiene %1$s.</string>
+    <string name="explain_calculus_ode_numerical_step_rhs">Il membro destro è f(%1$s, %2$s) = %3$s.</string>
+    <string name="explain_calculus_ode_numerical_step_first">Il primo passo, da x = %1$s con y = %2$s:</string>
+    <string name="explain_calculus_ode_numerical_step_k1">%1$sk₁ = f(%2$s, %3$s) = %4$s</string>
+    <string name="explain_calculus_ode_numerical_step_euler_y1">%1$sy₁ = %2$s + %3$s·%4$s = %5$s</string>
+    <string name="explain_calculus_ode_numerical_step_predicted">  y previsto = %1$s dà k₂ = %2$s</string>
+    <string name="explain_calculus_ode_numerical_step_heun_y1">%1$sy₁ = %2$s + %3$s·(%4$s + %5$s)/2 = %6$s</string>
+    <string name="explain_calculus_ode_numerical_step_rk4_k">%1$sk₁ = %2$s, k₂ = %3$s, k₃ = %4$s, k₄ = %5$s</string>
+    <string name="explain_calculus_ode_numerical_step_rk4_y1">%1$sy₁ = %2$s + %3$s/6·(k₁ + 2k₂ + 2k₃ + k₄) = %4$s</string>
+    <string name="explain_calculus_ode_numerical_refused_steps">Raggiungere %1$s da %2$s richiederebbe %3$s passi, più di quanti lo strumento ne esegua (al massimo %4$s). Non è stato eseguito alcun passo.</string>
+    <string name="explain_calculus_ode_numerical_step_no_closed_form">Nessuna forma chiusa prodotta: %1$s</string>
+    <string name="explain_calculus_ode_numerical_assumption_method">Il metodo è %1$s, che è accurato all\'ordine %2$s.</string>
+    <string name="explain_calculus_ode_numerical_error_indicator">Variazione massima tra passi consecutivi: %1$s. È una guida grossolana alla risoluzione della risposta, non un limite d\'errore garantito.</string>
+    <string name="explain_calculus_ode_numerical_comparison">Rispetto alla soluzione nota, l\'errore massimo sull\'intervallo è %1$s.</string>
+    <string name="explain_calculus_ode_verification_detail">Residuo massimo sui punti controllati: %1$s</string>
+    <string name="explain_calculus_ode_verification_detail_conditions">Residuo massimo dell\'ODE: %1$s; residuo massimo delle condizioni iniziali: %2$s</string>
+    <string name="explain_calculus_ode_separable_interpretation">La soluzione descrive come %1$s varia al variare di %2$s per l\'equazione separata, insieme alle eventuali soluzioni costanti perse dividendo i due membri.</string>
+    <string name="explain_calculus_ode_linear_interpretation">La soluzione descrive come %1$s varia al variare di %2$s per un\'equazione lineare: la parte omogenea è il decadimento o la crescita determinati dall\'equazione, e la parte particolare è la risposta al termine forzante.</string>
+    <string name="explain_calculus_ode_failure_order_nonconstant">Questa è un\'equazione di ordine %1$s i cui coefficienti non sono tutti costanti, quindi l\'equazione caratteristica non si applica e nessun altro metodo implementato la copre.</string>
+    <string name="explain_calculus_ode_failure_order_constant">Questa è un\'equazione di ordine %1$s a coefficienti costanti, ma non è stato possibile produrre la soluzione particolare, quindi non viene data alcuna forma chiusa.</string>
+</resources>

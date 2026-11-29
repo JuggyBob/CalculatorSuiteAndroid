@@ -1,6 +1,9 @@
 package com.calcsuite.ui.update
 
 import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.calcsuite.updater.ApkDownloader
@@ -13,8 +16,11 @@ import com.calcsuite.updater.ReleaseAsset
 import com.calcsuite.updater.ReleaseCache
 import com.calcsuite.updater.ReleaseInfo
 import com.calcsuite.updater.UpdateCheck
+import com.calcsuite.updater.UpdatePromptPolicy
 import com.calcsuite.updater.UpdateService
+import com.calcsuite.R
 import java.io.File
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -96,6 +102,106 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
 
     private var downloadJob: Job? = null
 
+    // Process-session state lives in the Activity-scoped ViewModel rather than
+    // rememberSaveable: it survives locale changes and rotation, but a real
+    // process restart gets a fresh check and a fresh dismissal decision.
+    var startupCheckDone by mutableStateOf(false)
+        private set
+    var startupCheckInitiated by mutableStateOf(false)
+        private set
+    var dismissedStartupKey by mutableStateOf<String?>(null)
+        private set
+    var startupDialogVisible by mutableStateOf(false)
+        private set
+    var startupDialogKey by mutableStateOf<String?>(null)
+        private set
+    var startupDontShowChecked by mutableStateOf(false)
+        private set
+
+    /** A one-shot request from the startup dialog to open Settings → Updates. */
+    var updatesUiRequest by mutableStateOf(0)
+        private set
+
+    /** Marks the startup decision even when offline or another check owns the state. */
+    fun skipStartupCheck() {
+        startupCheckDone = true
+        startupCheckInitiated = false
+        dismissStartupDialog()
+    }
+
+    /** Runs at most one startup check in this process, irrespective of the 3 h cache. */
+    fun beginStartupCheck(online: Boolean): Boolean {
+        val eligible = UpdatePromptPolicy.shouldRunStartupCheck(
+            enabled = true,
+            online = online,
+            alreadyDone = startupCheckDone,
+            stateIsIdle = _state.value is UpdateUiState.Idle,
+        )
+        // Mark before launching: a slow or failed request is never retried just
+        // because the Activity was recreated.
+        startupCheckDone = true
+        if (!eligible) return false
+        startupCheckInitiated = true
+        launchCheck(recordAutomaticCheck = true)
+        return true
+    }
+
+    fun showStartupDialog(key: String) {
+        if (key.isBlank()) return
+        if (startupDialogKey != key) startupDontShowChecked = false
+        startupDialogKey = key
+        startupDialogVisible = true
+    }
+
+    fun onStartupDontShowCheckedChange(checked: Boolean) {
+        startupDontShowChecked = checked
+    }
+
+    /** Persists Cancel + "Don't show again" outside the recreatable UI scope. */
+    fun suppressStartupRelease(tag: String?, version: AppVersion?) {
+        val keys = UpdatePromptPolicy.suppressionAfterCancel(tag, version, emptySet())
+        if (keys.isEmpty()) return
+        viewModelScope.launch {
+            try {
+                cache.suppressKeys(keys)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // The process-session dismissal still holds if storage is full.
+            }
+        }
+    }
+
+    /** Closes the prompt and remembers this release only for the current process. */
+    fun dismissStartupDialog(key: String? = startupDialogKey) {
+        if (!key.isNullOrBlank()) dismissedStartupKey = key
+        startupDialogVisible = false
+        startupDialogKey = null
+        startupDontShowChecked = false
+    }
+
+    fun requestUpdatesUi() {
+        updatesUiRequest += 1
+    }
+
+    fun consumeUpdatesUiRequest() {
+        if (updatesUiRequest > 0) updatesUiRequest = 0
+    }
+
+    /**
+     * Caching a release is only a convenience: a full or damaged DataStore must
+     * not tear down the check that already succeeded. Cancellation still wins.
+     */
+    private suspend fun cacheRelease(release: ReleaseInfo) {
+        try {
+            cache.save(release)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Offline notes are unavailable this time; the check itself stands.
+        }
+    }
+
     /** The version of the app that is installed. */
     fun installedVersion(): String = installer.installed().versionName
 
@@ -109,32 +215,54 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
      * release API is not asked twice for the same thing.
      */
     fun check() {
+        // A Settings check is always manual, even if it happens to finish a
+        // state that began at startup. It must never open the startup dialog.
+        startupCheckInitiated = false
+        launchCheck(recordAutomaticCheck = false)
+    }
+
+    private fun launchCheck(recordAutomaticCheck: Boolean) {
         if (_state.value is UpdateUiState.Checking) return
         _state.value = UpdateUiState.Checking
         viewModelScope.launch {
+            if (recordAutomaticCheck) {
+                try {
+                    cache.markAutoChecked()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // Diagnostics only: a cache failure must not skip the check.
+                }
+            }
             val installed = installer.installed()
             val version = installed.version
             if (version == null) {
                 _state.value = UpdateUiState.Failed(
-                    "The version of the installed app could not be read.",
+                    getApplication<Application>().getString(R.string.update_version_unreadable),
                 )
                 return@launch
             }
             when (val result = service.check(version)) {
                 is UpdateCheck.UpToDate -> {
                     _state.value = UpdateUiState.UpToDate(installed.versionName, result.release)
-                    cache.save(result.release)
+                    cacheRelease(result.release)
                 }
                 is UpdateCheck.Available -> {
                     _state.value = UpdateUiState.Available(result.release, result.asset)
-                    cache.save(result.release)
+                    cacheRelease(result.release)
                 }
                 is UpdateCheck.NoInstallableAsset -> {
                     _state.value = UpdateUiState.NoPackage(result.release)
-                    cache.save(result.release)
+                    cacheRelease(result.release)
                 }
                 is UpdateCheck.Unreadable -> {
-                    _state.value = UpdateUiState.Failed(result.message)
+                    // A background startup failure is intentionally silent. A
+                    // manual Settings check still reports the localized reason.
+                    _state.value = if (recordAutomaticCheck) {
+                        UpdateUiState.Idle
+                    } else {
+                        UpdateUiState.Failed(result.message)
+                    }
                 }
             }
         }
@@ -157,7 +285,10 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
                 }
                 _state.value = UpdateUiState.Ready(available.release, file)
             } catch (e: DownloadFailure) {
-                _state.value = UpdateUiState.Failed(e.message ?: "The download failed.")
+                _state.value = UpdateUiState.Failed(
+                    e.message
+                        ?: getApplication<Application>().getString(R.string.update_download_failed),
+                )
             }
         }
     }
@@ -178,23 +309,25 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
      * Android checks the package again when it installs it, so this is only
      * to tell the person early, when something is wrong with the file.
      */
-    fun checkDownloaded(file: File): InstallCheck = installer.check(file)
+    suspend fun checkDownloaded(file: File): InstallCheck = installer.check(file)
 
     /**
      * Checks the downloaded package and says what to do about it.
+     *
+     * Package parsing can read a file as large as 512 MiB, so it is done on
+     * the IO dispatcher rather than on the main thread.
      */
-    fun install(file: File): InstallOutcome = when (val check = checkDownloaded(file)) {
+    suspend fun install(file: File): InstallOutcome = when (val check = checkDownloaded(file)) {
         is InstallCheck.Valid ->
             if (canRequestInstall()) InstallOutcome.Started else InstallOutcome.NeedsPermission
         is InstallCheck.WrongPackage -> InstallOutcome.Refused(
-            "The downloaded file is for another app, so it was not opened.",
+            getApplication<Application>().getString(R.string.update_wrong_package),
         )
         is InstallCheck.NotNewer -> InstallOutcome.Refused(
-            "The downloaded file is not newer than the app that is installed, so it was not opened.",
+            getApplication<Application>().getString(R.string.update_not_newer),
         )
         is InstallCheck.WrongSignature -> InstallOutcome.Refused(
-            "The downloaded file is signed with another certificate, so Android would refuse it. " +
-                "It was not opened.",
+            getApplication<Application>().getString(R.string.update_wrong_signature),
         )
         is InstallCheck.Unreadable -> InstallOutcome.Refused(check.reason)
     }
@@ -214,10 +347,22 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     fun unknownSourcesIntent() = installer.unknownSourcesIntent()
 
     /** The release that was read last, so the notes can be shown offline. */
-    suspend fun cachedRelease(): ReleaseInfo? = cache.load()
+    suspend fun cachedRelease(): ReleaseInfo? = try {
+        cache.load()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
+    }
 
     /** When the cached release was read. */
-    suspend fun cachedAt(): Long? = cache.savedAt()
+    suspend fun cachedAt(): Long? = try {
+        cache.savedAt()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
+    }
 
     /** Removes the files of earlier downloads. */
     fun clearDownloads() = downloader.clear()

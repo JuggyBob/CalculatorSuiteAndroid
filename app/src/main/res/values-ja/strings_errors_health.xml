@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    健康エンジンのエラーメッセージ（日本語）。キー、単位、数式、記号は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$s）で渡されます。
+-->
+<resources>
+    <!-- BMI -->
+    <string name="error_health_bmi_height_not_positive">身長は 0 より大きくなければなりません。</string>
+    <string name="error_health_bmi_height_out_of_range">身長は 50 cm から 250 cm の間でなければなりません。</string>
+    <string name="error_health_bmi_body_mass_not_positive">体重は 0 より大きくなければなりません。</string>
+    <string name="error_health_bmi_body_mass_out_of_range">体重は 1 kg から 500 kg の間でなければなりません。</string>
+
+    <!-- 体脂肪率 -->
+    <string name="error_health_bodyfat_height_not_positive">身長は 0 より大きくなければなりません。</string>
+    <string name="error_health_bodyfat_neck_not_positive">首の周囲は 0 より大きくなければなりません。</string>
+    <string name="error_health_bodyfat_male_abdomen_missing">男性の計算式には腹部の周囲が必要です。</string>
+    <string name="error_health_bodyfat_abdomen_not_positive">腹部の周囲は 0 より大きくなければなりません。</string>
+    <string name="error_health_bodyfat_abdomen_not_greater_than_neck">腹部の周囲は首の周囲より大きくなければなりません。</string>
+    <string name="error_health_bodyfat_female_waist_missing">女性の計算式にはウエストの周囲が必要です。</string>
+    <string name="error_health_bodyfat_female_hip_missing">女性の計算式にはヒップの周囲が必要です。</string>
+    <string name="error_health_bodyfat_waist_not_positive">ウエストの周囲は 0 より大きくなければなりません。</string>
+    <string name="error_health_bodyfat_hip_not_positive">ヒップの周囲は 0 より大きくなければなりません。</string>
+    <string name="error_health_bodyfat_waist_plus_hip_not_greater_than_neck">ウエストとヒップの周囲の合計は首の周囲より大きくなければなりません。</string>
+    <string name="error_health_bodyfat_measurements_out_of_range">測定値が対応する範囲外です。</string>
+    <string name="error_health_bodyfat_body_mass_not_positive">体重は 0 より大きくなければなりません。</string>
+
+    <!-- カロリー -->
+    <string name="error_health_calorie_unknown_activity">活動が不明です。</string>
+    <string name="error_health_calorie_body_mass_not_positive">体重は 0 より大きくなければなりません。</string>
+    <string name="error_health_calorie_body_mass_out_of_range">体重は 20 kg から 400 kg の間でなければなりません。</string>
+    <string name="error_health_calorie_duration_not_positive">継続時間は 0 より大きくなければなりません。</string>
+    <string name="error_health_calorie_met_not_positive">MET 値は 0 より大きくなければなりません。</string>
+</resources>

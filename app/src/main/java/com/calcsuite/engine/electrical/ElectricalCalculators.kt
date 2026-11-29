@@ -2,7 +2,7 @@ package com.calcsuite.engine.electrical
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 
@@ -50,20 +50,39 @@ object ElectricalCalculators {
         voltage: BigDecimal,
     ): CalcResult<CalculatorResult> {
         if (resistances.isEmpty()) {
-            return err(ErrorKind.InvalidInput, "Add at least one resistor.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Add at least one resistor.",
+                EngineErrorKeysElectrical.CALCULATORS_ADD_RESISTOR,
+            )
         }
         for ((label, value) in resistances) {
             if (value.signum() <= 0) {
-                return err(ErrorKind.InvalidInput, "The resistance of $label must be greater than zero.")
+                return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "The resistance of $label must be greater than zero.",
+                    EngineErrorKeysElectrical.COMPONENT_RESISTANCE_POSITIVE,
+                    label,
+                )
             }
         }
-        val v = voltage.toDouble()
-        val values = resistances.map { it.second.toDouble() }
+        val converted = ElectricalMath.finiteDoubles(resistances.map { it.second } + voltage)
+            ?: return ElectricalMath.inputError()
+        val values = converted.dropLast(1)
+        val v = converted.last()
+        if (values.any { it <= 0.0 }) return ElectricalMath.inputError()
         val total = values.sum()
         val current = if (total == 0.0) 0.0 else v / total
         val drops = values.map { it * current }
         val powers = values.map { current * current * it }
         val totalPower = current * v
+        val dropSum = drops.sum()
+        val powerSum = powers.sum()
+        if (!ElectricalMath.allFinite(total, current, totalPower, dropSum, powerSum) ||
+            drops.any { !it.isFinite() } || powers.any { !it.isFinite() }
+        ) {
+            return ElectricalMath.overflowError()
+        }
 
         val steps = mutableListOf<ExplanationStep>()
         steps.add(
@@ -138,7 +157,7 @@ object ElectricalCalculators {
                         substitution = "= " + drops.joinToString(" + ") {
                             CircuitExplainer.number(it)
                         } + " V and ${CircuitExplainer.number(v)} V",
-                        result = "the difference is ${CircuitExplainer.number(v - drops.sum())} V",
+                        result = "the difference is ${CircuitExplainer.number(v - dropSum)} V",
                     ),
                     ExplanationStep(
                         title = "The powers add up to the power of the source",
@@ -166,21 +185,39 @@ object ElectricalCalculators {
         voltage: BigDecimal,
     ): CalcResult<CalculatorResult> {
         if (resistances.isEmpty()) {
-            return err(ErrorKind.InvalidInput, "Add at least one resistor.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Add at least one resistor.",
+                EngineErrorKeysElectrical.CALCULATORS_ADD_RESISTOR,
+            )
         }
         for ((label, value) in resistances) {
             if (value.signum() <= 0) {
-                return err(ErrorKind.InvalidInput, "The resistance of $label must be greater than zero.")
+                return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "The resistance of $label must be greater than zero.",
+                    EngineErrorKeysElectrical.COMPONENT_RESISTANCE_POSITIVE,
+                    label,
+                )
             }
         }
-        val v = voltage.toDouble()
-        val values = resistances.map { it.second.toDouble() }
+        val converted = ElectricalMath.finiteDoubles(resistances.map { it.second } + voltage)
+            ?: return ElectricalMath.inputError()
+        val values = converted.dropLast(1)
+        val v = converted.last()
+        if (values.any { it <= 0.0 }) return ElectricalMath.inputError()
         val conductance = values.sumOf { 1.0 / it }
         val total = if (conductance == 0.0) 0.0 else 1.0 / conductance
         val currents = values.map { v / it }
         val powers = values.map { v * v / it }
         val totalCurrent = currents.sum()
         val totalPower = v * totalCurrent
+        val powerSum = powers.sum()
+        if (!ElectricalMath.allFinite(conductance, total, totalCurrent, totalPower, powerSum) ||
+            currents.any { !it.isFinite() } || powers.any { !it.isFinite() } || total <= 0.0
+        ) {
+            return ElectricalMath.overflowError()
+        }
 
         val steps = mutableListOf<ExplanationStep>()
         steps.add(
@@ -288,19 +325,35 @@ object ElectricalCalculators {
         voltage: BigDecimal,
     ): CalcResult<CalculatorResult> {
         if (seriesResistance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "The series resistance must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The series resistance must be greater than zero.",
+                EngineErrorKeysElectrical.CALCULATORS_SERIES_RESISTANCE_POSITIVE,
+            )
         }
         if (parallel.isEmpty()) {
-            return err(ErrorKind.InvalidInput, "Add at least one resistor to the parallel part.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Add at least one resistor to the parallel part.",
+                EngineErrorKeysElectrical.CALCULATORS_ADD_PARALLEL_RESISTOR,
+            )
         }
         for ((label, value) in parallel) {
             if (value.signum() <= 0) {
-                return err(ErrorKind.InvalidInput, "The resistance of $label must be greater than zero.")
+                return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "The resistance of $label must be greater than zero.",
+                    EngineErrorKeysElectrical.COMPONENT_RESISTANCE_POSITIVE,
+                    label,
+                )
             }
         }
-        val v = voltage.toDouble()
-        val seriesValue = seriesResistance.toDouble()
-        val parallelValues = parallel.map { it.second.toDouble() }
+        val converted = ElectricalMath.finiteDoubles(listOf(seriesResistance, voltage) + parallel.map { it.second })
+            ?: return ElectricalMath.inputError()
+        val seriesValue = converted[0]
+        val v = converted[1]
+        val parallelValues = converted.drop(2)
+        if (seriesValue <= 0.0 || parallelValues.any { it <= 0.0 }) return ElectricalMath.inputError()
         val parallelConductance = parallelValues.sumOf { 1.0 / it }
         val parallelResistance = 1.0 / parallelConductance
         val total = seriesValue + parallelResistance
@@ -309,6 +362,14 @@ object ElectricalCalculators {
         val parallelVoltage = v - seriesDrop
         val branchCurrents = parallelValues.map { parallelVoltage / it }
         val totalPower = v * current
+        val branchCurrentSum = branchCurrents.sum()
+        if (!ElectricalMath.allFinite(
+            parallelConductance, parallelResistance, total, current, seriesDrop,
+            parallelVoltage, totalPower, branchCurrentSum,
+        ) || branchCurrents.any { !it.isFinite() } || parallelResistance <= 0.0 || total <= 0.0
+        ) {
+            return ElectricalMath.overflowError()
+        }
 
         val steps = mutableListOf<ExplanationStep>()
         steps.add(
@@ -429,14 +490,25 @@ object ElectricalCalculators {
         inputVoltage: BigDecimal,
     ): CalcResult<CalculatorResult> {
         if (topResistance.signum() <= 0 || bottomResistance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Both resistances must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Both resistances must be greater than zero.",
+                EngineErrorKeysElectrical.CALCULATORS_BOTH_RESISTANCES_POSITIVE,
+            )
         }
-        val r1 = topResistance.toDouble()
-        val r2 = bottomResistance.toDouble()
-        val vin = inputVoltage.toDouble()
+        val converted = ElectricalMath.finiteDoubles(listOf(topResistance, bottomResistance, inputVoltage))
+            ?: return ElectricalMath.inputError()
+        val r1 = converted[0]
+        val r2 = converted[1]
+        val vin = converted[2]
+        if (r1 <= 0.0 || r2 <= 0.0) return ElectricalMath.inputError()
         val total = r1 + r2
         val current = vin / total
         val vout = current * r2
+        val firstDrop = current * r1
+        if (!ElectricalMath.allFinite(total, current, vout, firstDrop) || total <= 0.0) {
+            return ElectricalMath.overflowError()
+        }
 
         val steps = listOf(
             ExplanationStep(
@@ -498,24 +570,31 @@ object ElectricalCalculators {
         totalCurrent: BigDecimal,
     ): CalcResult<CalculatorResult> {
         if (firstResistance.signum() <= 0 || secondResistance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Both resistances must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Both resistances must be greater than zero.",
+                EngineErrorKeysElectrical.CALCULATORS_BOTH_RESISTANCES_POSITIVE,
+            )
         }
-        val r1 = firstResistance.toDouble()
-        val r2 = secondResistance.toDouble()
-        val itotal = totalCurrent.toDouble()
-        if (!r1.isFinite() || !r2.isFinite() || !itotal.isFinite()) {
-            return err(ErrorKind.InvalidInput, "The values must be finite numbers.")
-        }
+        val converted = ElectricalMath.finiteDoubles(listOf(firstResistance, secondResistance, totalCurrent))
+            ?: return ElectricalMath.inputError()
+        val r1 = converted[0]
+        val r2 = converted[1]
+        val itotal = converted[2]
+        if (r1 <= 0.0 || r2 <= 0.0) return ElectricalMath.inputError()
         val g1 = 1.0 / r1
         val g2 = 1.0 / r2
-        if (!g1.isFinite() || !g2.isFinite()) {
-            return err(ErrorKind.InvalidInput, "The values must be finite numbers.")
+        if (!ElectricalMath.allFinite(g1, g2)) {
+            return ElectricalMath.inputError()
         }
         val conductance = g1 + g2
         val equivalent = 1.0 / conductance
         // The smaller resistance takes the larger share of the current.
         val i1 = itotal * g1 / conductance
         val i2 = itotal * g2 / conductance
+        if (!ElectricalMath.allFinite(conductance, equivalent, i1, i2) || conductance <= 0.0) {
+            return ElectricalMath.overflowError()
+        }
 
         val steps = listOf(
             ExplanationStep(
@@ -588,14 +667,19 @@ object ElectricalCalculators {
         voltage: BigDecimal?,
     ): CalcResult<CalculatorResult> {
         val reduction = ResistorNetworkReducer.reduce(network)
-            ?: return err(
+            ?: return errLocalized(
                 ErrorKind.InvalidInput,
                 "Every part needs a resistance greater than zero.",
+                EngineErrorKeysElectrical.CALCULATORS_NETWORK_RESISTANCE_POSITIVE,
             )
         val total = reduction.equivalent
         val v = voltage?.toDouble()
+        if (voltage != null && (v == null || !v.isFinite())) return ElectricalMath.inputError()
         val current = if (v != null && total > 0.0) v / total else null
         val power = if (v != null && current != null) v * current else null
+        if (current != null && power != null && !ElectricalMath.allFinite(current, power)) {
+            return ElectricalMath.overflowError()
+        }
 
         val steps = mutableListOf<ExplanationStep>()
         steps.add(

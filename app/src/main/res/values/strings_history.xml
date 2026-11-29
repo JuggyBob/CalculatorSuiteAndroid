@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">History</string>
+    <string name="history_back_cd">Back</string>
+    <string name="history_clear_all_cd">Clear all history</string>
+
+    <string name="history_empty_title">No calculations yet</string>
+    <string name="history_empty_body">Results you calculate are stored here, on this device only.</string>
+
+    <plurals name="history_entry_count">
+        <item quantity="one">%1$d entry · stored locally</item>
+        <item quantity="other">%1$d entries · stored locally</item>
+    </plurals>
+
+    <string name="history_copy_label">History entry</string>
+    <string name="history_copy_entry_cd">Copy entry</string>
+    <string name="history_delete_entry_cd">Delete entry</string>
+
+    <string name="history_clear_title">Clear all history?</string>
+    <plurals name="history_clear_body">
+        <item quantity="one">This permanently deletes %1$d saved calculation from this device.</item>
+        <item quantity="other">This permanently deletes %1$d saved calculations from this device.</item>
+    </plurals>
+    <string name="history_clear_confirm">Clear all</string>
+    <string name="history_cancel">Cancel</string>
+
+    <!-- Stored English inputs that are re-resolved at render time, so a later
+         language switch updates old history entries as well. Match the text
+         written by HistoryRepository.addCopy and RandomToolScreen exactly. -->
+    <string name="history_input_ai_picture">Problem solved from a picture</string>
+    <string name="history_input_random_integer">%1$d integer(s) in [%2$s, %3$s]%4$s</string>
+    <string name="history_input_random_decimal">%1$d decimal(s) in [%2$s, %3$s] with %4$s decimal place(s)</string>
+    <string name="history_input_random_suffix_unique">, unique</string>
+    <string name="history_input_random_suffix_even">, even</string>
+    <string name="history_input_random_suffix_odd">, odd</string>
+</resources>

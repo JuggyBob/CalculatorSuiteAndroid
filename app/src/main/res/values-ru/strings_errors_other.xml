@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках прочих движков (канонические значения — английский / en-GB).
+    Агенты раздела «Прочее» добавляют строки только сюда; никогда не изменяйте существующее
+    значение: оно служит побайтов совпадающим резервным вариантом для JVM-утверждений.
+    Добавьте соответствующий элемент в EngineErrorResOther.IDS в той же правке.
+    Именование ключей: error_other_<tool>_<code>.
+-->
+<resources>
+    <string name="error_other_mileage_trip_distance_not_positive">Расстояние поездки должно быть больше нуля</string>
+    <string name="error_other_mileage_fuel_used_not_positive">Расход топлива должен быть больше нуля</string>
+    <string name="error_other_mileage_price_negative">Цена не может быть отрицательной</string>
+    <string name="error_other_mileage_odometer_negative">Показания одометра не могут быть отрицательными</string>
+    <string name="error_other_mileage_end_odometer_less_than_start">Конечные показания одометра не могут быть меньше начальных</string>
+
+    <string name="error_other_ohms_quantity_negative">%1$s не может быть отрицательным</string>
+    <string name="error_other_ohms_provide_two_quantities">Укажите ровно две величины из четырёх: напряжение, ток, сопротивление, мощность</string>
+    <string name="error_other_ohms_values_not_combinable">Указанные значения несовместимы друг с другом</string>
+    <string name="error_other_ohms_provided_value_mismatch">Указанное значение %1$s (%2$s %3$s) не совпадает со значением, которое следует из %4$s и %5$s (%6$s %7$s)</string>
+    <string name="error_other_ohms_zero_voltage_zero_current_undetermined">Нулевое напряжение при нулевом токе не позволяет определить сопротивление и мощность</string>
+    <string name="error_other_ohms_zero_current_nonzero_voltage_infinite_resistance">Нулевой ток при ненулевом напряжении означает бесконечное сопротивление, что выходит за пределы этой идеализированной модели</string>
+    <string name="error_other_ohms_zero_voltage_zero_resistance_undetermined">Нулевое напряжение при нулевом сопротивлении не позволяет определить ток и мощность</string>
+    <string name="error_other_ohms_zero_resistance_nonzero_voltage_not_physical">Нулевое сопротивление при ненулевом напряжении не является физическим решением для идеализированной цепи</string>
+    <string name="error_other_ohms_zero_voltage_zero_power_undetermined">Нулевое напряжение при нулевой мощности не позволяет определить ток и сопротивление</string>
+    <string name="error_other_ohms_nonzero_power_zero_voltage_not_physical">Ненулевая мощность при нулевом напряжении не является физическим решением для идеализированной цепи</string>
+    <string name="error_other_ohms_zero_power_nonzero_voltage_infinite_resistance">Нулевая мощность при ненулевом напряжении означает бесконечное сопротивление, что выходит за пределы этой идеализированной модели</string>
+    <string name="error_other_ohms_zero_current_zero_power_undetermined">Нулевой ток при нулевой мощности не позволяет определить напряжение и сопротивление</string>
+    <string name="error_other_ohms_nonzero_power_zero_current_not_physical">Ненулевая мощность при нулевом токе не является физическим решением для идеализированной цепи</string>
+    <string name="error_other_ohms_zero_power_zero_resistance_undetermined">Нулевая мощность при нулевом сопротивлении не позволяет определить напряжение и ток</string>
+    <string name="error_other_ohms_nonzero_power_zero_resistance_not_physical">Ненулевая мощность при нулевом сопротивлении не является физическим решением для идеализированной цепи</string>
+</resources>

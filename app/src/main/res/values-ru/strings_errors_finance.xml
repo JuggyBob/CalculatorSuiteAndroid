@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках финансового движка (канонические значения — английский / en-GB).
+    Агенты по финансам добавляют строки только сюда; никогда не изменяйте существующее
+    значение: оно служит побайтов совпадающим резервным вариантом для JVM-утверждений.
+    Добавьте соответствующий элемент в EngineErrorResFinance.IDS в той же правке.
+    Именование ключей: error_finance_<tool>_<code>.
+-->
+<resources>
+    <!-- CurrencyEngine -->
+    <string name="error_finance_currency_unknown_currency">Неизвестная валюта %1$s</string>
+    <string name="error_finance_currency_amount_negative">Сумма не может быть отрицательной</string>
+    <string name="error_finance_currency_no_rate">Курс обмена для %1$s недоступен</string>
+    <string name="error_finance_currency_rate_not_positive">Курс для %1$s должен быть положительным</string>
+    <string name="error_finance_currency_starting_rate_zero">Начальный курс равен нулю</string>
+
+    <!-- CurrencyRepository / RateParser -->
+    <string name="error_finance_rates_provider_error">Источник курсов сообщил об ошибке</string>
+    <string name="error_finance_rates_data_missing">В ответе источника курсов нет данных о курсах</string>
+    <string name="error_finance_rates_no_usable_rates">Источник не вернул пригодных курсов</string>
+    <string name="error_finance_rates_unreadable">Не удалось прочитать данные о курсах валют</string>
+    <string name="error_finance_rates_no_rate">Курс для %1$s недоступен</string>
+    <string name="error_finance_rates_rate_zero">Курс для %1$s равен нулю</string>
+    <string name="error_finance_rates_invalid_code">Выберите трёхбуквенный код валюты</string>
+    <string name="error_finance_rates_http_error">Служба курсов валют вернула HTTP %1$s</string>
+    <string name="error_finance_rates_no_internet">Нет подключения к интернету</string>
+    <string name="error_finance_rates_timeout">Истекло время ожидания ответа службы курсов валют</string>
+    <string name="error_finance_rates_unreachable">Не удалось связаться со службой курсов валют</string>
+
+    <!-- InterestEngine -->
+    <string name="error_finance_interest_contribution_negative">Сумма взноса не может быть отрицательной</string>
+    <string name="error_finance_interest_contribution_continuous">Для регулярных взносов нужна периодичность, а не непрерывное начисление процентов</string>
+    <string name="error_finance_interest_result_overflow">Результат слишком велик и не может быть представлен</string>
+    <string name="error_finance_interest_contribution_rate_overflow">Сумма взноса не может быть представлена</string>
+    <string name="error_finance_interest_effective_rate_overflow">Эффективная ставка не может быть представлена</string>
+    <string name="error_finance_interest_rate_negative">Ставка не может быть отрицательной</string>
+    <string name="error_finance_interest_principal_negative">Основная сумма не может быть отрицательной</string>
+    <string name="error_finance_interest_duration_negative">Срок не может быть отрицательным</string>
+
+    <!-- LoanEngine -->
+    <string name="error_finance_loan_principal_positive">Сумма кредита должна быть больше нуля</string>
+    <string name="error_finance_loan_rate_negative">Процентная ставка не может быть отрицательной</string>
+    <string name="error_finance_loan_ppy_range">Число платежей в год должно быть от 1 до 366</string>
+    <string name="error_finance_loan_extra_negative">Дополнительный платёж не может быть отрицательным</string>
+    <string name="error_finance_loan_oneoff_negative">Разовый дополнительный платёж не может быть отрицательным</string>
+    <string name="error_finance_loan_term_or_payments">Укажите срок или количество платежей</string>
+    <string name="error_finance_loan_term_negative">Срок не может быть отрицательным</string>
+    <string name="error_finance_loan_at_least_one_payment">По кредиту должен быть хотя бы один платёж</string>
+    <string name="error_finance_loan_term_too_long">Срок слишком длинный (не более %1$s платежей)</string>
+    <string name="error_finance_loan_oneoff_period_range">Период разового платежа должен быть от 1 до %1$s</string>
+    <string name="error_finance_loan_principal_min">Сумма кредита должна быть не менее 0,01</string>
+    <string name="error_finance_loan_payment_rounds_to_zero">Платёж округляется до нуля; увеличьте сумму кредита или сократите срок</string>
+    <string name="error_finance_loan_payment_below_interest">Периодический платёж не покрывает проценты; проверьте ставку и срок</string>
+    <string name="error_finance_loan_not_amortising">Кредит не погашается при таких платежах; проверьте введённые данные</string>
+
+    <!-- TaxEngine -->
+    <string name="error_finance_tax_components_required">Добавьте хотя бы одну составляющую налога</string>
+    <string name="error_finance_tax_amount_negative">Сумма не может быть отрицательной</string>
+    <string name="error_finance_tax_rate_negative">Ставка не может быть отрицательной</string>
+
+    <!-- TipEngine -->
+    <string name="error_finance_tip_bill_negative">Сумма счёта не может быть отрицательной</string>
+    <string name="error_finance_tip_tax_negative">Налог не может быть отрицательным</string>
+    <string name="error_finance_tip_percentage_negative">Процент чаевых не может быть отрицательным</string>
+    <string name="error_finance_tip_at_least_one_person">Нужен хотя бы один человек</string>
+    <string name="error_finance_tip_max_people">Один счёт могут разделить не более %1$s человек</string>
+    <string name="error_finance_tip_total_overflow">Сумма счёта слишком велика, чтобы её разделить</string>
+
+    <!-- UnitPriceEngine -->
+    <string name="error_finance_unit_price_quantity_positive">Количество должно быть больше нуля</string>
+    <string name="error_finance_unit_price_price_negative">Цена не может быть отрицательной</string>
+    <string name="error_finance_unit_price_discount_range">Скидка должна быть в диапазоне от 0 до 100</string>
+    <string name="error_finance_unit_price_products_required">Добавьте хотя бы один товар для сравнения</string>
+    <string name="error_finance_unit_price_cross_dimension">%1$s измеряется в %2$s (%3$s); сравнение с %4$s (%5$s) невозможно</string>
+    <string name="error_finance_unit_price_rejected">%1$s: %2$s</string>
+    <string name="error_finance_unit_price_none_comparable">Не удалось сравнить ни одного товара</string>
+</resources>

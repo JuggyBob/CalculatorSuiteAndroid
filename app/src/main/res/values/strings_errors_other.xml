@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Other engine error messages (English / en-GB canonical values).
+    "Other" agents append strings here only; never change an existing value,
+    it is the byte-exact fallback for JVM assertions. Add the matching entry to
+    EngineErrorResOther.IDS in the same change.
+    Key naming: error_other_<tool>_<code>.
+-->
+<resources>
+    <string name="error_other_mileage_trip_distance_not_positive">Trip distance must be greater than zero</string>
+    <string name="error_other_mileage_fuel_used_not_positive">Fuel used must be greater than zero</string>
+    <string name="error_other_mileage_price_negative">Price must not be negative</string>
+    <string name="error_other_mileage_odometer_negative">Odometer readings must not be negative</string>
+    <string name="error_other_mileage_end_odometer_less_than_start">End odometer must not be less than the start odometer</string>
+
+    <string name="error_other_ohms_quantity_negative">%1$s cannot be negative</string>
+    <string name="error_other_ohms_provide_two_quantities">Provide exactly two of voltage, current, resistance or power</string>
+    <string name="error_other_ohms_values_not_combinable">The supplied values cannot be combined</string>
+    <string name="error_other_ohms_provided_value_mismatch">Provided %1$s (%2$s %3$s) does not match the value implied by %4$s and %5$s (%6$s %7$s)</string>
+    <string name="error_other_ohms_zero_voltage_zero_current_undetermined">Zero voltage with zero current leaves resistance and power undetermined</string>
+    <string name="error_other_ohms_zero_current_nonzero_voltage_infinite_resistance">Zero current with a non-zero voltage implies infinite resistance, which is outside this ideal model</string>
+    <string name="error_other_ohms_zero_voltage_zero_resistance_undetermined">Zero voltage with zero resistance leaves current and power undetermined</string>
+    <string name="error_other_ohms_zero_resistance_nonzero_voltage_not_physical">Zero resistance with a non-zero voltage is not a physical ideal-circuit solution</string>
+    <string name="error_other_ohms_zero_voltage_zero_power_undetermined">Zero voltage with zero power leaves current and resistance undetermined</string>
+    <string name="error_other_ohms_nonzero_power_zero_voltage_not_physical">Non-zero power with zero voltage is not a physical ideal-circuit solution</string>
+    <string name="error_other_ohms_zero_power_nonzero_voltage_infinite_resistance">Zero power with a non-zero voltage implies infinite resistance, which is outside this ideal model</string>
+    <string name="error_other_ohms_zero_current_zero_power_undetermined">Zero current with zero power leaves voltage and resistance undetermined</string>
+    <string name="error_other_ohms_nonzero_power_zero_current_not_physical">Non-zero power with zero current is not a physical ideal-circuit solution</string>
+    <string name="error_other_ohms_zero_power_zero_resistance_undetermined">Zero power with zero resistance leaves voltage and current undetermined</string>
+    <string name="error_other_ohms_nonzero_power_zero_resistance_not_physical">Non-zero power with zero resistance is not a physical ideal-circuit solution</string>
+</resources>

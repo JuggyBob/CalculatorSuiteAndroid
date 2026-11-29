@@ -7,9 +7,9 @@ import java.math.RoundingMode
 /**
  * The units the electrical tools use.
  *
- * Every quantity is held in its SI base unit - volts, amperes, ohms, watts -
- * and the prefix is only a way of writing it. The same table is used for the
- * solver, the calculators and the screen, so a prefix can never be applied
+ * Every quantity is held in its SI base unit - volts, amperes, ohms, watts,
+ * farads, and henries - and the prefix is only a way of writing it. The same
+ * table is used for the solver, the calculators and the screen, so a prefix can never be applied
  * twice or to the wrong quantity.
  */
 object ElectricalUnits {
@@ -21,6 +21,7 @@ object ElectricalUnits {
         RESISTANCE("Ω", "ohm"),
         POWER("W", "watt"),
         CAPACITANCE("F", "farad"),
+        INDUCTANCE("H", "henry"),
         TIME("s", "second"),
         ENERGY("J", "joule"),
     }

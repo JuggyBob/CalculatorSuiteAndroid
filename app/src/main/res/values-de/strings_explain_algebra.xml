@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für Algebra-Erklärungen, mit den stabilen
+    Namen aus ExplanationL10n versehen. Formelschreibweise, Symbole,
+    Variablennamen und Zahlenwerte werden nicht übersetzt. Übersetzungen
+    fügen dieselben Schlüssel unter values-<locale> hinzu. Dynamische Werte
+    kommen als explizite Positionsargumente (%1$s, %2$d, ...), damit sie
+    neu angeordnet werden können.
+-->
+<resources>
+    <!-- Prozent: Prozent von -->
+    <string name="explain_algebra_percentage_percent_of_definition" formatted="false">Eine Prozentangabe ist ein Bruch mit dem Nenner 100. p% von einem Wert zu nehmen bedeutet, den Wert in 100 gleiche Teile zu teilen und p davon zu nehmen.</string>
+    <string name="explain_algebra_percentage_percent_of_condition_0" formatted="false">Beide Zahlen müssen eingegeben werden; das Werkzeug liest eine Prozentangabe als einfache Zahl, daher bedeutet 15 15%.</string>
+    <string name="explain_algebra_percentage_percent_of_condition_1">Der Wert darf null oder negativ sein: die Multiplikation mit einem Prozentsatz ist für jeden Wert definiert.</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_0">der Betrag, von dem der Prozentsatz genommen wird</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_1" formatted="false">der Prozentsatz, z. B. 15 für 15%</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_2" formatted="false">der Teil des Wertes, den p% auswählt</string>
+    <string name="explain_algebra_percentage_percent_of_method">Der Prozentsatz wird durch 100 geteilt und bei der Auswertungsgenauigkeit der App mit dem Wert multipliziert. Der Rechenweg zeigt den Bruch und die Multiplikation.</string>
+    <string name="explain_algebra_percentage_percent_of_interpretation" formatted="false">Das Ergebnis ist der Teil des Wertes, den der Prozentsatz angibt. Zum Beispiel sind 15% von 200 gleich 30.</string>
+    <string name="explain_algebra_percentage_percent_of_verification">Der Bildschirm zeigt den als Bruch geschriebenen Prozentsatz und den Ausgangswert neben dem Ergebnis, sodass die Multiplikation direkt geprüft werden kann.</string>
+    <string name="explain_algebra_percentage_percent_of_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Dieser Modus nimmt einen einfachen Prozentsatz eines Wertes; Formulierungen wie \'15% mehr als\' gehören zu Änderung oder Ursprünglicher Wert.</string>
+
+    <!-- Prozent: Ganzes finden -->
+    <string name="explain_algebra_percentage_find_whole_definition">Das Ganze zu finden kehrt eine Prozentangabe um: Der Teil ist zusammen mit dem Prozentsatz, den er darstellt, bekannt, und der Betrag, aus dem er stammt, wird wiederhergestellt.</string>
+    <string name="explain_algebra_percentage_find_whole_condition_0" formatted="false">Der Prozentsatz darf nicht null sein. Der Bildschirm meldet \'Ein Anteil kann nie 0% eines Wertes sein, daher ist das Ganze undefiniert\' und gibt kein Ergebnis.</string>
+    <string name="explain_algebra_percentage_find_whole_condition_1">Sowohl der Teil als auch der Prozentsatz müssen als Zahlen eingegeben werden.</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_0">der bekannte Teil des Ganzen</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_1">der Prozentsatz, den der Teil darstellt</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_2">der wiederherzustellende Betrag</string>
+    <string name="explain_algebra_percentage_find_whole_method">Der Bildschirm stellt Teil = Ganze × p ÷ 100 nach Ganze = Teil × 100 ÷ p um und teilt bei der Auswertungsgenauigkeit der App.</string>
+    <string name="explain_algebra_percentage_find_whole_interpretation" formatted="false">Das Ergebnis ist der Betrag, aus dem der Teil stammt. Ein Teil von 50 bei 25% stammt aus einem Ganzen von 200.</string>
+    <string name="explain_algebra_percentage_find_whole_verification">Der Bildschirm zeigt den Prozentsatz als Bruch; multipliziert man das wiederhergestellte Ganze mit diesem Bruch, erhält man den eingegebenen Teil zurück.</string>
+    <string name="explain_algebra_percentage_find_whole_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Ein Prozentsatz von null hat kein Ganzes und wird abgelehnt. Negative Werte werden von diesem Modus nicht abgelehnt, sodass Sie ihr Vorzeichen selbst deuten müssen.</string>
+
+    <!-- Prozent: wie viel Prozent -->
+    <string name="explain_algebra_percentage_what_percent_definition">Dieser Modus drückt einen Wert als Anteil an einem Referenzwert aus, auf 100 skaliert.</string>
+    <string name="explain_algebra_percentage_what_percent_condition_0">Der Referenzwert darf nicht null sein. PercentageEngine meldet \'Der Referenzwert ist null, daher ist ein Prozentsatz davon undefiniert\'.</string>
+    <string name="explain_algebra_percentage_what_percent_condition_1">Sowohl der Teil als auch das Ganze müssen als Zahlen eingegeben werden.</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_0">der darzustellende Betrag</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_1">der Referenzwert</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_2">der in Hundertsteln gemessene Anteil</string>
+    <string name="explain_algebra_percentage_what_percent_method">PercentageEngine teilt den Teil durch den Referenzwert und multipliziert bei der Auswertungsgenauigkeit der App mit 100.</string>
+    <string name="explain_algebra_percentage_what_percent_interpretation" formatted="false">Das Ergebnis gibt an, wie viele Hundertstel der Teil vom Ganzen ausmacht. Es kann 100% überschreiten, wenn der Teil größer als der Referenzwert ist.</string>
+    <string name="explain_algebra_percentage_what_percent_verification">Der Bildschirm zeigt das Verhältnis Teil ÷ Ganze und den Bruch Teil / Ganze neben dem Ergebnis, sodass die Skalierung mit 100 geprüft werden kann.</string>
+    <string name="explain_algebra_percentage_what_percent_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Der Referenzwert darf nicht null sein, und die eingegebenen Zahlen werden als exakt aufgefasst — für ihre Rundung wird kein Spielraum gelassen.</string>
+
+    <!-- Prozent: Änderung -->
+    <string name="explain_algebra_percentage_change_definition">Eine prozentuale Änderung vergleicht die Differenz zwischen zwei Werten mit dem Startwert und skaliert diesen Vergleich auf 100.</string>
+    <string name="explain_algebra_percentage_change_condition_0">Der Startwert darf nicht null sein. PercentageEngine meldet \'Der Startwert ist null, daher ist eine prozentuale Änderung undefiniert\'.</string>
+    <string name="explain_algebra_percentage_change_condition_1">Sowohl der Start- als auch der Endwert müssen eingegeben werden.</string>
+    <string name="explain_algebra_percentage_change_symbol_0">der Wert vor der Änderung</string>
+    <string name="explain_algebra_percentage_change_symbol_1">der Wert nach der Änderung</string>
+    <string name="explain_algebra_percentage_change_symbol_2">die vorzeichenbehaftete Änderung bezogen auf den Start</string>
+    <string name="explain_algebra_percentage_change_method">PercentageEngine.percentIncrease subtrahiert den Startwert vom Endwert, teilt durch den Startwert und multipliziert mit 100. Ein positives Ergebnis ist eine Zunahme, ein negatives eine Abnahme.</string>
+    <string name="explain_algebra_percentage_change_interpretation">Die Größe des Ergebnisses ist die auf den Startwert bezogene Änderung, nicht die auf den Endwert. Der Bildschirm nennt auch die Richtung.</string>
+    <string name="explain_algebra_percentage_change_verification">Der Bildschirm zeigt die absolute Änderung und das Verhältnis Ende ÷ Anfang; zieht man dieses Verhältnis von 1 ab und multipliziert mit 100, ergibt sich der Prozentsatz erneut.</string>
+    <string name="explain_algebra_percentage_change_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Der Startwert darf nicht null sein. Negative Werte sind erlaubt, aber das Vorzeichen des Ergebnisses hängt dann von beiden Vorzeichen ab und muss beim Lesen mit Sorgfalt behandelt werden.</string>
+
+    <!-- Prozent: ursprünglicher Wert -->
+    <string name="explain_algebra_percentage_original_definition">Dieser Modus macht eine prozentuale Zunahme oder Abnahme rückgängig, um den Wert vor der Änderung zu finden.</string>
+    <string name="explain_algebra_percentage_original_condition_0" formatted="false">Eine Abnahme von genau 100% kann nicht rückgängig gemacht werden. PercentageEngine.recoverOriginal meldet \'Eine Abnahme von genau 100% lässt nichts übrig, daher kann der ursprüngliche Wert nicht wiederhergestellt werden\'.</string>
+    <string name="explain_algebra_percentage_original_condition_1">Der Umschalter wählt den Multiplikator: Plus für eine Zunahme, Minus für eine Abnahme.</string>
+    <string name="explain_algebra_percentage_original_symbol_0">der Wert nach der Änderung</string>
+    <string name="explain_algebra_percentage_original_symbol_1">die prozentuale Zunahme oder Abnahme</string>
+    <string name="explain_algebra_percentage_original_symbol_2">der Wert vor der Änderung</string>
+    <string name="explain_algebra_percentage_original_method">Der Bildschirm bildet aus dem Umschalter den Multiplikator 1 + p ÷ 100 oder 1 − p ÷ 100 und teilt den Endwert bei der Auswertungsgenauigkeit der App dadurch.</string>
+    <string name="explain_algebra_percentage_original_interpretation">Das Ergebnis ist der Wert, der nach der gewählten prozentualen Änderung den eingegebenen Endwert ergibt.</string>
+    <string name="explain_algebra_percentage_original_verification">Die Zeile \'Prüfung: ursprünglich × Multiplikator\' des Bildschirms multipliziert den wiederhergestellten Wert erneut mit dem Multiplikator, sodass er direkt mit dem Endwert verglichen werden kann.</string>
+    <string name="explain_algebra_percentage_original_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Es wird nur eine prozentuale Änderung rückgängig gemacht; eine Kette von Änderungen gehört zu den aufeinanderfolgenden Änderungen. Eine Abnahme von 100% hat keinen wiederherstellbaren ursprünglichen Wert.</string>
+
+    <!-- Prozent: aufeinanderfolgend -->
+    <string name="explain_algebra_percentage_successive_definition">Aufeinanderfolgende prozentuale Änderungen werden nacheinander angewendet, jede auf das Ergebnis der vorherigen, sodass sie kumulieren statt sich einfach zu addieren.</string>
+    <string name="explain_algebra_percentage_successive_condition_0">Mindestens eine Änderung ist nötig. PercentageEngine meldet \'Geben Sie mindestens eine prozentuale Änderung ein\' für eine leere Liste.</string>
+    <string name="explain_algebra_percentage_successive_condition_1">Der Startwert darf nicht null sein. PercentageEngine meldet \'Der Startwert ist null, daher ist eine prozentuale Änderung undefiniert\'.</string>
+    <string name="explain_algebra_percentage_successive_condition_2">Die Änderungen werden als Zahlen eingegeben, getrennt durch Kommas, Semikolons oder Zeilenumbrüche.</string>
+    <string name="explain_algebra_percentage_successive_symbol_0">der Startwert</string>
+    <string name="explain_algebra_percentage_successive_symbol_1">jede vorzeichenbehaftete Prozentangabe, positiv nach oben, negativ nach unten</string>
+    <string name="explain_algebra_percentage_successive_symbol_2">der Wert nach allen Änderungen</string>
+    <string name="explain_algebra_percentage_successive_method">PercentageEngine multipliziert die Basis nacheinander mit jedem Faktor 1 + Änderungᵢ ÷ 100 und meldet den Endwert sowie die effektive prozentuale Änderung.</string>
+    <string name="explain_algebra_percentage_successive_interpretation">Jede Änderung wirkt auf den laufenden Wert, daher ist die effektive Änderung nicht die Summe der Prozentsätze. Der Bildschirm zeigt die einfache Summe daneben zum Vergleich.</string>
+    <string name="explain_algebra_percentage_successive_verification">Der Bildschirm listet den laufenden Wert nach jeder Änderung und stellt die einfache Summe der Prozentsätze der effektiven Änderung gegenüber, sodass die kumulative Wirkung sichtbar wird.</string>
+    <string name="explain_algebra_percentage_successive_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Die Liste wird nur als einfache Zahlen gelesen, und der Startwert darf nicht null sein. Negative Prozentsätze sind Abnahmen.</string>
+
+    <!-- Prozent: Prozentpunkte -->
+    <string name="explain_algebra_percentage_points_definition">Ein Prozentpunkt ist die Einheit, um zwei Prozentangaben direkt zu vergleichen: Er ist die einfache Differenz zwischen ihnen.</string>
+    <string name="explain_algebra_percentage_points_condition_0">Beide Einträge müssen Prozentangaben sein; der Bildschirm liest sie als einfache Zahlen.</string>
+    <string name="explain_algebra_percentage_points_condition_1" formatted="false">Die frühere Prozentangabe darf null sein. Der Bildschirm zeigt dann eine relative Änderung von 0% statt durch null zu teilen.</string>
+    <string name="explain_algebra_percentage_points_symbol_0">die spätere Prozentangabe</string>
+    <string name="explain_algebra_percentage_points_symbol_1">die frühere Prozentangabe</string>
+    <string name="explain_algebra_percentage_points_symbol_2">die direkte Differenz zwischen beiden</string>
+    <string name="explain_algebra_percentage_points_method">PercentageEngine.percentagePoints subtrahiert die zweite Prozentangabe von der ersten. Der Bildschirm zeigt außerdem die umgekehrte Differenz und die relative Änderung gegenüber der früheren Prozentangabe.</string>
+    <string name="explain_algebra_percentage_points_interpretation" formatted="false">Von 5% auf 7% zu gehen sind +2 Prozentpunkte. Die relative Änderung teilt diese Differenz durch die frühere Prozentangabe, daher sind es dort +40%.</string>
+    <string name="explain_algebra_percentage_points_verification">Der Bildschirm zeigt die umgekehrte Differenz und die relative Änderung, sodass Richtung und Größe der Differenz gegengeprüft werden können.</string>
+    <string name="explain_algebra_percentage_points_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Dies vergleicht Prozentangaben miteinander, nicht die Änderung eines Wertes; dafür verwenden Sie Änderung.</string>
+
+    <!-- Prozent: relative Differenz -->
+    <string name="explain_algebra_percentage_relative_definition">Die relative Prozentdifferenz misst die Differenz zwischen zwei Werten an ihrem Mittelwert, sodass das Vertauschen der beiden Werte dasselbe Ergebnis ergibt.</string>
+    <string name="explain_algebra_percentage_relative_condition_0">Die beiden Werte dürfen nicht beide null sein. PercentageEngine meldet \'Beide Werte sind null, daher ist die relative Differenz undefiniert\'.</string>
+    <string name="explain_algebra_percentage_relative_condition_1">Die Werte dürfen sich nicht gegenseitig aufheben. PercentageEngine meldet \'Die beiden Werte heben sich auf, daher ist die relative Differenz undefiniert\', wenn ihr Mittelwert null ist.</string>
+    <string name="explain_algebra_percentage_relative_symbol_0">der erste Wert</string>
+    <string name="explain_algebra_percentage_relative_symbol_1">der zweite Wert</string>
+    <string name="explain_algebra_percentage_relative_symbol_2">(a + b) ÷ 2, der Referenzwert für die Differenz</string>
+    <string name="explain_algebra_percentage_relative_method">PercentageEngine nimmt die absolute Differenz, teilt sie durch den Absolutwert des Mittelwerts und multipliziert mit 100.</string>
+    <string name="explain_algebra_percentage_relative_interpretation">Das Ergebnis ist die Differenz als Prozentanteil am Mittelwert der beiden Werte. Es hat keine Richtung, weil der Mittelwert beide Werte gleich behandelt.</string>
+    <string name="explain_algebra_percentage_relative_verification">Der Bildschirm zeigt die absolute Differenz und den als Referenz verwendeten Mittelwert, sodass die Division geprüft werden kann.</string>
+    <string name="explain_algebra_percentage_relative_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Ein Paar, das beide null ist oder sich exakt aufhebt, wird abgelehnt, und bei dieser Prüfung wird keine numerische Toleranz angewendet.</string>
+
+    <!-- Prozent: allgemeiner Rückfall -->
+    <string name="explain_algebra_percentage_general_definition">Prozentrechnung schreibt einen Anteil als Zahl von 100, entweder als Prozentsatz eines Wertes oder als Vergleich zweier Werte auf dieser Skala.</string>
+    <string name="explain_algebra_percentage_general_condition_0">Dem Prozentwerkzeug muss einer seiner acht Modi gegeben werden; ein unbekannter Modus fällt auf diese allgemeine Form zurück.</string>
+    <string name="explain_algebra_percentage_general_symbol_0">der verglichene Betrag</string>
+    <string name="explain_algebra_percentage_general_symbol_1">der Referenzbetrag</string>
+    <string name="explain_algebra_percentage_general_symbol_2">der in Hundertsteln gemessene Anteil</string>
+    <string name="explain_algebra_percentage_general_method">Der Bildschirm teilt den Teil durch den Referenzwert und multipliziert bei der Auswertungsgenauigkeit der App mit 100.</string>
+    <string name="explain_algebra_percentage_general_interpretation">Das Ergebnis gibt den Anteil in Hundertsteln an, unabhängig davon, welche Werte eingegeben wurden.</string>
+    <string name="explain_algebra_percentage_general_verification">Der vom Bildschirm gelieferte Rechenweg wird unverändert gezeigt, sodass die Rechnung daran geprüft werden kann.</string>
+    <string name="explain_algebra_percentage_general_limitations" formatted="false">Acht Prozentformen werden unterstützt: Prozent von, Ganzes finden, wie viel %, Änderung, ursprünglicher Wert, aufeinanderfolgend, Prozentpunkte und relative Differenz. Ein unbekannter Modus wird mit dieser allgemeinen Formel statt mit einer modusspezifischen gezeigt.</string>
+
+    <!-- Mittelwert: arithmetisches Mittel -->
+    <string name="explain_algebra_average_mean_definition">Das arithmetische Mittel ist die Summe eines Datensatzes, die gleichmäßig auf seine Werte verteilt wird.</string>
+    <string name="explain_algebra_average_mean_condition_0">Mindestens eine Zahl ist nötig. AverageEngine.parseDataset meldet \'Geben Sie mindestens eine Zahl ein\' für einen leeren Datensatz.</string>
+    <string name="explain_algebra_average_mean_condition_1">Zahlen werden durch Kommas, Semikolons oder Zeilenumbrüche getrennt; ein Leerzeichen innerhalb einer Zahl ist eine Stellengruppierung (1 234 = 1234).</string>
+    <string name="explain_algebra_average_mean_symbol_0">Summe aller Werte</string>
+    <string name="explain_algebra_average_mean_symbol_1">wie viele Werte vorhanden sind</string>
+    <string name="explain_algebra_average_mean_symbol_2">der gleichmäßig verteilte Wert</string>
+    <string name="explain_algebra_average_mean_method">AverageEngine addiert jeden Wert und teilt die Summe bei der Auswertungsgenauigkeit der App durch die Anzahl.</string>
+    <string name="explain_algebra_average_mean_interpretation">Das Mittel ist der Wert, den jedes Element hätte, wenn die Summe gleichmäßig verteilt würde. Ein einzelner extremer Wert kann es weit verschieben.</string>
+    <string name="explain_algebra_average_mean_verification">Die Datenzusammenfassung des Bildschirms zeigt die Summe und die Anzahl, aus denen das Mittel entstand, sodass die Division geprüft werden kann.</string>
+    <string name="explain_algebra_average_mean_limitations">Fünf Mittelwerte werden unterstützt: arithmetisches Mittel, gewichtetes Mittel, Median, Modus und geometrisches Mittel. Dieser Modus liest eine einfache Liste von Zahlen; er liest keine Ausdrücke und gruppiert die Daten nicht.</string>
+
+    <!-- Mittelwert: gewichtet -->
+    <string name="explain_algebra_average_weighted_definition">Ein gewichtetes Mittel lässt jeden Wert mit einem angegebenen Gewicht beitragen statt gleichmäßig beizutragen.</string>
+    <string name="explain_algebra_average_weighted_condition_0">Es muss ein Gewicht pro Wert geben. Der Bildschirm meldet, wie viele Werte und wie viele Gewichte angegeben wurden, wenn die beiden Anzahlen voneinander abweichen.</string>
+    <string name="explain_algebra_average_weighted_condition_1">Gewichte dürfen nicht negativ sein. AverageEngine.weightedMean meldet \'Geben Sie ein nicht negatives Gewicht pro Wert an\' und nennt den Wert.</string>
+    <string name="explain_algebra_average_weighted_condition_2">Die Gewichte dürfen nicht zusammen null ergeben. AverageEngine meldet \'Die Gewichte ergeben null, daher ist das gewichtete Mittel undefiniert\'.</string>
+    <string name="explain_algebra_average_weighted_symbol_0">ein Wert im Datensatz</string>
+    <string name="explain_algebra_average_weighted_symbol_1">das zu diesem Wert gehörige Gewicht</string>
+    <string name="explain_algebra_average_weighted_symbol_2">das Gesamtgewicht</string>
+    <string name="explain_algebra_average_weighted_method">AverageEngine multipliziert jeden Wert mit seinem Gewicht, addiert die Produkte und teilt durch das Gesamtgewicht. Der Bildschirm führt jedes Produkt in einer eigenen Zeile auf.</string>
+    <string name="explain_algebra_average_weighted_interpretation">Ein Wert mit größerem Gewicht zieht das Mittel zu sich hin. Ein Gewicht von null lässt diesen Wert vollständig außer Acht.</string>
+    <string name="explain_algebra_average_weighted_verification">Der Bildschirm zeigt jedes Wert × Gewicht und das Gesamtgewicht neben dem Ergebnis, sodass die Division gliedweise geprüft werden kann.</string>
+    <string name="explain_algebra_average_weighted_limitations">Fünf Mittelwerte werden unterstützt: arithmetisches Mittel, gewichtetes Mittel, Median, Modus und geometrisches Mittel. Gewichte müssen nicht negativ sein und dürfen nicht alle null sein. Nur die Division durch ihre Summe wird zu ihrer Skalierung verwendet.</string>
+
+    <!-- Mittelwert: Median (teilt eine Bedingung mit dem Eintrag für den Modus) -->
+    <string name="explain_algebra_average_median_definition">Der Median ist der mittlere Wert eines Datensatzes, nachdem er sortiert wurde.</string>
+    <string name="explain_algebra_common_at_least_one_number">Mindestens eine Zahl ist nötig; ein leerer Datensatz wird abgelehnt.</string>
+    <string name="explain_algebra_average_median_condition_1">Bei gerader Anzahl werden die beiden mittleren Werte gemittelt, und der Bildschirm nennt das Paar, das er verwendet hat.</string>
+    <string name="explain_algebra_average_median_symbol_0">die in eine Reihenfolge gebrachten Werte</string>
+    <string name="explain_algebra_average_median_symbol_1">wie viele Werte vorhanden sind</string>
+    <string name="explain_algebra_average_median_symbol_2">das bei gerader n gemittelte Paar</string>
+    <string name="explain_algebra_average_median_method">AverageEngine sortiert die Werte und nimmt den mittleren oder bei gerader Anzahl den Mittelwert der beiden mittleren Werte.</string>
+    <string name="explain_algebra_average_median_interpretation">Die Hälfte der Werte liegt höchstens beim Median und die Hälfte mindestens, daher verschiebt ein extremer Wert ihn weniger stark als das Mittel.</string>
+    <string name="explain_algebra_average_median_verification">Der Bildschirm zeigt die sortierte Liste und gibt an, ob er den mittleren Wert genommen oder die beiden mittleren gemittelt hat.</string>
+    <string name="explain_algebra_average_median_limitations">Fünf Mittelwerte werden unterstützt: arithmetisches Mittel, gewichtetes Mittel, Median, Modus und geometrisches Mittel. Der Median verwendet nur die Reihenfolge der Werte: Er ignoriert, wie weit die anderen Werte vom Mittel entfernt liegen.</string>
+
+    <!-- Mittelwert: Modus -->
+    <string name="explain_algebra_average_mode_definition">Der Modus ist der Wert, der in einem Datensatz am häufigsten vorkommt.</string>
+    <string name="explain_algebra_average_mode_condition_1">Wenn jeder Wert genau einmal vorkommt, meldet der Bildschirm \'Jeder Wert erscheint genau einmal, daher gibt es keinen Modus\'. Mehrere Werte können die höchste Häufigkeit teilen.</string>
+    <string name="explain_algebra_average_mode_symbol_0">wie oft ein Wert vorkommt</string>
+    <string name="explain_algebra_average_mode_symbol_1">jeder Wert mit der größten Häufigkeit</string>
+    <string name="explain_algebra_average_mode_method">AverageEngine zählt, wie oft jeder Wert vorkommt, und gibt jeden Wert mit der größten Häufigkeit zurück.</string>
+    <string name="explain_algebra_average_mode_interpretation">Ein Modus nennt den häufigsten Wert. Mehrere Modi bedeuten, dass die Daten mehr als einen Gipfel haben, kein Modus bedeutet, dass alle Werte verschieden sind.</string>
+    <string name="explain_algebra_average_mode_verification">Der Rechenweg gibt an, wie oft der oder die gewinnenden Werte vorkommen, und die Datenzusammenfassung wiederholt die Modi.</string>
+    <string name="explain_algebra_average_mode_limitations">Fünf Mittelwerte werden unterstützt: arithmetisches Mittel, gewichtetes Mittel, Median, Modus und geometrisches Mittel. Die Werte werden nach dem Einlesen exakt verglichen, sodass Zahlen, die nahe beieinander, aber nicht gleich sind, nicht zusammengefasst werden.</string>
+
+    <!-- Mittelwert: geometrisch -->
+    <string name="explain_algebra_average_geometric_definition">Das geometrische Mittel ist die n-te Wurzel aus dem Produkt von n positiven Werten. Es wird für Wachstumsraten und Verhältnisse verwendet.</string>
+    <string name="explain_algebra_average_geometric_condition_0">Jeder Wert muss strikt positiv sein. AverageEngine.geometricMean meldet \'Das geometrische Mittel benötigt nur positive Werte\' und nennt den beanstandeten Wert bei null oder negativen Einträgen.</string>
+    <string name="explain_algebra_average_geometric_condition_1">Mindestens eine Zahl ist nötig; ein leerer Datensatz wird abgelehnt.</string>
+    <string name="explain_algebra_average_geometric_symbol_0">ein strikt positiver Wert</string>
+    <string name="explain_algebra_average_geometric_symbol_1">wie viele Werte vorhanden sind</string>
+    <string name="explain_algebra_average_geometric_symbol_2">alle miteinander multiplizierten Werte</string>
+    <string name="explain_algebra_average_geometric_method">AverageEngine multipliziert die Werte und zieht die n-te Wurzel. Ein einzelner Wert wird unverändert zurückgegeben.</string>
+    <string name="explain_algebra_average_geometric_interpretation">Das geometrische Mittel ist der typische multiplikative Faktor. Für positive Werte ist es nie größer als das arithmetische Mittel.</string>
+    <string name="explain_algebra_average_geometric_verification">Der Bildschirm zeigt das Produkt und die gezogene Wurzel und kennzeichnet das Ergebnis als näherungsweise, wenn die Wurzel nicht exakt ist.</string>
+    <string name="explain_algebra_average_geometric_limitations">Fünf Mittelwerte werden unterstützt: arithmetisches Mittel, gewichtetes Mittel, Median, Modus und geometrisches Mittel. Null und negative Werte werden abgelehnt. Nicht exakte Wurzeln werden mit der Genauigkeit der App angezeigt und als näherungsweise gekennzeichnet.</string>
+
+    <!-- Mittelwert: allgemeiner Rückfall -->
+    <string name="explain_algebra_average_general_definition">Ein Mittelwert ist ein einzelner Wert, der für einen gesamten Datensatz steht. Das Werkzeug bietet mehrere Möglichkeiten, ihn zu wählen.</string>
+    <string name="explain_algebra_average_general_condition_0">Dem Mittelwerkzeug muss einer seiner fünf Modi gegeben werden; ein unbekannter Modus fällt auf das arithmetische Mittel zurück.</string>
+    <string name="explain_algebra_average_general_symbol_0">Summe aller Werte</string>
+    <string name="explain_algebra_average_general_symbol_1">wie viele Werte vorhanden sind</string>
+    <string name="explain_algebra_average_general_method">Der Bildschirm addiert die eingegebenen Werte und teilt bei der Auswertungsgenauigkeit der App durch ihre Anzahl.</string>
+    <string name="explain_algebra_average_general_interpretation">Das Ergebnis ist eine Zahl, die für die eingegebenen Daten steht.</string>
+    <string name="explain_algebra_average_general_verification">Der vom Bildschirm gelieferte Rechenweg wird unverändert gezeigt, sodass die Rechnung daran geprüft werden kann.</string>
+    <string name="explain_algebra_average_general_limitations">Fünf Mittelwerte werden unterstützt: arithmetisches Mittel, gewichtetes Mittel, Median, Modus und geometrisches Mittel. Ein unbekannter Modus wird mit der Formel des arithmetischen Mittels statt mit einer modusspezifischen gezeigt.</string>
+
+    <!-- Proportion: direkt -->
+    <string name="explain_algebra_proportion_direct_definition">Eine direkte Proportion besagt, dass zwei Verhältnisse gleich sind: a/b = c/d. Drei der vier Werte legen den vierten fest.</string>
+    <string name="explain_algebra_proportion_direct_definition_target">Eine direkte Proportion besagt, dass zwei Verhältnisse gleich sind: a/b = c/d. Drei der vier Werte legen den vierten fest. Auflösen nach %1$s.</string>
+    <string name="explain_algebra_proportion_direct_condition_0">Drei der vier Werte sind nötig. ProportionEngine meldet, wie viele angegeben wurden, wenn weniger geliefert werden.</string>
+    <string name="explain_algebra_proportion_direct_condition_1">Der Platz, durch den geteilt werden muss, darf nicht null sein. Das Werkzeug meldet, dass der Platz null ist und die Unbekannte nicht durch Division gefunden werden kann.</string>
+    <string name="explain_algebra_proportion_direct_symbol_0">das erste Paar, a über b</string>
+    <string name="explain_algebra_proportion_direct_symbol_1">das zweite Paar, c über d</string>
+    <string name="explain_algebra_proportion_direct_symbol_2">a × d und b × c, die übereinstimmen müssen</string>
+    <string name="explain_algebra_proportion_direct_method">ProportionEngine führt die Kreuzmultiplikation aus, isoliert den unbekannten Platz durch Division und setzt das Ergebnis wieder in die Proportion ein.</string>
+    <string name="explain_algebra_proportion_direct_interpretation">Der vierte Wert ist der, der die beiden Verhältnisse gleich hält, sodass die beiden Paare gemeinsam skaliert werden.</string>
+    <string name="explain_algebra_proportion_direct_interpretation_target">Der vierte Wert ist der, der die beiden Verhältnisse gleich hält, sodass die beiden Paare gemeinsam skaliert werden. Auflösen nach %1$s.</string>
+    <string name="explain_algebra_proportion_direct_verification">Wenn eine Lösung existiert, zeigt der Bildschirm eine Prüfungszeile von ProportionEngine, die die beiden Kreuzprodukte nach dem Einsetzen des Ergebnisses vergleicht.</string>
+    <string name="explain_algebra_proportion_direct_limitations">Zwei Formen werden unterstützt: direkt a/b = c/d und indirekt a·b = c·d. Genau einer der vier Plätze darf unbekannt sein. Eine null an der Stelle, durch die geteilt werden muss, wird abgelehnt; ein System von Proportionen wird nicht behandelt.</string>
+
+    <!-- Proportion: indirekt -->
+    <string name="explain_algebra_proportion_inverse_definition">Eine indirekte Proportion hält das Produkt zweier gekoppelter Größen konstant: Wenn eine wächst, schrumpft die andere.</string>
+    <string name="explain_algebra_proportion_inverse_definition_target">Eine indirekte Proportion hält das Produkt zweier gekoppelter Größen konstant: Wenn eine wächst, schrumpft die andere. Auflösen nach %1$s.</string>
+    <string name="explain_algebra_proportion_inverse_condition_0">Drei der vier Werte sind nötig; das Werkzeug meldet andernfalls, wie viele angegeben wurden.</string>
+    <string name="explain_algebra_proportion_inverse_condition_1">Der Partner der Unbekannten in ihrem Produkt darf nicht null sein. Das Werkzeug meldet, dass der Partner null ist und die Unbekannte nicht durch Division gefunden werden kann.</string>
+    <string name="explain_algebra_proportion_inverse_symbol_0">das erste Paar gekoppelter Größen</string>
+    <string name="explain_algebra_proportion_inverse_symbol_1">das zweite Paar gekoppelter Größen</string>
+    <string name="explain_algebra_proportion_inverse_symbol_2">a × b, gleich c × d</string>
+    <string name="explain_algebra_proportion_inverse_method">ProportionEngine berechnet das bekannte Produkt, isoliert die Unbekannte durch Division durch ihren Partner und prüft, ob die beiden Produkte übereinstimmen.</string>
+    <string name="explain_algebra_proportion_inverse_interpretation">Das Ergebnis ist die Paarung, die beide Produkte gleich macht, sodass einer Zunahme einer Größe eine Abnahme der anderen entspricht.</string>
+    <string name="explain_algebra_proportion_inverse_interpretation_target">Das Ergebnis ist die Paarung, die beide Produkte gleich macht, sodass einer Zunahme einer Größe eine Abnahme der anderen entspricht. Auflösen nach %1$s.</string>
+    <string name="explain_algebra_proportion_inverse_verification">Wenn eine Lösung existiert, zeigt der Bildschirm eine Prüfungszeile von ProportionEngine, die die beiden Produkte nach dem Einsetzen des Ergebnisses vergleicht.</string>
+    <string name="explain_algebra_proportion_inverse_limitations">Zwei Formen werden unterstützt: direkt a/b = c/d und indirekt a·b = c·d. Genau einer der vier Plätze darf unbekannt sein. Ein null-Partner im Produkt der Unbekannten wird abgelehnt; andere Beziehungen als ein konstantes Produkt werden nicht behandelt.</string>
+
+    <!-- Verhältnis: vereinfachen -->
+    <string name="explain_algebra_ratio_simplify_definition">Ein Verhältnis vereinfachen bedeutet, jedes Glied durch den größten gemeinsamen Teiler zu teilen, sodass die kleinsten ganzen Zahlen mit demselben Zusammenhang übrig bleiben.</string>
+    <string name="explain_algebra_ratio_simplify_condition_0">RatioEngine.parse benötigt mindestens zwei Glieder, getrennt durch \':\'.</string>
+    <string name="explain_algebra_ratio_simplify_condition_1">Die Glieder müssen größer als null sein: negative Glieder werden mit \'Verhältnisglieder dürfen nicht negativ sein\' abgelehnt und null mit \'Verhältnisglieder müssen größer als null sein\'.</string>
+    <string name="explain_algebra_ratio_simplify_condition_2">Glieder mit mehr als 30 Dezimalstellen können nicht exakt vereinfacht werden und werden abgelehnt.</string>
+    <string name="explain_algebra_ratio_simplify_symbol_0">die eingegebenen Glieder</string>
+    <string name="explain_algebra_ratio_simplify_symbol_1">der größte gemeinsame Teiler der Glieder</string>
+    <string name="explain_algebra_ratio_simplify_symbol_2">die kleinsten ganzen Zahlen mit demselben Verhältnis</string>
+    <string name="explain_algebra_ratio_simplify_method">RatioEngine entfernt die Dezimalstellen durch Multiplikation mit einer Zehnerpotenz, bestimmt den größten gemeinsamen Teiler der ganzen Zahlen und teilt alle dadurch.</string>
+    <string name="explain_algebra_ratio_simplify_interpretation">Die vereinfachten Glieder sind die kleinsten ganzen Zahlen mit demselben Verhältnis wie die eingegebenen Glieder.</string>
+    <string name="explain_algebra_ratio_simplify_verification">Der Rechenweg zeigt die skalierten ganzen Zahlen, ihren größten gemeinsamen Teiler und die Division, sodass das Ergebnis durch Rückmultiplikation geprüft werden kann.</string>
+    <string name="explain_algebra_ratio_simplify_limitations">Sechs Verhältnisformen werden unterstützt: vereinfachen, skalieren, Gesamtbetrag aufteilen, unbekannter Anteil, zusammenführen und vergleichen. Die Glieder müssen positiv sein, und höchstens 30 Dezimalstellen können exakt vereinfacht werden. Brüche wie 3/4 werden gelesen.</string>
+
+    <!-- Verhältnis: skalieren -->
+    <string name="explain_algebra_ratio_scale_definition">Ein Verhältnis skalieren bedeutet, jedes Glied mit demselben positiven Faktor zu multiplizieren, was ein gleichwertiges Verhältnis ergibt.</string>
+    <string name="explain_algebra_ratio_positive_terms">Die Glieder müssen größer als null sein; RatioEngine lehnt negative und null Glieder ab.</string>
+    <string name="explain_algebra_ratio_scale_condition_1">Der Skalierungsfaktor muss größer als null sein. RatioEngine.scale meldet \'Der Skalierungsfaktor muss größer als null sein\'.</string>
+    <string name="explain_algebra_ratio_scale_symbol_0">die eingegebenen Glieder</string>
+    <string name="explain_algebra_ratio_scale_symbol_1">der Skalierungsfaktor</string>
+    <string name="explain_algebra_ratio_scale_symbol_2">die Glieder nach der Multiplikation</string>
+    <string name="explain_algebra_ratio_scale_method">RatioEngine multipliziert jedes Glied mit dem Faktor. Der Bildschirm zeigt außerdem die Formen ×10 und ÷10 sowie die vereinfachte Form zum Vergleich.</string>
+    <string name="explain_algebra_ratio_scale_interpretation">Das skalierte Verhältnis hat andere Glieder, aber denselben Zusammenhang, weil jedes Glied mit demselben Faktor vergrößert oder verkleinert wurde.</string>
+    <string name="explain_algebra_ratio_scale_verification">Der Bildschirm zeigt die ×10- und ÷10-Entsprechungen und die vereinfachte Form, sodass die Gleichwertigkeit durch Rückskalierung eines Glieds geprüft werden kann.</string>
+    <string name="explain_algebra_ratio_scale_limitations">Sechs Verhältnisformen werden unterstützt: vereinfachen, skalieren, Gesamtbetrag aufteilen, unbekannter Anteil, zusammenführen und vergleichen. Der Faktor und jedes Glied müssen positiv sein; ein Faktor von null oder weniger wird abgelehnt.</string>
+
+    <!-- Verhältnis: aufteilen -->
+    <string name="explain_algebra_ratio_split_definition">Einen Gesamtbetrag nach einem Verhältnis aufzuteilen gibt jedem Glied einen Anteil, der seiner Größe proportional ist.</string>
+    <string name="explain_algebra_ratio_split_condition_0">Der Gesamtbetrag darf nicht negativ sein. RatioEngine.splitTotal meldet \'Der Gesamtbetrag darf nicht negativ sein\'.</string>
+    <string name="explain_algebra_ratio_split_condition_2">Die Dezimalstellen müssen zwischen 0 und 12 liegen. Der Bildschirm meldet \'Die Dezimalstellen müssen zwischen 0 und 12 liegen\'.</string>
+    <string name="explain_algebra_ratio_split_symbol_0">der aufzuteilende Betrag</string>
+    <string name="explain_algebra_ratio_split_symbol_1">das Glied, das einen Anteil bestimmt</string>
+    <string name="explain_algebra_ratio_split_symbol_2">der diesem Glied zugeteilte Betrag</string>
+    <string name="explain_algebra_ratio_split_symbol_3">die für die Anteile gewählte Genauigkeit</string>
+    <string name="explain_algebra_ratio_split_method">RatioEngine berechnet exakte Anteile, rundet jeden auf die gewählten Dezimalstellen ab und verteilt den Rest Einheit für Einheit an die größten Dezimalbruchteile.</string>
+    <string name="explain_algebra_ratio_split_interpretation">Jeder Anteil entspricht dem Bruchteil des Gesamtbetrags, der auf sein Glied entfällt. Wenn der Gesamtbetrag bei der gewählten Genauigkeit nicht exakt aufgeteilt werden kann, gibt der Bildschirm an, welche Anteile den Rest erhielten.</string>
+    <string name="explain_algebra_ratio_split_verification">Der Bildschirm zeigt die Summe der Anteile und gibt an, ob die Teilung exakt war, wie viel Rest verteilt wurde oder wie viel bei dieser Genauigkeit nicht dargestellt werden konnte.</string>
+    <string name="explain_algebra_ratio_split_limitations">Sechs Verhältnisformen werden unterstützt: vereinfachen, skalieren, Gesamtbetrag aufteilen, unbekannter Anteil, zusammenführen und vergleichen. Der Gesamtbetrag darf nicht negativ sein, die Glieder müssen positiv sein und die Dezimalstellen zwischen 0 und 12 liegen. Gerundet wird nach dem größten Rest, nicht nach der kaufmännischen Rundung.</string>
+
+    <!-- Verhältnis: unbekannter Anteil -->
+    <string name="explain_algebra_ratio_unknown_part_definition">Wenn ein Anteil einer Verhältnisaufteilung bekannt ist, lässt sich der Wert einer Verhältniseinheit bestimmen und für jedes andere Glied verwenden.</string>
+    <string name="explain_algebra_ratio_unknown_part_condition_1">Der bekannte Anteil muss größer als null sein. RatioEngine meldet \'Der bekannte Anteil muss größer als null sein\'.</string>
+    <string name="explain_algebra_ratio_unknown_part_condition_2">Die Gliednummern müssen zwischen 1 und der Anzahl der Glieder liegen, und die beiden Glieder müssen verschieden sein. Das Werkzeug meldet dies, wenn eine der Prüfungen fehlschlägt, einschließlich \'Wählen Sie zwei verschiedene Glieder\'.</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_0">der eingegebene Anteil</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_1">das 1-basierte Glied, zu dem er gehört</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_2">das zu findende 1-basierte Glied</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_3">der Wert einer Verhältniseinheit</string>
+    <string name="explain_algebra_ratio_unknown_part_method">RatioEngine teilt den bekannten Anteil durch sein Glied, um eine Verhältniseinheit zu erhalten, und multipliziert diese Einheit dann mit dem unbekannten Glied.</string>
+    <string name="explain_algebra_ratio_unknown_part_interpretation">Das Ergebnis ist der Anteil, der zum gewählten Glied gehört, unter der Annahme, dass dieselbe Verhältniseinheit für jedes Glied gilt.</string>
+    <string name="explain_algebra_ratio_unknown_part_verification">Der Bildschirm zeigt die Prüfung des Werkzeugs, dass der bekannte Anteil und der berechnete Anteil das eingegebene Verhältnis beibehalten.</string>
+    <string name="explain_algebra_ratio_unknown_part_limitations">Sechs Verhältnisformen werden unterstützt: vereinfachen, skalieren, Gesamtbetrag aufteilen, unbekannter Anteil, zusammenführen und vergleichen. Die Gliednummern sind 1-basiert und müssen zwei verschiedene Glieder bezeichnen; der bekannte Anteil muss positiv sein.</string>
+
+    <!-- Verhältnis: zusammenführen -->
+    <string name="explain_algebra_ratio_combine_definition">Zwei Verhältnisse mit einer gemeinsamen verbindenden Größe zusammenzuführen ergibt ein verkettetes Verhältnis über alle Größen.</string>
+    <string name="explain_algebra_ratio_combine_condition_0">Beide Verhältnisse müssen positive Glieder haben; negative und null Glieder werden abgelehnt.</string>
+    <string name="explain_algebra_ratio_combine_condition_1">Die verbindenden Glieder müssen dieselbe Größe darstellen. Der Bildschirm weist darauf hin, dass zum Zusammenführen eine gemeinsame verbindende Größe nötig ist.</string>
+    <string name="explain_algebra_ratio_combine_condition_2">Glieder mit mehr als 30 Dezimalstellen können nicht exakt vereinfacht werden, und beide Verhältnisse werden vor dem Zusammenführen vereinfacht.</string>
+    <string name="explain_algebra_ratio_combine_symbol_0">das erste Verhältnis</string>
+    <string name="explain_algebra_ratio_combine_symbol_1">das zweite Verhältnis</string>
+    <string name="explain_algebra_ratio_combine_symbol_2">das letzte Glied des ersten und das erste Glied des zweiten</string>
+    <string name="explain_algebra_ratio_combine_method">RatioEngine vereinfacht beide Verhältnisse, skaliert sie so neu, dass das verbindende Glied auf seinem kleinsten gemeinsamen Vielfachen übereinstimmt, führt sie zusammen und teilt gemeinsame Teiler heraus.</string>
+    <string name="explain_algebra_ratio_combine_interpretation">Das verkettete Verhältnis bringt alle Größen auf eine Skala, wobei die verbindende Größe nur einmal erscheint.</string>
+    <string name="explain_algebra_ratio_combine_verification">Der Rechenweg zeigt beide neu skalierten Verhältnisse und den Verbindungswert, sodass das Zusammenführen gliedweise geprüft werden kann.</string>
+    <string name="explain_algebra_ratio_combine_limitations">Sechs Verhältnisformen werden unterstützt: vereinfachen, skalieren, Gesamtbetrag aufteilen, unbekannter Anteil, zusammenführen und vergleichen. Es wird nur eine Kette aus zwei Gliedern angeboten: Das letzte Glied des ersten Verhältnisses verbindet sich mit dem ersten Glied des zweiten. Längere Ketten und nicht zusammenhängende verbindende Glieder werden nicht behandelt.</string>
+
+    <!-- Verhältnis: vergleichen -->
+    <string name="explain_algebra_ratio_compare_definition">Zwei Verhältnisse vergleichen bedeutet zu entscheiden, welcher der beiden Brüche größer ist.</string>
+    <string name="explain_algebra_ratio_compare_condition_0">Beide Verhältnisse müssen genau zwei Glieder haben. RatioEngine meldet \'Für den Vergleich sind zweigliedrige Verhältnisse nötig, zum Beispiel 2 : 3 und 4 : 6\'.</string>
+    <string name="explain_algebra_ratio_compare_symbol_0">das erste Verhältnis, gelesen als a ÷ b</string>
+    <string name="explain_algebra_ratio_compare_symbol_1">das zweite Verhältnis, gelesen als c ÷ d</string>
+    <string name="explain_algebra_ratio_compare_symbol_2">a × d und c × b, die das Urteil bestimmen</string>
+    <string name="explain_algebra_ratio_compare_method">RatioEngine vergleicht die Kreuzprodukte exakt. Die angezeigten Dezimalwerte werden nur für die Anzeige auf 12 signifikante Stellen gerundet.</string>
+    <string name="explain_algebra_ratio_compare_interpretation">Das Urteil sagt, welches Verhältnis kleiner, gleich oder größer ist. Die Dezimalwerte helfen, die Größen zu sehen, aber das Urteil hängt nicht von ihnen ab.</string>
+    <string name="explain_algebra_ratio_compare_verification">Der Rechenweg zeigt beide Kreuzprodukte und stellt fest, dass der Vergleich ohne Toleranz exakt ist; der Hinweis des Bildschirms sagt dasselbe.</string>
+    <string name="explain_algebra_ratio_compare_limitations">Sechs Verhältnisformen werden unterstützt: vereinfachen, skalieren, Gesamtbetrag aufteilen, unbekannter Anteil, zusammenführen und vergleichen. Es können nur zweigliedrige Verhältnisse verglichen werden, und bei der Beurteilung wird keine numerische Toleranz verwendet.</string>
+
+    <!-- Verhältnis: allgemeiner Rückfall -->
+    <string name="explain_algebra_ratio_general_definition">Ein Verhältnis vergleicht Größen durch Division. Das Werkzeug kann Verhältnisse vereinfachen, skalieren, aufteilen, ein unbekanntes Glied finden, zusammenführen oder vergleichen.</string>
+    <string name="explain_algebra_ratio_general_condition_0">Dem Verhältniswerkzeug muss einer seiner sechs Modi gegeben werden; ein unbekannter Modus fällt auf das Vereinfachen zurück.</string>
+    <string name="explain_algebra_ratio_general_symbol_0">die Glieder des Verhältnisses</string>
+    <string name="explain_algebra_ratio_general_symbol_1">der größte gemeinsame Teiler der Glieder</string>
+    <string name="explain_algebra_ratio_general_method">Die Glieder werden als positive Zahlen gelesen, und für den Rechenweg wird die Vereinfachung des Werkzeugs verwendet.</string>
+    <string name="explain_algebra_ratio_general_interpretation">Das Ergebnis behält denselben Zusammenhang wie das eingegebene Verhältnis.</string>
+    <string name="explain_algebra_ratio_general_verification">Der vom Bildschirm gelieferte Rechenweg wird unverändert gezeigt, sodass die Rechnung daran geprüft werden kann.</string>
+    <string name="explain_algebra_ratio_general_limitations">Sechs Verhältnisformen werden unterstützt: vereinfachen, skalieren, Gesamtbetrag aufteilen, unbekannter Anteil, zusammenführen und vergleichen. Ein unbekannter Modus wird mit der Vereinfachungsformel statt mit einer modusspezifischen gezeigt.</string>
+
+    <!-- ggT / kgV -->
+    <string name="explain_algebra_gcf_lcm_definition">Der größte gemeinsame Teiler ist die größte ganze Zahl, die jeden Wert der Menge teilt. Das kleinste gemeinsame Vielfache ist die kleinste positive ganze Zahl, durch die jeder Wert teilbar ist. Diese beiden Begriffe werden üblicherweise für zwei oder mehr positive ganze Zahlen angegeben.</string>
+    <string name="explain_algebra_gcf_lcm_condition_0">Die klassische Definition verwendet zwei oder mehr positive ganze Zahlen; dieses Werkzeug akzeptiert eine oder mehr ganze Zahlen und meldet einen einzelnen Wert sowohl als seinen eigenen Teiler als auch als sein eigenes Vielfaches.</string>
+    <string name="explain_algebra_gcf_lcm_condition_1">Negative Werte werden als ihre Absolutwerte verwendet, sodass keines der Ergebnisse negativ ist.</string>
+    <string name="explain_algebra_gcf_lcm_condition_2">Eine Null macht das kgV konventionsgemäß zu null und wird beim Bestimmen des ggT übersprungen; eine Menge, die nur Nullen enthält, hat keinen ggT.</string>
+    <string name="explain_algebra_gcf_lcm_condition_3">Primfaktorzerlegungen werden nur versucht, wenn höchstens vier von null verschiedene Werte vorliegen und jeder höchstens 18 Stellen hat.</string>
+    <string name="explain_algebra_gcf_lcm_symbol_0">einer der Werte; ein negativer Wert wird als sein Absolutwert gelesen</string>
+    <string name="explain_algebra_gcf_lcm_symbol_1">der größte gemeinsame Teiler, auch größter gemeinsamer Divisor genannt</string>
+    <string name="explain_algebra_gcf_lcm_symbol_2">das kleinste gemeinsame Vielfache; lcm(x, 0) = 0 konventionsgemäß</string>
+    <string name="explain_algebra_gcf_lcm_symbol_3">das Produkt der Absolutwerte</string>
+    <string name="explain_algebra_gcf_lcm_method">Der euklidische Algorithmus ersetzt den größeren Wert durch den Rest, bis der Rest null ist, und der letzte von null verschiedene Rest ist der Teiler. Bei mehr als zwei Werten wird das paarweise Ergebnis nacheinander um einen Wert erweitert. Wenn Faktorzerlegungen verfügbar sind, nehmen die gemeinsamen Primzahlpotenzen für den ggT den kleinsten Exponenten jeder Primzahl an, und alle Primzahlpotenzen nehmen für das kgV den größten Exponenten an.</string>
+    <string name="explain_algebra_gcf_lcm_step_0">Jeden Wert durch seinen Absolutwert ersetzen und Nullen für den ggT beiseitestellen</string>
+    <string name="explain_algebra_gcf_lcm_step_1">Den euklidischen Algorithmus auf zwei Werte anwenden und das Ergebnis für die übrigen Werte einbeziehen</string>
+    <string name="explain_algebra_gcf_lcm_step_2">Das kgV aus lcm(a, b) = |a × b| ÷ gcd(a, b) bilden, wiederum einen Wert nach dem anderen einbeziehen</string>
+    <string name="explain_algebra_gcf_lcm_interpretation_zero">%1$s ist die größte Zahl, die jeden von null verschiedenen Wert teilt. Das kgV ist 0, weil eine Null vorhanden ist; dies ist die Konvention des Werkzeugs, kein positives Vielfaches.</string>
+    <string name="explain_algebra_gcf_lcm_interpretation">%1$s ist die größte Zahl, die jeden Wert teilt, und %2$s ist die kleinste Zahl, durch die jeder Wert teilbar ist.</string>
+    <string name="explain_algebra_gcf_lcm_interpretation_none">Die beiden gesuchten Größen sind der größte gemeinsame Teiler und das kleinste gemeinsame Vielfache der eingegebenen Werte.</string>
+    <string name="explain_algebra_gcf_lcm_verification_none">Bei zwei Werten ist die Identität gcd × lcm = |a × b| die Prüfung. Bei größeren Mengen wird jeder gemeldete Teiler gegen jeden Wert geprüft und das gemeldete Vielfache gegen jeden Wert.</string>
+    <string name="explain_algebra_gcf_lcm_verification_pair">Bei zwei Werten gilt die Identität gcd × lcm = |a × b|: %1$s × %2$s = %3$s und %4$s × %5$s = %6$s.</string>
+    <string name="explain_algebra_gcf_lcm_verification_check">Die paarweise Produktidentität gilt nur für zwei Werte. Bei diesen %1$d von null verschiedenen Werten wird geprüft, dass jeder Wert durch %2$s teilbar ist und %3$s teilt.</string>
+    <string name="explain_algebra_gcf_lcm_verification_failed">Die paarweise Produktidentität gilt nur für zwei Werte, und eine einfache Teilbarkeitsprüfung hat diesen Bericht nicht bestätigt.</string>
+    <string name="explain_algebra_gcf_lcm_limitations">Beide Ergebnisse verwenden exakte BigInteger-Arithmetik und bleiben daher auch bei sehr großen Eingaben exakt. Die Primzahlpotenz-Darstellung ist eingeschränkt: Faktorzerlegungen werden für höchstens vier Werte mit höchstens 18 Stellen versucht und andernfalls übersprungen. Es werden nur ganze Zahlen gelesen; Brüche und Dezimalzahlen nicht.</string>
+
+    <!-- Kombinatorik: Wahrscheinlichkeit -->
+    <string name="explain_algebra_combinations_probability_definition">Der Wahrscheinlichkeitsmodus verwendet das hypergeometrische Modell. Eine Grundmenge von N Elementen enthält K besondere; n Elemente werden ohne Zurücklegen gezogen, und das Ergebnis ist die Wahrscheinlichkeit, dass genau k davon besonders sind. Jede Teilmenge von n Elementen ist gleich wahrscheinlich.</string>
+    <string name="explain_algebra_combinations_probability_symbol_0">die Größe der Grundmenge</string>
+    <string name="explain_algebra_combinations_probability_symbol_1">die Anzahl der besonderen Elemente in der Grundmenge</string>
+    <string name="explain_algebra_combinations_probability_symbol_2">die Anzahl der gezogenen Elemente</string>
+    <string name="explain_algebra_combinations_probability_symbol_3">die genaue Anzahl der Treffer unter den gezogenen Elementen</string>
+    <string name="explain_algebra_combinations_probability_symbol_4">die Anzahl der Möglichkeiten, b Elemente aus a zu wählen</string>
+    <string name="explain_algebra_combinations_probability_method">Die Anzahl günstiger Auswahlen C(K, k) · C(N − K, n − k) wird durch die Anzahl aller Auswahlen C(N, n) geteilt. Jede Anzahl ist eine exakte BigInteger-Zahl, und die Division erfolgt im Auswertungskontext.</string>
+    <string name="explain_algebra_combinations_probability_step_0">Die günstigen Ziehungen zählen: C(K, k) · C(N − K, n − k)</string>
+    <string name="explain_algebra_combinations_probability_step_1">Alle möglichen Ziehungen zählen: C(N, n)</string>
+    <string name="explain_algebra_combinations_probability_step_2">Die günstige Anzahl durch die Gesamtanzahl teilen, um die Wahrscheinlichkeit zu erhalten</string>
+    <string name="explain_algebra_combinations_probability_interpretation">Das Ergebnis ist die Wahrscheinlichkeit für genau k Treffer bei n Ziehungen ohne Zurücklegen, und die Zeile \'eins von\' ist ihr Kehrwert, wenn die Wahrscheinlichkeit positiv ist. Dies ist nicht das binomiale Modell: die binomiale Wahrscheinlichkeit C(n, k) · p^k · (1 − p)^(n − k) setzt unabhängige Versuche mit konstanter Wahrscheinlichkeit p und mit Zurücklegen voraus, während hier jede Ziehung die Grundmenge verändert.</string>
+    <string name="explain_algebra_combinations_probability_verification">Die günstige Anzahl und die Gesamtanzahl werden getrennt als exakte ganze Zahlen berechnet, bevor das Verhältnis gebildet wird. Das Ergebnis bleibt zwischen 0 und 1, und der Wert \'eins von\' ist eins geteilt durch dieses Verhältnis.</string>
+
+    <!-- Kombinatorik: Permutation -->
+    <string name="explain_algebra_combinations_permutation_definition">Eine Permutation ist eine Anordnung von r Elementen aus einer Grundmenge von n, bei der die Reihenfolge zählt: dieselben r Elemente in anderer Reihenfolge gelten als andere Anordnung. Jedes Element wird höchstens einmal verwendet; das Werkzeug hat keinen Modus mit Wiederholung.</string>
+    <string name="explain_algebra_combinations_symbol_0">die Größe der Grundmenge</string>
+    <string name="explain_algebra_combinations_symbol_1">wie viele Elemente ausgewählt werden</string>
+    <string name="explain_algebra_combinations_symbol_2">Fakultät, das Produkt der ganzen Zahlen von 1 bis zu dieser Zahl</string>
+    <string name="explain_algebra_combinations_symbol_3">Kombinationen, bei denen die Reihenfolge nicht zählt</string>
+    <string name="explain_algebra_combinations_symbol_4">Permutationen, bei denen die Reihenfolge zählt</string>
+    <string name="explain_algebra_combinations_permutation_method">Die Anzahl wird als exaktes Produkt aus r absteigenden Faktoren gebildet, von n bis n − r + 1. Es wird niemals eine Fakultät von n tatsächlich gebildet.</string>
+    <string name="explain_algebra_combinations_permutation_step_0">P(n, r) = n! ÷ (n − r)! aufstellen</string>
+    <string name="explain_algebra_combinations_permutation_step_1">Die absteigenden Faktoren n × (n − 1) × … × (n − r + 1) multiplizieren</string>
+    <string name="explain_algebra_combinations_permutation_step_2">Jede Reihenfolge gesondert zählen, weil die Reihenfolge zählt</string>
+    <string name="explain_algebra_combinations_permutation_interpretation">Das Ergebnis ist die Anzahl der geordneten Anordnungen, hier %1$s. Hier zählt die Reihenfolge, sodass dieselben r Elemente in anderer Reihenfolge gesondert gezählt werden. Für dasselbe n und r gilt P(n, r) = C(n, r) × r!, weshalb diese Anzahl größer als die Anzahl der Kombinationen ist.</string>
+    <string name="explain_algebra_combinations_permutation_interpretation_none">Das Ergebnis ist die Anzahl der geordneten Anordnungen. Hier zählt die Reihenfolge, sodass dieselben r Elemente in anderer Reihenfolge gesondert gezählt werden. Für dasselbe n und r gilt P(n, r) = C(n, r) × r!, weshalb diese Anzahl größer als die Anzahl der Kombinationen ist.</string>
+
+    <!-- Kombinatorik: Kombination -->
+    <string name="explain_algebra_combinations_combination_definition">Eine Kombination ist eine Auswahl von r Elementen aus einer Grundmenge von n, bei der die Reihenfolge nicht zählt: (a, b) und (b, a) sind dieselbe Auswahl. Jedes Element wird höchstens einmal verwendet; das Werkzeug hat keinen Modus mit Wiederholung.</string>
+    <string name="explain_algebra_combinations_combination_method">Die Anzahl wird als exaktes Produkt aus min(r, n − r) Faktoren gebildet, mit einer exakten Division nach jedem Schritt, sodass niemals eine Fakultät von n tatsächlich gebildet wird.</string>
+    <string name="explain_algebra_combinations_combination_step_0">C(n, r) = n! ÷ (r! · (n − r)!) aufstellen</string>
+    <string name="explain_algebra_combinations_combination_step_1">Die Fakultäten zu einem Produkt aus r Faktoren geteilt durch r! kürzen</string>
+    <string name="explain_algebra_combinations_combination_step_2">Jede Menge einmal zählen, weil die Reihenfolge nicht zählt</string>
+    <string name="explain_algebra_combinations_combination_interpretation">Das Ergebnis ist die Anzahl der verschiedenen Mengen von r Elementen, hier %1$s. Hier zählt die Reihenfolge nicht, sodass (a, b) und (b, a) dieselbe Auswahl sind und nur einmal gezählt werden.</string>
+    <string name="explain_algebra_combinations_combination_interpretation_none">Das Ergebnis ist die Anzahl der verschiedenen Mengen von r Elementen. Hier zählt die Reihenfolge nicht, sodass (a, b) und (b, a) dieselbe Auswahl sind und nur einmal gezählt werden.</string>
+    <string name="explain_algebra_combinations_selection_verification">Die beiden Anzahlen hängen über P(n, r) = C(n, r) × r! zusammen. Vergleicht man die Modi nCr und nPr für dasselbe n und r, lässt sich prüfen, ob der Faktor r! angewendet wurde: Permutationen ergeben die größere Anzahl.</string>
+    <string name="explain_algebra_combinations_condition_0">n und r müssen ganze Zahlen sein mit n ≥ r ≥ 0.</string>
+    <string name="explain_algebra_combinations_condition_1">Im Wahrscheinlichkeitsmodus gilt 0 ≤ K ≤ N, 0 ≤ n ≤ N und 0 ≤ k ≤ min(K, n).</string>
+    <string name="explain_algebra_combinations_condition_2">Jede Erfolgswahrscheinlichkeit p in einer binomialen Berechnung muss zwischen 0 und 1 liegen; die hier angezeigte Wahrscheinlichkeit ist ein Verhältnis von Anzahlen und liegt ebenfalls zwischen 0 und 1.</string>
+    <string name="explain_algebra_combinations_condition_3">Auswahlen und Ziehungen erfolgen ohne Zurücklegen; jedes Element wird höchstens einmal verwendet.</string>
+    <string name="explain_algebra_combinations_limitations">Die Anzahlen sind exakte ganze Zahlen, aber ein ausgegebener Wert kann Tausende von Stellen lang sein. Eine Kombination berechnet höchstens min(r, n − r) Faktoren, eine Permutation höchstens r, mit einer Grenze von 1 000 000 Schritten; Fakultäten über 100 000! und Wahrscheinlichkeitsberechnungen mit n über 100 000 werden abgelehnt. Wahrscheinlichkeiten werden für die Anzeige auf %1$d signifikante Stellen gerundet. Anzahlen mit Wiederholung und das binomiale Modell mit Zurücklegen werden von diesem Bildschirm nicht berechnet.</string>
+
+    <!-- Primzahlen -->
+    <string name="explain_algebra_prime_definition">Eine Primzahl ist eine ganze Zahl größer als 1 mit genau zwei Teilern, 1 und der Zahl selbst. Eine zusammengesetzte Zahl hat einen weiteren Teiler. Die Zahl 1 ist weder Primzahl noch zusammengesetzt, und Zahlen unter 2 sind keine Primzahlen.</string>
+    <string name="explain_algebra_prime_condition_0">Jede ganze Zahl wird akzeptiert; negative Zahlen, 0 und 1 werden als keine Primzahlen gemeldet.</string>
+    <string name="explain_algebra_prime_condition_1">Die Probeteilung läuft über die Primzahlen bis 1000, die durch ein Sieb gewonnen werden; größere Kandidaten gehen an Miller-Rabin.</string>
+    <string name="explain_algebra_prime_condition_2">Unter 3 317 044 064 679 887 385 961 981 beweisen die zwölf festen Basen 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 und 37 das Ergebnis. Darüber liefern 40 feste Basen eine stark wahrscheinliche Primzahl, keinen Beweis.</string>
+    <string name="explain_algebra_prime_condition_3">Die Faktorisierung wird auf diesem Bildschirm nur für Werte mit bis zu 20 Stellen gezeigt; das Werkzeug selbst lehnt mehr als 27 Stellen ab.</string>
+    <string name="explain_algebra_prime_symbol_0">die geprüfte ganze Zahl</string>
+    <string name="explain_algebra_prime_symbol_1">der ungerade Teil von n − 1, der vom Miller-Rabin-Test verwendet wird</string>
+    <string name="explain_algebra_prime_symbol_2">die Anzahl, wie oft 2 n − 1 teilt</string>
+    <string name="explain_algebra_prime_symbol_3">eine Miller-Rabin-Basis; unter 3.3 × 10^24 beweisen die zwölf festen Basen das Ergebnis</string>
+    <string name="explain_algebra_prime_symbol_4">wahr für ein sicheres Urteil, falsch für eine stark wahrscheinliche Primzahl</string>
+    <string name="explain_algebra_prime_method">Kleine Kandidaten werden mit den gesiebten Primzahlen verglichen und durch jede Primzahl bis 1000 geteilt. Für größere Kandidaten wird n − 1 als 2^s · d mit ungeradem d geschrieben und jede Basis durch modulare Potenzierung geprüft; ein Zeuge beweist, dass die Zahl zusammengesetzt ist. Die Faktorisierung, sofern gezeigt, wiederholt die Teilung durch kleine Primzahlen und verwendet dann Pollards rho-Verfahren mit exakten Prüfungen.</string>
+    <string name="explain_algebra_prime_step_0">Eine Primzahl hat genau zwei Teiler: 1 und die Zahl selbst</string>
+    <string name="explain_algebra_prime_step_1">Zuerst werden die Primzahlen bis 1000 durch Teilung geprüft</string>
+    <string name="explain_algebra_prime_step_2">Anschließend werden Miller-Rabin-Zeugen am ungeraden Teil von n − 1 geprüft</string>
+    <string name="explain_algebra_prime_step_number">Geprüfte Zahl: %1$s</string>
+    <string name="explain_algebra_prime_step_below_two">Werte unter 2 erfüllen die Definition einer Primzahl nicht</string>
+    <string name="explain_algebra_prime_step_small">Kleine Kandidaten werden gegen die Primzahlen bis 1000 geprüft</string>
+    <string name="explain_algebra_prime_step_composite">Ein Teiler oder ein Miller-Rabin-Zeuge beweist, dass die Zahl zusammengesetzt ist</string>
+    <string name="explain_algebra_prime_step_proven">Die deterministischen Basen fanden keinen Zeugen, was die Primzahl-Eigenschaft unter 3.3 × 10^24 beweist</string>
+    <string name="explain_algebra_prime_step_probable">40 feste Miller-Rabin-Basen fanden keinen Zeugen, daher ist dies eine stark wahrscheinliche Primzahl</string>
+    <string name="explain_algebra_prime_step_powers">Gefundene Primzahlpotenzen: %1$s</string>
+    <string name="explain_algebra_prime_step_factorisation">Faktorisierung: %1$s</string>
+    <string name="explain_algebra_prime_interpretation_none">Das Urteil Primzahl bedeutet genau zwei Teiler; das Urteil zusammengesetzt bedeutet, dass ein weiterer Teiler gefunden wurde.</string>
+    <string name="explain_algebra_prime_verification_ok">Die gemeldeten Primfaktoren werden wieder miteinander multipliziert und mit der Eingabe verglichen; %1$s wird nur gezeigt, wenn diese Prüfung besteht.</string>
+    <string name="explain_algebra_prime_verification_err">Es wird keine Faktorisierung gezeigt: %1$s. Das Primzahlurteil ist davon unabhängig.</string>
+    <string name="explain_algebra_prime_verification_none">Das Werkzeug multipliziert seine Primfaktoren wieder miteinander und vergleicht das Produkt mit der Eingabe, bevor es sie anzeigt.</string>
+    <string name="explain_algebra_prime_limitations">Das Urteil ist nur unter 3 317 044 064 679 887 385 961 981 exakt, wo die zwölf festen Miller-Rabin-Basen es beweisen. Größere Eingaben erhalten 40 feste Miller-Rabin-Basen, sodass ein Primzahlurteil dort eine stark wahrscheinliche Primzahl ohne bekanntes Gegenbeispiel ist, kein Beweis. Die Faktorisierung ist weitaus stärker begrenzt: Dieser Bildschirm versucht sie nur bis 20 Stellen und das Werkzeug lehnt mehr als 27 Stellen ab, sodass große Halbprimzahlen unzerlegt bleiben können. Die nächsten Primzahlen verwenden denselben Primzahltest.</string>
+
+    <!-- Zufall -->
+    <string name="explain_algebra_random_decimal_definition">Eine Dezimalziehung wählt einen Punkt aus dem Raster von Werten mit der gewählten Anzahl an Dezimalstellen; jeder Rasterpunkt hat dieselbe Wahrscheinlichkeit. Es ist keine Ziehung aus dem stetigen Intervall. Ein Startwert macht java.util.Random deterministisch; die sichere Option wechselt zu java.security.SecureRandom und ignoriert den Startwert.</string>
+    <string name="explain_algebra_random_integer_definition">Eine gleichmäßige ganzzahlige Ziehung gibt jeder ganzen Zahl im Bereich dieselbe Wahrscheinlichkeit; mit einem Filter für gerade oder ungerade Zahlen ist die Wahrscheinlichkeit auf die Werte dieser Parität im Bereich gleichmäßig verteilt. Ein Startwert macht java.util.Random deterministisch; die sichere Option wechselt zu java.security.SecureRandom und ignoriert den Startwert.</string>
+    <string name="explain_algebra_random_symbol_0">die inklusiven unteren und oberen Grenzen des Bereichs</string>
+    <string name="explain_algebra_random_symbol_1">eine gleichmäßige ganzzahlige Ziehung aus der Größe des Wertebereichs</string>
+    <string name="explain_algebra_random_symbol_2">die Anzahl der Dezimalstellen, von 0 bis 12</string>
+    <string name="explain_algebra_random_symbol_3">eine ganze Zahl, die java.util.Random dazu bringt, dieselbe Liste zu wiederholen</string>
+    <string name="explain_algebra_random_symbol_4">Ziehungen ohne Zurücklegen, sodass jeder Wert höchstens einmal erscheint</string>
+    <string name="explain_algebra_random_condition_0">Die Anzahl muss eine ganze Zahl von 1 bis 1000 sein, und beide Endpunkte sind inklusive. Wenn das Minimum das Maximum übersteigt, werden die Grenzen getauscht und ein Hinweis angezeigt.</string>
+    <string name="explain_algebra_random_condition_1">Bei eindeutigen Werten muss der Wertebereich mindestens so viele Werte enthalten wie die Anzahl; ein Filter für gerade oder ungerade Zahlen muss mindestens einen Wert im Bereich übrig lassen.</string>
+    <string name="explain_algebra_random_condition_2">Die Dezimalstellen müssen zwischen 0 und 12 liegen und der Bereich muss mindestens einen Rasterpunkt enthalten.</string>
+    <string name="explain_algebra_random_condition_3">Der Startwert muss eine ganze Zahl sein, die in ein Long passt; die sichere Option ignoriert ihn.</string>
+    <string name="explain_algebra_random_method">Zufallsbits werden für die Größe des Wertebereichs gezogen, und Kandidaten außerhalb werden verworfen, sodass die akzeptierten Werte gleichmäßig verteilt sind. Eindeutige ganzzahlige Ziehungen mischen entweder den gesamten Pool, wenn er höchstens 20 000 Werte enthält, oder ziehen in eine Menge mit einer Versuchsgrenze. Dezimalziehungen wählen eine unskalierte ganze Zahl im Raster und wenden dann die gewählte Skalierung an.</string>
+    <string name="explain_algebra_random_step_action">Aktion aufgezeichnet: %1$s</string>
+    <string name="explain_algebra_random_step_summary">Zusammenfassung für diesen Durchlauf: %1$s</string>
+    <string name="explain_algebra_random_step_empty">Drücken Sie auf Erzeugen, um Werte aus dem gewählten Bereich zu ziehen</string>
+    <string name="explain_algebra_random_interpretation">Die Liste ist eine Stichprobe nach der gewählten Regel, und die Zeilen der Zusammenfassung zeigen ihren kleinsten Wert, größten Wert, ihre Summe und die Anzahl verschiedener Werte. Gleiche Wahrscheinlichkeit beschreibt die Regel, keine Zusage, dass eine kurze Liste gleichmäßig verteilt aussieht.</string>
+    <string name="explain_algebra_random_interpretation_run">Die Liste ist eine Stichprobe nach der gewählten Regel, und die Zeilen der Zusammenfassung zeigen ihren kleinsten Wert, größten Wert, ihre Summe und die Anzahl verschiedener Werte für diesen Durchlauf. Gleiche Wahrscheinlichkeit beschreibt die Regel, keine Zusage, dass eine kurze Liste gleichmäßig verteilt aussieht.</string>
+    <string name="explain_algebra_random_interpretation_unique">Die Liste ist eine Stichprobe nach der gewählten Regel, und die Zeilen der Zusammenfassung zeigen ihren kleinsten Wert, größten Wert, ihre Summe und die Anzahl verschiedener Werte. Gleiche Wahrscheinlichkeit beschreibt die Regel, keine Zusage, dass eine kurze Liste gleichmäßig verteilt aussieht; jeder Wert hier ist verschieden.</string>
+    <string name="explain_algebra_random_interpretation_run_unique">Die Liste ist eine Stichprobe nach der gewählten Regel, und die Zeilen der Zusammenfassung zeigen ihren kleinsten Wert, größten Wert, ihre Summe und die Anzahl verschiedener Werte für diesen Durchlauf. Gleiche Wahrscheinlichkeit beschreibt die Regel, keine Zusage, dass eine kurze Liste gleichmäßig verteilt aussieht; jeder Wert hier ist verschieden.</string>
+    <string name="explain_algebra_random_verification_secure">Kein Startwert kann eine sichere Liste reproduzieren: java.security.SecureRandom ignoriert den Startwert, daher ergibt ein erneutes Drücken von Erzeugen eine neue Liste. Die Zeilen für kleinsten und größten Wert können dennoch gegen den Bereich geprüft werden.</string>
+    <string name="explain_algebra_random_verification_seeded">Behalten Sie Modus, Grenzen, Anzahl, Parität, Eindeutigkeit und Startwert bei und drücken Sie erneut auf Erzeugen, um die Liste zu reproduzieren: java.util.Random ist deterministisch, sodass sich dieselben Werte ergeben. Der Hinweis zur Erzeugung hält den verwendeten Startwert fest.</string>
+    <string name="explain_algebra_random_verification_unseeded">Es gibt keinen festen Startwert, daher ergibt ein erneutes Drücken von Erzeugen eine neue java.util.Random-Ziehung. Geben Sie einen Startwert ein, um die Liste reproduzierbar zu machen.</string>
+    <string name="explain_algebra_random_limitations">Dies sind statistische Stichproben, kein Beweis für Zufälligkeit, und eine kurze Liste kann ungleichmäßig wirken. java.util.Random ist mit oder ohne Startwert nicht kryptografisch sicher; nur die sichere Option verwendet java.security.SecureRandom. Es können höchstens 1000 Werte gleichzeitig erzeugt werden. Eindeutige Ziehungen über einen sehr großen Wertebereich verwenden eine Versuchsgrenze und können scheitern, und Dezimalwerte sind Punkte auf einem festen Raster statt stetiger Werte.</string>
+
+    <!-- Gleichungen: linear -->
+    <string name="explain_algebra_equations_linear_definition">Eine Gleichung lösen bedeutet, den Wert der Unbekannten zu finden, der beide Seiten gleich macht. Eine lineare Gleichung enthält die Unbekannte nur in der ersten Potenz, daher gibt es einen Wert, der sie löst - oder keinen.</string>
+    <string name="explain_algebra_equations_linear_condition_0">Der Koeffizient der Unbekannten darf nicht null sein. Ist er es, ist die Gleichung nicht linear, und das Werkzeug sagt dies, statt durch null zu teilen.</string>
+    <string name="explain_algebra_equations_linear_symbol_0">der Koeffizient der Unbekannten</string>
+    <string name="explain_algebra_equations_linear_symbol_1">die Konstante auf der linken Seite</string>
+    <string name="explain_algebra_equations_linear_symbol_2">die Konstante auf der rechten Seite</string>
+    <string name="explain_algebra_equations_linear_method">Beide Seiten werden auf die Normalform ax + b = c gebracht, und die Unbekannte wird dann mit exakten Brüchen isoliert.</string>
+    <string name="explain_algebra_equations_linear_interpretation">Der Wert ist der, der beide Seiten gleich macht, und die Prüfung setzt ihn wieder in die Gleichung ein, um zu zeigen, dass er es tut.</string>
+    <string name="explain_algebra_equations_linear_limitations">Eine Gleichung mit einer Unbekannten, und die Unbekannte in der ersten Potenz. Eine Gleichung mit der Unbekannten in einem Produkt oder auf beiden Seiten wird nicht gelesen.</string>
+
+    <!-- Gleichungen: quadratisch -->
+    <string name="explain_algebra_equations_quadratic_definition">Eine quadratische Gleichung enthält die Unbekannte in der zweiten Potenz. Sie wird auf die Normalform ax² + bx + c = 0 gebracht, und die Antwort wird aus ihrer Diskriminante bestimmt.</string>
+    <string name="explain_algebra_equations_quadratic_condition_0">Der Koeffizient des Quadrats darf nicht null sein; andernfalls ist die Gleichung linear und wird als solche gelöst.</string>
+    <string name="explain_algebra_equations_quadratic_condition_1">Die Diskriminante bestimmt, wie viele Lösungen es gibt: zwei, eine doppelte Lösung oder keine.</string>
+    <string name="explain_algebra_equations_quadratic_symbol_0">der Koeffizient des Quadrats der Unbekannten</string>
+    <string name="explain_algebra_equations_quadratic_symbol_1">der Koeffizient der Unbekannten</string>
+    <string name="explain_algebra_equations_quadratic_symbol_2">die Konstante</string>
+    <string name="explain_algebra_equations_quadratic_symbol_3">die Diskriminante, b² − 4ac, die angibt, wie viele Lösungen es gibt</string>
+    <string name="explain_algebra_equations_quadratic_method">Die Gleichung wird auf die Normalform ax² + bx + c = 0 gebracht, die Diskriminante berechnet und die Lösungen daraus bestimmt. Ist die Diskriminante negativ, werden die Lösungen als komplexe Zahlen angegeben.</string>
+    <string name="explain_algebra_equations_quadratic_interpretation">Die Lösungen sind die Punkte, an denen die Parabel die Achse schneidet. Eine negative Diskriminante bedeutet, dass sie es nie tut.</string>
+    <string name="explain_algebra_equations_quadratic_limitations">Eine Gleichung mit einer Unbekannten, und die Unbekannte in der zweiten Potenz. Gleichungen höheren Grades und Systeme davon werden nicht gelesen.</string>
+
+    <!-- Gleichungen: System -->
+    <string name="explain_algebra_equations_system_definition">Ein System aus zwei Gleichungen mit zwei Unbekannten wird gemeinsam gelöst. Die beiden Gleichungen sind Geraden in der Ebene, und die Antwort ist der Punkt, an dem sie sich schneiden.</string>
+    <string name="explain_algebra_equations_system_condition_0">Die Determinante darf nicht null sein. Ist sie es, sind die beiden Geraden parallel oder identisch, und das Werkzeug meldet dies statt eines Punktes.</string>
+    <string name="explain_algebra_equations_system_symbol_0">die Koeffizienten der ersten Gleichung</string>
+    <string name="explain_algebra_equations_system_symbol_1">die Koeffizienten der zweiten Gleichung</string>
+    <string name="explain_algebra_equations_system_symbol_2">die Determinante a₁b₂ − a₂b₁, die nicht null sein darf</string>
+    <string name="explain_algebra_equations_system_method">Die beiden Gleichungen werden mit der gewählten Methode gemeinsam gelöst, durchgehend mit exakten Brüchen. Jede Methode zeigt ihren Rechenweg.</string>
+    <string name="explain_algebra_equations_system_formula_automatic">Für die eingegebenen Gleichungen wird eine Methode gewählt</string>
+    <string name="explain_algebra_equations_system_formula_substitution">Eine Gleichung wird umgestellt und in die andere eingesetzt, sodass eine Gleichung mit einer Unbekannten übrig bleibt</string>
+    <string name="explain_algebra_equations_system_formula_elimination">Die Gleichungen werden so kombiniert, dass eine Variable wegfällt</string>
+    <string name="explain_algebra_equations_system_formula_comparison">Beide Gleichungen werden nach derselben Variable aufgelöst und gleichgesetzt</string>
+    <string name="explain_algebra_equations_system_interpretation">Der Punkt ist der Schnittpunkt der beiden Geraden, und die Prüfung setzt ihn in beide Gleichungen ein.</string>
+    <string name="explain_algebra_equations_system_limitations">Zwei Gleichungen mit zwei Unbekannten, beide linear. Drei Gleichungen oder ein quadratisches System werden nicht gelesen.</string>
+
+    <!-- Plural: explain_algebra_random_draw_count -->
+    <plurals name="explain_algebra_random_draw_count">
+        <item quantity="one">%1$d Wert wurde gezogen; die ersten sind %2$s</item>
+        <item quantity="other">%1$d Werte wurden gezogen; die ersten sind %2$s</item>
+    </plurals>
+
+    <!-- Gerätebezogen B: von der Engine erzeugte Schritte zu linearen Gleichungen und Verhältnissen -->
+    <string name="explain_algebra_equations_linear_step_0">Bringen Sie jeden Term auf die linke Seite: %1$s</string>
+    <string name="explain_algebra_equations_linear_step_1">Isolieren Sie den %1$s-Term: %2$s</string>
+    <string name="explain_algebra_equations_linear_step_2">Teilen Sie beide Seiten durch %1$s: %2$s</string>
+    <string name="explain_algebra_equations_linear_check">Einsetzen: linke Seite %1$s, rechte Seite %2$s — die Lösung erfüllt die Gleichung</string>
+    <string name="explain_algebra_ratio_simplify_step_0">Die Glieder sind bereits ganze Zahlen: %1$s</string>
+    <string name="explain_algebra_ratio_simplify_step_1">Der größte gemeinsame Teiler von %1$s ist %2$s</string>
+    <string name="explain_algebra_ratio_simplify_step_2">Teilen Sie jedes Glied durch %1$s: %2$s</string>
+
+    <!-- Final audit-fix keys (German) -->
+    <string name="explain_algebra_prime_verdict_digit_limit">Diese Zahl hat mehr als %1$d Ziffern, daher kann hier nicht geprüft werden, ob sie prim ist</string>
+    <string name="explain_algebra_prime_verdict_negative">Negative Zahlen sind keine Primzahlen; eine Primzahl ist größer als 1</string>
+    <string name="explain_algebra_prime_verdict_zero">0 ist keine Primzahl: jede ganze Zahl teilt sie</string>
+    <string name="explain_algebra_prime_verdict_one">1 ist weder prim noch zusammengesetzt: eine Primzahl hat genau zwei Teiler</string>
+    <string name="explain_algebra_prime_verdict_prime">%1$s ist prim</string>
+    <string name="explain_algebra_prime_verdict_composite_divisor">%1$s ist zusammengesetzt: sie ist durch %2$s teilbar</string>
+    <string name="explain_algebra_prime_verdict_composite_witness">%1$s ist zusammengesetzt: %2$s ist ein Miller-Rabin-Zeuge gegen die Primheit</string>
+    <string name="explain_algebra_prime_verdict_proven">%1$s ist prim (bewiesen: die deterministischen Miller-Rabin-Basen sind unterhalb von 3,3 × 10^24 exakt)</string>
+    <string name="explain_algebra_prime_verdict_probable">%1$s hat 40 Miller-Rabin-Runden mit festen Basen bestanden, daher ist sie eine stark wahrscheinliche Primzahl – kein Gegenbeispiel bekannt</string>
+    <string name="explain_algebra_proportion_verdict_exact">Beide Kreuzprodukte sind %1$s – die Proportion gilt exakt</string>
+    <string name="explain_algebra_proportion_verdict_agree">Beide Kreuzprodukte stimmen in 34 signifikanten Ziffern überein (%1$s ≈ %2$s)</string>
+    <string name="explain_algebra_proportion_verdict_differ">Die Kreuzprodukte unterscheiden sich: %1$s gegenüber %2$s</string>
+
+    <!-- Lineare Gleichungen: Identitäts- und Widerspruchszweige -->
+    <string name="explain_algebra_equations_linear_step_identity_same">Beide Seiten vereinfachen sich zu demselben Ausdruck, daher ist die Gleichung immer wahr</string>
+    <string name="explain_algebra_equations_linear_step_identity_every">Jeder Wert von %1$s ist eine Lösung (unendlich viele)</string>
+    <string name="explain_algebra_equations_linear_step_contradiction_cancel">Die %1$s-Terme heben sich auf, sodass %2$s = 0 übrig bleibt</string>
+    <string name="explain_algebra_equations_linear_step_contradiction_false">Diese Aussage ist falsch, daher kann kein Wert von %1$s die Gleichung erfüllen</string>
+    <string name="explain_algebra_equations_linear_check_identity">Kein einzelner Wert zum Einsetzen — jede Zahl funktioniert</string>
+    <string name="explain_algebra_equations_linear_check_contradiction">Der Widerspruch %1$s = 0 hat keine Lösung</string>
+    <string name="explain_algebra_equations_linear_check_rounded">Beim Einsetzen ergibt sich %1$s gegenüber %2$s; die Lösung ist gerundet</string>
+
+    <!-- Quadratische Gleichungen: Rechenweg der Engine -->
+    <string name="explain_algebra_equations_quadratic_step_standard_form">Normalform: %1$s</string>
+    <string name="explain_algebra_equations_quadratic_step_coefficients">Koeffizienten bestimmen: a = %1$s, b = %2$s, c = %3$s</string>
+    <string name="explain_algebra_equations_quadratic_step_discriminant">Diskriminante Δ = b² − 4ac = %1$s² − 4 × %2$s × %3$s = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_two_real_roots">Δ &gt; 0 → zwei verschiedene reelle Lösungen</string>
+    <string name="explain_algebra_equations_quadratic_step_real_formula">%1$s = (−b ± √Δ) ÷ 2a = (%2$s ± %3$s) ÷ %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_real_values">%1$s₁ = %2$s, %3$s₂ = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_double_root">Δ = 0 → eine doppelte Lösung</string>
+    <string name="explain_algebra_equations_quadratic_step_double_value">%1$s = −b ÷ 2a = %2$s</string>
+    <string name="explain_algebra_equations_quadratic_step_no_real_root">Δ &lt; 0 → es gibt keine reelle Lösung</string>
+    <string name="explain_algebra_equations_quadratic_step_complex_roots">Komplexe Lösungen: %1$s = −b ÷ 2a ± (√(−Δ) ÷ |2a|)i = %2$s ± %3$si</string>
+    <string name="explain_algebra_equations_quadratic_note_double_root">Die beiden Lösungen fallen zusammen: Die Parabel berührt die %1$s-Achse an einem Punkt</string>
+    <string name="explain_algebra_equations_quadratic_note_complex_approximate">Komplexe Lösungen sind näherungsweise: Die Quadratwurzel ist irrational (34 signifikante Stellen)</string>
+    <string name="explain_algebra_equations_quadratic_note_real_approximate">Die reellen Lösungen sind näherungsweise (34 signifikante Stellen); die angezeigten Werte sind gerundet</string>
+    <string name="explain_algebra_equations_quadratic_check_real">Beim Einsetzen von %1$s = %2$s ergibt sich %3$s ≈ 0</string>
+    <string name="explain_algebra_equations_quadratic_check_no_real">Kein reeller Wert für %1$s erfüllt die Gleichung</string>
+
+    <!-- Quadratischer Modus: linearer Rückfall -->
+    <string name="explain_algebra_equations_quadratic_linear_step_fallback">Der Koeffizient der Potenz ² ist null, daher ist die Gleichung linear: %1$s</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_identity">Beide Seiten sind identisch: Jeder Wert von %1$s ist eine Lösung</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_contradiction">Die %1$s-Terme heben sich auf, sodass %2$s = 0 übrig bleibt, was falsch ist</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_value">%1$s = −(%2$s) ÷ %3$s = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_identity">Jeder Wert erfüllt die Gleichung</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_contradiction">Kein Wert erfüllt die Gleichung</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_value">Beim Einsetzen von %1$s = %2$s ergibt sich 0</string>
+    <string name="explain_algebra_equations_quadratic_linear_note_fallback">Die quadratische Lösungsformel setzt a ≠ 0 voraus; diese Gleichung wurde als linear gelöst</string>
+
+    <!-- Lineare Gleichungssysteme: gemeinsamer Rechenweg -->
+    <string name="explain_algebra_equations_system_step_equations">Das System: %1$s\u0020\u0020und\u0020\u0020%2$s</string>
+    <string name="explain_algebra_equations_system_step_coefficients">Geschrieben als a₁%1$s + b₁%2$s = c₁ und a₂%3$s + b₂%4$s = c₂: %5$s</string>
+    <string name="explain_algebra_equations_system_step_coefficients_short">Geschrieben als a₁%1$s + b₁%2$s = c₁ und a₂%3$s + b₂%4$s = c₂</string>
+    <string name="explain_algebra_equations_system_step_determinant">Die Determinante D = a₁b₂ − a₂b₁ = %1$s × %2$s − %3$s × %4$s = %5$s</string>
+    <string name="explain_algebra_equations_system_step_determinant_zero">D = 0, daher sind die Gleichungen abhängig oder widersprüchlich</string>
+    <string name="explain_algebra_equations_system_step_same_line">Die beiden Zeilen sind einschließlich der Konstanten proportional, daher beschreiben die Gleichungen dieselbe Gerade: Jeder Punkt darauf ist eine Lösung</string>
+    <string name="explain_algebra_equations_system_step_contradiction">Die Gleichungen widersprechen einander (eine Nullzeile mit einer von null verschiedenen Konstanten oder parallele Geraden), daher gibt es keine Lösung</string>
+    <string name="explain_algebra_equations_system_step_unique">D ≠ 0, daher schneiden sich die beiden Geraden genau einmal: Es gibt genau eine Lösung</string>
+    <string name="explain_algebra_equations_system_step_x">%1$s = (c₁b₂ − c₂b₁) ÷ D = %2$s</string>
+    <string name="explain_algebra_equations_system_step_y">%1$s = (a₁c₂ − a₂c₁) ÷ D = %2$s</string>
+    <string name="explain_algebra_equations_system_check_agree">Prüfung %1$s = %2$s, %3$s = %4$s: Die erste Gleichung ergibt %5$s und die zweite %6$s, daher stimmen beide Seiten überein</string>
+    <string name="explain_algebra_equations_system_check_rounded">Prüfung %1$s = %2$s, %3$s = %4$s: Die erste Gleichung ergibt %5$s und die zweite %6$s; die Werte weichen ab, die Lösung ist daher gerundet</string>
+    <string name="explain_algebra_equations_system_step_substitution_unavailable">Keine der Gleichungen kann für sich allein nach %1$s aufgelöst werden, daher kommt diese Methode hier nicht weiter</string>
+    <string name="explain_algebra_equations_system_note_substitution_unavailable">Dieser Löser kommt weiter, wenn eine der Gleichungen so geschrieben werden kann, dass eine Unbekannte durch die andere ausgedrückt wird.</string>
+    <string name="explain_algebra_equations_system_step_solve_for_y_first">Nehmen Sie die erste Gleichung und lösen Sie sie nach %1$s auf: %2$s</string>
+    <string name="explain_algebra_equations_system_step_solve_for_y_second">Nehmen Sie die zweite Gleichung und lösen Sie sie nach %1$s auf: %2$s</string>
+    <string name="explain_algebra_equations_system_step_substitute_first">Setzen Sie das in die erste Gleichung ein, sodass nur %1$s übrig bleibt</string>
+    <string name="explain_algebra_equations_system_step_substitute_second">Setzen Sie das in die zweite Gleichung ein, sodass nur %1$s übrig bleibt</string>
+    <string name="explain_algebra_equations_system_step_substitution_degree">Beim Einsetzen ergibt sich ein Polynom mit einem Grad über 2, das dieser Löser nicht bewältigen kann</string>
+    <string name="explain_algebra_equations_system_note_substitution_degree">Das entstehende Polynom hat einen zu hohen Grad.</string>
+    <string name="explain_algebra_equations_system_step_result">Das ergibt: %1$s = 0</string>
+    <string name="explain_algebra_equations_system_step_no_cancel">Es lässt sich keine Unbekannte wegheben</string>
+    <string name="explain_algebra_equations_system_step_multiply_first">Multiplizieren Sie die erste Gleichung mit %1$s, sodass die %2$s-Terme gleich sind</string>
+    <string name="explain_algebra_equations_system_step_subtract_second">Ziehen Sie die zweite Gleichung ab: Die %1$s-Terme heben sich auf, sodass %2$s = 0 übrig bleibt</string>
+    <string name="explain_algebra_equations_system_step_subtract_not_one_unknown">Beim Subtrahieren der Gleichungen bleibt nicht genau eine Unbekannte übrig</string>
+    <string name="explain_algebra_equations_system_note_use_substitution">Verwenden Sie die Substitution: Sie kommt weiter, wenn eine Gleichung so geschrieben werden kann, dass eine Unbekannte durch die andere ausgedrückt wird.</string>
+    <string name="explain_algebra_equations_system_step_subtract_first_from_second">Ziehen Sie die zweite Gleichung von der ersten ab</string>
+    <string name="explain_algebra_equations_system_step_leaves">Übrig bleibt: %1$s = 0</string>
+    <string name="explain_algebra_equations_system_step_comparison_unavailable">Eine der Gleichungen kann nicht nach %1$s allein aufgelöst werden</string>
+    <string name="explain_algebra_equations_system_step_comparison_first">Die erste Gleichung ergibt %1$s = %2$s</string>
+    <string name="explain_algebra_equations_system_step_comparison_second">Die zweite Gleichung ergibt %1$s = %2$s</string>
+    <string name="explain_algebra_equations_system_step_equate">Setzen Sie beide Seiten gleich, da sie denselben %1$s-Wert darstellen</string>
+    <string name="explain_algebra_equations_system_step_quadratic_one">Es ist eine quadratische Gleichung: Die Diskriminante ist %1$s, daher gibt es %2$d reelle Lösung</string>
+    <string name="explain_algebra_equations_system_step_quadratic_many">Es ist eine quadratische Gleichung: Die Diskriminante ist %1$s, daher gibt es %2$d reelle Lösungen</string>
+    <string name="explain_algebra_equations_system_step_linear">Es ist eine lineare Gleichung in %1$s</string>
+    <string name="explain_algebra_equations_system_step_constant_false">Alles hebt sich auf, außer %1$s = 0, was für jedes %2$s falsch ist</string>
+    <string name="explain_algebra_equations_system_step_everything_cancels">Alles hebt sich auf, daher sagen die Gleichungen dasselbe</string>
+    <string name="explain_algebra_equations_system_step_no_real_root">Sie hat keine reelle Lösung, daher hat das System keine reelle Lösung</string>
+    <string name="explain_algebra_equations_system_note_no_real_root">Das entstehende Polynom hat keine reelle Lösung.</string>
+    <string name="explain_algebra_equations_system_step_y_undetermined">Keine der Gleichungen enthält %1$s, daher ist %2$s nicht bestimmt</string>
+    <string name="explain_algebra_equations_system_note_y_free">Jede Lösung der reduzierten Gleichung funktioniert für jedes %1$s</string>
+    <string name="explain_algebra_equations_system_step_solution_pair">%1$s = %2$s ergibt %3$s = %4$s</string>
+
+    <!-- Verhältnisse: Rechenweg der Engine -->
+    <string name="explain_algebra_ratio_simplify_step_decimals">Jedes Glied mit 10^%1$d multiplizieren, um die Dezimalstellen zu entfernen: %2$s</string>
+    <string name="explain_algebra_ratio_scale_step_multiply">Jedes Glied von %1$s mit %2$s multiplizieren</string>
+    <string name="explain_algebra_ratio_scale_step_equivalent">Äquivalentes Verhältnis: %1$s</string>
+    <string name="explain_algebra_ratio_split_step_sum">Summe der Verhältnisglieder: %1$s = %2$s</string>
+    <string name="explain_algebra_ratio_split_step_share">Anteil %1$d = %2$s × %3$s ÷ %4$s = %5$s</string>
+    <string name="explain_algebra_ratio_split_step_round">Jeden Anteil auf %1$d Dezimalstelle(n) abrunden und den Rest von %2$s einzeln in Einheiten von %3$s verteilen</string>
+    <string name="explain_algebra_ratio_split_step_shares">Anteile: %1$s</string>
+    <string name="explain_algebra_ratio_unknown_step_ratio">Verhältnis: %1$s</string>
+    <string name="explain_algebra_ratio_unknown_step_unit">Eine Verhältniseinheit = %1$s ÷ %2$s = %3$s</string>
+    <string name="explain_algebra_ratio_unknown_step_term">Glied %1$d = %2$s × %3$s = %4$s</string>
+    <string name="explain_algebra_ratio_unknown_verification">%1$s : %2$s hält das Verhältnis %3$s bei</string>
+    <string name="explain_algebra_ratio_combine_step_simplify">Beide Verhältnisse vereinfachen: %1$s und %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_link">Die verbindenden Glieder sind %1$s und %2$s; ihr kgV ist %3$s</string>
+    <string name="explain_algebra_ratio_combine_step_rescale">Neu skalieren: %1$s und %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_merge">Über das gemeinsame Glied zusammenführen: %1$s</string>
+    <string name="explain_algebra_ratio_combine_step_divisor">Durch den gemeinsamen Teiler %1$s teilen: %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_result">Kombiniertes Verhältnis: %1$s</string>
+    <string name="explain_algebra_ratio_compare_detail_less">%1$s ist kleiner als %2$s\u0020\u0020(%3$s gegenüber %4$s)</string>
+    <string name="explain_algebra_ratio_compare_detail_equal">%1$s ist gleich %2$s\u0020\u0020(%3$s gegenüber %4$s)</string>
+    <string name="explain_algebra_ratio_compare_detail_greater">%1$s ist größer als %2$s\u0020\u0020(%3$s gegenüber %4$s)</string>
+    <string name="explain_algebra_ratio_compare_step_fractions">Die Werte als Brüche vergleichen: %1$s/%2$s und %3$s/%4$s</string>
+    <string name="explain_algebra_ratio_compare_step_cross">Kreuzmultiplizieren: %1$s × %2$s = %3$s und %4$s × %5$s = %6$s</string>
+    <string name="explain_algebra_ratio_compare_step_exact">Der Vergleich ist exakt (ohne Toleranz); die angezeigten Dezimalwerte werden für die Anzeige gerundet</string>
+
+    <!-- Zufallserzeugung: Hinweise der Engine -->
+    <string name="explain_algebra_random_note_bounds_swapped">Das Minimum war größer als das Maximum, daher wurden die beiden Grenzen getauscht</string>
+    <string name="explain_algebra_random_note_unique_pool_any">Alle %1$d Werte sind verschieden (gezogen aus einem Pool mit %2$s Werten)</string>
+    <string name="explain_algebra_random_note_unique_pool_even">Alle %1$d Werte sind verschieden (gezogen aus einem Pool mit %2$s geraden Werten)</string>
+    <string name="explain_algebra_random_note_unique_pool_odd">Alle %1$d Werte sind verschieden (gezogen aus einem Pool mit %2$s ungeraden Werten)</string>
+    <string name="explain_algebra_random_note_unique">Alle %1$d Werte sind verschieden</string>
+    <string name="explain_algebra_random_note_endpoints">Beide Endpunkte sind inklusive: %1$s und %2$s können vorkommen</string>
+    <string name="explain_algebra_random_note_decimals">Die Werte haben genau %1$d Dezimalstelle(n), und beide Endpunkte sind inklusive</string>
+    <string name="explain_algebra_random_note_secure">Die Werte stammen aus java.security.SecureRandom (kryptografisch stark); der Startwert wird ignoriert</string>
+    <string name="explain_algebra_random_note_seeded">Mit dem Startwert %1$s erzeugt: Dieselben Regeln reproduzieren genau diese Liste (java.util.Random ist nicht kryptografisch sicher)</string>
+    <string name="explain_algebra_random_note_unseeded">java.util.Random ist nicht kryptografisch sicher; aktivieren Sie die sichere Option für sensible Anwendungsfälle</string>
+</resources>

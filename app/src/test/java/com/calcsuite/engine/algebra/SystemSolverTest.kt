@@ -30,6 +30,11 @@ class SystemSolverTest {
         assertEquals(message, expected, actual, 1e-8)
     }
 
+    private fun assertExactPair(actual: Pair<BigDecimal, BigDecimal>, expectedX: String, expectedY: String) {
+        assertEquals("x", 0, actual.first.compareTo(BigDecimal(expectedX)))
+        assertEquals("y", 0, actual.second.compareTo(BigDecimal(expectedY)))
+    }
+
     // ------------------------------------------------------- the quadratic case
 
     @Test fun aQuadraticSystemGivesBothRealSolutions() {
@@ -141,6 +146,15 @@ class SystemSolverTest {
             assertClose("$method finds x", 3.0, answer.solutions[0].first.toDouble())
             assertClose("$method finds y", 2.0, answer.solutions[0].second.toDouble())
         }
+    }
+
+    @Test fun eliminationCanCancelXAndRecoverItAfterwards() {
+        // x = 1 and 2x + y = 3. Elimination cancels x, leaving y = 1;
+        // the original first equation then recovers x = 1.
+        val answer = solve("x = 1", "2x + y = 3", SystemMethod.Elimination)
+        assertEquals(SystemOutcome.Unique, answer.outcome)
+        assertEquals(1, answer.solutions.size)
+        assertExactPair(answer.solutions.single(), "1", "1")
     }
 
     @Test fun everyMethodHasItsOwnWorking() {

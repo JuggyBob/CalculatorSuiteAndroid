@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Messages d\'erreur du moteur de dates et heures (valeurs canoniques fr-FR).
+     Les clés et les arguments positionnels sont identiques à ceux du fichier
+     values/strings_errors_datetime.xml ; seules les valeurs sont traduites.
+-->
+<resources>
+    <string name="error_datetime_age_birth_after_reference">La date de naissance doit être égale ou antérieure à la date de référence</string>
+    <string name="error_datetime_age_invalid_calendar_date">%1$s-%2$s-%3$s n\'est pas une date calendaire valide</string>
+    <string name="error_datetime_age_invalid_time_of_day">%1$s:%2$s:%3$s n\'est pas une heure valide</string>
+    <string name="error_datetime_datemath_time_units_need_start">Les unités heure, minute et seconde nécessitent une heure de début</string>
+    <string name="error_datetime_datemath_shift_out_of_range">Le décalage demandé est hors plage</string>
+</resources>

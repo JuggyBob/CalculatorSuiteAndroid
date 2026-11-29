@@ -63,6 +63,29 @@ class DateMathEngineTest {
     }
 
     @Test
+    fun combinedYearAndMonthShiftClampsOnlyOnce() {
+        val result = value(
+            DateMathEngine.apply(
+                LocalDate.of(2024, 2, 29),
+                DateMathEngine.Shift(years = 1, months = 36),
+            ),
+        )
+        assertEquals(LocalDate.of(2028, 2, 29), result.result.toLocalDate())
+        assertFalse(result.clamped)
+    }
+
+    @Test
+    fun overflowingCombinedMonthShiftIsReported() {
+        val message = error(
+            DateMathEngine.apply(
+                LocalDate.of(2024, 1, 1),
+                DateMathEngine.Shift(years = Long.MAX_VALUE, months = Long.MAX_VALUE),
+            ),
+        )
+        assertEquals("The requested shift is out of range", message)
+    }
+
+    @Test
     fun weeksAndDaysArithmetic() {
         val plusWeek = value(
             DateMathEngine.apply(LocalDate.of(2024, 1, 1), DateMathEngine.Shift(weeks = 1)),
@@ -144,6 +167,44 @@ class DateMathEngineTest {
         assertEquals(Duration.ofHours(23), result.elapsed)
         assertEquals(Duration.ofDays(1), result.fixedDuration)
         assertTrue(result.notes.any { it.contains("DST") })
+    }
+
+    @Test
+    fun springForwardGapIsResolvedToARealLocalTime() {
+        val zone = ZoneId.of("America/New_York")
+        val result = value(
+            DateMathEngine.apply(
+                LocalDateTime.of(2024, 3, 10, 1, 30),
+                DateMathEngine.Shift(hours = 1),
+                zone = zone,
+            ),
+        )
+        assertEquals(LocalDateTime.of(2024, 3, 10, 3, 30), result.result)
+        assertEquals(LocalDateTime.of(2024, 3, 10, 3, 30), result.fixedResult)
+        assertEquals(Duration.ofHours(1), result.elapsed)
+        assertTrue(result.notes.any { it.contains("does not exist") && it.contains("resolved forward") })
+        assertTrue(result.notes.none { it.contains("no DST transition") })
+    }
+
+    @Test
+    fun fallBackOverlapIsIdentifiedEvenWhenLocalResultsCoincide() {
+        val zone = ZoneId.of("America/New_York")
+        val result = value(
+            DateMathEngine.apply(
+                LocalDateTime.of(2024, 11, 3, 2, 30),
+                DateMathEngine.Shift(hours = 1),
+                subtract = true,
+                zone = zone,
+            ),
+        )
+        assertEquals(LocalDateTime.of(2024, 11, 3, 1, 30), result.result)
+        assertEquals(LocalDateTime.of(2024, 11, 3, 1, 30), result.fixedResult)
+        // Subtracting an hour across the fall-back changes the UTC offset:
+        // 02:30 EDT − 1 h is 01:30 EDT, two real hours before 01:30 EST.
+        assertEquals(Duration.ofHours(-2), result.elapsed)
+        assertTrue(result.notes.any { it.contains("fall-back overlap") })
+        assertTrue(result.notes.any { it.contains("DST transition") })
+        assertTrue(result.notes.none { it.contains("no DST transition") })
     }
 
     @Test

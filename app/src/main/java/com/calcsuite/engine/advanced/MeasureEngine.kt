@@ -237,7 +237,21 @@ object MeasureEngine {
      * measure zero.
      */
     fun spikeFunction(points: List<Double>, height: Double = 1.0): (Double) -> Double =
-        { x -> if (points.any { abs(it - x) < 1e-12 }) height else 0.0 }
+        { x -> if (points.any { it == x }) height else 0.0 }
+
+    /**
+     * The integral of a function supported at finitely many points. Changing
+     * a function at finitely many points does not change its Riemann integral.
+     */
+    fun finitePointSpikeIntegral(
+        points: List<Double>,
+        height: Double = 1.0,
+        from: Double = 0.0,
+        to: Double = 1.0,
+    ): Double = if (
+        height.isFinite() && from.isFinite() && to.isFinite() &&
+            points.all { it.isFinite() }
+    ) 0.0 else Double.NaN
 
     /**
      * The distance from a point to the nearest of a finite list of points.

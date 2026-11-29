@@ -162,6 +162,50 @@ class LoanEngineTest {
     }
 
     @Test
+    fun fractionalCentExtrasAreNormalizedBeforeScheduling() {
+        val result = ok(
+            LoanEngine.compute(
+                LoanEngine.LoanInput(
+                    principal = BigDecimal("100"),
+                    annualRatePct = BigDecimal.ZERO,
+                    numberOfPayments = 200,
+                    extraPerPeriod = BigDecimal("0.005"),
+                    includeSchedule = true,
+                ),
+            ),
+        )
+        assertMoney("0.50", result.scheduledPayment)
+        assertMoney("0.51", result.schedule.first().payment, "half-cent extra rounds to one cent")
+        assertEquals(197, result.payoffPeriods)
+        assertMoney("100.00", result.totalPaid)
+        assertMoney("0.00", result.schedule.last().balance)
+        result.schedule.forEach { row ->
+            for (amount in listOf(row.payment, row.interest, row.principal, row.balance, row.cumulativeInterest)) {
+                assertEquals("every schedule amount is cent-scaled", 2, amount.scale())
+            }
+        }
+    }
+
+    @Test
+    fun fractionalCentOneOffExtraIsAlsoNormalized() {
+        val result = ok(
+            LoanEngine.compute(
+                LoanEngine.LoanInput(
+                    principal = BigDecimal("100"),
+                    annualRatePct = BigDecimal.ZERO,
+                    numberOfPayments = 200,
+                    oneOffExtra = BigDecimal("0.005"),
+                    oneOffAtPeriod = 1,
+                    includeSchedule = true,
+                ),
+            ),
+        )
+        assertMoney("0.51", result.schedule.first().payment)
+        assertEquals(2, result.schedule.first().payment.scale())
+        assertMoney("100.00", result.totalPaid)
+    }
+
+    @Test
     fun textbookMortgageTwoHundredThousand() {
         val result = ok(
             LoanEngine.compute(

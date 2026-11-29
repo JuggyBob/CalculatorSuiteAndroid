@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gemeinsam für alle elektrischen Rechner -->
+    <string name="tools_electrical_fill_values">Geben Sie die Werte ein, um den Rechenweg zu sehen.</string>
+    <string name="tools_electrical_si_prefix">SI-Präfix</string>
+    <string name="tools_electrical_enter_valid_number">Geben Sie eine gültige Zahl ein</string>
+    <string name="tools_electrical_take_away_cd">%1$s entfernen</string>
+    <string name="tools_electrical_resistor_label">%1$s (Ω)</string>
+    <string name="tools_electrical_resistance_label">Der Widerstand (Ω)</string>
+    <string name="tools_electrical_yes">Ja</string>
+    <string name="tools_electrical_no">Nein</string>
+    <string name="tools_electrical_capacitor_title">Ein Kondensator</string>
+    <string name="tools_electrical_convert_title">Einen Wert mit einem anderen Präfix schreiben</string>
+    <string name="tools_electrical_circuit">Die Schaltung</string>
+    <string name="tools_electrical_clear">Löschen</string>
+    <string name="tools_electrical_series_title">Widerstände in Reihe</string>
+    <string name="tools_electrical_parallel_title">Widerstände parallel</string>
+    <string name="tools_electrical_ac_title">Eine Wechselstromschaltung</string>
+    <string name="tools_electrical_inductance_label">Die Induktivität (H)</string>
+    <string name="tools_electrical_capacitance_f_label">Die Kapazität (F)</string>
+    <string name="tools_electrical_add_resistor">Widerstand hinzufügen</string>
+
+    <!-- Bildschirm „Schaltung erstellen“ -->
+    <string name="tools_electrical_tab_builder">Schaltung erstellen</string>
+    <string name="tools_electrical_tab_calculators">Rechner</string>
+    <string name="tools_electrical_what_to_do_label">Was möchten Sie tun?</string>
+    <string name="tools_electrical_undo_cd">Rückgängig</string>
+    <string name="tools_electrical_redo_cd">Wiederholen</string>
+    <string name="tools_electrical_examples">Beispiele</string>
+    <string name="tools_electrical_canvas_empty">Die Schaltung ist leer. Wählen Sie „Schaltung bearbeiten“, um Bauteile hinzuzufügen.</string>
+    <string name="tools_electrical_circuit_incomplete">Die Schaltung ist noch nicht fertig.</string>
+    <string name="tools_electrical_circuit_invalid">Die Schaltung lässt sich in dieser Form nicht berechnen.</string>
+    <string name="tools_electrical_circuit_caption">Berechnet mit den eigenen Gleichungen der Schaltung</string>
+    <string name="tools_electrical_calculate_circuit">Schaltung berechnen</string>
+    <string name="tools_electrical_stale_notice">Die Schaltung wurde seit der letzten Berechnung geändert. Berechnen Sie sie erneut, um die neuen Werte zu sehen.</string>
+    <string name="tools_electrical_parts_title">Bauteile</string>
+    <string name="tools_electrical_palette_instructions">Wählen Sie ein Bauteil und tippen Sie auf die Arbeitsfläche, um es zu platzieren. Tippen Sie auf einen Anschluss, um eine Leitung zu beginnen, und dann auf den Zielanschluss.</string>
+    <string name="tools_electrical_every_part_title">Alle Bauteile</string>
+    <string name="tools_electrical_hide_values">Werte ausblenden</string>
+    <string name="tools_electrical_show_values">Werte einblenden</string>
+    <string name="tools_electrical_press_calculate">Drücken Sie auf „Schaltung berechnen“, um das Ergebnis zu sehen.</string>
+    <string name="tools_electrical_examples_title">Beispielschaltungen</string>
+    <string name="tools_electrical_close">Schließen</string>
+    <string name="tools_electrical_clear_dialog_title">Schaltung löschen?</string>
+    <string name="tools_electrical_clear_dialog_text">Alles auf der Arbeitsfläche wird entfernt. Dies lässt sich rückgängig machen.</string>
+    <string name="tools_electrical_keep_it">Behalten</string>
+
+    <!-- Auswahl der Rechner -->
+    <string name="tools_electrical_calculation_label">Die Berechnung</string>
+    <string name="tools_electrical_calc_ohms">Ohm-Gesetz und Leistung</string>
+    <string name="tools_electrical_calc_mixed">Ein Teil in Reihe und ein Teil parallel</string>
+    <string name="tools_electrical_voltage_divider_option">Spannungsteiler</string>
+    <string name="tools_electrical_current_divider_option">Stromteiler</string>
+    <string name="tools_electrical_colour_option">Farbcode für Widerstände</string>
+    <string name="tools_electrical_calc_timeconstant_option">Wie lange eine Schaltung zum Einschwingen braucht</string>
+    <string name="tools_electrical_group_basics">Die Grundlagen</string>
+    <string name="tools_electrical_group_around">Rund um die Schaltung</string>
+
+    <!-- Ohmsches Gesetz -->
+    <string name="tools_electrical_ohms_error_same">Wählen Sie zwei verschiedene Größen</string>
+    <string name="tools_electrical_ohms_error_first">Der erste Wert ist keine gültige Zahl</string>
+    <string name="tools_electrical_ohms_error_second">Der zweite Wert ist keine gültige Zahl</string>
+    <string name="tools_electrical_ohms_known_title">Bekannte Größen (genau zwei)</string>
+    <string name="tools_electrical_ohms_first_known">Erste bekannte Größe</string>
+    <string name="tools_electrical_ohms_second_known">Zweite bekannte Größe</string>
+    <string name="tools_electrical_ohms_derived_label">Abgeleitete Werte</string>
+    <string name="tools_electrical_ohms_record_label">Ohm-Gesetz: %1$s %2$s %3$s, %4$s %5$s %6$s</string>
+    <string name="tools_electrical_ohms_row_voltage">Spannung V</string>
+    <string name="tools_electrical_ohms_row_current">Strom I</string>
+    <string name="tools_electrical_ohms_row_resistance">Widerstand R</string>
+    <string name="tools_electrical_ohms_row_power">Leistung P</string>
+    <string name="tools_electrical_ohms_assumptions_title">Annahmen</string>
+    <string name="tools_electrical_ohms_var_voltage">Spannung in Volt</string>
+    <string name="tools_electrical_ohms_var_current">Strom in Ampere</string>
+    <string name="tools_electrical_ohms_var_resistance">Widerstand in Ohm</string>
+    <string name="tools_electrical_ohms_var_power">Leistung in Watt</string>
+    <string name="tools_electrical_ohms_enter_two">Geben Sie zwei bekannte Größen ein (zum Beispiel 12 V und 6 Ω), um die Lösung zu sehen.</string>
+    <string name="tools_electrical_ohms_value_label">Wert (%1$s)</string>
+    <!-- Auswahlbeschriftungen für die vier Größen; Symbole und Formeln bleiben Schreibweise. -->
+    <string name="tools_electrical_ohms_quantity_voltage">Spannung</string>
+    <string name="tools_electrical_ohms_quantity_current">Strom</string>
+    <string name="tools_electrical_ohms_quantity_resistance">Widerstand</string>
+    <string name="tools_electrical_ohms_quantity_power">Leistung</string>
+
+    <!-- Teiler -->
+    <string name="tools_electrical_values_title">Die Werte</string>
+    <string name="tools_electrical_check_title">Prüfen Sie Ihr Ergebnis</string>
+    <string name="tools_electrical_voltage_divider_title">Ein Spannungsteiler</string>
+    <string name="tools_electrical_divider_input_voltage">Die Eingangsspannung (V)</string>
+    <string name="tools_electrical_divider_top_resistor">Der Widerstand oberhalb des Ausgangs (Ω)</string>
+    <string name="tools_electrical_divider_bottom_resistor">Der Widerstand unterhalb des Ausgangs (Ω)</string>
+    <string name="tools_electrical_current_divider_title">Ein Stromteiler</string>
+    <string name="tools_electrical_current_divider_total">Der Gesamtstrom (A)</string>
+    <string name="tools_electrical_current_divider_first">Der Widerstand des ersten Zweigs (Ω)</string>
+    <string name="tools_electrical_current_divider_second">Der Widerstand des zweiten Zweigs (Ω)</string>
+
+    <!-- Widerstandsnetzwerke -->
+    <string name="tools_electrical_source_voltage_label">Die Quellspannung (V)</string>
+    <string name="tools_electrical_mixed_network_title">Eine Reihen- und Parallelschaltung</string>
+    <string name="tools_electrical_mixed_network_note">Fügen Sie Widerstände hinzu und geben Sie an, wie sie verbunden sind. Eine Gruppe kann weitere Gruppen enthalten.</string>
+    <string name="tools_electrical_add_series_group">Reihengruppe hinzufügen</string>
+    <string name="tools_electrical_add_parallel_group">Parallelgruppe hinzufügen</string>
+    <string name="tools_electrical_group_in_series">in Reihe</string>
+    <string name="tools_electrical_group_series">Reihe</string>
+    <string name="tools_electrical_group_in_parallel">parallel</string>
+    <string name="tools_electrical_group_parallel">Parallel</string>
+    <string name="tools_electrical_group_header">%1$s: eine Gruppe %2$s</string>
+
+    <!-- Einheitenumrechnung und Farbcode -->
+    <string name="tools_electrical_convert_value_label">Der Wert</string>
+    <string name="tools_electrical_convert_quantity_label">Die Größe</string>
+    <string name="tools_electrical_group_electrical">Elektrik</string>
+    <string name="tools_electrical_convert_from_prefix_label">Das Präfix, in dem es angegeben ist</string>
+    <string name="tools_electrical_convert_to_prefix_label">Das Präfix, in dem es geschrieben werden soll</string>
+    <string name="tools_electrical_group_prefixes">Präfixe</string>
+    <string name="tools_electrical_convert_enter_value">Geben Sie einen Wert ein, um ihn mit dem anderen Präfix zu sehen.</string>
+    <string name="tools_electrical_colour_read_title">Widerstand anhand seiner Farben ablesen</string>
+    <string name="tools_electrical_colour_first_band">Der erste Streifen</string>
+    <string name="tools_electrical_colour_second_band">Der zweite Streifen</string>
+    <string name="tools_electrical_colour_multiplier_band">Der Multiplikator-Streifen</string>
+    <string name="tools_electrical_colour_tolerance_band">Der Toleranz-Streifen</string>
+    <string name="tools_electrical_group_digits">Ziffern</string>
+    <string name="tools_electrical_group_multipliers">Multiplikatoren</string>
+    <string name="tools_electrical_group_tolerance">Toleranz</string>
+    <string name="tools_electrical_colour_choose_bands">Wählen Sie die Streifen in der Reihenfolge, in der sie aufgedruckt sind.</string>
+    <string name="tools_electrical_colour_write_title">Widerstand mit Farben angeben</string>
+    <string name="tools_electrical_colour_enter_resistance">Geben Sie einen Widerstand ein, um die Streifen zu sehen.</string>
+
+    <!-- Kondensator, Zeitkonstante und Wechselstrom -->
+    <string name="tools_electrical_capacitance_label">Die Kapazität</string>
+    <string name="tools_electrical_capacitor_voltage_label">Die Spannung daran (V)</string>
+    <string name="tools_electrical_capacitor_charging_label">Laden über einen Widerstand</string>
+    <string name="tools_electrical_capacitor_series_resistance">Der Widerstand in Reihe (Ω)</string>
+    <string name="tools_electrical_timeconstant_title">Wie lange die Schaltung zum Einschwingen braucht</string>
+    <string name="tools_electrical_timeconstant_kind_label">Die Art der Schaltung</string>
+    <string name="tools_electrical_ac_frequency_label">Die Frequenz (Hz)</string>
+    <string name="tools_electrical_ac_voltage_label">Die Effektivspannung (V)</string>
+    <string name="tools_electrical_ac_with_inductor">Mit einer Spule</string>
+    <string name="tools_electrical_ac_with_capacitor">Mit einem Kondensator</string>
+
+    <!-- Bauteilbearbeitung -->
+    <string name="tools_electrical_error_resistance_positive">Der Widerstandswert muss größer als null sein</string>
+    <string name="tools_electrical_name_label">Name</string>
+    <string name="tools_electrical_switch_label">Der Schalter</string>
+    <string name="tools_electrical_switch_closed">Geschlossen</string>
+    <string name="tools_electrical_switch_open">Offen</string>
+    <string name="tools_electrical_value_label">Wert (%1$s)</string>
+    <string name="tools_electrical_power_rating_label">Nennleistung (W)</string>
+    <string name="tools_electrical_now_values">Jetzt: %1$s V, %2$s A, %3$s W</string>
+    <string name="tools_electrical_apply">Anwenden</string>
+    <string name="tools_electrical_turn">Drehen</string>
+    <string name="tools_electrical_delete">Löschen</string>
+    <string name="tools_electrical_cancel">Abbrechen</string>
+
+    <!-- Gerätebezogen: Meldung zum Multiplikatorstreifen und Farben der Widerstandsstreifen -->
+    <string name="tools_electrical_error_third_band_multiplier">Der dritte Streifen ist der Multiplikator.</string>
+    <string name="tools_electrical_band_black">Schwarz</string>
+    <string name="tools_electrical_band_brown">Braun</string>
+    <string name="tools_electrical_band_red">Rot</string>
+    <string name="tools_electrical_band_orange">Orange</string>
+    <string name="tools_electrical_band_yellow">Gelb</string>
+    <string name="tools_electrical_band_green">Grün</string>
+    <string name="tools_electrical_band_blue">Blau</string>
+    <string name="tools_electrical_band_violet">Violett</string>
+    <string name="tools_electrical_band_grey">Grau</string>
+    <string name="tools_electrical_band_white">Weiß</string>
+    <string name="tools_electrical_band_silver">Silber</string>
+    <string name="tools_electrical_band_gold">Gold</string>
+    <string name="tools_electrical_token_branch">Zweig</string>
+    <string name="tools_electrical_token_total">Gesamt</string>
+
+    <!-- Standard-Bauteilnamen, die als Argumente in übersetzte Schaltungsfehler eingesetzt werden.
+         Ein vom Benutzer umbenanntes Bauteil behält seinen Namen und bleibt unverändert. -->
+    <string name="tools_electrical_part_resistor">Widerstand</string>
+    <string name="tools_electrical_part_voltage_source">Spannungsquelle</string>
+    <string name="tools_electrical_part_current_source">Stromquelle</string>
+    <string name="tools_electrical_part_switch">Schalter</string>
+    <string name="tools_electrical_part_ground">Masse</string>
+    <string name="tools_electrical_part_any">ein Bauteil</string>
+
+    <!-- Phase 4: Editor, Arbeitsfläche, Bauteilregal und Leitungsführung -->
+    <string name="tools_electrical_edit_circuit">Schaltung bearbeiten</string>
+    <string name="tools_electrical_circuit_preview_cd">Schreibgeschützte Schaltungsvorschau</string>
+    <string name="tools_electrical_static_dc_scope">Statischer Gleichstrom-Dauerbetrieb — keine Simulation von Einschwingvorgängen oder Wechselstromverläufen; Wärme und Helligkeit werden nicht simuliert.</string>
+    <string name="tools_electrical_editor_title">Schaltungseditor</string>
+    <string name="tools_electrical_fit_cd">Schaltung einpassen</string>
+    <string name="tools_electrical_done">Fertig</string>
+    <string name="tools_electrical_component_info_cd">Informationen über %1$s</string>
+    <string name="tools_electrical_action_info">Info</string>
+    <string name="tools_electrical_action_edit">Bearbeiten</string>
+    <string name="tools_electrical_rotate_45">Um +45° drehen</string>
+    <string name="tools_electrical_circuit_canvas_cd">Interaktive Arbeitsfläche des Schaltungseditors</string>
+    <string name="tools_electrical_wire_editor_title">Leitung %1$s bearbeiten</string>
+    <string name="tools_electrical_route_mode">Leitungsführung</string>
+    <string name="tools_electrical_route_automatic">Automatisch</string>
+    <string name="tools_electrical_route_manual">Manuell</string>
+    <string name="tools_electrical_route_auto_help">Die automatische Leitungsführung umgeht die Bauteilgrenzen und behält die exakten Anschlusspunkte bei.</string>
+    <string name="tools_electrical_route_manual_help">Winkel werden auf das 10-Einheiten-Raster gerastet und orthogonal ausgerichtet. Die Anschlusspunkte bleiben exakt.</string>
+    <string name="tools_electrical_waypoint_x">Knick %1$d: X</string>
+    <string name="tools_electrical_waypoint_y">Knick %1$d: Y</string>
+    <string name="tools_electrical_add_bend">Knick hinzufügen</string>
+    <string name="tools_electrical_remove_bend">Knick entfernen</string>
+    <string name="tools_electrical_manual_route_warning">Diese manuell geführte Leitung kreuzt ein Bauteil. Automatische Leitungsführungen umgehen Bauteilgrenzen.</string>
+    <string name="tools_electrical_reroute">Neu führen</string>
+    <string name="tools_electrical_route_invalid">Die manuell geführte Leitung ist ungültig. Prüfen Sie die Koordinaten der Knicke.</string>
+    <string name="tools_electrical_route_failed">Es wurde keine sichere automatische Leitungsführung gefunden.</string>
+    <string name="tools_electrical_wire_info_title">Leitung %1$s</string>
+    <string name="tools_electrical_wire_endpoints">Endpunkte: %1$s → %2$s</string>
+    <string name="tools_electrical_wire_route_mode">Leitungsführung: %1$s</string>
+    <string name="tools_electrical_wire_point_count">Leitungspunkte: %1$d</string>
+    <string name="tools_electrical_save_error_title">Schaltung nicht gespeichert</string>
+    <string name="tools_electrical_save_size_error">Die kodierte Schaltung ist zu groß zum Speichern. Sie bleibt im Speicher; entfernen Sie Bauteile oder Knicke und versuchen Sie es erneut.</string>
+    <string name="tools_electrical_save_io_error">Die Schaltung konnte nicht auf dem Speicher geschrieben werden. Sie bleibt im Speicher; bitte versuchen Sie es erneut.</string>
+    <!-- Gespeicherte Schaltungsvorlagen -->
+    <string name="tools_electrical_presets">Vorlagen</string>
+    <string name="tools_electrical_presets_cd">Gespeicherte Schaltungen</string>
+    <string name="tools_electrical_preset_save_current">Aktuelle Schaltung speichern</string>
+    <string name="tools_electrical_preset_name_label">Name der Vorlage</string>
+    <string name="tools_electrical_preset_name_hint">Geben Sie dieser Schaltung einen Namen</string>
+    <string name="tools_electrical_preset_save">Speichern</string>
+    <string name="tools_electrical_preset_overwrite">Überschreiben</string>
+    <string name="tools_electrical_preset_empty">Noch keine gespeicherten Schaltungen</string>
+    <string name="tools_electrical_preset_empty_body">Speichern Sie die aktuelle Schaltung, um sie hier zu sehen.</string>
+    <string name="tools_electrical_preset_empty_circuit">Leere Schaltung</string>
+    <string name="tools_electrical_preset_rename_cd">%1$s umbenennen</string>
+    <string name="tools_electrical_preset_delete_cd">%1$s löschen</string>
+    <string name="tools_electrical_preset_rename_title">Vorlage umbenennen</string>
+    <string name="tools_electrical_preset_rename">Umbenennen</string>
+    <string name="tools_electrical_preset_delete_title">Vorlage löschen?</string>
+    <string name="tools_electrical_preset_delete_text">%1$s löschen? Dies lässt sich nicht rückgängig machen.</string>
+    <string name="tools_electrical_preset_delete">Löschen</string>
+    <string name="tools_electrical_preset_replace_title">Aktuelle Schaltung ersetzen?</string>
+    <string name="tools_electrical_preset_replace_text">Wenn Sie %1$s öffnen, wird die Schaltung auf diesem Bildschirm ersetzt. Mit „Rückgängig“ im Editor können Sie sie wiederherstellen, bis Sie das Werkzeug verlassen.</string>
+    <string name="tools_electrical_preset_replace_confirm">Ersetzen</string>
+    <string name="tools_electrical_preset_name_blank">Geben Sie einen Namen ein</string>
+    <string name="tools_electrical_preset_name_too_long">Verwenden Sie höchstens %1$d Zeichen</string>
+    <string name="tools_electrical_preset_name_control">Ein Name darf keine Zeilenumbrüche enthalten</string>
+    <string name="tools_electrical_preset_name_duplicate">Eine Vorlage mit diesem Namen existiert bereits</string>
+    <string name="tools_electrical_preset_size_error">Diese Schaltung ist zu groß, um als Vorlage gespeichert zu werden.</string>
+    <string name="tools_electrical_preset_count_error">Die Vorlagenliste ist voll (%1$d). Löschen Sie eine, bevor Sie eine weitere speichern.</string>
+    <string name="tools_electrical_preset_decode_error">Diese Vorlage kann nicht gelesen werden. Sie wurde an ihrem Platz belassen, damit Sie sie löschen können.</string>
+    <string name="tools_electrical_preset_corrupt_notice">Gespeicherte Vorlagen konnten nicht gelesen werden. Vor dem Ersetzen wurde eine lesbare Kopie aufbewahrt; erneutes Speichern beginnt mit einer neuen Liste.</string>
+    <string name="tools_electrical_preset_io_error">Die Vorlagen konnten nicht auf dem Speicher geschrieben werden. Bitte versuchen Sie es erneut.</string>
+    <string name="tools_electrical_preset_discard_backup">Sicherung verwerfen</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.calcsuite.engine.advanced
 
 import com.calcsuite.engine.calculus.Node
+import com.calcsuite.ui.tools.calculus.CalculusExplanationL10n
 import kotlin.math.abs
 import kotlin.math.PI
 
@@ -80,6 +81,11 @@ object FourierOperations {
                 "the function where the function is periodic and reasonably smooth. Near a " +
                 "jump the series overshoots, which is the Gibbs phenomenon, and the " +
                 "overshoot does not shrink as more terms are added.",
+            l10n = CalculusExplanationL10n.fourierSeries(
+                formatReal(period), formatReal(series.a0),
+                series.cosine.map { formatReal(it) }, series.sine.map { formatReal(it) },
+                series.render(variable), formatReal(error),
+            ),
         ))
     }
 
@@ -96,7 +102,7 @@ object FourierOperations {
      */
     fun transform(samples: DoubleArray, interval: Double = 1.0): TransformResult =
         transformOrNull(samples, interval) ?: throw IllegalArgumentException(
-            "the transform needs finite samples and at most " +
+            "the transform needs finite samples, a positive finite interval and at most " +
                 "${FourierEngine.MAX_SAMPLES} of them",
         )
 
@@ -132,6 +138,7 @@ object FourierOperations {
             ),
             conditions = listOf(
                 "The samples have to be equally spaced in time.",
+                "The sampled record length has to be finite and positive.",
                 "The transform describes the samples, not the function between them.",
                 "The number of samples has to be a power of two for the fast algorithm; " +
                     "otherwise the direct transform is used, which gives the same answer.",
@@ -145,6 +152,12 @@ object FourierOperations {
             limitations = "This is the discrete transform, not the continuous Fourier " +
                 "transform. The samples do not determine the function between them, and " +
                 "the frequency resolution is limited by the length of the record.",
+            l10n = CalculusExplanationL10n.fourierTransform(
+                transform.sampleCount, formatReal(transform.interval),
+                strongest?.index, strongest?.let { formatReal(it.frequency) },
+                strongest?.let { formatReal(it.magnitude) },
+                formatReal(transform.frequencyResolution),
+            ),
         ))
     }
 

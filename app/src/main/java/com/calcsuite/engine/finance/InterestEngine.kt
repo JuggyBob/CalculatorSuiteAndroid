@@ -1,8 +1,9 @@
 package com.calcsuite.engine.finance
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysFinance
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.MathContext
@@ -81,10 +82,11 @@ data class InterestComparison(
  * - Simple: `A = P·(1 + r·t)`.
  * - Compound: `A = P·(1 + r/n)^(n·t)`; continuous `A = P·e^(r·t)`.
  * - Contributions (end of period): `FV = PMT·((1+j)^m − 1)/j`;
- *   beginning of period: `FV·(1+j)`, with `j = r / k` the rate per
- *   contribution period (`k` = contribution frequency) and `m = k·t` whole
- *   contribution periods. When the base compounds continuously the per-period
- *   rate is the equivalent effective rate `j = e^(r/k) − 1`.
+ *   beginning of period: `FV·(1+j)`, with `m = k·t` whole contribution
+ *   periods. When compounding is periodic, `j = (1 + r/n)^(n/k) − 1` is the
+ *   effective rate per contribution period (`n` = compounding periods/year,
+ *   `k` = contribution periods/year). When the base compounds continuously the
+ *   per-period rate is the equivalent effective rate `j = e^(r/k) − 1`.
  * - EAR: `(1 + r/n)^n − 1`, continuous `e^r − 1`.
  *
  * ## Precision
@@ -141,12 +143,17 @@ object InterestEngine {
         validate(principal, annualRatePct, durationYears)?.let { return it }
         if (contributions != null) {
             if (contributions.amount.signum() < 0) {
-                return err(ErrorKind.InvalidInput, "Contribution amount must not be negative")
+                return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "Contribution amount must not be negative",
+                    EngineErrorKeysFinance.INTEREST_CONTRIBUTION_NEGATIVE,
+                )
             }
             if (contributions.frequency.isContinuous) {
-                return err(
+                return errLocalized(
                     ErrorKind.InvalidInput,
                     "Regular contributions need a periodic frequency, not continuous compounding",
+                    EngineErrorKeysFinance.INTEREST_CONTRIBUTION_CONTINUOUS,
                 )
             }
         }
@@ -160,7 +167,11 @@ object InterestEngine {
         if (compounding.isContinuous) {
             val exponent = rate.multiply(durationYears, MC)
             val factor = decimalExp(exponent)
-                ?: return err(ErrorKind.Overflow, "The result is too large to represent")
+                ?: return errLocalized(
+                    ErrorKind.Overflow,
+                    "The result is too large to represent",
+                    EngineErrorKeysFinance.INTEREST_RESULT_OVERFLOW,
+                )
             finalPrincipal = principal.multiply(factor, MC)
             periods = null
             approximate = true
@@ -169,7 +180,11 @@ object InterestEngine {
             val perPeriod = rate.divide(perYear, MC)
             val n = durationYears.multiply(perYear, MC)
             val growth = decimalPow(BigDecimal.ONE.add(perPeriod, MC), n, MC)
-                ?: return err(ErrorKind.Overflow, "The result is too large to represent")
+                ?: return errLocalized(
+                    ErrorKind.Overflow,
+                    "The result is too large to represent",
+                    EngineErrorKeysFinance.INTEREST_RESULT_OVERFLOW,
+                )
             finalPrincipal = principal.multiply(growth.first, MC)
             periods = n
             approximate = approximate || growth.second
@@ -182,11 +197,25 @@ object InterestEngine {
             val perYear = BigDecimal.valueOf(contributions.frequency.periodsPerYear!!.toLong())
             val perPeriod = if (compounding.isContinuous) {
                 val factor = decimalExp(rate.divide(perYear, MC))
-                    ?: return err(ErrorKind.Overflow, "The contribution rate is not representable")
+                    ?: return errLocalized(
+                        ErrorKind.Overflow,
+                        "The contribution rate is not representable",
+                        EngineErrorKeysFinance.INTEREST_CONTRIBUTION_RATE_OVERFLOW,
+                    )
                 approximate = true
                 factor.subtract(BigDecimal.ONE, MC)
             } else {
-                rate.divide(perYear, MC)
+                val compoundingPerYear = BigDecimal.valueOf(compounding.periodsPerYear!!.toLong())
+                val base = BigDecimal.ONE.add(rate.divide(compoundingPerYear, MC), MC)
+                val periodsPerContribution = compoundingPerYear.divide(perYear, MC)
+                val growth = decimalPow(base, periodsPerContribution, MC)
+                    ?: return errLocalized(
+                        ErrorKind.Overflow,
+                        "The contribution rate is not representable",
+                        EngineErrorKeysFinance.INTEREST_CONTRIBUTION_RATE_OVERFLOW,
+                    )
+                approximate = approximate || growth.second
+                growth.first.subtract(BigDecimal.ONE, MC)
             }
             val count = durationYears.multiply(perYear, MC).setScale(0, RoundingMode.HALF_UP)
             if (count.signum() > 0) {
@@ -194,7 +223,11 @@ object InterestEngine {
                     contributions.amount.multiply(count, MC)
                 } else {
                     val growth = decimalPow(BigDecimal.ONE.add(perPeriod, MC), count, MC)
-                        ?: return err(ErrorKind.Overflow, "The result is too large to represent")
+                        ?: return errLocalized(
+                            ErrorKind.Overflow,
+                            "The result is too large to represent",
+                            EngineErrorKeysFinance.INTEREST_RESULT_OVERFLOW,
+                        )
                     approximate = approximate || growth.second
                     contributions.amount
                         .multiply(growth.first.subtract(BigDecimal.ONE, MC), MC)
@@ -212,7 +245,11 @@ object InterestEngine {
         val finalAmount = finalPrincipal.add(contributionFutureValue, MC)
         val earned = finalAmount.subtract(principal, MC).subtract(contributionsTotal, MC)
         val ear = effectiveAnnualRate(rate, compounding)
-            ?: return err(ErrorKind.Overflow, "The effective rate is not representable")
+            ?: return errLocalized(
+                ErrorKind.Overflow,
+                "The effective rate is not representable",
+                EngineErrorKeysFinance.INTEREST_EFFECTIVE_RATE_OVERFLOW,
+            )
         return ok(
             InterestResult(
                 mode = InterestMode.COMPOUND,
@@ -235,11 +272,19 @@ object InterestEngine {
         compounding: CompoundFrequency,
     ): CalcResult<BigDecimal> {
         if (annualRatePct.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Rate must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Rate must not be negative",
+                EngineErrorKeysFinance.INTEREST_RATE_NEGATIVE,
+            )
         }
         val rate = annualRatePct.divide(HUNDRED, MC)
         val result = effectiveAnnualRate(rate, compounding)
-            ?: return err(ErrorKind.Overflow, "The effective rate is not representable")
+            ?: return errLocalized(
+                ErrorKind.Overflow,
+                "The effective rate is not representable",
+                EngineErrorKeysFinance.INTEREST_EFFECTIVE_RATE_OVERFLOW,
+            )
         return ok(result.first)
     }
 
@@ -278,9 +323,21 @@ object InterestEngine {
         annualRatePct: BigDecimal,
         durationYears: BigDecimal,
     ): CalcResult<Nothing>? = when {
-        principal.signum() < 0 -> err(ErrorKind.InvalidInput, "Principal must not be negative")
-        annualRatePct.signum() < 0 -> err(ErrorKind.InvalidInput, "Rate must not be negative")
-        durationYears.signum() < 0 -> err(ErrorKind.InvalidInput, "Duration must not be negative")
+        principal.signum() < 0 -> errLocalized(
+            ErrorKind.InvalidInput,
+            "Principal must not be negative",
+            EngineErrorKeysFinance.INTEREST_PRINCIPAL_NEGATIVE,
+        )
+        annualRatePct.signum() < 0 -> errLocalized(
+            ErrorKind.InvalidInput,
+            "Rate must not be negative",
+            EngineErrorKeysFinance.INTEREST_RATE_NEGATIVE,
+        )
+        durationYears.signum() < 0 -> errLocalized(
+            ErrorKind.InvalidInput,
+            "Duration must not be negative",
+            EngineErrorKeysFinance.INTEREST_DURATION_NEGATIVE,
+        )
         else -> null
     }
 

@@ -1,6 +1,7 @@
 package com.calcsuite.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -30,9 +31,38 @@ val CalcTypography = Typography(
     labelSmall = Default.labelSmall.copy(letterSpacing = 0.5.sp),
 )
 
+/**
+ * The app's type scale using [family] for every one of the 15 M3 styles.
+ * Sizes, weights and letter spacing are exactly those of [CalcTypography], so
+ * changing the font changes nothing about the layout rhythm.
+ */
+fun calcTypography(family: FontFamily): Typography = Typography(
+    displayLarge = CalcTypography.displayLarge.copy(fontFamily = family),
+    displayMedium = CalcTypography.displayMedium.copy(fontFamily = family),
+    displaySmall = CalcTypography.displaySmall.copy(fontFamily = family),
+    headlineLarge = CalcTypography.headlineLarge.copy(fontFamily = family),
+    headlineMedium = CalcTypography.headlineMedium.copy(fontFamily = family),
+    headlineSmall = CalcTypography.headlineSmall.copy(fontFamily = family),
+    titleLarge = CalcTypography.titleLarge.copy(fontFamily = family),
+    titleMedium = CalcTypography.titleMedium.copy(fontFamily = family),
+    titleSmall = CalcTypography.titleSmall.copy(fontFamily = family),
+    bodyLarge = CalcTypography.bodyLarge.copy(fontFamily = family),
+    bodyMedium = CalcTypography.bodyMedium.copy(fontFamily = family),
+    bodySmall = CalcTypography.bodySmall.copy(fontFamily = family),
+    labelLarge = CalcTypography.labelLarge.copy(fontFamily = family),
+    labelMedium = CalcTypography.labelMedium.copy(fontFamily = family),
+    labelSmall = CalcTypography.labelSmall.copy(fontFamily = family),
+)
+
 /** Tabular style for numbers, results and keypad glyphs. */
 val NumberTextStyle = TextStyle(
     fontFamily = FontFamily.Monospace,
     fontWeight = FontWeight.Medium,
     fontFeatureSettings = "tnum",
 )
+
+/** [NumberTextStyle] for the font the user selected. */
+fun numberTextStyle(family: FontFamily): TextStyle = NumberTextStyle.copy(fontFamily = family)
+
+/** The numeric style provided by [CalcSuiteTheme]; defaults to [NumberTextStyle]. */
+val LocalNumberTextStyle = compositionLocalOf { NumberTextStyle }

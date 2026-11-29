@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках электрического движка (канонические значения — английский / en-GB).
+    Агенты по электрике добавляют строки только сюда; никогда не изменяйте существующее
+    значение: оно служит побайтов совпадающим резервным вариантом для JVM-утверждений.
+    Добавьте соответствующий элемент в EngineErrorResElectrical.IDS в той же правке.
+    Именование ключей: error_electrical_<tool>_<code>.
+-->
+<resources>
+    <string name="error_electrical_extras_value_negative">Значение не может быть отрицательным.</string>
+    <string name="error_electrical_extras_bands_min_three">Резистор должен иметь хотя бы три полосы.</string>
+    <string name="error_electrical_extras_bands_first_two_digits">Первые две полосы должны обозначать цифры.</string>
+    <string name="error_electrical_extras_bands_third_multiplier">Третья полоса — множитель.</string>
+    <string name="error_electrical_extras_resistance_positive">Сопротивление должно быть больше нуля.</string>
+    <string name="error_electrical_extras_bands_multiplier_unavailable">Для этого значения нужен множитель, которого нет в стандартной маркировке.</string>
+    <string name="error_electrical_extras_capacitance_positive">Ёмкость должна быть больше нуля.</string>
+    <string name="error_electrical_extras_voltage_negative">Напряжение не может быть отрицательным.</string>
+    <string name="error_electrical_extras_both_values_positive">Оба значения должны быть больше нуля.</string>
+    <string name="error_electrical_extras_timeconstant_kind">Тип цепи должен быть RC или RL.</string>
+    <string name="error_electrical_extras_ac_frequency_positive">Частота должна быть больше нуля.</string>
+    <string name="error_electrical_extras_ac_inductance_negative">Индуктивность не может быть отрицательной.</string>
+
+    <string name="error_electrical_calculators_add_resistor">Добавьте хотя бы один резистор.</string>
+    <string name="error_electrical_component_resistance_positive">Сопротивление %1$s должно быть больше нуля.</string>
+    <string name="error_electrical_calculators_series_resistance_positive">Последовательное сопротивление должно быть больше нуля.</string>
+    <string name="error_electrical_calculators_add_parallel_resistor">Добавьте хотя бы один резистор в параллельную часть.</string>
+    <string name="error_electrical_calculators_both_resistances_positive">Оба сопротивления должны быть больше нуля.</string>
+    <string name="error_electrical_calculators_finite_numbers">Значения должны быть конечными числами.</string>
+    <string name="error_electrical_calculators_network_resistance_positive">Каждая часть должна иметь сопротивление больше нуля.</string>
+
+    <string name="error_electrical_circuit_parts_limit">В этой цепи более %1$s частей. Разбейте её на более мелкие цепи.</string>
+    <string name="error_electrical_circuit_wires_limit">В этой цепи более %1$s проводов. Разбейте её на более мелкие цепи.</string>
+    <string name="error_electrical_circuit_needs_ground">В цепи нужно заземление. Добавьте его, чтобы напряжения имели точку отсчёта.</string>
+    <string name="error_electrical_circuit_resistance_number">Сопротивление %1$s должно быть положительным числом.</string>
+    <string name="error_electrical_circuit_voltage_number">Напряжение %1$s должно быть числом.</string>
+    <string name="error_electrical_circuit_current_number">Ток %1$s должен быть числом.</string>
+    <string name="error_electrical_circuit_short_circuited">%1$s замкнуто накоротко: его концы соединены проводом, поэтому напряжение на нём не может составлять %2$s V.</string>
+    <string name="error_electrical_circuit_nothing_to_solve">В цепи нечего решать. Добавьте источник и элемент, который нужно рассчитать.</string>
+    <string name="error_electrical_circuit_unsolvable">Цепь в текущем виде нельзя рассчитать. Чаще всего это потому, что часть цепи не соединена с землёй или два источника противоречат друг другу.</string>
+
+    <string name="error_electrical_validator_circuit_empty">Цепь пуста.</string>
+    <string name="error_electrical_validator_wire_broken">Провод не оканчивается на выводе.</string>
+    <string name="error_electrical_validator_dangling">%1$s с одной стороны ни к чему не подключено.</string>
+    <string name="error_electrical_validator_no_ground">В цепи нет заземления.</string>
+    <string name="error_electrical_validator_no_resistance">У %1$s ещё нет сопротивления.</string>
+    <string name="error_electrical_validator_no_voltage">На %1$s ещё нет напряжения.</string>
+    <string name="error_electrical_validator_no_current">Через %1$s ещё нет тока.</string>
+
+    <!-- Переводы ключей фазы 3 -->
+    <string name="error_electrical_circuit_capacitance_number">Ёмкость %1$s должна быть положительным числом.</string>
+    <string name="error_electrical_circuit_inductance_number">Индуктивность %1$s должна быть положительным числом.</string>
+    <string name="error_electrical_circuit_ideal_short_inconsistent">У %1$s оба вывода находятся в одном узле, поэтому ток в ветви идеального замыкания не определён.</string>
+    <string name="error_electrical_circuit_numeric_overflow">Значения в цепи слишком велики или слишком малы для надёжного расчёта.</string>
+    <string name="error_electrical_circuit_integrity_invalid">Структура схемы некорректна: %1$s</string>
+    <string name="error_electrical_component_capacitance_positive">Ёмкость %1$s должна быть больше нуля.</string>
+    <string name="error_electrical_component_inductance_positive">Индуктивность %1$s должна быть больше нуля.</string>
+    <string name="error_electrical_component_power_rating_finite">Номинальная мощность %1$s должна быть конечным числом.</string>
+    <string name="error_electrical_component_power_rating_nonnegative">Номинальная мощность %1$s не может быть отрицательной.</string>
+    <string name="error_electrical_circuit_component_id_required">У одного из компонентов пустой идентификатор.</string>
+    <string name="error_electrical_circuit_wire_id_required">У одного из проводов пустой идентификатор.</string>
+    <string name="error_electrical_circuit_duplicate_id">Идентификатор %1$s используется более одного раза.</string>
+    <string name="error_electrical_circuit_non_finite_position">У %1$s неконечная координата %2$s.</string>
+    <string name="error_electrical_circuit_non_finite_rotation">У %1$s неконечный угол поворота.</string>
+    <string name="error_electrical_circuit_rotation_out_of_range">У %1$s угол поворота вне диапазона [0, 360).</string>
+    <string name="error_electrical_circuit_same_endpoint">Провод не может быть подключён к одному и тому же выводу с обоих концов.</string>
+    <string name="error_electrical_circuit_route_point_limit">В маршруте провода более %1$s точек.</string>
+    <string name="error_electrical_circuit_total_route_point_limit">В цепи более %1$s точек маршрутов.</string>
+    <string name="error_electrical_circuit_route_too_short">Маршрут провода должен содержать не менее двух точек.</string>
+    <string name="error_electrical_circuit_route_non_finite">Точка маршрута %1$s не является конечной.</string>
+    <string name="error_electrical_circuit_route_duplicate_point">Маршрут провода содержит последовательно повторяющиеся точки.</string>
+    <string name="error_electrical_circuit_manual_route_not_orthogonal">Маршрут провода, заданный вручную, должен быть ортогональным.</string>
+    <string name="error_electrical_validator_no_capacitance">У %1$s ещё не задана ёмкость.</string>
+    <string name="error_electrical_validator_no_inductance">У %1$s ещё не задана индуктивность.</string>
+    <string name="error_electrical_validator_ammeter_series">%1$s подключён параллельно. Амперметр должен быть включён последовательно.</string>
+    <string name="error_electrical_validator_voltmeter_parallel">%1$s не подключён параллельно участку, напряжение которого измеряется.</string>
+</resources>

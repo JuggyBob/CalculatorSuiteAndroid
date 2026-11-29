@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Update-Karte -->
+    <string name="update_card_title">Updates</string>
+    <string name="update_check_for_updates">Nach Updates suchen</string>
+    <string name="update_check">Prüfen</string>
+    <string name="update_checking">Prüfen…</string>
+    <string name="update_check_on_start">Beim Start prüfen</string>
+    <string name="update_check_on_start_description">Prüfen Sie beim Start von CalcSuite automatisch auf Updates.</string>
+    <string name="update_startup_title">Update verfügbar</string>
+    <string name="update_startup_update">Aktualisieren</string>
+    <string name="update_startup_dont_show_again">Für diese Version nicht mehr anzeigen</string>
+    <string name="update_download_progress">%1$s von %2$s werden heruntergeladen</string>
+    <string name="update_download_progress_unknown_total">%1$s werden heruntergeladen</string>
+    <string name="update_cancel_download">Download abbrechen</string>
+    <string name="update_download_update">Update herunterladen</string>
+    <string name="update_open_release_page">Versionsseite öffnen</string>
+    <string name="update_install_update">Update installieren</string>
+    <string name="update_install_permission_note">Android fordert Sie auf, die Installation zu bestätigen. Die App kann nichts selbst installieren.</string>
+    <string name="update_no_package_note">Die Version wurde veröffentlicht, enthält aber kein Paket, das ohne Raten installiert werden könnte. Die Versionsseite enthält die Dateien.</string>
+
+    <!-- Info-Dialog -->
+    <string name="update_about_title">Über Calc Suite</string>
+    <string name="update_installed_version">Installierte Version: %1$s</string>
+    <string name="update_latest_release">Neueste Version: %1$s · veröffentlicht am %2$s</string>
+    <string name="update_latest_release_no_date">Neueste Version: %1$s</string>
+    <string name="update_latest_release_unreadable">Die neueste Version konnte nicht gelesen werden.</string>
+    <string name="update_cached_notes_note">Dies sind die Anmerkungen der letzten Version, die auf diesem Gerät gelesen wurde.</string>
+    <string name="update_up_to_date">Sie haben die neueste Version.</string>
+    <string name="update_available">Version %1$s steht zum Download bereit.</string>
+    <string name="update_available_unknown">Eine neuere Version steht zum Download bereit.</string>
+    <string name="update_downloading">Update wird heruntergeladen…</string>
+    <string name="update_ready_to_install">Das Update ist bereit zur Installation.</string>
+    <string name="update_no_package_about">Die neueste Version enthält kein Paket, das von hier installiert werden kann.</string>
+    <string name="update_whats_new">Neuigkeiten</string>
+    <string name="update_no_notes">Zu dieser Version gibt es keine Anmerkungen.</string>
+    <string name="update_release_page">Versionsseite</string>
+    <string name="update_download">Herunterladen</string>
+    <string name="update_download_install_now">Jetzt herunterladen &amp; installieren</string>
+    <string name="update_cancel">Abbrechen</string>
+    <string name="update_install">Installieren</string>
+    <string name="update_never_show_again">Nicht mehr anzeigen</string>
+    <string name="update_close">Schließen</string>
+
+    <!-- Status in einer Zeile -->
+    <string name="update_status_idle">Prüfen Sie, ob auf GitHub eine neuere Version veröffentlicht wurde.</string>
+    <string name="update_status_checking">Nach einer neueren Version suchen…</string>
+    <string name="update_status_up_to_date">Sie haben die neueste Version (%1$s).</string>
+    <string name="update_status_available">Version %1$s ist verfügbar.</string>
+    <string name="update_status_available_unknown">Eine neuere Version ist verfügbar.</string>
+    <string name="update_status_no_package">Version %1$s ist veröffentlicht, enthält aber kein Paket, das von hier installiert werden kann.</string>
+    <string name="update_status_no_package_unknown">Eine neuere Version ist veröffentlicht, enthält aber kein Paket, das von hier installiert werden kann.</string>
+
+    <!-- Fehler des Updaters -->
+    <string name="update_installer_unavailable">Der Installer konnte auf diesem Telefon nicht geöffnet werden.</string>
+    <string name="update_settings_unavailable">Die Einstellungen des Telefons konnten nicht geöffnet werden.</string>
+    <string name="update_version_unreadable">Die Version der installierten App konnte nicht gelesen werden.</string>
+    <string name="update_download_failed">Der Download ist fehlgeschlagen.</string>
+    <string name="update_wrong_package">Die heruntergeladene Datei ist für eine andere App, daher wurde sie nicht geöffnet.</string>
+    <string name="update_not_newer">Die heruntergeladene Datei ist nicht neuer als die installierte App, daher wurde sie nicht geöffnet.</string>
+    <string name="update_wrong_signature">Die heruntergeladene Datei ist mit einem anderen Zertifikat signiert, daher würde Android sie ablehnen. Sie wurde nicht geöffnet.</string>
+
+    <!-- Ausnahmemeldungen der Updater-Schicht, die an der UI-Grenze durch localizedUpdateMessage zugeordnet werden. Der englische Text entspricht genau der kanonischen Meldung in UpdateService/GitHubReleaseClient/ApkDownloader/ApkInstaller. -->
+    <string name="update_error_release_address">Die Veröffentlichung kam von einer unerwarteten Adresse.</string>
+    <string name="update_error_no_release">Es ist noch keine Version veröffentlicht.</string>
+    <string name="update_error_rate_limited">GitHub bittet derzeit um weniger Anfragen. Versuchen Sie es in Kürze erneut.</string>
+    <string name="update_error_github_status">GitHub konnte nicht erreicht werden (Antwort: %1$s).</string>
+    <string name="update_error_release_unreadable">Die Informationen über die neueste Veröffentlichung konnten nicht gelesen werden.</string>
+    <string name="update_error_no_connection">Es besteht keine Verbindung zum Internet.</string>
+    <string name="update_error_github_timeout">GitHub hat nicht rechtzeitig geantwortet.</string>
+    <string name="update_error_newest_unreadable">Die neueste Veröffentlichung konnte nicht gelesen werden.</string>
+    <string name="update_error_release_too_large">Die Informationen über die neueste Veröffentlichung sind zu groß.</string>
+    <string name="update_error_release_version_unreadable">Die Version der neuesten Veröffentlichung konnte nicht gelesen werden. Öffnen Sie die Seite der Veröffentlichung, um sie zu sehen.</string>
+    <string name="update_error_download_host">Der Download stammt nicht von GitHub.</string>
+    <string name="update_error_download_redirect">Der Download wurde auf eine andere Adresse als GitHub umgeleitet.</string>
+    <string name="update_error_download_status">Der Download konnte nicht gestartet werden (der Server antwortete mit %1$s).</string>
+    <string name="update_error_download_too_large">Der Download ist zu groß, um auf diesem Telefon gespeichert zu werden.</string>
+    <string name="update_error_download_cancelled">Der Download wurde abgebrochen.</string>
+    <string name="update_error_download_empty">Beim Download wurde eine leere Datei erzeugt.</string>
+    <string name="update_error_download_cut_short">Der Download wurde vorzeitig beendet. Versuchen Sie es erneut.</string>
+    <string name="update_error_digest_unreadable">Die Prüfsumme der Veröffentlichung konnte nicht gelesen werden.</string>
+    <string name="update_error_digest_unsupported">Die Prüfsumme der Veröffentlichung verwendet einen nicht unterstützten Algorithmus.</string>
+    <string name="update_error_download_unverifiable">Der Download konnte nicht überprüft werden.</string>
+    <string name="update_error_digest_mismatch">Der Download entspricht nicht der Prüfsumme der Veröffentlichung. Er wurde nicht gespeichert.</string>
+    <string name="update_error_replace_failed">Der alte Download konnte nicht ersetzt werden.</string>
+    <string name="update_error_save_failed">Der Download konnte nicht gespeichert werden.</string>
+    <string name="update_error_download_failed_retry">Der Download ist fehlgeschlagen. Versuchen Sie es erneut.</string>
+    <string name="update_error_download_timeout">Der Download hat das Zeitlimit überschritten.</string>
+    <string name="update_error_package_unreadable">Das heruntergeladene Paket konnte nicht gelesen werden.</string>
+    <string name="update_error_signature_unreadable">Die Signatur des heruntergeladenen Pakets konnte nicht gelesen werden.</string>
+</resources>

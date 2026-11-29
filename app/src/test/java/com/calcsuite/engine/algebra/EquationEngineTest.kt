@@ -3,6 +3,7 @@ package com.calcsuite.engine.algebra
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
@@ -222,6 +223,19 @@ class EquationEngineTest {
         val result = EquationEngine.parseExpression("x^4294967296")
         assertEquals(ErrorKind.Syntax, kind(result))
         assertTrue(message(result).contains("exponents"))
+    }
+
+    @Test
+    fun quadraticFormulaDoesNotCancelTheSmallRoot() {
+        // x² − 10²⁰x + 1 has roots 10²⁰ and 10⁻²⁰. Subtracting
+        // sqrt(Δ) from 10²⁰ at 34-digit precision used to erase the latter.
+        val solved = okValue(
+            EquationEngine.solveQuadratic(bd("1"), bd("-1e20"), bd("1")),
+        )
+        assertEquals(2, solved.realRoots.size)
+        assertExact("1e-20", solved.realRoots[0])
+        assertExact("1e20", solved.realRoots[1])
+        assertFalse("the exact discriminant 10^40 − 4 is not a square", solved.rootsExact)
     }
 
     @Test

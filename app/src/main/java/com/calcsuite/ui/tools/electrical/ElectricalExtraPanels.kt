@@ -14,7 +14,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.electrical.CalculatorResult
@@ -26,6 +28,7 @@ import com.calcsuite.ui.components.Option
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SelectField
 import com.calcsuite.ui.components.SegmentedChoice
+import com.calcsuite.ui.i18n.localizedToken
 
 /**
  * The same value written in another prefix.
@@ -47,32 +50,47 @@ fun UnitConversionPanel() {
         }
     }
 
-    SectionCard(title = "Write a value in another prefix") {
+    SectionCard(title = stringResource(R.string.tools_electrical_convert_title)) {
         NumberField(
-            label = "The value",
+            label = stringResource(R.string.tools_electrical_convert_value_label),
             value = value,
             onValueChange = { value = it },
         )
         SelectField(
-            label = "The quantity",
+            label = stringResource(R.string.tools_electrical_convert_quantity_label),
             options = ElectricalUnits.Unit.entries.map {
-                Option(it.name, it.symbol, group = "Electrical", symbol = it.base)
+                Option(
+                    it.name,
+                    it.symbol,
+                    group = stringResource(R.string.tools_electrical_group_electrical),
+                    symbol = it.base,
+                )
             },
             selected = unit,
             onSelect = { unit = it },
         )
         SelectField(
-            label = "The prefix it is written in",
+            label = stringResource(R.string.tools_electrical_convert_from_prefix_label),
             options = ElectricalUnits.prefixes.map {
-                Option(it.id, it.label, group = "Prefixes", symbol = it.symbol)
+                Option(
+                    it.id,
+                    it.label,
+                    group = stringResource(R.string.tools_electrical_group_prefixes),
+                    symbol = it.symbol,
+                )
             },
             selected = fromPrefix,
             onSelect = { fromPrefix = it },
         )
         SelectField(
-            label = "The prefix to write it in",
+            label = stringResource(R.string.tools_electrical_convert_to_prefix_label),
             options = ElectricalUnits.prefixes.map {
-                Option(it.id, it.label, group = "Prefixes", symbol = it.symbol)
+                Option(
+                    it.id,
+                    it.label,
+                    group = stringResource(R.string.tools_electrical_group_prefixes),
+                    symbol = it.symbol,
+                )
             },
             selected = toPrefix,
             onSelect = { toPrefix = it },
@@ -80,8 +98,8 @@ fun UnitConversionPanel() {
     }
 
     when (result) {
-        null -> InfoNote("Enter a value to see it in the other prefix.")
-        is CalcResult.Err -> InfoNote(result.error.message)
+        null -> InfoNote(stringResource(R.string.tools_electrical_convert_enter_value))
+        is CalcResult.Err -> InfoNote(localizedElectricalError(result.error))
         is CalcResult.Ok -> CalculatorResultCard(result.value)
     }
 }
@@ -114,35 +132,55 @@ fun ColourCodePanel() {
         if (bands.size < 4) null else ElectricalExtras.fromBands(bands)
     }
 
-    SectionCard(title = "Read a resistor from its colours") {
+    SectionCard(title = stringResource(R.string.tools_electrical_colour_read_title)) {
         SelectField(
-            label = "The first band",
+            label = stringResource(R.string.tools_electrical_colour_first_band),
             options = ElectricalExtras.digitBands.map {
-                Option(it.colour, it.colour, group = "Digits", symbol = it.digit?.toString())
+                Option(
+                    it.colour,
+                    localizedToken(it.colour),
+                    group = stringResource(R.string.tools_electrical_group_digits),
+                    symbol = it.digit?.toString(),
+                )
             },
             selected = first,
             onSelect = { first = it },
         )
         SelectField(
-            label = "The second band",
+            label = stringResource(R.string.tools_electrical_colour_second_band),
             options = ElectricalExtras.digitBands.map {
-                Option(it.colour, it.colour, group = "Digits", symbol = it.digit?.toString())
+                Option(
+                    it.colour,
+                    localizedToken(it.colour),
+                    group = stringResource(R.string.tools_electrical_group_digits),
+                    symbol = it.digit?.toString(),
+                )
             },
             selected = second,
             onSelect = { second = it },
         )
         SelectField(
-            label = "The multiplier band",
+            label = stringResource(R.string.tools_electrical_colour_multiplier_band),
             options = ElectricalExtras.multiplierBands.map {
-                Option(it.colour, it.colour, group = "Multipliers", symbol = "10^${it.multiplier}")
+                Option(
+                    it.colour,
+                    localizedToken(it.colour),
+                    group = stringResource(R.string.tools_electrical_group_multipliers),
+                    symbol = "10^${it.multiplier}",
+                )
             },
             selected = multiplier,
             onSelect = { multiplier = it },
         )
         SelectField(
-            label = "The tolerance band",
+            label = stringResource(R.string.tools_electrical_colour_tolerance_band),
             options = ElectricalExtras.toleranceBands.map {
-                Option(it.colour, it.colour, group = "Tolerance", symbol = "± ${it.tolerance?.stripTrailingZeros()?.toPlainString()} %")
+                Option(
+                    it.colour,
+                    localizedToken(it.colour),
+                    group = stringResource(R.string.tools_electrical_group_tolerance),
+                    symbol = "± ${it.tolerance?.stripTrailingZeros()?.toPlainString()} %",
+                )
             },
             selected = tolerance,
             onSelect = { tolerance = it },
@@ -150,8 +188,8 @@ fun ColourCodePanel() {
     }
 
     when (result) {
-        null -> InfoNote("Choose the bands in the order they are printed.")
-        is CalcResult.Err -> InfoNote(result.error.message)
+        null -> InfoNote(stringResource(R.string.tools_electrical_colour_choose_bands))
+        is CalcResult.Err -> InfoNote(localizedElectricalError(result.error))
         is CalcResult.Ok -> CalculatorResultCard(result.value)
     }
 
@@ -160,16 +198,16 @@ fun ColourCodePanel() {
     val toBands = remember(value) {
         Num.parseOrNull(value)?.let { ElectricalExtras.toBands(it) }
     }
-    SectionCard(title = "Write a resistor in colours") {
+    SectionCard(title = stringResource(R.string.tools_electrical_colour_write_title)) {
         NumberField(
-            label = "The resistance (Ω)",
+            label = stringResource(R.string.tools_electrical_resistance_label),
             value = value,
             onValueChange = { value = it },
         )
     }
     when (toBands) {
-        null -> InfoNote("Enter a resistance to see the bands.")
-        is CalcResult.Err -> InfoNote(toBands.error.message)
+        null -> InfoNote(stringResource(R.string.tools_electrical_colour_enter_resistance))
+        is CalcResult.Err -> InfoNote(localizedElectricalError(toBands.error))
         is CalcResult.Ok -> CalculatorResultCard(toBands.value)
     }
 }
@@ -198,32 +236,35 @@ fun CapacitorPanel() {
         }
     }
 
-    SectionCard(title = "A capacitor") {
+    SectionCard(title = stringResource(R.string.tools_electrical_capacitor_title)) {
         NumberField(
-            label = "The capacitance",
+            label = stringResource(R.string.tools_electrical_capacitance_label),
             value = capacitance,
             onValueChange = { capacitance = it },
         )
         SegmentedChoice(
-            label = "SI prefix",
+            label = stringResource(R.string.tools_electrical_si_prefix),
             options = ElectricalUnits.prefixes.map { it.id to it.shortLabel },
             selected = prefix,
             onSelect = { prefix = it },
         )
         NumberField(
-            label = "The voltage across it (V)",
+            label = stringResource(R.string.tools_electrical_capacitor_voltage_label),
             value = voltage,
             onValueChange = { voltage = it },
         )
         SegmentedChoice(
-            label = "Charging through a resistance",
-            options = listOf(true to "Yes", false to "No"),
+            label = stringResource(R.string.tools_electrical_capacitor_charging_label),
+            options = listOf(
+                true to stringResource(R.string.tools_electrical_yes),
+                false to stringResource(R.string.tools_electrical_no),
+            ),
             selected = useResistance,
             onSelect = { useResistance = it },
         )
         if (useResistance) {
             NumberField(
-                label = "The resistance in series (Ω)",
+                label = stringResource(R.string.tools_electrical_capacitor_series_resistance),
                 value = resistance,
                 onValueChange = { resistance = it },
             )
@@ -231,8 +272,8 @@ fun CapacitorPanel() {
     }
 
     when (result) {
-        null -> InfoNote("Fill in the values to see the working.")
-        is CalcResult.Err -> InfoNote(result.error.message)
+        null -> InfoNote(stringResource(R.string.tools_electrical_fill_values))
+        is CalcResult.Err -> InfoNote(localizedElectricalError(result.error))
         is CalcResult.Ok -> CalculatorResultCard(result.value)
     }
 }
@@ -260,27 +301,27 @@ fun TimeConstantPanel() {
         }
     }
 
-    SectionCard(title = "How long the circuit takes to settle") {
+    SectionCard(title = stringResource(R.string.tools_electrical_timeconstant_title)) {
         SegmentedChoice(
-            label = "The kind of circuit",
+            label = stringResource(R.string.tools_electrical_timeconstant_kind_label),
             options = listOf("capacitor" to "RC", "inductor" to "RL"),
             selected = kind,
             onSelect = { kind = it },
         )
         NumberField(
-            label = "The resistance (Ω)",
+            label = stringResource(R.string.tools_electrical_resistance_label),
             value = resistance,
             onValueChange = { resistance = it },
         )
         if (kind == "capacitor") {
             NumberField(
-                label = "The capacitance (F)",
+                label = stringResource(R.string.tools_electrical_capacitance_f_label),
                 value = capacitance,
                 onValueChange = { capacitance = it },
             )
         } else {
             NumberField(
-                label = "The inductance (H)",
+                label = stringResource(R.string.tools_electrical_inductance_label),
                 value = inductance,
                 onValueChange = { inductance = it },
             )
@@ -288,8 +329,8 @@ fun TimeConstantPanel() {
     }
 
     when (result) {
-        null -> InfoNote("Fill in the values to see the working.")
-        is CalcResult.Err -> InfoNote(result.error.message)
+        null -> InfoNote(stringResource(R.string.tools_electrical_fill_values))
+        is CalcResult.Err -> InfoNote(localizedElectricalError(result.error))
         is CalcResult.Ok -> CalculatorResultCard(result.value)
     }
 }
@@ -327,44 +368,50 @@ fun AcPanel() {
         }
     }
 
-    SectionCard(title = "An alternating circuit") {
+    SectionCard(title = stringResource(R.string.tools_electrical_ac_title)) {
         NumberField(
-            label = "The frequency (Hz)",
+            label = stringResource(R.string.tools_electrical_ac_frequency_label),
             value = frequency,
             onValueChange = { frequency = it },
         )
         NumberField(
-            label = "The RMS voltage (V)",
+            label = stringResource(R.string.tools_electrical_ac_voltage_label),
             value = voltage,
             onValueChange = { voltage = it },
         )
         NumberField(
-            label = "The resistance (Ω)",
+            label = stringResource(R.string.tools_electrical_resistance_label),
             value = resistance,
             onValueChange = { resistance = it },
         )
         SegmentedChoice(
-            label = "With an inductor",
-            options = listOf(true to "Yes", false to "No"),
+            label = stringResource(R.string.tools_electrical_ac_with_inductor),
+            options = listOf(
+                true to stringResource(R.string.tools_electrical_yes),
+                false to stringResource(R.string.tools_electrical_no),
+            ),
             selected = useInductance,
             onSelect = { useInductance = it },
         )
         if (useInductance) {
             NumberField(
-                label = "The inductance (H)",
+                label = stringResource(R.string.tools_electrical_inductance_label),
                 value = inductance,
                 onValueChange = { inductance = it },
             )
         }
         SegmentedChoice(
-            label = "With a capacitor",
-            options = listOf(true to "Yes", false to "No"),
+            label = stringResource(R.string.tools_electrical_ac_with_capacitor),
+            options = listOf(
+                true to stringResource(R.string.tools_electrical_yes),
+                false to stringResource(R.string.tools_electrical_no),
+            ),
             selected = useCapacitance,
             onSelect = { useCapacitance = it },
         )
         if (useCapacitance) {
             NumberField(
-                label = "The capacitance (F)",
+                label = stringResource(R.string.tools_electrical_capacitance_f_label),
                 value = capacitance,
                 onValueChange = { capacitance = it },
             )
@@ -372,8 +419,8 @@ fun AcPanel() {
     }
 
     when (result) {
-        null -> InfoNote("Fill in the values to see the working.")
-        is CalcResult.Err -> InfoNote(result.error.message)
+        null -> InfoNote(stringResource(R.string.tools_electrical_fill_values))
+        is CalcResult.Err -> InfoNote(localizedElectricalError(result.error))
         is CalcResult.Ok -> CalculatorResultCard(result.value)
     }
 }

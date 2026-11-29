@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_intro">If Calc Suite helps you, the easiest way to support it is to subscribe to the two channels. It costs nothing and helps keep the project going.</string>
+
+    <!-- Star on GitHub card -->
+    <string name="support_github_title">Star on GitHub</string>
+    <string name="support_github_body">If you like Calc Suite, star the project on GitHub. It helps more people find it and keeps me motivated.</string>
+    <string name="support_github_button">Star the repository on GitHub</string>
+    <!-- Content description for the whole tappable card. -->
+    <string name="support_github_card_cd">Open the Calc Suite repository on GitHub to star the project</string>
+</resources>

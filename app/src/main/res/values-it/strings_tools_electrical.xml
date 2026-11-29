@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Testi italiani (it) per le calcolatrici elettriche.
+    Simboli delle unità, costanti, identificativi e valori numerici restano
+    invariati: l'inglese fa da fallback per i token non traducibili.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Condiviso tra le calcolatrici elettriche -->
+    <string name="tools_electrical_fill_values">Inserisci i valori per vedere lo svolgimento.</string>
+    <string name="tools_electrical_si_prefix">Prefisso SI</string>
+    <string name="tools_electrical_enter_valid_number">Inserisci un numero valido</string>
+    <string name="tools_electrical_take_away_cd">Rimuovi %1$s</string>
+    <string name="tools_electrical_resistor_label">%1$s (Ω)</string>
+    <string name="tools_electrical_resistance_label">La resistenza (Ω)</string>
+    <string name="tools_electrical_yes">Sì</string>
+    <string name="tools_electrical_no">No</string>
+    <string name="tools_electrical_capacitor_title">Un condensatore</string>
+    <string name="tools_electrical_convert_title">Scrivi un valore con un altro prefisso</string>
+    <string name="tools_electrical_circuit">Il circuito</string>
+    <string name="tools_electrical_clear">Cancella</string>
+    <string name="tools_electrical_series_title">Resistori in serie</string>
+    <string name="tools_electrical_parallel_title">Resistori in parallelo</string>
+    <string name="tools_electrical_ac_title">Un circuito a corrente alternata</string>
+    <string name="tools_electrical_inductance_label">L\'induttanza (H)</string>
+    <string name="tools_electrical_capacitance_f_label">La capacità (F)</string>
+    <string name="tools_electrical_add_resistor">Aggiungi resistore</string>
+
+    <!-- Schermata di creazione del circuito -->
+    <string name="tools_electrical_tab_builder">Crea circuito</string>
+    <string name="tools_electrical_tab_calculators">Calcolatori</string>
+    <string name="tools_electrical_what_to_do_label">Cosa fare</string>
+    <string name="tools_electrical_undo_cd">Annulla</string>
+    <string name="tools_electrical_redo_cd">Ripeti</string>
+    <string name="tools_electrical_examples">Esempi</string>
+    <string name="tools_electrical_canvas_empty">Il circuito è vuoto. Scegli Modifica circuito per aggiungere componenti.</string>
+    <string name="tools_electrical_circuit_incomplete">Il circuito non è ancora completo.</string>
+    <string name="tools_electrical_circuit_invalid">Il circuito non può essere calcolato così com\'è.</string>
+    <string name="tools_electrical_circuit_caption">Calcolato con le equazioni del circuito</string>
+    <string name="tools_electrical_calculate_circuit">Calcola il circuito</string>
+    <string name="tools_electrical_stale_notice">Il circuito è stato modificato dopo l\'ultimo calcolo. Calcolalo di nuovo per vedere i nuovi valori.</string>
+    <string name="tools_electrical_parts_title">Componenti</string>
+    <string name="tools_electrical_palette_instructions">Scegli un componente, poi tocca l\'area di disegno per posizionarlo. Tocca un terminale per iniziare un filo, poi tocca il terminale di arrivo.</string>
+    <string name="tools_electrical_every_part_title">Tutti i componenti</string>
+    <string name="tools_electrical_hide_values">Nascondi i valori</string>
+    <string name="tools_electrical_show_values">Mostra i valori</string>
+    <string name="tools_electrical_press_calculate">Premi Calcola il circuito per vedere il risultato.</string>
+    <string name="tools_electrical_examples_title">Circuiti di esempio</string>
+    <string name="tools_electrical_close">Chiudi</string>
+    <string name="tools_electrical_clear_dialog_title">Cancellare il circuito?</string>
+    <string name="tools_electrical_clear_dialog_text">Tutti i componenti nell\'area di disegno verranno rimossi. Puoi annullare l\'operazione.</string>
+    <string name="tools_electrical_keep_it">Mantieni</string>
+
+    <!-- Selettore delle calcolatrici -->
+    <string name="tools_electrical_calculation_label">Il calcolo</string>
+    <string name="tools_electrical_calc_ohms">Legge di Ohm e potenza</string>
+    <string name="tools_electrical_calc_mixed">Una parte in serie e una in parallelo</string>
+    <string name="tools_electrical_voltage_divider_option">Partitore di tensione</string>
+    <string name="tools_electrical_current_divider_option">Partitore di corrente</string>
+    <string name="tools_electrical_colour_option">Codice colore dei resistori</string>
+    <string name="tools_electrical_calc_timeconstant_option">Quanto tempo impiega un circuito a stabilizzarsi</string>
+    <string name="tools_electrical_group_basics">Nozioni di base</string>
+    <string name="tools_electrical_group_around">Dati del circuito</string>
+
+    <!-- Pannello della legge di Ohm -->
+    <string name="tools_electrical_ohms_error_same">Scegli due grandezze diverse</string>
+    <string name="tools_electrical_ohms_error_first">Il primo valore non è un numero valido</string>
+    <string name="tools_electrical_ohms_error_second">Il secondo valore non è un numero valido</string>
+    <string name="tools_electrical_ohms_known_title">Grandezze note (esattamente due)</string>
+    <string name="tools_electrical_ohms_first_known">Prima grandezza nota</string>
+    <string name="tools_electrical_ohms_second_known">Seconda grandezza nota</string>
+    <string name="tools_electrical_ohms_derived_label">Valori derivati</string>
+    <string name="tools_electrical_ohms_record_label">Legge di Ohm: %1$s %2$s %3$s, %4$s %5$s %6$s</string>
+    <string name="tools_electrical_ohms_row_voltage">Tensione V</string>
+    <string name="tools_electrical_ohms_row_current">Corrente I</string>
+    <string name="tools_electrical_ohms_row_resistance">Resistenza R</string>
+    <string name="tools_electrical_ohms_row_power">Potenza P</string>
+    <string name="tools_electrical_ohms_assumptions_title">Ipotesi</string>
+    <string name="tools_electrical_ohms_var_voltage">tensione in volt</string>
+    <string name="tools_electrical_ohms_var_current">corrente in ampere</string>
+    <string name="tools_electrical_ohms_var_resistance">resistenza in ohm</string>
+    <string name="tools_electrical_ohms_var_power">potenza in watt</string>
+    <string name="tools_electrical_ohms_enter_two">Inserisci due grandezze note (per esempio 12 V e 6 Ω) per vedere la soluzione.</string>
+    <string name="tools_electrical_ohms_value_label">Valore (%1$s)</string>
+    <!-- Etichette del selettore delle quattro grandezze; simboli e formule restano notazione. -->
+    <string name="tools_electrical_ohms_quantity_voltage">Tensione</string>
+    <string name="tools_electrical_ohms_quantity_current">Corrente</string>
+    <string name="tools_electrical_ohms_quantity_resistance">Resistenza</string>
+    <string name="tools_electrical_ohms_quantity_power">Potenza</string>
+
+    <!-- Pannelli dei partitori -->
+    <string name="tools_electrical_values_title">I valori</string>
+    <string name="tools_electrical_check_title">Controlla il risultato</string>
+    <string name="tools_electrical_voltage_divider_title">Un partitore di tensione</string>
+    <string name="tools_electrical_divider_input_voltage">La tensione in ingresso (V)</string>
+    <string name="tools_electrical_divider_top_resistor">Il resistore sopra l\'uscita (Ω)</string>
+    <string name="tools_electrical_divider_bottom_resistor">Il resistore sotto l\'uscita (Ω)</string>
+    <string name="tools_electrical_current_divider_title">Un partitore di corrente</string>
+    <string name="tools_electrical_current_divider_total">La corrente totale (A)</string>
+    <string name="tools_electrical_current_divider_first">La resistenza del primo ramo (Ω)</string>
+    <string name="tools_electrical_current_divider_second">La resistenza del secondo ramo (Ω)</string>
+
+    <!-- Pannelli delle reti di resistori -->
+    <string name="tools_electrical_source_voltage_label">La tensione della sorgente (V)</string>
+    <string name="tools_electrical_mixed_network_title">Una rete in serie e parallelo</string>
+    <string name="tools_electrical_mixed_network_note">Aggiungi i resistori e indica come sono collegati. Un gruppo può contenere altri gruppi.</string>
+    <string name="tools_electrical_add_series_group">Aggiungi gruppo in serie</string>
+    <string name="tools_electrical_add_parallel_group">Aggiungi gruppo in parallelo</string>
+    <string name="tools_electrical_group_in_series">in serie</string>
+    <string name="tools_electrical_group_series">Serie</string>
+    <string name="tools_electrical_group_in_parallel">in parallelo</string>
+    <string name="tools_electrical_group_parallel">Parallelo</string>
+    <string name="tools_electrical_group_header">%1$s: un gruppo %2$s</string>
+
+    <!-- Conversione di unità e codice colore -->
+    <string name="tools_electrical_convert_value_label">Il valore</string>
+    <string name="tools_electrical_convert_quantity_label">La grandezza</string>
+    <string name="tools_electrical_group_electrical">Elettrico</string>
+    <string name="tools_electrical_convert_from_prefix_label">Il prefisso con cui è scritto</string>
+    <string name="tools_electrical_convert_to_prefix_label">Il prefisso con cui scriverlo</string>
+    <string name="tools_electrical_group_prefixes">Prefissi</string>
+    <string name="tools_electrical_convert_enter_value">Inserisci un valore per vederlo con l\'altro prefisso.</string>
+    <string name="tools_electrical_colour_read_title">Leggi un resistore dai suoi colori</string>
+    <string name="tools_electrical_colour_first_band">La prima banda</string>
+    <string name="tools_electrical_colour_second_band">La seconda banda</string>
+    <string name="tools_electrical_colour_multiplier_band">La banda del moltiplicatore</string>
+    <string name="tools_electrical_colour_tolerance_band">La banda della tolleranza</string>
+    <string name="tools_electrical_group_digits">Cifre</string>
+    <string name="tools_electrical_group_multipliers">Moltiplicatori</string>
+    <string name="tools_electrical_group_tolerance">Tolleranza</string>
+    <string name="tools_electrical_colour_choose_bands">Scegli le bande nell\'ordine in cui sono stampate.</string>
+    <string name="tools_electrical_colour_write_title">Scrivi un resistore con i colori</string>
+    <string name="tools_electrical_colour_enter_resistance">Inserisci una resistenza per vedere le bande.</string>
+
+    <!-- Pannelli di condensatore, costante di tempo e CA -->
+    <string name="tools_electrical_capacitance_label">La capacità</string>
+    <string name="tools_electrical_capacitor_voltage_label">La tensione ai suoi capi (V)</string>
+    <string name="tools_electrical_capacitor_charging_label">Carica attraverso una resistenza</string>
+    <string name="tools_electrical_capacitor_series_resistance">La resistenza in serie (Ω)</string>
+    <string name="tools_electrical_timeconstant_title">Quanto tempo impiega il circuito a stabilizzarsi</string>
+    <string name="tools_electrical_timeconstant_kind_label">Il tipo di circuito</string>
+    <string name="tools_electrical_ac_frequency_label">La frequenza (Hz)</string>
+    <string name="tools_electrical_ac_voltage_label">La tensione RMS (V)</string>
+    <string name="tools_electrical_ac_with_inductor">Con un induttore</string>
+    <string name="tools_electrical_ac_with_capacitor">Con un condensatore</string>
+
+    <!-- Foglio di modifica del componente -->
+    <string name="tools_electrical_error_resistance_positive">Un resistore deve avere una resistenza maggiore di zero</string>
+    <string name="tools_electrical_name_label">Nome</string>
+    <string name="tools_electrical_switch_label">L\'interruttore</string>
+    <string name="tools_electrical_switch_closed">Chiuso</string>
+    <string name="tools_electrical_switch_open">Aperto</string>
+    <string name="tools_electrical_value_label">Valore (%1$s)</string>
+    <string name="tools_electrical_power_rating_label">Potenza nominale (W)</string>
+    <string name="tools_electrical_now_values">Ora: %1$s V, %2$s A, %3$s W</string>
+    <string name="tools_electrical_apply">Applica</string>
+    <string name="tools_electrical_turn">Ruota</string>
+    <string name="tools_electrical_delete">Elimina</string>
+    <string name="tools_electrical_cancel">Annulla</string>
+
+    <!-- Errore del motore e colori delle bande dei resistori -->
+    <string name="tools_electrical_error_third_band_multiplier">La terza banda è il moltiplicatore.</string>
+    <string name="tools_electrical_band_black">Nero</string>
+    <string name="tools_electrical_band_brown">Marrone</string>
+    <string name="tools_electrical_band_red">Rosso</string>
+    <string name="tools_electrical_band_orange">Arancione</string>
+    <string name="tools_electrical_band_yellow">Giallo</string>
+    <string name="tools_electrical_band_green">Verde</string>
+    <string name="tools_electrical_band_blue">Blu</string>
+    <string name="tools_electrical_band_violet">Viola</string>
+    <string name="tools_electrical_band_grey">Grigio</string>
+    <string name="tools_electrical_band_white">Bianco</string>
+    <string name="tools_electrical_band_silver">Argento</string>
+    <string name="tools_electrical_band_gold">Oro</string>
+    <string name="tools_electrical_token_branch">ramo</string>
+    <string name="tools_electrical_token_total">totale</string>
+
+    <!-- Nomi predefiniti dei componenti, passati come argomenti agli errori tradotti.
+         Un componente rinominato dall\'utente conserva il suo nome e non viene toccato. -->
+    <string name="tools_electrical_part_resistor">resistore</string>
+    <string name="tools_electrical_part_voltage_source">sorgente di tensione</string>
+    <string name="tools_electrical_part_current_source">sorgente di corrente</string>
+    <string name="tools_electrical_part_switch">interruttore</string>
+    <string name="tools_electrical_part_ground">massa</string>
+    <string name="tools_electrical_part_any">un componente</string>
+
+    <!-- Pagina, editor, palette e instradamento dei fili -->
+    <string name="tools_electrical_edit_circuit">Modifica circuito</string>
+    <string name="tools_electrical_circuit_preview_cd">Anteprima del circuito in sola lettura</string>
+    <string name="tools_electrical_static_dc_scope">Regime stazionario statico in corrente continua: nessuna simulazione di transitori o di forme d\'onda in corrente alternata; il calore e la luminosità non vengono simulati.</string>
+    <string name="tools_electrical_editor_title">Editor del circuito</string>
+    <string name="tools_electrical_fit_cd">Adatta il circuito</string>
+    <string name="tools_electrical_done">Fatto</string>
+    <string name="tools_electrical_component_info_cd">Informazioni su %1$s</string>
+    <string name="tools_electrical_action_info">Info</string>
+    <string name="tools_electrical_action_edit">Modifica</string>
+    <string name="tools_electrical_rotate_45">Ruota di +45°</string>
+    <string name="tools_electrical_circuit_canvas_cd">Area di modifica interattiva del circuito</string>
+    <string name="tools_electrical_wire_editor_title">Modifica filo %1$s</string>
+    <string name="tools_electrical_route_mode">Modalità di instradamento</string>
+    <string name="tools_electrical_route_automatic">Automatico</string>
+    <string name="tools_electrical_route_manual">Manuale</string>
+    <string name="tools_electrical_route_auto_help">L\'instradamento automatico evita i limiti dei componenti e mantiene esatti i punti di ancoraggio dei terminali.</string>
+    <string name="tools_electrical_route_manual_help">Le pieghe vengono agganciate alla griglia di 10 unità e rese ortogonali. I punti di ancoraggio dei terminali restano esatti.</string>
+    <string name="tools_electrical_waypoint_x">Piega %1$d X</string>
+    <string name="tools_electrical_waypoint_y">Piega %1$d Y</string>
+    <string name="tools_electrical_add_bend">Aggiungi piega</string>
+    <string name="tools_electrical_remove_bend">Rimuovi piega</string>
+    <string name="tools_electrical_manual_route_warning">Questo instradamento manuale attraversa un componente. Gli instradamenti automatici evitano i limiti dei componenti.</string>
+    <string name="tools_electrical_reroute">Instrada di nuovo</string>
+    <string name="tools_electrical_route_invalid">L\'instradamento manuale non è valido. Controlla le coordinate delle pieghe.</string>
+    <string name="tools_electrical_route_failed">Non è stato trovato un instradamento automatico sicuro.</string>
+    <string name="tools_electrical_wire_info_title">Filo %1$s</string>
+    <string name="tools_electrical_wire_endpoints">Estremi: %1$s → %2$s</string>
+    <string name="tools_electrical_wire_route_mode">Modalità di instradamento: %1$s</string>
+    <string name="tools_electrical_wire_point_count">Punti del percorso: %1$d</string>
+    <string name="tools_electrical_save_error_title">Circuito non salvato</string>
+    <string name="tools_electrical_save_size_error">Il circuito codificato è troppo grande per essere salvato. Rimane in memoria; rimuovi componenti o pieghe e riprova.</string>
+    <string name="tools_electrical_save_io_error">Non è stato possibile scrivere il circuito nella memoria di archiviazione. Rimane in memoria; riprova.</string>
+    <!-- Predefiniti dei circuiti salvati -->
+    <string name="tools_electrical_presets">Predefiniti</string>
+    <string name="tools_electrical_presets_cd">Circuiti salvati</string>
+    <string name="tools_electrical_preset_save_current">Salva il circuito attuale</string>
+    <string name="tools_electrical_preset_name_label">Nome del predefinito</string>
+    <string name="tools_electrical_preset_name_hint">Dai un nome a questo circuito</string>
+    <string name="tools_electrical_preset_save">Salva</string>
+    <string name="tools_electrical_preset_overwrite">Sovrascrivi</string>
+    <string name="tools_electrical_preset_empty">Non ci sono ancora circuiti salvati</string>
+    <string name="tools_electrical_preset_empty_body">Salva il circuito attuale per vederlo qui.</string>
+    <string name="tools_electrical_preset_empty_circuit">Circuito vuoto</string>
+    <string name="tools_electrical_preset_rename_cd">Rinomina %1$s</string>
+    <string name="tools_electrical_preset_delete_cd">Elimina %1$s</string>
+    <string name="tools_electrical_preset_rename_title">Rinomina predefinito</string>
+    <string name="tools_electrical_preset_rename">Rinomina</string>
+    <string name="tools_electrical_preset_delete_title">Eliminare il predefinito?</string>
+    <string name="tools_electrical_preset_delete_text">Eliminare %1$s? Non si può annullare.</string>
+    <string name="tools_electrical_preset_delete">Elimina</string>
+    <string name="tools_electrical_preset_replace_title">Sostituire il circuito attuale?</string>
+    <string name="tools_electrical_preset_replace_text">Aprire %1$s sostituisce il circuito in questa schermata. Puoi ripristinarlo con l\'Annulla dell\'editor finché non esci dallo strumento.</string>
+    <string name="tools_electrical_preset_replace_confirm">Sostituisci</string>
+    <string name="tools_electrical_preset_name_blank">Inserisci un nome</string>
+    <string name="tools_electrical_preset_name_too_long">Usa al massimo %1$d caratteri</string>
+    <string name="tools_electrical_preset_name_control">Un nome non può contenere interruzioni di riga</string>
+    <string name="tools_electrical_preset_name_duplicate">Esiste già un predefinito con questo nome</string>
+    <string name="tools_electrical_preset_size_error">Questo circuito è troppo grande per essere salvato come predefinito.</string>
+    <string name="tools_electrical_preset_count_error">L\'elenco dei predefiniti è pieno (%1$d). Eliminane uno prima di salvarne un altro.</string>
+    <string name="tools_electrical_preset_decode_error">Impossibile leggere questo predefinito. È stato lasciato al suo posto così puoi eliminarlo.</string>
+    <string name="tools_electrical_preset_corrupt_notice">Impossibile leggere i predefiniti salvati. Prima della sostituzione è stata conservata una copia leggibile; se salvi di nuovo si crea un elenco nuovo.</string>
+    <string name="tools_electrical_preset_io_error">Impossibile salvare i predefiniti nella memoria. Riprova.</string>
+    <string name="tools_electrical_preset_discard_backup">Scarta il backup</string>
+</resources>

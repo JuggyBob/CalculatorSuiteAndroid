@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Messages d\'erreur des autres moteurs (valeurs canoniques fr-FR).
+     Les clés et les arguments positionnels sont identiques à ceux du fichier
+     values/strings_errors_other.xml ; seules les valeurs sont traduites.
+-->
+<resources>
+    <string name="error_other_mileage_trip_distance_not_positive">La distance du trajet doit être supérieure à zéro</string>
+    <string name="error_other_mileage_fuel_used_not_positive">Le carburant utilisé doit être supérieur à zéro</string>
+    <string name="error_other_mileage_price_negative">Le prix ne doit pas être négatif</string>
+    <string name="error_other_mileage_odometer_negative">Les relevés du compteur kilométrique ne doivent pas être négatifs</string>
+    <string name="error_other_mileage_end_odometer_less_than_start">Le relevé final du compteur kilométrique ne doit pas être inférieur au relevé initial</string>
+
+    <string name="error_other_ohms_quantity_negative">%1$s ne peut pas être négatif</string>
+    <string name="error_other_ohms_provide_two_quantities">Indiquez exactement deux grandeurs parmi la tension, le courant, la résistance et la puissance</string>
+    <string name="error_other_ohms_values_not_combinable">Les valeurs fournies ne peuvent pas être combinées</string>
+    <string name="error_other_ohms_provided_value_mismatch">La valeur fournie pour %1$s (%2$s %3$s) ne correspond pas à celle déduite de %4$s et %5$s (%6$s %7$s)</string>
+    <string name="error_other_ohms_zero_voltage_zero_current_undetermined">Une tension nulle avec un courant nul laisse la résistance et la puissance indéterminées</string>
+    <string name="error_other_ohms_zero_current_nonzero_voltage_infinite_resistance">Un courant nul avec une tension non nulle implique une résistance infinie, ce qui est hors de ce modèle idéal</string>
+    <string name="error_other_ohms_zero_voltage_zero_resistance_undetermined">Une tension nulle avec une résistance nulle laisse le courant et la puissance indéterminés</string>
+    <string name="error_other_ohms_zero_resistance_nonzero_voltage_not_physical">Une résistance nulle avec une tension non nulle ne constitue pas une solution physique de circuit idéal</string>
+    <string name="error_other_ohms_zero_voltage_zero_power_undetermined">Une tension nulle avec une puissance nulle laisse le courant et la résistance indéterminés</string>
+    <string name="error_other_ohms_nonzero_power_zero_voltage_not_physical">Une puissance non nulle avec une tension nulle ne constitue pas une solution physique de circuit idéal</string>
+    <string name="error_other_ohms_zero_power_nonzero_voltage_infinite_resistance">Une puissance nulle avec une tension non nulle implique une résistance infinie, ce qui est hors de ce modèle idéal</string>
+    <string name="error_other_ohms_zero_current_zero_power_undetermined">Un courant nul avec une puissance nulle laisse la tension et la résistance indéterminées</string>
+    <string name="error_other_ohms_nonzero_power_zero_current_not_physical">Une puissance non nulle avec un courant nul ne constitue pas une solution physique de circuit idéal</string>
+    <string name="error_other_ohms_zero_power_zero_resistance_undetermined">Une puissance nulle avec une résistance nulle laisse la tension et le courant indéterminés</string>
+    <string name="error_other_ohms_nonzero_power_zero_resistance_not_physical">Une puissance non nulle avec une résistance nulle ne constitue pas une solution physique de circuit idéal</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">履歴</string>
+    <string name="history_back_cd">戻る</string>
+    <string name="history_clear_all_cd">履歴をすべて削除</string>
+
+    <string name="history_empty_title">計算はまだありません</string>
+    <string name="history_empty_body">計算した結果は、この端末にのみ保存されます。</string>
+
+    <plurals name="history_entry_count">
+        <item quantity="other">%1$d 件 · ローカルに保存</item>
+    </plurals>
+
+    <string name="history_copy_label">履歴の項目</string>
+    <string name="history_copy_entry_cd">項目をコピー</string>
+    <string name="history_delete_entry_cd">項目を削除</string>
+
+    <string name="history_clear_title">履歴をすべて削除しますか？</string>
+    <plurals name="history_clear_body">
+        <item quantity="other">この端末から保存済みの計算を %1$d 件完全に削除します。</item>
+    </plurals>
+    <string name="history_clear_confirm">すべてクリア</string>
+    <string name="history_cancel">キャンセル</string>
+
+    <!-- 履歴に保存する入力の説明（言語を切り替えても再解決されます） -->
+    <string name="history_input_ai_picture">写真から解いた問題</string>
+    <string name="history_input_random_integer">%1$d 個の整数 [%2$s, %3$s]%4$s</string>
+    <string name="history_input_random_decimal">%1$d 個の小数 [%2$s, %3$s]（小数点以下 %4$s 桁）</string>
+    <string name="history_input_random_suffix_unique">、重複なし</string>
+    <string name="history_input_random_suffix_even">、偶数</string>
+    <string name="history_input_random_suffix_odd">、奇数</string>
+</resources>

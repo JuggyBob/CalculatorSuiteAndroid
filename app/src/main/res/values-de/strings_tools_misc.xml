@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche Basistexte für Geometrie-, Gesundheits-, Datums- und weitere
+    Werkzeuge. Nur übersetzbare Einträge; Symbole, Einheitenzeichen,
+    Werkzeug-IDs und Engine-Texte bleiben unübersetzt.
+-->
+<resources>
+    <!-- Gemeinsame Beschriftungen und Meldungen -->
+    <string name="tools_misc_calculate">Berechnen</string>
+    <string name="tools_misc_reset">Zurücksetzen</string>
+    <string name="tools_misc_inputs">Eingaben</string>
+    <string name="tools_misc_unit">Einheit</string>
+    <string name="tools_misc_unit_word">Einheit</string>
+    <string name="tools_misc_length_unit">Längeneinheit</string>
+    <string name="tools_misc_area">Fläche</string>
+    <string name="tools_misc_volume">Volumen</string>
+    <string name="tools_misc_radius">Radius</string>
+    <string name="tools_misc_diameter">Durchmesser</string>
+    <string name="tools_misc_circumference">Umfang</string>
+    <string name="tools_misc_diagonals">Diagonalen</string>
+    <string name="tools_misc_side_length">Seitenlänge</string>
+    <string name="tools_misc_circumradius">Umkreisradius</string>
+    <string name="tools_misc_metric">Metrisch</string>
+    <string name="tools_misc_imperial">Imperial</string>
+    <string name="tools_misc_optional_suffix">%1$s (optional)</string>
+    <string name="tools_misc_summary_field">%1$s = %2$s</string>
+    <string name="tools_misc_summary_shape">%1$s: %2$s%3$s</string>
+    <string name="tools_misc_summary_unit_suffix"> (%1$s)</string>
+
+    <!-- Validierung und Fehlermeldungen -->
+    <string name="tools_misc_error_enter_valid_number">Geben Sie eine gültige Zahl ein</string>
+    <string name="tools_misc_error_enter_value_for">Geben Sie einen Wert für %1$s ein</string>
+    <string name="tools_misc_error_enter_valid_number_for">Geben Sie eine gültige Zahl für %1$s ein</string>
+    <string name="tools_misc_error_fix_highlighted">Korrigieren Sie zuerst die hervorgehobenen Felder</string>
+    <string name="tools_misc_error_whole_number">Geben Sie eine ganze Zahl ein</string>
+    <string name="tools_misc_error_must_be_positive">%1$s muss größer als null sein</string>
+    <string name="tools_misc_error_polygon_min_sides">Ein Polygon benötigt mindestens 3 Seiten</string>
+    <string name="tools_misc_error_polygon_max_sides">Zu viele Seiten für die Berechnung</string>
+    <string name="tools_misc_error_whole_number_for">%1$s muss eine ganze Zahl sein</string>
+    <string name="tools_misc_error_between">%1$s muss zwischen %2$d und %3$d liegen</string>
+    <string name="tools_misc_error_field_whole_number">%1$s: %2$s muss eine ganze Zahl sein</string>
+    <string name="tools_misc_error_height_feet">Geben Sie ganze Fuß im Bereich 0–20 ein</string>
+    <string name="tools_misc_error_amount_range">Der Betrag muss zwischen 0 und 1000000 liegen</string>
+
+    <!-- Eingabebeispiele und numerische Platzhalter: nicht übersetzen -->
+
+    <!-- Auswahl, Modi und Abschnitte für 2D-Formen -->
+    <string name="tools_misc_label_shape">Form</string>
+    <string name="tools_misc_shape_square">Quadrat</string>
+    <string name="tools_misc_shape_rectangle">Rechteck</string>
+    <string name="tools_misc_shape_triangle">Dreieck</string>
+    <string name="tools_misc_shape_equilateral_triangle">Gleichseitiges Dreieck</string>
+    <string name="tools_misc_shape_parallelogram">Parallelogramm</string>
+    <string name="tools_misc_shape_rhombus">Raute</string>
+    <string name="tools_misc_shape_trapezoid">Trapez</string>
+    <string name="tools_misc_shape_circle">Kreis</string>
+    <string name="tools_misc_shape_semicircle">Halbkreis</string>
+    <string name="tools_misc_shape_ellipse">Ellipse</string>
+    <string name="tools_misc_shape_regular_polygon">Regelmäßiges Polygon</string>
+    <string name="tools_misc_triangle_mode_three_sides">3 Seiten</string>
+    <string name="tools_misc_triangle_mode_base_height">Grundseite &amp; Höhe</string>
+    <string name="tools_misc_triangle_mode_two_sides_angle">2 Seiten + Winkel</string>
+    <string name="tools_misc_question_triangle_given">Wie ist das Dreieck gegeben?</string>
+    <string name="tools_misc_question_what_know">Was ist bekannt?</string>
+    <string name="tools_misc_question_rhombus_given">Wie ist die Raute gegeben?</string>
+    <string name="tools_misc_question_polygon_given">Wie ist das Polygon gegeben?</string>
+    <string name="tools_misc_rhombus_mode_side_angle">Seite + Winkel</string>
+    <string name="tools_misc_section_diagram">Diagramm — %1$s</string>
+    <string name="tools_misc_unavailable_title">Durch diese Eingaben nicht bestimmbar</string>
+    <string name="tools_misc_unavailable_intro">Für diese Größen sind mehr Angaben nötig, als die aktuellen Eingaben liefern:</string>
+    <string name="tools_misc_bullet_item">•  %1$s</string>
+    <string name="tools_misc_info_diagram_shapes">Das Diagramm folgt Ihren Eingaben; das Ergebnisfeld wird beim Tippen auf „Berechnen“ aktualisiert. Tippen Sie auf das Lesezeichen auf der Karte „Fläche“, um die Berechnung im Verlauf zu speichern.</string>
+    <string name="tools_misc_info_area_unit">Alle Längen verwenden dieselbe Einheit (%1$s); Flächen werden in %2$s² ausgegeben.</string>
+    <string name="tools_misc_record_area">Fläche = %1$s %2$s²</string>
+
+    <!-- Beschriftungen der Form- und Körper-Eingabefelder -->
+    <string name="tools_misc_field_side_s">Seite s</string>
+    <string name="tools_misc_field_width_w">Breite w</string>
+    <string name="tools_misc_field_height_h">Höhe h</string>
+    <string name="tools_misc_field_base_a">Grundseite a</string>
+    <string name="tools_misc_field_base_b">Grundseite b</string>
+    <string name="tools_misc_field_side_a">Seite a</string>
+    <string name="tools_misc_field_side_b">Seite b</string>
+    <string name="tools_misc_field_side_c">Seite c</string>
+    <string name="tools_misc_field_included_angle_c">Eingeschlossener Winkel C (°)</string>
+    <string name="tools_misc_field_slanted_side_a">Schräge Seite a</string>
+    <string name="tools_misc_field_diagonal_p">Diagonale p</string>
+    <string name="tools_misc_field_diagonal_q">Diagonale q</string>
+    <string name="tools_misc_field_angle_theta">Winkel θ (°)</string>
+    <string name="tools_misc_field_leg_1">Kathete 1</string>
+    <string name="tools_misc_field_leg_2">Kathete 2</string>
+    <string name="tools_misc_field_radius_r">Radius r</string>
+    <string name="tools_misc_field_diameter_d">Durchmesser d</string>
+    <string name="tools_misc_field_circumference_c">Umfang C</string>
+    <string name="tools_misc_field_semi_axis_a">Halbachse a</string>
+    <string name="tools_misc_field_semi_axis_b">Halbachse b</string>
+    <string name="tools_misc_field_number_of_sides">Anzahl der Seiten n</string>
+    <string name="tools_misc_field_circumradius_r">Umkreisradius R</string>
+    <string name="tools_misc_field_edge_a">Kante a</string>
+    <string name="tools_misc_field_edge_b">Kante b</string>
+    <string name="tools_misc_field_edge_c">Kante c</string>
+    <string name="tools_misc_field_base_edge_a">Grundkante a</string>
+    <string name="tools_misc_field_base_side_a">Grundseite a</string>
+    <string name="tools_misc_field_base_side_b">Grundseite b</string>
+    <string name="tools_misc_field_base_side_c">Grundseite c</string>
+
+    <!-- Auswahl, Modi und Abschnitte für 3D-Körper -->
+    <string name="tools_misc_solid">Körper</string>
+    <string name="tools_misc_body_cube">Würfel</string>
+    <string name="tools_misc_body_rectangular_prism">Quader</string>
+    <string name="tools_misc_body_sphere">Kugel</string>
+    <string name="tools_misc_body_hemisphere">Halbkugel</string>
+    <string name="tools_misc_body_cylinder">Zylinder</string>
+    <string name="tools_misc_body_cone">Kegel</string>
+    <string name="tools_misc_body_square_pyramid">Quadratische Pyramide</string>
+    <string name="tools_misc_body_triangular_prism">Dreiecksprisma</string>
+    <string name="tools_misc_body_triangular_pyramid">Dreieckspyramide</string>
+    <string name="tools_misc_pyramid_tetrahedron">Tetraeder</string>
+    <string name="tools_misc_pyramid_base_height">Grundfläche + Höhe</string>
+    <string name="tools_misc_question_which_pyramid">Welche Pyramide?</string>
+    <string name="tools_misc_info_volume_unit">Alle Längen verwenden dieselbe Einheit (%1$s); Volumina werden in %2$s³ und Oberflächen in %3$s² ausgegeben.</string>
+    <string name="tools_misc_record_volume">Volumen = %1$s %2$s³</string>
+    <string name="tools_misc_info_diagram_bodies">Das Diagramm folgt Ihren Eingaben; das Ergebnisfeld wird beim Tippen auf „Berechnen“ aktualisiert. Tippen Sie auf das Lesezeichen auf der Karte „Volumen“, um die Berechnung im Verlauf zu speichern.</string>
+
+    <!-- Legenden der Formelvariablen -->
+    <string name="tools_misc_var_side_length">Seitenlänge</string>
+    <string name="tools_misc_var_area">Fläche</string>
+    <string name="tools_misc_var_radius">Radius</string>
+    <string name="tools_misc_var_diameter">Durchmesser</string>
+    <string name="tools_misc_var_circumference">Umfang</string>
+    <string name="tools_misc_var_perimeter">Umfang</string>
+    <string name="tools_misc_var_diagonal">Diagonale</string>
+    <string name="tools_misc_var_diagonal_irrational">Diagonale (irrational)</string>
+    <string name="tools_misc_var_diagonals">Diagonalen</string>
+    <string name="tools_misc_var_interior_angle">Innenwinkel</string>
+    <string name="tools_misc_var_two_diagonals">die beiden Diagonalen</string>
+    <string name="tools_misc_var_width">Breite</string>
+    <string name="tools_misc_var_height">Höhe</string>
+    <string name="tools_misc_var_base">Grundseite</string>
+    <string name="tools_misc_var_perpendicular_height">senkrechte Höhe</string>
+    <string name="tools_misc_var_side_lengths">Seitenlängen</string>
+    <string name="tools_misc_var_semi_perimeter">halber Umfang</string>
+    <string name="tools_misc_var_two_known_sides">die beiden bekannten Seiten</string>
+    <string name="tools_misc_var_angle_between">Winkel zwischen a und b</string>
+    <string name="tools_misc_var_third_side">dritte Seite</string>
+    <string name="tools_misc_var_inradius">Inkreisradius</string>
+    <string name="tools_misc_var_circumradius">Umkreisradius</string>
+    <string name="tools_misc_var_slanted_side">schräge Seite</string>
+    <string name="tools_misc_var_parallel_sides">parallele Seiten</string>
+    <string name="tools_misc_var_height_between">Höhe zwischen ihnen</string>
+    <string name="tools_misc_var_legs">Katheten</string>
+    <string name="tools_misc_var_perimeter_arc_diameter">Umfang (Bogen + Durchmesser)</string>
+    <string name="tools_misc_var_semi_axis_horizontal">Halbachse (horizontal)</string>
+    <string name="tools_misc_var_semi_axis_vertical">Halbachse (vertikal)</string>
+    <string name="tools_misc_var_number_of_sides">Anzahl der Seiten</string>
+    <string name="tools_misc_var_apothem">Apothem</string>
+    <string name="tools_misc_var_edge">Kante</string>
+    <string name="tools_misc_var_volume">Volumen</string>
+    <string name="tools_misc_var_total_surface">gesamte Oberfläche</string>
+    <string name="tools_misc_var_lateral_surface">Mantelfläche</string>
+    <string name="tools_misc_var_edges">Kanten</string>
+    <string name="tools_misc_var_space_diagonal">Raumdiagonale</string>
+    <string name="tools_misc_var_surface">Oberfläche</string>
+    <string name="tools_misc_var_base_radius">Radius der Grundfläche</string>
+    <string name="tools_misc_var_slant_height">Mantelhöhe</string>
+    <string name="tools_misc_var_slant_height_face">Mantelhöhe (Höhe der Seitenfläche)</string>
+    <string name="tools_misc_var_base_edge">Grundkante</string>
+    <string name="tools_misc_var_prism_height">Höhe des Prismas</string>
+    <string name="tools_misc_var_base_sides">Seiten der Grundfläche</string>
+    <string name="tools_misc_var_litres_fuel">verbrauchte Liter Kraftstoff</string>
+    <string name="tools_misc_var_trip_distance_km">Fahrstrecke in Kilometern</string>
+    <string name="tools_misc_var_miles_per_gallon">Meilen pro Gallone (US oder imperial)</string>
+    <string name="tools_misc_var_body_mass_kg">Körpermasse in Kilogramm</string>
+    <string name="tools_misc_var_height_metres">Höhe in Metern</string>
+    <string name="tools_misc_var_body_mass_pounds">Körpermasse in Pfund</string>
+    <string name="tools_misc_var_height_inches">Höhe in Zoll</string>
+    <string name="tools_misc_var_abdomen_men">Bauchumfang (Männer)</string>
+    <string name="tools_misc_var_waist_women">Taillenumfang (Frauen)</string>
+    <string name="tools_misc_var_hip_women">Hüftumfang (Frauen)</string>
+    <string name="tools_misc_var_neck_circumference">Halsumfang</string>
+    <string name="tools_misc_var_body_height">Körpergröße</string>
+    <string name="tools_misc_var_activity_intensity">Aktivitätsintensität aus der Kompendium-Tabelle</string>
+    <string name="tools_misc_var_duration_activity">Dauer der Aktivität</string>
+
+    <!-- Verbrauchswerkzeug -->
+    <string name="tools_misc_distance_input_odometer">Kilometerzähler</string>
+    <string name="tools_misc_distance_input_trip">Fahrstrecke</string>
+    <string name="tools_misc_label_distance_input">Streckeneingabe</string>
+    <string name="tools_misc_label_distance_unit">Entfernungseinheit</string>
+    <string name="tools_misc_kilometres">Kilometer</string>
+    <string name="tools_misc_miles">Meilen</string>
+    <!-- Beschriftungen der Kraftstoffeinheit; die Symbole (L, gal (US), gal (UK)) bleiben Schreibweise. -->
+    <string name="tools_misc_fuel_unit_litres">Liter</string>
+    <string name="tools_misc_fuel_unit_us_gallons">US-Gallonen</string>
+    <string name="tools_misc_fuel_unit_imperial_gallons">Imperiale Gallonen</string>
+    <string name="tools_misc_start_odometer">Kilometerzähler (Start)</string>
+    <string name="tools_misc_end_odometer">Kilometerzähler (Ende)</string>
+    <string name="tools_misc_fuel_used">Verbrauchter Kraftstoff</string>
+    <string name="tools_misc_fuel_unit">Kraftstoffeinheit</string>
+    <string name="tools_misc_price_per_unit">Preis pro %1$s (optional)</string>
+    <string name="tools_misc_unit_per">pro %1$s</string>
+    <string name="tools_misc_fuel_economy">Kraftstoffeffizienz</string>
+    <string name="tools_misc_fuel_consumption">Kraftstoffverbrauch</string>
+    <string name="tools_misc_total_cost">Gesamtkosten</string>
+    <string name="tools_misc_cost_per_km">Kosten pro km</string>
+    <string name="tools_misc_cost_per_mile">Kosten pro Meile</string>
+    <string name="tools_misc_caption_fuel_economy">Volumen pro Strecke — niedriger ist effizienter</string>
+    <string name="tools_misc_info_mileage_empty">Geben Sie die Strecke, den verbrauchten Kraftstoff und optional einen Preis ein, um Effizienz und Kosten zu sehen.</string>
+    <string name="tools_misc_record_mileage_odometer">Kilometerstand: %1$s→%2$s %3$s, %4$s %5$s</string>
+    <string name="tools_misc_record_mileage_direct">Kilometerstand: %1$s %2$s, %3$s %4$s</string>
+    <string name="tools_misc_record_mileage_result">%1$s L/100 km, %2$s km/L%3$s</string>
+    <string name="tools_misc_record_cost_suffix">, Kosten %1$s</string>
+
+    <!-- BMI-Werkzeug -->
+    <string name="tools_misc_label_unit_system">Einheitensystem</string>
+    <string name="tools_misc_body_mass">Körpermasse</string>
+    <string name="tools_misc_height">Höhe</string>
+    <string name="tools_misc_height_feet">Körpergröße (Fuß)</string>
+    <string name="tools_misc_height_inches">Körpergröße (Zoll)</string>
+    <string name="tools_misc_age_band">Altersgruppe</string>
+    <string name="tools_misc_age_adult">Erwachsene (18+)</string>
+    <string name="tools_misc_age_under_18">Unter 18</string>
+    <string name="tools_misc_info_bmi_minor">Die WHO-Gewichtsklassifikation gilt für Erwachsene. Für unter 18-Jährige zeigt diese Seite nur den BMI-Wert: Die pädiatrische Auswertung verwendet alters- und geschlechtsspezifische Wachstumskurven, die dieses Werkzeug nicht umsetzt.</string>
+    <string name="tools_misc_body_mass_index">Body-Mass-Index</string>
+    <string name="tools_misc_caption_bmi_category">%1$s (%2$s) — WHO-Kategorie für Erwachsene</string>
+    <string name="tools_misc_record_bmi_metric">BMI: %1$s kg, %2$s cm%3$s</string>
+    <string name="tools_misc_record_bmi_imperial">BMI: %1$s lb, %2$s ft %3$s in%4$s</string>
+    <string name="tools_misc_record_minor_suffix">, unter 18</string>
+    <string name="tools_misc_record_bmi_value">BMI %1$s</string>
+    <string name="tools_misc_record_bmi_category_suffix"> — %1$s</string>
+    <string name="tools_misc_record_bmi_no_classification"> (keine Einordnung: unter 18)</string>
+    <string name="tools_misc_category_who">Kategorie (WHO, Erwachsene)</string>
+    <string name="tools_misc_not_applied_minor">Nicht angewendet (unter 18)</string>
+    <string name="tools_misc_healthy_weight_range">Gesunder Gewichtsbereich</string>
+    <string name="tools_misc_info_bmi_empty">Geben Sie Körpermasse und Höhe ein, um den BMI und den gesunden Gewichtsbereich zu sehen.</string>
+
+    <!-- Körperfett-Werkzeug -->
+    <string name="tools_misc_variant_male">Männliche Variante</string>
+    <string name="tools_misc_variant_female">Weibliche Variante</string>
+    <string name="tools_misc_label_formula_variant">Formelvariante (US-Navy-Methode)</string>
+    <string name="tools_misc_info_us_navy">Das US-Navy-Verfahren veröffentlicht eine Regressionsgleichung je Variante; die Messgrößen unterscheiden sich, weil die zugrunde liegenden Studien sie getrennt angepasst haben (die typische Fettverteilung unterscheidet sich zwischen Männern und Frauen). Wählen Sie die Variante, für die die Formel veröffentlicht wurde.</string>
+    <string name="tools_misc_neck_circumference">Halsumfang</string>
+    <string name="tools_misc_abdomen_circumference">Bauchumfang (auf Nabelhöhe)</string>
+    <string name="tools_misc_waist_circumference">Taillenumfang (schmalste Stelle)</string>
+    <string name="tools_misc_hip_circumference">Hüftumfang (breiteste Stelle)</string>
+    <string name="tools_misc_optional_mass_panel">Optional: Aufteilung in Mager- und Fettmasse</string>
+    <string name="tools_misc_body_mass_optional">Körpermasse (optional)</string>
+    <string name="tools_misc_info_mass_split">Mit einer Körpermasse wird die Schätzung in Fettmasse und Magermasse aufgeteilt; beide übernehmen die Unsicherheit von ±3–4 Prozentpunkten des Prozentsatzes.</string>
+    <string name="tools_misc_estimated_body_fat">Geschätzter Körperfettanteil</string>
+    <string name="tools_misc_method">Methode</string>
+    <string name="tools_misc_fat_mass">Fettmasse</string>
+    <string name="tools_misc_lean_mass">Magermasse</string>
+    <string name="tools_misc_limitations">Einschränkungen</string>
+    <string name="tools_misc_bullet_compact">• %1$s</string>
+    <string name="tools_misc_record_measurements_male">Körpergröße %1$s cm, Hals %2$s cm, Bauch %3$s cm</string>
+    <string name="tools_misc_record_measurements_female">Körpergröße %1$s cm, Hals %2$s cm, Taille %3$s cm, Hüfte %4$s cm</string>
+    <string name="tools_misc_record_body_fat">Körperfettanteil (%1$s Variante): %2$s</string>
+    <string name="tools_misc_record_male">männlich</string>
+    <string name="tools_misc_record_female">weiblich</string>
+    <string name="tools_misc_record_body_fat_value">%1$s %%</string>
+    <string name="tools_misc_info_bodyfat_empty">Geben Sie die Maße für die gewählte Variante ein, um die Schätzung zu sehen.</string>
+
+    <!-- Kalorien-Werkzeug -->
+    <string name="tools_misc_activity">Aktivität</string>
+    <string name="tools_misc_search_activities">Aktivitäten suchen</string>
+    <string name="tools_misc_duration">Dauer</string>
+    <string name="tools_misc_custom_met_panel">Benutzerdefinierter MET-Wert</string>
+    <string name="tools_misc_use_custom_met">Eigenen MET-Wert verwenden</string>
+    <string name="tools_misc_custom_met_description">Überschreibt die gewählte Aktivität (1 MET ≈ Ruhestoffwechsel)</string>
+    <string name="tools_misc_met_value">MET-Wert</string>
+    <string name="tools_misc_gross_energy">Brutto-Energieverbrauch</string>
+    <string name="tools_misc_caption_gross">Beinhaltet die Energie, die Sie im Ruhezustand verbraucht hätten · %1$s MET für %2$s min</string>
+    <string name="tools_misc_custom_met_prefix">benutzerdefiniert %1$s MET</string>
+    <string name="tools_misc_activity_fallback">Aktivität</string>
+    <string name="tools_misc_record_calories">Kalorien: %1$s %2$s, %3$s min, %4$s</string>
+    <string name="tools_misc_record_calorie_value">%1$s kcal brutto / %2$s kcal netto</string>
+    <string name="tools_misc_net_activity">Netto-Verbrauch durch Aktivität</string>
+    <string name="tools_misc_rate">Verbrauchsrate</string>
+    <string name="tools_misc_met_value_used">Verwendeter MET-Wert</string>
+    <string name="tools_misc_body_mass_used">Verwendete Körpermasse</string>
+    <string name="tools_misc_info_calorie_empty">Geben Sie Körpermasse und Dauer ein, um den Energieverbrauch zu schätzen.</string>
+
+    <!-- Gemeinsame Datums- und Zeitfelder -->
+    <string name="tools_misc_day">Tag</string>
+    <string name="tools_misc_month">Monat</string>
+    <string name="tools_misc_year">Jahr</string>
+    <string name="tools_misc_hour">Stunde</string>
+    <string name="tools_misc_minute">Minute</string>
+    <string name="tools_misc_word_day">Tag</string>
+    <string name="tools_misc_word_month">Monat</string>
+    <string name="tools_misc_word_year">Jahr</string>
+    <string name="tools_misc_word_hour">Stunde</string>
+    <string name="tools_misc_word_minute">Minute</string>
+
+    <!-- Altersrechner -->
+    <string name="tools_misc_birth_date">Geburtsdatum</string>
+    <string name="tools_misc_reference_date">Stichtag (\"Stand\")</string>
+    <string name="tools_misc_use_today">Heute verwenden</string>
+    <string name="tools_misc_include_time_of_day">Uhrzeit einbeziehen</string>
+    <string name="tools_misc_include_time_desc">Wenn deaktiviert, werden beide Zeitpunkte als Mitternacht behandelt (Alter nur nach Datum)</string>
+    <string name="tools_misc_birth_time">Geburtszeit</string>
+    <string name="tools_misc_reference_time">Referenzzeit</string>
+    <string name="tools_misc_exact_age">Genaues Alter (Jahre · Monate · Tage)</string>
+    <!-- Ergebnisform eines exakten Alters / eines vorzeichenbehafteten Kalenderintervalls. %1$s ist das Vorzeichen (bei einem Alter leer), danach folgen ganze Jahre, Monate und Tage. -->
+    <string name="tools_misc_calendar_interval_value">%1$s%2$d J · %3$d M · %4$d T</string>
+    <string name="tools_misc_caption_age">Abgeschlossene Kalendereinheiten vom Geburtsdatum bis zum Stichtag</string>
+    <string name="tools_misc_record_age">Alter: geboren %1$s, Stand %2$s%3$s</string>
+    <string name="tools_misc_record_time_suffix"> %1$s:%2$s</string>
+    <string name="tools_misc_record_age_value">%1$s J %2$s M %3$s T (%4$s)</string>
+    <string name="tools_misc_total_days">Gesamte Tage</string>
+    <string name="tools_misc_total_weeks">Gesamte Wochen</string>
+    <string name="tools_misc_total_months">Gesamte Monate</string>
+    <string name="tools_misc_days_until_birthday">Tage bis zum nächsten Geburtstag</string>
+    <string name="tools_misc_today">heute</string>
+    <string name="tools_misc_next_birthday">Nächster Geburtstag</string>
+    <string name="tools_misc_weekday_of_birth">Wochentag der Geburt</string>
+    <string name="tools_misc_info_age_empty">Geben Sie das Geburtsdatum ein, um das genaue Alter zu sehen.</string>
+
+    <!-- Datum addieren/subtrahieren -->
+    <string name="tools_misc_start_date">Startdatum</string>
+    <string name="tools_misc_end_date">Enddatum</string>
+    <string name="tools_misc_include_start_time">Startzeit einbeziehen</string>
+    <string name="tools_misc_include_start_time_desc">Erforderlich für Stunden-, Minuten- und Sekundeneinheiten sowie für den DST-sicheren Vergleich</string>
+    <string name="tools_misc_start_time">Startzeit</string>
+    <string name="tools_misc_operation">Rechenoperation</string>
+    <string name="tools_misc_add">Addieren</string>
+    <string name="tools_misc_subtract">Subtrahieren</string>
+    <string name="tools_misc_amount">Betrag</string>
+    <string name="tools_misc_result_date">Ergebnisdatum</string>
+    <string name="tools_misc_caption_clamped">Auf den letzten Tag des Monats begrenzt</string>
+    <string name="tools_misc_caption_calendar">Kalenderrechnung</string>
+    <string name="tools_misc_record_date_math">Datumsrechnung: %1$s %2$s %3$s %4$s</string>
+    <string name="tools_misc_day_of_week">Wochentag</string>
+    <string name="tools_misc_fixed_duration_result">Ergebnis mit fester Dauer (%1$s)</string>
+    <string name="tools_misc_real_elapsed">Tatsächlich verstrichene Zeit des Kalenderergebnisses</string>
+    <string name="tools_misc_info_datemath_empty">Geben Sie ein Startdatum und einen Betrag ein, um das Ergebnis zu sehen.</string>
+    <string name="tools_misc_unit_years">Jahre</string>
+    <string name="tools_misc_unit_months">Monate</string>
+    <string name="tools_misc_unit_weeks">Wochen</string>
+    <string name="tools_misc_unit_days">Tage</string>
+    <string name="tools_misc_unit_hours">Stunden</string>
+    <string name="tools_misc_unit_minutes">Minuten</string>
+    <string name="tools_misc_unit_seconds">Sekunden</string>
+
+    <!-- Intervall-Werkzeug -->
+    <string name="tools_misc_start">Start</string>
+    <string name="tools_misc_end">Ende</string>
+    <string name="tools_misc_include_time_desc_short">Wenn deaktiviert, werden beide Zeitpunkte als Mitternacht behandelt</string>
+    <string name="tools_misc_end_time">Endzeit</string>
+    <string name="tools_misc_signed_difference">Vorzeichenbehaftete Differenz (Kalenderintervall)</string>
+    <string name="tools_misc_caption_same_instant">Die beiden Zeitpunkte sind identisch</string>
+    <string name="tools_misc_caption_negative">Negativ: das Ende liegt vor dem Start</string>
+    <string name="tools_misc_caption_positive">Positiv: das Ende liegt nach dem Start</string>
+    <string name="tools_misc_record_interval">Intervall: %1$s → %2$s</string>
+    <string name="tools_misc_record_interval_value">%1$s%2$d J %3$d M %4$d T (%5$s)</string>
+    <string name="tools_misc_total_elapsed_days">Gesamte verstrichene Tage</string>
+    <string name="tools_misc_total_elapsed_hours">Gesamte verstrichene Stunden</string>
+    <string name="tools_misc_total_elapsed_minutes">Gesamte verstrichene Minuten</string>
+    <string name="tools_misc_total_elapsed_seconds">Gesamte verstrichene Sekunden</string>
+    <string name="tools_misc_weeks_days_elapsed">Wochen + Tage (verstrichen)</string>
+    <string name="tools_misc_weeks_days_value">%1$s %2$s</string>
+    <string name="tools_misc_business_days">Werktage (Mo–Fr)</string>
+    <string name="tools_misc_info_interval_empty">Geben Sie ein Start- und ein Enddatum ein, um die Differenz zu sehen.</string>
+
+    <!-- Gezählte Größen -->
+    <plurals name="tools_misc_weeks_count">
+        <item quantity="one">%1$d Woche</item>
+        <item quantity="other">%1$d Wochen</item>
+    </plurals>
+    <plurals name="tools_misc_days_count">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+
+    <!-- Gerätebezogen: Kategorien und Bereiche des BMI sowie Formelwörter des Körperfetts -->
+    <string name="tools_misc_bmi_category_underweight">Untergewicht</string>
+    <string name="tools_misc_bmi_category_healthy">Normalgewicht</string>
+    <string name="tools_misc_bmi_category_overweight">Übergewicht</string>
+    <string name="tools_misc_bmi_category_obesity_1">Adipositas Grad 1</string>
+    <string name="tools_misc_bmi_category_obesity_2">Adipositas Grad 2</string>
+    <string name="tools_misc_bmi_category_obesity_3">Adipositas Grad 3</string>
+    <string name="tools_misc_bmi_range_underweight">unter 18.5</string>
+    <string name="tools_misc_bmi_range_healthy">18.5 – 24.9</string>
+    <string name="tools_misc_bmi_range_overweight">25.0 – 29.9</string>
+    <string name="tools_misc_bmi_range_obesity_1">30.0 – 34.9</string>
+    <string name="tools_misc_bmi_range_obesity_2">35.0 – 39.9</string>
+    <string name="tools_misc_bmi_range_obesity_3">40.0 und darüber</string>
+    <string name="tools_common_token_and">und</string>
+    <string name="tools_misc_body_fat_men">Männer</string>
+    <string name="tools_misc_body_fat_women">Frauen</string>
+
+    <string name="tools_misc_calorie_act_walking_3_2">Gehen, 3.2 km/h (ebene Strecke, langsam)</string>
+    <string name="tools_misc_calorie_act_walking_5_6">Gehen, 5.6 km/h (zügig)</string>
+    <string name="tools_misc_calorie_act_running_8">Laufen, 8 km/h (7:30 min/km)</string>
+    <string name="tools_misc_calorie_act_running_10">Laufen, 10 km/h (6:00 min/km)</string>
+    <string name="tools_misc_calorie_act_cycling_leisure">Radfahren, Freizeit, unter 16 km/h</string>
+    <string name="tools_misc_calorie_act_cycling_16_19">Radfahren, 16–19 km/h (mäßig)</string>
+    <string name="tools_misc_calorie_act_swimming_leisure">Schwimmen, Freizeit</string>
+    <string name="tools_misc_calorie_act_swimming_laps">Bahnen schwimmen, intensiv</string>
+    <string name="tools_misc_calorie_act_rowing_moderate">Rudergerät, mäßig</string>
+    <string name="tools_misc_calorie_act_elliptical">Ellipsentrainer, mäßig</string>
+    <string name="tools_misc_calorie_act_jump_rope">Seilspringen, mäßig</string>
+    <string name="tools_misc_calorie_act_weight_training">Krafttraining (allgemein)</string>
+    <string name="tools_misc_calorie_act_yoga">Yoga, Hatha</string>
+    <string name="tools_misc_calorie_act_pilates">Pilates</string>
+    <string name="tools_misc_calorie_act_dancing">Tanzen, allgemein</string>
+    <string name="tools_misc_calorie_act_hiking">Wandern, allgemein</string>
+    <string name="tools_misc_calorie_act_climbing">Klettern, mäßig</string>
+    <string name="tools_misc_calorie_act_skiing_downhill">Skifahren, Abfahrt, mäßig</string>
+    <string name="tools_misc_calorie_act_skating">Schlittschuh- oder Rollschuhlaufen, allgemein</string>
+    <string name="tools_misc_calorie_act_surfing">Surfen, allgemein</string>
+    <string name="tools_misc_calorie_act_gardening">Gartenarbeit, allgemein</string>
+    <string name="tools_misc_calorie_act_housework">Hausarbeit, allgemein</string>
+    <string name="tools_misc_calorie_act_golf">Golf, zu Fuß mit Schlägern</string>
+    <string name="tools_misc_calorie_act_tennis">Tennis, Einzel</string>
+    <string name="tools_misc_calorie_act_basketball">Basketball, Spiel</string>
+    <string name="tools_misc_calorie_act_soccer">Fußball, Freizeit</string>
+    <string name="tools_misc_calorie_act_volleyball">Volleyball, Spiel</string>
+    <string name="tools_misc_calorie_act_martial_arts">Kampfsport, mäßig</string>
+    <string name="tools_misc_calorie_act_table_tennis">Tischtennis</string>
+    <string name="tools_misc_calorie_group_walking">Gehen</string>
+    <string name="tools_misc_calorie_group_running">Laufen</string>
+    <string name="tools_misc_calorie_group_cycling">Radfahren</string>
+    <string name="tools_misc_calorie_group_water">Wasser</string>
+    <string name="tools_misc_calorie_group_cardio_equipment">Cardio-Geräte</string>
+    <string name="tools_misc_calorie_group_strength_flexibility">Kraft &amp; Flexibilität</string>
+    <string name="tools_misc_calorie_group_dance">Tanzen</string>
+    <string name="tools_misc_calorie_group_outdoors">Draußen</string>
+    <string name="tools_misc_calorie_group_home_garden">Haus &amp; Garten</string>
+    <string name="tools_misc_calorie_group_sports">Sport</string>
+
+    <!--
+      Beschriftungen für Ergebnisgrößen und nicht verfügbare Werte (46 distinct).
+      Das literale „unit“ in Engine-Beschriftungen wird auf dem Bildschirm durch die Einheit des Benutzers ersetzt, daher nehmen diese Vorlagen %1$s auf;
+      °, Anzahl, π, √ und andere Schreibweisen bleiben unverändert. Formeln/Symbole/Einheiten sind Argumente oder Schreibweise, nie Prosa.
+    -->
+    <!-- 2D-Formen -->
+    <string name="tools_misc_quantity_perimeter">Umfang (%1$s)</string>
+    <string name="tools_misc_quantity_diagonal">Diagonale (%1$s)</string>
+    <string name="tools_misc_quantity_side_lengths">Seitenlängen (%1$s)</string>
+    <string name="tools_misc_quantity_angles_deg">Winkel (°)</string>
+    <string name="tools_misc_quantity_semi_perimeter">Halbumfang (%1$s)</string>
+    <string name="tools_misc_quantity_angle_a_opposite_a">Winkel A (gegenüber a) (°)</string>
+    <string name="tools_misc_quantity_angle_b_opposite_b">Winkel B (gegenüber b) (°)</string>
+    <string name="tools_misc_quantity_angle_c_opposite_c">Winkel C (gegenüber c) (°)</string>
+    <string name="tools_misc_quantity_third_side_c">Dritte Seite c (%1$s)</string>
+    <string name="tools_misc_quantity_height">Höhe (%1$s)</string>
+    <string name="tools_misc_quantity_inradius">Inkreisradius (%1$s)</string>
+    <string name="tools_misc_quantity_circumradius">Umkreisradius (%1$s)</string>
+    <string name="tools_misc_quantity_acute_angle">Spitzer Winkel (°)</string>
+    <string name="tools_misc_quantity_obtuse_angle">Stumpfer Winkel (°)</string>
+    <string name="tools_misc_quantity_diagonals">Diagonalen (%1$s)</string>
+    <string name="tools_misc_quantity_side">Seite (%1$s)</string>
+    <string name="tools_misc_quantity_angle_at_diag_p_vertices">Winkel an den Eckpunkten der Diagonale p (°)</string>
+    <string name="tools_misc_quantity_angle_at_diag_q_vertices">Winkel an den Eckpunkten der Diagonale q (°)</string>
+    <string name="tools_misc_quantity_diag_across_theta_vertices">Diagonale zwischen den θ-Eckpunkten (%1$s)</string>
+    <string name="tools_misc_quantity_diag_across_other_vertices">Diagonale zwischen den anderen Eckpunkten (%1$s)</string>
+    <string name="tools_misc_quantity_obtuse_angle_180_minus_theta">Stumpfer Winkel (180° − θ) (°)</string>
+    <string name="tools_misc_quantity_midline">Mittellinie (%1$s)</string>
+    <string name="tools_misc_quantity_circumference">Kreisumfang (%1$s)</string>
+    <string name="tools_misc_quantity_radius">Radius (%1$s)</string>
+    <string name="tools_misc_quantity_diameter">Durchmesser (%1$s)</string>
+    <string name="tools_misc_quantity_arc_length">Bogenlänge (%1$s)</string>
+    <string name="tools_misc_quantity_perimeter_ramanujan">Umfang (Ramanujan) (%1$s)</string>
+    <string name="tools_misc_quantity_eccentricity">Exzentrizität</string>
+    <string name="tools_misc_quantity_apothem">Apothem (%1$s)</string>
+    <string name="tools_misc_quantity_interior_angle">Innenwinkel (°)</string>
+    <string name="tools_misc_quantity_exterior_angle">Außenwinkel (°)</string>
+    <string name="tools_misc_quantity_diagonals_count">Diagonalen (Anzahl)</string>
+    <!-- 3D-Körper -->
+    <string name="tools_misc_quantity_total_surface_area">Gesamtoberfläche (%1$s²)</string>
+    <string name="tools_misc_quantity_lateral_surface_area">Mantelfläche (%1$s²)</string>
+    <string name="tools_misc_quantity_face_diagonal">Flächendiagonale (%1$s)</string>
+    <string name="tools_misc_quantity_space_diagonal">Raumdiagonale (%1$s)</string>
+    <string name="tools_misc_quantity_base_area">Grundfläche (%1$s²)</string>
+    <string name="tools_misc_quantity_surface_area">Oberfläche (%1$s²)</string>
+    <string name="tools_misc_quantity_great_circle_circumference">Umfang des Großkreises (%1$s)</string>
+    <string name="tools_misc_quantity_curved_surface_area">Gekrümmte Mantelfläche (%1$s²)</string>
+    <string name="tools_misc_quantity_slant_height">Schräge Höhe (%1$s)</string>
+    <string name="tools_misc_quantity_apex_angle">Spitzenwinkel (°)</string>
+    <string name="tools_misc_quantity_lateral_edge">Seitenkante (%1$s)</string>
+    <string name="tools_misc_quantity_face_area">Fläche einer Seite (%1$s²)</string>
+    <string name="tools_misc_quantity_base_perimeter">Umfang der Grundfläche (%1$s)</string>
+    <string name="tools_misc_quantity_slant_heights">Schräge Höhen (%1$s)</string>
+</resources>

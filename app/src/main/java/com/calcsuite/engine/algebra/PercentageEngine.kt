@@ -5,6 +5,8 @@ import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
 import com.calcsuite.core.ok
 import java.math.BigDecimal
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 /**
  * Percentage arithmetic.
@@ -35,7 +37,11 @@ object PercentageEngine {
     /** [part] expressed as a percentage of [whole]. */
     fun whatPercent(part: BigDecimal, whole: BigDecimal): CalcResult<BigDecimal> {
         if (whole.signum() == 0) {
-            return err(ErrorKind.DivisionByZero, "The reference value is zero, so a percentage of it is undefined")
+            return return errLocalized(
+                ErrorKind.DivisionByZero,
+                "The reference value is zero, so a percentage of it is undefined",
+                EngineErrorKeysAlgebra.PERCENTAGE_REFERENCE_ZERO,
+            )
         }
         return ok(part.multiply(HUNDRED).divide(whole, ALG_CTX))
     }
@@ -43,7 +49,11 @@ object PercentageEngine {
     /** Signed percentage change from [start] to [end]: (end − start) ÷ start × 100. */
     fun percentIncrease(start: BigDecimal, end: BigDecimal): CalcResult<ChangeResult> {
         if (start.signum() == 0) {
-            return err(ErrorKind.Domain, "The starting value is zero, so a percentage change is undefined")
+            return return errLocalized(
+                ErrorKind.Domain,
+                "The starting value is zero, so a percentage change is undefined",
+                EngineErrorKeysAlgebra.PERCENTAGE_START_ZERO,
+            )
         }
         val delta = end.subtract(start)
         val percent = delta.multiply(HUNDRED).divide(start, ALG_CTX)
@@ -53,7 +63,11 @@ object PercentageEngine {
     /** Size of the decrease from [start] to [end]: (start − end) ÷ start × 100 (negative when the value rose). */
     fun percentDecrease(start: BigDecimal, end: BigDecimal): CalcResult<ChangeResult> {
         if (start.signum() == 0) {
-            return err(ErrorKind.Domain, "The starting value is zero, so a percentage change is undefined")
+            return return errLocalized(
+                ErrorKind.Domain,
+                "The starting value is zero, so a percentage change is undefined",
+                EngineErrorKeysAlgebra.PERCENTAGE_START_ZERO,
+            )
         }
         val delta = start.subtract(end)
         val percent = delta.multiply(HUNDRED).divide(start, ALG_CTX)
@@ -69,9 +83,10 @@ object PercentageEngine {
         val ratio = percent.divide(HUNDRED, ALG_CTX)
         val factor = if (increase) BigDecimal.ONE.add(ratio) else BigDecimal.ONE.subtract(ratio)
         if (factor.signum() == 0) {
-            return err(
+            return errLocalized(
                 ErrorKind.DivisionByZero,
                 "A decrease of exactly 100% leaves nothing, so the original value cannot be recovered",
+                EngineErrorKeysAlgebra.PERCENTAGE_DECREASE_100,
             )
         }
         return ok(finalValue.divide(factor, ALG_CTX))
@@ -82,9 +97,17 @@ object PercentageEngine {
      * `final = base × Π(1 + changeᵢ/100)`.
      */
     fun successiveChange(base: BigDecimal, changes: List<BigDecimal>): CalcResult<ChangeResult> {
-        if (changes.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one percentage change")
+        if (changes.isEmpty()) return return errLocalized(
+                ErrorKind.Insufficient,
+                "Enter at least one percentage change",
+                EngineErrorKeysAlgebra.PERCENTAGE_ENTER_AT_LEAST_ONE_CHANGE,
+            )
         if (base.signum() == 0) {
-            return err(ErrorKind.Domain, "The starting value is zero, so a percentage change is undefined")
+            return return errLocalized(
+                ErrorKind.Domain,
+                "The starting value is zero, so a percentage change is undefined",
+                EngineErrorKeysAlgebra.PERCENTAGE_START_ZERO,
+            )
         }
         var factor = BigDecimal.ONE
         for (change in changes) {
@@ -109,11 +132,19 @@ object PercentageEngine {
      */
     fun relativePercentDifference(a: BigDecimal, b: BigDecimal): CalcResult<BigDecimal> {
         if (a.signum() == 0 && b.signum() == 0) {
-            return err(ErrorKind.Undefined, "Both values are zero, so the relative difference is undefined")
+            return return errLocalized(
+                ErrorKind.Undefined,
+                "Both values are zero, so the relative difference is undefined",
+                EngineErrorKeysAlgebra.PERCENTAGE_BOTH_VALUES_ZERO,
+            )
         }
         val mean = a.add(b, ALG_CTX).divide(TWO, ALG_CTX)
         if (mean.signum() == 0) {
-            return err(ErrorKind.Undefined, "The two values cancel out, so the relative difference is undefined")
+            return return errLocalized(
+                ErrorKind.Undefined,
+                "The two values cancel out, so the relative difference is undefined",
+                EngineErrorKeysAlgebra.PERCENTAGE_VALUES_CANCEL,
+            )
         }
         val difference = a.subtract(b).abs()
         return ok(difference.multiply(HUNDRED).divide(mean.abs(), ALG_CTX))

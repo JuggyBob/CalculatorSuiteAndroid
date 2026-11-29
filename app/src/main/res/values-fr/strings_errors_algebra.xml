@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Messages d\'erreur du moteur d\'algèbre (valeurs canoniques anglaises / en-GB).
+     Les agents algèbre n\'ajoutent que des chaînes ici ; ne modifiez jamais une
+     valeur existante, elle sert de repli exact pour les assertions JVM.
+     Nomenclature des clés : error_algebra_<outil>_<code>.
+-->
+<resources>
+    <string name="error_algebra_average_enter_at_least_one_number">Saisissez au moins un nombre</string>
+    <string name="error_algebra_average_could_not_read_number">Impossible de lire \"%1$s\" comme un nombre</string>
+    <string name="error_algebra_common_division_by_zero">Division par zéro</string>
+    <string name="error_algebra_common_expression_nested_too_deeply">L\'expression est trop imbriquée</string>
+    <string name="error_algebra_common_exponents_only_0_1_2">Seuls les exposants 0, 1 et 2 sont pris en charge</string>
+    <string name="error_algebra_common_expression_empty">L\'expression est vide</string>
+    <string name="error_algebra_common_decimal_places_out_of_range">Le nombre de décimales doit être compris entre 0 et 12</string>
+    <string name="error_algebra_average_weight_count_mismatch">Fournissez un poids par valeur : %1$s valeurs mais %2$s poids</string>
+    <string name="error_algebra_average_negative_weight">Les poids ne doivent pas être négatifs (trouvé %1$s)</string>
+    <string name="error_algebra_average_weight_sum_zero">La somme des poids est nulle, donc la moyenne pondérée est indéfinie</string>
+    <string name="error_algebra_average_geometric_requires_positive">La moyenne géométrique n\'accepte que des valeurs positives (trouvé %1$s)</string>
+    <string name="error_algebra_average_geometric_undefined">La moyenne géométrique de ces valeurs n\'est pas définie</string>
+    <string name="error_algebra_bivariate_degree_above_two">Cette expression est de degré supérieur à 2, ce que ce solveur ne peut pas résoudre</string>
+    <string name="error_algebra_combinatorics_selection_too_large">La sélection est trop grande pour être calculée ici</string>
+    <string name="error_algebra_combinatorics_exact_selection_too_many_digits">La sélection exacte comporte plus de %1$s chiffres, elle ne peut donc pas être affichée ici</string>
+    <string name="error_algebra_combinatorics_arrangement_too_large">L\'arrangement est trop grand pour être calculé ici</string>
+    <string name="error_algebra_combinatorics_exact_arrangement_too_many_digits">L\'arrangement exact comporte plus de %1$s chiffres, il ne peut donc pas être affiché ici</string>
+    <string name="error_algebra_combinatorics_n_negative">n ne doit pas être négatif</string>
+    <string name="error_algebra_combinatorics_factorial_too_large">Les factorielles supérieures à 100 000! sont trop grandes pour cet outil</string>
+    <string name="error_algebra_combinatorics_r_negative">r ne doit pas être négatif</string>
+    <string name="error_algebra_combinatorics_r_exceeds_n">r ne doit pas dépasser n</string>
+    <string name="error_algebra_combinatorics_k_negative">k ne doit pas être négatif</string>
+    <string name="error_algebra_combinatorics_k_exceeds_n">k ne doit pas dépasser n</string>
+    <string name="error_algebra_combinatorics_probability_out_of_range">La probabilité doit être comprise entre 0 et 1</string>
+    <string name="error_algebra_combinatorics_n_too_large_for_probability">n est trop grand pour ce calcul de probabilité</string>
+    <string name="error_algebra_combinatorics_population_negative">La population ne doit pas être négative</string>
+    <string name="error_algebra_combinatorics_special_items_out_of_range">Le nombre d\'éléments particuliers doit être compris entre 0 et la population</string>
+    <string name="error_algebra_combinatorics_drawn_items_out_of_range">Le nombre d\'éléments tirés doit être compris entre 0 et la population</string>
+    <string name="error_algebra_combinatorics_matches_out_of_range">Les correspondances doivent être comprises entre 0 et min(tirés, particuliers)</string>
+    <string name="error_algebra_equation_product_degree_above_two">Le produit est de degré supérieur à 2, ce que cet outil ne résout pas</string>
+    <string name="error_algebra_equation_enter_expression">Saisissez une expression</string>
+    <string name="error_algebra_equation_expression_unparseable">L\'expression n\'a pas pu être analysée</string>
+    <string name="error_algebra_equation_unexpected_character">Caractère inattendu \'%1$s\'</string>
+    <string name="error_algebra_equation_unexpected_token">Élément inattendu %1$s</string>
+    <string name="error_algebra_equation_dividing_by_variable">La division par une expression contenant %1$s n\'est pas prise en charge</string>
+    <string name="error_algebra_equation_exponent_not_whole_number">L\'exposant doit être un nombre entier</string>
+    <string name="error_algebra_equation_malformed_exponent">Exposant mal formé \"%1$s\"</string>
+    <string name="error_algebra_equation_malformed_number">Nombre mal formé \"%1$s\"</string>
+    <string name="error_algebra_equation_unknown_name">Nom inconnu \"%1$s\" ; cet outil résout les expressions en \"%2$s\"</string>
+        <string name="error_algebra_equation_unsupported_function">\"%1$s\" n\'est pas pris en charge ici ; cet outil résout les équations polynomiales de degré 0, 1 ou 2</string>
+<string name="error_algebra_equation_missing_closing_bracket">Parenthèse fermante manquante</string>
+    <string name="error_algebra_equation_include_one_equals_example">Saisissez un seul signe \"=\", par exemple 2x + 4 = 10</string>
+    <string name="error_algebra_equation_include_only_one_equals">Saisissez un seul signe \"=\"</string>
+    <string name="error_algebra_equation_quadratic_switch_mode">Cette équation est quadratique ; passez au mode Quadratique</string>
+    <string name="error_algebra_equation_discriminant_undefined">Le discriminant n\'a pas pu être évalué</string>
+    <string name="error_algebra_gcf_lcm_enter_whole_number">Saisissez au moins un nombre entier</string>
+    <string name="error_algebra_gcf_lcm_could_not_read_number">Impossible de lire \"%1$s\" comme un nombre entier</string>
+    <string name="error_algebra_gcf_lcm_gcf_zero_zero_undefined">Le PGCD de 0 et 0 est indéfini</string>
+    <string name="error_algebra_gcf_lcm_enter_at_least_one_number">Saisissez au moins un nombre</string>
+    <string name="error_algebra_percentage_reference_zero">La valeur de référence est nulle, donc un pourcentage de cette valeur est indéfini</string>
+    <string name="error_algebra_percentage_start_zero">La valeur de départ est nulle, donc une variation en pourcentage est indéfinie</string>
+    <string name="error_algebra_percentage_decrease_100" formatted="false">Une diminution d\'exactement 100% ne laisse rien, donc la valeur initiale ne peut pas être retrouvée</string>
+    <string name="error_algebra_percentage_enter_at_least_one_change">Saisissez au moins une variation en pourcentage</string>
+    <string name="error_algebra_percentage_both_values_zero">Les deux valeurs sont nulles, donc la différence relative est indéfinie</string>
+    <string name="error_algebra_percentage_values_cancel">Les deux valeurs s\'annulent, donc la différence relative est indéfinie</string>
+    <string name="error_algebra_prime_primality_digit_limit">Le test de primalité est limité aux nombres de %1$s chiffres</string>
+    <string name="error_algebra_prime_enter_positive_integer">Saisissez un entier positif à factoriser</string>
+    <string name="error_algebra_prime_zero_no_factorization">0 n\'a pas de décomposition en facteurs premiers : tout nombre premier le divise</string>
+    <string name="error_algebra_prime_too_large_to_factor_or_test">Ce nombre est trop grand pour être factorisé ou pour tester sa primalité ici</string>
+    <string name="error_algebra_prime_too_large_to_factor_quickly">Ce nombre est trop grand pour être factorisé rapidement ; sa primalité peut tout de même être testée</string>
+    <string name="error_algebra_prime_could_not_factor_quickly">Ce nombre n\'a pas pu être factorisé rapidement ; sa primalité peut tout de même être testée</string>
+    <string name="error_algebra_prime_internal_check_failed">Le contrôle interne de factorisation a échoué ; aucun résultat n\'a été produit</string>
+    <string name="error_algebra_prime_search_digit_limit">La recherche de nombres premiers est limitée aux nombres de %1$s chiffres</string>
+    <string name="error_algebra_prime_next_beyond_limit">Le nombre premier suivant dépasse la limite de recherche de %1$s chiffres</string>
+    <string name="error_algebra_proportion_three_values_needed">Trois des quatre valeurs sont nécessaires ; %1$s seulement ont été fournies</string>
+    <string name="error_algebra_proportion_divisor_zero">%1$s est nul, donc %2$s ne peut pas être calculé par division</string>
+    <string name="error_algebra_random_count_at_least_one">Le nombre doit être au moins 1</string>
+    <string name="error_algebra_random_count_limit">Au plus %1$s valeurs peuvent être générées à la fois</string>
+    <string name="error_algebra_random_no_even">Il n\'y a aucun nombre pair dans la plage sélectionnée</string>
+    <string name="error_algebra_random_no_odd">Il n\'y a aucun nombre impair dans la plage sélectionnée</string>
+    <string name="error_algebra_random_not_enough_unique">Impossible de générer %1$s valeurs distinctes à partir d\'une plage de %2$s</string>
+    <string name="error_algebra_random_could_not_draw_distinct">Impossible de tirer suffisamment de valeurs distinctes ; essayez un nombre plus petit</string>
+    <string name="error_algebra_random_no_value_with_decimals">Il n\'y a aucune valeur comportant %1$s décimale(s) dans la plage sélectionnée</string>
+    <string name="error_algebra_ratio_enter_ratio">Saisissez un rapport, par exemple 12 : 18</string>
+    <string name="error_algebra_ratio_needs_two_terms_separated">Un rapport doit comporter au moins deux termes séparés par \':\'</string>
+    <string name="error_algebra_ratio_every_term_needs_number">Chaque terme doit contenir un nombre</string>
+    <string name="error_algebra_ratio_could_not_read_term">Impossible de lire \"%1$s\" comme un nombre ou une fraction</string>
+    <string name="error_algebra_ratio_zero_denominator">Le terme \"%1$s\" a un dénominateur nul</string>
+    <string name="error_algebra_ratio_needs_two_terms">Un rapport doit comporter au moins deux termes</string>
+    <string name="error_algebra_ratio_terms_not_negative">Les termes du rapport ne doivent pas être négatifs</string>
+    <string name="error_algebra_ratio_terms_positive">Les termes du rapport doivent être supérieurs à zéro</string>
+    <string name="error_algebra_ratio_too_many_decimals">Les termes comportant plus de 30 décimales ne peuvent pas être simplifiés exactement</string>
+    <string name="error_algebra_ratio_scale_factor_positive">Le facteur d\'échelle doit être supérieur à zéro</string>
+    <string name="error_algebra_ratio_total_not_negative">Le total ne doit pas être négatif</string>
+    <string name="error_algebra_ratio_term_numbers_out_of_range">Les numéros de terme doivent être compris entre 1 et %1$s</string>
+    <string name="error_algebra_ratio_choose_two_different_terms">Choisissez deux termes différents</string>
+    <string name="error_algebra_ratio_known_share_positive">La part connue doit être supérieure à zéro</string>
+    <string name="error_algebra_ratio_could_not_simplify_first">Impossible de simplifier le premier rapport</string>
+    <string name="error_algebra_ratio_could_not_simplify_second">Impossible de simplifier le deuxième rapport</string>
+    <string name="error_algebra_ratio_comparison_needs_two_terms">La comparaison nécessite des rapports à deux termes, par exemple 2 : 3 et 4 : 6</string>
+    <string name="error_algebra_system_nested_too_deeply">L\'équation est trop imbriquée</string>
+    <string name="error_algebra_system_first_equation_unreadable">La première équation n\'a pas pu être lue : %1$s</string>
+    <string name="error_algebra_system_second_equation_unreadable">La deuxième équation n\'a pas pu être lue : %1$s</string>
+    <string name="error_algebra_system_method_not_applicable">%1$s ne s\'applique pas à ce système. Les méthodes applicables sont : %2$s</string>
+    <string name="error_algebra_system_no_method_chosen">Aucune méthode n\'a été choisie.</string>
+    <string name="error_algebra_system_equation_not_solvable_for_y">Cette équation ne peut pas être résolue pour %1$s</string>
+    <string name="error_algebra_system_not_reached">Ce système n\'est pas pris en charge par le solveur</string>
+    <string name="error_algebra_system_polynomial_not_solved">Ce polynôme n\'a pas pu être résolu</string>
+    <string name="error_algebra_system_include_one_equals">Saisissez un seul signe \"=\"</string>
+    <string name="error_algebra_system_equation_unreadable">L\'équation n\'a pas pu être lue</string>
+    <string name="error_algebra_system_more_in_expression">L\'expression contient d\'autres éléments</string>
+    <string name="error_algebra_system_only_number_divided_by">Seul un nombre peut être utilisé comme diviseur</string>
+    <string name="error_algebra_system_exponent_not_whole_number">L\'exposant n\'est pas un nombre entier</string>
+    <string name="error_algebra_system_exponent_not_number">L\'exposant n\'est pas un nombre</string>
+    <string name="error_algebra_system_number_not_number">\"%1$s\" n\'est pas un nombre</string>
+    <string name="error_algebra_system_name_not_unknown">\"%1$s\" n\'est pas une inconnue</string>
+    <string name="error_algebra_system_bracket_not_closed">Une parenthèse n\'est pas fermée</string>
+    <string name="error_algebra_system_expression_not_complete">L\'expression n\'est pas complète</string>
+    <string name="error_algebra_system_expression_too_high_degree">Cette expression est de degré trop élevé</string>
+    <!-- Audit fix : messages de résolution des inégalités -->
+    <string name="error_algebra_inequality_nested_too_deeply">L\'inégalité est trop imbriquée</string>
+    <string name="error_algebra_inequality_enter_inequality">Saisissez une inégalité à résoudre</string>
+    <string name="error_algebra_inequality_could_not_read">L\'inégalité n\'a pas pu être lue</string>
+    <string name="error_algebra_inequality_mode_expects_single">Ce mode attend une seule inégalité. Utilisez le mode Composé ou Système pour plusieurs.</string>
+    <string name="error_algebra_inequality_mode_expects_chain">Ce mode attend une chaîne de deux comparaisons, par exemple -2 &lt; 3x + 1 &lt;= 10.</string>
+    <string name="error_algebra_inequality_mode_expects_system">Ce mode attend plusieurs inégalités, une dans chaque champ, qui doivent toutes être vérifiées.</string>
+    <string name="error_algebra_inequality_enter_at_least_one">Saisissez au moins une inégalité</string>
+    <string name="error_algebra_inequality_not_evaluable">L\'expression n\'a pu être évaluée nulle part sur la droite réelle, donc il n\'y a rien à résoudre. Vérifiez que la fonction et ses arguments sont écrits correctement.</string>
+    <string name="error_algebra_inequality_two_vars_need_two">Un système à deux variables nécessite deux variables, par exemple x et y</string>
+    <string name="error_algebra_inequality_cannot_draw_or">Ce mode ne peut pas tracer un \"ou\" entre les inégalités. Résolvez chaque inégalité séparément.</string>
+    <string name="error_algebra_inequality_system_not_linear">Ce système ne peut être résolu que si chaque inégalité est linéaire en %1$s et %2$s. Un terme tel que %1$s^2 ou %1$s·%2$s rend la région réalisable courbe, ce que cet outil ne trace pas.</string>
+    <string name="error_algebra_inequality_equality_no_region">Une égalité dans un système à deux variables décrit une droite plutôt qu\'une région, donc il n\'y a pas de domaine réalisable à ombrer.</string>
+    <string name="error_algebra_inequality_not_a_number">\"%1$s\" n\'est pas un nombre</string>
+    <string name="error_algebra_inequality_unknown_character">\"%1$s\" n\'est pas quelque chose que cet outil comprend</string>
+    <string name="error_algebra_inequality_expected">Attendu %1$s</string>
+    <string name="error_algebra_inequality_needs_comparison">Une inégalité nécessite une comparaison, comme &lt;, &gt;, ≤ ou ≥</string>
+    <string name="error_algebra_inequality_unknown_comparison">\"%1$s\" n\'est pas une comparaison que cet outil comprend</string>
+    <string name="error_algebra_inequality_abs_needs_closing">La valeur absolue nécessite un | fermant</string>
+    <string name="error_algebra_inequality_unknown_function">Fonction inconnue \"%1$s\"</string>
+    <string name="error_algebra_inequality_needs_single_comparison">Une inégalité nécessite une seule comparaison, comme &lt;, &gt;, ≤ ou ≥</string>
+    <string name="error_algebra_inequality_too_many_variables">Cet outil résout à une variable, mais l\'entrée mentionne %1$s</string>
+    <string name="error_algebra_inequality_needs_variable">L\'inégalité nécessite une variable, par exemple x</string>
+</resources>

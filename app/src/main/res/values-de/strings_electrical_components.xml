@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Felder des Bauteilkatalogs -->
+    <string name="electrical_field_label">Referenzbezeichnung</string>
+    <string name="electrical_field_resistance">Widerstand</string>
+    <string name="electrical_field_voltage">Quellspannung</string>
+    <string name="electrical_field_current">Quellstrom</string>
+    <string name="electrical_field_switch">Schaltzustand</string>
+    <string name="electrical_field_capacitance">Kapazität</string>
+    <string name="electrical_field_inductance">Induktivität</string>
+    <string name="electrical_field_power_rating">Nennleistung</string>
+    <string name="electrical_error_label_blank">Die Referenzbezeichnung darf nicht leer sein.</string>
+    <string name="electrical_error_label_duplicate">Verwenden Sie für Bauteile derselben Art eine eindeutige Referenzbezeichnung.</string>
+    <string name="electrical_error_number">Geben Sie eine endliche Zahl ein.</string>
+    <string name="electrical_error_positive">Geben Sie einen Wert größer als null ein.</string>
+    <string name="electrical_error_nonnegative">Geben Sie einen Wert größer oder gleich null ein.</string>
+
+    <!-- Abschnittsüberschriften der Informationskarte -->
+    <string name="electrical_info_definition">Definition</string>
+    <string name="electrical_info_use">Typische Verwendung</string>
+    <string name="electrical_info_terminals">Anschlüsse und Polarität</string>
+    <string name="electrical_info_properties">Bearbeitbare Eigenschaften</string>
+    <string name="electrical_info_no_editable_value">Kein bearbeitbarer elektrischer Wert.</string>
+    <string name="electrical_info_dc_behavior">Verhalten im Gleichstrom-Dauerbetrieb</string>
+    <string name="electrical_info_formulas">Relevante Formeln</string>
+    <string name="electrical_info_tip">Praktischer Verdrahtungstipp</string>
+    <string name="electrical_info_limitation">Einschränkung</string>
+    <string name="electrical_info_current_values">Aktuell berechnete Werte</string>
+
+    <!-- Widerstand -->
+    <string name="electrical_component_resistor_title">Widerstand</string>
+    <string name="electrical_component_resistor_short">Widerstand</string>
+    <string name="electrical_component_resistor_definition">Ein Widerstand begrenzt den Strom und erzeugt einen Spannungsabfall, der proportional zum Strom durch ihn ist.</string>
+    <string name="electrical_component_resistor_use">Widerstände begrenzen den Strom, teilen Spannungen, spannen Schaltungen vor und nehmen Leistung auf.</string>
+    <string name="electrical_component_resistor_terminals">Zwei unpolarisierte Anschlüsse. Der Strom ist vom Anschluss 1 zum Anschluss 2 definiert.</string>
+    <string name="electrical_component_resistor_dc">Im Gleichstrom-Dauerbetrieb ohmsch: V = I R.</string>
+    <string name="electrical_component_resistor_tip">Schließen Sie den Widerstand in den Zweig ein, dessen Strom oder Spannungsabfall Sie steuern möchten.</string>
+    <string name="electrical_component_resistor_limitation">Idealer konstanter Widerstand. Temperatur, Toleranz und Erwärmung werden nicht simuliert.</string>
+    <string name="electrical_component_resistor_example">Kleines Beispiel: eine Quelle mit 12 V und ein Widerstand mit 100 Ω.</string>
+
+    <!-- Spannungsquelle -->
+    <string name="electrical_component_voltage_source_title">Spannungsquelle</string>
+    <string name="electrical_component_voltage_source_short">V-Quelle</string>
+    <string name="electrical_component_voltage_source_definition">Eine ideale Quelle, die zwischen ihren beiden Anschlüssen eine vorgegebene Spannung aufrechterhält.</string>
+    <string name="electrical_component_voltage_source_use">Spannungsquellen stellen Batterien, Netzteile und angelegte Prüfspannungen dar.</string>
+    <string name="electrical_component_voltage_source_terminals">Bei positivem Quellwert ist Anschluss 1 positiv und Anschluss 2 negativ.</string>
+    <string name="electrical_component_voltage_source_dc">Spannungsbedingung: Die Klemmenspannung entspricht dem Quellwert.</string>
+    <string name="electrical_component_voltage_source_tip">Legen Sie die Masse auf die negative Seite, wenn Sie positive Knotenspannungen möchten.</string>
+    <string name="electrical_component_voltage_source_limitation">Ideale Spannungsquelle. Innenwiderstand, Spannungseinbruch und Entladung werden nicht simuliert.</string>
+    <string name="electrical_component_voltage_source_example">Kleines Beispiel: eine Quelle mit 12 V, die einen Widerstand mit 100 Ω speist.</string>
+
+    <!-- Stromquelle -->
+    <string name="electrical_component_current_source_title">Stromquelle</string>
+    <string name="electrical_component_current_source_short">I-Quelle</string>
+    <string name="electrical_component_current_source_definition">Eine ideale Quelle, die einen vorgegebenen Strom vom ersten zum zweiten Anschluss treibt.</string>
+    <string name="electrical_component_current_source_use">Stromquellen modellieren gesteuerte Stromeinspeisung, Vorspannung und Prüfanregung.</string>
+    <string name="electrical_component_current_source_terminals">Positiver Strom fließt intern vom Anschluss 1 zum Anschluss 2.</string>
+    <string name="electrical_component_current_source_dc">Stromeinspeisung: Der Zweigstrom entspricht dem vorgegebenen Quellstrom.</string>
+    <string name="electrical_component_current_source_tip">Sorgen Sie für einen Rückweg und einen Massebezug, damit der eingespeiste Strom einen Weg findet.</string>
+    <string name="electrical_component_current_source_limitation">Ideale Stromquelle. Spannungsgrenzen und Quellwiderstand werden nicht simuliert.</string>
+    <string name="electrical_component_current_source_example">Kleines Beispiel: eine Quelle mit 0.1 A, die einen Widerstand mit 100 Ω treibt.</string>
+
+    <!-- Schalter -->
+    <string name="electrical_component_switch_title">Schalter</string>
+    <string name="electrical_component_switch_short">Schalter</string>
+    <string name="electrical_component_switch_definition">Ein Bauteil mit zwei Zuständen, das seine Anschlüsse entweder über einen idealen Kurzschluss verbindet oder trennt.</string>
+    <string name="electrical_component_switch_use">Schalter schalten Zweige in Lehrschaltungen und Steuerungsbeispielen ein und aus.</string>
+    <string name="electrical_component_switch_terminals">Zwei unpolarisierte Anschlüsse.</string>
+    <string name="electrical_component_switch_dc">Geschlossen entspricht einem idealen Kurzschluss, offen einem offenen Stromkreis.</string>
+    <string name="electrical_component_switch_tip">Verdrahten Sie den Schalter in Reihe mit dem Zweig, den er steuert.</string>
+    <string name="electrical_component_switch_limitation">Ideales, verzögerungsfreies Schalten. Kontaktwiderstand, Prellen und Lichtbögen werden nicht simuliert.</string>
+    <string name="electrical_component_switch_example">Kleines Beispiel: ein Schalter in Reihe mit einer Quelle und einem Widerstand.</string>
+
+    <!-- Masse -->
+    <string name="electrical_component_ground_title">Masse</string>
+    <string name="electrical_component_ground_short">Masse</string>
+    <string name="electrical_component_ground_definition">Die 0-V-Referenz, auf die andere Knotenspannungen bezogen werden.</string>
+    <string name="electrical_component_ground_use">Eine Masse vervollständigt den Spannungsbezug einer Schaltung.</string>
+    <string name="electrical_component_ground_terminals">Ein Referenzanschluss.</string>
+    <string name="electrical_component_ground_dc">Referenzknoten bei 0 V.</string>
+    <string name="electrical_component_ground_tip">Schließen Sie die Masse an den Rückleiter der Quelle oder an einen anderen Punkt an, den Sie als Spannungsreferenz wählen.</string>
+    <string name="electrical_component_ground_limitation">Ideale Referenz. Massewiderstand, Rauschen und Erdschlüsse werden nicht simuliert.</string>
+    <string name="electrical_component_ground_example">Kleines Beispiel: Der Rückleiter der Quelle ist mit der Masse verbunden.</string>
+
+    <!-- Kondensator -->
+    <string name="electrical_component_capacitor_title">Kondensator</string>
+    <string name="electrical_component_capacitor_short">Kondensator</string>
+    <string name="electrical_component_capacitor_definition">Ein Bauteil, das Ladung und Energie in einem elektrischen Feld speichert.</string>
+    <string name="electrical_component_capacitor_use">Kondensatoren speichern Energie, koppeln Signale und bestimmen Zeitkonstanten in separaten statischen Rechnern.</string>
+    <string name="electrical_component_capacitor_terminals">In diesem idealen Lehrmodell zwei unpolarisierte Anschlüsse.</string>
+    <string name="electrical_component_capacitor_dc">Im Gleichstrom-Dauerbetrieb ein offener Stromkreis, daher ist der Dauerstrom null.</string>
+    <string name="electrical_component_capacitor_tip">Schließen Sie beide Anschlüsse an. Ein Kondensator parallel zu einem Widerstand hat dessen Spannung, führt aber keinen Gleichstrom.</string>
+    <string name="electrical_component_capacitor_limitation">Keine Simulation von Einschwingvorgängen oder Wechselstrom. Leckstrom, dielektrische Verluste und Polarität werden nicht modelliert.</string>
+    <string name="electrical_component_capacitor_example">Kleines Beispiel: ein Kondensator parallel zu einem Widerstand.</string>
+
+    <!-- Spule -->
+    <string name="electrical_component_inductor_title">Spule</string>
+    <string name="electrical_component_inductor_short">Spule</string>
+    <string name="electrical_component_inductor_definition">Ein Bauteil, das Energie in einem Magnetfeld speichert und Änderungen des Stroms entgegenwirkt.</string>
+    <string name="electrical_component_inductor_use">Spulen kommen in Filtern, Drosseln und RL-Schaltungen vor; RL-Zeitkonstanten bleiben in den Rechnern.</string>
+    <string name="electrical_component_inductor_terminals">Zwei unpolarisierte Anschlüsse.</string>
+    <string name="electrical_component_inductor_dc">Im Gleichstrom-Dauerbetrieb ein idealer Kurzschluss, daher ist seine Dauerspannung null.</string>
+    <string name="electrical_component_inductor_tip">Setzen Sie die Spule in Reihe mit dem Zweig, durch den Sie den Gleichstrom fließen lassen möchten.</string>
+    <string name="electrical_component_inductor_limitation">Keine Simulation von Einschwingvorgängen oder Wechselstrom. Wicklungswiderstand, Sättigung und Verluste werden nicht modelliert.</string>
+    <string name="electrical_component_inductor_example">Kleines Beispiel: eine ideale Spule in Reihe mit einem Widerstand.</string>
+
+    <!-- Amperemeter -->
+    <string name="electrical_component_ammeter_title">Amperemeter</string>
+    <string name="electrical_component_ammeter_short">Amperemeter</string>
+    <string name="electrical_component_ammeter_definition">Ein Messgerät, das den Strom durch einen Zweig anzeigt.</string>
+    <string name="electrical_component_ammeter_use">Verwenden Sie ein Amperemeter, um den Strom eines Reihenzweigs zu prüfen.</string>
+    <string name="electrical_component_ammeter_terminals">Zwei unpolarisierte Anschlüsse; der angezeigte Strom gilt in Richtung von Anschluss 1 nach Anschluss 2.</string>
+    <string name="electrical_component_ammeter_dc">Idealer Kurzschluss ohne Spannungsabfall; zeigt den berechneten Zweigstrom an.</string>
+    <string name="electrical_component_ammeter_tip">Schließen Sie das Amperemeter in Reihe an, niemals direkt parallel zu einer Spannungsquelle.</string>
+    <string name="electrical_component_ammeter_limitation">Ideales Messgerät ohne Messwiderstand, ohne Messbereichsbegrenzung und ohne Belastungsfehler.</string>
+    <string name="electrical_component_ammeter_example">Kleines Beispiel: ein Amperemeter in Reihe mit einem Widerstand.</string>
+
+    <!-- Voltmeter -->
+    <string name="electrical_component_voltmeter_title">Voltmeter</string>
+    <string name="electrical_component_voltmeter_short">Voltmeter</string>
+    <string name="electrical_component_voltmeter_definition">Ein Messgerät, das die Spannung zwischen zwei Knoten anzeigt.</string>
+    <string name="electrical_component_voltmeter_use">Verwenden Sie ein Voltmeter, um die Potentialdifferenz an einem Zweig zu prüfen.</string>
+    <string name="electrical_component_voltmeter_terminals">Zwei unpolarisierte Anschlüsse; die Spannung wird von Anschluss 1 nach Anschluss 2 gemessen.</string>
+    <string name="electrical_component_voltmeter_dc">Idealer offener Stromkreis ohne Strom; zeigt die berechnete Klemmenspannung an.</string>
+    <string name="electrical_component_voltmeter_tip">Schließen Sie das Voltmeter parallel zum Bauteil oder zu den Knoten an, die Sie messen möchten.</string>
+    <string name="electrical_component_voltmeter_limitation">Ideales Messgerät mit unendlichem Eingangswiderstand. Messbereich und Belastung werden nicht simuliert.</string>
+    <string name="electrical_component_voltmeter_example">Kleines Beispiel: ein Voltmeter parallel zu einem Widerstand.</string>
+
+    <!-- Lampe -->
+    <string name="electrical_component_lamp_title">Lampe</string>
+    <string name="electrical_component_lamp_short">Lampe</string>
+    <string name="electrical_component_lamp_definition">Ein ohmscher Verbraucher, dargestellt durch einen festen Widerstand und eine optionale Nennleistung.</string>
+    <string name="electrical_component_lamp_use">Lampen liefern ein anschauliches Beispiel für Widerstand, Strom und elektrische Leistung.</string>
+    <string name="electrical_component_lamp_terminals">Zwei unpolarisierte Anschlüsse.</string>
+    <string name="electrical_component_lamp_dc">Im Gleichstrom-Dauerbetrieb ohmsch: V = I R und P = V I.</string>
+    <string name="electrical_component_lamp_tip">Legen Sie mit dem Widerstand den Lehrstrom fest und vergleichen Sie dann die umgesetzte Leistung mit der Nennleistung.</string>
+    <string name="electrical_component_lamp_limitation">Näherung mit konstantem Widerstand. Lichtausbeute, Glühfadentemperatur und Helligkeit werden nicht simuliert.</string>
+    <string name="electrical_component_lamp_example">Kleines Beispiel: eine Lampe mit 120 Ω, gespeist mit 12 V.</string>
+</resources>

@@ -36,7 +36,17 @@ enum class ErrorKind {
     Unavailable,
 }
 
-data class CalcError(val kind: ErrorKind, val message: String)
+data class CalcError(
+    val kind: ErrorKind,
+    val message: String,
+    /**
+     * Optional additive localization carrier. `null` (the default for every
+     * existing engine) means "show [message] unchanged"; screens resolve a
+     * non-null carrier through `localizedEngineError` and fall back to
+     * [message] if the key or the formatting is invalid.
+     */
+    val l10n: EngineErrorMessage? = null,
+)
 
 sealed interface CalcResult<out T> {
     data class Ok<T>(val value: T) : CalcResult<T>
@@ -47,7 +57,23 @@ sealed interface CalcResult<out T> {
 
 fun <T> ok(value: T): CalcResult<T> = CalcResult.Ok(value)
 
-fun <T> err(kind: ErrorKind, message: String): CalcResult<T> = CalcResult.Err(CalcError(kind, message))
+fun <T> err(
+    kind: ErrorKind,
+    message: String,
+    l10n: EngineErrorMessage? = null,
+): CalcResult<T> = CalcResult.Err(CalcError(kind, message, l10n))
+
+/**
+ * Incremental-migration helper: attach a key and its positional arguments to
+ * an error while leaving the English [message] exactly as it was. Engines that
+ * have not been migrated keep calling `err(kind, message)`.
+ */
+fun <T> errLocalized(
+    kind: ErrorKind,
+    message: String,
+    key: String,
+    vararg args: Any,
+): CalcResult<T> = err(kind, message, EngineErrorMessage(key, args.toList()))
 
 inline fun <T, R> CalcResult<T>.map(transform: (T) -> R): CalcResult<R> = when (this) {
     is CalcResult.Ok -> CalcResult.Ok(transform(value))

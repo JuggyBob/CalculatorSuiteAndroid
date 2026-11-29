@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für Finance-FormulaCard-Erklärungen und
+    Variablenbedeutungen. Schreibweise, Symbole, Konstanten und Zahlenwerte
+    werden als explizite Positionsargumente (%1$s, %2$s, ...) übergeben, damit
+    sie nicht verändert werden können. Übersetzungen fügen dieselben Schlüssel
+    unter values-<locale> hinzu.
+-->
+<resources>
+    <!-- Darlehen -->
+    <string name="explain_finance_loan_explanation">Guthaben, Zinsen und Zahlungen werden in ganzen Cent geführt (%1$s). Die gleichbleibende Rate wird auf den nächsten Cent gerundet, und die letzte Rate gleicht den kleinen Rest aus, sodass die Summe (Σ) der Tilgungszahlungen genau dem Darlehensbetrag entspricht.</string>
+    <string name="explain_finance_loan_var_p">Darlehensbetrag (Kapital)</string>
+    <string name="explain_finance_loan_var_i">Zinssatz pro Zahlungsperiode</string>
+    <string name="explain_finance_loan_var_n">Anzahl der Zahlungen</string>
+
+    <!-- Zinsen -->
+    <string name="explain_finance_interest_explanation_simple">Zinsen werden nur auf das ursprüngliche Kapital gezahlt, daher verläuft das Wachstum geradlinig.</string>
+    <string name="explain_finance_interest_explanation_compound">Zinsen erwirtschaften Zinsen. %1$s ist die Anzahl der Zinsperioden pro Jahr; %2$s ist der Zinssatz pro Einzahlungsperiode und %3$s die Anzahl der Einzahlungen.</string>
+    <string name="explain_finance_interest_var_p">Kapital (Ausgangsbetrag)</string>
+    <string name="explain_finance_interest_var_r">jährlicher Zinssatz in Prozent</string>
+    <string name="explain_finance_interest_var_t">Laufzeit in Jahren</string>
+    <string name="explain_finance_interest_var_n">Zinsperioden pro Jahr</string>
+
+    <!-- Steuer -->
+    <string name="explain_finance_tax_explanation_multi">Jeder Teilsteuersatz wird auf dieselbe Nettobemessungsgrundlage angewendet und die Ergebnisse werden addiert, sodass %1$s wie ein einziger Steuersatz von %2$s wirkt.</string>
+    <string name="explain_finance_tax_explanation_single">Der Steuersatz ist ein Prozentsatz: %1$s bedeutet %2$s. Zwischenergebnisse werden mit 20 signifikanten Stellen berechnet; nur die Belegzeilen werden auf Cent gerundet (%3$s).</string>
+    <string name="explain_finance_tax_var_r">Steuersatz in Prozent</string>
+    <string name="explain_finance_tax_var_net">Betrag vor Steuern (Nettobetrag)</string>
+    <string name="explain_finance_tax_var_gross">Betrag nach Steuern (Bruttobetrag)</string>
+
+    <!-- Trinkgeld -->
+    <string name="explain_finance_tip_explanation">Die Basis ist die Rechnung vor Steuern oder die Rechnung zuzüglich Steuer, je nach Umschalter. Gerundet wird nur der Gesamtbetrag; die Aufteilung erfolgt in ganzen Cent nach dem Größtresterverfahren, sodass sich die Anteile genau zum Gesamtbetrag addieren.</string>
+    <string name="explain_finance_tip_var_base">Betrag, auf den der Trinkgeldprozentsatz angewendet wird</string>
+    <string name="explain_finance_tip_var_shares">Aufteilung des Gesamtbetrags in ganzen Cent</string>
+
+    <!-- Währung -->
+    <string name="explain_finance_currency_explanation">Kreuzkurse werden aus einer einzigen auf USD basierenden Momentaufnahme abgeleitet; der Anzeigebetrag wird auf die kleinste Einheit der Zielwährung gerundet, und der Wert mit voller Genauigkeit bleibt zum Kopieren verfügbar.</string>
+    <string name="explain_finance_currency_var_rate">Kurs des Anbieters für Währung %1$s gegenüber der Basis der Momentaufnahme</string>
+
+    <!-- Maschinell erzeugte Prosa, am Compose-Übergang mit englischem Rückfallwert pro Eintrag aufgelöst -->
+    <string name="explain_finance_loan_disclaimer" formatted="false">Nur eine Schätzung. Gebühren, Versicherungen, Grundsteuern und Zinsänderungen sind nicht berücksichtigt, und das Ergebnis ist kein Angebot eines Kreditgebers.</string>
+    <string name="explain_finance_tax_multi_note" formatted="false">Jeder Teilsteuersatz wird auf dieselbe Basis vor Steuern angewendet und die Ergebnisse werden addiert; für keinen Teil wird Steuer auf die Steuer eines anderen Teils berechnet (keine Steuer-auf-Steuer-Verzinsung).</string>
+    <string name="explain_finance_unit_price_cross_dimension_note" formatted="false">Produkte, die in derselben Dimension gemessen werden, sind vergleichbar (Masse je kg, Volumen je L, Stückzahl je Stück oder Länge je m). Produkte in unterschiedlichen Dimensionen sind nicht vergleichbar.</string>
+    <string name="explain_finance_loan_schedule_note">Es werden die ersten %1$s von %2$s Perioden angezeigt.</string>
+    <string name="explain_finance_unit_price_rejected">%1$s wird in %2$s (%3$s) gemessen; ein Vergleich mit %4$s (%5$s) ist nicht möglich.</string>
+    <string name="explain_finance_loan_payoff_unavailable" formatted="false">Nicht verfügbar</string>
+    <string name="explain_finance_loan_payoff_months">%1$s Monate</string>
+    <string name="explain_finance_loan_payoff_month">%1$s Monat</string>
+    <string name="explain_finance_loan_payoff_years">%1$s Jahre</string>
+    <string name="explain_finance_loan_payoff_year">%1$s Jahr</string>
+    <string name="explain_finance_loan_payoff_years_months">%1$s Jahre %2$s Monate</string>
+    <string name="explain_finance_loan_payoff_years_month">%1$s Jahre %2$s Monat</string>
+    <string name="explain_finance_loan_payoff_year_months">%1$s Jahr %2$s Monate</string>
+    <string name="explain_finance_loan_payoff_year_month">%1$s Jahr %2$s Monat</string>
+    <string name="explain_finance_currency_age_just_now" formatted="false">gerade eben</string>
+    <string name="explain_finance_currency_age_minutes_ago">vor %1$s Minuten</string>
+    <string name="explain_finance_currency_age_minute_ago">vor %1$s Minute</string>
+    <string name="explain_finance_currency_age_hours_ago">vor %1$s Stunden</string>
+    <string name="explain_finance_currency_age_hour_ago">vor %1$s Stunde</string>
+    <string name="explain_finance_currency_age_days_ago">vor %1$s Tagen</string>
+    <string name="explain_finance_currency_age_day_ago">vor %1$s Tag</string>
+    <string name="explain_finance_currency_age_months_ago">vor %1$s Monaten</string>
+    <string name="explain_finance_currency_age_month_ago">vor %1$s Monat</string>
+
+    <!-- Gerätebezogen B/C: Rechenschritte der Steuer und Formel des Einzelsatzes -->
+    <string name="explain_finance_tax_step_tax">Steuer = %1$s × %2$s%% = %3$s</string>
+    <string name="explain_finance_tax_step_gross">Brutto = %1$s + %2$s = %3$s</string>
+    <string name="explain_finance_tax_formula_single">Brutto = Netto × (1 + r ÷ 100)</string>
+
+    <!-- Herausrechnen: Rechenschritte und Formelwörter; die Schreibweise bleibt literal. -->
+    <string name="explain_finance_tax_step_net">Netto = %1$s ÷ (1 + %2$s%%) = %3$s</string>
+    <string name="explain_finance_tax_step_tax_extract">Steuer = %1$s − %2$s = %3$s</string>
+    <string name="explain_finance_loan_formula_payment">%1$s = P · i ÷ (1 − (1 + i)^−n)</string>
+    <string name="explain_finance_tax_formula_multi_add">%1$s = %2$s + Σ %2$s · rᵢ</string>
+    <string name="explain_finance_tax_formula_extract">%1$s = %2$s ÷ (1 + r ÷ 100)</string>
+    <string name="explain_finance_tax_formula_multi_extract">%1$s = %2$s ÷ (1 + Σrᵢ)</string>
+
+    <!-- Neue Erklärungsformeln: Stückpreis, Trinkgeld und Währung -->
+    <string name="explain_finance_unit_price_formula">Stückpreis = Effektiver Preis ÷ Menge in der Vergleichseinheit</string>
+    <string name="explain_finance_unit_price_explanation">Jedes Produkt wird vor dem Vergleich auf eine gemeinsame Einheit umgerechnet (pro kg, pro L, pro Stück oder pro m). Rabatte werden zuerst angewendet, und die Kennzeichnung als „Günstigster“ folgt dem normierten Stückpreis, nie dem Packungspreis.</string>
+    <string name="explain_finance_tip_formula" formatted="false">Trinkgeld = Basis × Trinkgeld% ÷ 100 · Gesamtbetrag = Rechnung + Steuer + Trinkgeld</string>
+    <string name="explain_finance_currency_formula">Umgerechneter Betrag = Betrag × Kurs(nach) ÷ Kurs(von)</string>
+</resources>

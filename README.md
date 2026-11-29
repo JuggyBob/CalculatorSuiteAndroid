@@ -9,19 +9,33 @@
 [![Target SDK](https://img.shields.io/badge/target%20SDK-36-green)](https://developer.android.com/about/versions/16)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-3DDC84?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![Tests](https://img.shields.io/badge/tests-1779%20passing-success)](docs/BUILDING.md)
+[![Tests](https://img.shields.io/badge/tests-2417%20passing-success)](docs/BUILDING.md)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-79589E)](LICENSE)
 
 </div>
 
 ## Screenshots
 
-These images are from an earlier release (3.0-era) and may differ in detail from 3.1.0.
+A curated gallery from the 4.0.0 capture set. Every image below is a 1080 × 2400 portrait capture of the themed interface.
 
-| Main menu | Scientific calculator | Calculus graph |
+**Shell and calculation**
+
+| Calculator page | Scientific calculator | Calculus graph |
 |---|---|---|
-| ![Main menu: the everyday keypad, search, recents and the nine categories](docs/screenshots/01-main-menu.png) | ![Scientific calculator showing sin(30)+2^10 = 1,024.5](docs/screenshots/02-scientific-calculator.png) | ![Calculus tool plotting sin(x) with view controls and shaded-area limits](docs/screenshots/03-calculus-graph.png) |
-| The landing screen: quick arithmetic, search across all 66 tools, and nine categories. | `DEG`/`RAD`/`GRAD`, the full function keypad, memory keys and collapsible reference panels. | Interactive plot with pan, pinch-zoom, an optional `f′` layer and a shaded-area limit. |
+| ![Calculator page with the everyday keypad, DEG/fx toolbar, round History and AI buttons and the three-page dock](docs/screenshots/01-main-menu.png) | ![Scientific calculator showing sin(30) + 2^10 = 1,024.5 with the DEG/RAD/GRAD toolbar and the fx layer](docs/screenshots/02-scientific-calculator.png) | ![Calculus graph plotting sin(x) with view controls, an f′ layer and shaded-area limits](docs/screenshots/03-calculus-graph.png) |
+| Quick arithmetic with a live preview; the dock switches between Calculator, Tools and Settings. | The `fx` chip opens the 18-key scientific layer with `2nd`, `ⁿ√` and `Ans`. | Pan, pinch-zoom, an optional `f′` layer and a shaded-area limit. |
+
+**Settings, circuits and explanations**
+
+| Preferences | Circuit editor | Circuit presets | Explanation accordion |
+|---|---|---|---|
+| ![Preferences page with theme, accent colour, font and language settings](docs/screenshots/04-preferences.png) | ![Full-screen electrical circuit editor with a part shelf and a wired schematic](docs/screenshots/08-circuit-editor.png) | ![Circuit presets list with named circuits to save, open, rename and delete](docs/screenshots/09-circuit-presets.png) | ![Shared explanation accordion with one section expanded and the other panels collapsed](docs/screenshots/10-explanation-accordion.png) |
+| Four themes — System, Light, Dark and true-black Amoled — accent colour, fonts and languages live here. | Place parts, rotate them and wire them with automatic or manual routing. | Up to 24 named circuits survive a restart. | Definition, Formula, Method, Steps and the other panels in one card. |
+
+| Finance | Converters | Accent colour |
+|---|---|---|
+| ![Finance tool showing a calculated result with its explanation card](docs/screenshots/12-finance-tool.png) | ![Converters page with a unit conversion and its worked explanation](docs/screenshots/13-converters.png) | ![Accent colour picker with preset swatches, a custom colour control and a preview](docs/screenshots/18-accent-picker.png) |
+| Loans, interest, tax, tips and unit price. | 23 converter families with the same explanation format. | Presets or a custom colour, applied throughout the app. |
 
 ---
 
@@ -35,6 +49,7 @@ The design goal was **no dead controls**: every button, field and toggle perform
 - **Honest about approximations.** Numerical results are prefixed `≈` and their method is named — adaptive Simpson for definite integrals, RK4 for differential equations, bisection for root scans.
 - **Four themes, including Amoled.** System, Light, Dark and **Amoled** — true black (`#000000`), bypassing dynamic colour, with dark system bars and a black first composed frame.
 - **Splash caveat:** on stock Android in light system mode the platform splash is white for about 1.2 s before an Amoled UI; MIUI launches dark.
+- **Seven languages, 63 fonts.** English, Italian, French, German, Simplified Chinese, Japanese and Russian, with the whole interface following your choice without a restart. Four system faces and 59 bundled open-font families are searchable in Preferences and apply at once.
 - **On-device by default.** Every tool works with the device in aeroplane mode. Three features can use the network: the currency converter fetching reference exchange rates, the AI problem solver talking to the provider **you** chose (the picture goes nowhere else, and only when you press the button), and the update check, which asks GitHub's release page for the newest version on start, at most every three hours, with a cached copy as fallback.
 - **Nothing to sign up for.** There is no account, no advert, no tracker, no crash reporter and no telemetry. The app asks for three permissions — `INTERNET`, `ACCESS_NETWORK_STATE` and `REQUEST_INSTALL_PACKAGES` — the AI feature is off until you turn it on, and everything it stores stays on your own device.
 
@@ -42,14 +57,18 @@ The design goal was **no dead controls**: every button, field and toggle perform
 
 | | |
 |---|---|
-| 🧮 **Everyday keypad** | Live preview as you type, four memory keys, and full-screen expansion that animates over 200 ms with `=` geometry and the display value preserved. |
-| 🔬 **Scientific calculator** | Trig, logs, powers, factorials, `mod`, memory, DEG/RAD/GRAD, and collapsible reference panels that match the keypad exactly. |
+| 📱 **Three-page shell** | Calculator, Tools and Settings live behind a floating liquid-glass dock with a sliding accent. It auto-hides after three seconds and returns from a handle; each page transition is animated. |
+| 🧮 **Everyday keypad** | Live preview as you type, four memory keys, a far-right expression in larger type, and full-screen expansion that animates over 200 ms with the display value preserved. |
+| 🔬 **Scientific calculator** | Trig, logs, powers, factorials, `mod`, memory and DEG/RAD/GRAD. One `fx` chip slides open the 18-key scientific layer, with a `2nd` flip, `ⁿ√` (long-press for the index) and `Ans`, plus shared `sqr`, `cube`, `cbrt`, `root`, `pow`, `log10` and `fact` functions. |
 | ∫ **Calculus workbench** | Fourteen focused tools: derivatives, integrals, limits, Taylor/Maclaurin, Σ and Π notation, infinite series, roots, extrema, an interactive function graph, differential equations, multivariable calculus, Fourier analysis, complex analysis and partial differential equations. The plot grows with the fullscreen view. |
-| ⚡ **Electrical Circuits** | Draw a circuit on a canvas — resistors, sources, switches and a ground — wire it up, and the app solves it by nodal analysis and shows the voltage, current and power of every part, with the working. Eleven electrical calculators come with it. |
-| 🧠 **AI problem solver** | Photograph a mathematical problem. The AI reads it, picks the right Calculator Suite tool, and the app's own engine does the mathematics. Ten providers, your own key, your own model. |
+| ⚡ **Electrical Circuits** | A fitted read-only preview plus a full-screen editor: place parts from a compact shelf, rotate them in 45° steps, and wire them with automatic obstacle-aware routing or manual bends. Capacitors, inductors, ammeters, voltmeters and lamps join resistors, sources and switches; the app solves the steady-state DC circuit and reports voltage, current and power for every part, with the working. Eleven electrical calculators come with it. |
+| 💾 **Circuit presets** | Save, rename, open and delete up to 24 named circuits from the editor; presets survive a restart, and old saved circuits are migrated automatically. |
+| 🧠 **AI problem solver** | Photograph a mathematical problem from the Tools page. The AI reads it, picks the right Calculator Suite tool, and the app's own engine does the mathematics. Ten providers, your own key, your own model. |
 | 🚫 **No sign-up, no adverts, no tracking** | Nothing to create an account for, nothing sold, and every tool works with the network off. |
 | 📐 **Advanced mathematics** | Measure theory, a topology explorer and functional analysis — each computing real values and stating what it does not reach. |
 | 🎨 **Accent colour** | A palette of presets or a custom colour of your own, reaching every button, surface, curve and highlight in the app. |
+| 🅰️ **Fonts** | 63 selectable faces: four system fonts and 59 bundled families (86 TTF files, 59 SIL OFL licences). Search by name in Preferences; the font applies immediately and is remembered across restarts. |
+| 🌐 **Seven languages** | English, Italian, French, German, Simplified Chinese, Japanese and Russian, picked from a dropdown that shows the country flag beside the native name. Tool names, search and explanations follow the choice, with a per-field English fallback. |
 | 📐 **23 converters** | Length, area, volume, mass, temperature, pressure, energy, power, force, torque, speed, acceleration, time, angle, data storage, data transfer, flow, fuel economy, numeric bases, Roman numerals, cooking measures, ring sizes, shoe sizes. |
 | 💷 **6 finance tools** | Currency (live reference rates + offline cache), loan amortisation, compound interest with EAR, sales tax, tips with cent allocation, unit price comparison. |
 | 🩺 **3 health tools** | BMI, caloric burn from MET values, US Navy body-fat estimate. |
@@ -57,12 +76,13 @@ The design goal was **no dead controls**: every button, field and toggle perform
 | 🔍 **Search** | Every tool is findable by name *or* by the words people actually use — `mortgage`, `kcal`, `octal`, `tip`. |
 | ⭐ **Favourites & history** | Starred tools and a local calculation history, both stored on-device. |
 | 🌓 **Four themes** | System, Light, Dark and **Amoled** — true black (`#000000`), bypassing dynamic colour, with dark system bars and a black first composed frame. System mode follows the device and can use Android 12+ wallpaper colours. |
-| 🔎 **Step-by-step analysis** | Eight analysis panels across 17 tools — Definition, Formula, Conditions, Method, Step-by-step work, Interpretation, Verification and Limitations — in eight algebra tools and nine calculus tools. |
+| 🔎 **Step-by-step analysis** | Eight panels — Definition, Formula, Conditions, Method, Step-by-step work, Interpretation, Verification and Limitations — gathered into one shared accordion card, now used by the algebra, calculus, advanced, electrical, converter, finance and scientific tools. Only one section is open at a time, and the prose follows the selected language. |
 | 🌊 **Partial differential equations** | The field renders more smoothly: janky frames fell from 29.91% to 22.22%, the 90th percentile from 34 ms to 22 ms and the worst frame from 101 ms to 34 ms on the same API 36 emulator, with numerical output unchanged. |
-| ⚙️ **Settings hub** | Four pages — Appearance, Calculation, History and data, and About CalcSuite — with leading icons on every setting row. |
+| ⚙️ **Settings hub** | Five pages — Preferences, Calculation, History and data, About CalcSuite and Support — with leading icons on every setting row. Preferences holds themes, accent colour, the font picker and the seven-language picker. |
 | 🇪🇺 **Thousands separator** | Choose automatic, comma, period, space or apostrophe — display only, never affecting how input is parsed. |
 | 🛠️ **Check for updates in the app** | After onboarding, the app checks the project's GitHub release page on start, at most every three hours, and uses a cached copy when there is no network. Notes are read from the latest release; a popup offers an explicit **Download & install now** button, which hands the file to Android's installer for you to confirm, and a per-version **Never show again** option. The About page shows the newest release notes. |
 | 🔒 **Portrait-only** | Locked to portrait app-wide, so no screen or dialog ever rotates unexpectedly. |
+| ⭐ **Support cards** | The Support page includes a **Star the repo** card pointing at the GitHub repository and a **YouTube** card pointing at the project's videos. |
 
 ## Getting the app
 
@@ -71,25 +91,25 @@ Download the signed APK from the
 
 ```bash
 # Verify the download before installing
-sha256sum -c CalculatorSuite-v3.1.0.apk.sha256
+sha256sum -c CalculatorSuite-v4.0.0.apk.sha256
 
 # Install over USB
-adb install CalculatorSuite-v3.1.0.apk
+adb install CalculatorSuite-v4.0.0.apk
 ```
 
 **Requirements:** any phone or tablet running Android 8.0 (API 26) or newer, arm64-v8a or x86_64. It is a single signed APK, with nothing to sign up for. You will need to allow installation from your file manager the first time.
 
-The 3.1.0 APK is signed with the same release key as 3.0.3 (certificate SHA-256 `55071A23…9E02`), so it installs over 3.0.3 with settings and history intact.
+The 4.0.0 APK uses the same release signing key as 3.1.0 (certificate SHA-256 `55071A23…9E02`), so it installs over 3.1.0 with settings and history intact.
 
 ## Usage
 
 1. **Quick maths** — type on the keypad. The result previews live as you type; press `=` to commit it to history.
-2. **Find a tool** — tap the search field and type what you want ("tip", "hex", "mortgage"), or browse a category card.
+2. **Find a tool** — switch to the Tools page, tap **Search tools** and type what you want ("tip", "hex", "mortgage"), or browse a category card.
 3. **Enter data** — most tools recompute live; the rest have an explicit **Calculate** button. Every tool has a **Reset** action in its top bar that restores that tool's defaults.
 4. **Copy or save** — every result card can copy a full-precision value or push the calculation into history.
-5. **Adjust behaviour** — open **Settings**, a hub of four pages: Appearance, Calculation, History and data, and About CalcSuite. They cover theme, accent colour, angle unit, result precision, thousands separator, haptics and wallpaper colours.
-6. **Build a circuit** — open *Electrical Circuits*, put parts on the canvas, wire them together and press *Calculate the circuit*; the app solves the circuit from its own equations and explains how it got there.
-7. **Let the AI read a problem** — tap the brain button, photograph a mathematical problem or pick a picture of one, and the app works it out. You choose the provider, the model and your own key in the AI settings; see the [User Guide](docs/USER_GUIDE.md).
+5. **Adjust behaviour** — open **Settings**, a hub of five pages: Preferences, Calculation, History and data, About CalcSuite and Support. Preferences covers theme, accent colour, font, language, angle unit, result precision, thousands separator, haptics and wallpaper colours.
+6. **Build a circuit** — open *Electrical Circuits*, tap **Edit Circuit** for the full-screen editor, place parts from the shelf, wire them together and press *Calculate the circuit*; the app solves the circuit from its own equations and explains how it got there. You can save the circuit as a preset.
+7. **Let the AI read a problem** — switch to Tools, open the **AI problem solver** card, photograph a mathematical problem or pick a picture of one, and the app works it out. You choose the provider, the model and your own key in the AI settings; see the [User Guide](docs/USER_GUIDE.md).
 
 Number entry accepts `1 234,56` and `1,234.56` interchangeably; the decimal mark always follows your device's region. See the [User Guide](docs/USER_GUIDE.md) for input rules, error messages and common workflows.
 
@@ -101,7 +121,7 @@ You need **JDK 17 or newer** (JDK 21 is what CI uses) and an **Android SDK with 
 git clone https://github.com/JuggyBob/CalculatorSuiteAndroid.git
 cd CalculatorSuiteAndroid
 
-./gradlew :app:testDebugUnitTest   # 1779 JVM unit tests
+./gradlew :app:testDebugUnitTest   # 2417 JVM unit tests
 ./gradlew :app:lintDebug           # Android Lint
 ./gradlew :app:assembleDebug       # app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -117,11 +137,12 @@ Full instructions, build variants and troubleshooting are in [docs/BUILDING.md](
 | Navigation | Navigation Compose 2.8.9 |
 | Architecture | MVU-style `CalcResult<T>` result type, single-`Activity` Compose navigation graph |
 | Persistence | DataStore Preferences 1.1.7 |
+| Localization | Seven in-app locales via `attachBaseContext` (API 26–36); 63 fonts, 4 system and 59 bundled OFL families |
 | Numerics | `java.math.BigDecimal` / `BigInteger` (34-digit `MathContext`), `Double` for numerical calculus |
 | Dates | `java.time` |
 | Networking | `HttpURLConnection` + `org.json` (currency rates, the AI provider you choose, and the GitHub update check) |
 | Build | Gradle 8.13, Android Gradle Plugin 8.13.2, Kotlin Compose plugin |
-| Tests | JUnit 4 on the JVM — 1779 tests, 0 failures, no instrumentation required |
+| Tests | JUnit 4 on the JVM — 2417 tests, 0 failures, no instrumentation required |
 | Min / target SDK | 26 / 36 |
 
 See [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) for the full list with licences, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised.
@@ -173,6 +194,15 @@ Note that this license covers *this project's* code only. Third-party libraries 
 ## Contributing
 
 Contributions are welcome — bug reports, documentation fixes and code alike. See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the project's coding conventions, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations, and [SECURITY.md](SECURITY.md) if you have found a vulnerability rather than a bug.
+
+## Support the project
+
+Calculator Suite is maintained by one person in their spare time. The **Settings → Support** page surfaces two cards for following the project:
+
+- ⭐ **Star the repo** — opens the [GitHub repository](https://github.com/JuggyBob/CalculatorSuiteAndroid), where you can star the project to help it get noticed and read the release notes.
+- ▶️ **YouTube** — points to the project's videos for a visual walkthrough of the calculators and the circuit editor.
+
+Stars, issues and documentation fixes are all appreciated. See [SUPPORT.md](SUPPORT.md) for the full support guide.
 
 ## Reporting problems
 

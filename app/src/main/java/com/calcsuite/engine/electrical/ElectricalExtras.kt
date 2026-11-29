@@ -2,7 +2,7 @@ package com.calcsuite.engine.electrical
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import kotlin.math.PI
@@ -37,7 +37,11 @@ object ElectricalExtras {
         toPrefixId: String,
     ): CalcResult<CalculatorResult> {
         if (value.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "The value cannot be negative.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The value cannot be negative.",
+                EngineErrorKeysElectrical.EXTRAS_VALUE_NEGATIVE,
+            )
         }
         val from = ElectricalUnits.prefix(fromPrefixId)
         val to = ElectricalUnits.prefix(toPrefixId)
@@ -165,15 +169,27 @@ object ElectricalExtras {
      */
     fun fromBands(bands: List<Band>): CalcResult<CalculatorResult> {
         if (bands.size < 3) {
-            return err(ErrorKind.InvalidInput, "A resistor needs at least three bands.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "A resistor needs at least three bands.",
+                EngineErrorKeysElectrical.EXTRAS_BANDS_MIN_THREE,
+            )
         }
         val first = bands[0].digit
         val second = bands[1].digit
         if (first == null || second == null) {
-            return err(ErrorKind.InvalidInput, "The first two bands must be the digits.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The first two bands must be the digits.",
+                EngineErrorKeysElectrical.EXTRAS_BANDS_FIRST_TWO_DIGITS,
+            )
         }
         val multiplier = bands[2].multiplier
-            ?: return err(ErrorKind.InvalidInput, "The third band is the multiplier.")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "The third band is the multiplier.",
+                EngineErrorKeysElectrical.EXTRAS_BANDS_THIRD_MULTIPLIER,
+            )
         val tolerance = bands.getOrNull(3)?.tolerance ?: BigDecimal("20")
         val value = BigDecimal(first * 10 + second).scaleByPowerOfTen(multiplier)
         val low = value.multiply(BigDecimal.ONE.subtract(tolerance.movePointLeft(2)))
@@ -242,7 +258,11 @@ object ElectricalExtras {
      */
     fun toBands(resistance: BigDecimal): CalcResult<CalculatorResult> {
         if (resistance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "The resistance must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The resistance must be greater than zero.",
+                EngineErrorKeysElectrical.EXTRAS_RESISTANCE_POSITIVE,
+            )
         }
         var value = resistance
         var multiplier = 0
@@ -266,9 +286,10 @@ object ElectricalExtras {
         val first = (digits.toInt() / 10)
         val second = (digits.toInt() % 10)
         val multiplierBand = multiplierBands.firstOrNull { it.multiplier == multiplier }
-            ?: return err(
+            ?: return errLocalized(
                 ErrorKind.InvalidInput,
                 "That value needs a multiplier the standard bands do not have.",
+                EngineErrorKeysElectrical.EXTRAS_BANDS_MULTIPLIER_UNAVAILABLE,
             )
         val bands = listOf(
             digitBands[first],
@@ -331,18 +352,35 @@ object ElectricalExtras {
         resistance: BigDecimal?,
     ): CalcResult<CalculatorResult> {
         if (capacitance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "The capacitance must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The capacitance must be greater than zero.",
+                EngineErrorKeysElectrical.EXTRAS_CAPACITANCE_POSITIVE,
+            )
         }
         if (voltage.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "The voltage cannot be negative.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The voltage cannot be negative.",
+                EngineErrorKeysElectrical.EXTRAS_VOLTAGE_NEGATIVE,
+            )
         }
         if (resistance != null && resistance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "The resistance must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The resistance must be greater than zero.",
+                EngineErrorKeysElectrical.EXTRAS_RESISTANCE_POSITIVE,
+            )
         }
-        val c = capacitance.toDouble()
-        val v = voltage.toDouble()
+        val converted = ElectricalMath.finiteDoubles(listOf(capacitance, voltage) + listOfNotNull(resistance))
+            ?: return ElectricalMath.inputError()
+        val c = converted[0]
+        val v = converted[1]
+        val r = resistance?.let { converted[2] }
+        if (c <= 0.0 || (r != null && r <= 0.0)) return ElectricalMath.inputError()
         val charge = c * v
         val energy = 0.5 * c * v * v
+        if (!ElectricalMath.allFinite(charge, energy)) return ElectricalMath.overflowError()
 
         val steps = mutableListOf(
             ExplanationStep(
@@ -371,9 +409,10 @@ object ElectricalExtras {
         val checks = mutableListOf<ExplanationStep>()
         var timeConstant: Double? = null
 
-        if (resistance != null) {
-            val r = resistance.toDouble()
-            timeConstant = r * c
+        if (r != null) {
+            val tau = r * c
+            timeConstant = tau
+            if (!ElectricalMath.allFinite(tau)) return ElectricalMath.overflowError()
             steps.add(
                 ExplanationStep(
                     title = "The time it takes to charge",
@@ -432,16 +471,28 @@ object ElectricalExtras {
         reactancePart: BigDecimal,
     ): CalcResult<CalculatorResult> {
         if (resistance.signum() <= 0 || reactancePart.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Both values must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Both values must be greater than zero.",
+                EngineErrorKeysElectrical.EXTRAS_BOTH_VALUES_POSITIVE,
+            )
         }
-        val r = resistance.toDouble()
-        val second = reactancePart.toDouble()
+        val converted = ElectricalMath.finiteDoubles(listOf(resistance, reactancePart))
+            ?: return ElectricalMath.inputError()
+        val r = converted[0]
+        val second = converted[1]
+        if (r <= 0.0 || second <= 0.0) return ElectricalMath.inputError()
         val isCapacitive = when (kind) {
             "capacitor" -> true
             "inductor" -> false
-            else -> return err(ErrorKind.InvalidInput, "The kind of circuit must be RC or RL.")
+            else -> return errLocalized(
+                ErrorKind.InvalidInput,
+                "The kind of circuit must be RC or RL.",
+                EngineErrorKeysElectrical.EXTRAS_TIMECONSTANT_KIND,
+            )
         }
         val tau = if (isCapacitive) r * second else second / r
+        if (!ElectricalMath.allFinite(tau) || tau <= 0.0) return ElectricalMath.overflowError()
         val symbol = if (isCapacitive) "C" else "L"
         val unit = if (isCapacitive) "F" else "H"
         val formula = if (isCapacitive) "τ = R × C" else "τ = L ÷ R"
@@ -527,25 +578,52 @@ object ElectricalExtras {
         capacitance: BigDecimal?,
     ): CalcResult<CalculatorResult> {
         if (frequency.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "The frequency must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The frequency must be greater than zero.",
+                EngineErrorKeysElectrical.EXTRAS_AC_FREQUENCY_POSITIVE,
+            )
         }
         if (rmsVoltage.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "The voltage cannot be negative.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The voltage cannot be negative.",
+                EngineErrorKeysElectrical.EXTRAS_VOLTAGE_NEGATIVE,
+            )
         }
         if (resistance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "The resistance must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The resistance must be greater than zero.",
+                EngineErrorKeysElectrical.EXTRAS_RESISTANCE_POSITIVE,
+            )
         }
         if (inductance != null && inductance.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "The inductance cannot be negative.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The inductance cannot be negative.",
+                EngineErrorKeysElectrical.EXTRAS_AC_INDUCTANCE_NEGATIVE,
+            )
         }
         if (capacitance != null && capacitance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "The capacitance must be greater than zero.")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The capacitance must be greater than zero.",
+                EngineErrorKeysElectrical.EXTRAS_CAPACITANCE_POSITIVE,
+            )
         }
-        val f = frequency.toDouble()
-        val v = rmsVoltage.toDouble()
-        val r = resistance.toDouble()
-        val l = inductance?.toDouble()
-        val c = capacitance?.toDouble()
+        val converted = ElectricalMath.finiteDoubles(
+            listOf(frequency, rmsVoltage, resistance) + listOfNotNull(inductance, capacitance),
+        ) ?: return ElectricalMath.inputError()
+        val f = converted[0]
+        val v = converted[1]
+        val r = converted[2]
+        var optionalIndex = 3
+        val l = inductance?.let { converted[optionalIndex++] }
+        val c = capacitance?.let { converted[optionalIndex++] }
+        if (f <= 0.0 || r <= 0.0 || (l != null && l < 0.0) || (c != null && c <= 0.0)) {
+            return ElectricalMath.inputError()
+        }
         val omega = 2 * PI * f
         val reactanceInductive = if (l != null) omega * l else 0.0
         val reactanceCapacitive = if (c != null) 1.0 / (omega * c) else 0.0
@@ -557,6 +635,13 @@ object ElectricalExtras {
         val realPower = v * current * powerFactor
         val reactivePower = v * current * sin(phase * PI / 180)
         val peakVoltage = v * sqrt(2.0)
+        if (!ElectricalMath.allFinite(
+            omega, reactanceInductive, reactanceCapacitive, reactance, impedance,
+            current, phase, powerFactor, realPower, reactivePower, peakVoltage,
+        ) || impedance <= 0.0
+        ) {
+            return ElectricalMath.overflowError()
+        }
 
         val steps = mutableListOf(
             ExplanationStep(

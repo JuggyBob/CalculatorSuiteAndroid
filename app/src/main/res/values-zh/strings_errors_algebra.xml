@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    代数引擎错误提示（简体中文）。
+    键名与 values/ 中保持一致，仅翻译显示文本；占位符、格式符号与公式保持不变。
+    键名格式：error_algebra_<tool>_<code>。
+-->
+<resources>
+    <string name="error_algebra_average_enter_at_least_one_number">至少输入一个数字</string>
+    <string name="error_algebra_average_could_not_read_number">无法将“%1$s”识别为数字</string>
+    <string name="error_algebra_common_division_by_zero">除以零</string>
+    <string name="error_algebra_common_expression_nested_too_deeply">表达式嵌套过深</string>
+    <string name="error_algebra_common_exponents_only_0_1_2">仅支持指数 0、1 和 2</string>
+    <string name="error_algebra_common_expression_empty">表达式为空</string>
+    <string name="error_algebra_common_decimal_places_out_of_range">小数位数必须在 0 到 12 之间</string>
+    <string name="error_algebra_average_weight_count_mismatch">每个数值需提供一个权重：数值有 %1$s 个，权重有 %2$s 个</string>
+    <string name="error_algebra_average_negative_weight">权重不能为负数（实际为 %1$s）</string>
+    <string name="error_algebra_average_weight_sum_zero">权重之和为零，因此加权平均数无定义</string>
+    <string name="error_algebra_average_geometric_requires_positive">几何平均数只接受正数（实际为 %1$s）</string>
+    <string name="error_algebra_average_geometric_undefined">这些数值的几何平均数无定义</string>
+    <string name="error_algebra_bivariate_degree_above_two">该表达式的次数高于 2，此求解器无法处理</string>
+    <string name="error_algebra_combinatorics_selection_too_large">组合数过大，无法在此计算</string>
+    <string name="error_algebra_combinatorics_exact_selection_too_many_digits">精确组合数超过 %1$s 位，无法在此显示</string>
+    <string name="error_algebra_combinatorics_arrangement_too_large">排列数过大，无法在此计算</string>
+    <string name="error_algebra_combinatorics_exact_arrangement_too_many_digits">精确排列数超过 %1$s 位，无法在此显示</string>
+    <string name="error_algebra_combinatorics_n_negative">n 不能为负数</string>
+    <string name="error_algebra_combinatorics_factorial_too_large">超过 100 000! 的阶乘对本工具而言过大</string>
+    <string name="error_algebra_combinatorics_r_negative">r 不能为负数</string>
+    <string name="error_algebra_combinatorics_r_exceeds_n">r 不能大于 n</string>
+    <string name="error_algebra_combinatorics_k_negative">k 不能为负数</string>
+    <string name="error_algebra_combinatorics_k_exceeds_n">k 不能大于 n</string>
+    <string name="error_algebra_combinatorics_probability_out_of_range">概率必须在 0 到 1 之间</string>
+    <string name="error_algebra_combinatorics_n_too_large_for_probability">n 过大，无法进行此概率计算</string>
+    <string name="error_algebra_combinatorics_population_negative">总体数量不能为负数</string>
+    <string name="error_algebra_combinatorics_special_items_out_of_range">特殊项目的数量必须在 0 到总体数量之间</string>
+    <string name="error_algebra_combinatorics_drawn_items_out_of_range">抽取项目的数量必须在 0 到总体数量之间</string>
+    <string name="error_algebra_combinatorics_matches_out_of_range">匹配数必须在 0 到 min(drawn, special) 之间</string>
+    <string name="error_algebra_equation_product_degree_above_two">该乘积的次数高于 2，此工具无法求解</string>
+    <string name="error_algebra_equation_enter_expression">请输入表达式</string>
+    <string name="error_algebra_equation_expression_unparseable">无法解析该表达式</string>
+    <string name="error_algebra_equation_unexpected_character">意外的字符“%1$s”</string>
+    <string name="error_algebra_equation_unexpected_token">意外的 %1$s</string>
+    <string name="error_algebra_equation_dividing_by_variable">不支持除以包含 %1$s 的表达式</string>
+    <string name="error_algebra_equation_exponent_not_whole_number">指数必须为整数</string>
+    <string name="error_algebra_equation_malformed_exponent">指数格式错误：“%1$s”</string>
+    <string name="error_algebra_equation_malformed_number">数字格式错误：“%1$s”</string>
+    <string name="error_algebra_equation_unknown_name">未知名称“%1$s”；本工具求解关于“%2$s”的表达式</string>
+    <string name="error_algebra_equation_unsupported_function">此处不支持 \"%1$s\"；本工具只求解 0、1 或 2 次多项式方程。</string>
+<string name="error_algebra_equation_missing_closing_bracket">缺少右括号</string>
+    <string name="error_algebra_equation_include_one_equals_example">请包含一个“=”号，例如 2x + 4 = 10</string>
+    <string name="error_algebra_equation_include_only_one_equals">请只包含一个“=”号</string>
+    <string name="error_algebra_equation_quadratic_switch_mode">该方程是二次方程；请切换到二次模式</string>
+    <string name="error_algebra_equation_discriminant_undefined">无法计算判别式</string>
+    <string name="error_algebra_gcf_lcm_enter_whole_number">至少输入一个整数</string>
+    <string name="error_algebra_gcf_lcm_could_not_read_number">无法将“%1$s”识别为整数</string>
+    <string name="error_algebra_gcf_lcm_gcf_zero_zero_undefined">0 和 0 的最大公约数无定义</string>
+    <string name="error_algebra_gcf_lcm_enter_at_least_one_number">至少输入一个数字</string>
+    <string name="error_algebra_percentage_reference_zero">参考值为零，因此其百分比无定义</string>
+    <string name="error_algebra_percentage_start_zero">起始值为零，因此百分比变化无定义</string>
+    <string name="error_algebra_percentage_decrease_100" formatted="false">恰好减少 100% 后剩余为零，因此无法反推原值</string>
+    <string name="error_algebra_percentage_enter_at_least_one_change">至少输入一个百分比变化</string>
+    <string name="error_algebra_percentage_both_values_zero">两个值均为零，因此相对差异无定义</string>
+    <string name="error_algebra_percentage_values_cancel">两个值相互抵消，因此相对差异无定义</string>
+    <string name="error_algebra_prime_primality_digit_limit">素数检测最多支持 %1$s 位数字</string>
+    <string name="error_algebra_prime_enter_positive_integer">请输入要分解的正整数</string>
+    <string name="error_algebra_prime_zero_no_factorization">0 没有素因数分解：任何素数都能整除它</string>
+    <string name="error_algebra_prime_too_large_to_factor_or_test">该数字过大，无法在此进行因数分解或素数检测</string>
+    <string name="error_algebra_prime_too_large_to_factor_quickly">该数字过大，无法快速分解；仍可检测其素性</string>
+    <string name="error_algebra_prime_could_not_factor_quickly">无法快速分解该数字；仍可检测其素性</string>
+    <string name="error_algebra_prime_internal_check_failed">内部因数分解检查失败，未生成结果</string>
+    <string name="error_algebra_prime_search_digit_limit">素数搜索最多支持 %1$s 位数字</string>
+    <string name="error_algebra_prime_next_beyond_limit">下一个素数超出 %1$s 位的搜索上限</string>
+    <string name="error_algebra_proportion_three_values_needed">四个值中需提供三个；当前仅提供 %1$s 个</string>
+    <string name="error_algebra_proportion_divisor_zero">%1$s 为零，因此无法通过除法求出 %2$s</string>
+    <string name="error_algebra_random_count_at_least_one">个数至少为 1</string>
+    <string name="error_algebra_random_count_limit">一次最多生成 %1$s 个数值</string>
+    <string name="error_algebra_random_no_even">所选范围内没有偶数</string>
+    <string name="error_algebra_random_no_odd">所选范围内没有奇数</string>
+    <string name="error_algebra_random_not_enough_unique">无法生成 %1$s 个不重复的值：所选范围只有 %2$s 个数</string>
+    <string name="error_algebra_random_could_not_draw_distinct">无法抽取足够的不重复值；请减小个数</string>
+    <string name="error_algebra_random_no_value_with_decimals">所选范围内没有保留 %1$s 位小数的值</string>
+    <string name="error_algebra_ratio_enter_ratio">请输入比例，例如 12 : 18</string>
+    <string name="error_algebra_ratio_needs_two_terms_separated">比例至少需要两个用“:”分隔的项</string>
+    <string name="error_algebra_ratio_every_term_needs_number">每一项都必须包含数字</string>
+    <string name="error_algebra_ratio_could_not_read_term">无法将“%1$s”识别为数字或分数</string>
+    <string name="error_algebra_ratio_zero_denominator">项“%1$s”的分母为零</string>
+    <string name="error_algebra_ratio_needs_two_terms">比例至少需要两个项</string>
+    <string name="error_algebra_ratio_terms_not_negative">比例的各项不能为负数</string>
+    <string name="error_algebra_ratio_terms_positive">比例的各项必须大于零</string>
+    <string name="error_algebra_ratio_too_many_decimals">小数位数超过 30 位的项无法精确化简</string>
+    <string name="error_algebra_ratio_scale_factor_positive">比例因子必须大于零</string>
+    <string name="error_algebra_ratio_total_not_negative">总数不能为负数</string>
+    <string name="error_algebra_ratio_term_numbers_out_of_range">项序号必须在 1 到 %1$s 之间</string>
+    <string name="error_algebra_ratio_choose_two_different_terms">请选择两个不同的项</string>
+    <string name="error_algebra_ratio_known_share_positive">已知份额必须大于零</string>
+    <string name="error_algebra_ratio_could_not_simplify_first">无法化简第一个比例</string>
+    <string name="error_algebra_ratio_could_not_simplify_second">无法化简第二个比例</string>
+    <string name="error_algebra_ratio_comparison_needs_two_terms">比较需要两项比例，例如 2 : 3 和 4 : 6</string>
+    <string name="error_algebra_system_nested_too_deeply">方程嵌套过深</string>
+    <string name="error_algebra_system_first_equation_unreadable">无法读取第一个方程：%1$s</string>
+    <string name="error_algebra_system_second_equation_unreadable">无法读取第二个方程：%1$s</string>
+    <string name="error_algebra_system_method_not_applicable">%1$s 不适用于该方程组。适用的方法有：%2$s</string>
+    <string name="error_algebra_system_no_method_chosen">未选择方法。</string>
+    <string name="error_algebra_system_equation_not_solvable_for_y">该方程无法解出 %1$s</string>
+    <string name="error_algebra_system_not_reached">该方程组不在求解器的处理范围内</string>
+    <string name="error_algebra_system_polynomial_not_solved">无法求解该多项式</string>
+    <string name="error_algebra_system_include_one_equals">请包含一个“=”号</string>
+    <string name="error_algebra_system_equation_unreadable">无法读取该方程</string>
+    <string name="error_algebra_system_more_in_expression">表达式中存在多余内容</string>
+    <string name="error_algebra_system_only_number_divided_by">除数只能是数字</string>
+    <string name="error_algebra_system_exponent_not_whole_number">指数不是整数</string>
+    <string name="error_algebra_system_exponent_not_number">指数不是数字</string>
+    <string name="error_algebra_system_number_not_number">“%1$s”不是数字</string>
+    <string name="error_algebra_system_name_not_unknown">“%1$s”不是未知数</string>
+    <string name="error_algebra_system_bracket_not_closed">括号未闭合</string>
+    <string name="error_algebra_system_expression_not_complete">表达式不完整</string>
+    <string name="error_algebra_system_expression_too_high_degree">该表达式的次数过高</string>
+
+    <!-- 补充：不等式输入校验 -->
+    <string name="error_algebra_inequality_nested_too_deeply">不等式嵌套过深</string>
+    <string name="error_algebra_inequality_enter_inequality">请输入要求解的不等式</string>
+    <string name="error_algebra_inequality_could_not_read">无法读取该不等式</string>
+    <string name="error_algebra_inequality_mode_expects_single">此模式只接受一个不等式。更多不等式请使用复合模式或方程组模式。</string>
+    <string name="error_algebra_inequality_mode_expects_chain">此模式需要由两个比较组成的不等式链，例如 -2 &lt; 3x + 1 &lt;= 10。</string>
+    <string name="error_algebra_inequality_mode_expects_system">此模式需要多个不等式，每个输入框一个，且必须同时成立。</string>
+    <string name="error_algebra_inequality_enter_at_least_one">请至少输入一个不等式</string>
+    <string name="error_algebra_inequality_not_evaluable">该表达式在数轴上任何位置都无法求值，因此无解可求。请检查函数及其参数是否书写正确。</string>
+    <string name="error_algebra_inequality_two_vars_need_two">二元方程组需要两个未知数，例如 x 和 y</string>
+    <string name="error_algebra_inequality_cannot_draw_or">此模式不能在不等式之间画出 \"或\"。请分别求解每个不等式。</string>
+    <string name="error_algebra_inequality_system_not_linear">只有当每个不等式对 %1$s 和 %2$s 都是线性的，才能求解该方程组。像 %1$s^2 或 %1$s·%2$s 这样的项会使可行域弯曲，本工具无法绘制。</string>
+    <string name="error_algebra_inequality_equality_no_region">二元方程组中的等式描述的是一条直线而非区域，因此没有可着色的可行域。</string>
+    <string name="error_algebra_inequality_not_a_number">\"%1$s\" 不是数字</string>
+    <string name="error_algebra_inequality_unknown_character">\"%1$s\" 不是本工具能识别的内容</string>
+    <string name="error_algebra_inequality_expected">应为 %1$s</string>
+    <string name="error_algebra_inequality_needs_comparison">不等式需要比较符，例如 &lt;、&gt;、≤ 或 ≥</string>
+    <string name="error_algebra_inequality_unknown_comparison">\"%1$s\" 不是本工具能识别的比较符</string>
+    <string name="error_algebra_inequality_abs_needs_closing">绝对值需要闭合的 |</string>
+    <string name="error_algebra_inequality_unknown_function">未知函数 \"%1$s\"</string>
+    <string name="error_algebra_inequality_needs_single_comparison">不等式需要一个比较符，例如 &lt;、&gt;、≤ 或 ≥</string>
+    <string name="error_algebra_inequality_too_many_variables">本工具只解一元不等式，但输入中出现了 %1$s</string>
+    <string name="error_algebra_inequality_needs_variable">不等式需要一个未知数，例如 x</string>
+</resources>

@@ -1,8 +1,9 @@
 package com.calcsuite.engine.finance
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysFinance
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.map
 import com.calcsuite.core.ok
 import java.math.BigDecimal
@@ -24,9 +25,10 @@ import java.math.RoundingMode
  *
  * ## Extras
  * An extra amount can be added to every payment and/or as a one-off lump sum
- * in a chosen period. The schedule is recomputed period by period, so the
- * payoff date and the interest saved follow from the loop — they are never
- * estimated with a shortcut formula.
+ * in a chosen period. Extras are normalized to whole cents (HALF_UP) before
+ * scheduling. The schedule is recomputed period by period, so the payoff date
+ * and the interest saved follow from the loop — they are never estimated with
+ * a shortcut formula.
  *
  * ## Interest
  * `i = annualRate% / 100 / paymentsPerYear`, `payment = P·i / (1 − (1+i)^−n)`
@@ -98,43 +100,90 @@ object LoanEngine {
 
     fun compute(input: LoanInput): CalcResult<LoanResult> {
         if (input.principal.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Principal must be greater than zero")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Principal must be greater than zero",
+                EngineErrorKeysFinance.LOAN_PRINCIPAL_POSITIVE,
+            )
         }
         if (input.annualRatePct.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Interest rate must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Interest rate must not be negative",
+                EngineErrorKeysFinance.LOAN_RATE_NEGATIVE,
+            )
         }
         if (input.paymentsPerYear < 1 || input.paymentsPerYear > 366) {
-            return err(ErrorKind.InvalidInput, "Payments per year must be between 1 and 366")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Payments per year must be between 1 and 366",
+                EngineErrorKeysFinance.LOAN_PPY_RANGE,
+            )
         }
         if (input.extraPerPeriod.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Extra payment must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Extra payment must not be negative",
+                EngineErrorKeysFinance.LOAN_EXTRA_NEGATIVE,
+            )
         }
         if (input.oneOffExtra.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "One-off extra payment must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "One-off extra payment must not be negative",
+                EngineErrorKeysFinance.LOAN_ONEOFF_NEGATIVE,
+            )
         }
 
         val periods = contractualPeriods(input)
-            ?: return err(ErrorKind.Insufficient, "Enter a term or a number of payments")
+            ?: return errLocalized(
+                ErrorKind.Insufficient,
+                "Enter a term or a number of payments",
+                EngineErrorKeysFinance.LOAN_TERM_OR_PAYMENTS,
+            )
         if (input.termYears != null && input.termYears.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Term must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Term must not be negative",
+                EngineErrorKeysFinance.LOAN_TERM_NEGATIVE,
+            )
         }
         if (periods < 1) {
-            return err(ErrorKind.InvalidInput, "The loan must have at least one payment")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The loan must have at least one payment",
+                EngineErrorKeysFinance.LOAN_AT_LEAST_ONE_PAYMENT,
+            )
         }
         if (periods > MAX_PERIODS) {
-            return err(ErrorKind.InvalidInput, "The term is too long (at most $MAX_PERIODS payments)")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The term is too long (at most $MAX_PERIODS payments)",
+                EngineErrorKeysFinance.LOAN_TERM_TOO_LONG,
+                MAX_PERIODS,
+            )
         }
         if (input.oneOffExtra.signum() > 0 && input.oneOffAtPeriod !in 1..periods) {
-            return err(
+            return errLocalized(
                 ErrorKind.InvalidInput,
                 "The one-off payment period must be between 1 and $periods",
+                EngineErrorKeysFinance.LOAN_ONEOFF_PERIOD_RANGE,
+                periods,
             )
         }
 
         val principal = input.principal.setScale(2, RoundingMode.HALF_UP)
         if (principal.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Principal must be at least 0.01")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Principal must be at least 0.01",
+                EngineErrorKeysFinance.LOAN_PRINCIPAL_MIN,
+            )
         }
+        // Extras participate in the same whole-cent schedule as every other
+        // amount. Normalize them once, before the amortisation loop.
+        val extraPerPeriod = input.extraPerPeriod.setScale(2, RoundingMode.HALF_UP)
+        val oneOffExtra = input.oneOffExtra.setScale(2, RoundingMode.HALF_UP)
         val perYear = BigDecimal.valueOf(input.paymentsPerYear.toLong())
         val ratePerPeriod = input.annualRatePct.divide(HUNDRED, MC).divide(perYear, MC)
 
@@ -148,9 +197,10 @@ object LoanEngine {
         }
         val scheduledPayment = paymentExact.setScale(2, RoundingMode.HALF_UP)
         if (scheduledPayment.signum() <= 0) {
-            return err(
+            return errLocalized(
                 ErrorKind.InvalidInput,
                 "The payment rounds to zero; increase the principal or shorten the term",
+                EngineErrorKeysFinance.LOAN_PAYMENT_ROUNDS_TO_ZERO,
             )
         }
 
@@ -163,8 +213,8 @@ object LoanEngine {
         while (balance.signum() > 0 && period < periods + 2) {
             period += 1
             val interest = balance.multiply(ratePerPeriod, MC).setScale(2, RoundingMode.HALF_UP)
-            val extra = input.extraPerPeriod.add(
-                if (period == input.oneOffAtPeriod) input.oneOffExtra else BigDecimal.ZERO,
+            val extra = extraPerPeriod.add(
+                if (period == input.oneOffAtPeriod) oneOffExtra else BigDecimal.ZERO,
             )
             val due = balance.add(interest)
             var payment = scheduledPayment.add(extra, MC)
@@ -182,9 +232,10 @@ object LoanEngine {
             }
             val principalPart = payment.subtract(interest)
             if (principalPart.signum() <= 0) {
-                return err(
+                return errLocalized(
                     ErrorKind.InvalidInput,
                     "The periodic payment does not cover the interest; check the rate and term",
+                    EngineErrorKeysFinance.LOAN_PAYMENT_BELOW_INTEREST,
                 )
             }
             balance = balance.subtract(principalPart)
@@ -203,9 +254,10 @@ object LoanEngine {
         }
 
         if (balance.signum() > 0) {
-            return err(
+            return errLocalized(
                 ErrorKind.Undefined,
                 "The loan does not amortise with these payments; check the inputs",
+                EngineErrorKeysFinance.LOAN_NOT_AMORTISING,
             )
         }
 

@@ -2,8 +2,9 @@ package com.calcsuite.engine.convert
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigDecimal
 
 /**
@@ -98,12 +99,23 @@ object CookingEngine {
 
     /** Same-dimension conversion; crossing mass/volume is an error here. */
     fun convert(value: BigDecimal, fromId: String, toId: String): CalcResult<BigDecimal> {
-        val from = unit(fromId) ?: return err(ErrorKind.InvalidInput, "Unknown source unit")
-        val to = unit(toId) ?: return err(ErrorKind.InvalidInput, "Unknown target unit")
+        val from = unit(fromId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown source unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_SOURCE,
+            )
+        val to = unit(toId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown target unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
+            )
         if (from.dimension != to.dimension) {
-            return err(
+            return errLocalized(
                 ErrorKind.Inconsistent,
                 "Converting between volume and mass requires an ingredient density",
+                EngineErrorKeysConvert.CONVERT_COOKING_CROSS_DIMENSION,
             )
         }
         val base = value.multiply(from.factorToBase, UnitFamily.CTX)
@@ -120,13 +132,27 @@ object CookingEngine {
         toId: String,
         densityGPerMl: BigDecimal,
     ): CalcResult<BigDecimal> {
-        val from = unit(fromId) ?: return err(ErrorKind.InvalidInput, "Unknown source unit")
-        val to = unit(toId) ?: return err(ErrorKind.InvalidInput, "Unknown target unit")
+        val from = unit(fromId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown source unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_SOURCE,
+            )
+        val to = unit(toId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown target unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
+            )
         if (from.dimension == to.dimension) {
             return convert(value, fromId, toId)
         }
         if (densityGPerMl.signum() <= 0) {
-            return err(ErrorKind.Domain, "Density must be greater than zero")
+            return errLocalized(
+                ErrorKind.Domain,
+                "Density must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_COOKING_DENSITY_NOT_POSITIVE,
+            )
         }
         val base = value.multiply(from.factorToBase, UnitFamily.CTX)
         val targetBase = when {

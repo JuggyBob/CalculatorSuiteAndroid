@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AI 解题助手 -->
+    <string name="ai_solve_title">AI 解题助手</string>
+    <string name="ai_solve_subtitle">从图片中读取题目</string>
+    <string name="ai_settings_title">AI 设置</string>
+    <string name="ai_setup_title">AI 功能尚未设置</string>
+    <string name="ai_setup_description">选择服务商、输入想用的模型并粘贴密钥，应用就能读取数学题目的照片，并使用 Calculator Suite 自带的引擎求解。</string>
+    <string name="ai_setup_action">设置 AI 功能</string>
+    <string name="ai_problem_title">题目</string>
+    <string name="ai_problem_description">拍下题目或从相册中选择图片。应用会读取问题并交给合适的 Calculator Suite 工具，由工具完成计算。</string>
+    <string name="ai_take_photo">拍照</string>
+    <string name="ai_pick_picture">选择图片</string>
+    <string name="ai_picture_title">图片</string>
+    <string name="ai_choose_another">重新选择</string>
+    <string name="ai_read_problem">读取题目</string>
+    <string name="ai_reading_title">正在读取题目</string>
+    <string name="ai_reading_description">模型正在读取图片。答案由 Calculator Suite 自行计算得出。</string>
+    <string name="ai_interpretation_title">模型读取到的内容</string>
+    <string name="ai_tool_label">工具</string>
+    <string name="ai_ambiguous_fallback">图片不够清晰，无法准确识别题目。请重新拍摄更近的照片，或直接在工具中输入题目。</string>
+    <string name="ai_unsupported_fallback">没有 Calculator Suite 工具能求解此题。你可以在合适的工具中手动计算。</string>
+    <string name="ai_correct_inputs">修改输入</string>
+    <string name="ai_solution_title">解答</string>
+    <string name="ai_step_by_step">分步解答</string>
+    <string name="ai_answer_label">答案</string>
+    <string name="ai_engine_form">引擎自身的表达形式</string>
+    <string name="ai_copy_answer">复制答案</string>
+    <string name="ai_solve_again">重新求解</string>
+    <string name="ai_open_in_calculator">在计算器中打开</string>
+    <string name="ai_no_tool_for_answer">此版本中没有可以打开该答案的工具。</string>
+    <string name="ai_problem_submitted_title">已提交题目</string>
+    <string name="ai_picture_unavailable">图片无法显示，但仍会发送。</string>
+    <string name="ai_picture_cd">数学题目的图片</string>
+
+    <!-- AI 设置 -->
+    <string name="ai_settings_subtitle">服务商、模型和密钥</string>
+    <string name="ai_provider_title">服务商</string>
+    <string name="ai_provider_label">由谁回答</string>
+    <string name="ai_provider_search">搜索服务商</string>
+    <string name="ai_model_title">模型</string>
+    <string name="ai_model_name_label">模型名称</string>
+    <string name="ai_model_name_placeholder">例如 %1$s</string>
+    <string name="ai_model_name_help">名称会按输入内容原样使用，因此可使用服务商提供的任意模型，包括新发布的模型。</string>
+    <string name="ai_save_model">保存模型</string>
+    <string name="ai_key_title">密钥</string>
+    <string name="ai_api_key_label">API 密钥</string>
+    <string name="ai_hide_key_cd">隐藏密钥</string>
+    <string name="ai_show_key_cd">显示密钥</string>
+    <string name="ai_key_saved">已为 %1$s 保存密钥。输入新密钥即可替换。</string>
+    <string name="ai_key_not_saved">密钥由手机的密钥库保存，不在应用的设置中。</string>
+    <string name="ai_save_key">保存密钥</string>
+    <string name="ai_key_save_failed">无法保存密钥。请检查可用空间后重试。</string>
+    <string name="ai_remove_key">移除密钥</string>
+    <string name="ai_connection_title">连接</string>
+    <string name="ai_connection_description">会向服务商发送一条简短消息以检查密钥和模型。这几乎不产生费用，并能立即告诉你两者是否可用。</string>
+    <string name="ai_test_connection">测试连接</string>
+    <string name="ai_testing">正在测试…</string>
+    <string name="ai_about_sends_title">应用发送的内容</string>
+    <string name="ai_sends_description">图片和问题只会发送给你选择的服务商 %1$s。其他服务无法看到，且在你按下按钮前不会发送任何内容。</string>
+    <string name="ai_sends_model_note">模型只负责读取题目并选择工具。计算由 Calculator Suite 自带的引擎完成，因此答案是应用的答案，而非模型的答案。</string>
+    <string name="ai_vision_requirement">模型必须支持读取图片。%1$s</string>
+
+    <!-- 修改输入对话框 -->
+    <string name="ai_inputs_title_fallback">输入内容</string>
+    <string name="ai_inputs_instructions">请检查从图片中读取的内容。工具将按此处填写的内容重新运行。</string>
+    <string name="ai_run_inputs">运行</string>
+    <string name="ai_cancel">取消</string>
+
+    <!-- 引擎生成的方法说明及答案标题 -->
+    <string name="ai_method_symbolic_differentiation">符号微分</string>
+    <string name="ai_method_found_by_sampling">通过在该区间取样求得</string>
+    <string name="ai_method_solved_numerically">通过数值方法求解</string>
+    <string name="ai_method_cramers_rule">用克拉默法则求解</string>
+    <string name="ai_method_angle_between_vectors">两个向量之间的夹角</string>
+    <string name="ai_method_fourier_numerical">傅里叶系数通过数值方法计算</string>
+    <string name="ai_method_field_numerical">场通过数值方法计算</string>
+    <string name="ai_fallback_no_roots_in_interval">在该区间内未找到根。</string>
+    <string name="ai_fallback_no_stationary_points">在该区间内未找到驻点。</string>
+    <string name="ai_fallback_equation_solved">方程已求解。</string>
+    <string name="ai_fallback_no_roots">没有根。</string>
+    <string name="ai_fallback_field_computed">场已计算。</string>
+    <string name="ai_fallback_no_solution">无解。</string>
+
+    <!-- 结果及“修改输入”对话框中显示的工具名称。工具标识、说明、语法和模型提示词保持英文。 -->
+    <string name="ai_tool_title_derivative">导数</string>
+    <string name="ai_tool_title_integral">积分</string>
+    <string name="ai_tool_title_limit">极限</string>
+    <string name="ai_tool_title_summation">求和</string>
+    <string name="ai_tool_title_taylor_series">泰勒级数</string>
+    <string name="ai_tool_title_series_convergence">级数收敛性</string>
+    <string name="ai_tool_title_roots">根</string>
+    <string name="ai_tool_title_extrema">极值</string>
+    <string name="ai_tool_title_differential_equation">微分方程</string>
+    <string name="ai_tool_title_partial_derivative">偏导数</string>
+    <string name="ai_tool_title_linear_equation">线性方程</string>
+    <string name="ai_tool_title_quadratic_equation">二次方程</string>
+    <string name="ai_tool_title_two_equations_two_unknowns">两个方程，两个未知数</string>
+    <string name="ai_tool_title_inequality">不等式</string>
+    <string name="ai_tool_title_highest_common_factor">最大公因数</string>
+    <string name="ai_tool_title_lowest_common_multiple">最小公倍数</string>
+    <string name="ai_tool_title_prime_factorisation">质因数分解</string>
+    <string name="ai_tool_title_combinations_and_permutations">组合与排列</string>
+    <string name="ai_tool_title_vectors_and_matrices">向量与矩阵</string>
+    <string name="ai_tool_title_measure_of_a_set">集合的测度</string>
+    <string name="ai_tool_title_complex_numbers">复数</string>
+    <string name="ai_tool_title_fourier_series">傅里叶级数</string>
+    <string name="ai_tool_title_partial_differential_equation">偏微分方程</string>
+
+    <!-- 提交的输入旁显示的参数标签。每项的键是模型使用的名称，始终不变。 -->
+    <string name="ai_arg_expression">表达式</string>
+    <string name="ai_arg_variable">变量</string>
+    <string name="ai_arg_lower_bound">下限</string>
+    <string name="ai_arg_upper_bound">上限</string>
+    <string name="ai_arg_point">点</string>
+    <string name="ai_arg_from">起点</string>
+    <string name="ai_arg_to">终点</string>
+    <string name="ai_arg_first_term">首项</string>
+    <string name="ai_arg_last_term">末项</string>
+    <string name="ai_arg_centre">中心</string>
+    <string name="ai_arg_order">阶数</string>
+    <string name="ai_arg_equation">方程</string>
+    <string name="ai_arg_initial_point">初始点</string>
+    <string name="ai_arg_initial_value">初始值</string>
+    <string name="ai_arg_second_variable">第二个变量</string>
+    <string name="ai_arg_a1">a1</string>
+    <string name="ai_arg_b1">b1</string>
+    <string name="ai_arg_c1">c1</string>
+    <string name="ai_arg_a2">a2</string>
+    <string name="ai_arg_b2">b2</string>
+    <string name="ai_arg_c2">c2</string>
+    <string name="ai_arg_inequality">不等式</string>
+    <string name="ai_arg_first">第一个</string>
+    <string name="ai_arg_second">第二个</string>
+    <string name="ai_arg_number">数值</string>
+    <string name="ai_arg_n">n</string>
+    <string name="ai_arg_r">r</string>
+    <string name="ai_arg_operation">运算</string>
+    <string name="ai_arg_first_vector">第一个向量</string>
+    <string name="ai_arg_second_vector">第二个向量</string>
+    <string name="ai_arg_first_set">第一个集合</string>
+    <string name="ai_arg_second_set">第二个集合</string>
+    <string name="ai_arg_initial">初始条件</string>
+    <string name="ai_arg_boundary">边界</string>
+    <string name="ai_arg_length">长度</string>
+
+    <!-- AI 设置中显示的视觉功能说明。服务商品牌名称保持原名。 -->
+    <string name="ai_vision_note_openai">视觉功能需要 gpt-4o 或更新的模型。</string>
+    <string name="ai_vision_note_anthropic">目前所有 Claude 模型都能读取图片。</string>
+    <string name="ai_vision_note_gemini">Gemini Pro 和 Flash 模型能读取图片。</string>
+    <string name="ai_vision_note_hosted_many">视觉功能取决于所选模型；许多托管模型能读取图片。</string>
+    <string name="ai_vision_note_deepseek">只有 Flash 模型能读取图片；Pro 模型仅支持文本。</string>
+    <string name="ai_vision_note_groq">视觉功能取决于所选模型；部分托管模型能读取图片。</string>
+    <string name="ai_vision_note_mistral">视觉功能需要 Pixtral 模型；其他 Mistral 模型仅支持文本。</string>
+    <string name="ai_vision_note_xai">视觉功能取决于所选模型；Grok 视觉模型能读取图片。</string>
+
+    <!-- 运行时错误与连接测试结果 -->
+    <string name="ai_runtime_picture_open_failed">无法打开该图片。</string>
+    <string name="ai_runtime_picture_type_unsupported">该图片不是 JPEG、PNG 或 WebP 文件，无法读取。</string>
+    <string name="ai_runtime_picture_too_large">该图片过大，无法发送。</string>
+    <string name="ai_runtime_picture_decode_failed">无法解码该图片。</string>
+
+    <string name="ai_runtime_api_key_missing">尚未为 %1$s 输入 API 密钥。</string>
+    <string name="ai_runtime_model_missing">尚未为 %1$s 输入模型。</string>
+    <string name="ai_runtime_problem_ambiguous">题目不够清晰，无法求解。</string>
+    <string name="ai_runtime_problem_unsupported">没有 Calculator Suite 工具能求解此题。</string>
+    <string name="ai_runtime_problem_unread">未能读取题目。</string>
+    <string name="ai_runtime_tool_not_chosen">模型未选择工具。</string>
+    <string name="ai_runtime_configure_first">请先指定 AI 功能要使用的服务商、模型和密钥。</string>
+    <string name="ai_runtime_model_reply_unreadable">无法读取模型的回复。</string>
+    <string name="ai_runtime_model_reply_no_action">模型的回复未说明应执行的操作。</string>
+    <string name="ai_runtime_model_tool_unknown">模型选择了不存在的工具：&quot;%1$s&quot;。</string>
+
+    <string name="ai_runtime_provider_reply_unreadable">无法读取 %1$s 的回复。</string>
+    <string name="ai_runtime_provider_reply_truncated">%1$s 的回复被截断。请尝试更短的题目。</string>
+    <string name="ai_runtime_provider_reply_empty">%1$s 的回复为空。</string>
+    <string name="ai_runtime_provider_error">服务商报告了错误。</string>
+    <string name="ai_runtime_api_key_refused">API 密钥被拒绝。请检查密钥后重试。</string>
+    <string name="ai_runtime_model_unavailable">服务商没有该模型。请检查模型名称。</string>
+    <string name="ai_runtime_quota_exhausted">配额已用尽，或请求过于频繁。请稍后重试。</string>
+    <string name="ai_runtime_image_too_large">图片对此服务商而言过大。</string>
+    <string name="ai_runtime_provider_trouble">服务商当前出现问题。</string>
+    <string name="ai_runtime_model_no_vision">此模型无法读取图片。请选择支持图片的模型。</string>
+    <string name="ai_runtime_request_rejected">服务商拒绝了请求。</string>
+    <string name="ai_runtime_no_connection">无法连接到 %1$s。</string>
+    <string name="ai_runtime_provider_timeout">服务商未及时响应。</string>
+    <string name="ai_runtime_provider_unreachable">无法访问服务商。</string>
+
+    <string name="ai_runtime_connection_model_required">请先输入模型名称。</string>
+    <string name="ai_runtime_connection_key_required">请先输入 API 密钥。</string>
+    <string name="ai_runtime_connection_works">与 %1$s 的连接正常，模型 %2$s 已响应。</string>
+    <string name="ai_runtime_connection_empty">服务商接受了请求，但未返回任何内容。</string>
+    <string name="ai_runtime_connection_works_generic">服务商已响应，说明密钥和模型均可正常使用。</string>
+
+    <string name="ai_runtime_tool_unknown">没有名为 &quot;%1$s&quot; 的数学工具。</string>
+    <string name="ai_runtime_tool_run_failed">无法运行该工具。</string>
+    <string name="ai_runtime_argument_required">%1$s 需要 %2$s。</string>
+    <string name="ai_runtime_argument_too_long">%1$s 过长。</string>
+    <string name="ai_runtime_tool_not_ready">%1$s 尚未就绪。</string>
+    <string name="ai_runtime_first_index_integer">第一个索引必须是整数。</string>
+    <string name="ai_runtime_last_index_integer">最后一个索引必须是整数。</string>
+    <string name="ai_runtime_equation_unsupported">此处无法求解该方程。</string>
+    <string name="ai_runtime_coefficient_number">%1$s 必须是数字。</string>
+    <string name="ai_runtime_system_verification_failed">答案不满足这两个方程。请检查系数。</string>
+    <string name="ai_runtime_inequality_system_unsupported">这是一个不等式方程组；请使用平面图。</string>
+    <string name="ai_runtime_first_number_integer">第一个数字必须是整数。</string>
+    <string name="ai_runtime_second_number_integer">第二个数字必须是整数。</string>
+    <string name="ai_runtime_number_integer">该数字必须是整数。</string>
+    <string name="ai_runtime_n_integer">n 必须是整数。</string>
+    <string name="ai_runtime_r_integer">r 必须是整数。</string>
+    <string name="ai_runtime_distance_second_vector">计算距离需要第二个向量。</string>
+    <string name="ai_runtime_angle_second_vector">计算夹角需要第二个向量。</string>
+    <string name="ai_runtime_vectors_no_angle">这两个向量之间不存在夹角。</string>
+    <string name="ai_runtime_inner_product_second_vector">计算内积需要第二个向量。</string>
+    <string name="ai_runtime_projection_second_vector">计算投影需要第二个向量。</string>
+    <string name="ai_runtime_vector_not_projectable">无法将向量投影到该向量上。</string>
+    <string name="ai_runtime_least_squares_pairs">最小二乘拟合需要以 x,y 对形式提供各点。</string>
+    <string name="ai_runtime_fit_failed">无法完成拟合。</string>
+    <string name="ai_runtime_vector_operation_invalid">向量运算必须是 norm、distance、angle、inner_product、projection、gram_schmidt 或 least_squares。</string>
+    <string name="ai_runtime_complex_point_format">该点由实部和虚部组成，两者用逗号分隔。</string>
+    <string name="ai_runtime_complex_real_number">实部必须是数字。</string>
+    <string name="ai_runtime_complex_imaginary_number">虚部必须是数字。</string>
+    <string name="ai_runtime_function_evaluation_failed">无法在该点计算函数。</string>
+    <string name="ai_runtime_interval_positive">区间长度必须大于零。</string>
+    <string name="ai_runtime_fourier_series_failed">无法构造该级数。</string>
+    <string name="ai_runtime_pde_equation_invalid">方程必须是 heat、wave、laplace 或 poisson。</string>
+    <string name="ai_runtime_numbers_invalid">这些数字不可接受。</string>
+    <string name="ai_runtime_set_format">集合以两个边界表示，两者用逗号分隔。</string>
+    <string name="ai_runtime_value_not_number">&quot;%1$s&quot; 不是数字。</string>
+    <string name="ai_runtime_bound_order">上界不得小于下界。</string>
+    <string name="ai_runtime_vector_minimum">向量至少需要两个数字。</string>
+</resources>

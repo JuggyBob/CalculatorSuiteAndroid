@@ -96,6 +96,26 @@ class ComplexAnalysisTest {
         assertEquals(ComplexAnalysis.Singularity.REGULAR, result.classification)
     }
 
+    @Test fun aLargeFiniteValueIsStillARegularPoint() {
+        val result = ComplexAnalysis.singularity(parse("1e20"), "z", ComplexNum.ZERO)
+        assertEquals(ComplexAnalysis.Singularity.REGULAR, result.classification)
+        val overflowingModulus = ComplexAnalysis.singularity(
+            parse("z"), "z", ComplexNum(Double.MAX_VALUE, Double.MAX_VALUE),
+        )
+        assertEquals(ComplexAnalysis.Singularity.REGULAR, overflowingModulus.classification)
+    }
+
+    @Test fun aSeventhOrderPoleIsNotCalledEssential() {
+        val result = ComplexAnalysis.singularity(parse("1/z^7"), "z", ComplexNum.ZERO)
+        assertEquals(ComplexAnalysis.Singularity.POLE, result.classification)
+        assertEquals(7, result.order)
+    }
+
+    @Test fun anOrderAboveTheSearchLimitIsUnknownRatherThanEssential() {
+        val result = ComplexAnalysis.singularity(parse("1/z^33"), "z", ComplexNum.ZERO)
+        assertEquals(ComplexAnalysis.Singularity.UNKNOWN, result.classification)
+    }
+
     @Test fun theResidueTheoremGivesTwoPiITimesTheSum() {
         val residues = listOf(ComplexNum(0.0, 0.0) to ComplexNum(1.0, 0.0))
         val value = ComplexAnalysis.residueTheorem(residues)

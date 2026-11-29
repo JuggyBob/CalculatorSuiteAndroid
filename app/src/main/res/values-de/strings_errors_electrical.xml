@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fehlermeldungen der Elektrotechnik-Engine (kanonische Werte Englisch / en-GB).
+    Die Electrical-Agenten ergänzen hier nur weitere Strings; ändern Sie niemals
+    einen bestehenden Wert, da er der byte-genaue Fallback für JVM-Assertions
+    ist. Ergänzen Sie in derselben Änderung den passenden Eintrag in
+    EngineErrorResElectrical.IDS.
+    Schlüsselbenennung: error_electrical_<tool>_<code>.
+-->
+<resources>
+    <string name="error_electrical_extras_value_negative">Der Wert kann nicht negativ sein.</string>
+    <string name="error_electrical_extras_bands_min_three">Ein Widerstand benötigt mindestens drei Ringe.</string>
+    <string name="error_electrical_extras_bands_first_two_digits">Die ersten beiden Ringe müssen die Ziffern angeben.</string>
+    <string name="error_electrical_extras_bands_third_multiplier">Der dritte Ring ist der Multiplikator.</string>
+    <string name="error_electrical_extras_resistance_positive">Der Widerstand muss größer als null sein.</string>
+    <string name="error_electrical_extras_bands_multiplier_unavailable">Für diesen Wert wäre ein Multiplikator nötig, den die Standardringe nicht haben.</string>
+    <string name="error_electrical_extras_capacitance_positive">Die Kapazität muss größer als null sein.</string>
+    <string name="error_electrical_extras_voltage_negative">Die Spannung kann nicht negativ sein.</string>
+    <string name="error_electrical_extras_both_values_positive">Beide Werte müssen größer als null sein.</string>
+    <string name="error_electrical_extras_timeconstant_kind">Die Art der Schaltung muss RC oder RL sein.</string>
+    <string name="error_electrical_extras_ac_frequency_positive">Die Frequenz muss größer als null sein.</string>
+    <string name="error_electrical_extras_ac_inductance_negative">Die Induktivität kann nicht negativ sein.</string>
+
+    <string name="error_electrical_calculators_add_resistor">Fügen Sie mindestens einen Widerstand hinzu.</string>
+    <string name="error_electrical_component_resistance_positive">Der Widerstand von %1$s muss größer als null sein.</string>
+    <string name="error_electrical_calculators_series_resistance_positive">Der Reihenwiderstand muss größer als null sein.</string>
+    <string name="error_electrical_calculators_add_parallel_resistor">Fügen Sie mindestens einen Widerstand zum Parallelteil hinzu.</string>
+    <string name="error_electrical_calculators_both_resistances_positive">Beide Widerstände müssen größer als null sein.</string>
+    <string name="error_electrical_calculators_finite_numbers">Die Werte müssen endliche Zahlen sein.</string>
+    <string name="error_electrical_calculators_network_resistance_positive">Jeder Teil benötigt einen Widerstand größer als null.</string>
+
+    <string name="error_electrical_circuit_parts_limit">Diese Schaltung hat mehr als %1$s Teile. Teilen Sie sie in kleinere Schaltungen auf.</string>
+    <string name="error_electrical_circuit_wires_limit">Diese Schaltung hat mehr als %1$s Leitungen. Teilen Sie sie in kleinere Schaltungen auf.</string>
+    <string name="error_electrical_circuit_needs_ground">Die Schaltung benötigt eine Masse. Fügen Sie eine hinzu, damit die Spannungen einen Bezugspunkt haben.</string>
+    <string name="error_electrical_circuit_resistance_number">Der Widerstand von %1$s muss eine positive Zahl sein.</string>
+    <string name="error_electrical_circuit_voltage_number">Die Spannung von %1$s muss eine Zahl sein.</string>
+    <string name="error_electrical_circuit_current_number">Der Strom von %1$s muss eine Zahl sein.</string>
+    <string name="error_electrical_circuit_short_circuited">%1$s ist kurzgeschlossen: Seine beiden Enden sind durch eine Leitung verbunden, sodass daran keine %2$s V anliegen können.</string>
+    <string name="error_electrical_circuit_nothing_to_solve">In der Schaltung gibt es nichts zu berechnen. Fügen Sie eine Quelle und ein Bauteil hinzu.</string>
+    <string name="error_electrical_circuit_unsolvable">Die Schaltung lässt sich in dieser Form nicht berechnen. Die häufigsten Gründe sind, dass ein Teil nicht mit der Masse verbunden ist oder dass zwei Quellen einander entgegenwirken.</string>
+
+    <string name="error_electrical_validator_circuit_empty">Die Schaltung ist leer.</string>
+    <string name="error_electrical_validator_wire_broken">Eine Leitung endet nicht auf einem Anschluss.</string>
+    <string name="error_electrical_validator_dangling">%1$s ist auf einer Seite mit nichts verbunden.</string>
+    <string name="error_electrical_validator_no_ground">Die Schaltung hat keine Masse.</string>
+    <string name="error_electrical_validator_no_resistance">%1$s hat noch keinen Widerstand.</string>
+    <string name="error_electrical_validator_no_voltage">%1$s hat noch keine Spannung.</string>
+    <string name="error_electrical_validator_no_current">%1$s hat noch keinen Strom.</string>
+
+    <!-- Übersetzungen der Phase-3-Schlüssel -->
+    <string name="error_electrical_circuit_capacitance_number">Die Kapazität von %1$s muss eine positive Zahl sein.</string>
+    <string name="error_electrical_circuit_inductance_number">Die Induktivität von %1$s muss eine positive Zahl sein.</string>
+    <string name="error_electrical_circuit_ideal_short_inconsistent">%1$s hat beide Anschlüsse im selben Knoten, daher ist der Strom des Idealkurzschluss-Zweigs undefiniert.</string>
+    <string name="error_electrical_circuit_numeric_overflow">Die Werte der Schaltung sind zu groß oder zu klein, um zuverlässig berechnet zu werden.</string>
+    <string name="error_electrical_circuit_integrity_invalid">Die Schaltungsstruktur ist ungültig: %1$s</string>
+    <string name="error_electrical_component_capacitance_positive">Die Kapazität von %1$s muss größer als null sein.</string>
+    <string name="error_electrical_component_inductance_positive">Die Induktivität von %1$s muss größer als null sein.</string>
+    <string name="error_electrical_component_power_rating_finite">Die Nennleistung von %1$s muss eine endliche Zahl sein.</string>
+    <string name="error_electrical_component_power_rating_nonnegative">Die Nennleistung von %1$s kann nicht negativ sein.</string>
+    <string name="error_electrical_circuit_component_id_required">Ein Bauteil hat eine leere Kennung.</string>
+    <string name="error_electrical_circuit_wire_id_required">Eine Leitung hat eine leere Kennung.</string>
+    <string name="error_electrical_circuit_duplicate_id">Die Kennung %1$s wird mehr als einmal verwendet.</string>
+    <string name="error_electrical_circuit_non_finite_position">%1$s hat eine nicht endliche %2$s-Koordinate.</string>
+    <string name="error_electrical_circuit_non_finite_rotation">%1$s hat eine nicht endliche Drehung.</string>
+    <string name="error_electrical_circuit_rotation_out_of_range">%1$s hat eine Drehung außerhalb von [0, 360).</string>
+    <string name="error_electrical_circuit_same_endpoint">Eine Leitung kann an beiden Enden nicht denselben Anschluss haben.</string>
+    <string name="error_electrical_circuit_route_point_limit">Eine Leitungsführung hat mehr als %1$s Punkte.</string>
+    <string name="error_electrical_circuit_total_route_point_limit">Die Schaltung hat mehr als %1$s Leitungspunkte.</string>
+    <string name="error_electrical_circuit_route_too_short">Eine Leitungsführung benötigt mindestens zwei Punkte.</string>
+    <string name="error_electrical_circuit_route_non_finite">Leitungspunkt %1$s ist nicht endlich.</string>
+    <string name="error_electrical_circuit_route_duplicate_point">Eine Leitungsführung enthält aufeinanderfolgende doppelte Punkte.</string>
+    <string name="error_electrical_circuit_manual_route_not_orthogonal">Eine manuell geführte Leitung muss orthogonal sein.</string>
+    <string name="error_electrical_validator_no_capacitance">%1$s hat noch keine Kapazität.</string>
+    <string name="error_electrical_validator_no_inductance">%1$s hat noch keine Induktivität.</string>
+    <string name="error_electrical_validator_ammeter_series">%1$s ist parallel verdrahtet. Ein Amperemeter muss in Reihe geschaltet werden.</string>
+    <string name="error_electrical_validator_voltmeter_parallel">%1$s ist nicht parallel zu der zu messenden Spannung geschaltet.</string>
+</resources>

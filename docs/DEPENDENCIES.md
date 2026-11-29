@@ -45,7 +45,7 @@ Pinned through the Compose BOM, currently **2026.05.01**.
 
 | Dependency | Version | Licence | Purpose |
 |---|---|---|---|
-| `junit:junit` | 4.13.2 | EPL-1.0 | The test framework — all 1779 tests are JVM unit tests |
+| `junit:junit` | 4.13.2 | EPL-1.0 | The test framework — all 2,417 tests are JVM unit tests |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-test` | 1.7.3 | Apache-2.0 | Coroutine test dispatchers |
 | `org.json:json` | 20250107 | Public Domain | A real `org.json` implementation, because the `android.jar` stub throws at runtime in JVM unit tests. Used to test currency-rate JSON parsing. |
 
@@ -86,7 +86,7 @@ Worth stating, because their absence is a design decision:
 | `CalculusIcon` (`data/ToolIcons.kt`) | Hand-authored `ImageVector` | Drawn from stroked centrelines as an inline Compose vector — no external asset, no third-party licence. |
 | All other tool and category icons | `androidx.compose.material.icons` | From AndroidX, Apache-2.0. |
 
-There are no bundled fonts, no copied source from other projects, and no third-party images.
+The font picker offers **63 selectable typefaces**: four system faces plus **59 bundled open-font families** (`res/font/`, 86 TTF files with 59 font licences). They are local assets — there is no font download and no network path for them. No source has been copied from other projects, and there are no third-party images.
 
 ## Updating a dependency
 

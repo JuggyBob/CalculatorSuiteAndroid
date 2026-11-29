@@ -2,8 +2,9 @@ package com.calcsuite.engine.convert
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.util.Locale
 
 /**
@@ -74,12 +75,35 @@ object RomanEngine {
 
     /** Converts 1–3999 to its canonical Roman numeral. */
     fun toRoman(value: Int): CalcResult<String> {
-        if (value < 0) return err(ErrorKind.Domain, "Roman numerals cannot represent negative numbers")
-        if (value == 0) return err(ErrorKind.Domain, "Roman numerals have no symbol for zero")
-        if (value > MAX_VALUE) {
-            return err(ErrorKind.Domain, "Roman numerals are limited to $MAX_VALUE (MMMCMXCIX)")
+        if (value < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Roman numerals cannot represent negative numbers",
+                EngineErrorKeysConvert.CONVERT_ROMAN_NEGATIVE,
+            )
         }
-        return ok(canonical(value) ?: return err(ErrorKind.Domain, "Value is outside the Roman range"))
+        if (value == 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Roman numerals have no symbol for zero",
+                EngineErrorKeysConvert.CONVERT_ROMAN_ZERO,
+            )
+        }
+        if (value > MAX_VALUE) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Roman numerals are limited to $MAX_VALUE (MMMCMXCIX)",
+                EngineErrorKeysConvert.CONVERT_ROMAN_TOO_LARGE,
+                MAX_VALUE.toString(),
+            )
+        }
+        return ok(
+            canonical(value) ?: return errLocalized(
+                ErrorKind.Domain,
+                "Value is outside the Roman range",
+                EngineErrorKeysConvert.CONVERT_ROMAN_OUTSIDE_RANGE,
+            ),
+        )
     }
 
     private val CANONICAL_PATTERN = Regex("^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$")
@@ -95,15 +119,28 @@ object RomanEngine {
     /** Parses a canonical Roman numeral; explains the canonical form otherwise. */
     fun parse(text: String): CalcResult<Int> {
         val upper = text.trim().uppercase(Locale.ROOT)
-        if (upper.isEmpty()) return err(ErrorKind.InvalidInput, "Enter a Roman numeral")
+        if (upper.isEmpty()) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Enter a Roman numeral",
+                EngineErrorKeysConvert.CONVERT_ROMAN_EMPTY,
+            )
+        }
         if (upper.length > MAX_INPUT_LENGTH) {
-            return err(ErrorKind.InvalidInput, "A Roman numeral is at most $MAX_INPUT_LENGTH characters")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "A Roman numeral is at most $MAX_INPUT_LENGTH characters",
+                EngineErrorKeysConvert.CONVERT_ROMAN_INPUT_TOO_LONG,
+                MAX_INPUT_LENGTH.toString(),
+            )
         }
         val invalidChar = upper.firstOrNull { it !in SYMBOL_VALUES }
         if (invalidChar != null) {
-            return err(
+            return errLocalized(
                 ErrorKind.InvalidInput,
                 "'$invalidChar' is not a Roman numeral symbol (I, V, X, L, C, D, M)",
+                EngineErrorKeysConvert.CONVERT_ROMAN_INVALID_SYMBOL,
+                invalidChar.toString(),
             )
         }
         if (CANONICAL_PATTERN.matches(upper)) {
@@ -113,20 +150,33 @@ object RomanEngine {
         val tolerant = tolerantParse(upper)
         if (tolerant != null) {
             if (tolerant > MAX_VALUE) {
-                return err(
+                return errLocalized(
                     ErrorKind.Domain,
                     "$upper is not standard Roman notation and $tolerant is above the maximum $MAX_VALUE " +
                         "(largest standard numeral: MMMCMXCIX)",
+                    EngineErrorKeysConvert.CONVERT_ROMAN_NONSTANDARD_ABOVE_MAX,
+                    upper,
+                    tolerant.toString(),
+                    MAX_VALUE.toString(),
                 )
             }
             if (tolerant in 1..MAX_VALUE) {
-                return err(
+                return errLocalized(
                     ErrorKind.InvalidInput,
                     "$upper is not standard Roman notation; $tolerant is written ${canonical(tolerant)}",
+                    EngineErrorKeysConvert.CONVERT_ROMAN_NONSTANDARD_CANONICAL,
+                    upper,
+                    tolerant.toString(),
+                    canonical(tolerant).orEmpty(),
                 )
             }
         }
-        return err(ErrorKind.InvalidInput, "$upper is not a valid Roman numeral")
+        return errLocalized(
+            ErrorKind.InvalidInput,
+            "$upper is not a valid Roman numeral",
+            EngineErrorKeysConvert.CONVERT_ROMAN_INVALID,
+            upper,
+        )
     }
 
     /**

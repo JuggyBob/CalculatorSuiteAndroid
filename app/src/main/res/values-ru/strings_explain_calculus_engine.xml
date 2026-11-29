@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Русский текст для инструментов математического анализа. Ключи разрешаются
+     через CalculusExplanationRes, а не через общие реестры ExplanationRes или
+     EngineExplanationRes. Формулы, обозначения, переменные и аргументы
+     (%1$s, %2$d, ...) не переводятся.
+-->
+<resources>
+    <!-- Подписи методов и вердикт для предела. -->
+    <string name="explain_calculus_method_definite">Определённый</string>
+    <string name="explain_calculus_method_definite_simpson">Определённый (адаптивный метод Симпсона)</string>
+    <string name="explain_calculus_method_definite_simpson_unconverged">Определённый (адаптивный метод Симпсона — полная сходимость не достигнута)</string>
+    <string name="explain_calculus_method_indefinite_not_elementary">Неопределённый (не элементарный)</string>
+    <string name="explain_calculus_method_limit_direct">Прямая подстановка</string>
+    <string name="explain_calculus_method_limit_numeric_both">Численно (с обеих сторон)</string>
+    <string name="explain_calculus_method_limit_numeric_right">Численно (справа)</string>
+    <string name="explain_calculus_method_limit_numeric_left">Численно (слева)</string>
+    <string name="explain_calculus_method_limit_numeric_infinity">Численно (при больших x)</string>
+    <string name="explain_calculus_limit_value_does_not_exist">не существует</string>
+
+    <!-- Вычисление интеграла. -->
+    <string name="explain_calculus_work_integral_equal_limits">Пределы равны, поэтому площадь под кривой равна нулю.</string>
+    <string name="explain_calculus_work_integral_definite_range">∫ от %1$s до %2$s от %3$s d%4$s</string>
+    <string name="explain_calculus_work_integral_adaptive_simpson">Интервал интегрируется численно с адаптивным уточнением по методу Симпсона.</string>
+    <string name="explain_calculus_work_integral_refinement_limit">Достигнут предел глубины уточнения до выполнения условия точности; это значение является лишь оценкой.</string>
+    <string name="explain_calculus_work_integral_refinement_met">Уточнение достигло заданной точности.</string>
+    <string name="explain_calculus_work_integral_result_approx">Результат ≈ %1$s</string>
+    <string name="explain_calculus_work_integral_antiderivative_relation">Первообразная F удовлетворяет равенству F\'(%1$s) = %2$s.</string>
+    <string name="explain_calculus_work_integral_differentiate_check">Для проверки продифференцируйте результат.</string>
+    <string name="explain_calculus_work_integral_indefinite_range">∫ %1$s d%2$s = %3$s + C</string>
+    <string name="explain_calculus_work_integral_no_elementary">У %1$s нет элементарной первообразной.</string>
+    <string name="explain_calculus_work_integral_use_definite">Используйте определённый интеграл, чтобы получить численное значение на интервале.</string>
+
+    <!-- Вычисление предела. -->
+    <string name="explain_calculus_work_limit_continuous">Функция непрерывна в точке, поэтому lim = f(%1$s) = %2$s</string>
+    <string name="explain_calculus_work_limit_numeric_both">Прямая подстановка даёт 0/0 или неопределённое значение, поэтому предел вычисляется численно с обеих сторон.</string>
+    <string name="explain_calculus_work_limit_numeric_right">Прямая подстановка даёт 0/0 или неопределённое значение, поэтому предел вычисляется численно справа.</string>
+    <string name="explain_calculus_work_limit_numeric_left">Прямая подстановка даёт 0/0 или неопределённое значение, поэтому предел вычисляется численно слева.</string>
+    <string name="explain_calculus_work_limit_numeric_scales">Прямая подстановка не определена, поэтому предел вычисляется численно при нескольких масштабах вблизи точки слева и справа.</string>
+    <string name="explain_calculus_work_limit_result">lim(%1$s → %2$s) = %3$s</string>
+    <string name="explain_calculus_work_limit_result_does_not_exist">lim(%1$s → %2$s) = не существует</string>
+    <string name="explain_calculus_work_limit_infinity_sample">Вычислено при x = ±10⁶, ±10⁷, … чтобы наблюдать поведение на бесконечности.</string>
+    <string name="explain_calculus_work_limit_infinity_scales">Вычислено при нескольких сильно различающихся величинах x, чтобы проверить сходимость, рост и колебания.</string>
+
+    <!-- Бесконечные ряды. -->
+    <string name="explain_calculus_work_series_range">∑ от %1$s до %2$s %3$s</string>
+    <string name="explain_calculus_work_series_p_rule">p-ряд сходится тогда и только тогда, когда его показатель меньше −1.</string>
+    <string name="explain_calculus_work_series_sampled_terms">Члены: %1$s, … , %2$s</string>
+    <string name="explain_calculus_work_series_necessary_condition">Необходимое условие сходимости — члены ряда стремятся к 0.</string>
+    <string name="explain_calculus_work_series_partial_sum">Частичная сумма = %1$s</string>
+    <string name="explain_calculus_work_series_terms_unreadable">Не удалось вычислить члены</string>
+    <string name="explain_calculus_work_series_geometric_range">∑ от %1$s до %2$s r^%3$s при r = %4$s</string>
+    <string name="explain_calculus_work_series_geometric_rule">Геометрический ряд сходится при |r| &lt; 1; здесь |r| = %1$s.</string>
+    <string name="explain_calculus_work_series_ratio_test_diverges">Признак отношения показывает, что члены не стремятся к нулю, поэтому сумма не имеет конечного значения.</string>
+    <string name="explain_calculus_work_series_exact_sum">Точная сумма = (r^%1$s − r^%2$s) ÷ (1 − r) = %3$s</string>
+
+    <!-- Разложение Тейлора. -->
+    <string name="explain_calculus_work_taylor_expansion">Разложение Маклорена/Тейлора %1$s в точке %2$s = %3$s</string>
+    <string name="explain_calculus_work_taylor_constant">f(a) = %1$s</string>
+    <string name="explain_calculus_work_taylor_coefficient">(f^%1$d / %2$d!) = %3$s  →  %4$s</string>
+    <string name="explain_calculus_work_taylor_derivative_undefined">Производная порядка %1$d не определена в центре.</string>
+
+    <!-- Суммирование и произведение. -->
+    <string name="explain_calculus_work_sum_evaluated">Количество вычисленных членов: %1$d → %2$s</string>
+    <string name="explain_calculus_work_sum_exact">Результат точен (постоянный член).</string>
+    <string name="explain_calculus_work_sum_numerical">Результат получен численным суммированием.</string>
+    <string name="explain_calculus_work_product_range">∏ от %1$s до %2$s %3$s</string>
+    <string name="explain_calculus_work_product_evaluated">Количество вычисленных множителей: %1$d → %2$s</string>
+
+    <!-- Поиск корней. -->
+    <string name="explain_calculus_work_roots_scanned">На интервале [%1$s, %2$s] искались смены знака выражения %3$s = 0.</string>
+    <string name="explain_calculus_work_roots_bisection">Каждый отрезок с корнем уточняется методом половинного деления.</string>
+    <string name="explain_calculus_work_roots_none">На этом интервале корней не найдено — попробуйте расширить диапазон.</string>
+    <string name="explain_calculus_work_roots_found">Найдено корней: %1$d.</string>
+
+    <!-- Поиск стационарных точек. -->
+    <string name="explain_calculus_work_extrema_derivative">Дифференцируйте: f\'(x) = %1$s.</string>
+    <string name="explain_calculus_work_extrema_stationary_condition">Стационарные точки удовлетворяют условию f\'(x) = 0 внутри [%1$s, %2$s].</string>
+    <string name="explain_calculus_work_extrema_second_derivative">Каждая точка классифицируется по второй производной f\'\'(x).</string>
+    <string name="explain_calculus_work_extrema_classification_detail">Каждая точка классифицируется по f\'\'(x); если вторая производная равна нулю, проверяются производные более высокого порядка и смена знака f\'(x).</string>
+    <string name="explain_calculus_work_extrema_none">На этом интервале стационарных точек не найдено.</string>
+    <string name="explain_calculus_work_extrema_found">Найдено стационарных точек: %1$d.</string>
+
+    <!-- Обозначения комплексных особых точек. -->
+    <string name="explain_calculus_singularity_regular">Обычная точка</string>
+    <string name="explain_calculus_singularity_removable">Устранимая особая точка</string>
+    <string name="explain_calculus_singularity_simple_pole">Простой полюс</string>
+    <string name="explain_calculus_singularity_pole">Полюс</string>
+    <string name="explain_calculus_singularity_essential">Существенно особая точка</string>
+    <string name="explain_calculus_singularity_unknown">Не классифицирована</string>
+
+    <!-- Типы уравнений в частных производных и их описания. -->
+    <string name="explain_calculus_pde_kind_heat_short">Тепловая</string>
+    <string name="explain_calculus_pde_kind_wave_short">Волновая</string>
+    <string name="explain_calculus_pde_kind_laplace_short">Лапласа</string>
+    <string name="explain_calculus_pde_kind_poisson_short">Пуассона</string>
+    <string name="explain_calculus_pde_kind_heat_description">Тепло распространяется по стержню. Обновление определяется второй разностью по пространству и первой разностью по времени.</string>
+    <string name="explain_calculus_pde_kind_wave_description">Струна или волна распространяется вдоль линии. При обновлении используются текущее значение, два соседних значения и предыдущее значение во времени.</string>
+    <string name="explain_calculus_pde_kind_laplace_description">Установившееся состояние без источника. Значение в каждой внутренней точке равно среднему её четырёх соседей.</string>
+    <string name="explain_calculus_pde_kind_poisson_description">Установившееся состояние с источником. Значение в каждой внутренней точке равно среднему четырёх соседей за вычетом источника.</string>
+
+    <!-- Классификация уравнений в частных производных. -->
+    <string name="explain_calculus_pde_class_elliptic_label">Эллиптическое</string>
+    <string name="explain_calculus_pde_class_parabolic_label">Параболическое</string>
+    <string name="explain_calculus_pde_class_hyperbolic_label">Гиперболическое</string>
+    <string name="explain_calculus_pde_class_unknown_label">Не классифицируется</string>
+    <string name="explain_calculus_pde_class_elliptic_meaning">Значение в точке равно среднему значений в соседних точках, а задача имеет единственное установившееся решение.</string>
+    <string name="explain_calculus_pde_class_parabolic_meaning">Уравнение описывает процесс, распространяющийся в одном направлении, например диффузию тепла вдоль стержня.</string>
+    <string name="explain_calculus_pde_class_hyperbolic_meaning">Уравнение описывает волну, а информация распространяется вдоль характеристик.</string>
+    <string name="explain_calculus_pde_class_unknown_meaning">Коэффициенты не соответствуют уравнению второго порядка.</string>
+
+    <!-- Подписи методов решения. -->
+    <string name="explain_calculus_pde_method_heat">Прямые разности по времени, центральные разности по пространству</string>
+    <string name="explain_calculus_pde_method_wave">Стандартная трёхуровневая схема для волнового уравнения</string>
+    <string name="explain_calculus_pde_method_relaxation">Повторяющаяся релаксация (циклы метода Гаусса — Зайделя) на сетке</string>
+
+    <!-- Вычисление одномерных уравнений в частных производных. -->
+    <string name="explain_calculus_pde_step_space_grid">Интервал [0, %1$s] разделён на %2$d равных частей, поэтому Δx = %3$s.</string>
+    <string name="explain_calculus_pde_step_time_grid">Временной интервал [0, %1$s] разделён на %2$d шагов, поэтому Δt = %3$s.</string>
+    <string name="explain_calculus_pde_step_heat_update_intro">Для уравнения теплопроводности обновление имеет вид</string>
+    <string name="explain_calculus_pde_step_heat_update_formula">%1$suᵢ^{n+1} = uᵢⁿ + r·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  где r = α·Δt ÷ Δx².</string>
+    <string name="explain_calculus_pde_step_heat_r">Здесь r = %1$s.</string>
+    <string name="explain_calculus_pde_step_wave_update_intro">Для волнового уравнения обновление имеет вид</string>
+    <string name="explain_calculus_pde_step_wave_update_formula">%1$suᵢ^{n+1} = 2·uᵢⁿ − uᵢ^{n−1} + s²·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  где s = c·Δt ÷ Δx.</string>
+    <string name="explain_calculus_pde_step_wave_s">Здесь s = %1$s.</string>
+    <string name="explain_calculus_pde_step_stability_holds">Условие устойчивости выполняется: %1$s ≤ %2$s.</string>
+    <string name="explain_calculus_pde_step_stability_fails">Условие устойчивости не выполняется: %1$s больше %2$s. Результат может неограниченно возрасти, поэтому нужен меньший шаг по времени.</string>
+    <string name="explain_calculus_pde_step_wave_rest">Начальная скорость не задана, поэтому волна начинает движение из состояния покоя.</string>
+    <string name="explain_calculus_pde_step_wave_velocity">Начальная скорость используется на первом шаге в виде разложения решения до второго порядка.</string>
+    <string name="explain_calculus_pde_step_boundary">Граничные значения %1$s и %2$s сохраняются на концах на каждом шаге, поэтому граничные условия выполняются точно.</string>
+    <string name="explain_calculus_pde_step_approximation">Результат является численным приближением; конечно-разностная схема имеет погрешность усечения порядка Δx² в пространственной координате.</string>
+
+    <!-- Вычисление двумерных уравнений в частных производных. -->
+    <string name="explain_calculus_pde_step_square_grid">Квадрат [0, %1$s]² разделён на %2$d равных частей в каждом направлении, поэтому h = %3$s.</string>
+    <string name="explain_calculus_pde_step_average_laplace">В каждой внутренней точке уравнение требует, чтобы значение равнялось среднему четырёх соседних значений.</string>
+    <string name="explain_calculus_pde_step_average_poisson">В каждой внутренней точке уравнение требует, чтобы значение равнялось среднему четырёх соседних значений за вычетом источника в этой точке.</string>
+    <string name="explain_calculus_pde_step_relaxation">Релаксация повторялась, пока наибольшее изменение между последовательными циклами не стало меньше %1$s, после %2$d циклов.</string>
+    <string name="explain_calculus_pde_step_steady_approximation">Результат — численное приближение установившегося состояния.</string>
+</resources>

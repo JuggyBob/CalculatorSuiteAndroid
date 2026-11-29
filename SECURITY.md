@@ -46,10 +46,11 @@ Calculator Suite has a very small attack surface: it has no accounts, no server 
 
 | Version | Supported |
 |---|---|
-| 3.1.x | ✔ |
-| 3.0.x | ✘ (upgrade to 3.1.0) |
-| 2.0.0 | ✘ (upgrade to 3.1.0) |
-| 1.0.0 | ✘ (upgrade to 3.1.0) |
+| 4.0.x | ✔ |
+| 3.1.x | ✘ (upgrade to 4.0.0) |
+| 3.0.x | ✘ (upgrade to 4.0.0) |
+| 2.0.0 | ✘ (upgrade to 4.0.0) |
+| 1.0.0 | ✘ (upgrade to 4.0.0) |
 
 As the project is new, only the latest release receives fixes. When a new version is published, the table above is updated.
 
@@ -85,6 +86,6 @@ For context when assessing risk, and because it is genuinely useful to users:
 
 ### Update hardening in 3.1
 
-The 3.1 update check was hardened. Release metadata is read only from an allowlist of GitHub HTTPS hosts (the API, `github.com` and GitHub content hosts), and the final address after any redirect is checked again before the body is read. The reply is capped at 2 MiB and a downloaded APK at 512 MiB, so an oversized response cannot exhaust memory or storage. Before anything is offered, the APK must match the digest the release publishes (SHA-256 or SHA-512), its package name and version code, and the project's signing certificate; Android, not the app, confirms the install. Log identifiers are sanitised and provider error bodies redacted, so a key repeated in an error cannot reach a log.
+The 3.1 update check was hardened. Release metadata is read only from an allowlist of GitHub HTTPS hosts (the API, `github.com` and GitHub content hosts), and the final address after any redirect is checked again before the body is read. The reply is capped at 2 MiB and a downloaded APK at 512 MiB, so an oversized response cannot exhaust memory or storage. Before anything is offered, the APK must match the digest the release publishes (SHA-256 or SHA-512), its package name and version code, and the project's signing certificate; Android, not the app, confirms the install. Log identifiers are sanitised and provider error bodies redacted, so a key repeated in an error cannot reach a log. Version 4.0.0 keeps these checks unchanged.
 
 See [PRIVACY.md](PRIVACY.md) for the full data-handling description.

@@ -11,6 +11,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.algebra.GcfLcmEngine
@@ -21,12 +24,12 @@ import com.calcsuite.ui.components.PlainField
 import com.calcsuite.ui.components.ResultCard
 import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
-import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
 import com.calcsuite.ui.tools.prefill
+import com.calcsuite.ui.i18n.localizedEngineError
 
 @Composable
 fun GcfLcmToolScreen(args: ToolArgs) {
@@ -38,10 +41,12 @@ fun GcfLcmToolScreen(args: ToolArgs) {
     val parsed = GcfLcmEngine.parseIntegers(input)
     val values = (parsed as? CalcResult.Ok)?.value
     val parseError = (parsed as? CalcResult.Err)?.error?.message
+    val parseErrorL10n = (parsed as? CalcResult.Err)?.error?.l10n
 
     val report = remember(fmt, input) {
         values?.let { GcfLcmEngine.analyze(it).valueOrNull() }
     }
+    val gcfCopyLabel = stringResource(R.string.tools_algebra_gcf_copy_cd)
 
     ToolScaffold(
         title = args.tool.title,
@@ -50,43 +55,59 @@ fun GcfLcmToolScreen(args: ToolArgs) {
         favorite = args.favorite,
         onToggleFavorite = args.onToggleFavorite,
         actions = {
-            TextButton(onClick = { input = "18, 24" }) { Text("Reset") }
+            TextButton(onClick = { input = "18, 24" }) { Text(stringResource(R.string.tools_algebra_reset)) }
         },
     ) {
         PlainField(
-            label = "Numbers",
+            label = stringResource(R.string.tools_algebra_gcf_numbers),
             value = input,
             onValueChange = { input = it },
             placeholder = "18, 24, 36",
-            error = parseError,
+            error = localizedEngineError(parseErrorL10n, parseError),
             singleLine = false,
             monospace = true,
         )
-        InfoNote("Separate whole numbers with commas, semicolons or new lines. Negatives are used as their absolute values.")
+        InfoNote(stringResource(R.string.tools_algebra_gcf_note))
 
         if (report != null) {
+            val savedTitle = stringResource(
+                R.string.tools_algebra_gcf_saved_title,
+                report.values.joinToString(", "),
+            )
+            val savedValue = stringResource(
+                R.string.tools_algebra_gcf_saved_value,
+                report.gcf,
+                report.lcm,
+            )
             ResultCard(
-                label = "Greatest common factor of ${report.values.size} number(s)",
+                label = pluralStringResource(
+                    R.plurals.tools_algebra_gcf_result_label,
+                    report.values.size,
+                    report.values.size,
+                ),
                 value = report.gcf.toString(),
-                caption = if (report.lcm.signum() == 0) "LCM is 0 (a zero is present)" else null,
-                onCopy = { copy(it, "GCF") },
-                copyValue = report.gcf.toString(),
-                onSave = {
-                    args.onRecord.record(
-                        "GCF & LCM of ${report.values.joinToString(", ")}",
-                        "GCF = ${report.gcf}, LCM = ${report.lcm}",
-                    )
+                caption = if (report.lcm.signum() == 0) {
+                    stringResource(R.string.tools_algebra_gcf_lcm_zero_caption)
+                } else {
+                    null
                 },
+                onCopy = { copy(it, gcfCopyLabel) },
+                copyValue = report.gcf.toString(),
+                onSave = { args.onRecord.record(savedTitle, savedValue) },
             )
 
             Column(Modifier.fillMaxWidth()) {
-                ResultRow("Least common multiple", report.lcm.toString(), emphasis = true)
-                ResultRow("Count", report.values.size.toString())
-                ResultRow("Values", report.values.joinToString(", "))
+                ResultRow(
+                    stringResource(R.string.tools_algebra_gcf_least_common_multiple),
+                    report.lcm.toString(),
+                    emphasis = true,
+                )
+                ResultRow(stringResource(R.string.tools_algebra_count), report.values.size.toString())
+                ResultRow(stringResource(R.string.tools_algebra_values), report.values.joinToString(", "))
             }
 
             if (report.factorizations.isNotEmpty()) {
-                SectionCard(title = "Prime factorizations") {
+                SectionCard(title = stringResource(R.string.tools_algebra_gcf_prime_factorizations)) {
                     report.factorizations.forEach { factorization ->
                         ResultRow(
                             factorization.n.toString(),
@@ -99,25 +120,23 @@ fun GcfLcmToolScreen(args: ToolArgs) {
                 }
             }
 
-            if (report.steps.isNotEmpty()) {
-                StepsCard(report.steps)
-            }
-
-            report.notes.forEach { InfoNote(it) }
         } else if (parseError != null) {
-            ResultCard(label = "Results", value = null, error = parseError)
+            ResultCard(
+                label = stringResource(R.string.tools_algebra_results),
+                value = null,
+                error = localizedEngineError(parseErrorL10n, parseError),
+            )
         }
 
         FormulaCard(
             formula = "gcd(a, b) via Euclid;  lcm(a, b) = |a × b| ÷ gcd(a, b)",
-            explanation = "Euclid's algorithm replaces the larger number by the remainder until the remainder is zero. " +
-                "The LCM of a set is built by folding the pairwise formula.",
+            explanation = stringResource(R.string.tools_algebra_gcf_formula_explanation),
             variables = listOf(
-                "gcd" to "greatest common factor (divisor)",
-                "lcm" to "least common multiple; lcm(x, 0) = 0",
+                "gcd" to stringResource(R.string.tools_algebra_gcf_var_gcd),
+                "lcm" to stringResource(R.string.tools_algebra_gcf_var_lcm),
             ),
         )
-        InfoNote("Exact integer arithmetic (BigInteger): results stay exact for arbitrarily large inputs.")
+        InfoNote(stringResource(R.string.tools_algebra_gcf_exact_note))
 
         ExplanationCards(AlgebraExplanationsNumber.gcfLcmExplanation(report))
     }

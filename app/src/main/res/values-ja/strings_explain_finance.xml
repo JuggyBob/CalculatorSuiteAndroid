@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    財務の解説カード用日本語テキスト。キー、数式、記号、変数名は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$s、...）で渡されるため、記号やリテラルは変更せずにそのまま使用しています。
+-->
+<resources>
+    <!-- ローン -->
+    <string name="explain_finance_loan_explanation">残高、利息、返済額はセント単位の整数（%1$s）で管理されます。毎回の返済額は最も近いセントに丸められ、最終回の支払いでわずかな端数が清算されるため、Σ 元金返済額は元金と完全に一致します。</string>
+    <string name="explain_finance_loan_var_p">ローンの元金</string>
+    <string name="explain_finance_loan_var_i">返済期間ごとの利率</string>
+    <string name="explain_finance_loan_var_n">返済回数</string>
+
+    <!-- 利息 -->
+    <string name="explain_finance_interest_explanation_simple">利息は元の元金にのみかかるため、増加は直線になります。</string>
+    <string name="explain_finance_interest_explanation_compound">利息がさらに利息を生みます。%1$s は年間の複利計算回数、%2$s は積立期間ごとの利率、%3$s は積立回数です。</string>
+    <string name="explain_finance_interest_var_p">元金</string>
+    <string name="explain_finance_interest_var_r">年率（パーセント）</string>
+    <string name="explain_finance_interest_var_t">期間（年）</string>
+    <string name="explain_finance_interest_var_n">年間の複利計算回数</string>
+
+    <!-- 税 -->
+    <string name="explain_finance_tax_explanation_multi">各構成税率は同じ税抜き金額に適用され、その結果が合計されるため、%1$s は 1 つの %2$s 税率と同じように働きます。</string>
+    <string name="explain_finance_tax_explanation_single">税率はパーセントで、%1$s は %2$s を意味します。途中の計算は有効数字 20 桁を保持し、明細行だけがセント単位（%3$s）に丸められます。</string>
+    <string name="explain_finance_tax_var_r">税率（パーセント）</string>
+    <string name="explain_finance_tax_var_net">税抜き金額</string>
+    <string name="explain_finance_tax_var_gross">税込金額</string>
+
+    <!-- チップ -->
+    <string name="explain_finance_tip_explanation">基準額は切り替えにより、税抜きの請求額または請求額に税を加えた額になります。丸めは合計額にのみ適用され、割り勘はセント単位の整数と最大端数法を用いるため、各分担額の合計は総額と完全に一致します。</string>
+    <string name="explain_finance_tip_var_base">チップ率を掛ける金額</string>
+    <string name="explain_finance_tip_var_shares">総額をセント単位の整数で分けた各分担額</string>
+
+    <!-- 通貨 -->
+    <string name="explain_finance_currency_explanation">相互レートは米ドルを基準にした 1 つのスナップショットから導かれます。表示額は対象通貨の補助単位に丸められますが、全精度の値はコピー用に保持されます。</string>
+    <string name="explain_finance_currency_var_rate">スナップショット基準に対する通貨 %1$s の提供レート</string>
+
+    <!-- エンジン生成のテキスト（Compose 層で解決し、項目ごとに英語フォールバックを保持） -->
+    <string name="explain_finance_loan_disclaimer" formatted="false">概算です。手数料、保険料、固定資産税、金利の変動は含まず、貸し手の提示条件を示すものではありません。</string>
+    <string name="explain_finance_tax_multi_note" formatted="false">各構成税率は同じ税抜き金額に適用され、その結果が加算されます。ある構成税率の税に対して別の構成税率がかかることはありません（税に税を重ねる複利はありません）。</string>
+    <string name="explain_finance_unit_price_cross_dimension_note" formatted="false">同じ次元で測られる商品は比較できます（質量は kg あたり、体積は L あたり、個数は 1 個あたり、長さは m あたり）。異なる次元の商品は比較できません。</string>
+    <string name="explain_finance_loan_schedule_note">%2$s 期のうち最初の %1$s 期を表示しています。</string>
+    <string name="explain_finance_unit_price_rejected">%1$s は %2$s（%3$s）で測られるため、%4$s（%5$s）とは比較できません</string>
+    <string name="explain_finance_loan_payoff_unavailable" formatted="false">利用不可</string>
+    <string name="explain_finance_loan_payoff_months">%1$s か月</string>
+    <string name="explain_finance_loan_payoff_month">%1$s か月</string>
+    <string name="explain_finance_loan_payoff_years">%1$s 年</string>
+    <string name="explain_finance_loan_payoff_year">%1$s 年</string>
+    <string name="explain_finance_loan_payoff_years_months">%1$s 年 %2$s か月</string>
+    <string name="explain_finance_loan_payoff_years_month">%1$s 年 %2$s か月</string>
+    <string name="explain_finance_loan_payoff_year_months">%1$s 年 %2$s か月</string>
+    <string name="explain_finance_loan_payoff_year_month">%1$s 年 %2$s か月</string>
+    <string name="explain_finance_currency_age_just_now" formatted="false">たった今</string>
+    <string name="explain_finance_currency_age_minutes_ago">%1$s 分前</string>
+    <string name="explain_finance_currency_age_minute_ago">%1$s 分前</string>
+    <string name="explain_finance_currency_age_hours_ago">%1$s 時間前</string>
+    <string name="explain_finance_currency_age_hour_ago">%1$s 時間前</string>
+    <string name="explain_finance_currency_age_days_ago">%1$s 日前</string>
+    <string name="explain_finance_currency_age_day_ago">%1$s 日前</string>
+    <string name="explain_finance_currency_age_months_ago">%1$s か月前</string>
+    <string name="explain_finance_currency_age_month_ago">%1$s か月前</string>
+
+    <!-- デバイス固有 B/C：税の計算手順と単一税率の数式 -->
+    <string name="explain_finance_tax_step_tax">税 = %1$s × %2$s%% = %3$s</string>
+    <string name="explain_finance_tax_step_gross">税込金額 = %1$s + %2$s = %3$s</string>
+    <string name="explain_finance_tax_formula_single">税込金額 = 税抜き金額 × (1 + r ÷ 100)</string>
+
+    <!-- 抽出方向の手順と数式（数式の記号はそのまま） -->
+    <string name="explain_finance_tax_step_net">税抜き金額 = %1$s ÷ (1 + %2$s%%) = %3$s</string>
+    <string name="explain_finance_tax_step_tax_extract">税 = %1$s − %2$s = %3$s</string>
+    <string name="explain_finance_loan_formula_payment">%1$s = P · i ÷ (1 − (1 + i)^−n)</string>
+    <string name="explain_finance_tax_formula_multi_add">%1$s = %2$s + Σ %2$s · rᵢ</string>
+    <string name="explain_finance_tax_formula_extract">%1$s = %2$s ÷ (1 + r ÷ 100)</string>
+    <string name="explain_finance_tax_formula_multi_extract">%1$s = %2$s ÷ (1 + Σrᵢ)</string>
+
+    <!-- 新しい解説カードの数式とラベル（翻訳済み。数式の記号はそのまま） -->
+    <string name="explain_finance_unit_price_formula">単価 = 実質価格 ÷ 比較単位での数量</string>
+    <string name="explain_finance_unit_price_explanation">すべての商品は比較前に共通の単位（kg あたり、L あたり、1 個あたり、m あたり）に換算されます。割引が先に適用され、最安値の表示は正規化された単価に従い、パッケージの価格には従いません。</string>
+    <string name="explain_finance_tip_formula" formatted="false">チップ = 基準額 × チップ% ÷ 100 · 合計 = 請求額 + 税 + チップ</string>
+    <string name="explain_finance_currency_formula">換算後の金額 = 金額 × レート(変換先) ÷ レート(変換元)</string>
+</resources>

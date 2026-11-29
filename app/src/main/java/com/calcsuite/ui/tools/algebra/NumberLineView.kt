@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
@@ -20,6 +21,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.calcsuite.R
 import com.calcsuite.engine.algebra.inequality.CriticalPoint
 import com.calcsuite.engine.algebra.inequality.Interval
 
@@ -205,13 +207,30 @@ fun numberLineBounds(
 }
 
 /** A spoken description of the number line, for screen readers. */
-fun describeNumberLine(intervals: List<Interval>): String = when {
-    intervals.isEmpty() -> "Number line: no values satisfy the inequality."
-    else -> "Number line showing the solution set: " + intervals.joinToString(", ") { interval ->
-        val lo = interval.lo?.display() ?: "minus infinity"
-        val hi = interval.hi?.display() ?: "plus infinity"
-        val left = if (interval.lo?.closed == true) "including" else "excluding"
-        val right = if (interval.hi?.closed == true) "including" else "excluding"
-        "from $lo $left to $hi $right"
+@Composable
+fun describeNumberLine(intervals: List<Interval>): String {
+    if (intervals.isEmpty()) return stringResource(R.string.tools_algebra_number_line_empty)
+    val text = StringBuilder()
+    text.append(stringResource(R.string.tools_algebra_number_line_prefix))
+    for ((index, interval) in intervals.withIndex()) {
+        if (index > 0) text.append(", ")
+        val lo = interval.lo?.display()
+            ?: stringResource(R.string.tools_algebra_number_line_minus_infinity)
+        val hi = interval.hi?.display()
+            ?: stringResource(R.string.tools_algebra_number_line_plus_infinity)
+        val left = if (interval.lo?.closed == true) {
+            stringResource(R.string.tools_algebra_number_line_including)
+        } else {
+            stringResource(R.string.tools_algebra_number_line_excluding)
+        }
+        val right = if (interval.hi?.closed == true) {
+            stringResource(R.string.tools_algebra_number_line_including)
+        } else {
+            stringResource(R.string.tools_algebra_number_line_excluding)
+        }
+        text.append(
+            stringResource(R.string.tools_algebra_number_line_interval, lo, left, hi, right),
+        )
     }
+    return text.toString()
 }

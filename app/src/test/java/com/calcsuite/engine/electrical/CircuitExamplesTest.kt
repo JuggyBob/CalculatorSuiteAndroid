@@ -179,4 +179,54 @@ class CircuitExamplesTest {
             )
         }
     }
+
+    @Test fun theThreeNewExamplesArePresent() {
+        assertEquals(10, CircuitExamples.all.size)
+        for (id in listOf("capacitor-dc", "inductor-dc", "meters-lamp")) {
+            assertNotNull("missing example $id", CircuitExamples.byId(id))
+        }
+    }
+
+    @Test fun capacitorDcKeepsTheResistorAnswer() {
+        val solution = solve(CircuitExamples.byId("capacitor-dc")!!)
+        assertClose("the current is 0.12 A", 0.12, solution.totalSourceCurrent, 1e-12)
+        assertClose("the capacitor has 12 V", 12.0, solution.components.getValue("C1").voltage)
+        assertClose("the capacitor current is zero", 0.0, solution.components.getValue("C1").current)
+        assertClose("the resistor still dissipates 1.44 W", 1.44, solution.totalPowerDissipated)
+    }
+
+    @Test fun inductorDcHasZeroInductorVoltage() {
+        val solution = solve(CircuitExamples.byId("inductor-dc")!!)
+        assertClose("the current is 0.12 A", 0.12, solution.totalSourceCurrent, 1e-12)
+        assertClose("the inductor carries 0.12 A", 0.12, solution.components.getValue("L1").current, 1e-12)
+        assertClose("the inductor voltage is zero", 0.0, solution.components.getValue("L1").voltage)
+    }
+
+    @Test fun metersLampHasTheTextbookReadingsAndPower() {
+        val solution = solve(CircuitExamples.byId("meters-lamp")!!)
+        assertClose("the current is 0.1 A", 0.1, solution.totalSourceCurrent, 1e-12)
+        assertClose("the ammeter reads 0.1 A", 0.1, solution.components.getValue("A1").current, 1e-12)
+        assertClose("the voltmeter reads 12 V", 12.0, solution.components.getValue("VM1").voltage)
+        assertClose("the lamp dissipates 1.2 W", 1.2, solution.components.getValue("LMP1").power)
+        assertClose("the lamp is the only dissipation", 1.2, solution.totalPowerDissipated)
+    }
+
+    @Test fun everyExampleUsesDegreeRotationAndResolvedWireRoutes() {
+        for (example in CircuitExamples.all) {
+            assertTrue("${example.id} has a degree-rotated source", example.circuit.components.any {
+                it.kind == ComponentKind.VOLTAGE_SOURCE && it.rotationDegrees == 270.0
+            })
+            for (component in example.circuit.components) {
+                assertTrue(component.rotationDegrees.isFinite())
+                assertTrue(component.rotationDegrees in 0.0..<360.0)
+            }
+            for (wire in example.circuit.wires) {
+                val route = wire.route
+                assertNotNull("${example.id}/${wire.id} has a route", route)
+                assertEquals(WireRouteMode.AUTO, route!!.mode)
+                assertTrue(route.points.size >= 2)
+                assertTrue(route.points.all { it.x.isFinite() && it.y.isFinite() })
+            }
+        }
+    }
 }

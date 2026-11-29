@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках движка дат и времени (канонические значения — английский / en-GB).
+    Агенты по датам и времени добавляют строки только сюда; никогда не изменяйте существующее
+    значение: оно служит побайтов совпадающим резервным вариантом для JVM-утверждений.
+    Добавьте соответствующий элемент в EngineErrorResDatetime.IDS в той же правке.
+    Именование ключей: error_datetime_<tool>_<code>.
+-->
+<resources>
+    <string name="error_datetime_age_birth_after_reference">Дата рождения не должна быть позднее даты отсчёта</string>
+    <string name="error_datetime_age_invalid_calendar_date">%1$s-%2$s-%3$s не является корректной датой</string>
+    <string name="error_datetime_age_invalid_time_of_day">%1$s:%2$s:%3$s не является корректным временем суток</string>
+    <string name="error_datetime_datemath_time_units_need_start">Для единиц часа, минуты и секунды нужно начальное время</string>
+    <string name="error_datetime_datemath_shift_out_of_range">Запрошенный сдвиг вне допустимого диапазона</string>
+</resources>

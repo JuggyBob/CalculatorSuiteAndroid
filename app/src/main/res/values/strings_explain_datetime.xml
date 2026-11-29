@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) prose for Date &amp; time FormulaCard explanations. Date
+    notation that must stay language-neutral is passed as a positional %1$s
+    argument. Translation agents add the same keys under values-<locale>.
+-->
+<resources>
+    <string name="explain_datetime_age_explanation">Years and months use calendar arithmetic (a month is not a fixed number of days). Totals are exact elapsed counts from the birth date up to the reference date; the day itself is not counted as complete until its time has passed.</string>
+    <string name="explain_datetime_datemath_explanation">Months and years use calendar arithmetic, so 31 January + 1 month is 29 February in a leap year and 28 February otherwise (the day is clamped). Weeks, days and time are then added exactly. When a start time is given, the fixed-duration result adds exact seconds on the timeline: the two differ only when a daylight-saving transition lies inside the interval.</string>
+    <string name="explain_datetime_interval_explanation">The two lines answer different questions: the calendar interval matches how people count dates (%1$s is 2 months), while the total elapsed figures count the exact time between the two moments. Business days count Monday–Friday dates from the start (inclusive) to the end (exclusive); there is no holiday calendar, so public holidays are not subtracted.</string>
+
+    <!-- Engine-generated prose, resolved at the Compose seam with per-item English fallback -->
+    <string name="explain_datetime_age_note_calendar" formatted="false">Years, months and days are a calendar period (completed units), not a sum of fixed-length months.</string>
+    <string name="explain_datetime_age_note_totals" formatted="false">Total days/weeks/months are exact elapsed counts; calendar months vary from 28 to 31 days.</string>
+    <string name="explain_datetime_age_note_leap_day" formatted="false">Born on 29 February: in common years the next birthday is counted on 1 March (this engine\'s documented convention).</string>
+    <string name="explain_datetime_age_note_next_year">The next birthday falls in %1$s.</string>
+    <string name="explain_datetime_datemath_clamp_note" formatted="false">Year/month arithmetic would land on a day that does not exist in the target month, so the result is clamped to the last day of that month.</string>
+    <string name="explain_datetime_datemath_note_calendar" formatted="false">Calendar mode keeps the local wall clock: adding days moves to the same time of day, so a calendar day across a daylight-saving change can be 23 or 25 hours.</string>
+    <string name="explain_datetime_datemath_note_fixed" formatted="false">Fixed-duration mode adds exact seconds on the timeline (a week is 7 × 24 h, a day is 24 h); the two modes give the same result unless a daylight-saving transition falls inside the interval.</string>
+    <string name="explain_datetime_datemath_note_no_fixed" formatted="false">Fixed-duration mode is not defined for year/month shifts because calendar months have no fixed length; only calendar mode applies.</string>
+    <string name="explain_datetime_datemath_note_dst">In %1$s the calendar result is %2$s of real time, while the fixed-duration result is %3$s after the start (DST transition inside the interval).</string>
+    <string name="explain_datetime_datemath_note_coincide">In %1$s the calendar result and the fixed-duration result coincide (no DST transition in the interval).</string>
+    <string name="explain_datetime_datemath_note_zero" formatted="false">The shift is zero, so the result equals the start.</string>
+    <string name="explain_datetime_interval_note_calendar" formatted="false">Calendar interval (years/months/days) counts whole calendar units; total elapsed days/hours/minutes/seconds count the exact time between the two moments.</string>
+    <string name="explain_datetime_interval_note_weeks" formatted="false">Weeks and days split the total elapsed days (weeks = days / 7, remainder = days % 7).</string>
+    <string name="explain_datetime_interval_note_business" formatted="false">Business days count Monday–Friday dates from the start (inclusive) to the end (exclusive), with no holiday calendar; public holidays are not subtracted.</string>
+    <string name="explain_datetime_interval_note_same" formatted="false">The two moments are identical, so every difference is zero.</string>
+    <string name="explain_datetime_interval_note_times" formatted="false">The calendar interval and the total elapsed days differ here because the times of day are not both midnight.</string>
+    <string name="explain_datetime_interval_note_months" formatted="false">Months are calendar months (28–31 days), so the year/month part of the calendar interval does not add up to a whole number of fixed-length months.</string>
+
+    <!-- Device-scoped C: FormulaCard bodies, with notation kept literal -->
+    <string name="explain_datetime_age_formula">exact age = completed years, months and days between the two dates\ntotals = exact elapsed days / weeks / months</string>
+    <string name="explain_datetime_interval_formula">calendar interval = whole years / months / days between the dates\ntotal elapsed = exact days / hours / minutes / seconds</string>
+    <string name="explain_datetime_datemath_formula">calendar: add years/months first, then weeks/days/time\nday/month clamp: min(day, last day of target month)</string>
+</resources>

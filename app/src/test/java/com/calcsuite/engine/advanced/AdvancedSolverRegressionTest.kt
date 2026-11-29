@@ -64,15 +64,17 @@ class AdvancedSolverRegressionTest {
         )
     }
 
-    @Test fun aNonFiniteBoundaryDoesNotPoisonTheField() {
-        val solution = PdeEngine.solve2D(
+    @Test fun aNonFiniteBoundaryIsRejectedWithoutProducingAField() {
+        val result = PdeEngine.solve2DResult(
             PdeKind.LAPLACE, parse("1e308*1e308"), null, "x", "y",
             1.0, 9, 100,
         )
-        assertNotNull(solution)
-        for (row in solution!!.values) {
-            for (value in row) assertEquals(0.0, value, 1e-12)
-        }
+        assertTrue(result is CalcResult.Err)
+        assertEquals(com.calcsuite.core.ErrorKind.Overflow, (result as CalcResult.Err).error.kind)
+        assertNull(PdeEngine.solve2D(
+            PdeKind.LAPLACE, parse("1e308*1e308"), null, "x", "y",
+            1.0, 9, 100,
+        ))
     }
 
     @Test fun nonFiniteCoefficientsAreNotClassified() {

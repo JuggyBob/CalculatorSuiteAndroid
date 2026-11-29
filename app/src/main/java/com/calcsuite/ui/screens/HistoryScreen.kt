@@ -29,15 +29,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.data.HistoryEntry
 import com.calcsuite.ui.components.Pill
 import com.calcsuite.ui.components.clickableRow
 import com.calcsuite.ui.components.rememberCopyAction
-import com.calcsuite.ui.theme.NumberTextStyle
+import com.calcsuite.ui.i18n.historyCategory
+import com.calcsuite.ui.i18n.historyInput
+import com.calcsuite.ui.i18n.historyToolTitle
+import com.calcsuite.ui.theme.LocalNumberTextStyle
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -51,8 +61,10 @@ fun HistoryScreen(
     onDelete: (Long) -> Unit,
     onClearAll: () -> Unit,
 ) {
-    var confirmClear by remember { mutableStateOf(false) }
+    var confirmClear by rememberSaveable { mutableStateOf(false) }
     val copy = rememberCopyAction()
+    // Hoisted: the copy button's onClick is a plain (non-composable) lambda.
+    val copyLabel = stringResource(R.string.history_copy_label)
     val dateFormat = remember {
         SimpleDateFormat("d MMM yyyy, HH:mm", Locale.getDefault())
     }
@@ -61,16 +73,16 @@ fun HistoryScreen(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text("History") },
+                title = { Text(stringResource(R.string.history_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.history_back_cd))
                     }
                 },
                 actions = {
                     if (history.isNotEmpty()) {
                         IconButton(onClick = { confirmClear = true }) {
-                            Icon(Icons.Filled.DeleteSweep, contentDescription = "Clear all history")
+                            Icon(Icons.Filled.DeleteSweep, contentDescription = stringResource(R.string.history_clear_all_cd))
                         }
                     }
                 },
@@ -87,9 +99,9 @@ fun HistoryScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text("No calculations yet", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.history_empty_title), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Results you calculate are stored here, on this device only.",
+                    stringResource(R.string.history_empty_body),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -107,51 +119,69 @@ fun HistoryScreen(
             ) {
                 item {
                     Text(
-                        "${history.size} entries · stored locally",
+                        pluralStringResource(R.plurals.history_entry_count, history.size, history.size),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 items(history, key = { it.id }) { entry ->
+                    // Resolve once in composition; the lambdas below only capture
+                    // the resulting strings.
+                    val inputText = historyInput(entry)
+                    val toolTitle = historyToolTitle(entry)
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickableRow { onOpenTool(entry.toolId, entry.values) },
+                            .clickableRow { onOpenTool(entry.toolId, entry.values) }
+                            // clickable() merges descendants by default, which swallowed
+                            // the copy/delete IconButtons: TalkBack could only reach the
+                            // row's "open tool" action. Keep the row clickable but give
+                            // it a single label and leave its children as separate
+                            // accessibility nodes with their own actions.
+                            .semantics(mergeDescendants = false) {
+                                contentDescription = toolTitle
+                            },
                         shape = MaterialTheme.shapes.medium,
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
                     ) {
                         Column(Modifier.padding(14.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    entry.toolTitle,
+                                    toolTitle,
                                     style = MaterialTheme.typography.labelLarge,
-                                    modifier = Modifier.weight(1f),
+                                    // The row node already carries this name;
+                                    // don't announce it a second time.
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clearAndSetSemantics { },
                                 )
-                                Pill(entry.category)
-                                IconButton(onClick = { copy("${entry.input} = ${entry.result}", "History entry") }) {
+                                Pill(historyCategory(entry))
+                                IconButton(onClick = {
+                                    copy("$inputText = ${entry.result}", copyLabel)
+                                }) {
                                     Icon(
                                         Icons.Filled.ContentCopy,
-                                        contentDescription = "Copy entry",
+                                        contentDescription = stringResource(R.string.history_copy_entry_cd),
                                         modifier = Modifier.size(16.dp),
                                     )
                                 }
                                 IconButton(onClick = { onDelete(entry.id) }) {
                                     Icon(
                                         Icons.Filled.DeleteOutline,
-                                        contentDescription = "Delete entry",
+                                        contentDescription = stringResource(R.string.history_delete_entry_cd),
                                         modifier = Modifier.size(18.dp),
                                     )
                                 }
                             }
                             Text(
-                                entry.input,
-                                style = NumberTextStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
+                                inputText,
+                                style = LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
                             )
                             Text(
                                 "= ${entry.result}",
-                                style = NumberTextStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize),
+                                style = LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize),
                                 color = MaterialTheme.colorScheme.primary,
                                 maxLines = 2,
                             )
@@ -170,16 +200,20 @@ fun HistoryScreen(
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text("Clear all history?") },
-            text = { Text("This permanently deletes ${history.size} saved calculations from this device.") },
+            title = { Text(stringResource(R.string.history_clear_title)) },
+            text = {
+                Text(
+                    pluralStringResource(R.plurals.history_clear_body, history.size, history.size),
+                )
+            },
             confirmButton = {
                 TextButton(onClick = {
                     confirmClear = false
                     onClearAll()
-                }) { Text("Clear all") }
+                }) { Text(stringResource(R.string.history_clear_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.history_cancel)) }
             },
         )
     }

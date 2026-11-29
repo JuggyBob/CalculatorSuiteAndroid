@@ -2,7 +2,16 @@ package com.calcsuite.ui.screens
 
 import android.content.Context
 import android.content.Intent
+import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -12,13 +21,13 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.ColorLens
@@ -31,25 +40,23 @@ import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.RotateRight
+import androidx.compose.material.icons.filled.Subscriptions
+import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,24 +65,34 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.calcsuite.R
 import com.calcsuite.core.Num
 import com.calcsuite.core.ThousandsSeparator
+import com.calcsuite.data.AppLanguage
 import com.calcsuite.data.Settings
 import com.calcsuite.data.ToolCategory
 import com.calcsuite.data.ToolRegistry
 import com.calcsuite.expr.AngleMode
 import com.calcsuite.ui.components.InfoNote
+import com.calcsuite.ui.components.LocalBottomDockState
+import com.calcsuite.ui.components.PageTopBar
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.clickableRow
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.theme.Accent
 import com.calcsuite.ui.theme.AccentPreset
+import com.calcsuite.ui.theme.AppFont
+import com.calcsuite.ui.theme.AppFonts
 import com.calcsuite.ui.theme.ThemeMode
 import com.calcsuite.ui.update.AboutDialog
 import com.calcsuite.ui.update.InstallOutcome
@@ -86,14 +103,36 @@ import com.calcsuite.updater.ReleaseInfo
 import com.calcsuite.updater.SafeLinks
 import java.io.File
 import java.math.BigDecimal
+import kotlinx.coroutines.launch
 
 /** The screen the user is on. The hub is the entry point; pages are internal. */
-private enum class SettingsPage(val title: String) {
-    Hub("Settings"),
-    Appearance("Appearance"),
-    Calculation("Calculation"),
-    HistoryAndData("History and data"),
-    About("About CalcSuite"),
+private enum class SettingsPage(@StringRes val titleRes: Int) {
+    Hub(R.string.settings_page_settings),
+    // The constant keeps its name for saved state; only the title is localised.
+    Appearance(R.string.settings_page_preferences),
+    Calculation(R.string.settings_page_calculation),
+    HistoryAndData(R.string.settings_page_history_and_data),
+    About(R.string.settings_page_about),
+    Support(R.string.settings_page_support),
+}
+
+/**
+ * The page swap: a 200 ms crossfade with a short horizontal slide.
+ *
+ * A subpage opens by coming in from the right and pushes the old page out to
+ * the left; going back to the hub reverses both. The slide is only a fraction
+ * of the width so the transition never looks like a full screen push.
+ */
+private fun settingsPageTransform(forward: Boolean): ContentTransform {
+    val enter = fadeIn(animationSpec = tween(200)) + slideInHorizontally(
+        animationSpec = tween(200),
+        initialOffsetX = { width -> if (forward) width / 8 else -width / 8 },
+    )
+    val exit = fadeOut(animationSpec = tween(200)) + slideOutHorizontally(
+        animationSpec = tween(200),
+        targetOffsetX = { width -> if (forward) -width / 8 else width / 8 },
+    )
+    return enter togetherWith exit
 }
 
 /** Renders the same 1 234 567.89 the app would show, for the settings preview. */
@@ -119,7 +158,6 @@ private fun openPage(context: Context, address: String) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     settings: Settings,
@@ -135,21 +173,55 @@ fun SettingsScreen(
     /** The accent the user has chosen, and the way to change it. */
     accent: Accent = Accent.DEFAULT,
     onSetAccent: (Accent) -> Unit = {},
+    /** The stored font id and language tag, resolved for the pickers. */
+    onSetFont: (String) -> Unit = {},
+    onSetLanguage: (String) -> Unit = {},
     onClearHistory: () -> Unit,
+    /** The app-shell updater, shared with the startup gate when supplied. */
+    updateViewModel: UpdateViewModel? = null,
+    /** Lets the host hide its dock while a settings subpage is open. */
+    onSubpageChanged: (Boolean) -> Unit = {},
+    checkOnStart: Boolean = settings.checkOnStart,
+    onSetCheckOnStart: (Boolean) -> Unit = {},
 ) {
     // Which page is showing. Saved so a rotation does not drop the user back
     // to the hub, and kept here rather than in navigation routes.
     var page by rememberSaveable { mutableStateOf(SettingsPage.Hub) }
+    val scope = rememberCoroutineScope()
+    val dock = LocalBottomDockState.current
+    val dockContentPadding = if (dock.visible) dock.topInset else 0.dp
+    val updater = updateViewModel ?: viewModel<UpdateViewModel>()
 
-    var confirmClear by remember { mutableStateOf(false) }
+    LaunchedEffect(page) {
+        onSubpageChanged(page != SettingsPage.Hub)
+    }
+
+    // The startup dialog's Update action lands on the existing Updates card.
+    // The request is process-scoped in the shared ViewModel, so it also survives
+    // the Activity recreation that a locale change can cause.
+    LaunchedEffect(updater.updatesUiRequest) {
+        if (updater.updatesUiRequest > 0) {
+            page = SettingsPage.About
+            updater.consumeUpdatesUiRequest()
+        }
+    }
+
+    var confirmClear by rememberSaveable { mutableStateOf(false) }
+
+    // The pickers show the resolved choices, so a damaged stored id or tag
+    // displays the same fallback the theme and MainActivity actually use.
+    val currentFont = remember(settings.fontId) { AppFonts.find(settings.fontId) }
+    val currentLanguage = remember(settings.languageTag) { AppLanguage.fromTag(settings.languageTag) }
 
     // The updater, and the About screen that shows the notes of the newest
     // release.
     val context = LocalContext.current
-    val updater: UpdateViewModel = viewModel()
+    // Resolved here: installUpdate() is a plain function, not a composable.
+    val installerOpenFailed = stringResource(R.string.settings_install_open_failed)
+    val settingsOpenFailed = stringResource(R.string.settings_install_settings_failed)
     val updateState by updater.state.collectAsStateWithLifecycle()
     val installedVersion = remember { updater.installedVersion() }
-    var showAbout by remember { mutableStateOf(false) }
+    var showAbout by rememberSaveable { mutableStateOf(false) }
     var cachedRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
 
     // The release that is on show: the one that was just read, or the last one
@@ -175,98 +247,127 @@ fun SettingsScreen(
 
     /** Opens the installer for a downloaded update. */
     fun installUpdate(file: File) {
-        when (val outcome = updater.install(file)) {
-            is InstallOutcome.Started -> {
-                try {
-                    context.startActivity(updater.installIntent(file))
-                } catch (e: Exception) {
-                    updater.reportProblem("The installer could not be opened on this phone.")
+        // The package check reads the whole APK; do it off the main thread and
+        // come back on this screen's scope before starting an Activity.
+        scope.launch {
+            when (val outcome = updater.install(file)) {
+                is InstallOutcome.Started -> {
+                    try {
+                        context.startActivity(updater.installIntent(file))
+                    } catch (e: Exception) {
+                        updater.reportProblem(installerOpenFailed)
+                    }
                 }
-            }
-            is InstallOutcome.NeedsPermission -> {
-                try {
-                    context.startActivity(updater.unknownSourcesIntent())
-                } catch (e: Exception) {
-                    updater.reportProblem("The settings screen of the phone could not be opened.")
+                is InstallOutcome.NeedsPermission -> {
+                    try {
+                        context.startActivity(updater.unknownSourcesIntent())
+                    } catch (e: Exception) {
+                        updater.reportProblem(settingsOpenFailed)
+                    }
                 }
+                is InstallOutcome.Refused -> updater.reportProblem(outcome.message)
             }
-            is InstallOutcome.Refused -> updater.reportProblem(outcome.message)
         }
     }
 
     // Back walks one level at a time: a page goes to the hub, and the hub
-    // leaves settings through the callback the host supplied. The top bar
-    // arrow does exactly the same thing.
+    // leaves settings through the callback the host supplied. Only subpages
+    // show the top-bar arrow; the hub's old arrow returned to the calculator
+    // and was left over from the pre-dock layout.
     fun goBack() {
         if (page == SettingsPage.Hub) onBack() else page = SettingsPage.Hub
     }
 
     BackHandler(onBack = ::goBack)
 
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = { Text(page.title) },
-                navigationIcon = {
-                    IconButton(onClick = { goBack() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-            )
-        },
-    ) { padding ->
-        Column(
-            Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            when (page) {
-                SettingsPage.Hub -> SettingsHub(
-                    historyCount = historyCount,
-                    installedVersion = installedVersion,
-                    onOpen = { page = it },
-                )
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+    ) {
+        // The shared 56 dp safe-inset header puts Settings at the same height as
+        // Tools and the calculator toolbar. Only subpages get the back arrow;
+        // the hub has none. Only the body animates, so the arrow never jumps.
+        PageTopBar(
+            title = stringResource(page.titleRes),
+            onBack = if (page == SettingsPage.Hub) null else ::goBack,
+        )
+        AnimatedContent(
+            targetState = page,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            label = "SettingsPage",
+            transitionSpec = {
+                settingsPageTransform(targetState.ordinal > initialState.ordinal)
+            },
+        ) { targetPage ->
+            // AnimatedContent lays its content out in a Box. Emitting several
+            // cards straight into it stacked them on top of each other, which is
+            // why About's update card and History's clear-history card were
+            // hidden. Every page gets one scrollable Column of its own.
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(
+                        start = 16.dp,
+                        end = 16.dp,
+                        bottom = 16.dp + dockContentPadding,
+                    ),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                when (targetPage) {
+                    SettingsPage.Hub -> SettingsHub(
+                        historyCount = historyCount,
+                        installedVersion = installedVersion,
+                        onOpen = { page = it },
+                    )
 
-                SettingsPage.Appearance -> AppearancePage(
-                    settings = settings,
-                    onSetTheme = onSetTheme,
-                    onSetDynamicColor = onSetDynamicColor,
-                    accent = accent,
-                    onSetAccent = onSetAccent,
-                )
+                    SettingsPage.Appearance -> PreferencesPage(
+                        settings = settings,
+                        currentFont = currentFont,
+                        currentLanguage = currentLanguage,
+                        onSetTheme = onSetTheme,
+                        onSetDynamicColor = onSetDynamicColor,
+                        accent = accent,
+                        onSetAccent = onSetAccent,
+                        onSetFont = onSetFont,
+                        onSetLanguage = onSetLanguage,
+                    )
 
-                SettingsPage.Calculation -> CalculationPage(
-                    settings = settings,
-                    onSetAngle = onSetAngle,
-                    onSetPrecision = onSetPrecision,
-                    onSetGrouping = onSetGrouping,
-                    onSetThousandsSeparator = onSetThousandsSeparator,
-                    onSetHaptics = onSetHaptics,
-                )
+                    SettingsPage.Calculation -> CalculationPage(
+                        settings = settings,
+                        onSetAngle = onSetAngle,
+                        onSetPrecision = onSetPrecision,
+                        onSetGrouping = onSetGrouping,
+                        onSetThousandsSeparator = onSetThousandsSeparator,
+                        onSetHaptics = onSetHaptics,
+                    )
 
-                SettingsPage.HistoryAndData -> HistoryAndDataPage(
-                    historyCount = historyCount,
-                    onClearHistory = { confirmClear = true },
-                )
+                    SettingsPage.HistoryAndData -> HistoryAndDataPage(
+                        historyCount = historyCount,
+                        onClearHistory = { confirmClear = true },
+                    )
 
-                SettingsPage.About -> AboutPage(
-                    state = updateState,
-                    installedVersion = installedVersion,
-                    onCheck = { updater.check() },
-                    onDownload = { updater.download() },
-                    onCancel = { updater.cancelDownload() },
-                    onInstall = {
-                        val state = updateState
-                        if (state is UpdateUiState.Ready) installUpdate(state.file)
-                    },
-                    onOpenReleasePage = { openPage(context, it) },
-                    onOpenAbout = { showAbout = true },
-                )
+                    SettingsPage.About -> AboutPage(
+                        state = updateState,
+                        installedVersion = installedVersion,
+                        checkOnStart = checkOnStart,
+                        onSetCheckOnStart = onSetCheckOnStart,
+                        onCheck = { updater.check() },
+                        onDownload = { updater.download() },
+                        onCancel = { updater.cancelDownload() },
+                        onInstall = {
+                            val state = updateState
+                            if (state is UpdateUiState.Ready) installUpdate(state.file)
+                        },
+                        onOpenReleasePage = { openPage(context, it) },
+                        onOpenAbout = { showAbout = true },
+                    )
+
+                    SettingsPage.Support -> SupportPage()
+                }
             }
         }
     }
@@ -275,16 +376,26 @@ fun SettingsScreen(
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text("Clear all history?") },
-            text = { Text("This permanently deletes $historyCount saved calculations.") },
+            title = { Text(stringResource(R.string.settings_clear_history_title)) },
+            text = {
+                Text(
+                    pluralStringResource(
+                        R.plurals.settings_clear_history_message,
+                        historyCount,
+                        historyCount,
+                    ),
+                )
+            },
             confirmButton = {
                 TextButton(onClick = {
                     confirmClear = false
                     onClearHistory()
-                }) { Text("Clear all") }
+                }) { Text(stringResource(R.string.settings_clear_all)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmClear = false }) {
+                    Text(stringResource(R.string.pref_cancel))
+                }
             },
         )
     }
@@ -308,7 +419,7 @@ fun SettingsScreen(
     }
 }
 
-/** The hub: four icon-bearing rows, each opening one page. */
+/** The hub: five icon-bearing rows, each opening one page. */
 @Composable
 private fun SettingsHub(
     historyCount: Int,
@@ -322,68 +433,178 @@ private fun SettingsHub(
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+    val supportCd = stringResource(R.string.settings_page_support)
     SectionCard {
         SettingsRow(
             icon = Icons.Filled.Palette,
-            label = "Appearance",
-            description = "Theme, system colours and accent colour",
+            label = stringResource(R.string.settings_page_preferences),
+            description = stringResource(R.string.settings_preferences_description),
             onClick = { onOpen(SettingsPage.Appearance) },
             trailing = chevron,
         )
         SettingsRow(
             icon = Icons.Filled.Calculate,
-            label = "Calculation",
-            description = "Angle, precision, separators and haptics",
+            label = stringResource(R.string.settings_page_calculation),
+            description = stringResource(R.string.settings_calculation_description),
             onClick = { onOpen(SettingsPage.Calculation) },
             trailing = chevron,
         )
         SettingsRow(
             icon = Icons.Filled.History,
-            label = "History and data",
-            description = "$historyCount saved calculations",
+            label = stringResource(R.string.settings_page_history_and_data),
+            description = pluralStringResource(
+                R.plurals.settings_history_count,
+                historyCount,
+                historyCount,
+            ),
             onClick = { onOpen(SettingsPage.HistoryAndData) },
             trailing = chevron,
         )
         SettingsRow(
             icon = Icons.Filled.Info,
-            label = "About CalcSuite",
-            description = "Version $installedVersion and what changed",
+            label = stringResource(R.string.settings_page_about),
+            description = stringResource(R.string.settings_about_description, installedVersion),
             onClick = { onOpen(SettingsPage.About) },
             trailing = chevron,
+        )
+        SettingsRow(
+            icon = Icons.Filled.Subscriptions,
+            label = stringResource(R.string.settings_page_support),
+            description = stringResource(R.string.settings_support_description),
+            onClick = { onOpen(SettingsPage.Support) },
+            trailing = chevron,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .semantics { contentDescription = supportCd }
+                .testTag("settings_support_row"),
         )
     }
 }
 
-/** Theme, system colours and the accent colour. */
+/** Language, font, theme, system colours and the accent colour. */
 @Composable
-private fun AppearancePage(
+private fun PreferencesPage(
     settings: Settings,
+    currentFont: AppFont,
+    currentLanguage: AppLanguage,
     onSetTheme: (ThemeMode) -> Unit,
     onSetDynamicColor: (Boolean) -> Unit,
     accent: Accent,
     onSetAccent: (Accent) -> Unit,
+    onSetFont: (String) -> Unit,
+    onSetLanguage: (String) -> Unit,
 ) {
+    var fontPickerOpen by rememberSaveable { mutableStateOf(false) }
+    var languagePickerOpen by rememberSaveable { mutableStateOf(false) }
+
+    val chevron: @Composable () -> Unit = {
+        Icon(
+            Icons.AutoMirrored.Filled.ArrowForward,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+
     SectionCard {
+        // The language flag is the leading glyph instead of an icon: it also
+        // tells the user at a glance which language is currently in force.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickableRow { languagePickerOpen = true }
+                .padding(vertical = 8.dp)
+                .testTag("prefs_language_row"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                currentLanguage.flag,
+                fontSize = 22.sp,
+                modifier = Modifier.padding(end = 16.dp),
+            )
+            Column(Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.pref_language),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    currentLanguage.displayName,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            chevron()
+        }
+
+        // The chosen name is drawn in the chosen face: the theme already
+        // applies that family to the app's typography, and repeating it here
+        // makes the row a live preview even before the sheet is opened.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickableRow { fontPickerOpen = true }
+                .padding(vertical = 8.dp)
+                .testTag("prefs_font_row"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                Icons.Filled.TextFields,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(end = 16.dp).size(24.dp),
+            )
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.pref_font), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    AppFonts.displayNameOf(currentFont),
+                    fontFamily = currentFont.family,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            chevron()
+        }
+
         SettingsChoiceRow(
             icon = Icons.Filled.DarkMode,
-            label = "Theme",
+            label = stringResource(R.string.pref_theme),
             options = listOf(
-                ThemeMode.System to "System",
-                ThemeMode.Light to "Light",
-                ThemeMode.Dark to "Dark",
-                ThemeMode.Amoled to "Amoled",
+                ThemeMode.System to stringResource(R.string.pref_theme_system),
+                ThemeMode.Light to stringResource(R.string.pref_theme_light),
+                ThemeMode.Dark to stringResource(R.string.pref_theme_dark),
+                ThemeMode.Amoled to stringResource(R.string.pref_theme_amoled),
             ),
             selected = settings.themeMode,
             onSelect = onSetTheme,
         )
         SettingsToggleRow(
             icon = Icons.Filled.Tune,
-            label = "Use system colours",
-            description = "Follow the Android wallpaper palette (Android 12+)",
+            label = stringResource(R.string.pref_system_colours),
+            description = stringResource(R.string.pref_system_colours_description),
             checked = settings.dynamicColor,
             onCheckedChange = onSetDynamicColor,
         )
         AccentRow(accent = accent, onSetAccent = onSetAccent)
+    }
+
+    if (fontPickerOpen) {
+        FontPickerSheet(
+            selectedId = currentFont.id,
+            onSelect = { id ->
+                onSetFont(id)
+                fontPickerOpen = false
+            },
+            onDismiss = { fontPickerOpen = false },
+        )
+    }
+    if (languagePickerOpen) {
+        LanguagePickerSheet(
+            selectedTag = currentLanguage.tag,
+            onSelect = { tag ->
+                onSetLanguage(tag)
+                languagePickerOpen = false
+            },
+            onDismiss = { languagePickerOpen = false },
+        )
     }
 }
 
@@ -404,19 +625,23 @@ private fun CalculationPage(
     SectionCard {
         SettingsChoiceRow(
             icon = Icons.Filled.RotateRight,
-            label = "Default angle unit",
+            label = stringResource(R.string.pref_angle),
             options = listOf(
-                AngleMode.DEG to "Degrees",
-                AngleMode.RAD to "Radians",
-                AngleMode.GRAD to "Gradians",
+                AngleMode.DEG to stringResource(R.string.pref_angle_degrees),
+                AngleMode.RAD to stringResource(R.string.pref_angle_radians),
+                AngleMode.GRAD to stringResource(R.string.pref_angle_gradians),
             ),
             selected = settings.angleMode,
             onSelect = onSetAngle,
         )
         SettingsControlRow(
             icon = Icons.Filled.Numbers,
-            label = "Result precision",
-            value = "${settings.precision} significant digits",
+            label = stringResource(R.string.pref_precision),
+            value = pluralStringResource(
+                R.plurals.pref_precision_value,
+                settings.precision,
+                settings.precision,
+            ),
         ) {
             Slider(
                 value = settings.precision.toFloat(),
@@ -427,47 +652,45 @@ private fun CalculationPage(
         }
         SettingsToggleRow(
             icon = Icons.Filled.FormatListNumbered,
-            label = "Thousands separators",
-            description = "Group digits in large numbers for easier reading",
+            label = stringResource(R.string.pref_thousands_separators),
+            description = stringResource(R.string.pref_thousands_separators_description),
             checked = settings.grouping,
             onCheckedChange = onSetGrouping,
         )
         SettingsChoiceRow(
             icon = Icons.Filled.MoreHoriz,
-            label = "Separator style",
-            options = ThousandsSeparator.entries.map { it to it.label },
+            label = stringResource(R.string.pref_separator_style),
+            options = ThousandsSeparator.entries.map {
+                it to stringResource(it.labelRes)
+            },
             selected = settings.thousandsSeparator,
             onSelect = onSetThousandsSeparator,
             modifier = if (settings.grouping) Modifier else Modifier.alpha(0.4f),
         )
         if (settings.grouping) {
             InfoNote(
-                "Large numbers now read " + sampleNumber(settings.thousandsSeparator, decimalMark),
+                stringResource(
+                    R.string.pref_large_numbers,
+                    sampleNumber(settings.thousandsSeparator, decimalMark),
+                ),
                 icon = Icons.Filled.Visibility,
             )
         }
-        InfoNote(
-            "Affects how results are displayed only. You can still type, paste and " +
-                "calculate with 1,234.56 or 1 234,56 whichever way you like — the decimal " +
-                "point always follows your device's region.",
-        )
+        InfoNote(stringResource(R.string.pref_separator_note))
         // A separator identical to the decimal mark makes a grouped decimal
         // ambiguous to retype. Warn, but keep the choice.
         if (settings.grouping &&
             settings.thousandsSeparator.resolve(decimalMark) == decimalMark
         ) {
             InfoNote(
-                "Your region uses \"$decimalMark\" as the decimal point, which is also the " +
-                    "separator you picked. A grouped decimal such as 1${decimalMark}234" +
-                    "${decimalMark}56 cannot be typed back in unambiguously — pick another " +
-                    "separator if you retype results often.",
+                stringResource(R.string.pref_separator_conflict, decimalMark),
                 tint = MaterialTheme.colorScheme.tertiary,
             )
         }
         SettingsToggleRow(
             icon = Icons.Filled.TouchApp,
-            label = "Haptic feedback",
-            description = "Vibrate slightly when pressing calculator keys",
+            label = stringResource(R.string.pref_haptics),
+            description = stringResource(R.string.pref_haptics_description),
             checked = settings.haptics,
             onCheckedChange = onSetHaptics,
         )
@@ -480,11 +703,11 @@ private fun HistoryAndDataPage(
     historyCount: Int,
     onClearHistory: () -> Unit,
 ) {
-    SectionCard(title = "History") {
+    SectionCard(title = stringResource(R.string.settings_history_section)) {
         SettingsRow(
             icon = Icons.Filled.History,
-            label = "Saved calculations",
-            description = "History never leaves your device",
+            label = stringResource(R.string.settings_saved_calculations),
+            description = stringResource(R.string.settings_history_private),
         ) {
             Text("$historyCount", style = MaterialTheme.typography.bodyLarge)
         }
@@ -498,19 +721,13 @@ private fun HistoryAndDataPage(
             TextButton(
                 onClick = onClearHistory,
                 enabled = historyCount > 0,
-            ) { Text("Clear all history") }
+            ) { Text(stringResource(R.string.settings_clear_all_history)) }
         }
     }
 
-    SectionCard(title = "Data sources") {
-        InfoNote(
-            "Currency conversion uses daily reference rates from open.er-api.com, cached on this " +
-                "device for offline use. Reference rates may differ from the rates, fees and " +
-                "spreads applied by banks, card issuers or exchange services.",
-        )
-        InfoNote(
-            "All other calculations run entirely on your device.",
-        )
+    SectionCard(title = stringResource(R.string.settings_data_sources)) {
+        InfoNote(stringResource(R.string.settings_currency_sources_note))
+        InfoNote(stringResource(R.string.settings_local_only_note))
     }
 }
 
@@ -519,6 +736,8 @@ private fun HistoryAndDataPage(
 private fun AboutPage(
     state: UpdateUiState,
     installedVersion: String,
+    checkOnStart: Boolean,
+    onSetCheckOnStart: (Boolean) -> Unit,
     onCheck: () -> Unit,
     onDownload: () -> Unit,
     onCancel: () -> Unit,
@@ -534,21 +753,29 @@ private fun AboutPage(
         onCancel = onCancel,
         onInstall = onInstall,
         onOpenReleasePage = onOpenReleasePage,
+        checkOnStart = checkOnStart,
+        onSetCheckOnStart = onSetCheckOnStart,
     )
 
     SectionCard {
         SettingsRow(
             icon = Icons.Filled.Info,
-            label = "About Calc Suite",
-            description = "The installed version, the newest release and what changed in it",
+            label = stringResource(R.string.settings_about_row_label),
+            description = stringResource(R.string.settings_about_row_description),
         ) {
-            TextButton(onClick = onOpenAbout) { Text("Open") }
+            TextButton(onClick = onOpenAbout) { Text(stringResource(R.string.settings_open)) }
         }
     }
 
+    val toolCount = ToolRegistry.all.size
+    val categoryCount = ToolCategory.entries.size
     Text(
-        "Calc Suite $installedVersion \u00b7 ${ToolRegistry.all.size} tools across " +
-            "${ToolCategory.entries.size} categories",
+        stringResource(
+            R.string.settings_version_footer,
+            installedVersion,
+            pluralStringResource(R.plurals.settings_tool_count, toolCount, toolCount),
+            pluralStringResource(R.plurals.settings_category_count, categoryCount, categoryCount),
+        ),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(vertical = 12.dp),
@@ -564,13 +791,13 @@ private fun AccentRow(
     accent: Accent,
     onSetAccent: (Accent) -> Unit,
 ) {
-    var picking by remember { mutableStateOf(false) }
+    var picking by rememberSaveable { mutableStateOf(false) }
 
     Column {
         SettingsRow(
             icon = Icons.Filled.ColorLens,
-            label = "Accent colour",
-            description = "The colour used for buttons, highlights and the curves in the graphs.",
+            label = stringResource(R.string.pref_accent_colour),
+            description = stringResource(R.string.pref_accent_colour_description),
         )
         FlowRow(
             modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
@@ -582,7 +809,7 @@ private fun AccentRow(
                 AccentSwatch(
                     colour = preset.colour,
                     selected = selected,
-                    label = preset.label,
+                    label = stringResource(preset.labelRes),
                     onClick = { onSetAccent(Accent(preset = preset)) },
                 )
             }
@@ -590,7 +817,7 @@ private fun AccentRow(
             AccentSwatch(
                 colour = accent.colour,
                 selected = accent.isCustom,
-                label = if (accent.isCustom) "Custom colour" else "Custom colour",
+                label = stringResource(R.string.pref_accent_custom),
                 onClick = { picking = true },
             )
         }
@@ -599,7 +826,7 @@ private fun AccentRow(
                 onClick = { onSetAccent(Accent(preset = AccentPreset.DEFAULT)) },
                 modifier = Modifier.padding(top = 4.dp),
             ) {
-                Text("Back to the default green")
+                Text(stringResource(R.string.pref_accent_default))
             }
         }
     }
@@ -626,6 +853,7 @@ private fun AccentSwatch(
     label: String,
     onClick: () -> Unit,
 ) {
+    val inUseCd = stringResource(R.string.pref_accent_in_use_cd, label)
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
@@ -641,7 +869,7 @@ private fun AccentSwatch(
                 )
                 .clickableRow { onClick() }
                 .semantics {
-                    contentDescription = if (selected) "$label, in use" else label
+                    contentDescription = if (selected) inUseCd else label
                 },
         )
     }

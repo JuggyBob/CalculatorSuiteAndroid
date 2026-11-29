@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) - testi delle schede di spiegazione per le formule di
+    geometria. Notazione, simboli e valori numerici arrivano come argomenti
+    posizionali (%1$s, %2$s, ...) e vanno mantenuti tali. Le voci non
+    traducibili non vengono ripetute qui.
+-->
+<resources>
+    <!-- Figure piane -->
+    <string name="explain_geometry_shape_square_explanation">Un quadrato con lato %1$s: area, perimetro e diagonale.</string>
+    <string name="explain_geometry_shape_rectangle_explanation">Un rettangolo con larghezza %1$s e altezza %2$s.</string>
+    <string name="explain_geometry_shape_triangle_base_height_explanation">Una base e l\'altezza corrispondente determinano solo l\'area: perimetro e angoli non sono determinati da questi dati.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_explanation">Formula di Erone. I tre lati determinano l\'intero triangolo; gli angoli seguono dal teorema del coseno.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_angle_explanation">Due lati e l\'angolo tra di essi; il terzo lato segue dal teorema del coseno.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_explanation">Un triangolo equilatero con lato %1$s. Il raggio circoscritto è esattamente il doppio del raggio inscritto.</string>
+    <string name="explain_geometry_shape_parallelogram_explanation">La base e l\'altezza perpendicolare danno l\'area; il lato obliquo serve per il perimetro e gli angoli.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_explanation">Un rombo con diagonali %1$s e %2$s; le diagonali si tagliano a vicenda ad angolo retto.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_explanation">Un rombo con lato %1$s e angolo interno %2$s; le due diagonali sono lunghe %3$s e %4$s.</string>
+    <string name="explain_geometry_shape_trapezoid_explanation">Lati paralleli %1$s e %2$s con altezza %3$s; i lati obliqui %4$s e %5$s servono per il perimetro.</string>
+    <string name="explain_geometry_shape_circle_explanation">Un cerchio con raggio %1$s; fornisci esattamente uno tra raggio, diametro o circonferenza.</string>
+    <string name="explain_geometry_shape_semicircle_explanation">Metà di un disco: il perimetro include il bordo dritto lungo il diametro.</string>
+    <string name="explain_geometry_shape_ellipse_explanation">Semiami %1$s e %2$s. Il perimetro non ha una forma elementare esatta, quindi si usa la seconda approssimazione di Ramanujan.</string>
+    <string name="explain_geometry_shape_polygon_side_explanation">Un %1$s-gono regolare con lato %2$s.</string>
+    <string name="explain_geometry_shape_polygon_circumradius_explanation">Un %1$s-gono regolare inscritto in un cerchio di raggio %2$s.</string>
+
+    <!-- Corpi solidi -->
+    <string name="explain_geometry_body_cube_explanation">Un cubo con spigolo %1$s: volume, superficie totale e laterale, diagonali.</string>
+    <string name="explain_geometry_body_rectangular_prism_explanation">Una scatola con spigoli %1$s, %2$s e %3$s.</string>
+    <string name="explain_geometry_body_sphere_explanation">Una sfera di raggio %1$s; %2$s è la circonferenza del cerchio massimo.</string>
+    <string name="explain_geometry_body_hemisphere_explanation">Metà di una sfera, con la base circolare piatta inclusa nella superficie totale.</string>
+    <string name="explain_geometry_body_cylinder_explanation">Un cilindro circolare retto con raggio %1$s e altezza %2$s.</string>
+    <string name="explain_geometry_body_cone_explanation">Un cono circolare retto; %1$s è l\'altezza obliqua lungo il lato.</string>
+    <string name="explain_geometry_body_square_pyramid_explanation">Una piramide quadrata regolare e retta: l\'apice si trova sopra il centro della base.</string>
+    <string name="explain_geometry_body_triangular_prism_explanation">Un prisma retto con un triangolo equilatero di lato %1$s come base.</string>
+    <string name="explain_geometry_body_tetrahedron_explanation">Un tetraedro regolare: tutte e quattro le facce sono triangoli equilateri di lato %1$s.</string>
+    <string name="explain_geometry_body_general_pyramid_explanation">Qualsiasi base triangolare con altezza perpendicolare %1$s; per le facce laterali serve anche la posizione orizzontale dell\'apice.</string>
+
+    <!-- Testi generati dal motore, risolti nel layer Compose con fallback inglese per singola voce -->
+    <string name="explain_geometry_shape_square_validation_0" formatted="false">La diagonale s√2 è irrazionale; il valore mostrato è arrotondato.</string>
+    <string name="explain_geometry_shape_rectangle_validation_0" formatted="false">La diagonale √(w² + h²) è razionale solo per larghezze e altezze particolari; il valore mostrato è arrotondato.</string>
+    <string name="explain_geometry_shape_triangle_base_height_validation_0" formatted="false">Una base e un\'altezza determinano solo l\'area: esistono infiniti triangoli che le condividono, quindi le lunghezze dei lati, il perimetro e gli angoli non sono determinati.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_validation_0" formatted="false">Il teorema del coseno viene valutato con la trigonometria inversa, quindi gli angoli sono approssimati a circa 15 cifre significative.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_angle">C = %1$s° è l\'angolo tra i lati a e b.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_precision" formatted="false">Il terzo lato segue dal teorema del coseno; gli angoli sono approssimati a circa 15 cifre significative.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_validation_0" formatted="false">Tutti i valori tranne il perimetro coinvolgono √3 e sono arrotondati; il raggio circoscritto è esattamente il doppio del raggio inscritto (√3/3 = 2 × √3/6).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_angle">L\'angolo segue da sin θ = altezza / lato obliquo = %1$s/%2$s ≈ %3$s° (il valore mostrato è arrotondato).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_side" formatted="false">Il lato obliquo serve solo per il perimetro e gli angoli; l\'area usa soltanto la base e l\'altezza.</string>
+    <string name="explain_geometry_shape_parallelogram_validation_diagonals" formatted="false">Le diagonali dipendono da come pende il lato obliquo, e i dati in input non lo stabiliscono.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_0" formatted="false">Un rombo con diagonali p e q ha lato √((p/2)² + (q/2)²); le diagonali si tagliano a vicenda ad angolo retto.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_1" formatted="false">Gli angoli sono approssimati a circa 15 cifre significative.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_0" formatted="false">Le due diagonali soddisfano p² + q² = 4a² per il lato a dato.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_1" formatted="false">I valori che coinvolgono sin θ, cos θ e radici quadrate sono arrotondati.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_both_legs" formatted="false">Basi e altezza determinano l\'area; fornisci entrambi i lati obliqui per ottenere il perimetro.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_one_leg" formatted="false">Per il perimetro servono entrambi i lati obliqui; ne è stato fornito solo uno.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_area" formatted="false">I lati obliqui non influiscono sull\'area, e l\'altezza non si ricava dai soli lati obliqui.</string>
+    <string name="explain_geometry_common_validation_pi" formatted="false">π è usato con una precisione di 34 cifre; i valori mostrati sono arrotondati.</string>
+    <string name="explain_geometry_shape_semicircle_validation_0" formatted="false">Il perimetro di un semicerchio include il bordo dritto del diametro (arco + 2r = r(π + 2)).</string>
+    <string name="explain_geometry_shape_ellipse_validation_axes" formatted="false">Il semiasse a era più piccolo di b; gli assi sono stati usati esattamente come inseriti (l\'ellisse è la stessa forma, ruotata).</string>
+    <string name="explain_geometry_shape_polygon_validation_0" formatted="false">Il poligono si assume regolare (tutti i lati e gli angoli uguali); i valori trigonometrici sono calcolati con una precisione di 34 cifre e mostrati arrotondati.</string>
+    <string name="explain_geometry_body_cube_validation_0" formatted="false">Le diagonali coinvolgono √2 e √3; i valori mostrati sono arrotondati.</string>
+    <string name="explain_geometry_body_rectangular_prism_validation_0" formatted="false">La diagonale spaziale √(a² + b² + c²) è mostrata arrotondata.</string>
+    <string name="explain_geometry_body_hemisphere_validation_0" formatted="false">La superficie totale include la base circolare piatta (3πr²).</string>
+    <string name="explain_geometry_body_cylinder_validation_0" formatted="false">Si assume un cilindro circolare retto: l\'asse è perpendicolare alle basi circolari.</string>
+    <string name="explain_geometry_body_cone_validation_0" formatted="false">Si assume un cono circolare retto; l\'angolo dell\'apice è l\'angolo di apertura completo alla punta ed è approssimato a circa 15 cifre significative.</string>
+    <string name="explain_geometry_body_square_pyramid_validation_0" formatted="false">Si assume una piramide quadrata regolare e retta: l\'apice si trova verticalmente sopra il centro della base quadrata e tutte e quattro le facce triangolari sono congruenti.</string>
+    <string name="explain_geometry_body_triangular_prism_validation_0" formatted="false">Si assume un prisma retto: le tre facce laterali rettangolari si ergono perpendicolari a una base equilatera di lato a.</string>
+    <string name="explain_geometry_body_tetrahedron_validation_0" formatted="false">Si assume un tetraedro regolare: tutte e quattro le facce sono triangoli equilateri di lato a e l\'apice si trova sopra il baricentro della base.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_height" formatted="false">L\'altezza è la distanza perpendicolare dall\'apice al piano della base; il volume non dipende da dove si trova l\'apice sopra la base.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_faces" formatted="false">Le facce laterali non sono determinate dai soli lati della base e dall\'altezza — serve anche la posizione orizzontale dell\'apice.</string>
+
+    <!-- I cinque template in prosa generati dal motore; le altre tappe contengono solo notazione -->
+    <string name="explain_geometry_shape_triangle_two_sides_step_perimeter">Perimetro = a + b + c ≈ %1$s, quindi s ≈ %2$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_p">Angolo ai vertici della diagonale p = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_q">Angolo ai vertici della diagonale q = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_long_diagonal">Diagonale che passa per i vertici θ = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_short_diagonal">Diagonale che passa per gli altri vertici = %1$s</string>
+</resources>

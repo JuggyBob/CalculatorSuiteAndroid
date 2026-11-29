@@ -17,6 +17,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
@@ -25,6 +27,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.calcsuite.R
 import com.calcsuite.engine.algebra.inequality.HalfPlane
 import com.calcsuite.engine.algebra.inequality.PlanePoint
 import kotlin.math.abs
@@ -266,17 +269,24 @@ private fun formatTick(value: Double): String {
 }
 
 /** A spoken description of the plane, for screen readers. */
-fun describePlane(halfPlanes: List<HalfPlane>, region: List<PlanePoint>): String = buildString {
-    append("Coordinate plane with ${halfPlanes.size} boundary ")
-    append(if (halfPlanes.size == 1) "line" else "lines")
-    append(". ")
+@Composable
+fun describePlane(halfPlanes: List<HalfPlane>, region: List<PlanePoint>): String {
+    val text = StringBuilder()
+    text.append(pluralStringResource(R.plurals.tools_algebra_plane_boundary_count, halfPlanes.size, halfPlanes.size))
+    text.append(' ')
     if (region.isEmpty()) {
-        append("The shaded sides do not overlap, so the system has no solution.")
+        text.append(stringResource(R.string.tools_algebra_plane_no_overlap))
     } else {
-        append("The feasible region has ${region.size} corner points: ")
-        append(region.joinToString(", ") { it.toString() })
-        append(".")
+        val points = StringBuilder()
+        for ((index, point) in region.withIndex()) {
+            if (index > 0) points.append(", ")
+            points.append(point)
+        }
+        text.append(
+            stringResource(R.string.tools_algebra_plane_region, region.size, points.toString()),
+        )
     }
+    return text.toString()
 }
 
 /**

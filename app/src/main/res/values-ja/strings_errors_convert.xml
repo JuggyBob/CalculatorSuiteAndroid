@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    変換エンジンのエラーメッセージ（日本語）。
+    キーは英語版と同一です。%1$s などのプレースホルダーは変更しないでください。
+-->
+<resources>
+    <!-- 共通の単位参照 -->
+    <string name="error_convert_unit_unknown_source">変換元の単位が不明です。</string>
+    <string name="error_convert_unit_unknown_target">変換先の単位が不明です。</string>
+
+    <!-- 調理 -->
+    <string name="error_convert_cooking_cross_dimension">容積と質量の変換には食材の密度が必要です。</string>
+    <string name="error_convert_cooking_density_not_positive">密度はゼロより大きくしてください。</string>
+
+    <!-- 燃費 -->
+    <string name="error_convert_fuel_zero_l_per_100km">燃費がゼロの場合は変換できません。0 L/100 km は燃料がまったく必要ないことを意味します。</string>
+    <string name="error_convert_fuel_zero_infinite_distance">燃費がゼロの場合は変換できません。単位燃料あたりの走行距離が無限大になります。</string>
+    <string name="error_convert_fuel_consumption_not_positive">燃費はゼロより大きくしてください。</string>
+    <string name="error_convert_fuel_unknown_consumption_unit">燃費の単位が不明です。</string>
+    <string name="error_convert_fuel_distance_not_positive">距離はゼロより大きくしてください。</string>
+    <string name="error_convert_fuel_price_negative">価格は負の値にできません。</string>
+
+    <!-- 基数 / 2の補数 -->
+    <string name="error_convert_base_out_of_range">基数は %1$s から %2$s の間で指定してください。</string>
+    <string name="error_convert_base_input_too_long">入力が長すぎます（最大 %1$s 文字）。</string>
+    <string name="error_convert_base_empty">%1$s 進数で値を入力してください。</string>
+    <string name="error_convert_base_invalid_digit">文字 \'%1$s\' は %2$s 進数では有効な桁ではありません（有効な桁: %3$s）</string>
+    <string name="error_convert_base_fixed_width">固定幅は 8、16、32、64 ビットのいずれかにしてください。</string>
+    <string name="error_convert_base_signed_overflow">%1$s は符号付き %2$s ビット値に収まりません（範囲: %3$s）</string>
+    <string name="error_convert_base_unsigned_negative">%1$s は負の値のため、符号なし %2$s ビット値にはできません（範囲: %3$s）</string>
+    <string name="error_convert_base_unsigned_overflow">%1$s は符号なし %2$s ビット値に収まりません（範囲: %3$s）</string>
+    <string name="error_convert_base_twos_negative">2の補数の入力はビットパターンです。マイナス記号を取り除いてください。</string>
+    <string name="error_convert_base_twos_overflow">%1$s は %2$s ビットに収まりません（最大 %3$s）</string>
+
+    <!-- ローマ数字 -->
+    <string name="error_convert_roman_negative">ローマ数字では負の数を表せません。</string>
+    <string name="error_convert_roman_zero">ローマ数字にはゼロを表す記号がありません。</string>
+    <string name="error_convert_roman_too_large">ローマ数字は %1$s までしか表せません（MMMCMXCIX）。</string>
+    <string name="error_convert_roman_outside_range">値がローマ数字の範囲外です。</string>
+    <string name="error_convert_roman_empty">ローマ数字を入力してください。</string>
+    <string name="error_convert_roman_input_too_long">ローマ数字は最大 %1$s 文字です。</string>
+    <string name="error_convert_roman_invalid_symbol">\'%1$s\' はローマ数字の記号ではありません（I, V, X, L, C, D, M）</string>
+    <string name="error_convert_roman_nonstandard_above_max">%1$s は標準的なローマ数字表記ではなく、%2$s は最大値 %3$s を超えています（最大の標準表記: MMMCMXCIX）。</string>
+    <string name="error_convert_roman_nonstandard_canonical">%1$s は標準的なローマ数字表記ではありません。%2$s は %3$s と表記します。</string>
+    <string name="error_convert_roman_invalid">%1$s は有効なローマ数字ではありません。</string>
+
+    <!-- 指輪サイズ -->
+    <string name="error_convert_ring_measurement_required">寸法をミリメートルで入力してください。</string>
+    <string name="error_convert_ring_measurement_not_positive">寸法はゼロより大きくしてください。</string>
+    <string name="error_convert_ring_table_empty">指輪サイズ表が空です。</string>
+    <string name="error_convert_ring_size_required">%1$s のサイズを入力してください。</string>
+    <string name="error_convert_ring_size_not_positive">サイズはゼロより大きくしてください。</string>
+    <string name="error_convert_ring_uk_not_listed">\'%1$s\' はこの表の英国サイズではありません（F から Z+1）。</string>
+    <string name="error_convert_ring_unknown_system">指輪サイズの方式が不明です。</string>
+
+    <!-- 靴サイズ -->
+    <string name="error_convert_shoe_unknown_system">靴のサイズ方式が不明です。</string>
+    <string name="error_convert_shoe_size_required">%1$s の靴サイズを入力してください。</string>
+    <string name="error_convert_shoe_size_negative">サイズは負の値にできません。</string>
+    <string name="error_convert_shoe_no_sizes">%1$s のサイズは登録されていません。</string>
+    <string name="error_convert_shoe_size_not_listed">%1$s の %2$s は掲載されている %3$s サイズではありません。近いサイズ: %4$s</string>
+    <string name="error_convert_shoe_foot_length_not_positive">足の長さはゼロより大きくしてください。</string>
+    <string name="error_convert_shoe_foot_length_outside_range">%1$s mm は %2$s の範囲（%3$s）から大きく外れています。対象または測定値を確認してください。</string>
+
+    <!-- データ転送 / ファイルサイズ -->
+    <string name="error_convert_transfer_rate_negative">転送速度は負の値にできません。</string>
+    <string name="error_convert_transfer_file_size_negative">ファイルサイズは負の値にできません。</string>
+    <string name="error_convert_transfer_unknown_file_size_unit">ファイルサイズの単位が不明です。</string>
+    <string name="error_convert_transfer_rate_not_positive">転送速度はゼロより大きくしてください。</string>
+    <string name="error_convert_transfer_unknown_rate_unit">速度の単位が不明です。</string>
+    <string name="error_convert_transfer_duration_not_positive">所要時間はゼロより大きくしてください。</string>
+    <string name="error_convert_transfer_duration_negative">所要時間は負の値にできません。</string>
+
+    <!-- 線形 / アフィン変換 -->
+    <string name="error_convert_unit_zero_factor">変換先の単位の係数がゼロです。</string>
+    <string name="error_convert_temperature_below_absolute_zero">温度は絶対零度（-273.15 °C / 0 K）より低くできません。</string>
+
+    <!-- 体積流量 -->
+    <string name="error_convert_flow_unknown_flow_unit">流量の単位が不明です。</string>
+    <string name="error_convert_flow_time_negative">時間は負の値にできません。</string>
+    <string name="error_convert_flow_rate_negative">流量は負の値にできません。</string>
+    <string name="error_convert_flow_unknown_volume_unit">体積の単位が不明です。</string>
+    <string name="error_convert_flow_volume_negative">体積は負の値にできません。</string>
+    <string name="error_convert_flow_rate_not_positive">流量はゼロより大きくしてください。</string>
+</resources>

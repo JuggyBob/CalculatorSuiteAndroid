@@ -4,6 +4,7 @@ import com.calcsuite.ui.update.UpdateUiState
 import com.calcsuite.updater.UpdatePromptPolicy.UpdatePromptState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -84,6 +85,115 @@ class UpdatePromptPolicyTest {
         )
         assertTrue(
             UpdatePromptPolicy.shouldPrompt("3.0.3", "v3.0.4", suppressed, UpdatePromptState.Available),
+        )
+    }
+
+    @Test
+    fun releaseKeyNormalizesTagAndVersion() {
+        assertEquals(
+            "3.0.3",
+            UpdatePromptPolicy.releaseKey("v3.0.3", AppVersion.parse("v3.0.3")),
+        )
+        assertEquals(
+            "3.0.3",
+            UpdatePromptPolicy.releaseKey("v3.0.3+build.7", AppVersion.parse("3.0.3")),
+        )
+        assertEquals("3.0.3", UpdatePromptPolicy.releaseKey("v3.0.3", null))
+        assertEquals("nightly", UpdatePromptPolicy.releaseKey(" nightly ", null))
+        assertNull(UpdatePromptPolicy.releaseKey("  ", null))
+    }
+
+    @Test
+    fun cancelSuppressionStoresTagAndNormalizedVersion() {
+        val suppressed = UpdatePromptPolicy.suppressionAfterCancel(
+            tag = "v3.0.3",
+            version = AppVersion.parse("v3.0.3"),
+            suppressedTags = none,
+        )
+        assertEquals(setOf("v3.0.3", "3.0.3"), suppressed)
+        assertEquals(
+            suppressed,
+            UpdatePromptPolicy.suppressionAfterCancel(
+                tag = "v3.0.3",
+                version = AppVersion.parse("3.0.3"),
+                suppressedTags = suppressed,
+            ),
+        )
+        assertFalse(
+            UpdatePromptPolicy.shouldPrompt(
+                installedVersion = "3.0.2",
+                latestTag = "v3.0.3",
+                suppressedTags = suppressed,
+                state = UpdatePromptState.Available,
+                latestVersion = AppVersion.parse("3.0.3"),
+            ),
+        )
+        assertTrue(
+            UpdatePromptPolicy.shouldPrompt(
+                installedVersion = "3.0.2",
+                latestTag = "v3.0.4",
+                suppressedTags = suppressed,
+                state = UpdatePromptState.Available,
+                latestVersion = AppVersion.parse("3.0.4"),
+            ),
+        )
+    }
+
+    @Test
+    fun legacyRawTagSuppressionMatchesNormalizedLatestTag() {
+        assertFalse(
+            UpdatePromptPolicy.shouldPrompt(
+                installedVersion = "3.0.2",
+                latestTag = "3.0.3",
+                suppressedTags = setOf("v3.0.3"),
+                state = UpdatePromptState.Available,
+                latestVersion = AppVersion.parse("3.0.3"),
+            ),
+        )
+    }
+
+    @Test
+    fun normalizedVersionSuppressionMatchesDifferentRawTag() {
+        assertFalse(
+            UpdatePromptPolicy.shouldPrompt(
+                installedVersion = "3.0.2",
+                latestTag = "release-42",
+                suppressedTags = setOf("3.0.3"),
+                state = UpdatePromptState.Available,
+                latestVersion = AppVersion.parse("3.0.3"),
+            ),
+        )
+        assertTrue(
+            UpdatePromptPolicy.shouldPrompt(
+                installedVersion = "3.0.2",
+                latestTag = "release-42",
+                suppressedTags = none,
+                state = UpdatePromptState.Available,
+                latestVersion = AppVersion.parse("3.0.3"),
+            ),
+        )
+    }
+
+    @Test
+    fun cancelSuppressionCanAddOneNormalizedIdentity() {
+        val existing = setOf("3.0.2")
+        assertEquals(
+            existing + "3.0.3",
+            UpdatePromptPolicy.suppressionAfterCancel(" 3.0.3 ", existing),
+        )
+        assertEquals(
+            existing,
+            UpdatePromptPolicy.suppressionAfterCancel("3.0.2", existing),
+        )
+    }
+
+    @Test
+    fun cancelSuppressionIgnoresBlankIdentity() {
+        assertEquals(none, UpdatePromptPolicy.suppressionAfterCancel("  ", null, none))
+        val existing = setOf("v3.0.2")
+        assertEquals(
+            existing,
+            UpdatePromptPolicy.suppressionAfterCancel(null, null, existing),
         )
     }
 

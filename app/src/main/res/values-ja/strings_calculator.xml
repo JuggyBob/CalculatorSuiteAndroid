@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 電卓パネル：操作とコピーのラベル -->
+    <string name="calc_history_cd">履歴</string>
+    <string name="calc_copy_cd">コピー</string>
+    <string name="calc_copy_label">計算</string>
+    <string name="calc_backspace_cd">バックスペース</string>
+
+    <!-- 関数電卓画面 -->
+    <string name="sci_title">関数電卓</string>
+    <string name="sci_subtitle">関数、定数、メモリ、履歴</string>
+    <string name="sci_expand_cd">電卓を展開</string>
+    <string name="sci_collapse_cd">電卓を折りたたむ</string>
+    <string name="sci_keypad_title">キーパッドの機能</string>
+    <string name="sci_second_key_note">2nd キーで同じ行の機能を切り替えます（sin ↔ sin⁻¹、x² ↔ x³、ln ↔ eˣ、log ↔ 10ˣ、√ ↔ ∛）。</string>
+    <string name="sci_typed_title">入力できる関数</string>
+    <string name="sci_typed_hint">専用キーはありません。式の入力欄に関数名を入力してください。</string>
+    <string name="sci_alias_note">入力できる別名：square = sqr(x)、nroot = root(x, n)、factorial = fact(n)、arcsin/arccos/arctan = asin/acos/atan。p は π を表します。</string>
+    <string name="sci_operators_title">演算子と構文</string>
+    <string name="sci_constants_note">定数：π (p)、e、τ、φ（例：2π や 1e3）。</string>
+    <string name="sci_power_note">^ は右結合で、単項マイナスよりも優先されます：−2^2 = −4。</string>
+    <string name="sci_precision_note">十進数の四則演算は正確です。三角関数と対数は高精度の浮動小数点数を使用します（≈ は近似結果を示します）。</string>
+    <string name="sci_exact_note">階乗、組み合わせ、整数の累乗は大きな整数で正確に計算します（階乗は 10000! まで）。</string>
+
+    <!-- 監査修正：英語版とのキー差を解消する追加キー -->
+    <string name="error_calc_parse_malformed_number">数値「%1$s」の形式が不正です。</string>
+    <string name="error_calc_parse_exponent_too_large">指数が大きすぎます（上限 ±%1$d）。</string>
+    <string name="error_calc_parse_unexpected_character">予期しない文字 \'%1$s\' です。</string>
+    <string name="error_calc_parse_nesting_too_deep">式の入れ子が深すぎます。</string>
+    <string name="error_calc_parse_expected">「%1$s」が必要です。</string>
+    <string name="error_calc_parse_empty">式が空です。</string>
+    <string name="error_calc_parse_unexpected">予期しない「%1$s」です。</string>
+    <string name="error_calc_parse_unknown_function">不明な関数「%1$s」です。</string>
+    <string name="error_calc_parse_wrong_arity">「%1$s」には %2$s が必要です。</string>
+    <string name="error_calc_parse_requires_parentheses">「%1$s」には括弧が必要です：%2$s</string>
+    <string name="error_calc_parse_missing_argument">「%1$s」の引数がありません。</string>
+    <string name="error_calc_parse_unknown_name">不明な名前「%1$s」です。</string>
+    <string name="error_calc_eval_remainder_zero">除数が 0 のため剰余を計算できません。</string>
+    <string name="error_calc_eval_division_by_zero">0 で割ることはできません。</string>
+    <string name="error_calc_eval_exponent_too_large">指数が大きすぎます。</string>
+    <string name="error_calc_eval_zero_to_zero">0^0 は定義されません。</string>
+    <string name="error_calc_eval_zero_negative_power">0 を負のべき乗にすることはできません。</string>
+    <string name="error_calc_eval_negative_noninteger_power">負の数を整数でないべき乗にすることはできません（実数の結果がありません）。</string>
+    <string name="error_calc_eval_power_not_representable">累乗の結果を表せません。</string>
+    <string name="error_calc_eval_factorial_integer">階乗には整数が必要です。</string>
+    <string name="error_calc_eval_factorial_nonnegative">階乗には非負の整数が必要です。</string>
+    <string name="error_calc_eval_factorial_too_large">10000! より大きい階乗には対応していません。</string>
+    <string name="error_calc_eval_tan_undefined">tan は 90° + k·180° で定義されません。</string>
+    <string name="error_calc_eval_csc_undefined">sin が 0 のとき csc は定義されません。</string>
+    <string name="error_calc_eval_sec_undefined">cos が 0 のとき sec は定義されません。</string>
+    <string name="error_calc_eval_cot_undefined">tan が 0 のとき cot は定義されません。</string>
+    <string name="error_calc_eval_asin_range">asin には −1 から 1 までの値が必要です。</string>
+    <string name="error_calc_eval_acos_range">acos には −1 から 1 までの値が必要です。</string>
+    <string name="error_calc_eval_atanh_range">atanh には −1 から 1 までの値が必要です。</string>
+    <string name="error_calc_eval_acosh_range">acosh には 1 以上（≥ 1）の値が必要です。</string>
+    <string name="error_calc_eval_ln_positive">ln には正の値が必要です。</string>
+    <string name="error_calc_eval_log_positive">log には正の値が必要です。</string>
+    <string name="error_calc_eval_log_base">log の底は正で 1 以外でなければなりません。</string>
+    <string name="error_calc_eval_log2_positive">log2 には正の値が必要です。</string>
+    <string name="error_calc_eval_sqrt_nonnegative">sqrt には非負の値が必要です。</string>
+    <string name="error_calc_eval_root_degree_zero">根の次数を 0 にすることはできません。</string>
+    <string name="error_calc_eval_even_root_nonnegative">偶数次の根には非負の値が必要です。</string>
+    <string name="error_calc_eval_round_digits_integer">round には整数の桁数が必要です。</string>
+    <string name="error_calc_eval_round_digits_range">round の桁数は −1000 から 1000 の間でなければなりません。</string>
+    <string name="error_calc_eval_unknown_function">不明な関数「%1$s」です。</string>
+    <string name="error_calc_eval_round_too_large">値が大きすぎて丸められません。</string>
+    <string name="error_calc_eval_requires_integer">%1$s には整数の引数が必要です。</string>
+    <string name="error_calc_eval_integer_too_large">整数の引数が大きすぎます。</string>
+    <string name="error_calc_eval_ncr_nonnegative">n と r は非負の整数でなければなりません。</string>
+    <string name="error_calc_eval_r_exceeds_n">r は n 以下でなければなりません。</string>
+    <string name="error_calc_eval_n_too_large">n が大きすぎます（上限 1,000,000）。</string>
+    <string name="error_calc_eval_terms_limit">正確に計算するには項数が多すぎます（上限 10000）。</string>
+    <string name="error_calc_eval_result_too_large">結果が大きすぎて計算できません。</string>
+    <string name="error_calc_eval_root_not_representable">根の結果を表せません。</string>
+    <string name="error_calc_eval_function_not_representable">「%1$s」の結果を表せません。</string>
+    <string name="error_calc_eval_not_a_number">結果が数値ではありません。</string>
+    <string name="error_calc_eval_angle_not_representable">角度の結果を表せません。</string>
+    <string name="error_calc_engine_invalid_expression">式が不正です。</string>
+    <string name="error_calc_engine_too_deep">式の入れ子が深すぎます。</string>
+    <string name="error_calc_engine_cannot_evaluate">式を評価できません。</string>
+    <string name="sci_fn_desc_sin">正弦</string>
+    <string name="sci_fn_desc_cos">余弦</string>
+    <string name="sci_fn_desc_tan">正接</string>
+    <string name="sci_fn_desc_csc">余割（1/sin）</string>
+    <string name="sci_fn_desc_sec">正割（1/cos）</string>
+    <string name="sci_fn_desc_cot">余接（1/tan）</string>
+    <string name="sci_fn_desc_asin">逆正弦（結果は現在の角度単位）</string>
+    <string name="sci_fn_desc_acos">逆余弦</string>
+    <string name="sci_fn_desc_atan">逆正接</string>
+    <string name="sci_fn_desc_atan2">点 (x, y) の角度</string>
+    <string name="sci_fn_desc_sinh">双曲線正弦</string>
+    <string name="sci_fn_desc_cosh">双曲線余弦</string>
+    <string name="sci_fn_desc_tanh">双曲線正接</string>
+    <string name="sci_fn_desc_asinh">逆双曲線正弦</string>
+    <string name="sci_fn_desc_acosh">逆双曲線余弦</string>
+    <string name="sci_fn_desc_atanh">逆双曲線正接</string>
+    <string name="sci_fn_desc_ln">自然対数</string>
+    <string name="sci_fn_desc_log">常用対数、または log(x, base)</string>
+    <string name="sci_fn_desc_log2">底が 2 の対数</string>
+    <string name="sci_fn_desc_exp">e の x 乗</string>
+    <string name="sci_fn_desc_sqrt">平方根</string>
+    <string name="sci_fn_desc_cbrt">立方根</string>
+    <string name="sci_fn_desc_root">x の n 乗根</string>
+    <string name="sci_fn_desc_abs">絶対値</string>
+    <string name="sci_fn_desc_sign">−1、0 または 1</string>
+    <string name="sci_fn_desc_floor">切り捨て</string>
+    <string name="sci_fn_desc_ceil">切り上げ</string>
+    <string name="sci_fn_desc_round">0 から離れる方向に丸める</string>
+    <string name="sci_fn_desc_fact">非負の整数の階乗</string>
+    <string name="sci_fn_desc_ncr">組み合わせ（正確な整数）</string>
+    <string name="sci_fn_desc_npr">順列（正確な整数）</string>
+    <string name="sci_fn_desc_gcd">最大公約数</string>
+    <string name="sci_fn_desc_lcm">最小公倍数</string>
+    <string name="sci_fn_desc_min">最小値</string>
+    <string name="sci_fn_desc_max">最大値</string>
+    <string name="sci_fn_desc_hypot">√(x² + y²)</string>
+    <string name="sci_fn_desc_deg">ラジアンを度に変換</string>
+    <string name="sci_fn_desc_rad">度をラジアンに変換</string>
+    <string name="sci_op_meaning_arithmetic">四則演算</string>
+    <string name="sci_op_meaning_power">累乗、右結合：2^3^2 = 2^9</string>
+    <string name="sci_op_meaning_mod">整数除法の剰余（mod キー）</string>
+    <string name="sci_op_meaning_sign">カーソル位置の数値の符号を切り替え</string>
+    <string name="sci_op_meaning_factorial">後置の階乗。10000! までの整数で正確に計算</string>
+    <string name="sci_op_meaning_percent" formatted="false">左側の項に対するパーセント：200 + 10% = 220</string>
+    <string name="sci_op_meaning_implicit">暗黙の掛け算</string>
+    <string name="sci_op_usage_sign">(±)5 または 5(±)</string>
+    <!-- 新しい電卓のキー（翻訳済み） -->
+    <string name="calc_fx_cd">科学関数を切り替える</string>
+    <string name="calc_ans_cd">前回の答え</string>
+    <string name="sci_root_cd">n 乗根</string>
+    <string name="sci_root_dialog_title">根の次数</string>
+    <string name="sci_root_index_label">次数 (n)</string>
+    <string name="sci_root_insert">挿入</string>
+    <string name="sci_root_cancel">キャンセル</string>
+    <string name="sci_root_hint">タップすると root( を挿入します。長押しすると root(, n) を挿入し、括弧の後ろにカーソルを置きます（例：root(27, 3) = 3）。</string>
+    <string name="sci_fn_desc_log10">常用対数</string>
+    <string name="sci_fn_desc_sqr">x の 2 乗（x²）</string>
+    <string name="sci_fn_desc_cube">x の 3 乗（x³）</string>
+    <string name="sci_fn_desc_pow">x の y 乗（^ と同じ規則）</string>
+    <!-- 新しい電卓のキー（翻訳済み） -->
+    <string name="calc_answer_cd">計算結果</string>
+</resources>

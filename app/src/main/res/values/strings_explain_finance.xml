@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) prose for Finance FormulaCard explanations and variable
+    meanings. Notation, symbols, constants and numeric literals are passed as
+    explicit positional arguments (%1$s, %2$s, ...) so translators cannot
+    rewrite them. Translation agents add the same keys under values-<locale>.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Loan -->
+    <string name="explain_finance_loan_explanation">Balances, interest and payments are tracked in whole cents (%1$s). The level payment is rounded to the nearest cent and the final instalment clears the small residue, so Σ principal payments equals the principal exactly.</string>
+    <string name="explain_finance_loan_var_p">loan principal</string>
+    <string name="explain_finance_loan_var_i">interest rate per payment period</string>
+    <string name="explain_finance_loan_var_n">number of payments</string>
+
+    <!-- Interest -->
+    <string name="explain_finance_interest_explanation_simple">Interest is paid on the original principal only, so growth is a straight line.</string>
+    <string name="explain_finance_interest_explanation_compound">Interest earns interest. %1$s is the number of compounding periods per year; %2$s is the rate per contribution period and %3$s the number of contributions.</string>
+    <string name="explain_finance_interest_var_p">principal</string>
+    <string name="explain_finance_interest_var_r">annual rate in percent</string>
+    <string name="explain_finance_interest_var_t">duration in years</string>
+    <string name="explain_finance_interest_var_n">compounding periods per year</string>
+
+    <!-- Tax -->
+    <string name="explain_finance_tax_explanation_multi">Each component rate is applied to the same net base and the results are added, so %1$s behaves like one %2$s rate.</string>
+    <string name="explain_finance_tax_explanation_single">The rate is a percentage: %1$s means %2$s. Intermediate math keeps 20 significant digits; only the receipt rows round to cents (%3$s).</string>
+    <string name="explain_finance_tax_var_r">tax rate in percent</string>
+    <string name="explain_finance_tax_var_net">amount before tax</string>
+    <string name="explain_finance_tax_var_gross">amount after tax</string>
+
+    <!-- Tip -->
+    <string name="explain_finance_tip_explanation">The base is the pre-tax bill or bill + tax, depending on the toggle. Rounding applies to the grand total only, and the split uses whole cents with the largest-remainder method so every share sums to the total exactly.</string>
+    <string name="explain_finance_tip_var_base">amount the tip percentage applies to</string>
+    <string name="explain_finance_tip_var_shares">whole-cent split of the total</string>
+
+    <!-- Currency -->
+    <string name="explain_finance_currency_explanation">Cross rates are derived from a single USD-based snapshot; the display amount is rounded to the target currency\'s minor unit and the full-precision value stays available for copying.</string>
+    <string name="explain_finance_currency_var_rate">provider rate for currency %1$s against the snapshot base</string>
+
+    <!-- Engine-generated prose, resolved at the Compose seam with per-item English fallback -->
+    <string name="explain_finance_loan_disclaimer" formatted="false">Estimate only. Fees, insurance, property taxes and rate changes are excluded, and the result is not a lender offer.</string>
+    <string name="explain_finance_tax_multi_note" formatted="false">Every component rate is applied to the same pre-tax base and the results are added; no component is charged on another component\'s tax (no tax-on-tax compounding).</string>
+    <string name="explain_finance_unit_price_cross_dimension_note" formatted="false">Products measured in the same dimension can be compared (mass per kg, volume per L, count per item or length per m). Products in different dimensions cannot be compared.</string>
+    <string name="explain_finance_loan_schedule_note">Showing the first %1$s of %2$s periods.</string>
+    <string name="explain_finance_unit_price_rejected">%1$s is measured in %2$s (%3$s); it cannot be compared with %4$s (%5$s)</string>
+    <string name="explain_finance_loan_payoff_unavailable" formatted="false">Unavailable</string>
+    <string name="explain_finance_loan_payoff_months">%1$s months</string>
+    <string name="explain_finance_loan_payoff_month">%1$s month</string>
+    <string name="explain_finance_loan_payoff_years">%1$s years</string>
+    <string name="explain_finance_loan_payoff_year">%1$s year</string>
+    <string name="explain_finance_loan_payoff_years_months">%1$s years %2$s months</string>
+    <string name="explain_finance_loan_payoff_years_month">%1$s years %2$s month</string>
+    <string name="explain_finance_loan_payoff_year_months">%1$s year %2$s months</string>
+    <string name="explain_finance_loan_payoff_year_month">%1$s year %2$s month</string>
+    <string name="explain_finance_currency_age_just_now" formatted="false">just now</string>
+    <string name="explain_finance_currency_age_minutes_ago">%1$s minutes ago</string>
+    <string name="explain_finance_currency_age_minute_ago">%1$s minute ago</string>
+    <string name="explain_finance_currency_age_hours_ago">%1$s hours ago</string>
+    <string name="explain_finance_currency_age_hour_ago">%1$s hour ago</string>
+    <string name="explain_finance_currency_age_days_ago">%1$s days ago</string>
+    <string name="explain_finance_currency_age_day_ago">%1$s day ago</string>
+    <string name="explain_finance_currency_age_months_ago">%1$s months ago</string>
+    <string name="explain_finance_currency_age_month_ago">%1$s month ago</string>
+
+    <!-- Device-scoped B/C: tax steps and the single-rate formula body -->
+    <string name="explain_finance_tax_step_tax">tax = %1$s × %2$s%% = %3$s</string>
+    <string name="explain_finance_tax_step_gross">gross = %1$s + %2$s = %3$s</string>
+    <string name="explain_finance_tax_formula_single">gross = net × (1 + r ÷ 100)</string>
+
+    <!-- Extract-direction steps and formula words; notation stays literal. -->
+    <string name="explain_finance_tax_step_net">net = %1$s ÷ (1 + %2$s%%) = %3$s</string>
+    <string name="explain_finance_tax_step_tax_extract">tax = %1$s − %2$s = %3$s</string>
+    <string name="explain_finance_loan_formula_payment">%1$s = P · i ÷ (1 − (1 + i)^−n)</string>
+    <string name="explain_finance_tax_formula_multi_add">%1$s = %2$s + Σ %2$s · rᵢ</string>
+    <string name="explain_finance_tax_formula_extract">%1$s = %2$s ÷ (1 + r ÷ 100)</string>
+    <string name="explain_finance_tax_formula_multi_extract">%1$s = %2$s ÷ (1 + Σrᵢ)</string>
+
+    <!-- Step-by-step explainer labels (English fallback; translations follow). -->
+    <string name="explain_finance_unit_price_formula">unit price = effective price ÷ quantity in the comparison unit</string>
+    <string name="explain_finance_unit_price_explanation">Every product is converted to a common unit (per kg, per L, per item or per m) before comparison. Discounts are applied first, and the cheapest flag follows the normalised unit price, never the package price.</string>
+    <string name="explain_finance_tip_formula" formatted="false">tip = base × tip% ÷ 100 · total = bill + tax + tip</string>
+    <string name="explain_finance_currency_formula">converted amount = amount × rate(to) ÷ rate(from)</string>
+</resources>

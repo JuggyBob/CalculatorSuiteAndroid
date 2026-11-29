@@ -37,9 +37,28 @@ data class ComplexNum(val re: Double, val im: Double = 0.0) {
     operator fun unaryMinus() = ComplexNum(-re, -im)
 
     operator fun div(o: ComplexNum): ComplexNum {
-        if (o.re == 0.0 && o.im == 0.0) return ComplexNum(Double.NaN, Double.NaN)
-        val d = o.re * o.re + o.im * o.im
-        return ComplexNum((re * o.re + im * o.im) / d, (im * o.re - re * o.im) / d)
+        if (o.isZero) return ComplexNum(Double.NaN, Double.NaN)
+        if (!isFinite || !o.isFinite) return ComplexNum(Double.NaN, Double.NaN)
+        // Smith's scaled division avoids forming |o|², which overflows for
+        // operands such as 1e200 and underflows for very small divisors.
+        val scale = maxOf(abs(o.re), abs(o.im))
+        val divisorRe = o.re / scale
+        val divisorIm = o.im / scale
+        return if (abs(divisorRe) >= abs(divisorIm)) {
+            val ratio = divisorIm / divisorRe
+            val denominator = divisorRe + divisorIm * ratio
+            ComplexNum(
+                (re / scale + (im / scale) * ratio) / denominator,
+                ((im / scale) - (re / scale) * ratio) / denominator,
+            )
+        } else {
+            val ratio = divisorRe / divisorIm
+            val denominator = divisorIm + divisorRe * ratio
+            ComplexNum(
+                ((im / scale) + (re / scale) * ratio) / denominator,
+                ((im / scale) * ratio - (re / scale)) / denominator,
+            )
+        }
     }
 
     /** The modulus, `|z|`. */
@@ -91,8 +110,15 @@ data class ComplexNum(val re: Double, val im: Double = 0.0) {
      * the answer does not drift the way the exponential form does.
      */
     fun pow(w: ComplexNum): ComplexNum {
-        if (w.im == 0.0 && w.re == Math.rint(w.re) && abs(w.re) <= 1024) {
-            return pow(w.re.toInt())
+        if (w.im == 0.0 && w.re == Math.rint(w.re)) {
+            require(w.re >= Int.MIN_VALUE.toDouble() && w.re <= Int.MAX_VALUE.toDouble()) {
+                "The integer exponent is outside the supported range."
+            }
+            val exponent = w.re.toInt()
+            require(isValidPowerExponent(exponent)) {
+                "Integer exponents must be between -$MAX_POWER_EXPONENT and $MAX_POWER_EXPONENT."
+            }
+            return pow(exponent)
         }
         if (isZero) return ComplexNum(0.0, 0.0)
         return (ln() * w).exp()
@@ -100,6 +126,9 @@ data class ComplexNum(val re: Double, val im: Double = 0.0) {
 
     /** An integer power, by repeated multiplication. */
     fun pow(n: Int): ComplexNum {
+        require(isValidPowerExponent(n)) {
+            "Integer exponents must be between -$MAX_POWER_EXPONENT and $MAX_POWER_EXPONENT."
+        }
         if (n == 0) return ComplexNum(1.0, 0.0)
         if (n < 0) return ComplexNum(1.0, 0.0) / pow(-n)
         var acc = ComplexNum(1.0, 0.0)
@@ -114,22 +143,37 @@ data class ComplexNum(val re: Double, val im: Double = 0.0) {
     }
 
     /**
-     * The principal square root, the one with a non-negative imaginary part.
+     * The principal square root, the one with a non-negative real part.
      */
     fun sqrt(): ComplexNum {
         if (isZero) return ComplexNum(0.0, 0.0)
-        val r = modulus
-        val a = sqrt((r + re) / 2)
-        val b = sqrt((r - re) / 2)
-        return ComplexNum(a, if (im < 0) -b else b)
+        if (!isFinite) return ComplexNum(Double.NaN, Double.NaN)
+        // Scale first so even hypot(re, im) cannot overflow. The square root
+        // of the scaled number is finite, and sqrt(scale) restores its size.
+        val scale = maxOf(abs(re), abs(im))
+        val scaledRe = re / scale
+        val scaledIm = im / scale
+        val scaledModulus = hypot(scaledRe, scaledIm)
+        val rootScale = sqrt(scale)
+        return if (scaledRe >= 0.0) {
+            val a = sqrt((scaledModulus + scaledRe) / 2.0)
+            val b = if (a == 0.0) 0.0 else scaledIm / (2.0 * a)
+            ComplexNum(a * rootScale, b * rootScale)
+        } else {
+            val b = sqrt((scaledModulus - scaledRe) / 2.0)
+            val a = if (b == 0.0) 0.0 else scaledIm / (2.0 * b)
+            ComplexNum(a * rootScale, b * rootScale)
+        }
     }
 
     /**
      * All the `n`-th roots, evenly spaced on the circle of radius
-     * `|z|^(1/n)`.
+     * `|z|^(1/n)`. Root materialisation is bounded by [MAX_ROOTS].
      */
     fun roots(n: Int): List<ComplexNum> {
-        if (n < 1) return emptyList()
+        require(isValidRootCount(n)) {
+            "The root count must be between 1 and $MAX_ROOTS."
+        }
         val radius = modulus.pow(1.0 / n)
         val start = argument / n
         return (0 until n).map { k ->
@@ -200,6 +244,16 @@ data class ComplexNum(val re: Double, val im: Double = 0.0) {
     override fun toString(): String = cartesian()
 
     companion object {
+        /** Maximum number of complex roots materialised for display. */
+        const val MAX_ROOTS = 64
+
+        /** Maximum magnitude of an integer power accepted by the calculator. */
+        const val MAX_POWER_EXPONENT = 1024
+
+        fun isValidRootCount(n: Int): Boolean = n in 1..MAX_ROOTS
+
+        fun isValidPowerExponent(n: Int): Boolean = n in -MAX_POWER_EXPONENT..MAX_POWER_EXPONENT
+
         /** The number zero. */
         val ZERO = ComplexNum(0.0, 0.0)
         val ONE = ComplexNum(1.0, 0.0)

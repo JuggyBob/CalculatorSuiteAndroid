@@ -13,7 +13,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.engine.advanced.Explanation
 import com.calcsuite.engine.advanced.Interval
 import com.calcsuite.engine.advanced.MeasureEngine
@@ -47,7 +50,7 @@ import com.calcsuite.ui.tools.prefill
 @Composable
 fun MeasureTheoryToolScreen(args: ToolArgs) {
     ToolScaffold(
-        title = "Measure Theory",
+        title = stringResource(R.string.tools_advanced_measure_title),
         subtitle = args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
@@ -68,26 +71,24 @@ fun MeasureTheoryContent(args: ToolArgs) {
             "m(⋃ Eₙ) = Σ m(Eₙ)\n" +
             "upper sum U(P) = Σ Mᵢ·Δxᵢ\n" +
             "lower sum L(P) = Σ mᵢ·Δxᵢ",
-        explanation = "A measure says how much of a set there is. The measure used " +
-            "here is length, which is exact for a finite union of intervals. Countable " +
-            "additivity and the two integrals are explored with worked examples.",
+        explanation = stringResource(R.string.explain_advanced_measure_formula_body),
         variables = listOf(
-            "m" to "the measure, the length of a set",
-            "Eₙ" to "a sequence of sets whose measures add up",
-            "U, L" to "the upper and lower Riemann sums of a function",
+            "m" to stringResource(R.string.explain_advanced_measure_var_m),
+            "Eₙ" to stringResource(R.string.explain_advanced_measure_var_e),
+            "U, L" to stringResource(R.string.explain_advanced_measure_var_ul),
         ),
     )
 
     SegmentedChoice(
         options = listOf(
-            "Sets and measures" to "Sets",
-            "Countable additivity" to "Add up",
-            "The two integrals" to "Integrals",
-            "Null sets" to "Null sets",
+            "Sets and measures" to stringResource(R.string.tools_advanced_measure_tab_sets),
+            "Countable additivity" to stringResource(R.string.tools_advanced_measure_tab_add_up),
+            "The two integrals" to stringResource(R.string.tools_advanced_measure_tab_integrals),
+            "Null sets" to stringResource(R.string.tools_advanced_measure_tab_null_sets),
         ),
         selected = section,
         onSelect = { section = it },
-        label = "What to explore",
+        label = stringResource(R.string.tools_advanced_measure_sections_label),
     )
 
     when (section) {
@@ -110,24 +111,23 @@ private fun SetsSection(args: ToolArgs) {
         mutableStateOf(args.prefill("second", "secondSet") ?: "1, 3")
     }
 
-    SectionCard(title = "Two sets") {
+    SectionCard(title = stringResource(R.string.tools_advanced_measure_section_two_sets)) {
         PlainField(
-            label = "The first set",
+            label = stringResource(R.string.tools_advanced_measure_label_first_set),
             value = first,
             onValueChange = { first = it },
             monospace = true,
             placeholder = "0, 2",
         )
         PlainField(
-            label = "The second set",
+            label = stringResource(R.string.tools_advanced_measure_label_second_set),
             value = second,
             onValueChange = { second = it },
             monospace = true,
             placeholder = "1, 3",
         )
         InfoNote(
-            "Give one pair of bounds for a single interval, or several pairs " +
-                "separated by semicolons for a union of intervals.",
+            stringResource(R.string.tools_advanced_measure_note_set_format),
         )
     }
 
@@ -137,30 +137,49 @@ private fun SetsSection(args: ToolArgs) {
     val b = parseSet(second)
     if (a == null || b == null) {
         InfoNote(
-            "The sets are not complete yet, so nothing is calculated. Give each one as a " +
-                "pair of bounds, separated by a comma, and separate the sets with a " +
-                "semicolon.",
+            stringResource(R.string.tools_advanced_measure_note_sets_incomplete),
         )
         return
     }
     val result = MeasureEngine.union(a, b)
 
     ResultCard(
-        label = "The measure of the union",
+        label = stringResource(R.string.tools_advanced_measure_result_union_measure),
         value = formatReal(result.unionMeasure),
-        caption = "the union is ${result.union.render()}",
-    )
-    ResultRow(label = "The first set", value = "${result.first.render()}, measure " +
-        formatReal(result.firstMeasure))
-    ResultRow(label = "The second set", value = "${result.second.render()}, measure " +
-        formatReal(result.secondMeasure))
-    ResultRow(label = "The union", value = result.union.render())
-    ResultRow(
-        label = "The overlap",
-        value = "measure " + formatReal(result.overlapMeasure),
+        caption = stringResource(
+            R.string.tools_advanced_measure_union_caption,
+            result.union.render(),
+        ),
     )
     ResultRow(
-        label = "The sum of the measures",
+        label = stringResource(R.string.tools_advanced_measure_label_first_set),
+        value = stringResource(
+            R.string.tools_advanced_measure_value_set_measure,
+            result.first.render(),
+            formatReal(result.firstMeasure),
+        ),
+    )
+    ResultRow(
+        label = stringResource(R.string.tools_advanced_measure_label_second_set),
+        value = stringResource(
+            R.string.tools_advanced_measure_value_set_measure,
+            result.second.render(),
+            formatReal(result.secondMeasure),
+        ),
+    )
+    ResultRow(
+        label = stringResource(R.string.tools_advanced_measure_result_union),
+        value = result.union.render(),
+    )
+    ResultRow(
+        label = stringResource(R.string.tools_advanced_measure_result_overlap),
+        value = stringResource(
+            R.string.tools_advanced_measure_value_measure,
+            formatReal(result.overlapMeasure),
+        ),
+    )
+    ResultRow(
+        label = stringResource(R.string.tools_advanced_measure_result_sum_of_measures),
         value = formatReal(result.firstMeasure + result.secondMeasure),
     )
 
@@ -193,6 +212,11 @@ private fun SetsSection(args: ToolArgs) {
             limitations = "Only finite unions of intervals are handled. The measure of " +
                 "a set that is not made of intervals is not computed here, and the tool " +
                 "says so rather than guessing.",
+            l10n = AdvancedExplanationL10n.measureSets(
+                result.first.render(), formatReal(result.firstMeasure),
+                result.second.render(), formatReal(result.secondMeasure),
+                formatReal(result.overlapMeasure), formatReal(result.unionMeasure),
+            ),
         ),
     )
 }
@@ -209,25 +233,32 @@ private fun AdditivitySection() {
     val set = RealSet.fromIntervals(intervals)
     val total = set.measure
 
-    SectionCard(title = "The series") {
-        NumberField(label = "The ratio", value = ratio, onValueChange = { ratio = it })
+    SectionCard(title = stringResource(R.string.tools_advanced_measure_section_series)) {
+        NumberField(
+            label = stringResource(R.string.tools_advanced_measure_label_ratio),
+            value = ratio,
+            onValueChange = { ratio = it },
+        )
     }
 
     ResultCard(
-        label = "The sum of the series",
+        label = stringResource(R.string.tools_advanced_measure_result_series_sum),
         value = formatReal(series.limit),
-        caption = "½ + ¼ + ⅛ + … with a ratio of ${formatReal(r)}",
+        caption = stringResource(
+            R.string.tools_advanced_measure_series_caption,
+            formatReal(r),
+        ),
     )
     ResultRow(
-        label = "The partial sums",
+        label = stringResource(R.string.tools_advanced_measure_result_partial_sums),
         value = series.partialSums.take(6).joinToString(", ") { formatReal(it) },
     )
     ResultRow(
-        label = "The total length of the intervals",
+        label = stringResource(R.string.tools_advanced_measure_result_total_length),
         value = formatReal(total),
     )
     ResultRow(
-        label = "The measure of the set they fill",
+        label = stringResource(R.string.tools_advanced_measure_result_set_measure),
         value = formatReal(set.measure),
     )
 
@@ -258,6 +289,10 @@ private fun AdditivitySection() {
                 "partial sums agree to the digits shown.",
             limitations = "This is one particular example. The general statement needs " +
                 "a measure on a whole class of sets, which is not built here.",
+            l10n = AdvancedExplanationL10n.measureAdditivity(
+                series.partialSums.take(5).joinToString(", ") { formatReal(it) },
+                formatReal(series.limit), formatReal(total),
+            ),
         ),
     )
 }
@@ -289,41 +324,46 @@ private fun IntegralsSection() {
         MeasureEngine.riemannSums(function, 0.0, 1.0, 64, 8)
     }
 
-    SectionCard(title = "The function") {
+    SectionCard(title = stringResource(R.string.tools_advanced_measure_section_function)) {
         SegmentedChoice(
             options = listOf(
-                "Thomae" to "Ruler",
-                "Step" to "Step",
-                "Sine" to "Sine",
+                "Thomae" to stringResource(R.string.tools_advanced_measure_tab_ruler),
+                "Step" to stringResource(R.string.tools_advanced_measure_tab_step),
+                "Sine" to stringResource(R.string.tools_advanced_measure_tab_sine),
             ),
             selected = kind,
             onSelect = { kind = it },
-            label = "A function on [0, 1]",
+            label = stringResource(R.string.tools_advanced_measure_function_label),
         )
         InfoNote(
-            "The lower and upper sums are computed by sampling each subinterval. " +
-                "When the two come together the function is Riemann integrable, and " +
-                "their common value is the integral.",
+            stringResource(R.string.tools_advanced_measure_note_sums),
         )
     }
 
     if (sums == null) {
-        ErrorNotice("The sums could not be computed for that function.")
+        ErrorNotice(stringResource(R.string.tools_advanced_measure_error_sums))
         return
     }
 
     ResultCard(
-        label = "The lower and upper sums",
+        label = stringResource(R.string.tools_advanced_measure_result_lower_upper_sums),
         value = "L = ${formatReal(sums.lower)}   U = ${formatReal(sums.upper)}",
-        caption = "with ${sums.samples} subintervals",
+        caption = pluralStringResource(
+            R.plurals.tools_advanced_measure_subintervals_caption,
+            sums.samples,
+            sums.samples,
+        ),
     )
     ResultRow(
-        label = "The gap between them",
+        label = stringResource(R.string.tools_advanced_measure_result_gap),
         value = formatReal(sums.upper - sums.lower),
     )
     ResultRow(
-        label = "The integral exists",
-        value = if (sums.upper - sums.lower < 1e-6) "yes — the sums agree" else "not from these sums",
+        label = stringResource(R.string.tools_advanced_measure_result_integral_exists),
+        value = stringResource(
+            if (sums.upper - sums.lower < 1e-6) R.string.tools_advanced_measure_value_sums_agree
+            else R.string.tools_advanced_measure_value_not_from_sums,
+        ),
     )
 
     ExplanationCards(
@@ -355,6 +395,10 @@ private fun IntegralsSection() {
                 "come together — the indicator of the rationals, for instance — has " +
                 "no Riemann integral, and the tool reports the gap rather than an " +
                 "integral.",
+            l10n = AdvancedExplanationL10n.measureIntegrals(
+                sums.samples, formatReal(sums.lower), formatReal(sums.upper),
+                formatReal(sums.upper - sums.lower),
+            ),
         ),
     )
 }
@@ -369,31 +413,40 @@ private fun NullSetsSection() {
     val function = remember(points) { MeasureEngine.spikeFunction(points) }
     val sums = remember(points) { MeasureEngine.riemannSums(function, 0.0, 1.0, 200, 4) }
 
-    SectionCard(title = "A function that differs at a few points") {
+    SectionCard(
+        title = stringResource(R.string.tools_advanced_measure_section_spikes),
+    ) {
         PlainField(
-            label = "Where it differs from zero",
+            label = stringResource(R.string.tools_advanced_measure_label_where_differs),
             value = spikes,
             onValueChange = { spikes = it },
             monospace = true,
             placeholder = "0.5",
         )
         InfoNote(
-            "Give the points where the function is 1; everywhere else it is 0.",
+            stringResource(R.string.tools_advanced_measure_note_spikes),
         )
     }
 
     ResultCard(
-        label = "The integral",
+        label = stringResource(R.string.tools_advanced_measure_result_integral),
+        value = formatReal(MeasureEngine.finitePointSpikeIntegral(points)),
+        caption = stringResource(R.string.tools_advanced_measure_integral_caption),
+    )
+    ResultRow(
+        label = "Sampled upper sum",
         value = formatReal(sums?.upper ?: 0.0),
-        caption = "the same as the integral of the zero function",
     )
     ResultRow(
-        label = "The set where it differs",
-        value = points.joinToString(", ") { formatReal(it) } + " — a finite set, so of measure 0",
+        label = stringResource(R.string.tools_advanced_measure_result_where_differs),
+        value = stringResource(
+            R.string.tools_advanced_measure_value_finite_set,
+            points.joinToString(", ") { formatReal(it) },
+        ),
     )
     ResultRow(
-        label = "The two functions are equal",
-        value = "almost everywhere",
+        label = stringResource(R.string.tools_advanced_measure_result_functions_equal),
+        value = stringResource(R.string.tools_advanced_measure_value_almost_everywhere),
     )
 
     ExplanationCards(
@@ -405,9 +458,9 @@ private fun NullSetsSection() {
                 "The set of difference has to have measure zero.",
                 "A countable set always has measure zero.",
             ),
-            method = "The function that spikes at a few points is integrated with " +
-                "Riemann sums, and the result is compared with the integral of the " +
-                "zero function.",
+            method = "The finite support gives the integral zero directly. A sampled " +
+                "upper sum is also shown, but it is only a Riemann sum and is not " +
+                "identified with the integral.",
             steps = listOf(
                 "The function is 1 at ${points.size} point(s) and 0 elsewhere.",
                 "Its upper sum is " + formatReal(sums?.upper ?: 0.0) + ".",
@@ -417,11 +470,15 @@ private fun NullSetsSection() {
             interpretation = "A finite number of points cannot change an integral, so " +
                 "the spikes make no difference to the value. That is what " +
                 "almost-everywhere equality means.",
-            verification = "The upper sum is the measure of the set where the function " +
-                "is 1, which is zero because that set is finite.",
+            verification = "The integral is zero because the set where the function " +
+                "is 1 is finite. The sampled upper sum is shown separately and is not " +
+                "the integral.",
             limitations = "The example covers a finite set of points. A countable but " +
                 "infinite set also has measure zero, and the same reasoning applies, " +
                 "but the tool does not compute with such a set here.",
+            // The existing localized carrier still calls the sampled upper sum
+            // the integral. Use the corrected English explanation instead.
+            l10n = null,
         ),
     )
 }

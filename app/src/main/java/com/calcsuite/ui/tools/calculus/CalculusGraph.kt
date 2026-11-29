@@ -17,9 +17,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.engine.calculus.NodePrinter
@@ -69,12 +71,27 @@ fun CalculusGraph(
     // Keep in step when the caller resets the view from outside.
     if (view != liveView) liveView = view
 
-    val describe = buildString {
-        append("Graph of ${function?.let { NodePrinter.print(it) } ?: "nothing"}")
-        if (derivative != null) append(" and its derivative")
-        integralArea?.let { append(", shaded area from ${NodePrinter.format(it.first)} to ${NodePrinter.format(it.second)}") }
-        append(". x from ${NodePrinter.format(view.xMin)} to ${NodePrinter.format(view.xMax)}")
+    val functionText = function?.let { NodePrinter.print(it) }
+        ?: stringResource(R.string.tools_calculus_nothing)
+    val prefix = stringResource(R.string.tools_calculus_graph_cd_prefix, functionText)
+    val derivativePart = if (derivative != null) {
+        stringResource(R.string.tools_calculus_graph_cd_derivative)
+    } else {
+        ""
     }
+    val areaPart = integralArea?.let {
+        stringResource(
+            R.string.tools_calculus_graph_cd_area,
+            NodePrinter.format(it.first),
+            NodePrinter.format(it.second),
+        )
+    } ?: ""
+    val rangePart = stringResource(
+        R.string.tools_calculus_graph_cd_range,
+        NodePrinter.format(view.xMin),
+        NodePrinter.format(view.xMax),
+    )
+    val describe = prefix + derivativePart + areaPart + rangePart
 
     Box(
         modifier

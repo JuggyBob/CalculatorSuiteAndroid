@@ -6,7 +6,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.abs
-import kotlin.math.sqrt
 
 /**
  * Tests for the linear algebra: matrices, eigenvalues, projections and the
@@ -82,6 +81,48 @@ class LinearAlgebraTest {
         assertEquals(2, eigen.size)
         val magnitudes = eigen.values.map { abs(it) }
         assertTrue("the eigenvalues should be imaginary", magnitudes.all { it < 1e-6 })
+        assertEquals(1.0, abs(eigen.imaginary[0]), 1e-8)
+        assertEquals(1.0, abs(eigen.imaginary[1]), 1e-8)
+    }
+
+    @Test fun complexEigenvectorsSatisfyTheEigenEquation() {
+        val m = matrix(doubleArrayOf(0.0, -1.0), doubleArrayOf(1.0, 0.0))
+        val eigen = m.eigen()
+        for (i in 0 until eigen.size) {
+            val parts = eigen.complexVector(i)
+            assertNotNull("a complex eigenvalue needs a complex eigenvector", parts)
+            val (real, imaginary) = parts!!
+            val aReal = m * real
+            val aImaginary = m * imaginary
+            val lambda = ComplexNum(eigen.values[i], eigen.imaginary[i])
+            for (row in real.indices) {
+                val expected = lambda * ComplexNum(real[row], imaginary[row])
+                // A·(Re v + i·Im v) = A·Re v + i·A·Im v, so the two
+                // equations are compared component by component.
+                assertEquals("A·v real part", expected.re, aReal[row], 1e-8)
+                assertEquals("A·v imaginary part", expected.im, aImaginary[row], 1e-8)
+            }
+        }
+    }
+
+    @Test fun aTinySymmetricMatrixKeepsItsNonzeroEigenvalues() {
+        val eigen = matrix(
+            doubleArrayOf(0.0, 1e-11),
+            doubleArrayOf(1e-11, 0.0),
+        ).eigen()
+        assertEquals(-1e-11, eigen.values[0], 1e-20)
+        assertEquals(1e-11, eigen.values[1], 1e-20)
+    }
+
+    @Test fun tinyNonSymmetryDoesNotSelectTheRealEigensolver() {
+        val tinyRotation = matrix(
+            doubleArrayOf(0.0, 1e-11),
+            doubleArrayOf(-1e-11, 0.0),
+        )
+        assertTrue(tinyRotation.isSymmetric().not())
+        val eigen = tinyRotation.eigen()
+        assertEquals(1e-11, abs(eigen.imaginary[0]), 1e-20)
+        assertEquals(1e-11, abs(eigen.imaginary[1]), 1e-20)
     }
 
     @Test fun theInnerProductAndTheNormAreRight() {
@@ -89,6 +130,33 @@ class LinearAlgebraTest {
         assertEquals(25.0, LinearAlgebra.innerProduct(u, u), 1e-12)
         assertEquals(5.0, LinearAlgebra.norm(u), 1e-12)
         assertEquals(0.0, LinearAlgebra.innerProduct(u, doubleArrayOf(-4.0, 3.0)), 1e-12)
+    }
+
+    @Test fun hugeVectorScalesDoNotOverflowTheNormOrProjection() {
+        val huge = doubleArrayOf(1e200, 0.0)
+        assertEquals(1e200, LinearAlgebra.norm(huge), 0.0)
+        val projection = LinearAlgebra.projectOnto(huge, huge)!!
+        assertEquals(1e200, projection[0], 0.0)
+        assertEquals(0.0, projection[1], 0.0)
+        assertEquals(
+            0.0,
+            LinearAlgebra.innerProduct(
+                doubleArrayOf(1e200, 1e200),
+                doubleArrayOf(1e200, -1e200),
+            ),
+            0.0,
+        )
+    }
+
+    @Test fun theSpectralRadiusUsesAnOverflowSafeModulus() {
+        val result = EigenResult(
+            values = doubleArrayOf(1e200, 1.7e200),
+            vectors = DoubleArray(4),
+            size = 2,
+            exact = false,
+        )
+        assertEquals(1, result.dominantIndex())
+        assertEquals(1.7e200, LinearAlgebra.spectralRadius(result), 0.0)
     }
 
     @Test fun theProjectionIsTheNearestPoint() {

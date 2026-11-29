@@ -67,6 +67,22 @@ class SolutionSetTest {
         assertTrue(intersectOf(a, b).isEmpty())
     }
 
+    @Test fun intersectionWithEqualUpperEndsRequiresBothToBeClosed() {
+        val a = listOf(Interval(null, closed(1.0)))
+        val b = listOf(Interval(null, open(1.0)))
+        val common = intersectOf(a, b)
+        assertEquals("(−∞, 1)", SolutionSet(common).toIntervalNotation())
+        assertFalse(common.single().contains(1.0))
+    }
+
+    @Test fun intersectionWithEqualLowerEndsAcceptsEitherClosedEnd() {
+        val a = listOf(Interval(open(1.0), null))
+        val b = listOf(Interval(closed(1.0), null))
+        val common = intersectOf(a, b)
+        assertEquals("[1, ∞)", SolutionSet(common).toIntervalNotation())
+        assertTrue(common.single().contains(1.0))
+    }
+
     @Test fun theSetBuilderFormReadsAsAnInequality() {
         val set = SolutionSet(listOf(Interval(open(1.0), closed(4.0))))
         assertEquals("{ x ∈ ℝ | 1 < x ≤ 4 }", set.toSetBuilder("x"))

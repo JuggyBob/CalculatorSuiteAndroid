@@ -1,6 +1,7 @@
 package com.calcsuite.engine.electrical
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -101,7 +102,7 @@ class CircuitCodecTest {
                     label = "R1",
                     x = 120.0,
                     y = -40.0,
-                    rotation = 2,
+                    rotationDegrees = 180.0,
                     resistance = java.math.BigDecimal("100"),
                 ),
             ),
@@ -110,7 +111,7 @@ class CircuitCodecTest {
         val component = read.component("R1")!!
         assertEquals("the place is kept", 120.0, component.x, 0.0)
         assertEquals("the place is kept", -40.0, component.y, 0.0)
-        assertEquals("the turn is kept", 2, component.rotation)
+        assertEquals("the turn is kept", 180.0, component.rotationDegrees, 0.0)
     }
 
     @Test fun anOpenSwitchStaysOpen() {
@@ -221,5 +222,149 @@ class CircuitCodecTest {
     @Test fun anUnparseableNumberRefusesTheWholeCircuit() {
         val text = "v1\nc|R1|RESISTOR|R1|0|0|0|not-a-number|||true|"
         assertNull("bad text is not quietly downgraded to an empty value", CircuitCodec.decode(text))
+    }
+
+    @Test fun versionTwoRoundTripsDegreesNewValuesAndBothRouteModes() {
+        val capacitor = CircuitComponent(
+            id = "C1",
+            kind = ComponentKind.CAPACITOR,
+            label = "C1",
+            x = 10.0,
+            y = -20.0,
+            rotationDegrees = 45.0,
+            capacitance = java.math.BigDecimal("0.0001"),
+        )
+        val inductor = CircuitComponent(
+            id = "L1",
+            kind = ComponentKind.INDUCTOR,
+            label = "L1",
+            x = 210.0,
+            y = -20.0,
+            rotationDegrees = 135.0,
+            inductance = java.math.BigDecimal("0.01"),
+        )
+        fun anchor(component: CircuitComponent, index: Int): CircuitPoint {
+            val point = CircuitGeometry.terminalPosition(component, index)
+            return CircuitPoint(point.first, point.second)
+        }
+        val autoFrom = anchor(capacitor, 0)
+        val autoTo = anchor(inductor, 1)
+        val manualFrom = anchor(capacitor, 1)
+        val manualTo = anchor(inductor, 0)
+        val manualMiddleX = manualFrom.x / 2.0 + manualTo.x / 2.0
+        val circuit = Circuit(
+            components = listOf(capacitor, inductor),
+            wires = listOf(
+                CircuitWire(
+                    "auto",
+                    TerminalRef("C1", 0),
+                    TerminalRef("L1", 1),
+                    WireRoute(
+                        WireRouteMode.AUTO,
+                        listOf(
+                            autoFrom,
+                            CircuitPoint(autoFrom.x, 40.0),
+                            CircuitPoint(autoTo.x, 40.0),
+                            autoTo,
+                        ),
+                    ),
+                ),
+                CircuitWire(
+                    "manual",
+                    TerminalRef("C1", 1),
+                    TerminalRef("L1", 0),
+                    WireRoute(
+                        WireRouteMode.MANUAL,
+                        listOf(
+                            manualFrom,
+                            CircuitPoint(manualMiddleX, manualFrom.y),
+                            CircuitPoint(manualMiddleX, 10.0),
+                            CircuitPoint(manualTo.x, 10.0),
+                            manualTo,
+                        ),
+                    ),
+                ),
+            ),
+        )
+        val encoded = CircuitCodec.encode(circuit)
+        assertTrue(encoded.startsWith("v2\n"))
+        val read = CircuitCodec.decode(encoded)
+        assertNotNull(read)
+        assertEquals(circuit, read)
+    }
+
+    @Test fun aBlankVersionTwoRoutePayloadRemainsAnUnresolvedAutomaticRoute() {
+        val circuit = Circuit(
+            components = listOf(
+                CircuitComponent(id = "R1", kind = ComponentKind.RESISTOR, label = "R1"),
+                CircuitComponent(id = "R2", kind = ComponentKind.RESISTOR, label = "R2"),
+            ),
+            wires = listOf(CircuitWire("w1", TerminalRef("R1", 0), TerminalRef("R2", 0))),
+        )
+        val read = CircuitCodec.decode(CircuitCodec.encode(circuit))!!
+        assertNull(read.wires.single().route)
+    }
+
+    @Test fun malformedRoutesAndNonFiniteNumbersAreRefused() {
+        val base = "v2\nc|R1|RESISTOR|R1|0|0|0|100|||true|||\n" +
+            "c|R2|RESISTOR|R2|100|0|0|100|||true|||\n"
+        fun wire(payload: String) = "$base" + "w|w1|R1|1|R2|0|$payload"
+        for (payload in listOf(
+            "UNKNOWN;-45,0;55,0",
+            "AUTO;-45,0;55",
+            "AUTO;-45,0;NaN,0",
+            "MANUAL;-45,0;Infinity,0",
+            "AUTO;-45,0;",
+        )) {
+            assertNull("malformed route $payload is refused", CircuitCodec.decode(wire(payload)))
+        }
+        assertNull(
+            "NaN geometry is refused",
+            CircuitCodec.decode("v2\nc|R1|RESISTOR|R1|NaN|0|0|100|||true|||"),
+        )
+        assertNull(
+            "infinite rotation is refused",
+            CircuitCodec.decode("v2\nc|R1|RESISTOR|R1|0|0|Infinity|100|||true|||"),
+        )
+        assertNull("unknown version zero is refused", CircuitCodec.decode("v0"))
+    }
+
+    @Test fun routePointLimitsAreEnforcedPerWireAndAcrossTheCircuit() {
+        val components = listOf(
+            CircuitComponent(id = "R1", kind = ComponentKind.RESISTOR, label = "R1"),
+            CircuitComponent(id = "R2", kind = ComponentKind.RESISTOR, label = "R2"),
+        )
+        fun route(count: Int) = WireRoute(
+            WireRouteMode.AUTO,
+            (0 until count).map { CircuitPoint(it.toDouble(), 0.0) },
+        )
+        fun circuit(wireCount: Int, pointsPerWire: Int) = Circuit(
+            components = components,
+            wires = (0 until wireCount).map {
+                CircuitWire("w$it", TerminalRef("R1", 0), TerminalRef("R2", 0), route(pointsPerWire))
+            },
+        )
+
+        assertNull(
+            "65 points on one wire are refused",
+            CircuitCodec.decode(CircuitCodec.encode(circuit(1, CircuitCodec.MAX_POINTS_PER_WIRE + 1))),
+        )
+        assertNotNull(
+            "8000 total route points are accepted",
+            CircuitCodec.decode(
+                CircuitCodec.encode(
+                    circuit(CircuitCodec.MAX_TOTAL_ROUTE_POINTS / CircuitCodec.MAX_POINTS_PER_WIRE, CircuitCodec.MAX_POINTS_PER_WIRE),
+                ),
+            ),
+        )
+        assertNull(
+            "more than 8000 total route points are refused",
+            CircuitCodec.decode(
+                CircuitCodec.encode(
+                    circuit(CircuitCodec.MAX_TOTAL_ROUTE_POINTS / CircuitCodec.MAX_POINTS_PER_WIRE + 1, CircuitCodec.MAX_POINTS_PER_WIRE),
+                ),
+            ),
+        )
+        assertFalse(CircuitCodec.needsMigration(CircuitCodec.encode(circuit(1, 2))))
     }
 }

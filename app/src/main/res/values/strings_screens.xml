@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Screen-level UI text for the catalogue, category, search and tool-host
+    screens. English (en-GB) baseline only; translation agents add the same
+    keys under values-<locale>. Tool titles, descriptions and category labels
+    live in strings_catalog.xml and are resolved by ToolText.kt.
+-->
+<resources>
+    <!-- Tools catalogue -->
+    <string name="screen_tools_title">Tools</string>
+    <string name="screen_tools_search_placeholder">Search tools</string>
+    <string name="screen_tools_clear_search_cd">Clear search</string>
+    <string name="screen_tools_favourites_title">Favourites</string>
+    <string name="screen_tools_recent_title">Recent</string>
+    <string name="screen_tools_scientific_title">Scientific calculator</string>
+    <string name="screen_tools_scientific_description">The full scientific keypad with trigonometry, powers, logs and constants</string>
+    <string name="screen_tools_categories_title">Categories</string>
+    <string name="screen_tools_ai_title">AI problem solver</string>
+    <!-- The arrow is notation, not prose: keep it out of translation jobs. -->
+    <string name="screen_tools_ai_arrow" translatable="false">→</string>
+    <string name="screen_tools_ai_description">Photo %1$s correct tool</string>
+    <string name="screen_tools_no_results">No tools match “%1$s”</string>
+    <string name="screen_tools_no_results_hint">Try a tool name, synonym or category</string>
+    <plurals name="screen_tools_tool_count">
+        <item quantity="one">%1$d tool</item>
+        <item quantity="other">%1$d tools</item>
+    </plurals>
+
+    <!-- Category screen -->
+    <string name="screen_category_back_cd">Back</string>
+    <string name="screen_category_favourite_cd">Favourite</string>
+    <plurals name="screen_category_tool_count">
+        <item quantity="one">%1$d tool</item>
+        <item quantity="other">%1$d tools</item>
+    </plurals>
+
+    <!-- Search screen -->
+    <string name="screen_search_title">Search</string>
+    <string name="screen_search_back_cd">Back</string>
+    <string name="screen_search_clear_cd">Clear</string>
+    <!-- Example search terms. Translated alongside the app; each locale should
+         list terms that match its own tool titles/categories as well as the
+         canonical English synonyms. -->
+    <string name="screen_search_examples_terms">“percent”, “hex”, “mpg”, “bmi”, “ohm” …</string>
+    <string name="screen_search_no_results">No tools match “%1$s”</string>
+    <string name="screen_search_no_results_hint">Try %1$s</string>
+    <string name="screen_search_related_title">Also in %1$s</string>
+    <string name="screen_search_favourite_cd">Favourite</string>
+    <plurals name="screen_search_placeholder">
+        <item quantity="one">Search %1$d tool</item>
+        <item quantity="other">Search %1$d tools</item>
+    </plurals>
+
+    <!-- Tool host: defensive "tool unavailable" fallbacks -->
+    <string name="screen_tools_unavailable_title">Tool unavailable</string>
+    <string name="screen_tools_unavailable_subtitle">This calculation was made with a tool that is not in this version</string>
+    <string name="screen_tools_unavailable_body">There is no tool called \"%1$s\" in this version of the app.</string>
+    <string name="screen_tools_unavailable_history_note">The calculation itself is still in your history.</string>
+    <string name="screen_tools_unavailable_dispatch_body">No screen is registered for \"%1$s\" in this build.</string>
+</resources>

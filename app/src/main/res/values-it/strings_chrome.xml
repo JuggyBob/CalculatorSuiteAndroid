@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Testi italiani della shell: destinazioni della barra inferiore, maniglia di
+    ripristino e scheda "Sostieni il progetto". I nomi dei canali e gli URL
+    restano nel codice.
+-->
+<resources>
+    <!-- Destinazioni della barra. Usate sia come etichette sia come descrizioni. -->
+    <string name="nav_calculator">Calcolatrice</string>
+    <string name="nav_tools">Strumenti</string>
+    <string name="nav_settings">Impostazioni</string>
+
+    <!-- Maniglia per ripristinare la barra nascosta -->
+    <string name="dock_restore_show_bar_cd">Mostra la barra in basso</string>
+
+    <!-- Scheda Sostieni il progetto -->
+    <string name="support_card_title">Sostieni il progetto</string>
+    <string name="support_card_body">Iscriverti ai miei 2 canali aiuterebbe a sostenere il progetto, e l\'iscrizione è molto apprezzata.</string>
+    <!-- Nome di marca: invariato in tutte le lingue. -->
+    <string name="support_main_channel_cd">Iscriviti al canale principale su YouTube</string>
+    <string name="support_coding_channel_cd">Iscriviti al canale di programmazione su YouTube</string>
+    <!-- La maniglia è un argomento, quindi non viene tradotta. -->
+    <string name="support_subscribe_main_channel">Iscriviti al canale principale (%1$s)</string>
+    <string name="support_subscribe_coding_channel">Iscriviti al canale di programmazione (%1$s)</string>
+</resources>

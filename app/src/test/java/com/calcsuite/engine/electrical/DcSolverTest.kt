@@ -261,9 +261,12 @@ class DcSolverTest {
 
     @Test fun aClosedSwitchLetsTheCurrentFlow() {
         val solution = solve(withSwitch(closed = true))
-        assertClose("the current is 0.12 A", 0.12, solution.totalSourceCurrent, 1e-12)
+        assertClose("the source current is 0.12 A", 0.12, solution.totalSourceCurrent, 1e-12)
+        assertClose("the resistor current is 0.12 A", 0.12, solution.components.getValue("R1").current, 1e-12)
         val switch = solution.components.getValue("S1")
         assertClose("there is no voltage across a closed switch", 0.0, switch.voltage, 1e-9)
+        assertClose("the closed switch carries 0.12 A", 0.12, switch.current, 1e-12)
+        assertClose("the closed switch dissipates no power", 0.0, switch.power, 1e-9)
     }
 
     // --------------------------------------------------------------- failures
@@ -361,7 +364,15 @@ class DcSolverTest {
     // ------------------------------------------------------------- the checks
 
     @Test fun theCurrentFollowsKirchhoffsCurrentLawAtEveryNode() {
-        for (circuit in listOf(oneResistor(), series(), parallel(), mixed())) {
+        for (circuit in listOf(
+            oneResistor(),
+            series(),
+            parallel(),
+            mixed(),
+            withSwitch(closed = true),
+            CircuitExamples.byId("inductor-dc")!!.circuit,
+            CircuitExamples.byId("meters-lamp")!!.circuit,
+        )) {
             val solution = solve(circuit)
             val topology = CircuitTopology(circuit)
             for (node in topology.nodeCount - 1 downTo 0) {
@@ -388,7 +399,15 @@ class DcSolverTest {
     }
 
     @Test fun thePowerIsConserved() {
-        for (circuit in listOf(oneResistor(), series(), parallel(), mixed())) {
+        for (circuit in listOf(
+            oneResistor(),
+            series(),
+            parallel(),
+            mixed(),
+            withSwitch(closed = true),
+            CircuitExamples.byId("inductor-dc")!!.circuit,
+            CircuitExamples.byId("meters-lamp")!!.circuit,
+        )) {
             val solution = solve(circuit)
             assertClose(
                 "the power supplied equals the power taken",

@@ -6,6 +6,8 @@ import com.calcsuite.core.Num
 import com.calcsuite.core.err
 import com.calcsuite.core.ok
 import java.math.BigInteger
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 data class GcfLcmResult(
     val values: List<BigInteger>,
@@ -34,11 +36,18 @@ object GcfLcmEngine {
         val tokens = text.split(',', ';', '\n', '\r', '\t')
             .map { it.trim() }
             .filter { it.isNotEmpty() }
-        if (tokens.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one whole number")
+        if (tokens.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient, "Enter at least one whole number", EngineErrorKeysAlgebra.GCF_LCM_ENTER_WHOLE_NUMBER,
+        )
         val values = ArrayList<BigInteger>(tokens.size)
         for (token in tokens) {
             val value = Num.parseIntOrNull(token)
-                ?: return err(ErrorKind.InvalidInput, "Could not read \"$token\" as a whole number")
+                ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Could not read \"$token\" as a whole number",
+                EngineErrorKeysAlgebra.GCF_LCM_COULD_NOT_READ_NUMBER,
+                token,
+            )
             values.add(value)
         }
         return ok(values)
@@ -47,15 +56,21 @@ object GcfLcmEngine {
     /** GCF of two integers; `gcf(0, 0)` is undefined. */
     fun gcf(a: BigInteger, b: BigInteger): CalcResult<BigInteger> {
         if (a.signum() == 0 && b.signum() == 0) {
-            return err(ErrorKind.Undefined, "GCF of 0 and 0 is undefined")
+            return errLocalized(
+                ErrorKind.Undefined, "GCF of 0 and 0 is undefined", EngineErrorKeysAlgebra.GCF_LCM_GCF_ZERO_ZERO_UNDEFINED,
+            )
         }
         return ok(a.abs().gcd(b.abs()))
     }
 
     fun gcf(values: List<BigInteger>): CalcResult<BigInteger> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient, "Enter at least one number", EngineErrorKeysAlgebra.GCF_LCM_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         val nonZero = values.filter { it.signum() != 0 }
-        if (nonZero.isEmpty()) return err(ErrorKind.Undefined, "GCF of 0 and 0 is undefined")
+        if (nonZero.isEmpty()) return errLocalized(
+                ErrorKind.Undefined, "GCF of 0 and 0 is undefined", EngineErrorKeysAlgebra.GCF_LCM_GCF_ZERO_ZERO_UNDEFINED,
+            )
         return ok(nonZero.map { it.abs() }.reduce { acc, value -> acc.gcd(value) })
     }
 
@@ -68,7 +83,9 @@ object GcfLcmEngine {
     }
 
     fun lcm(values: List<BigInteger>): CalcResult<BigInteger> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient, "Enter at least one number", EngineErrorKeysAlgebra.GCF_LCM_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         if (values.any { it.signum() == 0 }) return ok(ZERO)
         val abs = values.map { it.abs() }
         return ok(abs.reduce { acc, value -> acc.divide(acc.gcd(value)).multiply(value) })
@@ -98,9 +115,13 @@ object GcfLcmEngine {
 
     /** Full GCF/LCM report: values, both results, factorizations, steps and notes. */
     fun analyze(values: List<BigInteger>): CalcResult<GcfLcmResult> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient, "Enter at least one number", EngineErrorKeysAlgebra.GCF_LCM_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         val nonZero = values.filter { it.signum() != 0 }
-        if (nonZero.isEmpty()) return err(ErrorKind.Undefined, "GCF of 0 and 0 is undefined")
+        if (nonZero.isEmpty()) return errLocalized(
+                ErrorKind.Undefined, "GCF of 0 and 0 is undefined", EngineErrorKeysAlgebra.GCF_LCM_GCF_ZERO_ZERO_UNDEFINED,
+            )
         val abs = nonZero.map { it.abs() }
         val hasZero = values.any { it.signum() == 0 }
         val gcfValue = abs.reduce { acc, value -> acc.gcd(value) }

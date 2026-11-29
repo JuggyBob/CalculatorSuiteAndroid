@@ -18,12 +18,15 @@ import com.calcsuite.ai.tool.AiInterpretationStatus
 import com.calcsuite.ai.tool.AiToolExecutor
 import com.calcsuite.ai.tool.AiToolInput
 import com.calcsuite.ai.tool.AiToolOutcome
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -105,13 +108,37 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private var request: Job? = null
+    private var imageJob: Job? = null
+
+    /**
+     * One counter for the whole flow. Every new picture or request makes the
+     * answers of earlier ones obsolete, even if an earlier blocking call is
+     * still running when the newer one starts.
+     */
+    private var generation = 0
+
+    /** Throws if the coroutine that started a piece of work is no longer wanted. */
+    private suspend fun checkActive() {
+        if (!currentCoroutineContext().isActive) throw CancellationException()
+    }
+
+    private fun abortOldWork() {
+        request?.cancel()
+        request = null
+        imageJob?.cancel()
+        imageJob = null
+        generation++
+    }
 
     /**
      * Takes the picture the user chose or photographed.
      */
     fun setImage(uri: Uri) {
-        // A new picture starts a new problem, so nothing that belonged to
-        // the old one is left behind.
+        // A new picture starts a new problem. Anything still loading or
+        // answering for the previous picture is stopped first, so it can no
+        // longer publish an answer onto the screen of this one.
+        abortOldWork()
+        val mine = generation
         _state.update {
             it.copy(
                 imageUri = uri,
@@ -123,14 +150,23 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                 toolId = null,
             )
         }
-        viewModelScope.launch {
-            val result = withContext(Dispatchers.IO) { AiImageLoader.load(getApplication(), uri) }
+        imageJob = viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                checkActive()
+                val loaded = AiImageLoader.load(getApplication(), uri)
+                checkActive()
+                loaded
+            }
+            if (mine != generation) return@launch
             when (result) {
                 is AiImageLoader.Result.Ready -> _state.update {
-                    it.copy(image = result.image, stage = AiStage.PICK)
+                    // The bytes belong to this picture, and only to this one.
+                    if (mine != generation || it.imageUri != uri) it
+                    else it.copy(image = result.image, stage = AiStage.PICK)
                 }
                 is AiImageLoader.Result.Failed -> _state.update {
-                    it.copy(error = result.message)
+                    if (mine != generation || it.imageUri != uri) it
+                    else it.copy(error = result.message)
                 }
             }
         }
@@ -138,7 +174,7 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Throws the picture away so that another can be chosen. */
     fun clearImage() {
-        request?.cancel()
+        abortOldWork()
         _state.value = AiUiState()
     }
 
@@ -150,7 +186,10 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun analyse() {
         val picture = _state.value.image ?: return
-        request?.cancel()
+        // A new run makes any earlier request obsolete, even if its blocking
+        // provider call has not returned yet.
+        abortOldWork()
+        val mine = generation
         // The reading of the last problem is taken away while the new one is
         // being made, so that the answer on the screen always belongs to the
         // problem that is shown above it.
@@ -167,6 +206,7 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
         }
         request = viewModelScope.launch {
             val outcome = withContext(Dispatchers.IO) {
+                checkActive()
                 val provider = currentSettings.provider
                 val model = currentSettings.model
                 val key = repository.apiKey(provider)
@@ -175,16 +215,19 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                         "Tell the AI feature which provider, model and key to use first.",
                     )
                 }
-                when (
-                    val read = solver.interpret(provider, model, key, picture)
-                ) {
+                checkActive()
+                val read = solver.interpret(provider, model, key, picture)
+                checkActive()
+                when (read) {
                     is com.calcsuite.core.CalcResult.Err -> Result.Failure(read.error.message)
                     is com.calcsuite.core.CalcResult.Ok -> Result.Read(read.value)
                 }
             }
+            if (mine != generation) return@launch
             when (outcome) {
                 is Result.Failure -> _state.update {
-                    it.copy(working = false, error = outcome.message, stage = AiStage.PICK)
+                    if (mine != generation) it
+                    else it.copy(working = false, error = outcome.message, stage = AiStage.PICK)
                 }
                 is Result.Read -> {
                     val interpretation = outcome.interpretation
@@ -192,12 +235,18 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                         // The answer is worked out straight away when the
                         // reading is clear, and the user is shown what was
                         // read before it is used.
+                        checkActive()
                         val answer = withContext(Dispatchers.IO) {
-                            solver.solve(interpretation)
+                            checkActive()
+                            val solved = solver.solve(interpretation)
+                            checkActive()
+                            solved
                         }
+                        if (mine != generation) return@launch
                         when (answer) {
                             is com.calcsuite.core.CalcResult.Err -> _state.update {
-                                it.copy(
+                                if (mine != generation) it
+                                else it.copy(
                                     working = false,
                                     error = answer.error.message,
                                     interpretation = interpretation,
@@ -207,7 +256,8 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                                 )
                             }
                             is com.calcsuite.core.CalcResult.Ok -> _state.update {
-                                it.copy(
+                                if (mine != generation) it
+                                else it.copy(
                                     working = false,
                                     interpretation = interpretation,
                                     // The input the engine was actually
@@ -222,7 +272,8 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                         }
                     } else {
                         _state.update {
-                            it.copy(
+                            if (mine != generation) it
+                            else it.copy(
                                 working = false,
                                 interpretation = interpretation,
                                 stage = AiStage.DONE,
@@ -241,31 +292,43 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
      * actually used are shown, so that what was worked out is always clear.
      */
     fun runAgain(toolId: String, arguments: Map<String, String>) {
+        // A new run supersedes the previous one and any image load still
+        // outstanding: only the latest generation may publish an answer.
+        abortOldWork()
+        val mine = generation
         _state.update { it.copy(working = true, error = null) }
         request = viewModelScope.launch {
             val outcome = withContext(Dispatchers.IO) {
-                AiToolExecutor.run(toolId, arguments)
+                checkActive()
+                val run = AiToolExecutor.run(toolId, arguments)
+                checkActive()
+                run
             }
+            if (mine != generation) return@launch
             when (outcome) {
                 is com.calcsuite.core.CalcResult.Err -> _state.update {
+                    if (mine != generation) it
                     // A run that fails leaves the last good answer alone, and
                     // says what went wrong; it never falls back to the
                     // expression the model first gave.
-                    it.copy(working = false, error = outcome.error.message)
+                    else it.copy(working = false, error = outcome.error.message)
                 }
                 is com.calcsuite.core.CalcResult.Ok -> _state.update {
-                    val used = outcome.value.input
-                    it.copy(
-                        working = false,
-                        outcome = outcome.value,
-                        toolId = toolId,
-                        // The corrected arguments become the ones that are
-                        // shown and the ones that were worked out.
-                        confirmed = used,
-                        interpretation = it.interpretation?.copy(
-                            arguments = used?.arguments ?: arguments,
-                        ),
-                    )
+                    if (mine != generation) it
+                    else {
+                        val used = outcome.value.input
+                        it.copy(
+                            working = false,
+                            outcome = outcome.value,
+                            toolId = toolId,
+                            // The corrected arguments become the ones that are
+                            // shown and the ones that were worked out.
+                            confirmed = used,
+                            interpretation = it.interpretation?.copy(
+                                arguments = used?.arguments ?: arguments,
+                            ),
+                        )
+                    }
                 }
             }
         }
@@ -279,13 +342,12 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Stops the request when the screen is left. */
     fun cancel() {
-        request?.cancel()
-        request = null
+        abortOldWork()
         _state.update { it.copy(working = false) }
     }
 
     override fun onCleared() {
-        request?.cancel()
+        abortOldWork()
         super.onCleared()
     }
 }

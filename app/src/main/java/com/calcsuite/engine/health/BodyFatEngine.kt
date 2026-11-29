@@ -1,8 +1,9 @@
 package com.calcsuite.engine.health
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysHealth
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -37,7 +38,7 @@ data class BodyFatInput(
 data class BodyFatResult(
     /** Reported estimate in percent, rounded to 0.1 pp (clamped at the floor). */
     val percent: BigDecimal,
-    /** Unrounded formula output, before clamping. */
+    /** Unrounded finite, non-negative formula output before clamping. */
     val rawPercent: BigDecimal,
     /** True when the raw estimate fell below the reliable floor and was clamped. */
     val clamped: Boolean,
@@ -61,7 +62,9 @@ data class BodyFatResult(
  * logarithm and overstate the estimate by several percentage points.
  *
  * The estimate uses circumference measurements only: it carries a measurement
- * error of roughly ±3–4 percentage points and is not a diagnosis.
+ * error of roughly ±3–4 percentage points and is not a diagnosis. Non-finite,
+ * negative and greater-than-100% regression outputs are rejected before any
+ * fat/lean mass decomposition.
  */
 object BodyFatEngine {
 
@@ -71,6 +74,7 @@ object BodyFatEngine {
     val MIN_RELIABLE_PERCENT = BigDecimal("3.0")
 
     private const val CM_PER_INCH = 2.54
+    private val HUNDRED = BigDecimal("100")
 
     val LIMITATIONS: List<String> = listOf(
         "Circumference estimates carry a measurement error of roughly ±3–4 percentage points.",
@@ -82,42 +86,76 @@ object BodyFatEngine {
     /** Evaluates [input] with the US Navy method. All lengths are centimetres. */
     fun estimate(input: BodyFatInput): CalcResult<BodyFatResult> {
         if (input.heightCm.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Height must be greater than zero")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Height must be greater than zero",
+                EngineErrorKeysHealth.BODYFAT_HEIGHT_NOT_POSITIVE,
+            )
         }
         if (input.neckCm.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Neck circumference must be greater than zero")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Neck circumference must be greater than zero",
+                EngineErrorKeysHealth.BODYFAT_NECK_NOT_POSITIVE,
+            )
         }
 
         val raw: Double = when (input.variant) {
             FormulaVariant.MALE -> {
                 val abdomen = input.abdomenCm
-                    ?: return err(ErrorKind.InvalidInput, "The male formula needs an abdomen circumference")
+                    ?: return errLocalized(
+                        ErrorKind.InvalidInput,
+                        "The male formula needs an abdomen circumference",
+                        EngineErrorKeysHealth.BODYFAT_MALE_ABDOMEN_MISSING,
+                    )
                 if (abdomen.signum() <= 0) {
-                    return err(ErrorKind.InvalidInput, "Abdomen circumference must be greater than zero")
+                    return errLocalized(
+                        ErrorKind.InvalidInput,
+                        "Abdomen circumference must be greater than zero",
+                        EngineErrorKeysHealth.BODYFAT_ABDOMEN_NOT_POSITIVE,
+                    )
                 }
                 if (abdomen <= input.neckCm) {
-                    return err(
+                    return errLocalized(
                         ErrorKind.InvalidInput,
                         "Abdomen circumference must be greater than the neck circumference",
+                        EngineErrorKeysHealth.BODYFAT_ABDOMEN_NOT_GREATER_THAN_NECK,
                     )
                 }
                 malePercent(input.heightCm, input.neckCm, abdomen)
             }
             FormulaVariant.FEMALE -> {
                 val waist = input.waistCm
-                    ?: return err(ErrorKind.InvalidInput, "The female formula needs a waist circumference")
+                    ?: return errLocalized(
+                        ErrorKind.InvalidInput,
+                        "The female formula needs a waist circumference",
+                        EngineErrorKeysHealth.BODYFAT_FEMALE_WAIST_MISSING,
+                    )
                 val hip = input.hipCm
-                    ?: return err(ErrorKind.InvalidInput, "The female formula needs a hip circumference")
+                    ?: return errLocalized(
+                        ErrorKind.InvalidInput,
+                        "The female formula needs a hip circumference",
+                        EngineErrorKeysHealth.BODYFAT_FEMALE_HIP_MISSING,
+                    )
                 if (waist.signum() <= 0) {
-                    return err(ErrorKind.InvalidInput, "Waist circumference must be greater than zero")
+                    return errLocalized(
+                        ErrorKind.InvalidInput,
+                        "Waist circumference must be greater than zero",
+                        EngineErrorKeysHealth.BODYFAT_WAIST_NOT_POSITIVE,
+                    )
                 }
                 if (hip.signum() <= 0) {
-                    return err(ErrorKind.InvalidInput, "Hip circumference must be greater than zero")
+                    return errLocalized(
+                        ErrorKind.InvalidInput,
+                        "Hip circumference must be greater than zero",
+                        EngineErrorKeysHealth.BODYFAT_HIP_NOT_POSITIVE,
+                    )
                 }
                 if (waist.add(hip) <= input.neckCm) {
-                    return err(
+                    return errLocalized(
                         ErrorKind.InvalidInput,
                         "Waist plus hip circumference must exceed the neck circumference",
+                        EngineErrorKeysHealth.BODYFAT_WAIST_PLUS_HIP_NOT_GREATER_THAN_NECK,
                     )
                 }
                 femalePercent(input.heightCm, input.neckCm, waist, hip)
@@ -128,9 +166,20 @@ object BodyFatEngine {
         // overflow to +/-Infinity or produce NaN, which BigDecimal.valueOf
         // rejects with an exception. Report it as a domain error instead.
         if (!raw.isFinite()) {
-            return err(ErrorKind.Domain, "Measurements are outside the supported range")
+            return errLocalized(
+                ErrorKind.Domain,
+                "Measurements are outside the supported range",
+                EngineErrorKeysHealth.BODYFAT_MEASUREMENTS_OUT_OF_RANGE,
+            )
         }
         val rawValue = BigDecimal.valueOf(raw)
+        if (rawValue.signum() < 0 || rawValue > HUNDRED) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Measurements are outside the supported range",
+                EngineErrorKeysHealth.BODYFAT_MEASUREMENTS_OUT_OF_RANGE,
+            )
+        }
         val clamped = rawValue < MIN_RELIABLE_PERCENT
         val percent = (if (clamped) MIN_RELIABLE_PERCENT else rawValue).setScale(1, RoundingMode.HALF_UP)
 
@@ -138,7 +187,11 @@ object BodyFatEngine {
         var leanMass: BigDecimal? = null
         input.bodyMassKg?.let { mass ->
             if (mass.signum() <= 0) {
-                return err(ErrorKind.InvalidInput, "Body mass must be greater than zero")
+                return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "Body mass must be greater than zero",
+                    EngineErrorKeysHealth.BODYFAT_BODY_MASS_NOT_POSITIVE,
+                )
             }
             fatMass = mass.multiply(percent).divide(BigDecimal("100"), java.math.MathContext.DECIMAL64)
                 .setScale(2, RoundingMode.HALF_UP)

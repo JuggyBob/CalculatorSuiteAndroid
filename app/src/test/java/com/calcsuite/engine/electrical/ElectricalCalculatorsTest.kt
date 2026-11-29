@@ -1,6 +1,7 @@
 package com.calcsuite.engine.electrical
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.ErrorKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -223,6 +224,38 @@ class ElectricalCalculatorsTest {
             ElectricalCalculators.network(ResistorNetwork.Resistor("R1", dec("1e400")), null),
         )
         assertTrue("the reason is given: $overflowing", overflowing.contains("greater than zero"))
+    }
+
+    @Test fun valuesOutsideDoubleRangeAreRefusedByEveryCalculator() {
+        val huge = dec("1e309")
+        val results = listOf(
+            ElectricalCalculators.series(listOf("R1" to huge), BigDecimal.ONE),
+            ElectricalCalculators.parallel(listOf("R1" to huge), BigDecimal.ONE),
+            ElectricalCalculators.mixed("R1", huge, listOf("R2" to BigDecimal.ONE), BigDecimal.ONE),
+            ElectricalCalculators.voltageDivider(huge, BigDecimal.ONE, BigDecimal.ONE),
+            ElectricalCalculators.currentDivider(huge, BigDecimal.ONE, BigDecimal.ONE),
+            ElectricalCalculators.network(ResistorNetwork.Resistor("R1", BigDecimal.ONE), huge),
+        )
+        results.forEach { result ->
+            assertTrue("expected a finite-input error, was $result", result is CalcResult.Err)
+            assertEquals(ErrorKind.InvalidInput, (result as CalcResult.Err).error.kind)
+        }
+    }
+
+    @Test fun overflowingIntermediateResultsAreNotReturnedAsSuccess() {
+        val series = ElectricalCalculators.series(
+            listOf("R1" to dec("1e308"), "R2" to dec("1e308")),
+            BigDecimal.ONE,
+        )
+        assertTrue(series is CalcResult.Err)
+        assertEquals(ErrorKind.Overflow, (series as CalcResult.Err).error.kind)
+
+        val network = ElectricalCalculators.network(
+            ResistorNetwork.Resistor("R1", BigDecimal.ONE),
+            dec("1e308"),
+        )
+        assertTrue(network is CalcResult.Err)
+        assertEquals(ErrorKind.Overflow, (network as CalcResult.Err).error.kind)
     }
 
     @Test fun everyCalculatorNamesItsVariables() {

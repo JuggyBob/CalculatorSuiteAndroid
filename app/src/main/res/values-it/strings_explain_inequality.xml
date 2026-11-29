@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) - testi delle spiegazioni passo passo delle disuguaglianze.
+    Notazione, simboli, intervalli, radici, nomi delle variabili e valori
+    numerici arrivano come argomenti posizionali (%1$s, %2$d, ...) e vanno
+    mantenuti tali. Le chiavi non traducibili non vengono ripetute qui.
+-->
+<resources>
+    <!-- Passi a una variabile: apertura e chiusura -->
+    <string name="explain_inequality_step_absolute_opening">L\'espressione contiene un valore assoluto, quindi viene suddivisa nei casi generati dal valore assoluto: la risposta è dove i casi si sovrappongono.</string>
+    <string name="explain_inequality_step_empty_solution">Nessun valore soddisfa tutte le condizioni, quindi l\'insieme soluzione è vuoto.</string>
+    <string name="explain_inequality_step_solution_set">L\'insieme soluzione è %1$s.</string>
+    <string name="explain_inequality_step_union">Prendi l\'unione con l\'insieme precedente: un valore è valido se soddisfa una delle due parti.</string>
+    <string name="explain_inequality_step_intersect">Interseca con l\'insieme precedente: un valore è valido solo se soddisfa tutte le parti.</string>
+
+    <!-- Passi a una variabile: le sette forme di disuguaglianza fanno parte della frase di apertura -->
+    <string name="explain_inequality_step_kind_rational">Questa è una disuguaglianza razionale in %1$s.</string>
+    <string name="explain_inequality_step_kind_constant">Questa è una disuguaglianza costante in %1$s.</string>
+    <string name="explain_inequality_step_kind_linear">Questa è una disuguaglianza lineare in %1$s.</string>
+    <string name="explain_inequality_step_kind_quadratic">Questa è una disuguaglianza di secondo grado in %1$s.</string>
+    <string name="explain_inequality_step_kind_cubic">Questa è una disuguaglianza di terzo grado in %1$s.</string>
+    <string name="explain_inequality_step_kind_quartic">Questa è una disuguaglianza di quarto grado in %1$s.</string>
+    <string name="explain_inequality_step_kind_polynomial">Questa è una disuguaglianza polinomiale di grado %1$d in %2$s.</string>
+
+    <!-- Passi a una variabile: portare tutto da una parte e discriminante -->
+    <string name="explain_inequality_step_move_to_one_side">Porta tutto a uno stesso lato: %1$s.</string>
+    <string name="explain_inequality_step_already_f_zero">La disuguaglianza è già nella forma %1$s.</string>
+    <string name="explain_inequality_step_quadratic_coefficients">f(%1$s) è il polinomio di secondo grado %2$s, quindi a = %3$s, b = %4$s e c = %5$s.</string>
+    <string name="explain_inequality_step_discriminant">Il suo discriminante è %1$s.</string>
+    <string name="explain_inequality_step_delta_zero">Δ = 0, quindi il polinomio di secondo grado tocca l\'asse in un solo punto: ha una radice ripetuta, %1$s.</string>
+    <string name="explain_inequality_step_repeated_root_sign">Il segno non cambia in una radice ripetuta: il polinomio di secondo grado conserva il segno del suo coefficiente direttivo da entrambi i lati.</string>
+    <string name="explain_inequality_step_delta_positive">Δ &gt; 0, quindi il polinomio di secondo grado attraversa l\'asse due volte: ha due radici reali distinte, x = (−b ± √Δ) ÷ 2a.</string>
+    <string name="explain_inequality_step_sign_pattern_positive">Il segno cambia in corrispondenza di ciascuna radice e, poiché il coefficiente direttivo è %1$s, il polinomio è positivo all\'esterno delle due radici e negativo tra di esse.</string>
+    <string name="explain_inequality_step_sign_pattern_negative">Il segno cambia in corrispondenza di ciascuna radice e, poiché il coefficiente direttivo è %1$s, il polinomio è negativo all\'esterno delle due radici e positivo tra di esse.</string>
+    <string name="explain_inequality_step_delta_negative">Δ &lt; 0, quindi il polinomio di secondo grado non attraversa mai l\'asse: non ha radici reali.</string>
+    <string name="explain_inequality_step_everywhere_positive">Il segno è sempre quello del coefficiente direttivo, quindi il polinomio è positivo per ogni valore di %1$s.</string>
+    <string name="explain_inequality_step_everywhere_negative">Il segno è sempre quello del coefficiente direttivo, quindi il polinomio è negativo per ogni valore di %1$s.</string>
+    <string name="explain_inequality_step_no_zeros_no_poles">f(%1$s) non ha né zeri né poli, quindi il suo segno è lo stesso ovunque.</string>
+    <string name="explain_inequality_step_test_zero_satisfies">Provando %1$s = 0 si ottiene f = %2$s, che soddisfa la disuguaglianza.</string>
+    <string name="explain_inequality_step_test_zero_not_satisfies">Provando %1$s = 0 si ottiene f = %2$s, che non soddisfa la disuguaglianza.</string>
+    <string name="explain_inequality_step_every_value_solution">Quindi ogni valore di %1$s è una soluzione.</string>
+    <string name="explain_inequality_step_no_value_solution">Quindi nessun valore di %1$s è una soluzione.</string>
+
+    <!-- Passi a una variabile: zeri, poli e tabella dei segni -->
+    <string name="explain_inequality_step_find_zeros">Trova dove %1$s.</string>
+    <string name="explain_inequality_step_no_real_zeros">Non ci sono zeri reali, quindi f non passa mai per zero.</string>
+    <string name="explain_inequality_step_zeros_are">Gli zeri sono %1$s.</string>
+    <string name="explain_inequality_step_zeros_are_numeric">Gli zeri sono %1$s (%2$d di essi trovati numericamente).</string>
+    <string name="explain_inequality_step_denominator_vanishes">Il denominatore si annulla in %1$s, quindi quei punti non appartengono al dominio e vengono sempre esclusi.</string>
+    <string name="explain_inequality_step_sign_each_interval">Il segno di %1$s in ciascun intervallo determina la risposta.</string>
+    <string name="explain_inequality_step_interval_satisfies_positive">In %1$s, f = %2$s → positivo — soddisfa la disuguaglianza.</string>
+    <string name="explain_inequality_step_interval_satisfies_negative">In %1$s, f = %2$s → negativo — soddisfa la disuguaglianza.</string>
+    <string name="explain_inequality_step_interval_satisfies_zero">In %1$s, f = %2$s → zero — soddisfa la disuguaglianza.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_positive">In %1$s, f = %2$s → positivo — non soddisfa la disuguaglianza.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_negative">In %1$s, f = %2$s → negativo — non soddisfa la disuguaglianza.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_zero">In %1$s, f = %2$s → zero — non soddisfa la disuguaglianza.</string>
+    <string name="explain_inequality_step_at_root_undefined">Per %1$s = %2$s l\'espressione non è definita, quindi il punto è escluso.</string>
+    <string name="explain_inequality_step_at_root_included">Per %1$s = %2$s, f = 0, quindi il punto è incluso.</string>
+    <string name="explain_inequality_step_at_root_excluded_strict">Per %1$s = %2$s, f = 0, quindi il punto è escluso dalla disuguaglianza stretta.</string>
+
+    <!-- Passi a una variabile: la scansione numerica come ripiego -->
+    <string name="explain_inequality_step_non_polynomial_intro">Questa disuguaglianza usa una funzione che non può essere ricondotta a un polinomio, quindi viene risolta con una scansione della retta dei numeri.</string>
+    <string name="explain_inequality_step_scan_found_no_zeros">La ricerca dei punti in cui f cambia segno non ha trovato zeri.</string>
+    <string name="explain_inequality_step_scan_found_zeros">La ricerca dei punti in cui f cambia segno ha trovato %1$d zeri.</string>
+    <string name="explain_inequality_step_scan_found_no_zeros_with_poles">La ricerca dei punti in cui f cambia segno non ha trovato zeri e %1$d punti in cui f non è definita.</string>
+    <string name="explain_inequality_step_scan_found_zeros_with_poles">La ricerca dei punti in cui f cambia segno ha trovato %1$d zeri e %2$d punti in cui f non è definita.</string>
+    <string name="explain_inequality_step_scan_approximate">Una scansione può mancare zeri che cadono tra due punti di campionamento, quindi i punti critici qui sotto sono approssimati.</string>
+    <string name="explain_inequality_step_scan_results_approximate">Questi risultati provengono da una scansione numerica, quindi i punti critici sono approssimati.</string>
+
+    <!-- Note sul dominio e sulla tabella dei segni -->
+    <string name="explain_inequality_domain_excludes">Il dominio esclude %1$s, dove il denominatore è zero.</string>
+    <string name="explain_inequality_domain_scan_approximate">Il dominio è stato trovato per scansione, quindi è approssimato.</string>
+    <string name="explain_inequality_chart_note_denominator_zero">qui il denominatore è zero, quindi il punto è escluso</string>
+    <string name="explain_inequality_chart_note_undefined">qui l\'espressione non è definita, quindi il punto è escluso</string>
+
+    <!-- Principi del perché funziona -->
+    <string name="explain_inequality_principle_rational">Un\'espressione razionale cambia segno solo dove il numeratore è zero o il denominatore è zero. Questi punti dividono la retta dei numeri in intervalli e, in ciascun intervallo, il segno è costante. Provando un punto per intervallo si determina quindi l\'intera disuguaglianza.</string>
+    <string name="explain_inequality_principle_linear">Un\'espressione lineare cambia segno una sola volta, nel suo unico zero. Questo zero divide la retta dei numeri in due intervalli con segni opposti, quindi basta provare un punto da ciascun lato.</string>
+    <string name="explain_inequality_principle_polynomial">Un polinomio cambia segno solo nei suoi zeri reali. Questi zeri dividono la retta dei numeri in intervalli e, poiché il segno è continuo, non può cambiare dentro un intervallo: provando un punto per intervallo si determina l\'intera disuguaglianza. Uno zero è incluso solo quando il confronto ammette l\'uguaglianza.</string>
+    <string name="explain_inequality_principle_constant">L\'espressione non dipende dalla variabile, quindi o ogni valore soddisfa la disuguaglianza o nessuno la soddisfa.</string>
+    <string name="explain_inequality_principle_non_polynomial">L\'espressione non è un polinomio, quindi viene risolta cercando sulla retta dei numeri i punti in cui è zero o non è definita e provando il segno tra di essi. Il risultato è approssimato.</string>
+    <string name="explain_inequality_principle_plane">Ogni disuguaglianza lineare occupa uno dei lati di una retta, e la soluzione del sistema è dove tutti questi lati si sovrappongono. Provando un punto da ciascun lato di una retta capisci quale lato ombreggiare; la regione sovrapposta è l\'insieme dei punti che soddisfano tutte le disuguaglianze contemporaneamente.</string>
+
+    <!-- Passi a due variabili / nel piano -->
+    <string name="explain_inequality_plane_step_system_one">Questo è un sistema di 1 disuguaglianza lineare in %1$s e %2$s.</string>
+    <string name="explain_inequality_plane_step_system_many">Questo è un sistema di %1$d disuguaglianze lineari in %2$s e %3$s.</string>
+    <string name="explain_inequality_plane_step_rewrite">Riscrivi «%1$s» come %2$s.</string>
+    <string name="explain_inequality_plane_step_boundary">Il suo confine è la retta %1$s.</string>
+    <string name="explain_inequality_plane_step_test_point_on_side">Prova il punto (0, 0): il primo membro è %1$s, che è dalla parte richiesta, quindi si ombreggia quella parte.</string>
+    <string name="explain_inequality_plane_step_test_point_off_side">Prova il punto (0, 0): il primo membro è %1$s, che non è dalla parte richiesta.</string>
+    <string name="explain_inequality_plane_step_shade">Ombreggia la parte richiesta di ogni confine e conserva la regione in cui tutti si sovrappongono.</string>
+    <string name="explain_inequality_plane_step_no_overlap">Le parti ombreggiate non si sovrappongono in nessun punto, quindi il sistema non ha soluzioni.</string>
+    <string name="explain_inequality_plane_step_vertices">La regione ammissibile ha i vertici %1$s.</string>
+
+    <!-- Parole per il segno nella tabella -->
+    <string name="explain_inequality_sign_positive">positivo</string>
+    <string name="explain_inequality_sign_negative">negativo</string>
+    <string name="explain_inequality_sign_zero">zero</string>
+
+    <!-- Etichette e suggerimenti delle modalità -->
+    <string name="explain_inequality_mode_single_label">Singola</string>
+    <string name="explain_inequality_mode_single_hint">Una disuguaglianza in una variabile, per esempio 2x + 3 &lt; 11</string>
+    <string name="explain_inequality_mode_compound_label">Composta</string>
+    <string name="explain_inequality_mode_compound_hint">Una catena, per esempio -2 &lt; 3x + 1 &lt;= 10</string>
+    <string name="explain_inequality_mode_system_label">Sistema</string>
+    <string name="explain_inequality_mode_system_hint">Più disuguaglianze, una in ogni campo, che devono valere tutte</string>
+    <string name="explain_inequality_mode_two_vars_label">Due variabili</string>
+    <string name="explain_inequality_mode_two_vars_hint">Disuguaglianze lineari in x e y, per esempio y &gt; 2x - 1</string>
+</resources>

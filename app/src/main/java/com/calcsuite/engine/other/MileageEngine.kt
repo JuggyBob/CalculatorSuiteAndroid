@@ -2,7 +2,7 @@ package com.calcsuite.engine.other
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.MathContext
@@ -65,10 +65,26 @@ object MileageEngine {
         fuelUnit: FuelUnit,
         pricePerFuelUnit: BigDecimal? = null,
     ): CalcResult<MileageResult> {
-        if (distance.signum() <= 0) return err(ErrorKind.InvalidInput, "Trip distance must be greater than zero")
-        if (fuel.signum() <= 0) return err(ErrorKind.InvalidInput, "Fuel used must be greater than zero")
+        if (distance.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Trip distance must be greater than zero",
+                EngineErrorKeysOther.MILEAGE_TRIP_DISTANCE_NOT_POSITIVE,
+            )
+        }
+        if (fuel.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Fuel used must be greater than zero",
+                EngineErrorKeysOther.MILEAGE_FUEL_USED_NOT_POSITIVE,
+            )
+        }
         if (pricePerFuelUnit != null && pricePerFuelUnit.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Price must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Price must not be negative",
+                EngineErrorKeysOther.MILEAGE_PRICE_NEGATIVE,
+            )
         }
 
         val distanceKm = distance.multiply(distanceUnit.kmPerUnit, CTX)
@@ -139,14 +155,26 @@ object MileageEngine {
         pricePerFuelUnit: BigDecimal? = null,
     ): CalcResult<MileageResult> {
         if (startOdometer.signum() < 0 || endOdometer.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Odometer readings must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Odometer readings must not be negative",
+                EngineErrorKeysOther.MILEAGE_ODOMETER_NEGATIVE,
+            )
         }
         if (endOdometer < startOdometer) {
-            return err(ErrorKind.InvalidInput, "End odometer must not be less than the start odometer")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "End odometer must not be less than the start odometer",
+                EngineErrorKeysOther.MILEAGE_END_ODOMETER_LESS_THAN_START,
+            )
         }
         val distance = endOdometer.subtract(startOdometer, CTX)
         if (distance.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Trip distance must be greater than zero")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Trip distance must be greater than zero",
+                EngineErrorKeysOther.MILEAGE_TRIP_DISTANCE_NOT_POSITIVE,
+            )
         }
         return compute(distance, distanceUnit, fuel, fuelUnit, pricePerFuelUnit)
     }

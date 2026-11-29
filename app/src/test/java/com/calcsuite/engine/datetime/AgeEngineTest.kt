@@ -63,6 +63,27 @@ class AgeEngineTest {
     }
 
     @Test
+    fun leapDayAgeReachesTwentyFiveOnMarchFirst() {
+        val result = value(AgeEngine.compute(LocalDate.of(2000, 2, 29), LocalDate.of(2025, 3, 1)))
+        assertEquals(25, result.years)
+        assertEquals(0, result.months)
+        assertEquals(0, result.days)
+        assertEquals(300L, result.totalMonths)
+        assertEquals(LocalDate.of(2025, 3, 1), result.nextBirthday)
+        assertEquals(0L, result.daysToNextBirthday)
+    }
+
+    @Test
+    fun leapDayAgeHasNotCompletedTwentyFiveOnFebruaryTwentyEighth() {
+        val result = value(AgeEngine.compute(LocalDate.of(2000, 2, 29), LocalDate.of(2025, 2, 28)))
+        assertEquals(24, result.years)
+        assertEquals(11, result.months)
+        assertEquals(30, result.days)
+        assertEquals(299L, result.totalMonths)
+        assertEquals(1L, result.daysToNextBirthday)
+    }
+
+    @Test
     fun birthdayInYearHandlesLeapDay() {
         val birth = LocalDate.of(2000, 2, 29)
         assertEquals(LocalDate.of(2023, 3, 1), AgeEngine.birthdayInYear(birth, 2023))

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Geometry engine error messages (English / en-GB canonical values).
+    Geometry agents append strings here only; never change an existing value,
+    it is the byte-exact fallback for JVM assertions. Add the matching entry to
+    EngineErrorResGeometry.IDS in the same change.
+    Key naming: error_geometry_<tool>_<code>.
+-->
+<resources>
+    <string name="error_geometry_shape_included_angle_range">Included angle must be greater than 0° and less than 180°</string>
+    <string name="error_geometry_shape_triangle_inequality">Sides %1$s, %2$s and %3$s do not form a triangle: %4$s + %5$s = %6$s is not greater than %7$s</string>
+    <string name="error_geometry_triangle_included_angle_too_close">The included angle is too close to 180° for these sides</string>
+    <string name="error_geometry_parallelogram_slanted_shorter_than_height">The slanted side (%1$s) cannot be shorter than the height (%2$s)</string>
+    <string name="error_geometry_rhombus_angle_theta_range">Angle θ must be greater than 0° and less than 180°</string>
+    <string name="error_geometry_trapezoid_leg_one_shorter_than_height">Leg 1 (%1$s) cannot be shorter than the height (%2$s)</string>
+    <string name="error_geometry_trapezoid_leg_two_shorter_than_height">Leg 2 (%1$s) cannot be shorter than the height (%2$s)</string>
+    <string name="error_geometry_polygon_undefined_cotangent">The polygon angle produces an undefined cotangent</string>
+    <string name="error_geometry_polygon_degenerate">The polygon geometry is degenerate</string>
+    <string name="error_geometry_polygon_min_sides">A regular polygon needs at least 3 sides</string>
+    <string name="error_geometry_shape_must_be_positive">%1$s must be greater than zero</string>
+    <string name="error_geometry_body_triangle_inequality">Base sides %1$s, %2$s and %3$s do not form a triangle: %4$s + %5$s = %6$s is not greater than %7$s</string>
+    <string name="error_geometry_body_must_be_positive">%1$s must be greater than zero</string>
+</resources>

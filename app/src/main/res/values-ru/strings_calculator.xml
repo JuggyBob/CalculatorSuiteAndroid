@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Calculator panel: controls and copy label -->
+    <string name="calc_history_cd">История</string>
+    <string name="calc_copy_cd">Копировать</string>
+    <string name="calc_copy_label">Вычисление</string>
+    <string name="calc_backspace_cd">Удалить</string>
+
+    <!-- Scientific screen -->
+    <string name="sci_title">Научный калькулятор</string>
+    <string name="sci_subtitle">Функции, константы, память и история</string>
+    <string name="sci_expand_cd">Развернуть калькулятор</string>
+    <string name="sci_collapse_cd">Свернуть калькулятор</string>
+    <string name="sci_keypad_title">Функции на клавиатуре</string>
+    <string name="sci_second_key_note">Клавиша 2nd переключает тот же ряд на вторую функцию (sin ↔ sin⁻¹, x² ↔ x³, ln ↔ eˣ, log ↔ 10ˣ, √ ↔ ∛).</string>
+    <string name="sci_typed_title">Функции, которые можно ввести с клавиатуры</string>
+    <string name="sci_typed_hint">У них нет отдельной клавиши — введите название в поле выражения.</string>
+    <string name="sci_alias_note">Псевдонимы, которые можно ввести: square = sqr(x), nroot = root(x, n), factorial = fact(n), arcsin/arccos/arctan = asin/acos/atan; p означает π.</string>
+    <string name="sci_operators_title">Операторы и синтаксис</string>
+    <string name="sci_constants_note">Константы: π (p), e, τ, φ — например, 2π или 1e3.</string>
+    <string name="sci_power_note">Оператор ^ ассоциативен справа и имеет приоритет выше унарного минуса: −2^2 = −4.</string>
+    <string name="sci_precision_note">Арифметика с десятичными числами точная; тригонометрия и логарифмы используют число с плавающей точкой высокой точности (≈ обозначает неточные результаты).</string>
+    <string name="sci_exact_note">Факториалы, сочетания и целые степени вычисляются точно с помощью больших целых чисел (факториал до 10000!).</string>
+
+    <!-- Ошибки разбора выражения калькулятора. -->
+    <string name="error_calc_parse_malformed_number">Неверное число «%1$s»</string>
+    <string name="error_calc_parse_exponent_too_large">Показатель степени слишком велик (предел ±%1$d)</string>
+    <string name="error_calc_parse_unexpected_character">Неожиданный символ «%1$s»</string>
+    <string name="error_calc_parse_nesting_too_deep">Выражение слишком глубоко вложено</string>
+    <string name="error_calc_parse_expected">Ожидалось «%1$s»</string>
+    <string name="error_calc_parse_empty">Пустое выражение</string>
+    <string name="error_calc_parse_unexpected">Неожиданное «%1$s»</string>
+    <string name="error_calc_parse_unknown_function">Неизвестная функция «%1$s»</string>
+    <string name="error_calc_parse_wrong_arity">«%1$s» ожидает %2$s</string>
+    <string name="error_calc_parse_requires_parentheses">«%1$s» требует скобок: %2$s</string>
+    <string name="error_calc_parse_missing_argument">Пропущен аргумент для «%1$s»</string>
+    <string name="error_calc_parse_unknown_name">Неизвестное имя «%1$s»</string>
+
+    <!-- Ошибки вычисления. -->
+    <string name="error_calc_eval_remainder_zero">Нельзя взять остаток при нулевом делителе</string>
+    <string name="error_calc_eval_division_by_zero">Деление на ноль</string>
+    <string name="error_calc_eval_exponent_too_large">Показатель степени слишком велик</string>
+    <string name="error_calc_eval_zero_to_zero">0^0 не определено</string>
+    <string name="error_calc_eval_zero_negative_power">0 в отрицательной степени не определено</string>
+    <string name="error_calc_eval_negative_noninteger_power">Отрицательное число нельзя возвести в нецелую степень (нет действительного результата)</string>
+    <string name="error_calc_eval_power_not_representable">Результат возведения в степень не представим</string>
+    <string name="error_calc_eval_factorial_integer">Факториал требует целого числа</string>
+    <string name="error_calc_eval_factorial_nonnegative">Факториал требует неотрицательного целого числа</string>
+    <string name="error_calc_eval_factorial_too_large">Факториалы больше 10000! не поддерживаются</string>
+    <string name="error_calc_eval_tan_undefined">tan не определено при 90° + k·180°</string>
+    <string name="error_calc_eval_csc_undefined">csc не определено, когда sin равен нулю</string>
+    <string name="error_calc_eval_sec_undefined">sec не определено, когда cos равен нулю</string>
+    <string name="error_calc_eval_cot_undefined">cot не определено, когда tan равен нулю</string>
+    <string name="error_calc_eval_asin_range">asin требует значение от −1 до 1</string>
+    <string name="error_calc_eval_acos_range">acos требует значение от −1 до 1</string>
+    <string name="error_calc_eval_atanh_range">atanh требует значение от −1 до 1</string>
+    <string name="error_calc_eval_acosh_range">acosh требует значение ≥ 1</string>
+    <string name="error_calc_eval_ln_positive">ln требует положительное значение</string>
+    <string name="error_calc_eval_log_positive">log требует положительное значение</string>
+    <string name="error_calc_eval_log_base">Основание log должно быть положительным и не равным 1</string>
+    <string name="error_calc_eval_log2_positive">log2 требует положительное значение</string>
+    <string name="error_calc_eval_sqrt_nonnegative">sqrt требует неотрицательное значение</string>
+    <string name="error_calc_eval_root_degree_zero">Степень корня не должна быть нулём</string>
+    <string name="error_calc_eval_even_root_nonnegative">Корень чётной степени требует неотрицательное значение</string>
+    <string name="error_calc_eval_round_digits_integer">round требует целое число знаков</string>
+    <string name="error_calc_eval_round_digits_range">Число знаков round должно быть от −1000 до 1000</string>
+    <string name="error_calc_eval_unknown_function">Неизвестная функция «%1$s»</string>
+    <string name="error_calc_eval_round_too_large">Значение слишком велико для округления</string>
+    <string name="error_calc_eval_requires_integer">%1$s требует целочисленные аргументы</string>
+    <string name="error_calc_eval_integer_too_large">Целочисленный аргумент слишком велик</string>
+    <string name="error_calc_eval_ncr_nonnegative">n и r должны быть неотрицательными целыми числами</string>
+    <string name="error_calc_eval_r_exceeds_n">r не должно превышать n</string>
+    <string name="error_calc_eval_n_too_large">n слишком велико (предел 1,000,000)</string>
+    <string name="error_calc_eval_terms_limit">Слишком много членов для точного вычисления (предел 10000)</string>
+    <string name="error_calc_eval_result_too_large">Результат слишком велик для вычисления</string>
+    <string name="error_calc_eval_root_not_representable">Результат извлечения корня не представим</string>
+    <string name="error_calc_eval_function_not_representable">Результат «%1$s» не представим</string>
+    <string name="error_calc_eval_not_a_number">Результат не является числом</string>
+    <string name="error_calc_eval_angle_not_representable">Значение угла не представимо</string>
+
+    <string name="error_calc_engine_invalid_expression">Недопустимое выражение</string>
+    <string name="error_calc_engine_too_deep">Выражение слишком глубоко вложено</string>
+    <string name="error_calc_engine_cannot_evaluate">Не удалось вычислить выражение</string>
+
+    <!-- Справка: описания функций, вводимых с клавиатуры. -->
+    <string name="sci_fn_desc_sin">Синус</string>
+    <string name="sci_fn_desc_cos">Косинус</string>
+    <string name="sci_fn_desc_tan">Тангенс</string>
+    <string name="sci_fn_desc_csc">Косеканс (1/sin)</string>
+    <string name="sci_fn_desc_sec">Секанс (1/cos)</string>
+    <string name="sci_fn_desc_cot">Котангенс (1/tan)</string>
+    <string name="sci_fn_desc_asin">Арксинус (результат в текущих единицах угла)</string>
+    <string name="sci_fn_desc_acos">Арккосинус</string>
+    <string name="sci_fn_desc_atan">Арктангенс</string>
+    <string name="sci_fn_desc_atan2">Угол точки (x, y)</string>
+    <string name="sci_fn_desc_sinh">Гиперболический синус</string>
+    <string name="sci_fn_desc_cosh">Гиперболический косинус</string>
+    <string name="sci_fn_desc_tanh">Гиперболический тангенс</string>
+    <string name="sci_fn_desc_asinh">Обратный гиперболический синус</string>
+    <string name="sci_fn_desc_acosh">Обратный гиперболический косинус</string>
+    <string name="sci_fn_desc_atanh">Обратный гиперболический тангенс</string>
+    <string name="sci_fn_desc_ln">Натуральный логарифм</string>
+    <string name="sci_fn_desc_log">Десятичный логарифм или log(x, base)</string>
+    <string name="sci_fn_desc_log2">Логарифм по основанию 2</string>
+    <string name="sci_fn_desc_exp">e в степени x</string>
+    <string name="sci_fn_desc_sqrt">Квадратный корень</string>
+    <string name="sci_fn_desc_cbrt">Кубический корень</string>
+    <string name="sci_fn_desc_root">Корень степени n из x</string>
+    <string name="sci_fn_desc_abs">Абсолютная величина</string>
+    <string name="sci_fn_desc_sign">−1, 0 или 1</string>
+    <string name="sci_fn_desc_floor">Округление вниз</string>
+    <string name="sci_fn_desc_ceil">Округление вверх</string>
+    <string name="sci_fn_desc_round">Округление: половина округляется от нуля</string>
+    <string name="sci_fn_desc_fact">Факториал неотрицательного целого числа</string>
+    <string name="sci_fn_desc_ncr">Сочетания (точное целое число)</string>
+    <string name="sci_fn_desc_npr">Перестановки (точное целое число)</string>
+    <string name="sci_fn_desc_gcd">Наибольший общий делитель</string>
+    <string name="sci_fn_desc_lcm">Наименьшее общее кратное</string>
+    <string name="sci_fn_desc_min">Наименьшее значение</string>
+    <string name="sci_fn_desc_max">Наибольшее значение</string>
+    <string name="sci_fn_desc_hypot">√(x² + y²)</string>
+    <string name="sci_fn_desc_deg">Перевод радиан в градусы</string>
+    <string name="sci_fn_desc_rad">Перевод градусов в радианы</string>
+
+    <!-- Справка: значения операторов и одна строка с текстом использования. -->
+    <string name="sci_op_meaning_arithmetic">Арифметика</string>
+    <string name="sci_op_meaning_power">Степень, ассоциативна справа: 2^3^2 = 2^9</string>
+    <string name="sci_op_meaning_mod">Остаток целочисленного деления (клавиша mod)</string>
+    <string name="sci_op_meaning_sign">Переключить знак числа под курсором</string>
+    <string name="sci_op_meaning_factorial">Постфиксный факториал, точен для целых чисел до 10000!</string>
+    <string name="sci_op_meaning_percent" formatted="false">Процент от левого члена: 200 + 10% = 220</string>
+    <string name="sci_op_meaning_implicit">Неявное умножение</string>
+    <string name="sci_op_usage_sign">(±)5 или 5(±)</string>
+    <!-- Новые клавиши калькулятора -->
+    <string name="calc_fx_cd">Переключить научные функции</string>
+    <string name="calc_ans_cd">Последний ответ</string>
+    <string name="sci_root_cd">Корень степени n</string>
+    <string name="sci_root_dialog_title">Индекс корня</string>
+    <string name="sci_root_index_label">Индекс (n)</string>
+    <string name="sci_root_insert">Вставить</string>
+    <string name="sci_root_cancel">Отмена</string>
+    <string name="sci_root_hint">Нажатие вставляет root(. Долгое нажатие вставляет root(, n) с курсором после скобки — например, root(27, 3) = 3.</string>
+    <string name="sci_fn_desc_log10">Логарифм по основанию 10</string>
+    <string name="sci_fn_desc_sqr">Квадрат x (x²)</string>
+    <string name="sci_fn_desc_cube">Куб x (x³)</string>
+    <string name="sci_fn_desc_pow">x в степени y (те же правила, что и для ^)</string>
+    <!-- Подпись результата вычисления -->
+    <string name="calc_answer_cd">Результат вычисления</string>
+</resources>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    换算引擎错误消息的简体中文（zh）版本。位置参数（%1$s、%2$s 等）与英文源文件
+    逐一对应；数值、单位（如 L/100 km、mm、°C、K）和罗马数字保持原样。
+-->
+<resources>
+    <!-- 通用单位查找。 -->
+    <string name="error_convert_unit_unknown_source">未知的原始单位</string>
+    <string name="error_convert_unit_unknown_target">未知的目标单位</string>
+
+    <!-- 烹饪。 -->
+    <string name="error_convert_cooking_cross_dimension">体积与质量之间的换算需要食材密度</string>
+    <string name="error_convert_cooking_density_not_positive">密度必须大于零</string>
+
+    <!-- 燃油消耗。 -->
+    <string name="error_convert_fuel_zero_l_per_100km">零油耗无法换算；0 L/100 km 意味着永远不需要燃油</string>
+    <string name="error_convert_fuel_zero_infinite_distance">零油耗无法换算；这意味着每单位燃油可行驶无限远</string>
+    <string name="error_convert_fuel_consumption_not_positive">油耗必须大于零</string>
+    <string name="error_convert_fuel_unknown_consumption_unit">未知的油耗单位</string>
+    <string name="error_convert_fuel_distance_not_positive">距离必须大于零</string>
+    <string name="error_convert_fuel_price_negative">价格不得为负数</string>
+
+    <!-- 进制 / 二进制补码。 -->
+    <string name="error_convert_base_out_of_range">进制必须在 %1$s 到 %2$s 之间</string>
+    <string name="error_convert_base_input_too_long">输入过长（最多 %1$s 个字符）</string>
+    <string name="error_convert_base_empty">请输入 %1$s 进制的数值</string>
+    <string name="error_convert_base_invalid_digit">字符“%1$s”不是 %2$s 进制中的有效数字（有效数字：%3$s）</string>
+    <string name="error_convert_base_fixed_width">固定位宽必须是 8、16、32 或 64 位</string>
+    <string name="error_convert_base_signed_overflow">%1$s 无法用有符号 %2$s 位数值表示（范围 %3$s）</string>
+    <string name="error_convert_base_unsigned_negative">%1$s 为负数，无法表示为无符号 %2$s 位数值（范围 %3$s）</string>
+    <string name="error_convert_base_unsigned_overflow">%1$s 无法用无符号 %2$s 位数值表示（范围 %3$s）</string>
+    <string name="error_convert_base_twos_negative">二进制补码输入是位模式，请去掉负号</string>
+    <string name="error_convert_base_twos_overflow">%1$s 无法用 %2$s 位表示（最大值 %3$s）</string>
+
+    <!-- 罗马数字。 -->
+    <string name="error_convert_roman_negative">罗马数字无法表示负数</string>
+    <string name="error_convert_roman_zero">罗马数字没有表示零的符号</string>
+    <string name="error_convert_roman_too_large">罗马数字最多只能表示到 %1$s（MMMCMXCIX）</string>
+    <string name="error_convert_roman_outside_range">数值超出罗马数字的表示范围</string>
+    <string name="error_convert_roman_empty">请输入罗马数字</string>
+    <string name="error_convert_roman_input_too_long">罗马数字最多 %1$s 个字符</string>
+    <string name="error_convert_roman_invalid_symbol">“%1$s”不是罗马数字符号（I、V、X、L、C、D、M）</string>
+    <string name="error_convert_roman_nonstandard_above_max">%1$s 不是标准罗马数字写法，且 %2$s 超过最大值 %3$s（最大的标准数字为 MMMCMXCIX）</string>
+    <string name="error_convert_roman_nonstandard_canonical">%1$s 不是标准罗马数字写法；%2$s 应写作 %3$s</string>
+    <string name="error_convert_roman_invalid">%1$s 不是有效的罗马数字</string>
+
+    <!-- 戒指尺寸。 -->
+    <string name="error_convert_ring_measurement_required">请输入以毫米为单位的测量值</string>
+    <string name="error_convert_ring_measurement_not_positive">测量值必须大于零</string>
+    <string name="error_convert_ring_table_empty">戒指尺寸表为空</string>
+    <string name="error_convert_ring_size_required">请输入 %1$s 尺码</string>
+    <string name="error_convert_ring_size_not_positive">尺码必须大于零</string>
+    <string name="error_convert_ring_uk_not_listed">“%1$s”不在本对照表的英国戒指尺寸中（F 至 Z+1）</string>
+    <string name="error_convert_ring_unknown_system">未知的戒指尺寸体系</string>
+
+    <!-- 鞋码。 -->
+    <string name="error_convert_shoe_unknown_system">未知的鞋码体系</string>
+    <string name="error_convert_shoe_size_required">请输入 %1$s 鞋码</string>
+    <string name="error_convert_shoe_size_negative">鞋码不得为负数</string>
+    <string name="error_convert_shoe_no_sizes">%1$s 没有列出任何尺码</string>
+    <string name="error_convert_shoe_size_not_listed">%1$s %2$s 不是列出的 %3$s 尺码；相近尺码：%4$s</string>
+    <string name="error_convert_shoe_foot_length_not_positive">脚长必须大于零</string>
+    <string name="error_convert_shoe_foot_length_outside_range">%1$s mm 远超 %2$s 的范围（%3$s）；请检查适用人群或测量值</string>
+
+    <!-- 数据传输 / 文件大小。 -->
+    <string name="error_convert_transfer_rate_negative">传输速率不得为负数</string>
+    <string name="error_convert_transfer_file_size_negative">文件大小不得为负数</string>
+    <string name="error_convert_transfer_unknown_file_size_unit">未知的文件大小单位</string>
+    <string name="error_convert_transfer_rate_not_positive">传输速率必须大于零</string>
+    <string name="error_convert_transfer_unknown_rate_unit">未知的速率单位</string>
+    <string name="error_convert_transfer_duration_not_positive">时长必须大于零</string>
+    <string name="error_convert_transfer_duration_negative">时长不得为负数</string>
+
+    <!-- 线性/仿射换算通用逻辑。 -->
+    <string name="error_convert_unit_zero_factor">目标单位的换算系数为零</string>
+    <string name="error_convert_temperature_below_absolute_zero">温度不能低于绝对零度（-273.15 °C / 0 K）</string>
+
+    <!-- 体积流量。 -->
+    <string name="error_convert_flow_unknown_flow_unit">未知的流量单位</string>
+    <string name="error_convert_flow_time_negative">时间不得为负数</string>
+    <string name="error_convert_flow_rate_negative">流量不得为负数</string>
+    <string name="error_convert_flow_unknown_volume_unit">未知的体积单位</string>
+    <string name="error_convert_flow_volume_negative">体积不得为负数</string>
+    <string name="error_convert_flow_rate_not_positive">流量必须大于零</string>
+</resources>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках движка алгебры (английский канонический текст в values/).
+    Ключи совпадают с исходным файлом; аргументы (%1$s, %2$s, ...) и %% сохраняются
+    в точности как в исходнике. Именование ключей: error_algebra_<tool>_<code>.
+-->
+<resources>
+    <string name="error_algebra_average_enter_at_least_one_number">Введите хотя бы одно число</string>
+    <string name="error_algebra_average_could_not_read_number">Не удалось прочитать «%1$s» как число</string>
+    <string name="error_algebra_common_division_by_zero">Деление на ноль</string>
+    <string name="error_algebra_common_expression_nested_too_deeply">Выражение слишком глубоко вложено</string>
+    <string name="error_algebra_common_exponents_only_0_1_2">Поддерживаются только показатели степени 0, 1 и 2</string>
+    <string name="error_algebra_common_expression_empty">Выражение пусто</string>
+    <string name="error_algebra_common_decimal_places_out_of_range">Количество знаков после запятой должно быть от 0 до 12</string>
+    <string name="error_algebra_average_weight_count_mismatch">Укажите по одному весу для каждого значения: значений %1$s, а весов %2$s</string>
+    <string name="error_algebra_average_negative_weight">Веса не должны быть отрицательными (обнаружено %1$s)</string>
+    <string name="error_algebra_average_weight_sum_zero">Сумма весов равна нулю, поэтому среднее взвешенное не определено</string>
+    <string name="error_algebra_average_geometric_requires_positive">Среднее геометрическое требует только положительных значений (обнаружено %1$s)</string>
+    <string name="error_algebra_average_geometric_undefined">Среднее геометрическое этих значений не определено</string>
+    <string name="error_algebra_bivariate_degree_above_two">Степень выражения выше 2 — такой случай решатель не поддерживает</string>
+    <string name="error_algebra_combinatorics_selection_too_large">Сочетание слишком велико, чтобы вычислить его здесь</string>
+    <string name="error_algebra_combinatorics_exact_selection_too_many_digits">Точное значение сочетания содержит более %1$s цифр, поэтому его нельзя показать здесь</string>
+    <string name="error_algebra_combinatorics_arrangement_too_large">Размещение слишком велико, чтобы вычислить его здесь</string>
+    <string name="error_algebra_combinatorics_exact_arrangement_too_many_digits">Точное значение размещения содержит более %1$s цифр, поэтому его нельзя показать здесь</string>
+    <string name="error_algebra_combinatorics_n_negative">n не должно быть отрицательным</string>
+    <string name="error_algebra_combinatorics_factorial_too_large">Факториалы свыше 100 000! слишком велики для этого инструмента</string>
+    <string name="error_algebra_combinatorics_r_negative">r не должно быть отрицательным</string>
+    <string name="error_algebra_combinatorics_r_exceeds_n">r не должно превышать n</string>
+    <string name="error_algebra_combinatorics_k_negative">k не должно быть отрицательным</string>
+    <string name="error_algebra_combinatorics_k_exceeds_n">k не должно превышать n</string>
+    <string name="error_algebra_combinatorics_probability_out_of_range">Вероятность должна быть от 0 до 1</string>
+    <string name="error_algebra_combinatorics_n_too_large_for_probability">n слишком велико для этого расчёта вероятности</string>
+    <string name="error_algebra_combinatorics_population_negative">Размер совокупности не должен быть отрицательным</string>
+    <string name="error_algebra_combinatorics_special_items_out_of_range">Число особых элементов должно быть от 0 до размера совокупности</string>
+    <string name="error_algebra_combinatorics_drawn_items_out_of_range">Число извлекаемых элементов должно быть от 0 до размера совокупности</string>
+    <string name="error_algebra_combinatorics_matches_out_of_range">Число совпадений должно быть от 0 до min(drawn, special)</string>
+    <string name="error_algebra_equation_product_degree_above_two">Степень произведения выше 2 — такой случай инструмент не поддерживает</string>
+    <string name="error_algebra_equation_enter_expression">Введите выражение</string>
+    <string name="error_algebra_equation_expression_unparseable">Не удалось разобрать выражение</string>
+    <string name="error_algebra_equation_unexpected_character">Неожиданный символ «%1$s»</string>
+    <string name="error_algebra_equation_unexpected_token">Неожиданный %1$s</string>
+    <string name="error_algebra_equation_dividing_by_variable">Деление на выражение, содержащее %1$s, не поддерживается</string>
+    <string name="error_algebra_equation_exponent_not_whole_number">Показатель степени должен быть целым числом</string>
+    <string name="error_algebra_equation_malformed_exponent">Некорректный показатель степени «%1$s»</string>
+    <string name="error_algebra_equation_malformed_number">Некорректное число «%1$s»</string>
+    <string name="error_algebra_equation_unknown_name">Неизвестное имя «%1$s»; этот инструмент решает выражения с «%2$s»</string>
+        <string name="error_algebra_equation_unsupported_function">\"%1$s\" здесь не поддерживается; этот инструмент решает полиномиальные уравнения степени 0, 1 или 2</string>
+<string name="error_algebra_equation_missing_closing_bracket">Отсутствует закрывающая скобка</string>
+    <string name="error_algebra_equation_include_one_equals_example">Введите один знак «=», например 2x + 4 = 10</string>
+    <string name="error_algebra_equation_include_only_one_equals">Введите только один знак «=»</string>
+    <string name="error_algebra_equation_quadratic_switch_mode">Это квадратное уравнение; переключитесь в режим «Квадратное уравнение»</string>
+    <string name="error_algebra_equation_discriminant_undefined">Не удалось вычислить дискриминант</string>
+    <string name="error_algebra_gcf_lcm_enter_whole_number">Введите хотя бы одно целое число</string>
+    <string name="error_algebra_gcf_lcm_could_not_read_number">Не удалось прочитать «%1$s» как целое число</string>
+    <string name="error_algebra_gcf_lcm_gcf_zero_zero_undefined">НОД 0 и 0 не определён</string>
+    <string name="error_algebra_gcf_lcm_enter_at_least_one_number">Введите хотя бы одно число</string>
+    <string name="error_algebra_percentage_reference_zero">Опорное значение равно нулю, поэтому процент от него не определён</string>
+    <string name="error_algebra_percentage_start_zero">Начальное значение равно нулю, поэтому процентное изменение не определено</string>
+    <string name="error_algebra_percentage_decrease_100" formatted="false">Уменьшение ровно на 100% не оставляет ничего, поэтому исходное значение нельзя восстановить</string>
+    <string name="error_algebra_percentage_enter_at_least_one_change">Введите хотя бы одно процентное изменение</string>
+    <string name="error_algebra_percentage_both_values_zero">Оба значения равны нулю, поэтому относительная разность не определена</string>
+    <string name="error_algebra_percentage_values_cancel">Два значения взаимно компенсируются, поэтому относительная разность не определена</string>
+    <string name="error_algebra_prime_primality_digit_limit">Проверка на простоту ограничена числами с %1$s цифрами</string>
+    <string name="error_algebra_prime_enter_positive_integer">Введите положительное целое число для разложения</string>
+    <string name="error_algebra_prime_zero_no_factorization">У 0 нет разложения на простые множители: он делится на любое простое число</string>
+    <string name="error_algebra_prime_too_large_to_factor_or_test">Это число слишком велико, чтобы разложить его на множители или проверить на простоту здесь</string>
+    <string name="error_algebra_prime_too_large_to_factor_quickly">Это число слишком велико для быстрого разложения; проверка на простоту всё ещё возможна</string>
+    <string name="error_algebra_prime_could_not_factor_quickly">Не удалось быстро разложить это число; проверка на простоту всё ещё возможна</string>
+    <string name="error_algebra_prime_internal_check_failed">Внутренняя проверка разложения не удалась; результат не получен</string>
+    <string name="error_algebra_prime_search_digit_limit">Поиск простых чисел ограничен числами с %1$s цифрами</string>
+    <string name="error_algebra_prime_next_beyond_limit">Следующее простое число выходит за границу поиска в %1$s цифр</string>
+    <string name="error_algebra_proportion_three_values_needed">Нужны три из четырёх значений; задано только %1$s</string>
+    <string name="error_algebra_proportion_divisor_zero">%1$s равно нулю, поэтому %2$s нельзя вычислить делением</string>
+    <string name="error_algebra_random_count_at_least_one">Количество должно быть не менее 1</string>
+    <string name="error_algebra_random_count_limit">За один раз можно создать не более %1$s значений</string>
+    <string name="error_algebra_random_no_even">В выбранном диапазоне нет чётных чисел</string>
+    <string name="error_algebra_random_no_odd">В выбранном диапазоне нет нечётных чисел</string>
+    <string name="error_algebra_random_not_enough_unique">Нельзя создать %1$s уникальных значений из диапазона размером %2$s</string>
+    <string name="error_algebra_random_could_not_draw_distinct">Не удалось выбрать достаточно различных значений; попробуйте меньшее количество</string>
+    <string name="error_algebra_random_no_value_with_decimals">В выбранном диапазоне нет значений с %1$s знаками после запятой</string>
+    <string name="error_algebra_ratio_enter_ratio">Введите отношение, например 12 : 18</string>
+    <string name="error_algebra_ratio_needs_two_terms_separated">Отношение должно содержать хотя бы два члена, разделённых символом «:»</string>
+    <string name="error_algebra_ratio_every_term_needs_number">Каждый член должен содержать число</string>
+    <string name="error_algebra_ratio_could_not_read_term">Не удалось прочитать «%1$s» как число или дробь</string>
+    <string name="error_algebra_ratio_zero_denominator">У члена «%1$s» нулевой знаменатель</string>
+    <string name="error_algebra_ratio_needs_two_terms">Отношение должно содержать хотя бы два члена</string>
+    <string name="error_algebra_ratio_terms_not_negative">Члены отношения не должны быть отрицательными</string>
+    <string name="error_algebra_ratio_terms_positive">Члены отношения должны быть больше нуля</string>
+    <string name="error_algebra_ratio_too_many_decimals">Члены с более чем 30 знаками после запятой нельзя упростить точно</string>
+    <string name="error_algebra_ratio_scale_factor_positive">Коэффициент масштабирования должен быть больше нуля</string>
+    <string name="error_algebra_ratio_total_not_negative">Общая сумма не должна быть отрицательной</string>
+    <string name="error_algebra_ratio_term_numbers_out_of_range">Номера членов должны быть от 1 до %1$s</string>
+    <string name="error_algebra_ratio_choose_two_different_terms">Выберите два разных члена</string>
+    <string name="error_algebra_ratio_known_share_positive">Известная доля должна быть больше нуля</string>
+    <string name="error_algebra_ratio_could_not_simplify_first">Не удалось упростить первое отношение</string>
+    <string name="error_algebra_ratio_could_not_simplify_second">Не удалось упростить второе отношение</string>
+    <string name="error_algebra_ratio_comparison_needs_two_terms">Для сравнения нужны отношения из двух членов, например 2 : 3 и 4 : 6</string>
+    <string name="error_algebra_system_nested_too_deeply">Уравнение слишком глубоко вложено</string>
+    <string name="error_algebra_system_first_equation_unreadable">Не удалось прочитать первое уравнение: %1$s</string>
+    <string name="error_algebra_system_second_equation_unreadable">Не удалось прочитать второе уравнение: %1$s</string>
+    <string name="error_algebra_system_method_not_applicable">%1$s не подходит для этой системы. Подходящие методы: %2$s</string>
+    <string name="error_algebra_system_no_method_chosen">Метод не выбран.</string>
+    <string name="error_algebra_system_equation_not_solvable_for_y">Это уравнение нельзя решить относительно %1$s</string>
+    <string name="error_algebra_system_not_reached">Такая система выходит за возможности решателя</string>
+    <string name="error_algebra_system_polynomial_not_solved">Не удалось найти корни этого многочлена</string>
+    <string name="error_algebra_system_include_one_equals">Введите один знак «=»</string>
+    <string name="error_algebra_system_equation_unreadable">Не удалось прочитать уравнение</string>
+    <string name="error_algebra_system_more_in_expression">В выражении есть лишние символы</string>
+    <string name="error_algebra_system_only_number_divided_by">Делить можно только на число</string>
+    <string name="error_algebra_system_exponent_not_whole_number">Показатель степени не является целым числом</string>
+    <string name="error_algebra_system_exponent_not_number">Показатель степени не является числом</string>
+    <string name="error_algebra_system_number_not_number">«%1$s» не является числом</string>
+    <string name="error_algebra_system_name_not_unknown">«%1$s» не является неизвестным</string>
+    <string name="error_algebra_system_bracket_not_closed">Скобка не закрыта</string>
+    <string name="error_algebra_system_expression_not_complete">Выражение не завершено</string>
+    <string name="error_algebra_system_expression_too_high_degree">Степень этого выражения слишком высока</string>
+
+    <!-- Ошибки решения неравенств (движок algebra/inequality). -->
+    <string name="error_algebra_inequality_nested_too_deeply">Неравенство слишком глубоко вложено</string>
+    <string name="error_algebra_inequality_enter_inequality">Введите неравенство для решения</string>
+    <string name="error_algebra_inequality_could_not_read">Не удалось прочитать неравенство</string>
+    <string name="error_algebra_inequality_mode_expects_single">Этот режим ожидает одно неравенство. Для большего числа используйте режим «Цепочка» или «Система».</string>
+    <string name="error_algebra_inequality_mode_expects_chain">Этот режим ожидает цепочку из двух сравнений, например -2 &lt; 3x + 1 &lt;= 10.</string>
+    <string name="error_algebra_inequality_mode_expects_system">Этот режим ожидает несколько неравенств, по одному в каждом поле, и все они должны выполняться.</string>
+    <string name="error_algebra_inequality_enter_at_least_one">Введите хотя бы одно неравенство</string>
+    <string name="error_algebra_inequality_not_evaluable">Выражение не удалось вычислить ни в одной точке числовой прямой, поэтому решать нечего. Проверьте, правильно ли записаны функция и её аргументы.</string>
+    <string name="error_algebra_inequality_two_vars_need_two">Система с двумя переменными требует двух переменных, например x и y</string>
+    <string name="error_algebra_inequality_cannot_draw_or">Этот режим не умеет изображать «или» между неравенствами. Решите каждое неравенство отдельно.</string>
+    <string name="error_algebra_inequality_system_not_linear">Эту систему можно решить только если каждое неравенство линейно относительно %1$s и %2$s. Член вида %1$s^2 или %1$s·%2$s делает область решений криволинейной, а такую область инструмент не рисует.</string>
+    <string name="error_algebra_inequality_equality_no_region">Равенство в системе с двумя переменными задаёт прямую, а не область, поэтому нет области, которую можно было бы заштриховать.</string>
+    <string name="error_algebra_inequality_not_a_number">«%1$s» не является числом</string>
+    <string name="error_algebra_inequality_unknown_character">«%1$s» не распознаётся этим инструментом</string>
+    <string name="error_algebra_inequality_expected">Ожидалось %1$s</string>
+    <string name="error_algebra_inequality_needs_comparison">В неравенстве нужен знак сравнения, например &lt;, &gt;, ≤ или ≥</string>
+    <string name="error_algebra_inequality_unknown_comparison">«%1$s» — не знак сравнения, который понимает этот инструмент</string>
+    <string name="error_algebra_inequality_abs_needs_closing">Для модуля нужна закрывающая |</string>
+    <string name="error_algebra_inequality_unknown_function">Неизвестная функция «%1$s»</string>
+    <string name="error_algebra_inequality_needs_single_comparison">В неравенстве нужен один знак сравнения, например &lt;, &gt;, ≤ или ≥</string>
+    <string name="error_algebra_inequality_too_many_variables">Этот инструмент решает с одной переменной, но во входных данных встречается %1$s</string>
+    <string name="error_algebra_inequality_needs_variable">В неравенстве нужна переменная, например x</string>
+</resources>

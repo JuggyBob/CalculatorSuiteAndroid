@@ -21,13 +21,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.convert.UnitDef
 import com.calcsuite.engine.convert.UnitFamily
-import com.calcsuite.ui.components.FormulaCard
-import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.Option
 import com.calcsuite.ui.components.ResultCard
@@ -37,6 +37,11 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.ConvertExplanationProse
+import com.calcsuite.ui.i18n.ConvertExplanations
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineNotes
+import com.calcsuite.ui.i18n.localizedConverterFamily
 
 /**
  * Generic screen for every linear/affine conversion family: source and target
@@ -56,6 +61,7 @@ fun LinearConverterScreen(
 ) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val resultLabel = stringResource(R.string.tools_convert_result)
 
     var fromId by rememberSaveable { mutableStateOf(defaultFrom ?: family.baseUnitId) }
     var toId by rememberSaveable {
@@ -75,8 +81,8 @@ fun LinearConverterScreen(
     val conversion: CalcResult<java.math.BigDecimal>? = parsed?.let { family.convert(it, from, to) }
     val error: String? = when {
         input.isBlank() -> null
-        parsed == null -> "Enter a valid number"
-        conversion is CalcResult.Err -> conversion.error.message
+        parsed == null -> stringResource(R.string.tools_convert_error_valid_number)
+        conversion is CalcResult.Err -> localizedEngineError(conversion.error)
         else -> null
     }
     val resultValue = (conversion as? CalcResult.Ok)?.value
@@ -94,7 +100,7 @@ fun LinearConverterScreen(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             SelectField(
-                label = "From",
+                label = stringResource(R.string.tools_convert_from),
                 options = options,
                 selected = fromId,
                 onSelect = { fromId = it },
@@ -111,12 +117,12 @@ fun LinearConverterScreen(
             ) {
                 Icon(
                     Icons.Filled.SwapVert,
-                    contentDescription = "Swap units",
+                    contentDescription = stringResource(R.string.tools_convert_swap_units_cd),
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }
             SelectField(
-                label = "To",
+                label = stringResource(R.string.tools_convert_to),
                 options = options,
                 selected = toId,
                 onSelect = { toId = it },
@@ -125,7 +131,7 @@ fun LinearConverterScreen(
         }
 
         NumberField(
-            label = "Value",
+            label = stringResource(R.string.tools_convert_value),
             value = input,
             onValueChange = { input = it },
             unit = from.symbol,
@@ -133,14 +139,14 @@ fun LinearConverterScreen(
         )
 
         ResultCard(
-            label = "Result",
+            label = resultLabel,
             value = resultValue?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
             unit = to.symbol,
             error = when {
                 resultValue == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Result") },
+            onCopy = { copy(it, resultLabel) },
             copyValue = resultValue?.let { Num.formatForCopy(it) },
             onSave = resultValue?.let {
                 {
@@ -173,15 +179,19 @@ fun LinearConverterScreen(
             }
         }
 
-        if (formula != null) {
-            FormulaCard(
-                formula = formula(from, to),
-                explanation = "Conversions in this family are defined relative to the ${family.name.lowercase()} base " +
-                    "unit and applied without loss of precision before the result is rounded for display.",
-            )
-        }
-
-        family.notes.forEach { InfoNote(it) }
+        // One shared explainer card replaces the standalone FormulaCard and the
+        // run of InfoNotes. The result table and factor rows above stay as data;
+        // the extras below are interactive controls and stay outside the card.
+        ConvertExplanationCards(
+            explanation = ConvertExplanations.build(
+                formula = formula?.invoke(from, to),
+                method = stringResource(
+                    R.string.explain_convert_linear_explanation,
+                    localizedConverterFamily(family.name.lowercase()),
+                ),
+                notes = localizedEngineNotes(family.notes, ConvertExplanationProse::text),
+            ),
+        )
 
         if (extraContent != null) {
             extraContent()
@@ -189,7 +199,7 @@ fun LinearConverterScreen(
 
         Spacer(Modifier.size(4.dp))
         Text(
-            "Tip: tap the bookmark icon on the result to save this conversion to history.",
+            stringResource(R.string.tools_convert_tip_save_history),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

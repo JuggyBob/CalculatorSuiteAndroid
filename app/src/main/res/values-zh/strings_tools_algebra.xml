@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) UI strings for the algebra tool screens.
+    Keys use the tools_algebra_ prefix. Tool ids, modes used as keys, test tags,
+    mathematical notation, input examples, engine-produced messages and the
+    Explanation(...) prose providers are deliberately not resource strings.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate,MissingTranslation">
+    <!-- Shared -->
+    <string name="tools_algebra_reset">重置</string>
+    <string name="tools_algebra_mode">模式</string>
+    <string name="tools_algebra_result">结果</string>
+    <string name="tools_algebra_results">结果</string>
+    <string name="tools_algebra_value">值</string>
+    <string name="tools_algebra_number">数字</string>
+    <string name="tools_algebra_count">个数</string>
+    <string name="tools_algebra_sum">和</string>
+    <string name="tools_algebra_smallest">最小值</string>
+    <string name="tools_algebra_largest">最大值</string>
+    <string name="tools_algebra_distinct">不同值</string>
+    <string name="tools_algebra_values">数值</string>
+    <string name="tools_algebra_equation">方程</string>
+    <string name="tools_algebra_variable">变量</string>
+    <string name="tools_algebra_method">方法</string>
+    <string name="tools_algebra_solution">解</string>
+    <string name="tools_algebra_roots">根</string>
+    <string name="tools_algebra_no_solution">无解</string>
+    <string name="tools_algebra_formula_row">公式</string>
+    <string name="tools_algebra_generate">生成</string>
+    <string name="tools_algebra_regenerate">重新生成</string>
+    <string name="tools_algebra_copy_all">全部复制</string>
+    <string name="tools_algebra_clear">清除</string>
+    <string name="tools_algebra_example">示例</string>
+    <string name="tools_algebra_step_by_step">分步求解</string>
+    <string name="tools_algebra_why_it_works">为什么这样算？</string>
+    <string name="tools_algebra_syntax_help">语法帮助</string>
+    <string name="tools_algebra_number_line">数轴</string>
+    <string name="tools_algebra_sign_chart">符号表</string>
+    <string name="tools_algebra_feasible_region">可行域</string>
+    <string name="tools_algebra_reset_view">重置视图</string>
+    <string name="tools_algebra_expand_cd">展开</string>
+    <string name="tools_algebra_collapse_cd">收起</string>
+    <string name="tools_algebra_error_enter_value">请输入数值</string>
+    <string name="tools_algebra_error_valid_number">请输入有效数字</string>
+    <string name="tools_algebra_error_whole_number">请输入整数</string>
+    <string name="tools_algebra_error_valid_whole_number">请输入有效的整数</string>
+    <string name="tools_algebra_error_valid_percentage">请输入有效的百分比</string>
+
+    <!-- Greatest common factor and least common multiple -->
+    <string name="tools_algebra_gcf_numbers">数字</string>
+    <string name="tools_algebra_gcf_note">请用逗号、分号或换行分隔整数。负数按其绝对值处理。</string>
+    <plurals name="tools_algebra_gcf_result_label">
+        <item quantity="other">%1$d 个数的最大公约数</item>
+    </plurals>
+    <string name="tools_algebra_gcf_lcm_zero_caption">最小公倍数为 0（其中包含 0）</string>
+    <string name="tools_algebra_gcf_copy_cd">最大公约数</string>
+    <string name="tools_algebra_gcf_saved_title">GCF &amp; LCM（%1$s）</string>
+    <string name="tools_algebra_gcf_saved_value">GCF = %1$s，LCM = %2$s</string>
+    <string name="tools_algebra_gcf_least_common_multiple">最小公倍数</string>
+    <string name="tools_algebra_gcf_prime_factorizations">质因数分解</string>
+    <string name="tools_algebra_gcf_formula_explanation">欧几里得算法用较大数除以较小数取余数，直到余数为零。一组数的最小公倍数由两两求最小公倍数的公式逐步得到。</string>
+    <string name="tools_algebra_gcf_var_gcd">最大公约数（最大公因数）</string>
+    <string name="tools_algebra_gcf_var_lcm">最小公倍数；lcm(x, 0) = 0</string>
+    <string name="tools_algebra_gcf_exact_note">精确整数运算（BigInteger）：无论输入多大，结果都保持精确。</string>
+
+    <!-- Number line spoken description -->
+    <string name="tools_algebra_number_line_empty">数轴：没有数值满足该不等式。</string>
+    <string name="tools_algebra_number_line_prefix">"数轴显示解集： "</string>
+    <string name="tools_algebra_number_line_minus_infinity">负无穷</string>
+    <string name="tools_algebra_number_line_plus_infinity">正无穷</string>
+    <string name="tools_algebra_number_line_interval">从 %1$s %2$s 到 %3$s %4$s</string>
+    <string name="tools_algebra_number_line_including">包含</string>
+    <string name="tools_algebra_number_line_excluding">不包含</string>
+
+    <!-- Coordinate plane spoken description -->
+    <plurals name="tools_algebra_plane_boundary_count">
+        <item quantity="other">坐标平面中有 %1$d 条边界线。</item>
+    </plurals>
+    <string name="tools_algebra_plane_no_overlap">阴影面没有重叠，因此方程组无解。</string>
+    <string name="tools_algebra_plane_region">可行域有 %1$d 个顶点：%2$s。</string>
+
+    <!-- Inequalities -->
+    <string name="tools_algebra_inequality_title">不等式</string>
+    <string name="tools_algebra_inequality_expression">表达式</string>
+    <string name="tools_algebra_inequality_expression_numbered">表达式 %1$d</string>
+    <string name="tools_algebra_inequality_syntax_functions">函数：sqrt(x)、cbrt(x)、sqr(x)/square(x)、cube(x)、root(x, n)/nroot(x, n)、pow(x, y)、abs(x) 或 |x|、ln(x)、log(x)、log2(x)、exp(x)、sin/cos/tan 及其反函数、sign、floor、ceil、round、fact(x)；p 表示 π。</string>
+    <string name="tools_algebra_inequality_add_expression">添加表达式</string>
+    <string name="tools_algebra_inequality_could_not_solve">无法求解</string>
+    <string name="tools_algebra_inequality_solution_in">在 %1$s 上的解</string>
+    <string name="tools_algebra_inequality_approx_caption">采用数值计算，因此临界点为近似值。</string>
+    <string name="tools_algebra_inequality_set_builder">集合描述法</string>
+    <string name="tools_algebra_inequality_legend">实心点表示包含，空心点表示不包含，红色圆环表示表达式无定义的点。</string>
+    <string name="tools_algebra_inequality_included">包含</string>
+    <string name="tools_algebra_inequality_excluded">不包含</string>
+    <string name="tools_algebra_inequality_sign_row">%1$s → %2$s</string>
+    <string name="tools_algebra_inequality_formula_explanation">将所有项移到一边，把不等式化为与零比较的形式，从而可以绘制符号表。</string>
+    <string name="tools_algebra_inequality_var_left">不等式左边</string>
+    <string name="tools_algebra_inequality_var_right">右边</string>
+    <string name="tools_algebra_inequality_no_region_caption">阴影面在任何地方都不重叠。</string>
+    <string name="tools_algebra_inequality_clipped_caption">所示区域已被可视窗口裁剪，实际范围可能延伸到窗口之外。</string>
+    <plurals name="tools_algebra_inequality_corner_points">
+        <item quantity="other">%1$d 个顶点</item>
+    </plurals>
+    <string name="tools_algebra_inequality_coordinate_plane">坐标平面</string>
+    <string name="tools_algebra_inequality_plane_legend">实线表示可能包含的边界，虚线表示严格边界。阴影区域是所有不等式同时成立的区域。拖动平面可平移，双指可缩放；从平面外侧开始拖动则会滚动页面。</string>
+    <string name="tools_algebra_inequality_check_point">检查某点</string>
+    <string name="tools_algebra_inequality_satisfies_all">满足所有不等式</string>
+    <string name="tools_algebra_inequality_not_satisfy_all">未满足所有不等式</string>
+    <string name="tools_algebra_inequality_holds">成立</string>
+    <string name="tools_algebra_inequality_fails">不成立</string>
+    <string name="tools_algebra_inequality_enter_coordinates">请输入两个坐标，以查看该点是否满足方程组。</string>
+
+    <!-- Prime checker -->
+    <string name="tools_algebra_verdict">判定</string>
+    <string name="tools_algebra_prime_verdict_prime">质数</string>
+    <string name="tools_algebra_prime_verdict_negative">负数不是质数</string>
+    <string name="tools_algebra_prime_verdict_zero">不是质数（0）</string>
+    <string name="tools_algebra_prime_verdict_neither">既非质数也非合数</string>
+    <string name="tools_algebra_prime_verdict_composite">合数</string>
+    <string name="tools_algebra_prime_caption_divisor">通过找到因数或 Miller-Rabin 证据证明</string>
+    <string name="tools_algebra_prime_caption_proven">已证明为质数</string>
+    <string name="tools_algebra_prime_caption_probable">强可能质数（40 个固定 Miller-Rabin 底数，暂无已知反例）</string>
+    <string name="tools_algebra_prime_error_digits">位数超过 %1$d 的数字无法在此检测</string>
+    <string name="tools_algebra_prime_note">最多 %1$d 位的整数使用 Miller-Rabin 检测；更大的数将被拒绝，以保持界面流畅。</string>
+    <string name="tools_algebra_prime_no_smaller">无（没有小于 2 的质数）</string>
+    <string name="tools_algebra_digits">位数</string>
+    <string name="tools_algebra_next_prime">下一个质数</string>
+    <string name="tools_algebra_previous_prime">上一个质数</string>
+    <string name="tools_algebra_prime_factorization">质因数分解</string>
+    <string name="tools_algebra_prime_no_factors_text">1 没有质因数</string>
+    <string name="tools_algebra_factor">因数</string>
+    <string name="tools_algebra_prime_no_factors_inline">1（无质因数）</string>
+    <string name="tools_algebra_prime_factorization_error">分解结果：%1$s</string>
+    <string name="tools_algebra_prime_skipped_note">位数超过 %1$d 的数字跳过分解，以保持界面流畅</string>
+    <string name="tools_algebra_prime_step_definition">质数是大于 1 且恰有两个因数的整数</string>
+    <string name="tools_algebra_prime_step_proven">1000 以内的质数都不能整除该数，且确定性的 Miller-Rabin 底数未找到证据</string>
+    <string name="tools_algebra_prime_step_probable">40 轮固定底数的 Miller-Rabin 检测未找到证据——强可能质数</string>
+    <string name="tools_algebra_prime_step_composite">找到一个既不是 1 也不是该数本身的因数，即可证明该数为合数</string>
+    <string name="tools_algebra_prime_step_divisor_found">找到因数：%1$s</string>
+    <string name="tools_algebra_prime_select_note">选中任意长数字即可复制；结果框中也有复制按钮。</string>
+    <string name="tools_algebra_prime_formula_explanation">小因数通过试除法找出；Miller-Rabin 可证明 3.3 × 10^24 以下的数是否为质数，更大的数则给出极可信的可能质数结论。</string>
+    <string name="tools_algebra_prime_var_miller_rabin">检验 a^d mod n 的证据以排除合数</string>
+    <string name="tools_algebra_prime_var_proven">当检测对该量级精确时为真</string>
+    <string name="tools_algebra_prime_trial_note">分解先用 1000 以内的质数试除，再用 Pollard rho 方法并精确校验；最后核对所列因数的乘积是否等于输入值。</string>
+
+    <!-- Number generator -->
+    <string name="tools_algebra_random_mode_integer">整数</string>
+    <string name="tools_algebra_random_mode_decimal">小数</string>
+    <string name="tools_algebra_random_parity_any">不限</string>
+    <string name="tools_algebra_random_parity_odd">奇数</string>
+    <string name="tools_algebra_random_parity_even">偶数</string>
+    <string name="tools_algebra_random_min_inclusive">最小值（含）</string>
+    <string name="tools_algebra_random_max_inclusive">最大值（含）</string>
+    <string name="tools_algebra_random_how_many">生成个数</string>
+    <string name="tools_algebra_random_decimal_places">小数位数</string>
+    <string name="tools_algebra_random_parity">奇偶性</string>
+    <string name="tools_algebra_random_generation_options">生成选项</string>
+    <string name="tools_algebra_random_unique">不重复的值</string>
+    <string name="tools_algebra_random_unique_description">每个值最多出现一次（范围必须足够大）</string>
+    <string name="tools_algebra_random_seed_optional">种子（可选）</string>
+    <string name="tools_algebra_random_secure">密码学安全</string>
+    <string name="tools_algebra_random_secure_description">使用 java.security.SecureRandom 代替 java.util.Random；种子将被忽略</string>
+    <string name="tools_algebra_random_error_count_min">请输入至少为 1 的整数个数</string>
+    <string name="tools_algebra_random_error_max_count">一次最多生成 %1$d 个值</string>
+    <string name="tools_algebra_random_error_seed">种子必须是整数</string>
+    <string name="tools_algebra_random_error_minmax_whole">最小值和最大值请输入整数</string>
+    <string name="tools_algebra_random_error_minmax_valid">最小值和最大值请输入有效数字</string>
+    <string name="tools_algebra_random_error_places_range">小数位数必须在 0 到 12 之间</string>
+    <string name="tools_algebra_random_generated_values">生成的值</string>
+    <plurals name="tools_algebra_random_generated_label">
+        <item quantity="other">已生成 %1$d 个值</item>
+    </plurals>
+    <string name="tools_algebra_random_caption_secure">安全随机数（java.security.SecureRandom）</string>
+    <string name="tools_algebra_random_caption_seeded">种子为 %1$s——可复现</string>
+    <string name="tools_algebra_random_caption_insecure">java.util.Random——非密码学安全</string>
+    <string name="tools_algebra_random_all_values">全部值</string>
+    <string name="tools_algebra_random_formula_explanation">整数从（可按奇偶性筛选的）范围内均匀抽取；小数从所选小数位数对应的网格中均匀抽取。</string>
+    <string name="tools_algebra_random_var_seed">对 java.util.Random 可复现同一列表</string>
+    <string name="tools_algebra_random_var_secure">java.security.SecureRandom，适合生成密钥</string>
+
+    <!-- Combinations, permutations and probability -->
+    <string name="tools_algebra_combo_combinations">组合</string>
+    <string name="tools_algebra_combo_permutations">排列</string>
+    <string name="tools_algebra_probability">概率</string>
+    <string name="tools_algebra_combo_error_enter_n">请输入 n</string>
+    <string name="tools_algebra_combo_error_n_whole">n 必须是整数</string>
+    <string name="tools_algebra_combo_error_enter_r">请输入 r</string>
+    <string name="tools_algebra_combo_error_r_whole">r 必须是整数</string>
+    <string name="tools_algebra_combo_population">总体 N</string>
+    <string name="tools_algebra_combo_special">特殊项 K（如中奖号码）</string>
+    <string name="tools_algebra_combo_drawn">抽取数 n</string>
+    <string name="tools_algebra_combo_matches">恰好匹配数 k</string>
+    <string name="tools_algebra_combo_note">超几何模型：N 个物品中有 K 个特殊项，不放回抽取 n 个。结果为恰好匹配 k 个的概率。</string>
+    <string name="tools_algebra_combo_pool_size">n（总数）</string>
+    <string name="tools_algebra_combo_chosen">r（选取数）</string>
+    <string name="tools_algebra_combo_caption_rounded">四舍五入至 %1$d 位有效数字</string>
+    <string name="tools_algebra_combo_caption_exact">精确值——滚动下方文本框可查看或复制每一位数字</string>
+    <string name="tools_algebra_exact_value">精确值</string>
+    <string name="tools_algebra_combo_digits_note">共 %1$d 位，采用精确 BigInteger 运算得出</string>
+    <string name="tools_algebra_combo_one_in">概率为</string>
+    <string name="tools_algebra_combo_probability_explanation">每 n 个抽取结果的组合等可能出现，因此概率等于有利结果数除以所有可能结果数。</string>
+    <string name="tools_algebra_combo_var_pool">总数</string>
+    <string name="tools_algebra_combo_var_selected">选取的物品数</string>
+    <string name="tools_algebra_combo_var_population">总体数、特殊项数、抽取数、恰好匹配数</string>
+    <string name="tools_algebra_combo_small_note">结果较小：%1$s——比较相同 n 和 r 下的 C 与 P，即可看出 r! 因子。</string>
+    <string name="tools_algebra_combo_saved_combination">C(%1$s, %2$s)</string>
+    <string name="tools_algebra_combo_saved_permutation">P(%1$s, %2$s)</string>
+    <string name="tools_algebra_combo_saved_probability">P(恰好 %1$s 个，共 %2$s 个；总体 %3$s，特殊项 %4$s)</string>
+
+    <!-- Proportion -->
+    <string name="tools_algebra_proportion_mode_direct">正比 a/b = c/d</string>
+    <string name="tools_algebra_proportion_mode_inverse">反比 a·b = c·d</string>
+    <string name="tools_algebra_unknown">未知数</string>
+    <string name="tools_algebra_proportion_a_direct">a（左边分子）</string>
+    <string name="tools_algebra_proportion_b_direct">b（左边分母）</string>
+    <string name="tools_algebra_proportion_c_direct">c（右边分子）</string>
+    <string name="tools_algebra_proportion_d_direct">d（右边分母）</string>
+    <string name="tools_algebra_proportion_a_inverse">x₁（第一个量）</string>
+    <string name="tools_algebra_proportion_b_inverse">y₁（第一组配对）</string>
+    <string name="tools_algebra_proportion_c_inverse">x₂（第二个量）</string>
+    <string name="tools_algebra_proportion_d_inverse">y₂（第二组配对）</string>
+    <string name="tools_algebra_proportion_unknown_placeholder">未知</string>
+    <string name="tools_algebra_proportion_solve_error">请填写三个已知值；只有 %1$s 未知</string>
+    <string name="tools_algebra_proportion_label_direct">解 a / b = c / d，求 %1$s</string>
+    <string name="tools_algebra_proportion_label_inverse">解 a × b = c × d，求 %1$s</string>
+    <string name="tools_algebra_proportion_saved">%1$s 比例，求 %2$s：%3$s</string>
+    <string name="tools_algebra_verification">验证</string>
+    <string name="tools_algebra_proportion_explanation_direct">两个比相等：a 增大时，c 按相同比例增大。三个值即可确定第四个值。</string>
+    <string name="tools_algebra_proportion_explanation_inverse">反比关系：一个量增大时另一个量减小，使乘积保持不变（例如工人数 × 天数）。</string>
+    <string name="tools_algebra_proportion_var_first">比例中的第一组</string>
+    <string name="tools_algebra_proportion_var_second">比例中的第二组</string>
+    <string name="tools_algebra_proportion_note_direct">分母为零会使比例无定义，因此 b 和 d 不得为零。</string>
+    <string name="tools_algebra_proportion_note_inverse">所求的值不能被零除：其乘积中的配对量不得为零。</string>
+
+    <!-- Average -->
+    <string name="tools_algebra_average_mean">平均值</string>
+    <string name="tools_algebra_average_weighted">加权</string>
+    <string name="tools_algebra_average_median">中位数</string>
+    <string name="tools_algebra_average_mode">众数</string>
+    <string name="tools_algebra_average_geometric">几何</string>
+    <string name="tools_algebra_average_geometric_mean">几何平均值</string>
+    <string name="tools_algebra_average_error_enter_data">请输入至少一个数字</string>
+    <string name="tools_algebra_average_data_explanation">请用逗号、分号或换行分隔输入数据集中的数字。</string>
+    <plurals name="tools_algebra_average_arithmetic_label">
+        <item quantity="other">%1$d 个值的算术平均值</item>
+    </plurals>
+    <string name="tools_algebra_average_step_add">将所有值相加：%1$s = %2$s</string>
+    <string name="tools_algebra_average_step_divide_count">除以个数：%1$s ÷ %2$d</string>
+    <string name="tools_algebra_average_explanation_mean">算术平均值将总和平均分配到各个值上。</string>
+    <string name="tools_algebra_average_var_sum">所有值之和</string>
+    <string name="tools_algebra_average_var_count">值的个数</string>
+    <string name="tools_algebra_average_weighted_mean">加权平均值</string>
+    <string name="tools_algebra_average_error_weights_count">每个值提供一个权重：有 %1$d 个值，但提供了 %2$d 个权重</string>
+    <string name="tools_algebra_average_error_weights_nonnegative">每个值提供一个非负权重</string>
+    <plurals name="tools_algebra_average_weighted_label">
+        <item quantity="other">%1$d 个值的加权平均值</item>
+    </plurals>
+    <string name="tools_algebra_average_caption_total_weight">权重总和：%1$s</string>
+    <string name="tools_algebra_average_step_multiply_weight">将每个值乘以其权重：%1$s</string>
+    <string name="tools_algebra_average_step_products_sum">乘积之和：%1$s</string>
+    <string name="tools_algebra_average_step_divide_weight">除以权重总和：%1$s ÷ %2$s</string>
+    <string name="tools_algebra_average_explanation_weighted">权重表示每个值的贡献程度；权重必须非负，且不能全为零。</string>
+    <string name="tools_algebra_average_explanation_weighted_short">求平均值前，先将每个值乘以其权重。</string>
+    <string name="tools_algebra_average_explanation_weighted_contributes">权重表示每个值的贡献程度。</string>
+    <plurals name="tools_algebra_average_median_label">
+        <item quantity="other">%1$d 个值的中位数</item>
+    </plurals>
+    <string name="tools_algebra_average_median_middle_odd">中间的值为 %1$s</string>
+    <string name="tools_algebra_average_median_middle_even">中间的两个值为 %1$s 和 %2$s；取它们的平均值</string>
+    <string name="tools_algebra_average_step_sort">将值排序：%1$s</string>
+    <string name="tools_algebra_average_step_with_count">共 %1$d 个值，%2$s</string>
+    <string name="tools_algebra_average_explanation_median">中位数将数据分成两半，不受极端值影响。</string>
+    <string name="tools_algebra_average_caption_no_mode">每个值都只出现一次，因此没有众数</string>
+    <string name="tools_algebra_average_explanation_no_mode">当所有值出现次数相同时，数据集没有众数。</string>
+    <string name="tools_algebra_average_modes_count">众数（%1$d）</string>
+    <string name="tools_algebra_average_step_count_frequency">统计每个值出现的次数</string>
+    <string name="tools_algebra_average_step_appears_most">%1$s 出现次数最多</string>
+    <string name="tools_algebra_average_step_shared_frequency">多个值并列最高频：%1$s</string>
+    <string name="tools_algebra_average_explanation_mode">数据集可以有一个众数、多个众数（多峰）或没有众数。</string>
+    <plurals name="tools_algebra_average_geometric_label">
+        <item quantity="other">%1$d 个值的几何平均值</item>
+    </plurals>
+    <string name="tools_algebra_average_caption_irrational">近似值——无理根</string>
+    <string name="tools_algebra_average_step_multiply_values">将所有值相乘：%1$s = %2$s</string>
+    <string name="tools_algebra_average_step_nth_root">对乘积开 %1$d 次方</string>
+    <string name="tools_algebra_average_explanation_geometric">适用于增长率和比率；每个值都必须严格为正。</string>
+    <string name="tools_algebra_data_set">数据集</string>
+    <string name="tools_algebra_weights">权重</string>
+    <string name="tools_algebra_data_summary">数据摘要</string>
+    <string name="tools_algebra_minimum">最小值</string>
+    <string name="tools_algebra_maximum">最大值</string>
+    <string name="tools_algebra_sorted">已排序</string>
+    <string name="tools_algebra_modes">众数</string>
+    <string name="tools_algebra_none_unique">无（所有值均不重复）</string>
+    <string name="tools_algebra_value_weight_row">值 %1$d × 权重</string>
+    <string name="tools_algebra_average_note">请用逗号、分号或换行分隔数字。数字中的空格视为千位分组（1 234 = 1234）。</string>
+    <plurals name="tools_algebra_average_saved">
+        <item quantity="other">%1$s（%2$d 个值）</item>
+    </plurals>
+    <string name="tools_algebra_average_saved_mean">平均值</string>
+    <string name="tools_algebra_average_saved_weighted">加权平均值</string>
+    <string name="tools_algebra_average_saved_median">中位数</string>
+    <string name="tools_algebra_average_saved_mode">众数</string>
+    <string name="tools_algebra_average_saved_geometric">几何平均值</string>
+
+    <!-- Ratio -->
+    <string name="tools_algebra_ratio_label">比</string>
+    <string name="tools_algebra_ratio_simplified">最简比</string>
+    <string name="tools_algebra_ratio_scaled">缩放后的比</string>
+    <string name="tools_algebra_ratio_shares">份额</string>
+    <string name="tools_algebra_ratio_unknown_share">未知份额</string>
+    <string name="tools_algebra_ratio_combined">合并比</string>
+    <string name="tools_algebra_ratio_comparison">比较</string>
+    <string name="tools_algebra_ratio_chained">连锁比</string>
+    <string name="tools_algebra_ratio_error_scale_factor">请输入有效的缩放倍数</string>
+    <string name="tools_algebra_ratio_error_total">请输入有效的总数</string>
+    <string name="tools_algebra_ratio_error_decimal_places">小数位数必须在 0 到 12 之间</string>
+    <string name="tools_algebra_ratio_error_known_share">请输入有效的已知份额</string>
+    <string name="tools_algebra_ratio_error_terms_whole">各项数值必须是整数</string>
+    <string name="tools_algebra_ratio_caption_divisor">除以最大公约数 %1$s</string>
+    <plurals name="tools_algebra_ratio_caption_unallocated">
+        <item quantity="other">份额合计为 %1$s；%2$s 无法用 %3$d 位小数表示</item>
+    </plurals>
+    <string name="tools_algebra_ratio_caption_remainder">余下的 %1$s 按每次一个单位分配</string>
+    <string name="tools_algebra_ratio_caption_exact_shares">份额合计恰好为 %1$s</string>
+    <string name="tools_algebra_ratio_caption_chained">%1$s 与 %2$s 通过公共项连接</string>
+    <string name="tools_algebra_ratio_terms">各项</string>
+    <string name="tools_algebra_ratio_integers_after_decimals">消去小数后的整数</string>
+    <string name="tools_algebra_ratio_greatest_common_divisor">最大公约数</string>
+    <string name="tools_algebra_ratio_simplified_form">最简形式</string>
+    <string name="tools_algebra_ratio_one_unit">一个比单位</string>
+    <string name="tools_algebra_ratio_known_term">已知项 %1$d</string>
+    <string name="tools_algebra_ratio_first_rescaled">缩放后的第一个比</string>
+    <string name="tools_algebra_ratio_second_rescaled">缩放后的第二个比</string>
+    <string name="tools_algebra_ratio_first_decimal">第一个比的小数形式</string>
+    <string name="tools_algebra_ratio_second_decimal">第二个比的小数形式</string>
+    <string name="tools_algebra_ratio_label_multiplied">比乘以 %1$s</string>
+    <string name="tools_algebra_ratio_label_split">将 %1$s 按 %2$s 分配</string>
+    <string name="tools_algebra_ratio_label_term">第 %1$d 项（比 %2$s）</string>
+    <string name="tools_algebra_ratio_share">份额 %1$d</string>
+    <string name="tools_algebra_ratio_share_term">份额 %1$d（项 %2$s）</string>
+    <string name="tools_algebra_ratio_step_verification">验证：%1$s</string>
+    <string name="tools_algebra_ratio_relation_less">第一个比更小</string>
+    <string name="tools_algebra_ratio_relation_equal">两个比相等</string>
+    <string name="tools_algebra_ratio_relation_greater">第一个比更大</string>
+    <string name="tools_algebra_ratio_explanation_simplify">将每一项除以最大公约数，即可得到比值相同的最小整数。</string>
+    <string name="tools_algebra_ratio_explanation_scale">缩放将每一项乘以同一个正数，因此比值不变。</string>
+    <string name="tools_algebra_ratio_explanation_split">每份与其对应项成比例；余数按每次一个单位分配，小数部分大的优先。</string>
+    <string name="tools_algebra_ratio_explanation_unknown">比确定了每一项代表多少份；知道任意一份即可求出每份的大小。</string>
+    <string name="tools_algebra_ratio_explanation_combine">第一个比的末项与第二个比的首项表示同一个量，因此合并前先将两个比缩放至该公共值。</string>
+    <string name="tools_algebra_ratio_explanation_compare">判定采用精确交叉相乘；显示时小数值四舍五入至 12 位有效数字。</string>
+    <string name="tools_algebra_ratio_mode_simplify">化简</string>
+    <string name="tools_algebra_ratio_mode_scale">缩放</string>
+    <string name="tools_algebra_ratio_mode_split_total">分配总数</string>
+    <string name="tools_algebra_ratio_mode_unknown_part">求未知部分</string>
+    <string name="tools_algebra_ratio_mode_combine">合并</string>
+    <string name="tools_algebra_ratio_mode_compare">比较</string>
+    <string name="tools_algebra_ratio_scale_factor">缩放倍数</string>
+    <string name="tools_algebra_ratio_total_to_split">待分配总数</string>
+    <string name="tools_algebra_ratio_decimal_places_money">金额小数位数</string>
+    <string name="tools_algebra_ratio_known_term_number">已知项序号（从 1 开始）</string>
+    <string name="tools_algebra_ratio_known_share">已知份额</string>
+    <string name="tools_algebra_ratio_unknown_term_number">未知项序号（从 1 开始）</string>
+    <string name="tools_algebra_ratio_first_ratio">第一个比</string>
+    <string name="tools_algebra_ratio_second_ratio">第二个比</string>
+    <string name="tools_algebra_ratio_note_combine">合并需要一个公共连接量：第一个比的末项与第二个比的首项表示同一个量。</string>
+    <string name="tools_algebra_ratio_note_compare">比以分数形式比较（a ÷ b）；由于交叉乘积是精确的，无需容差。</string>
+    <string name="tools_algebra_ratio_saved_simplify">化简</string>
+    <string name="tools_algebra_ratio_saved_scale">缩放</string>
+    <string name="tools_algebra_ratio_saved_split">分配总数</string>
+    <string name="tools_algebra_ratio_saved_unknown">未知部分</string>
+    <string name="tools_algebra_ratio_saved_combine">合并</string>
+    <string name="tools_algebra_ratio_saved_compare">比较</string>
+
+    <!-- Percentage -->
+    <string name="tools_algebra_percentage_whole">整体</string>
+    <string name="tools_algebra_percentage">百分比</string>
+    <string name="tools_algebra_percentage_change">变化</string>
+    <string name="tools_algebra_percentage_original_value">原始值</string>
+    <string name="tools_algebra_percentage_final_value">最终值</string>
+    <string name="tools_algebra_percentage_difference">差值</string>
+    <string name="tools_algebra_percentage_relative_difference">相对差</string>
+    <string name="tools_algebra_percentage_error_valid_part">请输入有效的部分值</string>
+    <string name="tools_algebra_percentage_error_valid_whole">请输入有效的整体值</string>
+    <string name="tools_algebra_percentage_error_zero_part" formatted="false">部分值不可能占整体的 0%，因此整体无定义</string>
+    <string name="tools_algebra_percentage_error_starting">请输入有效的起始值</string>
+    <string name="tools_algebra_percentage_error_final">请输入有效的最终值</string>
+    <string name="tools_algebra_percentage_error_first_percentage">请输入有效的第一个百分比</string>
+    <string name="tools_algebra_percentage_error_second_percentage">请输入有效的第二个百分比</string>
+    <string name="tools_algebra_percentage_error_first_value">请输入有效的第一个值</string>
+    <string name="tools_algebra_percentage_error_second_value">请输入有效的第二个值</string>
+    <string name="tools_algebra_percentage_unit_points">百分点</string>
+    <string name="tools_algebra_percentage_increase">增加</string>
+    <string name="tools_algebra_percentage_decrease">减少</string>
+    <string name="tools_algebra_percentage_no_change">无变化</string>
+    <!-- “求百分比”的公式卡文案与图例符号；数学记号保持不变。 -->
+    <string name="tools_algebra_percentage_formula_percent_of">金额 = 数值 × 百分比 ÷ 100</string>
+    <string name="tools_algebra_percentage_formula_percent_of_incomplete">金额 = 数值 × p ÷ 100</string>
+    <string name="tools_algebra_percentage_symbol_value">数值</string>
+    <string name="tools_algebra_percentage_label_percent_of">%1$s%% 的 %2$s</string>
+    <string name="tools_algebra_percentage_label_is_percent_of">%1$s 占 %2$s%% 的</string>
+    <string name="tools_algebra_percentage_label_as_percentage">%1$s 占 %2$s 的百分比</string>
+    <string name="tools_algebra_percentage_label_change">从 %1$s 到 %2$s 的变化</string>
+    <string name="tools_algebra_percentage_label_original">%1$s%% %2$s 前的原始值</string>
+    <plurals name="tools_algebra_percentage_label_final">
+        <item quantity="other">经过 %1$d 次变化后的最终值</item>
+    </plurals>
+    <string name="tools_algebra_percentage_label_compared">%1$s%% 与 %2$s%% 相比</string>
+    <string name="tools_algebra_percentage_label_relative">%1$s 与 %2$s 的相对差</string>
+    <string name="tools_algebra_percentage_caption_change">%1$s%% 的 %2$s</string>
+    <string name="tools_algebra_percentage_caption_effective">实际变化：%1$s%%</string>
+    <string name="tools_algebra_percentage_row_fraction">百分数化分数</string>
+    <string name="tools_algebra_percentage_row_base">基准值</string>
+    <string name="tools_algebra_percentage_row_fraction_of_whole">占整体的比例</string>
+    <string name="tools_algebra_percentage_row_absolute_change">绝对变化量</string>
+    <string name="tools_algebra_percentage_row_ratio_end_start">比值（终值 ÷ 起始值）</string>
+    <string name="tools_algebra_percentage_row_double_change">平方：×2 时的变化为</string>
+    <string name="tools_algebra_percentage_row_multiplier">乘数</string>
+    <string name="tools_algebra_percentage_row_check">验证：原始值 × 乘数</string>
+    <string name="tools_algebra_percentage_row_total_change">总变化</string>
+    <string name="tools_algebra_percentage_row_simple_sum">各百分比的简单相加</string>
+    <string name="tools_algebra_percentage_row_reversed">反向差值</string>
+    <string name="tools_algebra_percentage_row_relative_change">相对 %1$s%% 的变化</string>
+    <string name="tools_algebra_percentage_row_absolute_difference">绝对差</string>
+    <string name="tools_algebra_percentage_row_mean_reference">平均值（参考）</string>
+    <string name="tools_algebra_percentage_row_after">经过 %1$s%% 后</string>
+
+    <!-- Percentage: working, explanations and UI controls -->
+    <string name="tools_algebra_percentage_step_write_fraction">将百分数写成分数：%1$s%% = %1$s ÷ 100</string>
+    <string name="tools_algebra_percentage_step_multiply_value">乘以该值：%1$s × %2$s ÷ 100</string>
+    <string name="tools_algebra_percentage_step_result">结果：%1$s</string>
+    <string name="tools_algebra_percentage_step_part_formula">part = whole × p ÷ 100</string>
+    <string name="tools_algebra_percentage_step_rearrange">变形：whole = part × 100 ÷ p</string>
+    <string name="tools_algebra_percentage_step_whole_calc">whole = %1$s × 100 ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_divide_part">用部分值除以整体值：%1$s ÷ %2$s</string>
+    <string name="tools_algebra_percentage_step_multiply_hundred">乘以 100 得到百分数：× 100</string>
+    <string name="tools_algebra_percentage_step_result_percent">结果：%1$s%%</string>
+    <string name="tools_algebra_percentage_step_subtract">用最终值减去起始值：%1$s − %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_divide_start">除以起始值：%1$s ÷ %2$s</string>
+    <string name="tools_algebra_percentage_step_multiply_percent">乘以 100：%1$s%%</string>
+    <string name="tools_algebra_percentage_step_final_formula">final = original × (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_formula">original = final ÷ (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_calc">original = %1$s ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_start">从 %1$s 开始</string>
+    <string name="tools_algebra_percentage_step_apply">应用 %1$s%%：乘以 %2$s</string>
+    <string name="tools_algebra_percentage_step_final">最终值：%1$s</string>
+    <string name="tools_algebra_percentage_step_compound">百分比会复合计算——不能简单相加（%1$s%% 与 %2$s%%）</string>
+    <string name="tools_algebra_percentage_step_subtract_second">用第一个百分比减去第二个</string>
+    <string name="tools_algebra_percentage_step_points_calc">%1$s − %2$s = %3$s 个百分点</string>
+    <string name="tools_algebra_percentage_step_points_meaning">百分点直接比较两个百分数；相对变化则除以起始百分数</string>
+    <string name="tools_algebra_percentage_step_abs_difference">绝对差：|%1$s − %2$s| = %3$s</string>
+    <string name="tools_algebra_percentage_step_mean">参考平均值：(%1$s + %2$s) ÷ 2 = %3$s</string>
+    <string name="tools_algebra_percentage_step_scale_hundred">相除并换算为 100：%1$s%%</string>
+    <string name="tools_algebra_percentage_explanation_percent_of" formatted="false">百分比是分母为 100 的分数，因此一个值的 p% 就是 value × p ÷ 100。</string>
+    <string name="tools_algebra_percentage_explanation_find_whole" formatted="false">将 p% = part ÷ whole × 100 变形，即可由部分值及其百分比求出整体。</string>
+    <string name="tools_algebra_percentage_explanation_what_percent">将部分值表示为参考值的份额，并换算为以 100 为基准。</string>
+    <string name="tools_algebra_percentage_explanation_change">结果为正表示增加，为负表示减少。起始值不得为零。</string>
+    <string name="tools_algebra_percentage_explanation_original">除以产生最终值的乘数，即可撤销百分比变化。</string>
+    <string name="tools_algebra_percentage_explanation_successive">每次变化都作用于上一次的结果，因此百分比变化是相乘而非相加。</string>
+    <string name="tools_algebra_percentage_explanation_points" formatted="false">从 5% 增至 7% 是 +2 个百分点，也就是 +40% 的相对变化。</string>
+    <string name="tools_algebra_percentage_explanation_relative">以平均值为参考，因此结果对称：交换两个值得到相同的差。</string>
+    <string name="tools_algebra_percentage_var_amount">取百分比的数值</string>
+    <string name="tools_algebra_percentage_var_p" formatted="false">百分比，例如 15% 中的 15</string>
+    <string name="tools_algebra_percentage_var_expressing">待表示的数值</string>
+    <string name="tools_algebra_percentage_var_reference">参考值（不得为零）</string>
+    <string name="tools_algebra_percentage_var_starting">起始值</string>
+    <string name="tools_algebra_percentage_var_signed">每个带符号的百分比（+ 表示上升，− 表示下降）</string>
+    <string name="tools_algebra_percentage_var_later">后一个百分比</string>
+    <string name="tools_algebra_percentage_var_earlier">前一个百分比</string>
+    <string name="tools_algebra_percentage_mode_percent_of">求百分比</string>
+    <string name="tools_algebra_percentage_mode_find_whole" formatted="false">% 求整体</string>
+    <string name="tools_algebra_percentage_mode_what_percent" formatted="false">求 %</string>
+    <string name="tools_algebra_percentage_mode_original">求原始值</string>
+    <string name="tools_algebra_percentage_mode_successive">连续变化</string>
+    <string name="tools_algebra_percentage_mode_points">百分点</string>
+    <string name="tools_algebra_percentage_mode_relative">相对差</string>
+    <string name="tools_algebra_percentage_part">部分值</string>
+    <string name="tools_algebra_percentage_whole_reference">整体（参考值）</string>
+    <string name="tools_algebra_percentage_starting_value">起始值</string>
+    <string name="tools_algebra_percentage_percentage_change">百分比变化</string>
+    <string name="tools_algebra_percentage_changes">多个百分比变化</string>
+    <string name="tools_algebra_percentage_first_percentage">第一个百分比</string>
+    <string name="tools_algebra_percentage_second_percentage">第二个百分比</string>
+    <string name="tools_algebra_percentage_first_value">第一个值</string>
+    <string name="tools_algebra_percentage_second_value">第二个值</string>
+    <string name="tools_algebra_percentage_increase_toggle">该变化为增加</string>
+    <string name="tools_algebra_percentage_decrease_hint">若最终值来自减少，请关闭此开关</string>
+    <string name="tools_algebra_percentage_changes_note">正数使值增加，负数使值减少。请用逗号或换行分隔各次变化。</string>
+    <string name="tools_algebra_percentage_saved">%1$s · 模式 %2$s</string>
+    <string name="tools_algebra_percentage_saved_percent_of">求百分比</string>
+    <string name="tools_algebra_percentage_saved_find_whole" formatted="false">% 求整体</string>
+    <string name="tools_algebra_percentage_saved_what_percent" formatted="false">求 %</string>
+    <string name="tools_algebra_percentage_saved_change">变化</string>
+    <string name="tools_algebra_percentage_saved_original">求原始值</string>
+    <string name="tools_algebra_percentage_saved_successive">连续变化</string>
+    <string name="tools_algebra_percentage_saved_points">百分点</string>
+    <string name="tools_algebra_percentage_saved_relative">相对差</string>
+
+    <!-- Equations -->
+    <string name="tools_algebra_equations_linear">线性</string>
+    <string name="tools_algebra_equations_quadratic">二次</string>
+    <string name="tools_algebra_equations_system_mode">2×2 方程组</string>
+    <string name="tools_algebra_equations_linear_equation">线性方程</string>
+    <string name="tools_algebra_equations_quadratic_equation">二次方程</string>
+    <string name="tools_algebra_equations_system">2 × 2 方程组</string>
+    <string name="tools_algebra_equations_error_for_coefficient">请为 %1$s 输入有效数字</string>
+    <string name="tools_algebra_equations_every_value">%1$s 取任意值</string>
+    <string name="tools_algebra_equations_solved_variable">%1$s = %2$s</string>
+    <string name="tools_algebra_equations_two_roots">%1$s₁ = %2$s, %1$s₂ = %3$s</string>
+    <string name="tools_algebra_equations_complex_roots">无实根；%1$s = %2$s 或 %1$s = %3$s</string>
+    <string name="tools_algebra_equations_no_real_solution">无实数解</string>
+    <string name="tools_algebra_equations_caption_identity">0 = 0——该方程为恒等式</string>
+    <string name="tools_algebra_equations_caption_contradiction">含变量的项相消，留下不成立的等式</string>
+    <string name="tools_algebra_equations_caption_linear_route">x² 的系数为零，因此该方程为线性方程</string>
+    <string name="tools_algebra_equations_caption_two_roots">Δ > 0：两个不同的实根</string>
+    <string name="tools_algebra_equations_caption_double_root">Δ = 0：一个二重根</string>
+    <string name="tools_algebra_equations_caption_complex_roots">Δ &lt; 0：无实根，有两个共轭复根</string>
+    <string name="tools_algebra_equations_row_standard_form">标准形式</string>
+    <string name="tools_algebra_equations_row_coefficient">%1$s 的系数</string>
+    <string name="tools_algebra_equations_row_constant">常数项</string>
+    <string name="tools_algebra_equations_row_discriminant">判别式 Δ = b² − 4ac</string>
+    <string name="tools_algebra_equations_row_real_root">实根 %1$d</string>
+    <string name="tools_algebra_equations_row_complex_root">复根 %1$d</string>
+    <string name="tools_algebra_equations_row_solution">解 %1$d</string>
+    <string name="tools_algebra_equations_note_methods">适用于该方程组的方法：%1$s</string>
+    <string name="tools_algebra_equations_explanation_linear_error">将所有项移到左边，再除以变量的系数。</string>
+    <string name="tools_algebra_equations_explanation_identity">当系数和常数项都为零时，方程对任意值都成立。</string>
+    <string name="tools_algebra_equations_explanation_contradiction">矛盾方程无解：两边对应永不相交的平行线。</string>
+    <string name="tools_algebra_equations_explanation_linear_solution">当变量的系数不为零时，解是唯一的。</string>
+    <string name="tools_algebra_equations_explanation_quadratic_error">判别式 b² − 4ac 决定实根的个数。</string>
+    <string name="tools_algebra_equations_explanation_quadratic">Δ > 0 有两个实根，Δ = 0 有一个二重根，Δ &lt; 0 有两个共轭复根 a ± bi。</string>
+    <string name="tools_algebra_equations_explanation_system">每个方程都写成 a·x + b·y = c 的形式。</string>
+    <string name="tools_algebra_equations_system_hint">"第一个方程：a₁x + b₁y = c₁   ·   第二个方程：a₂x + b₂y = c₂"</string>
+    <string name="tools_algebra_equations_syntax_numbers">数字：小数可用 . 或 ,（2.5 或 2,5）</string>
+    <string name="tools_algebra_equations_syntax_variable">变量：一个字母或单词，默认为 x——也可输入 t、n、price …</string>
+    <string name="tools_algebra_equations_syntax_operators">"运算符：+  −  × 或 *  ÷ 或 /  ^（指数为 0、1 或 2）"</string>
+    <string name="tools_algebra_equations_syntax_implicit">隐式乘法：2x、3(x+1)、x(x−1) 均可</string>
+    <string name="tools_algebra_equations_syntax_fractions">分数：1/2 x + 3 = 4 使用精确的 1/2 作为系数</string>
+    <string name="tools_algebra_equations_syntax_equals">方程需要一个 = 号；两边都可以包含变量</string>
+    <string name="tools_algebra_equations_syntax_systems">方程组：输入 a·x + b·y = c 的六个系数 a₁, b₁, c₁, a₂, b₂, c₂</string>
+    <string name="tools_algebra_equations_syntax_functions">幂别名：sqr(x) 和 square(x) 表示 x²，cube(x) 表示 x³，pow(x, n) 在 n = 0、1 或 2 时表示 x^n，p 表示 π。cbrt 和 root(x, n) 仅在常数的根为精确值时可用。</string>
+    <string name="tools_algebra_equations_saved_linear">线性：%1$s</string>
+    <string name="tools_algebra_equations_saved_quadratic">二次：%1$s</string>
+    <string name="tools_algebra_equations_saved_system">方程组：%1$s x + %2$s y = %3$s；%4$s x + %5$s y = %6$s</string>
+
+    <!-- 补充：方程组求解方法、状态与随机种子占位 -->
+    <string name="tools_algebra_system_method_automatic">自动</string>
+    <string name="tools_algebra_system_method_cramer">克拉默法则</string>
+    <string name="tools_algebra_system_method_substitution">代入法</string>
+    <string name="tools_algebra_system_method_elimination">消元法</string>
+    <string name="tools_algebra_system_method_comparison">比较法</string>
+    <string name="tools_algebra_system_method_desc_automatic">根据方程组自动选择合适的方法。</string>
+    <string name="tools_algebra_system_method_desc_cramer">系数行列式直接给出每个未知数。</string>
+    <string name="tools_algebra_system_method_desc_substitution">将一个方程变形后代入另一个方程。</string>
+    <string name="tools_algebra_system_method_desc_elimination">将方程组合，使某个未知数相消。</string>
+    <string name="tools_algebra_system_method_desc_comparison">把两个方程都写成同一未知数在左边，再令它们相等。</string>
+    <string name="tools_algebra_system_status_infinitely_many">无穷多解</string>
+    <string name="tools_algebra_system_status_no_solution_conflict">无解（方程互相矛盾）</string>
+    <string name="tools_algebra_system_status_no_solution_inconsistent">无解（方程组不相容）</string>
+    <string name="tools_algebra_system_status_no_real">无实数解</string>
+    <string name="tools_algebra_system_status_not_reached">该方程组不在求解器处理范围内</string>
+    <string name="tools_algebra_system_status_undetermined">无穷多解（%1$s 不确定）</string>
+    <string name="tools_algebra_system_status_unique">唯一解：%1$s = %2$s，%3$s = %4$s</string>
+    <string name="tools_algebra_system_status_one">一个解：%1$s = %2$s，%3$s = %4$s</string>
+    <string name="tools_algebra_system_status_multiple">%1$d 个实数解</string>
+    <string name="tools_algebra_random_seed_placeholder">例如 42</string>
+</resources>

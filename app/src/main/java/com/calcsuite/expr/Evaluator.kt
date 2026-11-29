@@ -1,7 +1,9 @@
 package com.calcsuite.expr
 
 import com.calcsuite.core.ErrorKind
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.core.Num
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculator
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.MathContext
@@ -31,7 +33,14 @@ import kotlin.math.sqrt
 import kotlin.math.tan
 import kotlin.math.tanh
 
-internal class EvalException(val kind: ErrorKind, message: String) : Exception(message)
+internal class EvalException(
+    val kind: ErrorKind,
+    message: String,
+    val l10n: EngineErrorMessage? = null,
+) : Exception(message)
+
+private fun evalError(kind: ErrorKind, key: String, message: String, vararg args: Any): EvalException =
+    EvalException(kind, message, EngineErrorMessage(key, args.toList()))
 
 /** Result of evaluating an expression: value plus whether it is mathematically exact. */
 data class EvalValue(val value: BigDecimal, val exact: Boolean)
@@ -114,6 +123,13 @@ internal object EvalLimits {
 
     /** Largest `k` in `nCr`/`nPr`; larger values take too long to be useful. */
     const val MAX_COMBINATION_K = 10_000
+
+    /**
+     * Highest index for which `root` attempts an exactness check. Matches the
+     * keypad's index dialog: above this the floating-point root is still
+     * computed, but it is always reported as approximate.
+     */
+    const val MAX_EXACT_ROOT_DEGREE = 64
 }
 
 internal class Evaluator(
@@ -131,7 +147,11 @@ internal class Evaluator(
      */
     fun eval(node: Expr): EvalValue {
         if (depth >= maxDepth) {
-            throw EvalException(ErrorKind.Overflow, "Expression nesting is too deep")
+            throw evalError(
+                ErrorKind.Overflow,
+                EngineErrorKeysCalculator.PARSE_NESTING_TOO_DEEP,
+                "Expression nesting is too deep",
+            )
         }
         depth++
         return try {
@@ -184,7 +204,7 @@ internal class Evaluator(
             BinOp.Mul -> EvalValue(l.value.multiply(r.value, ctx), l.exact && r.exact)
             BinOp.Div -> divide(l, r)
             BinOp.Mod -> {
-                if (r.value.signum() == 0) throw EvalException(ErrorKind.DivisionByZero, "Cannot take the remainder with a zero divisor")
+                if (r.value.signum() == 0) throw evalError(ErrorKind.DivisionByZero, EngineErrorKeysCalculator.EVAL_REMAINDER_ZERO, "Cannot take the remainder with a zero divisor")
                 EvalValue(exactRemainder(l.value, r.value), l.exact && r.exact)
             }
             BinOp.Pow -> power(l, r)
@@ -192,7 +212,7 @@ internal class Evaluator(
     }
 
     private fun divide(l: EvalValue, r: EvalValue): EvalValue {
-        if (r.value.signum() == 0) throw EvalException(ErrorKind.DivisionByZero, "Division by zero")
+        if (r.value.signum() == 0) throw evalError(ErrorKind.DivisionByZero, EngineErrorKeysCalculator.EVAL_DIVISION_BY_ZERO, "Division by zero")
         val exact = try {
             EvalValue(l.value.divide(r.value), l.exact && r.exact)
         } catch (_: ArithmeticException) {
@@ -212,12 +232,12 @@ internal class Evaluator(
             // Check the decimal magnitude before materialising a BigInteger:
             // a value such as 1e999999 has a one-digit unscaled value but
             // toBigInteger() would allocate a million digits.
-            requireBoundedInteger(strippedExponent, "Exponent is too large")
+            requireBoundedInteger(strippedExponent, EngineErrorKeysCalculator.EVAL_EXPONENT_TOO_LARGE, "Exponent is too large")
             val ei = strippedExponent.toBigInteger()
             if (b.signum() == 0) {
                 return when {
-                    ei.signum() == 0 -> throw EvalException(ErrorKind.Domain, "0^0 is undefined")
-                    ei.signum() < 0 -> throw EvalException(ErrorKind.DivisionByZero, "0 raised to a negative power is undefined")
+                    ei.signum() == 0 -> throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_ZERO_TO_ZERO, "0^0 is undefined")
+                    ei.signum() < 0 -> throw evalError(ErrorKind.DivisionByZero, EngineErrorKeysCalculator.EVAL_ZERO_NEGATIVE_POWER, "0 raised to a negative power is undefined")
                     else -> EvalValue(BigDecimal.ZERO, true)
                 }
             }
@@ -237,22 +257,22 @@ internal class Evaluator(
             // Too large to compute exactly: fall through to floating point.
         }
         if (b.signum() < 0) {
-            throw EvalException(ErrorKind.Domain, "A negative number cannot be raised to a non-integer power (no real result)")
+            throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_NEGATIVE_NONINTEGER_POWER, "A negative number cannot be raised to a non-integer power (no real result)")
         }
         val result = b.toDouble().pow(e.toDouble())
-        return inexactOrThrow(result, "Power result is not representable")
+        return inexactOrThrow(result, "Power result is not representable", EngineErrorKeysCalculator.EVAL_POWER_NOT_REPRESENTABLE)
     }
 
     private fun factorial(v: EvalValue): EvalValue {
         val n = v.value.stripTrailingZeros()
-        if (n.scale() > 0) throw EvalException(ErrorKind.Domain, "Factorial requires an integer")
-        if (n.signum() < 0) throw EvalException(ErrorKind.Domain, "Factorial requires a non-negative integer")
+        if (n.scale() > 0) throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_FACTORIAL_INTEGER, "Factorial requires an integer")
+        if (n.signum() < 0) throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_FACTORIAL_NONNEGATIVE, "Factorial requires a non-negative integer")
         // The bound is checked on the decimal representation first, so a
         // huge exponent is rejected before toBigInteger() allocates anything.
-        requireBoundedInteger(n, "Factorial larger than 10000! is not supported")
+        requireBoundedInteger(n, EngineErrorKeysCalculator.EVAL_FACTORIAL_TOO_LARGE, "Factorial larger than 10000! is not supported")
         val ni = n.toBigInteger()
         if (ni > BigInteger.valueOf(10_000)) {
-            throw EvalException(ErrorKind.Overflow, "Factorial larger than 10000! is not supported")
+            throw evalError(ErrorKind.Overflow, EngineErrorKeysCalculator.EVAL_FACTORIAL_TOO_LARGE, "Factorial larger than 10000! is not supported")
         }
         var acc = BigInteger.ONE
         var i = 2
@@ -270,9 +290,10 @@ internal class Evaluator(
         val args = node.args.map { eval(it) }
         val d = args.map { it.value.toDouble() }
         val allExact = args.all { it.exact }
-        fun inexact(x: Double, what: String = node.name): EvalValue = inexactOrThrow(x, "\"${what}\" result is not representable")
-        fun require(condition: Boolean, message: String) {
-            if (!condition) throw EvalException(ErrorKind.Domain, message)
+        fun inexact(x: Double, what: String = node.name): EvalValue =
+            inexactOrThrow(x, "\"${what}\" result is not representable", EngineErrorKeysCalculator.EVAL_FUNCTION_NOT_REPRESENTABLE, what)
+        fun require(condition: Boolean, key: String, message: String, vararg args: Any) {
+            if (!condition) throw evalError(ErrorKind.Domain, key, message, *args)
         }
 
         return when (node.name) {
@@ -281,7 +302,7 @@ internal class Evaluator(
                 val nice = if (k != null) TrigTable.eval(node.name, k) else null
                 when {
                     nice != null -> EvalValue(nice.first, nice.second)
-                    k != null -> throw EvalException(ErrorKind.Domain, "tan is undefined at 90° + k·180°")
+                    k != null -> throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_TAN_UNDEFINED, "tan is undefined at 90° + k·180°")
                     else -> when (node.name) {
                         "sin" -> inexact(sin(toRadians(d[0])))
                         "cos" -> inexact(cos(toRadians(d[0])))
@@ -293,24 +314,24 @@ internal class Evaluator(
                 // A non-null table entry means "nice angle", not "zero sine":
                 // only sin = 0 (0°, 180°, …) is excluded.
                 val niceSin = niceOrNull("sin", args[0])
-                if (niceSin?.signum() == 0) throw EvalException(ErrorKind.Domain, "csc is undefined when sin is zero")
-                require(sin(toRadians(d[0])) != 0.0, "csc is undefined when sin is zero")
+                if (niceSin?.signum() == 0) throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_CSC_UNDEFINED, "csc is undefined when sin is zero")
+                require(sin(toRadians(d[0])) != 0.0, EngineErrorKeysCalculator.EVAL_CSC_UNDEFINED, "csc is undefined when sin is zero")
                 inexact(1.0 / sin(toRadians(d[0])))
             }
             "sec" -> {
-                require(cos(toRadians(d[0])) != 0.0, "sec is undefined when cos is zero")
+                require(cos(toRadians(d[0])) != 0.0, EngineErrorKeysCalculator.EVAL_SEC_UNDEFINED, "sec is undefined when cos is zero")
                 inexact(1.0 / cos(toRadians(d[0])))
             }
             "cot" -> {
-                require(tan(toRadians(d[0])) != 0.0, "cot is undefined when tan is zero")
+                require(tan(toRadians(d[0])) != 0.0, EngineErrorKeysCalculator.EVAL_COT_UNDEFINED, "cot is undefined when tan is zero")
                 inexact(1.0 / tan(toRadians(d[0])))
             }
             "asin" -> {
-                require(d[0] in -1.0..1.0, "asin requires a value between −1 and 1")
+                require(d[0] in -1.0..1.0, EngineErrorKeysCalculator.EVAL_ASIN_RANGE, "asin requires a value between −1 and 1")
                 angleResult(asin(d[0]))
             }
             "acos" -> {
-                require(d[0] in -1.0..1.0, "acos requires a value between −1 and 1")
+                require(d[0] in -1.0..1.0, EngineErrorKeysCalculator.EVAL_ACOS_RANGE, "acos requires a value between −1 and 1")
                 angleResult(acos(d[0]))
             }
             "atan" -> angleResult(atan(d[0]))
@@ -320,45 +341,65 @@ internal class Evaluator(
             "tanh" -> inexact(tanh(d[0]))
             "asinh" -> inexact(asinh(d[0]))
             "acosh" -> {
-                require(d[0] >= 1.0, "acosh requires a value ≥ 1")
+                require(d[0] >= 1.0, EngineErrorKeysCalculator.EVAL_ACOSH_RANGE, "acosh requires a value ≥ 1")
                 inexact(acosh(d[0]))
             }
             "atanh" -> {
-                require(d[0] > -1.0 && d[0] < 1.0, "atanh requires a value between −1 and 1")
+                require(d[0] > -1.0 && d[0] < 1.0, EngineErrorKeysCalculator.EVAL_ATANH_RANGE, "atanh requires a value between −1 and 1")
                 inexact(atanh(d[0]))
             }
             "ln" -> {
-                require(d[0] > 0, "ln requires a positive value")
+                require(d[0] > 0, EngineErrorKeysCalculator.EVAL_LN_POSITIVE, "ln requires a positive value")
                 inexact(ln(d[0]))
             }
             "log" -> {
                 if (args.size == 1) {
-                    require(d[0] > 0, "log requires a positive value")
+                    require(d[0] > 0, EngineErrorKeysCalculator.EVAL_LOG_POSITIVE, "log requires a positive value")
                     inexact(log10(d[0]))
                 } else {
-                    require(d[0] > 0, "log requires a positive value")
-                    require(d[1] > 0 && d[1] != 1.0, "log base must be positive and not equal to 1")
+                    require(d[0] > 0, EngineErrorKeysCalculator.EVAL_LOG_POSITIVE, "log requires a positive value")
+                    require(d[1] > 0 && d[1] != 1.0, EngineErrorKeysCalculator.EVAL_LOG_BASE, "log base must be positive and not equal to 1")
                     inexact(ln(d[0]) / ln(d[1]))
                 }
             }
+            "log10" -> {
+                require(d[0] > 0, EngineErrorKeysCalculator.EVAL_LOG_POSITIVE, "log requires a positive value")
+                inexact(log10(d[0]))
+            }
             "log2" -> {
-                require(d[0] > 0, "log2 requires a positive value")
+                require(d[0] > 0, EngineErrorKeysCalculator.EVAL_LOG2_POSITIVE, "log2 requires a positive value")
                 inexact(ln(d[0]) / ln(2.0))
             }
             "exp" -> inexact(exp(d[0]))
+            // These share `power()` with the ^ operator, so domain checks,
+            // exactness and overflow limits cannot drift between spellings.
+            "sqr" -> power(args[0], EvalValue(BigDecimal.valueOf(2), true))
+            "cube" -> power(args[0], EvalValue(BigDecimal.valueOf(3), true))
+            "pow" -> power(args[0], args[1])
             "sqrt" -> {
-                require(d[0] >= 0, "sqrt requires a non-negative value")
+                require(d[0] >= 0, EngineErrorKeysCalculator.EVAL_SQRT_NONNEGATIVE, "sqrt requires a non-negative value")
                 rootExactOrInexact(args[0].value, 2)
             }
             "cbrt" -> rootExactOrInexact(args[0].value, 3)
             "root" -> {
                 val n = d[1].roundToLong()
-                require(n != 0L, "root degree must not be zero")
-                if (n % 2 != 0L && args[0].value.signum() < 0) {
-                    inexact(-(-d[0]).pow(1.0 / n))
-                } else {
-                    require(d[0] >= 0, "Even root requires a non-negative value")
-                    inexact(d[0].pow(1.0 / n))
+                require(n != 0L, EngineErrorKeysCalculator.EVAL_ROOT_DEGREE_ZERO, "root degree must not be zero")
+                val negative = args[0].value.signum() < 0
+                require(!negative || n % 2 != 0L, EngineErrorKeysCalculator.EVAL_EVEN_ROOT_NONNEGATIVE, "Even root requires a non-negative value")
+                when {
+                    n == 1L -> args[0]
+                    n in 2L..EvalLimits.MAX_EXACT_ROOT_DEGREE.toLong() -> {
+                        // Perfect powers are exact (root(16, 4) = 2); genuinely
+                        // irrational roots keep the approximate flag.
+                        val magnitude = rootExactOrInexact(args[0].value.abs(), n.toInt())
+                        if (negative) EvalValue(magnitude.value.negate(), magnitude.exact) else magnitude
+                    }
+                    else -> {
+                        // Very large or negative indices: no bounded exactness
+                        // check, so the result stays approximate as before.
+                        val result = if (negative) -(-d[0]).pow(1.0 / n) else d[0].pow(1.0 / n)
+                        inexact(result)
+                    }
                 }
             }
             "abs" -> EvalValue(args[0].value.abs(), args[0].exact)
@@ -375,9 +416,9 @@ internal class Evaluator(
                 // Validate before toInt(): roundToLong() silently saturates and
                 // toInt() would truncate again, so neither is safe here.
                 val rawDigits = if (args.size == 2) args[1].value.stripTrailingZeros() else BigDecimal.ZERO
-                if (rawDigits.scale() > 0) throw EvalException(ErrorKind.Domain, "round requires an integer number of digits")
+                if (rawDigits.scale() > 0) throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_ROUND_DIGITS_INTEGER, "round requires an integer number of digits")
                 if (rawDigits.abs() > BigDecimal.valueOf(EvalLimits.MAX_ROUND_DIGITS.toLong())) {
-                    throw EvalException(ErrorKind.Overflow, "round digits must be between −1000 and 1000")
+                    throw evalError(ErrorKind.Overflow, EngineErrorKeysCalculator.EVAL_ROUND_DIGITS_RANGE, "round digits must be between −1000 and 1000")
                 }
                 val digits = rawDigits.toInt()
                 requireRoundingScaleSafe(args[0].value)
@@ -402,7 +443,7 @@ internal class Evaluator(
             "hypot" -> inexact(hypot(d[0], d[1]))
             "deg" -> EvalValue(args[0].value.multiply(BigDecimal(180), ctx).divide(Consts.PI, ctx), false)
             "rad" -> EvalValue(args[0].value.multiply(Consts.PI, ctx).divide(BigDecimal(180), ctx), false)
-            else -> throw EvalException(ErrorKind.Syntax, "Unknown function \"${node.name}\"")
+            else -> throw evalError(ErrorKind.Syntax, EngineErrorKeysCalculator.EVAL_UNKNOWN_FUNCTION, "Unknown function \"${node.name}\"", node.name)
         }
     }
 
@@ -412,24 +453,24 @@ internal class Evaluator(
      * `BigDecimal("1e999999")` has scale −999999 and precision 1; its decimal
      * magnitude is `precision − scale` digits.
      */
-    private fun requireBoundedInteger(value: BigDecimal, message: String) {
+    private fun requireBoundedInteger(value: BigDecimal, key: String, message: String, vararg args: Any) {
         val magnitudeDigits = value.precision().toLong() - value.scale().toLong()
         if (magnitudeDigits > EvalLimits.MAX_INTEGER_DIGITS.toLong()) {
-            throw EvalException(ErrorKind.Overflow, message)
+            throw evalError(ErrorKind.Overflow, key, message, *args)
         }
     }
 
     /** Rejects values whose trailing zeroes would have to be materialised. */
     private fun requireRoundingScaleSafe(value: BigDecimal) {
         if (value.scale() < -EvalLimits.MAX_SCALE) {
-            throw EvalException(ErrorKind.Overflow, "Value is too large to round")
+            throw evalError(ErrorKind.Overflow, EngineErrorKeysCalculator.EVAL_ROUND_TOO_LARGE, "Value is too large to round")
         }
     }
 
     private fun requireInteger(v: EvalValue, fn: String): BigInteger {
         val stripped = v.value.stripTrailingZeros()
-        if (stripped.scale() > 0) throw EvalException(ErrorKind.Domain, "$fn requires integer arguments")
-        requireBoundedInteger(stripped, "Integer argument is too large")
+        if (stripped.scale() > 0) throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_REQUIRES_INTEGER, "$fn requires integer arguments", fn)
+        requireBoundedInteger(stripped, EngineErrorKeysCalculator.EVAL_INTEGER_TOO_LARGE, "Integer argument is too large")
         return stripped.toBigInteger()
     }
 
@@ -437,17 +478,17 @@ internal class Evaluator(
         val n = requireInteger(nVal, if (ordered) "nPr" else "nCr")
         val r = requireInteger(rVal, if (ordered) "nPr" else "nCr")
         if (n.signum() < 0 || r.signum() < 0) {
-            throw EvalException(ErrorKind.Domain, "n and r must be non-negative integers")
+            throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_NCR_NONNEGATIVE, "n and r must be non-negative integers")
         }
-        if (r > n) throw EvalException(ErrorKind.Domain, "r must not exceed n")
+        if (r > n) throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_R_EXCEEDS_N, "r must not exceed n")
         if (n > BigInteger.valueOf(1_000_000)) {
-            throw EvalException(ErrorKind.Overflow, "n is too large (limit 1,000,000)")
+            throw evalError(ErrorKind.Overflow, EngineErrorKeysCalculator.EVAL_N_TOO_LARGE, "n is too large (limit 1,000,000)")
         }
         val k = if (ordered) r else minOf(r, n.subtract(r))
         // n alone is not enough: nCr(1000000, 500000) is a 15-character input
         // with an astronomical result and would run for a very long time.
         if (k > BigInteger.valueOf(EvalLimits.MAX_COMBINATION_K.toLong())) {
-            throw EvalException(ErrorKind.Overflow, "Too many terms to compute exactly (limit 10000)")
+            throw evalError(ErrorKind.Overflow, EngineErrorKeysCalculator.EVAL_TERMS_LIMIT, "Too many terms to compute exactly (limit 10000)")
         }
         var result = BigInteger.ONE
         var i = 0
@@ -457,25 +498,40 @@ internal class Evaluator(
             i++
             if (!ordered) result = result.divide(BigInteger.valueOf(i.toLong()))
             if (result.bitLength() > 1_000_000) {
-                throw EvalException(ErrorKind.Overflow, "The result is too large to compute")
+                throw evalError(ErrorKind.Overflow, EngineErrorKeysCalculator.EVAL_RESULT_TOO_LARGE, "The result is too large to compute")
             }
         }
         return EvalValue(BigDecimal(result), nVal.exact && rVal.exact)
     }
 
+    /**
+     * Real n-th root of a non-negative [value], shared by `sqrt`, `cbrt` and
+     * `root`. The floating-point candidate is verified by raising it back to
+     * [degree], so perfect integer and rational powers are returned exactly and
+     * the UI does not mislabel them with "≈".
+     */
     private fun rootExactOrInexact(value: BigDecimal, degree: Int): EvalValue {
         val d = value.toDouble()
-        val result = if (degree == 2) sqrt(d) else cbrt(d)
-        if (!result.isFinite()) throw EvalException(ErrorKind.Overflow, "Root result is not representable")
-        val candidate = BigDecimal.valueOf(result)
-        // Check whether the real root is exact by raising the candidate back.
-        val back = try {
-            candidate.pow(degree).round(MathContext(30, RoundingMode.HALF_UP))
-        } catch (_: ArithmeticException) {
-            null
+        val result = when (degree) {
+            2 -> sqrt(d)
+            3 -> cbrt(d)
+            else -> d.pow(1.0 / degree)
         }
-        val exact = back != null && back.compareTo(value.round(MathContext(30, RoundingMode.HALF_UP))) == 0
-        return EvalValue(if (exact) candidate.stripTrailingZeros() else candidate, exact)
+        if (!result.isFinite()) throw evalError(ErrorKind.Overflow, EngineErrorKeysCalculator.EVAL_ROOT_NOT_REPRESENTABLE, "Root result is not representable")
+        val roundedValue = value.round(MathContext(30, RoundingMode.HALF_UP))
+        fun isExact(candidate: BigDecimal): Boolean = try {
+            candidate.pow(degree).round(MathContext(30, RoundingMode.HALF_UP))
+                .compareTo(roundedValue) == 0
+        } catch (_: ArithmeticException) {
+            false
+        }
+        val raw = BigDecimal.valueOf(result)
+        if (isExact(raw)) return EvalValue(raw.stripTrailingZeros(), true)
+        // A perfect power can land one ulp off (e.g. pow(27, 1/3) =
+        // 3.0000000000000004). Try the short decimal before calling it inexact.
+        val snapped = raw.round(MathContext(15, RoundingMode.HALF_UP)).stripTrailingZeros()
+        if (snapped != raw && isExact(snapped)) return EvalValue(snapped, true)
+        return EvalValue(raw, false)
     }
 
     private fun isTanUndefined(x: BigDecimal): Boolean = false
@@ -492,7 +548,7 @@ internal class Evaluator(
      * turns 30.000000000000004 into exactly 30.
      */
     private fun angleResult(radians: Double): EvalValue = when (angleMode) {
-        AngleMode.RAD -> inexactOrThrow(radians, "Angle result is not representable")
+        AngleMode.RAD -> inexactOrThrow(radians, "Angle result is not representable", EngineErrorKeysCalculator.EVAL_ANGLE_NOT_REPRESENTABLE)
         else -> {
             val converted = BigDecimal.valueOf(fromRadians(radians))
             val twice = converted.multiply(BigDecimal(2), MathContext(40)).setScale(0, RoundingMode.HALF_UP)
@@ -517,9 +573,9 @@ internal class Evaluator(
         AngleMode.RAD -> x
     }
 
-    private fun inexactOrThrow(x: Double, message: String): EvalValue {
-        if (x.isNaN()) throw EvalException(ErrorKind.Domain, "The result is not a number")
-        if (x.isInfinite()) throw EvalException(ErrorKind.Overflow, message)
+    private fun inexactOrThrow(x: Double, message: String, key: String, vararg args: Any): EvalValue {
+        if (x.isNaN()) throw evalError(ErrorKind.Domain, EngineErrorKeysCalculator.EVAL_NOT_A_NUMBER, "The result is not a number")
+        if (x.isInfinite()) throw evalError(ErrorKind.Overflow, key, message, *args)
         return EvalValue(BigDecimal.valueOf(x), false)
     }
 }

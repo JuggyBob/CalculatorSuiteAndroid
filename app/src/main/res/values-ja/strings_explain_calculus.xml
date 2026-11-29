@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    微積分の解説カード用日本語テキスト。キー、数式、記号、変数名は英語版と同じです。
+     動的な値は位置指定の引数（%1$s、%2$d、...）で渡されるため、日本語の語順に合わせて並べ替えています。
+-->
+<resources>
+    <!-- 微分 -->
+    <string name="explain_calculus_derivative_definition">微分は、関数がどれだけ速く変化するかを測ります。曲線上の点における接線の傾きで、2 つの点が近づくときの弦の傾きの極限として求められます。</string>
+    <string name="explain_calculus_derivative_symbol_0">f を x について微分したもの</string>
+    <string name="explain_calculus_derivative_symbol_1">次の式を x について微分する</string>
+    <string name="explain_calculus_derivative_symbol_2">x の小さな変化。中心差分による確認に使われます</string>
+    <string name="explain_calculus_derivative_symbol_3">傾きを測る点</string>
+    <string name="explain_calculus_derivative_condition_0">式は選択した変数の関数として解釈できる必要があります。</string>
+    <string name="explain_calculus_derivative_condition_1">接線の傾きを定義するには、上記の極限がその点で存在しなければなりません。</string>
+    <string name="explain_calculus_derivative_condition_2">偏微分では、他のすべての変数を固定します。</string>
+    <string name="explain_calculus_derivative_method">式は木構造に変換され、和・積・商・冪・連鎖の各法則で微分されます。表示される導関数は簡略化されてから示され、計算過程には使った法則が記されます。</string>
+    <string name="explain_calculus_derivative_step_no_result">導関数が得られませんでした。式が解釈できることと、微分器が扱える関数であることを確認してください。</string>
+    <!-- エンジンの法則ラベル。数式は引数として渡されるため翻訳しません。 -->
+    <string name="explain_calculus_derivative_step_rule_sum_difference">和・差の法則：各項を個別に微分します。</string>
+    <string name="explain_calculus_derivative_step_rule_product">積の法則：%1$s</string>
+    <string name="explain_calculus_derivative_step_rule_quotient">商の法則：%1$s</string>
+    <string name="explain_calculus_derivative_step_rule_power_chain">べき乗・連鎖律：d/d%1$s a^b = a^b · (b\'·ln a + b·a\'/a).</string>
+    <string name="explain_calculus_derivative_step_rule_chain">連鎖律：d/d%1$s f(g) = f\'(g)·g\'.</string>
+    <string name="explain_calculus_derivative_step_rule_constant">定数の法則：定数の導関数は 0 です。</string>
+    <string name="explain_calculus_derivative_interpretation">答えは、定義されている任意の %2$s における %1$s の傾きを表します。「特定の点での確認」カードは、選んだ値で f と f′ の両方を評価します。</string>
+    <string name="explain_calculus_derivative_verification">「特定の点での確認」カードは、選んだ %1$s における表示された f′ と中心差分 (f(%1$s+h) − f(%1$s−h)) ÷ 2h（h = 1e-6）を比較します。0.1 パーセント以内で一致すれば、その点での記号的な答えが確認されたことになります。</string>
+    <string name="explain_calculus_derivative_limitations">微分器が扱える関数については記号的に微分します。未知の関数はここでは微分できません。数値確認は 1 点のみを調べます。繰り返しの微分はテイラー級数ツールの役割です。</string>
+
+    <!-- 積分 -->
+    <string name="explain_calculus_integral_definition">不定積分は微分の逆操作で、F′(x) = f(x) が成り立ちます。定積分は曲線と水平軸の間の符号付き面積を足し合わせるため、軸より下の面積は負に数えられます。</string>
+    <string name="explain_calculus_integral_symbol_0">不定積分。不定積分関数の族を表します</string>
+    <string name="explain_calculus_integral_symbol_1">微分すると f(x) になる不定積分関数</string>
+    <string name="explain_calculus_integral_symbol_2">積分定数。すべての不定積分関数に共通です</string>
+    <string name="explain_calculus_integral_symbol_3">定積分の下限と上限</string>
+    <string name="explain_calculus_integral_symbol_4">積分される関数。被積分関数と呼びます</string>
+    <string name="explain_calculus_integral_condition_0">初等的な不定積分関数が見つからない場合、不定積分パネルはその旨を表示します。</string>
+    <string name="explain_calculus_integral_condition_1">定積分には区間全体で f が定義されている必要があります。区間内に特異点がある場合は、値を与えずに報告します。</string>
+    <string name="explain_calculus_integral_condition_2">上限と下限を入れ替えると、定積分の答えの符号が変わります。</string>
+    <string name="explain_calculus_integral_method">不定積分は既知のパターンに当てはめて不定積分関数を求め、簡略化します。定積分は適応型シンプソン法で数値積分するため、不定積分関数への代入は行いません。</string>
+    <string name="explain_calculus_integral_step_no_result">定積分の結果が得られませんでした。式と 2 つの境界を確認してください。</string>
+    <string name="explain_calculus_integral_interpretation">不定積分の値は定数だけが異なる関数の族です。%1$s について、定積分の値は %2$s から %3$s までの符号付き面積です。負の値は曲線が軸より下にある部分が多いことを意味します。</string>
+    <string name="explain_calculus_integral_verification_zero_width">2 つの境界が等しいため、区間の幅は 0 となり、関数をサンプリングせずに値 0 が得られます。</string>
+    <string name="explain_calculus_integral_verification_simpson">適応型シンプソン法は、区間全体の推定値と 2 つの半区間の推定値の和を比較します。相対誤差が 1e-13 を超える間は分割を進め、最大深さは 24 です。サンプルが未定義の場合は特異点を報告します。</string>
+    <string name="explain_calculus_integral_limitations">不定積分パネルは、多項式、1/x、e^x、sin、cos、およびそれらの和と定数倍を認識します。それ以外は初等的な不定積分関数がないと報告します。定積分の値は、初等的な不定積分関数が存在する場合でも数値です。グラフの塗りつぶしは描画であり、計算された値ではありません。</string>
+
+    <!-- 極限 -->
+    <string name="explain_calculus_limit_definition">極限とは、変数がある点に近づくときに関数が近づく値です。その点で関数が定義されていなくても、極限は存在し得ます。</string>
+    <string name="explain_calculus_limit_symbol_0">極限演算子</string>
+    <string name="explain_calculus_limit_symbol_1">変数が選択された片側または両側から点に近づく</string>
+    <string name="explain_calculus_limit_symbol_2">挙動を調べる関数</string>
+    <string name="explain_calculus_limit_symbol_3">関数が近づく値</string>
+    <string name="explain_calculus_limit_condition_0">点は数値でなければなりません。Infinity と -Infinity は無限大での推移を要求します。</string>
+    <string name="explain_calculus_limit_condition_1">直接代入で極限が得られるのは、関数が連続な場合だけです。</string>
+    <string name="explain_calculus_limit_condition_2">両側極限では、左側と右側の値が一致しなければなりません。</string>
+    <string name="explain_calculus_limit_method">まず直接代入を試みます。未定義の場合は、点から少し離れた選択された側をサンプリングするか、無限大での極限には変数の大きな値をサンプリングします。</string>
+    <string name="explain_calculus_limit_step_no_result">極限が得られませんでした。式と近づく点を確認してください。</string>
+    <string name="explain_calculus_limit_interpretation">値は、%2$s が %3$s に近づくときの %1$s の推移です。「極限は存在しない」という表示は、サンプリングした両側の値が一致しないか、有限の推移が見つからなかったことを意味します。</string>
+    <string name="explain_calculus_limit_verification">ツールは使用した方法を表示します。両側の数値極限では %1$s ± 1e-4 で f を評価し、2 つの値の相対差が 1 パーセント以内の場合だけ答えを受け入れます。無限大では ±10⁶、さらにその 10 倍の大きさで評価します。</string>
+    <string name="explain_calculus_limit_limitations">数値極限は小さな偏移量からの推定であるため、変化が速い関数や振動する関数では誤ることがあります。ツールは手計算で代数的に約分しません。片側の答えは選択した側に依存します。</string>
+
+    <!-- 級数 -->
+    <string name="explain_calculus_series_definition">無限級数は数列の項をすべて足したものです。部分和が有限の値に近づくとき収束し、そうでないとき発散します。</string>
+    <string name="explain_calculus_series_symbol_0">指定した添字の範囲にわたって項を足す</string>
+    <string name="explain_calculus_series_symbol_1">等比級数の一定の比</string>
+    <string name="explain_calculus_series_symbol_2">最初の項から最後の項まで動く添字</string>
+    <string name="explain_calculus_series_symbol_3">入力された最初と最後の添字</string>
+    <string name="explain_calculus_series_symbol_4">添字 %1$s における項の値</string>
+    <string name="explain_calculus_series_condition_0">閉形式が使われるのは、数値の比 r を持つ r^%1$s という項の場合だけです。</string>
+    <string name="explain_calculus_series_condition_1">等比級数の閉形式には |r| &lt; 1 が必要です。そうでなければ級数は発散します。</string>
+    <string name="explain_calculus_series_condition_2">部分和は最大 5000 項です。</string>
+    <string name="explain_calculus_series_method">エンジンは r^%1$s を認識して等比級数の和を適用するか、項が小さくなっているかを調べます。それ以外の項では有限個の項を足し、その部分和を表示します。</string>
+    <string name="explain_calculus_series_step_no_result">級数の結果が得られませんでした。式と 2 つの添字を確認してください。</string>
+    <string name="explain_calculus_series_interpretation">%1$s について、判定は級数に有限の和があるかどうかを示し、分かっている場合は閉形式も示します。部分和の判定は入力された範囲の合計にすぎず、無限級数についての結論ではありません。</string>
+    <string name="explain_calculus_series_verification">等比の項では、計算過程に比を表示し、r^%1$s ÷ (1 − r) を使う前に |r| と 1 を比較します。それ以外の項では、最初の添字の項と 50 個後の項を比較して、項が 0 に近づくかどうかを調べます。</string>
+    <string name="explain_calculus_series_limitations">ここで閉形式を持つのは等比の項だけです。その他の判定は項の大きさの有限的な確認によるもので、一般的な収束の証明ではありません。5000 項を超える範囲は受け付けません。</string>
+
+    <!-- テイラー級数 -->
+    <string name="explain_calculus_taylor_definition">テイラー級数は、点の近くの関数を (x − a) の冪の和として表します。係数はその点での関数の導関数から得られます。a = 0 まわりの級数はマクローリン級数と呼ばれます。</string>
+    <string name="explain_calculus_taylor_symbol_0">展開の中心。ここでは %1$s</string>
+    <string name="explain_calculus_taylor_symbol_1">中心で評価した k 次導関数</string>
+    <string name="explain_calculus_taylor_symbol_2">k の階乗。この導関数を割るものです</string>
+    <string name="explain_calculus_taylor_symbol_3">保持する最高次の冪。0 から 12</string>
+    <string name="explain_calculus_taylor_symbol_4">中心の近くで級数を使う点</string>
+    <string name="explain_calculus_taylor_condition_0">関数は中心で定義されている必要があります。</string>
+    <string name="explain_calculus_taylor_condition_1">選んだ次数までのすべての導関数が記号的に微分可能でなければなりません。</string>
+    <string name="explain_calculus_taylor_condition_2">次数は 0 から 12 の整数でなければなりません。</string>
+    <string name="explain_calculus_taylor_method">ツールは式を繰り返し微分し、各段階で簡略化し、各導関数を中心で評価して k! で割ります。すべての係数が「項」カードに表示されます。</string>
+    <string name="explain_calculus_taylor_step_no_result">展開が得られませんでした。式、中心、および 0 から 12 の次数を確認してください。</string>
+    <string name="explain_calculus_taylor_interpretation">%1$s について、判定は次数を示し、「項」カードは定数項と各係数を一覧します。その次数で打ち切ると誤差項が残るため、中心から離れると級数は近似になります。</string>
+    <string name="explain_calculus_taylor_verification">「項」カードには f(%1$s) と各係数 f⁽ᵏ⁾(%1$s) ÷ k! が表示されるため、それぞれを入力した関数の中心での導関数と比較できます。導関数がその点で未定義の場合は、その旨が計算過程に示されます。</string>
+    <string name="explain_calculus_taylor_limitations">係数は厳密値ではなく倍精度で評価されます。次数は最大 12 で、級数が信頼できるのは中心の近くだけです。ツールは誤差項を見積もりません。</string>
+
+    <!-- 総和と総積 -->
+    <string name="explain_calculus_sum_product_definition">総和は、範囲内の各整数の添字における式の値を足します。総積は同じ値を掛け合わせます。</string>
+    <string name="explain_calculus_sum_product_symbol_0">添字の範囲にわたって項を足す</string>
+    <string name="explain_calculus_sum_product_symbol_1">添字の範囲にわたって因式を掛ける</string>
+    <string name="explain_calculus_sum_product_symbol_2">添字 %1$s で評価した項または因式</string>
+    <string name="explain_calculus_sum_product_symbol_3">最初と最後の整数の添字</string>
+    <string name="explain_calculus_sum_product_symbol_4">1 ずつ増える添字</string>
+    <string name="explain_calculus_sum_product_condition_0">両方の境界は整数で、上限は下限より小さくしてはいけません。</string>
+    <string name="explain_calculus_sum_product_condition_1">範囲内のすべての項または因式が定義されている必要があります。</string>
+    <string name="explain_calculus_sum_product_condition_2">総和は最大 100000 項、総積は最大 5000 個の因式です。</string>
+    <string name="explain_calculus_sum_product_method">エンジンは各整数の添字で式を評価し、倍精度で和または積を蓄積します。計算過程には使った値の個数が示されます。</string>
+    <string name="explain_calculus_sum_product_step_no_sum">和が得られませんでした。式と 2 つの添字を確認してください。</string>
+    <string name="explain_calculus_sum_product_interpretation">答えは、入力された正確な範囲にわたって %1$s の値を足すか掛けるものです。どちらかの境界を変えると、使われる値の数が変わります。</string>
+    <string name="explain_calculus_sum_product_verification">計算過程には評価した項または因式の数が表示されるため、範囲を入力と照らして確認できます。式が未定義になる最初の添字で、エンジンは定義域エラーとして停止します。</string>
+    <string name="explain_calculus_sum_product_limitations">結果は倍精度の蓄積であり、厳密な和や積ではありません。対応する添字は 1 つだけです。総和で 100000 項、総積で 5000 個の因式を超える範囲は受け付けません。</string>
+
+    <!-- 根 -->
+    <string name="explain_calculus_roots_definition">関数の根とは f(x) = 0 となる x の値です。グラフでは水平軸との交点、または曲線が軸に接する点です。</string>
+    <string name="explain_calculus_roots_symbol_0">零点を求める関数</string>
+    <string name="explain_calculus_roots_symbol_1">関数を 0 にする値</string>
+    <string name="explain_calculus_roots_symbol_2">探索区間の両端</string>
+    <string name="explain_calculus_roots_symbol_3">1 つの根を含むことが分かっている短い区間</string>
+    <string name="explain_calculus_roots_condition_0">区間は下限が上限より小さくなければならず、f は区間内で定義されている必要があります。</string>
+    <string name="explain_calculus_roots_condition_1">二分法には、区間の両端で f の符号が変わることが必要です。</string>
+    <string name="explain_calculus_roots_condition_2">関数は区間上で連続であるべきです。飛びがあると交点に見えることがあります。</string>
+    <string name="explain_calculus_roots_method">エンジンは区間を 2000 点で走査し、符号が変わる区間を幅 1e-12 になるまで二分し、ニュートン法で根を仕上げます。1e-8 より近い結果は統合されます。</string>
+    <string name="explain_calculus_roots_step_no_result">根が得られませんでした。式と探索区間を確認してください。</string>
+    <string name="explain_calculus_roots_interpretation">報告される各数値は、走査の許容誤差内で %1$s を 0 にします。結果が空の場合は、この区間で符号の変化が見つからなかったことを意味し、関数に根が全くないことを意味しません。</string>
+    <string name="explain_calculus_roots_verification">すべての根は関数が符号を変える区間から得られ、区間の幅が 1e-12 以下になるまで精密化されます。計算過程には見つかった根の数と走査した区間が表示されます。</string>
+    <string name="explain_calculus_roots_limitations">軸に接するだけで符号が変わらない根は見つかりません。非常に近い根は統合されることがあり、複素根はこのツールの対象外です。探索されるのは選択した区間だけです。</string>
+
+    <!-- 極値 -->
+    <string name="explain_calculus_extrema_definition">極値は局所的な最大値または最小値です。内部の停留点では 1 次導関数が 0 になり、2 次導関数がその種類を判定します。</string>
+    <string name="explain_calculus_extrema_symbol_0">1 次導関数。停留点では 0 になります</string>
+    <string name="explain_calculus_extrema_symbol_1">2 次導関数。その符号が点の種類を分類します</string>
+    <string name="explain_calculus_extrema_symbol_2">停留点の位置</string>
+    <string name="explain_calculus_extrema_symbol_3">停留点を探す区間</string>
+    <string name="explain_calculus_extrema_condition_0">調べる点で関数が記号的に微分可能でなければなりません。</string>
+    <string name="explain_calculus_extrema_condition_1">点は選択した区間の内側になければなりません。端点は調べません。</string>
+    <string name="explain_calculus_extrema_condition_2">最大値か最小値と判定するには、2 次導関数が 0 でないことが必要です。</string>
+    <string name="explain_calculus_extrema_method">ツールは f を微分し、区間内で f′ の根を探して各点で f を評価します。評価できる場合は f″ で、そうでない場合は f′ の中心差分で各点を分類します。</string>
+    <string name="explain_calculus_extrema_step_no_result">停留点が得られませんでした。式と区間を確認してください。</string>
+    <string name="explain_calculus_extrema_interpretation">%1$s の各行は x、f(x) の値、および分類を示します。結果は局所的なものであり、近くの点や区間外の点がより高く、あるいはより低いことがあります。</string>
+    <string name="explain_calculus_extrema_verification">各点は区間内における表示された 1 次導関数の根であり、その分類はその点での 2 次導関数の符号に従います。計算過程には f′ と見つかった点の数が表示されます。</string>
+    <string name="explain_calculus_extrema_limitations">端点と停留点でない角は対象外です。走査では、f′ が符号を変えずに 0 に接する停留点を見逃すことがあります。f″ = 0 の場合は、明確な最大値や最小値ではなく停留点として報告されます。</string>
+
+    <!-- グラフ -->
+    <string name="explain_calculus_graph_definition">グラフは、変数に対する関数の値を描きます。同じ図に、破線で導関数、2 つの境界の間で関数を塗りつぶした面積も表示できます。</string>
+    <string name="explain_calculus_graph_symbol_0">描画される実線の曲線</string>
+    <string name="explain_calculus_graph_symbol_1">破線の曲線。f の記号的な導関数です</string>
+    <string name="explain_calculus_graph_symbol_2">水平軸。グラフは常に x に沿って描画されます</string>
+    <string name="explain_calculus_graph_symbol_3">曲線の下の塗りつぶしの境界</string>
+    <string name="explain_calculus_graph_condition_0">式が解釈できる必要があります。そうでない場合、ツールは描画するものがないと表示します。</string>
+    <string name="explain_calculus_graph_condition_1">プロットは、式に他の文字があっても x を独立変数として使います。</string>
+    <string name="explain_calculus_graph_condition_2">描画されるのは有限のサンプル値だけです。未定義、無限、および非常に大きな値は、スパイクを作らずに曲線を途切れさせます。</string>
+    <string name="explain_calculus_graph_method">関数は表示幅全体で 120 から 900 点でサンプリングされ、値が使えない場所で線が途切れます。導関数は記号的に求められ、破線で描かれます。塗りつぶしには、表示される x の範囲に切り詰めた 240 個のサンプルを使います。</string>
+    <string name="explain_calculus_graph_step_parse_failure">式が解釈できなかったため、曲線は描画されませんでした。</string>
+    <string name="explain_calculus_graph_step_plotted">表示される x の範囲で f = %1$s をプロットしました。</string>
+    <string name="explain_calculus_graph_step_derivative">破線の導関数 f′ = %1$s を描きました。</string>
+    <string name="explain_calculus_graph_interpretation">実線の曲線は現在の表示範囲での %1$s です。ドラッグで移動し、ピンチで触れた点を中心に拡大縮小します。「表示をリセット」で両軸とも −10 から 10 に戻ります。</string>
+    <string name="explain_calculus_graph_verification">描画では、表示範囲全体の 120 から 900 個の x の値で f をサンプリングし、未定義、無限、または 1e12 を超える値を飛ばします。塗りつぶしは範囲に切り詰めた 240 個のサンプルを使い、読み取り値は下限で f を直接評価します。これらは描画の確認であり、解法ではありません。</string>
+    <string name="explain_calculus_graph_limitations">プロットは x のみを使います。サンプリングでは点の間に狭いピークや速い振動を見逃すことがあるため、図は証明ではなく説明図です。塗りつぶしはサンプルから描かれており、積分ツールの適応型シンプソン法による値ではありません。</string>
+
+    <!-- 複素数：演算 -->
+    <string name="explain_calculus_complex_arithmetic_definition">複素数の演算は、虚数部を加えることで実数を拡張したものです。i² = −1 が成り立ちます。複素平面、多項式、指数関数に必要なものです。</string>
+    <string name="explain_calculus_complex_arithmetic_symbol_0">虚数単位。i² = −1</string>
+    <string name="explain_calculus_complex_arithmetic_symbol_1">z の共役。a − bi です</string>
+    <string name="explain_calculus_complex_arithmetic_condition_0">割り算では除数が 0 でないことが必要です。</string>
+    <string name="explain_calculus_complex_arithmetic_method">規則は通常の演算と同じで、i² = −1 を考慮します。分母は共役を掛けて有理化します。</string>
+    <string name="explain_calculus_complex_arithmetic_step_a">a = %1$s、b = %2$s。</string>
+    <string name="explain_calculus_complex_arithmetic_step_result">結果は %1$s です。</string>
+    <string name="explain_calculus_complex_arithmetic_interpretation">絶対値は原点からの距離、偏角は角度です。複素数は点であると同時に、向きを持つ長さとしても見られます。</string>
+    <string name="explain_calculus_complex_arithmetic_limitations">対数、根、べき乗はすべて主値の枝で取られ、虚数部は −π から π の間の値になります。他の値は 2πi の整数倍だけ異なります。</string>
+
+    <!-- 複素数：正則性 -->
+    <string name="explain_calculus_complex_holomorphic_definition">複素関数が複素関数として微分できる点で、その関数は正則です。コーシー・リーマンの関係式がその条件です。</string>
+    <string name="explain_calculus_complex_holomorphic_symbol_0">関数の実部と虚部</string>
+    <string name="explain_calculus_complex_holomorphic_condition_0">関数は点の近傍で定義され、微分可能でなければならず、分岐切断線から離れていなければなりません。</string>
+    <string name="explain_calculus_complex_holomorphic_method">4 つの偏導関数を小さな刻みの差分で求め、各関係式の左右を比較します。</string>
+    <string name="explain_calculus_complex_holomorphic_step_derivatives">関数をその点で評価し、偏導関数を刻み %1$s で求めました。</string>
+    <string name="explain_calculus_complex_holomorphic_step_residual">残差 |uₓ − v_y| + |u_y + vₓ| は %1$s です。</string>
+    <string name="explain_calculus_complex_holomorphic_interpretation">残差が小さいということは、2 つの関係式が確認の精度内で成り立つことを意味し、その点で正則な関数に期待される挙動です。</string>
+    <string name="explain_calculus_complex_holomorphic_verification">残差は、その点での 2 つの関係式の直接的な数値確認です。</string>
+    <string name="explain_calculus_complex_holomorphic_limitations">これは 1 点での数値確認であり、証明ではありません。たまたま関係式が成り立つ 1 点では、他の点での関数の性質は分かりません。差分近似は微分不可能な関数にだまされることがあります。</string>
+
+    <!-- 複素数：積分路積分 -->
+    <string name="explain_calculus_complex_contour_definition">積分路積分は、複素平面上の曲線に沿って複素関数の値を足し合わせます。</string>
+    <string name="explain_calculus_complex_contour_symbol_0">積分路。z(t) で与えられます</string>
+    <string name="explain_calculus_complex_contour_symbol_1">曲線の導関数。各小片の向きと長さを表します</string>
+    <string name="explain_calculus_complex_contour_condition_0">関数は積分路全体で定義されている必要があります。</string>
+    <string name="explain_calculus_complex_contour_condition_1">結果は積分路をたどる向きと、どの積分路を取るかに依存します。</string>
+    <string name="explain_calculus_complex_contour_method">関数を曲線に引き戻し、曲線の導関数を掛けて、適応型シンプソン法で積分します。</string>
+    <string name="explain_calculus_complex_contour_step_curve">曲線は (x(t), y(t)) = (%1$s, %2$s) です。</string>
+    <string name="explain_calculus_complex_contour_step_integral">積分の値は %1$s です。</string>
+    <string name="explain_calculus_complex_contour_interpretation">単純閉曲線の内側に関数の極がある場合、積分は 2πi 倍の留数になり、その値は積分路の正確な形には依存しません。</string>
+    <string name="explain_calculus_complex_contour_limitations">結果は積分路積分の数値近似であり、閉形式ではありません。</string>
+
+    <!-- 複素数：留数 -->
+    <string name="explain_calculus_complex_residue_definition">留数とは、極の近くでの関数の展開における (z − z₀)⁻¹ の係数のことです。留数定理が数え上げるものです。</string>
+    <string name="explain_calculus_complex_residue_symbol_0">調べる点</string>
+    <string name="explain_calculus_complex_residue_symbol_1">極の位数</string>
+    <string name="explain_calculus_complex_residue_condition_0">留数が意味を持つには、その点が関数の特異点でなければなりません。</string>
+    <string name="explain_calculus_complex_residue_method">(z − z₀)ᵏ·f(z) の極限を、刻みを小さくしながら複数の方向に沿って取り、その値を平均します。</string>
+    <string name="explain_calculus_complex_residue_interpretation">留数定理によれば、単純閉曲線に沿った関数の積分は、内部の極の留数の和に 2πi を掛けたものになります。</string>
+    <string name="explain_calculus_complex_residue_limitations">留数は極限からの数値推定であり、極限はいくつかの方向に沿ってのみ取られます。係数の記号的な計算ではありません。</string>
+
+    <!-- 偏微分方程式：1 次元 -->
+    <string name="explain_calculus_pde_1d_definition">熱方程式は熱が棒に沿って広がる様子を、波動方程式は波が弦に沿って伝わる様子を表します。</string>
+    <string name="explain_calculus_pde_1d_symbol_0">モデル化する量。温度などです</string>
+    <string name="explain_calculus_pde_1d_symbol_1">空間方向の刻み</string>
+    <string name="explain_calculus_pde_1d_symbol_2">時間方向の刻み</string>
+    <string name="explain_calculus_pde_1d_condition_0">時間の刻みは安定性の条件を満たさなければなりません。満たさないと、値が収束せずに増大します。</string>
+    <string name="explain_calculus_pde_1d_condition_1">初期条件と 2 つの境界値を与える必要があります。</string>
+    <string name="explain_calculus_pde_1d_interpretation">図の各行はある時刻の棒の形であり、行を並べるとその形がどのように変化するかが分かります。</string>
+    <string name="explain_calculus_pde_1d_verification">境界値はすべての段階で課されるため、数値解は境界値を厳密に満たします。</string>
+    <string name="explain_calculus_pde_1d_limitations">これは空間方向の打ち切り誤差が Δx² の次数である数値近似です。方程式の厳密解ではありません。</string>
+
+    <!-- 偏微分方程式：2 次元 -->
+    <string name="explain_calculus_pde_2d_definition">ラプラス方程式は、値が隣り合う値の平均になることを表します。ポアソン方程式はそこにソース項を加えたものです。</string>
+    <string name="explain_calculus_pde_2d_symbol_0">モデル化する量</string>
+    <string name="explain_calculus_pde_2d_symbol_1">ソース項。ポアソン方程式の場合</string>
+    <string name="explain_calculus_pde_2d_condition_0">境界値を与える必要があります。与えないと問題の一意な答えがありません。</string>
+    <string name="explain_calculus_pde_2d_condition_1">緩和は値が変化しなくなった時点で停止するため、答えの精度は許容誤差によります。</string>
+    <string name="explain_calculus_pde_2d_interpretation">図は定常状態、つまり値が変化しなくなったときに落ち着く形です。</string>
+    <string name="explain_calculus_pde_2d_verification">境界値は緩和によって変わることがないため、厳密に成り立ちます。</string>
+    <string name="explain_calculus_pde_2d_limitations">これは数値近似です。領域は正方形で、4 辺すべてに 1 つの式で境界が与えられます。</string>
+
+    <!-- フーリエ級数 -->
+    <string name="explain_calculus_fourier_series_definition">フーリエ級数は周期関数を正弦と余弦の和として表します。それらの周期は関数の周期の整数分の 1 です。</string>
+    <string name="explain_calculus_fourier_series_symbol_0">関数の周期</string>
+    <string name="explain_calculus_fourier_series_symbol_1">n 次の高調波の余弦係数と正弦係数</string>
+    <string name="explain_calculus_fourier_series_symbol_2">保持する高調波の数</string>
+    <string name="explain_calculus_fourier_series_condition_0">級数が関数に収束するには、関数が周期 T で周期的でなければなりません。</string>
+    <string name="explain_calculus_fourier_series_condition_1">係数は数値積分で求められるため、厳密値ではなく推定値です。</string>
+    <string name="explain_calculus_fourier_series_method">各係数は、関数と基底関数を掛けたものを積分し、周期で割ったものです。積分には、保持する最高次の高調波を分解できるだけの区画数を持つ固定の合成シンプソン法を使います。</string>
+    <string name="explain_calculus_fourier_series_step_basis">関数は基底 cos(2πnx/T) と sin(2πnx/T) で展開されます。これは周期 T = %1$s で繰り返されます。</string>
+    <string name="explain_calculus_fourier_series_step_constant">定数項は</string>
+    <string name="explain_calculus_fourier_series_step_a0">  a₀ = (2/T)·∫ f(x) dx = %1$s</string>
+    <string name="explain_calculus_fourier_series_step_a">  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_b">  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_truncated">打ち切った級数は</string>
+    <string name="explain_calculus_fourier_series_step_rendered">  %1$s</string>
+    <string name="explain_calculus_fourier_series_step_rms">1 周期にわたる関数と打ち切った級数の二乗平均平方根の差は %1$s です。</string>
+    <string name="explain_calculus_fourier_series_interpretation">定数項は 1 周期にわたる関数の平均で、第 1 高調波は形の最も大きな振れ幅です。高調波を追加するほど細かい詳細が加わります。</string>
+    <string name="explain_calculus_fourier_series_verification">1 周期にわたって関数と打ち切った級数の差を測った値は %1$s です。</string>
+    <string name="explain_calculus_fourier_series_limitations">係数は数値であり、級数が関数に収束するのは関数が周期的で十分滑らかな場合だけです。飛びの近くでは級数が行き過ぎ、これをギブス現象と呼びます。この行き過ぎは項を増やしても小さくなりません。</string>
+
+    <!-- フーリエ変換 -->
+    <string name="explain_calculus_fourier_transform_definition">離散フーリエ変換は、サンプルの列を振幅と位相の列に変換します。サンプルに含まれる各周波数に対して 1 つずつ対応します。</string>
+    <string name="explain_calculus_fourier_transform_symbol_0">サンプル数</string>
+    <string name="explain_calculus_fourier_transform_symbol_1">ビン k における変換の値</string>
+    <string name="explain_calculus_fourier_transform_symbol_2">周波数ビンの間隔。サンプリング区間の長さで 1 を割った値です</string>
+    <string name="explain_calculus_fourier_transform_condition_0">サンプルは時間的に等間隔でなければなりません。</string>
+    <string name="explain_calculus_fourier_transform_condition_1">変換はサンプルを表すものであり、サンプル間の関数を表すものではありません。</string>
+    <string name="explain_calculus_fourier_transform_condition_2">高速アルゴリズムにはサンプル数が 2 のべき乗である必要があります。そうでない場合は直接変換を使い、同じ答えが得られます。</string>
+    <string name="explain_calculus_fourier_transform_method">サンプル数が許せば高速アルゴリズムで、そうでなければ直接和で変換を計算します。</string>
+    <string name="explain_calculus_fourier_transform_step_samples">%1$d 個のサンプルを長さ %2$s の 1 周期として扱います。</string>
+    <string name="explain_calculus_fourier_transform_step_formula">変換は Xₖ = Σⱼ yⱼ·e^(−2πijk/n) で表され、各周波数の振幅と位相が得られます。</string>
+    <string name="explain_calculus_fourier_transform_step_largest">最大のビンはビン %1$d で、周波数 %2$s、大きさ %3$s です。</string>
+    <string name="explain_calculus_fourier_transform_step_spacing">周波数ビンの間隔は %1$s です。</string>
+    <string name="explain_calculus_fourier_transform_interpretation">特定の周波数で振幅が大きいということは、信号にその周波数の成分が強く含まれていることを意味します。</string>
+    <string name="explain_calculus_fourier_transform_limitations">これは連続フーリエ変換ではなく離散変換です。サンプルからサンプル間の関数は決まらず、周波数分解能は記録の長さに制限されます。</string>
+
+    <!-- 多変数：偏微分 -->
+    <string name="explain_calculus_multi_partial_definition">偏微分は、多変数関数を、他の変数を固定したまま 1 つの変数だけを変化させたときの変化を測ります。</string>
+    <string name="explain_calculus_multi_partial_symbol_0">関数</string>
+    <string name="explain_calculus_multi_partial_symbol_1">微分する変数</string>
+    <string name="explain_calculus_multi_partial_symbol_2">その変数の小さな変化</string>
+    <string name="explain_calculus_multi_partial_condition_0">関数は点の近傍で定義されている必要があります。</string>
+    <string name="explain_calculus_multi_partial_condition_1">他の変数は固定されるため、答えは微分する変数だけの関数になります。</string>
+    <string name="explain_calculus_multi_partial_method">エンジンは、微分する変数を 1、他の変数を 0 として式の木を微分します。これは偏微分の規則そのものです。</string>
+    <string name="explain_calculus_multi_partial_step_hold_single">%1$s についての偏微分は、他の 1 つの変数を固定して取られます。</string>
+    <string name="explain_calculus_multi_partial_step_hold_plural">%1$s についての偏微分は、他の変数を固定して取られます。</string>
+    <string name="explain_calculus_multi_partial_step_value">%1$s における値は %2$s です。</string>
+    <string name="explain_calculus_multi_partial_interpretation">結果は、他の変数を凍結したまま、f が %1$s だけに対してどれだけ速く変化するかを示します。</string>
+    <string name="explain_calculus_multi_partial_verification">導関数は %1$s で評価されました。</string>
+    <string name="explain_calculus_multi_partial_limitations">関数がエンジンで微分できる演算の組み合わせであれば、結果は厳密です。記号的に微分できない関数は、推測せずにその旨を報告します。</string>
+
+    <!-- 多変数：勾配 -->
+    <string name="explain_calculus_multi_gradient_definition">勾配は偏微分を 1 つのベクトルにまとめたものです。その向きは関数が最も速く増える方向で、大きさはその速さを表します。</string>
+    <string name="explain_calculus_multi_gradient_symbol_0">f の勾配ベクトル</string>
+    <string name="explain_calculus_multi_gradient_condition_0">関数はその点で微分可能でなければなりません。</string>
+    <string name="explain_calculus_multi_gradient_method">各偏微分は他の変数を固定して求められ、結果が 1 つのベクトルにまとめられます。</string>
+    <string name="explain_calculus_multi_gradient_step_intro">勾配は 1 次偏導関数のベクトルです。</string>
+    <string name="explain_calculus_multi_gradient_step_vector">したがって勾配は ∇f = (%1$s) です。</string>
+    <string name="explain_calculus_multi_gradient_step_at_point">%1$s における勾配は (%2$s) です。</string>
+    <string name="explain_calculus_multi_gradient_step_no_point">選択した点で勾配を評価できませんでした。</string>
+    <string name="explain_calculus_multi_gradient_interpretation">勾配は曲面の最も急な傾きに真っすぐ沿っており、それに従うことが関数値を増やす最も速い方法です。</string>
+    <string name="explain_calculus_multi_gradient_verification">勾配は %1$s で評価されました。</string>
+    <string name="explain_calculus_multi_gradient_limitations">勾配は関数が微分可能な点でのみ定義されます。偏微分が存在しない点では評価に失敗し、その旨が報告されます。</string>
+
+    <!-- 多変数：方向微分係数 -->
+    <string name="explain_calculus_multi_directional_definition">方向微分係数は、与えられた方向における関数の変化率です。</string>
+    <string name="explain_calculus_multi_directional_symbol_0">その点での f の勾配</string>
+    <string name="explain_calculus_multi_directional_symbol_1">方向。規約が求める場合は正規化されます</string>
+    <string name="explain_calculus_multi_directional_condition_0">方向は零ベクトルであってはいけません。</string>
+    <string name="explain_calculus_multi_directional_condition_1">方向を正規化した場合、結果は単位距離あたりの変化率です。正規化しない場合は、方向ベクトル 1 単位あたりの変化率になります。</string>
+    <string name="explain_calculus_multi_directional_method">まず勾配を求め、次に方向との内積を取ります。</string>
+    <string name="explain_calculus_multi_directional_step_normalised">方向ベクトルは正規化されます。結果は単位距離あたりの変化率になります：</string>
+    <string name="explain_calculus_multi_directional_step_as_given">方向ベクトルは与えられたまま使われ、正規化されません。</string>
+    <string name="explain_calculus_multi_directional_step_dot_product">方向微分係数は勾配と方向の内積です：</string>
+    <string name="explain_calculus_multi_directional_interpretation">正の値は関数がその方向で増えることを、負の値は減ることを、0 は方向が勾配に直交し、関数が一次の範囲では変化しないことを意味します。</string>
+    <string name="explain_calculus_multi_directional_verification">内積は %1$s で評価されました。</string>
+    <string name="explain_calculus_multi_directional_limitations">これは一次の変化率です。曲線に沿っては、実際の変化は方向がどのように向きを変えるかにも依存します。</string>
+
+    <!-- 多変数：ヤコビ行列 -->
+    <string name="explain_calculus_multi_jacobian_definition">ヤコビ行列は、ベクトル値関数の偏微分をまとめたものです。</string>
+    <string name="explain_calculus_multi_jacobian_symbol_0">ベクトル値関数の成分</string>
+    <string name="explain_calculus_multi_jacobian_symbol_1">偏微分の行列</string>
+    <string name="explain_calculus_multi_jacobian_condition_0">関数はその点で微分可能でなければなりません。</string>
+    <string name="explain_calculus_multi_jacobian_method">各成分を各変数について微分します。他の変数は固定します。</string>
+    <string name="explain_calculus_multi_jacobian_step_intro">ヤコビ行列は、関数の成分ごとに 1 行、変数ごとに 1 列を持ちます。</string>
+    <string name="explain_calculus_multi_jacobian_interpretation">ヤコビ行列は、変数の小さな変化を成分の対応する変化に一次の範囲で変換します。その行列式は、写像が面積をどれだけ伸縮するかを表します。</string>
+    <string name="explain_calculus_multi_jacobian_limitations">ヤコビ行列は写像の線形部分であり、点から離れたところで何が起きるかは表しません。</string>
+
+    <!-- 多変数：ヘッシアン行列 -->
+    <string name="explain_calculus_multi_hessian_definition">ヘッシアン行列は 2 次偏微分を格納します。曲面の曲率を表し、臨界点の分類を決めます。</string>
+    <string name="explain_calculus_multi_hessian_symbol_0">ヘッシアン行列</string>
+    <string name="explain_calculus_multi_hessian_symbol_1">行列式。曲率の符号を決めます</string>
+    <string name="explain_calculus_multi_hessian_condition_0">2 次偏微分はその点で存在しなければなりません。</string>
+    <string name="explain_calculus_multi_hessian_condition_1">2 次導関数による判定には、臨界点でヘッシアンが特異でないことが必要です。</string>
+    <string name="explain_calculus_multi_hessian_method">各 2 次偏微分は、変数ごとに 1 回ずつ、計 2 回微分して求められます。</string>
+    <string name="explain_calculus_multi_hessian_step_intro">ヘッシアン行列は 2 次偏微分を格納します。</string>
+    <string name="explain_calculus_multi_hessian_step_determinant">%1$s におけるヘッシアンの行列式は %2$s です。</string>
+    <string name="explain_calculus_multi_hessian_step_no_point">選択した点でヘッシアンを評価できませんでした。</string>
+    <string name="explain_calculus_multi_hessian_interpretation">ヘッシアンが正定値なら曲面はその点で上に湾曲し、負定値なら下に、不定値なら 2 つの方向に同時に湾曲します。これは鞍点です。</string>
+    <string name="explain_calculus_multi_hessian_limitations">行列式が 0 の場合、2 次導関数による判定は何も示しません。ツールは推測せずにその旨を報告します。</string>
+
+    <!-- 多変数：発散 -->
+    <string name="explain_calculus_multi_divergence_definition">ベクトル場の発散は、その点で場がどれだけ広がる、あるいは集まるかを測ります。</string>
+    <string name="explain_calculus_multi_divergence_symbol_0">ベクトル場</string>
+    <string name="explain_calculus_multi_divergence_symbol_1">発散。スカラーです</string>
+    <string name="explain_calculus_multi_divergence_condition_0">場には変数 1 つにつき 1 つの成分が必要です。</string>
+    <string name="explain_calculus_multi_divergence_method">対角成分の偏微分を求めて足し合わせます。</string>
+    <string name="explain_calculus_multi_divergence_step_sum">それらを足すと発散が得られます：%1$s</string>
+    <string name="explain_calculus_multi_divergence_interpretation">発散が正なら場はその点から広がり、負ならその点に集まり、0 ならつり合っています。</string>
+    <string name="explain_calculus_multi_divergence_verification">発散は %1$s で評価されました。</string>
+    <string name="explain_calculus_multi_divergence_limitations">発散は局所的な量です。場の大きさを表すものではありません。</string>
+
+    <!-- 多変数：回転 -->
+    <string name="explain_calculus_multi_curl_definition">ベクトル場の回転は、点のまわりでどれだけ回るかを測ります。</string>
+    <string name="explain_calculus_multi_curl_symbol_0">ベクトル場。成分は F₁、F₂、F₃</string>
+    <string name="explain_calculus_multi_curl_symbol_1">回転。ベクトルです</string>
+    <string name="explain_calculus_multi_curl_condition_0">場は 3 つの成分を持ち、変数も 3 つでなければなりません。</string>
+    <string name="explain_calculus_multi_curl_method">6 つの混合偏微分を求めて組み合わせます。</string>
+    <string name="explain_calculus_multi_curl_step_intro">回転は</string>
+    <string name="explain_calculus_multi_curl_step_at_point">%1$s における回転は (%2$s) です。</string>
+    <string name="explain_calculus_multi_curl_interpretation">回転は場が回る軸の方向を向き、その大きさはその点での回転の鋭さを表します。</string>
+    <string name="explain_calculus_multi_curl_verification">回転は %1$s で評価されました。</string>
+    <string name="explain_calculus_multi_curl_limitations">回転は 3 次元の場に対して定義されます。2 次元では、代わりにスカラーの回転 ∂F₂/∂x − ∂F₁/∂y が使われます。</string>
+
+    <!-- 多変数：ラプラシアン -->
+    <string name="explain_calculus_multi_laplacian_definition">ラプラシアンは 2 次偏微分の和です。熱方程式やラプラス方程式の背景にある演算子です。</string>
+    <string name="explain_calculus_multi_laplacian_symbol_0">ラプラシアン。スカラーです</string>
+    <string name="explain_calculus_multi_laplacian_condition_0">2 次偏微分が存在しなければなりません。</string>
+    <string name="explain_calculus_multi_laplacian_method">各 2 次偏微分を求めて足し合わせます。</string>
+    <string name="explain_calculus_multi_laplacian_step_sum">それらを足すとラプラシアンが得られます：%1$s</string>
+    <string name="explain_calculus_multi_laplacian_interpretation">ラプラシアンが正なら、関数は平均的にすべての方向で上に湾曲し、負なら下に湾曲します。</string>
+    <string name="explain_calculus_multi_laplacian_verification">ラプラシアンは %1$s で評価されました。</string>
+    <string name="explain_calculus_multi_laplacian_limitations">ラプラシアンはヘッシアンのトレースなので、曲率の方向については何も示しません。</string>
+
+    <!-- 多変数：臨界点 -->
+    <string name="explain_calculus_multi_critical_definition">2 変数関数の臨界点とは、両方の偏微分が 0 になる点で、曲面がその場所で平らになる点です。</string>
+    <string name="explain_calculus_multi_critical_condition_0">探索する領域を与える必要があります。領域外の臨界点は見つかりません。</string>
+    <string name="explain_calculus_multi_critical_condition_1">分類には、その点でヘッシアンが特異でないことが必要です。</string>
+    <string name="explain_calculus_multi_critical_method">格子を走査して勾配の符号の変化を探し、各候補点を勾配の系に対するニュートン法で精密化します。</string>
+    <string name="explain_calculus_multi_critical_step_intro">臨界点とは勾配が 0 になる点で、曲面が両方向に平らになる場所です。</string>
+    <string name="explain_calculus_multi_critical_step_region">領域 %1$s で勾配の符号の変化を走査し、候補点をニュートン法で精密化しました。</string>
+    <string name="explain_calculus_multi_critical_step_empty">領域内に臨界点は見つかりませんでした。</string>
+    <string name="explain_calculus_multi_critical_interpretation">局所最小点は近傍のどの点よりも低く、局所最大点は近傍のどの点よりも高く、鞍点は近傍に上下両方の点がある点です。</string>
+    <string name="explain_calculus_multi_critical_verification_none">探索では領域内に臨界点が見つかりませんでした。これは領域だけについての結論です。</string>
+    <string name="explain_calculus_multi_critical_verification_classified">各点はその点で評価したヘッシアンによって分類されました。</string>
+    <string name="explain_calculus_multi_critical_limitations">走査では、格子が近くを通らなかった臨界点を見逃すことがあるため、領域は慎重に選ぶ必要があります。ヘッシアンによる判定が決まらない場合、その点は判定不能として報告されます。</string>
+
+    <!-- 多変数：二重積分 -->
+    <string name="explain_calculus_multi_double_integral_definition">二重積分は、領域にわたる関数の値を、各小片の面積を重みとして足し合わせます。</string>
+    <string name="explain_calculus_multi_double_integral_symbol_0">積分される関数</string>
+    <string name="explain_calculus_multi_double_integral_symbol_1">領域。各変数の区間として与えられます</string>
+    <string name="explain_calculus_multi_double_integral_condition_0">関数は領域全体で定義され、有界でなければなりません。</string>
+    <string name="explain_calculus_multi_double_integral_condition_1">ここでの領域は長方形なので、境界は独立しています。</string>
+    <string name="explain_calculus_multi_double_integral_method">内側の積分は外側の変数の各値について適応型シンプソン法で計算し、外側の積分も同じ方法で計算します。</string>
+    <string name="explain_calculus_multi_double_integral_step_region">積分範囲は長方形 [%1$s, %2$s] × [%3$s, %4$s] です。</string>
+    <string name="explain_calculus_multi_double_integral_step_inner">内側の積分はまず %1$s について取り、次に外側を %2$s について取ります。</string>
+    <string name="explain_calculus_multi_double_integral_step_result">結果は %1$s です。</string>
+    <string name="explain_calculus_multi_double_integral_interpretation">値は領域全体での関数の合計です。関数がいたるところ正なら、値は曲面の下で領域の上にある体積になります。</string>
+    <string name="explain_calculus_multi_double_integral_verification">値は両端から 1 回ずつ、計 2 回計算され、一致しました。</string>
+    <string name="explain_calculus_multi_double_integral_limitations">結果は数値近似であり、閉形式ではありません。誤差は適応則によって制御され、表示される最終桁よりかなり小さくなっています。</string>
+
+    <!-- 多変数：三重積分 -->
+    <string name="explain_calculus_multi_triple_integral_definition">三重積分は、立体領域にわたる関数の値を、各小片の体積を重みとして足し合わせます。</string>
+    <string name="explain_calculus_multi_triple_integral_symbol_0">積分される関数</string>
+    <string name="explain_calculus_multi_triple_integral_symbol_1">体積要素</string>
+    <string name="explain_calculus_multi_triple_integral_condition_0">関数はボックス全体で定義され、有界でなければなりません。</string>
+    <string name="explain_calculus_multi_triple_integral_method">3 つの積分を内側から順に取り、それぞれ適応型シンプソン法を使います。</string>
+    <string name="explain_calculus_multi_triple_integral_step_box">積分範囲はボックス %1$s です。</string>
+    <string name="explain_calculus_multi_triple_integral_step_order">最も内側の積分は %1$s について、次に %2$s、最後に %3$s について取ります。</string>
+    <string name="explain_calculus_multi_triple_integral_step_result">結果は %1$s です。</string>
+    <string name="explain_calculus_multi_triple_integral_interpretation">値は立体全体での関数の合計です。</string>
+    <string name="explain_calculus_multi_triple_integral_limitations">結果は数値近似です。領域はボックスのみに対応しており、他の形では境界を個別に記述する必要があります。</string>
+
+    <!-- 多変数：線積分 -->
+    <string name="explain_calculus_multi_line_integral_definition">線積分は、曲線に沿った関数の値を、各小片の長さを重みとして足し合わせます。</string>
+    <string name="explain_calculus_multi_line_integral_symbol_0">曲線</string>
+    <string name="explain_calculus_multi_line_integral_symbol_1">弧長要素</string>
+    <string name="explain_calculus_multi_line_integral_condition_0">曲線は媒介変数で与えられ、長さを計算できる必要があります。</string>
+    <string name="explain_calculus_multi_line_integral_method">関数を曲線に引き戻し、速さ √(x′² + y′²) を掛け、得られた t の関数を積分します。</string>
+    <string name="explain_calculus_multi_line_integral_step_curve">曲線は (x(t), y(t)) = (%1$s, %2$s)、t は %3$s から %4$s までです。</string>
+    <string name="explain_calculus_multi_line_integral_step_arc">弧長要素は ds = √(x′(t)² + y′(t)²)·dt なので、積分は次のようになります：</string>
+    <string name="explain_calculus_multi_line_integral_step_result">結果は %1$s です。</string>
+    <string name="explain_calculus_multi_line_integral_interpretation">値は曲線に沿った関数の合計で、面積ではなく曲線の長さで数えられます。</string>
+    <string name="explain_calculus_multi_line_integral_limitations">結果は曲線に沿った積分の数値近似です。</string>
+
+    <!-- デバイス固有 B/A：変数分離型 ODE の手順と制約 -->
+    <string name="explain_calculus_ode_separable_step_0">右辺は分離できます：%1$s。</string>
+    <string name="explain_calculus_ode_separable_step_1">%1$s で割って dx を掛けると、分離された方程式 dy ÷ %1$s = %2$s·dx が得られます。</string>
+    <string name="explain_calculus_ode_separable_step_2">両辺を積分すると：%1$s、したがって %2$s。</string>
+    <string name="explain_calculus_ode_separable_step_3">%1$s で割ると、それがゼロになる定数解を見落とします。それらは y = %2$s で、元の方程式の解でもあります。</string>
+    <string name="explain_calculus_ode_separable_limitation_0">右辺は、%1$s だけの因子と %2$s だけの因子の積です。</string>
+
+    <!-- 監査修正：英語版とのキー差を解消する追加キー -->
+    <string name="explain_calculus_ode_method_assumption_separable">右辺は x だけの因子と y だけの因子に分かれます。</string>
+    <string name="explain_calculus_ode_method_assumption_first_order_linear">方程式は y′ + P(x)·y = Q(x) の形なので、積分因子が存在します。</string>
+    <string name="explain_calculus_ode_method_assumption_constant_coefficient">導関数の係数がすべて定数なので、特性方程式が使えます。</string>
+    <string name="explain_calculus_ode_method_assumption_exact">M(x,y) + N(x,y)·y′ = 0 は積分因子が 1 の完全微分方程式です。</string>
+    <string name="explain_calculus_ode_method_assumption_homogeneous">右辺は比 y/x だけに依存するので、y = v·x とおいて置き換えられます。</string>
+    <string name="explain_calculus_ode_method_assumption_numerical">閉じた形の解が得られなかったため、解を数値的に一歩ずつ進めます。</string>
+    <string name="explain_calculus_ode_linear_assumption_quadrature">残りの積分は初等関数で表せる不定積分がないため、特解は積分の形でのみ与えられます。</string>
+    <string name="explain_calculus_ode_assumption_undetermined">特解は未定係数法によって求められました。</string>
+    <string name="explain_calculus_ode_constant_assumption_homogeneous_only">特解が求まらなかったため、答えは同次解のみです。</string>
+    <string name="explain_calculus_ode_exact_assumption">方程式は完全微分方程式なので、両辺をそのまま積分できます。</string>
+    <string name="explain_calculus_ode_homogeneous_assumption">右辺は y/x だけに依存します。</string>
+    <string name="explain_calculus_ode_numerical_assumption_approximated">解は厳密解ではなく近似解です。</string>
+    <string name="explain_calculus_ode_linear_step_standard">方程式を標準形 y′ + P(x)·y = Q(x) にします。</string>
+    <string name="explain_calculus_ode_linear_step_multiplying">方程式に μ を掛けると、(μ·y)′ = μ·y′ + μ′·y = μ·(y′ + P·y) なので、左辺は μ·y の導関数になります。</string>
+    <string name="explain_calculus_ode_linear_step_integrating">積分すると μ·y = ∫ μ·Q dx + C となり、したがって y = (∫ μ·Q dx + C) ÷ μ です。</string>
+    <string name="explain_calculus_ode_constant_step_intro">方程式は定数係数なので、同次解は特性方程式から求まります。</string>
+    <string name="explain_calculus_ode_constant_step_zero_rhs">右辺が 0 なので方程式は同次であり、一般解がそのまま答えです。</string>
+    <string name="explain_calculus_ode_constant_step_no_particular">この外力項に対する特解が求まらなかったため、同次解のみを示します。</string>
+    <string name="explain_calculus_ode_constant_step_conditions_failed">条件から定数を求めることができませんでした。</string>
+    <string name="explain_calculus_ode_exact_step_intro">方程式は完全微分方程式です。混合偏導関数が等しいため、積分因子は必要ありません。</string>
+    <string name="explain_calculus_ode_homogeneous_step_intro">右辺は比 y/x だけに依存するので、この方程式は同次です。</string>
+    <string name="explain_calculus_ode_homogeneous_step_constant">これより x·dv/dx = 0 なので、v は定数で y = C·x となります。</string>
+    <string name="explain_calculus_ode_numerical_step_desc_euler">各ステップでは現在の点での傾きをとり、直線に沿って進みます。</string>
+    <string name="explain_calculus_ode_numerical_step_desc_heun">オイラー法で予測し、予測点での傾きを使って補正します。</string>
+    <string name="explain_calculus_ode_numerical_step_desc_rk4">1 ステップあたり 4 回の傾きを見積もり、同じ計算量で格段に精度が高くなります。</string>
+    <string name="explain_calculus_ode_numerical_step_euler">オイラー法では y₁ = y₀ + h·f(x₀, y₀) です。現在の点での傾きをとり、1 ステップだけ直線に沿って進みます。</string>
+    <string name="explain_calculus_ode_numerical_step_heun">ホイン法ではオイラー法で予測してから補正します。y₁ = y₀ + h·(k₁ + k₂)/2 です。k₁ は現在の点での傾き、k₂ は予測点での傾きです。</string>
+    <string name="explain_calculus_ode_numerical_step_rk4">ルンゲ・クッタ法（RK4）は 1 ステップあたり 4 回の傾きを見積もります。始点、中点（2 回）、終点で評価し、重み 1、2、2、1 で組み合わせます。</string>
+    <string name="explain_calculus_ode_numerical_step_undefined_start">開始点で右辺が定義されていないため、計算を開始できません。</string>
+    <string name="explain_calculus_ode_numerical_step_predicted_out">%1$s予測点が方程式の定義されている領域から外れます。</string>
+    <string name="explain_calculus_ode_numerical_step_intermediate_out">%1$s中間点が方程式の定義されている領域から外れます。</string>
+    <string name="explain_calculus_ode_numerical_overflow">数値解を表すことができません。</string>
+    <string name="explain_calculus_ode_numerical_step_too_deep">式の入れ子が深すぎます。ステップは実行されませんでした。</string>
+    <string name="explain_calculus_ode_constant_interpretation">同次部分は外力項がない場合の方程式の動きで、特解部分は外力項への応答です。</string>
+    <string name="explain_calculus_ode_exact_interpretation">左辺はポテンシャル関数の導関数なので、解はそのポテンシャルの水準曲線になります。</string>
+    <string name="explain_calculus_ode_exact_limitation">条件が与えられない限り定数は決まりません。また、条件を適用するには陰関数の形で行う必要があります。</string>
+    <string name="explain_calculus_ode_homogeneous_interpretation_lines">原点を通る直線はすべて解です。</string>
+    <string name="explain_calculus_ode_homogeneous_interpretation_family">解曲線は、方程式の比によって形が決まる一族の直線です。</string>
+    <string name="explain_calculus_ode_numerical_interpretation">これは厳密解ではなく近似です。値は、選んだ手法とステップ幅で得られる最良のものです。ステップ幅を半分にすると、真の解に近づきます。</string>
+    <string name="explain_calculus_ode_numerical_limitation">数値解の精度はステップ幅と手法に依存します。</string>
+    <string name="explain_calculus_ode_verification_what">解を微分し、複数の点で方程式の右辺と比較して確認しました。</string>
+    <string name="explain_calculus_ode_verification_what_conditions">解を微分し、方程式とすべての初期条件を満たしているか確認しました。</string>
+    <string name="explain_calculus_ode_failure_none">この方程式には実装されている手法がありません。</string>
+    <string name="explain_calculus_ode_failure_first_order">この 1 次方程式は変数分離でも、y について線形でもなく、定数係数の形でもないため、実装された手法がありません。</string>
+    <string name="explain_calculus_ode_failure_suggestion">数値計算ならこの初期値問題を解けます。開始点から解を順に進めます。</string>
+    <string name="explain_calculus_ode_separable_step_using">y(%1$s) = %2$s を使うと、C = %3$s（%4$s での値）− %5$s（%6$s での値）= %7$s です。</string>
+    <string name="explain_calculus_ode_separable_step_using_explicit">y(%1$s) = %2$s を使うと、C = %3$s（%4$s での値）− %5$s（%6$s での値）= %7$s です。これは下の陽関数の形では %8$s になります。</string>
+    <string name="explain_calculus_ode_linear_step_p">%1$sP(x) = %2$s です。</string>
+    <string name="explain_calculus_ode_linear_step_q">%1$sQ(x) = %2$s です。</string>
+    <string name="explain_calculus_ode_linear_step_integrating_factor">積分因子は μ(x) = e^(∫P dx) = e^(%1$s) です。</string>
+    <string name="explain_calculus_ode_linear_step_particular">特解は y_p = %1$s です。</string>
+    <string name="explain_calculus_ode_linear_step_using">y(%1$s) = %2$s を使うと、C = (%2$s − %3$s) ÷ %4$s = %5$s です。</string>
+    <string name="explain_calculus_ode_linear_step_quadrature">残りの積分 ∫ e^(%1$s)·%2$s dx は初等関数で表せる不定積分がないため、この形で解を与えます。</string>
+    <string name="explain_calculus_ode_linear_assumption">方程式は %1$s について線形なので、積分因子が存在します。</string>
+    <string name="explain_calculus_ode_constant_step_char">特性方程式：%1$s = 0</string>
+    <string name="explain_calculus_ode_constant_step_roots">その根は %1$s です。</string>
+    <string name="explain_calculus_ode_constant_step_homogeneous">これにより同次解は y_h = %1$s となります。</string>
+    <string name="explain_calculus_ode_constant_step_particular">未定係数法による特解は y_p = %1$s です。</string>
+    <string name="explain_calculus_ode_constant_step_conditions">条件から %2$s 個の定数に対する %1$s 個の方程式が得られ、解くと %3$s となります。</string>
+    <string name="explain_calculus_ode_constant_step_conditions_adjusted">特解の導関数を差し引いた後、条件から %2$s 個の定数に対する %1$s 個の方程式が得られ、解くと %3$s となります。</string>
+    <string name="explain_calculus_ode_exact_step_write">M dx + N dy = 0 と書き、M = %1$s、N = %2$s とすると、</string>
+    <string name="explain_calculus_ode_exact_step_solution">解は ∫M dx + ∫N dy = C、つまり %1$s + %2$s = C です。</string>
+    <string name="explain_calculus_ode_homogeneous_step_substitute">y = v·x とおくと、y′ = v + x·dv/dx なので、方程式は x·dv/dx = %1$s·v + %2$s − v になります。</string>
+    <string name="explain_calculus_ode_homogeneous_step_separating">変数を分離すると dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x です。</string>
+    <string name="explain_calculus_ode_homogeneous_step_integrate">積分して y について解くと %1$s となります。</string>
+    <string name="explain_calculus_ode_numerical_step_rhs">右辺は f(%1$s, %2$s) = %3$s です。</string>
+    <string name="explain_calculus_ode_numerical_step_first">最初のステップは、x = %1$s、y = %2$s から始めます：</string>
+    <string name="explain_calculus_ode_numerical_step_k1">%1$sk₁ = f(%2$s, %3$s) = %4$s</string>
+    <string name="explain_calculus_ode_numerical_step_euler_y1">%1$sy₁ = %2$s + %3$s·%4$s = %5$s</string>
+    <string name="explain_calculus_ode_numerical_step_predicted">  予測された y = %1$s から k₂ = %2$s が得られます。</string>
+    <string name="explain_calculus_ode_numerical_step_heun_y1">%1$sy₁ = %2$s + %3$s·(%4$s + %5$s)/2 = %6$s</string>
+    <string name="explain_calculus_ode_numerical_step_rk4_k">%1$sk₁ = %2$s、k₂ = %3$s、k₃ = %4$s、k₄ = %5$s</string>
+    <string name="explain_calculus_ode_numerical_step_rk4_y1">%1$sy₁ = %2$s + %3$s/6·(k₁ + 2k₂ + 2k₃ + k₄) = %4$s</string>
+    <string name="explain_calculus_ode_numerical_refused_steps">%1$s から %2$s までには %3$s ステップ必要ですが、ツールの上限（最大 %4$s）を超えています。ステップは実行されませんでした。</string>
+    <string name="explain_calculus_ode_numerical_step_no_closed_form">閉じた形の解は得られませんでした：%1$s</string>
+    <string name="explain_calculus_ode_numerical_assumption_method">手法は %1$s で、%2$s 次精度です。</string>
+    <string name="explain_calculus_ode_numerical_error_indicator">連続するステップ間の最大変化は %1$s です。これは答えの解像度の目安であり、保証された誤差限界ではありません。</string>
+    <string name="explain_calculus_ode_numerical_comparison">既知の解と比較すると、区間全体での最大誤差は %1$s です。</string>
+    <string name="explain_calculus_ode_verification_detail">確認した点での最大残差は %1$s です。</string>
+    <string name="explain_calculus_ode_verification_detail_conditions">微分方程式の最大残差：%1$s；初期条件の最大残差：%2$s</string>
+    <string name="explain_calculus_ode_separable_interpretation">解は、分離された方程式について %1$s が %2$s とともにどのように変化するかを表します。両辺を割ったときに失われた定数解も含まれます。</string>
+    <string name="explain_calculus_ode_linear_interpretation">解は、線形方程式について %1$s が %2$s とともにどのように変化するかを表します。同次部分は方程式が決める減衰または増大で、特解部分は外力項への応答です。</string>
+    <string name="explain_calculus_ode_failure_order_nonconstant">これは %1$s 次方程式で係数がすべて定数ではないため、特性方程式は使えず、他の実装済みの手法もありません。</string>
+    <string name="explain_calculus_ode_failure_order_constant">これは定数係数の %1$s 次方程式ですが、特解が求まらなかったため、閉じた形の解は示しません。</string>
+</resources>

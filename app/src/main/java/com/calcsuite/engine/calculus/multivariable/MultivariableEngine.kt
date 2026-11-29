@@ -3,6 +3,8 @@ package com.calcsuite.engine.calculus.multivariable
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.engine.advanced.Explanation
 import com.calcsuite.engine.advanced.formatReal
 import com.calcsuite.engine.calculus.CalculusParser
@@ -93,6 +95,13 @@ object MultivariableEngine {
     /** Evaluations shared by every nested integral in one request. */
     const val MAX_INTEGRAL_EVALUATIONS = 100_000
 
+    /**
+     * The largest repeated symbolic differentiation the tool supports.
+     * Each order differentiates and simplifies the whole tree again, so the
+     * supported range is deliberately small.
+     */
+    const val MAX_PARTIAL_ORDER = 12
+
     /** Refinement depths: nested integrals get less depth than a single one. */
     const val MAX_INTEGRATION_DEPTH = 18
     const val NESTED_INTEGRATION_DEPTH = 12
@@ -123,9 +132,21 @@ object MultivariableEngine {
         function: Node,
         variable: String,
         order: Int = 1,
+        checkCancelled: () -> Unit = {},
     ): CalcResult<Node> {
+        if (order < 1) {
+            return err(ErrorKind.InvalidInput, "The partial derivative order must be at least 1.")
+        }
+        if (order > MAX_PARTIAL_ORDER) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Choose an order between 1 and $MAX_PARTIAL_ORDER.",
+                EngineErrorKeysCalculus.TAYLOR_ORDER_OUT_OF_RANGE,
+            )
+        }
         var current = function
         repeat(order) {
+            checkCancelled()
             val next = DifferentiationEngine.differentiate(current, variable)
             if (next is CalcResult.Err) return next
             current = (next as CalcResult.Ok).value
@@ -208,8 +229,11 @@ object MultivariableEngine {
      */
     fun divergence(field: List<Node>, variables: List<String>): CalcResult<Node> {
         if (field.size != variables.size) {
-            return err(ErrorKind.InvalidInput, "A vector field in ${variables.size} dimensions needs " +
+            return errLocalized(ErrorKind.InvalidInput,
+                "A vector field in ${variables.size} dimensions needs " +
                     "${variables.size} components, but ${field.size} were given.",
+                EngineErrorKeysCalculus.MULTI_FIELD_COMPONENT_MISMATCH,
+                variables.size.toString(), variables.size.toString(), field.size.toString(),
             )
         }
         var sum: Node = Node.Num(0.0)
@@ -226,7 +250,8 @@ object MultivariableEngine {
      */
     fun curl(field: List<Node>, variables: List<String>): CalcResult<List<Node>> {
         if (field.size != 3 || variables.size != 3) {
-            return err(ErrorKind.InvalidInput, "The curl is defined for a vector field in three dimensions.",
+            return errLocalized(ErrorKind.InvalidInput, "The curl is defined for a vector field in three dimensions.",
+                EngineErrorKeysCalculus.MULTI_CURL_NEEDS_THREE_DIMS,
             )
         }
         val (p, q, r) = Triple(field[0], field[1], field[2])
@@ -240,7 +265,8 @@ object MultivariableEngine {
         val dpy = DifferentiationEngine.differentiate(p, y)
         val results = listOf(dqz, dry, dpz, drx, dqx, dpy)
         if (results.any { it is CalcResult.Err }) {
-            return err(ErrorKind.InvalidInput, "One of the derivatives could not be formed.",
+            return errLocalized(ErrorKind.InvalidInput, "One of the derivatives could not be formed.",
+                EngineErrorKeysCalculus.MULTI_DERIVATIVE_FAILED,
             )
         }
         val dqzValue = (results[0] as CalcResult.Ok).value
@@ -296,14 +322,16 @@ object MultivariableEngine {
         normalise: Boolean,
     ): CalcResult<Double> {
         if (direction.size != variables.size) {
-            return err(ErrorKind.InvalidInput, "The direction must have one entry for each variable.",
+            return errLocalized(ErrorKind.InvalidInput, "The direction must have one entry for each variable.",
+                EngineErrorKeysCalculus.MULTI_DIRECTION_SIZE,
             )
         }
         var v = direction.copyOf()
         if (normalise) {
             val length = sqrt(v.sumOf { it * it })
             if (length < 1e-12) {
-                return err(ErrorKind.InvalidInput, "The direction vector has no direction, because it is the zero vector.",
+                return errLocalized(ErrorKind.InvalidInput, "The direction vector has no direction, because it is the zero vector.",
+                    EngineErrorKeysCalculus.MULTI_DIRECTION_ZERO,
                 )
             }
             for (i in v.indices) v[i] /= length
@@ -311,7 +339,8 @@ object MultivariableEngine {
         var total = 0.0
         val terms = mutableListOf<String>()
         for (i in gradient.indices) {
-            val value = evaluate(gradient[i], variables, point) ?: return err(ErrorKind.Domain, "The gradient could not be evaluated at that point.",
+            val value = evaluate(gradient[i], variables, point) ?: return errLocalized(ErrorKind.Domain, "The gradient could not be evaluated at that point.",
+                EngineErrorKeysCalculus.MULTI_GRADIENT_EVAL_FAILED,
             )
             total += value * v[i]
             terms.add("${formatReal(value)}·${formatReal(v[i])}")
@@ -336,8 +365,12 @@ object MultivariableEngine {
         samples: Int = 41,
     ): CalcResult<List<PointClassification>> {
         if (variables.size != 2) {
-            return err(ErrorKind.InvalidInput, "The critical point search works for a function of two variables.",
+            return errLocalized(ErrorKind.InvalidInput, "The critical point search works for a function of two variables.",
+                EngineErrorKeysCalculus.MULTI_CRITICAL_NEEDS_TWO_VARS,
             )
+        }
+        if (box.size != 2 || box.any { it.size != 2 || !it[0].isFinite() || !it[1].isFinite() || it[0] > it[1] } || samples < 2) {
+            return err(ErrorKind.InvalidInput, "Give two finite, increasing bound pairs and at least two samples per axis.")
         }
         val gradient = gradient(function, variables)
         if (gradient is CalcResult.Err) return gradient
@@ -388,17 +421,22 @@ object MultivariableEngine {
 
         val refined = mutableListOf<DoubleArray>()
         for (candidate in candidates) {
-            val point = newtonRefine(components, hessianMatrix, variables, candidate)
+            val point = newtonRefine(components, hessianMatrix, variables, candidate, box) ?: continue
             val duplicate = refined.any { existing ->
                 abs(existing[0] - point[0]) < 1e-4 && abs(existing[1] - point[1]) < 1e-4
             }
             if (!duplicate) refined.add(point)
         }
 
-        val out = refined.map { point ->
-            val value = evaluate(function, variables, point) ?: 0.0
-            val hessianAt = hessianMatrix.map { row ->
-                DoubleArray(row.size) { c -> evaluate(row[c], variables, point) ?: 0.0 }
+        val out = refined.mapNotNull { point ->
+            val value = evaluate(function, variables, point) ?: return@mapNotNull null
+            val hessianAt = ArrayList<DoubleArray>(hessianMatrix.size)
+            for (row in hessianMatrix) {
+                val values = DoubleArray(row.size)
+                for (c in row.indices) {
+                    values[c] = evaluate(row[c], variables, point) ?: return@mapNotNull null
+                }
+                hessianAt.add(values)
             }
             val classification = classify(hessianAt)
             PointClassification(
@@ -412,27 +450,73 @@ object MultivariableEngine {
         return CalcResult.Ok(out)
     }
 
-    /** Newton's method on the gradient system. */
+    /**
+     * Newton's method on the gradient system, constrained to the search box.
+     * A candidate is returned only when it is inside the box and its gradient
+     * residual is small; failed or out-of-box refinements are discarded.
+     */
     private fun newtonRefine(
         gradient: List<Node>,
         hessian: List<List<Node>>,
         variables: List<String>,
         start: DoubleArray,
-    ): DoubleArray {
+        box: List<DoubleArray>,
+    ): DoubleArray? {
         var point = start.copyOf()
-        repeat(24) {
-            val g = DoubleArray(gradient.size) { i ->
-                evaluate(gradient[i], variables, point) ?: 0.0
+        fun gradientAt(at: DoubleArray): DoubleArray? {
+            val values = DoubleArray(gradient.size)
+            for (i in gradient.indices) {
+                values[i] = evaluate(gradient[i], variables, at) ?: return null
             }
-            val h = Array(2) { r -> DoubleArray(2) { c -> evaluate(hessian[r][c], variables, point) ?: 0.0 } }
+            return values.takeIf { g -> g.all { it.isFinite() } }
+        }
+        fun inside(at: DoubleArray): Boolean = at.indices.all { i ->
+            at[i].isFinite() && at[i] >= box[i][0] - 1e-12 && at[i] <= box[i][1] + 1e-12
+        }
+
+        repeat(24) {
+            if (!inside(point)) return null
+            val g = gradientAt(point) ?: return null
+            val residual = hypot(g[0], g[1])
+            if (residual <= 1e-9) return point
+
+            val h = Array(2) { DoubleArray(2) }
+            for (r in 0..1) {
+                for (c in 0..1) {
+                    h[r][c] = evaluate(hessian[r][c], variables, point) ?: return null
+                }
+            }
             val determinant = h[0][0] * h[1][1] - h[0][1] * h[1][0]
-            if (abs(determinant) < 1e-14) return@repeat
+            val determinantScale = maxOf(1.0, abs(h[0][0] * h[1][1]), abs(h[0][1] * h[1][0]))
+            if (!determinant.isFinite() || abs(determinant) <= 1e-14 * determinantScale) return null
             val dx = (-g[0] * h[1][1] + g[1] * h[0][1]) / determinant
             val dy = (-h[0][0] * g[1] + h[0][1] * g[0]) / determinant
-            point = doubleArrayOf(point[0] + dx, point[1] + dy)
-            if (abs(dx) < 1e-12 && abs(dy) < 1e-12) return@repeat
+            if (!dx.isFinite() || !dy.isFinite()) return null
+
+            // Trust-region cap followed by backtracking. A Newton proposal is
+            // accepted only if it stays in the box and reduces the residual.
+            val stepLength = hypot(dx, dy)
+            val trustRadius = maxOf(1.0, box[0][1] - box[0][0], box[1][1] - box[1][0])
+            val factor = if (stepLength > trustRadius) trustRadius / stepLength else 1.0
+            var accepted = false
+            var alpha = factor
+            repeat(24) {
+                val trial = doubleArrayOf(point[0] + alpha * dx, point[1] + alpha * dy)
+                if (inside(trial)) {
+                    val trialGradient = gradientAt(trial)
+                    if (trialGradient != null && hypot(trialGradient[0], trialGradient[1]) < residual) {
+                        point = trial
+                        accepted = true
+                        return@repeat
+                    }
+                }
+                alpha *= 0.5
+            }
+            if (!accepted) return null
         }
-        return point
+        return point.takeIf { inside(it) }?.let { candidate ->
+            gradientAt(candidate)?.takeIf { hypot(it[0], it[1]) <= 1e-7 }?.let { candidate }
+        }
     }
 
     /**
@@ -484,9 +568,9 @@ object MultivariableEngine {
     ): CalcResult<Double> = try {
         doubleIntegralImpl(function, variables, bounds, Budget(MAX_INTEGRAL_EVALUATIONS))
     } catch (e: BudgetExceeded) {
-        err(ErrorKind.InvalidInput, BUDGET_MESSAGE)
+        errLocalized(ErrorKind.InvalidInput, BUDGET_MESSAGE, EngineErrorKeysCalculus.MULTI_INTEGRAL_BUDGET)
     } catch (e: StackOverflowError) {
-        err(ErrorKind.Overflow, TOO_DEEP_MESSAGE)
+        errLocalized(ErrorKind.Overflow, TOO_DEEP_MESSAGE, EngineErrorKeysCalculus.GUARD_NESTED_TOO_DEEP)
     }
 
     private fun doubleIntegralImpl(
@@ -496,7 +580,8 @@ object MultivariableEngine {
         budget: Budget,
     ): CalcResult<Double> {
         if (variables.size != 2 || bounds.size != 2) {
-            return err(ErrorKind.InvalidInput, "A double integral needs two variables and two pairs of bounds.",
+            return errLocalized(ErrorKind.InvalidInput, "A double integral needs two variables and two pairs of bounds.",
+                EngineErrorKeysCalculus.MULTI_DOUBLE_INTEGRAL_BOUNDS,
             )
         }
         val x = variables[0]
@@ -506,8 +591,10 @@ object MultivariableEngine {
             bounds[0][0], bounds[0][1], MAX_INTEGRATION_DEPTH, budget,
         )
         if (outer == null) {
-            return err(ErrorKind.Domain, "The integral could not be evaluated on the whole region; the function " +
+            return errLocalized(ErrorKind.Domain,
+                "The integral could not be evaluated on the whole region; the function " +
                     "may be undefined somewhere inside it.",
+                EngineErrorKeysCalculus.MULTI_DOUBLE_INTEGRAL_REGION,
             )
         }
         return CalcResult.Ok(outer)
@@ -552,7 +639,10 @@ object MultivariableEngine {
     }
 
     private fun adaptiveSimpson(f: (Double) -> Double?, lo: Double, hi: Double, depth: Int, budget: Budget): Double? {
-        if (hi < lo) return adaptiveSimpson(f, hi, lo, depth, budget)
+        if (hi < lo) {
+            val forward = adaptiveSimpson(f, hi, lo, depth, budget)
+            return forward?.let { -it }
+        }
         if (hi == lo) {
             budget.spend()
             return f(lo)
@@ -603,9 +693,9 @@ object MultivariableEngine {
     ): CalcResult<Double> = try {
         tripleIntegralImpl(function, variables, bounds, Budget(MAX_INTEGRAL_EVALUATIONS))
     } catch (e: BudgetExceeded) {
-        err(ErrorKind.InvalidInput, BUDGET_MESSAGE)
+        errLocalized(ErrorKind.InvalidInput, BUDGET_MESSAGE, EngineErrorKeysCalculus.MULTI_INTEGRAL_BUDGET)
     } catch (e: StackOverflowError) {
-        err(ErrorKind.Overflow, TOO_DEEP_MESSAGE)
+        errLocalized(ErrorKind.Overflow, TOO_DEEP_MESSAGE, EngineErrorKeysCalculus.GUARD_NESTED_TOO_DEEP)
     }
 
     private fun tripleIntegralImpl(
@@ -615,7 +705,8 @@ object MultivariableEngine {
         budget: Budget,
     ): CalcResult<Double> {
         if (variables.size != 3 || bounds.size != 3) {
-            return err(ErrorKind.InvalidInput, "A triple integral needs three variables and three pairs of bounds.",
+            return errLocalized(ErrorKind.InvalidInput, "A triple integral needs three variables and three pairs of bounds.",
+                EngineErrorKeysCalculus.MULTI_TRIPLE_INTEGRAL_BOUNDS,
             )
         }
         val (x, y, z) = Triple(variables[0], variables[1], variables[2])
@@ -639,7 +730,8 @@ object MultivariableEngine {
             bounds[0][0], bounds[0][1], MAX_INTEGRATION_DEPTH, budget,
         )
         if (outer == null) {
-            return err(ErrorKind.Domain, "The integral could not be evaluated on the whole box.",
+            return errLocalized(ErrorKind.Domain, "The integral could not be evaluated on the whole box.",
+                EngineErrorKeysCalculus.MULTI_TRIPLE_INTEGRAL_BOX,
             )
         }
         return CalcResult.Ok(outer)
@@ -660,9 +752,9 @@ object MultivariableEngine {
     ): CalcResult<Double> = try {
         lineIntegralImpl(function, variables, curve, from, to)
     } catch (e: BudgetExceeded) {
-        err(ErrorKind.InvalidInput, BUDGET_MESSAGE)
+        errLocalized(ErrorKind.InvalidInput, BUDGET_MESSAGE, EngineErrorKeysCalculus.MULTI_INTEGRAL_BUDGET)
     } catch (e: StackOverflowError) {
-        err(ErrorKind.Overflow, TOO_DEEP_MESSAGE)
+        errLocalized(ErrorKind.Overflow, TOO_DEEP_MESSAGE, EngineErrorKeysCalculus.GUARD_NESTED_TOO_DEEP)
     }
 
     private fun lineIntegralImpl(
@@ -673,14 +765,16 @@ object MultivariableEngine {
         to: Double,
     ): CalcResult<Double> {
         if (variables.size != 2 || curve.size != 2) {
-            return err(ErrorKind.InvalidInput, "A line integral needs two variables and a curve given by two functions.",
+            return errLocalized(ErrorKind.InvalidInput, "A line integral needs two variables and a curve given by two functions.",
+                EngineErrorKeysCalculus.MULTI_LINE_INTEGRAL_CURVE,
             )
         }
         val t = "t"
         val dx = DifferentiationEngine.differentiate(curve[0], t)
         val dy = DifferentiationEngine.differentiate(curve[1], t)
         if (dx is CalcResult.Err || dy is CalcResult.Err) {
-            return err(ErrorKind.InvalidInput, "The curve could not be differentiated.",
+            return errLocalized(ErrorKind.InvalidInput, "The curve could not be differentiated.",
+                EngineErrorKeysCalculus.MULTI_LINE_CURVE_DIFF_FAILED,
             )
         }
         val speed = Node.Fun(
@@ -699,7 +793,8 @@ object MultivariableEngine {
             from, to, MAX_INTEGRATION_DEPTH, Budget(MAX_INTEGRAL_EVALUATIONS),
         )
         if (value == null) {
-            return err(ErrorKind.Domain, "The integral could not be evaluated along the whole curve.",
+            return errLocalized(ErrorKind.Domain, "The integral could not be evaluated along the whole curve.",
+                EngineErrorKeysCalculus.MULTI_LINE_INTEGRAL_CURVE_EVAL,
             )
         }
         return CalcResult.Ok(value)

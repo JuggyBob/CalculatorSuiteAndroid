@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    その他（その他の計算機）の解説カード用日本語テキスト。キーは英語版と同じです。
+    単位の同一性は位置指定の引数（%1$s）で渡されるため、そのまま使用しています。
+-->
+<resources>
+    <string name="explain_other_mileage_explanation">燃費と燃料消費量は互いに逆数です。米国ガロンと英ガロンは定義が異なるため（%1$s）、数値は約 20%% 異なります。旅行の費用は燃料価格に燃料量を掛けたものです。</string>
+
+    <!-- エンジン生成のテキスト（Compose 層で解決し、項目ごとに英語フォールバックを保持） -->
+    <string name="explain_other_mileage_note_definitions" formatted="false">正確な定義：1 mile = 1.609 344 km、1 US gallon = 3.785 411 784 L、1 imperial gallon = 4.546 09 L。</string>
+    <string name="explain_other_mileage_note_distinct" formatted="false">走行距離、燃費（L/100 km、mpg）、燃料消費量（km/L）、旅行費用はそれぞれ別の量で、個別に表示されます。</string>
+    <string name="explain_other_mileage_note_gallons" formatted="false">米国ガロンと英ガロンは約 20% 異なります。給油機と車両の数値がどちらのガロンに基づくか確認してください。</string>
+    <string name="explain_other_mileage_note_price_unit">価格は %1$s あたりとして解釈されます。これは燃料を入力した単位です。</string>
+</resources>

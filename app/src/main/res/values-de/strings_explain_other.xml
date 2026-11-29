@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für sonstige FormulaCard-Erklärungen. Die
+    Einheitenidentität wird als Positionsargument %1$s übergeben, damit sie
+    unverändert bleibt. Variablenbedeutungen in dieser Kategorie werden bereits
+    über stringResource bereitgestellt. Übersetzungen fügen denselben Schlüssel
+    unter values-<locale> hinzu.
+-->
+<resources>
+    <string name="explain_other_mileage_explanation">Kraftstoffeffizienz und Kraftstoffverbrauch sind Kehrwerte voneinander; die Werte für US-Gallone und imperiale Gallone unterscheiden sich um etwa 20%%, weil die Gallonen unterschiedlich sind (%1$s). Die Fahrtkosten ergeben sich aus dem Kraftstoffpreis multipliziert mit dem Kraftstoffvolumen.</string>
+
+    <!-- Maschinell erzeugte Prosa, am Compose-Übergang mit englischem Rückfallwert pro Eintrag aufgelöst -->
+    <string name="explain_other_mileage_note_definitions" formatted="false">Exakte Definitionen: 1 Meile = 1.609 344 km, 1 US-Gallone = 3.785 411 784 L, 1 imperiale Gallone = 4.546 09 L.</string>
+    <string name="explain_other_mileage_note_distinct" formatted="false">Fahrtstrecke, Kraftstoffeffizienz (L/100 km, mpg), Kraftstoffverbrauch (km/L) und Fahrtkosten sind unterschiedliche Größen und werden getrennt angezeigt.</string>
+    <string name="explain_other_mileage_note_gallons" formatted="false">US-Gallone und imperiale Gallone unterscheiden sich um etwa 20%: Prüfen Sie, welche Gallone die Angaben an der Zapfsäule und die Fahrzeugangaben verwenden.</string>
+    <string name="explain_other_mileage_note_price_unit">Der Preis wird je %1$s verstanden, also in der Einheit, in der der Kraftstoff eingegeben wurde.</string>
+</resources>

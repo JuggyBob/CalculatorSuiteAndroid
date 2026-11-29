@@ -21,8 +21,11 @@ object AiToolRegistry {
             "^ for powers (right-associative); * or juxtaposition for products; " +
             "/ for division; + and - for sums and differences; parentheses for grouping; " +
             "sin, cos, tan, asin, acos, atan, ln, log, exp, sqrt, cbrt, abs, floor, " +
-            "ceil, round, min, max, each followed by ( ); pi, e, tau and phi for constants; " +
-            "a leading - for a negative."
+            "ceil, round, min, max, each followed by ( ); " +
+            "sqr(x) and square(x) square x, cube(x) cubes x, and pow(x, y) raises x to y; " +
+            "root(x, n) and nroot(x, n) take the n-th root with the value written first; " +
+            "fact(n) is the factorial; pi, e, tau and phi for constants, " +
+            "with p also meaning pi; a leading - for a negative."
 
     private const val ALGEBRA_GRAMMAR =
         "Numbers with a dot as the decimal mark; x and y as the variables; " +

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    日付時刻エンジンのエラーメッセージ（日本語）。
+    キーは英語版と同一です。%1$s などのプレースホルダーは変更しないでください。
+-->
+<resources>
+    <string name="error_datetime_age_birth_after_reference">生年月日は基準日以前でなければなりません。</string>
+    <string name="error_datetime_age_invalid_calendar_date">%1$s-%2$s-%3$s は有効な暦日ではありません。</string>
+    <string name="error_datetime_age_invalid_time_of_day">%1$s:%2$s:%3$s は有効な時刻ではありません。</string>
+    <string name="error_datetime_datemath_time_units_need_start">時・分・秒の単位には開始時刻が必要です。</string>
+    <string name="error_datetime_datemath_shift_out_of_range">指定されたずらし量が範囲外です。</string>
+</resources>

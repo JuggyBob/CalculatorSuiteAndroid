@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Component catalog fields -->
+    <string name="electrical_field_label">Reference label</string>
+    <string name="electrical_field_resistance">Resistance</string>
+    <string name="electrical_field_voltage">Source voltage</string>
+    <string name="electrical_field_current">Source current</string>
+    <string name="electrical_field_switch">Switch state</string>
+    <string name="electrical_field_capacitance">Capacitance</string>
+    <string name="electrical_field_inductance">Inductance</string>
+    <string name="electrical_field_power_rating">Power rating</string>
+    <string name="electrical_error_label_blank">The reference label cannot be blank.</string>
+    <string name="electrical_error_label_duplicate">Use a unique reference label for components of the same kind.</string>
+    <string name="electrical_error_number">Enter a finite number.</string>
+    <string name="electrical_error_positive">Enter a value greater than zero.</string>
+    <string name="electrical_error_nonnegative">Enter a value greater than or equal to zero.</string>
+
+    <!-- Information sheet section labels -->
+    <string name="electrical_info_definition">Definition</string>
+    <string name="electrical_info_use">Common use</string>
+    <string name="electrical_info_terminals">Terminals and polarity</string>
+    <string name="electrical_info_properties">Editable properties</string>
+    <string name="electrical_info_no_editable_value">No editable electrical value.</string>
+    <string name="electrical_info_dc_behavior">DC steady-state behavior</string>
+    <string name="electrical_info_formulas">Relevant formulas</string>
+    <string name="electrical_info_tip">Practical wiring tip</string>
+    <string name="electrical_info_limitation">Limitation</string>
+    <string name="electrical_info_current_values">Current solved values</string>
+
+    <!-- Resistor -->
+    <string name="electrical_component_resistor_title">Resistor</string>
+    <string name="electrical_component_resistor_short">Resistor</string>
+    <string name="electrical_component_resistor_definition">A resistor limits current and produces a voltage drop proportional to the current through it.</string>
+    <string name="electrical_component_resistor_use">Resistors set current, divide voltage, bias circuits and dissipate power.</string>
+    <string name="electrical_component_resistor_terminals">Two non-polar terminals. Current is defined from terminal 1 to terminal 2.</string>
+    <string name="electrical_component_resistor_dc">Resistive at DC steady state: V = I R.</string>
+    <string name="electrical_component_resistor_tip">Connect the resistor in the branch whose current or voltage drop you want to control.</string>
+    <string name="electrical_component_resistor_limitation">Ideal constant resistance. Temperature, tolerance and heat are not simulated.</string>
+    <string name="electrical_component_resistor_example">Mini example: a 12 V source and a 100 Ω resistor.</string>
+
+    <!-- Voltage source -->
+    <string name="electrical_component_voltage_source_title">Voltage source</string>
+    <string name="electrical_component_voltage_source_short">V source</string>
+    <string name="electrical_component_voltage_source_definition">An ideal source that maintains a specified voltage between its two terminals.</string>
+    <string name="electrical_component_voltage_source_use">Voltage sources represent batteries, supplies and applied test voltages.</string>
+    <string name="electrical_component_voltage_source_terminals">Terminal 1 is positive and terminal 2 is negative for a positive source value.</string>
+    <string name="electrical_component_voltage_source_dc">Voltage constraint: the terminal voltage equals the source value.</string>
+    <string name="electrical_component_voltage_source_tip">Place a ground reference on the negative side when you want positive node voltages.</string>
+    <string name="electrical_component_voltage_source_limitation">Ideal voltage source. Internal resistance, sag and energy depletion are not simulated.</string>
+    <string name="electrical_component_voltage_source_example">Mini example: a 12 V source feeding a 100 Ω resistor.</string>
+
+    <!-- Current source -->
+    <string name="electrical_component_current_source_title">Current source</string>
+    <string name="electrical_component_current_source_short">I source</string>
+    <string name="electrical_component_current_source_definition">An ideal source that drives a specified current from its first terminal to its second.</string>
+    <string name="electrical_component_current_source_use">Current sources model controlled injection, biasing and test excitation.</string>
+    <string name="electrical_component_current_source_terminals">Positive current flows internally from terminal 1 to terminal 2.</string>
+    <string name="electrical_component_current_source_dc">Current injection: the branch current equals the specified source current.</string>
+    <string name="electrical_component_current_source_tip">Provide a return path and a ground reference so the injected current has somewhere to flow.</string>
+    <string name="electrical_component_current_source_limitation">Ideal current source. Compliance limits and source resistance are not simulated.</string>
+    <string name="electrical_component_current_source_example">Mini example: a 0.1 A source driving a 100 Ω resistor.</string>
+
+    <!-- Switch -->
+    <string name="electrical_component_switch_title">Switch</string>
+    <string name="electrical_component_switch_short">Switch</string>
+    <string name="electrical_component_switch_definition">A two-state control component that either joins its terminals with an ideal short or separates them.</string>
+    <string name="electrical_component_switch_use">Switches turn branches on and off in teaching circuits and control examples.</string>
+    <string name="electrical_component_switch_terminals">Two non-polar terminals.</string>
+    <string name="electrical_component_switch_dc">Closed is an ideal short. Open is an open circuit.</string>
+    <string name="electrical_component_switch_tip">Wire the switch in series with the branch it controls.</string>
+    <string name="electrical_component_switch_limitation">Ideal instantaneous switching. Contact resistance, bounce and arcing are not simulated.</string>
+    <string name="electrical_component_switch_example">Mini example: a switch in series with a source and resistor.</string>
+
+    <!-- Ground -->
+    <string name="electrical_component_ground_title">Ground</string>
+    <string name="electrical_component_ground_short">Ground</string>
+    <string name="electrical_component_ground_definition">The zero-volt reference against which other node voltages are measured.</string>
+    <string name="electrical_component_ground_use">A ground completes the voltage reference for a circuit.</string>
+    <string name="electrical_component_ground_terminals">One reference terminal.</string>
+    <string name="electrical_component_ground_dc">Reference node at 0 V.</string>
+    <string name="electrical_component_ground_tip">Attach ground to the source return or another point you choose as the voltage reference.</string>
+    <string name="electrical_component_ground_limitation">Ideal reference. Ground resistance, noise and earth faults are not simulated.</string>
+    <string name="electrical_component_ground_example">Mini example: the source return is connected to ground.</string>
+
+    <!-- Capacitor -->
+    <string name="electrical_component_capacitor_title">Capacitor</string>
+    <string name="electrical_component_capacitor_short">Capacitor</string>
+    <string name="electrical_component_capacitor_definition">A component that stores charge and energy in an electric field.</string>
+    <string name="electrical_component_capacitor_use">Capacitors store energy, couple signals and set time constants in separate static calculators.</string>
+    <string name="electrical_component_capacitor_terminals">Two non-polar terminals in this ideal teaching model.</string>
+    <string name="electrical_component_capacitor_dc">Open circuit at DC steady state, so steady-state current is zero.</string>
+    <string name="electrical_component_capacitor_tip">Wire both terminals. A capacitor across a resistor has the resistor voltage but carries no DC current.</string>
+    <string name="electrical_component_capacitor_limitation">No transient or AC simulation. Leakage, dielectric losses and polarity are not modeled.</string>
+    <string name="electrical_component_capacitor_example">Mini example: a capacitor connected across a resistor.</string>
+
+    <!-- Inductor -->
+    <string name="electrical_component_inductor_title">Inductor</string>
+    <string name="electrical_component_inductor_short">Inductor</string>
+    <string name="electrical_component_inductor_definition">A component that stores energy in a magnetic field and opposes changes in current.</string>
+    <string name="electrical_component_inductor_use">Inductors appear in filters, chokes and RL circuits; RL time constants remain in the calculators.</string>
+    <string name="electrical_component_inductor_terminals">Two non-polar terminals.</string>
+    <string name="electrical_component_inductor_dc">Ideal short at DC steady state, so its steady-state voltage is zero.</string>
+    <string name="electrical_component_inductor_tip">Place the inductor in series with the branch whose DC current you want to pass.</string>
+    <string name="electrical_component_inductor_limitation">No transient or AC simulation. Winding resistance, saturation and losses are not modeled.</string>
+    <string name="electrical_component_inductor_example">Mini example: an ideal inductor in series with a resistor.</string>
+
+    <!-- Ammeter -->
+    <string name="electrical_component_ammeter_title">Ammeter</string>
+    <string name="electrical_component_ammeter_short">Ammeter</string>
+    <string name="electrical_component_ammeter_definition">An instrument that reports the current through a branch.</string>
+    <string name="electrical_component_ammeter_use">Use an ammeter to inspect series branch current.</string>
+    <string name="electrical_component_ammeter_terminals">Two non-polar terminals; the displayed current uses terminal 1 to terminal 2 direction.</string>
+    <string name="electrical_component_ammeter_dc">Ideal short with zero voltage drop; reports the solved branch current.</string>
+    <string name="electrical_component_ammeter_tip">Connect the ammeter in series, never directly across a voltage source.</string>
+    <string name="electrical_component_ammeter_limitation">Ideal meter with no burden, range or loading error.</string>
+    <string name="electrical_component_ammeter_example">Mini example: an ammeter in series with a resistor.</string>
+
+    <!-- Voltmeter -->
+    <string name="electrical_component_voltmeter_title">Voltmeter</string>
+    <string name="electrical_component_voltmeter_short">Voltmeter</string>
+    <string name="electrical_component_voltmeter_definition">An instrument that reports the voltage between two nodes.</string>
+    <string name="electrical_component_voltmeter_use">Use a voltmeter to inspect the potential difference across a branch.</string>
+    <string name="electrical_component_voltmeter_terminals">Two non-polar terminals; voltage is measured from terminal 1 to terminal 2.</string>
+    <string name="electrical_component_voltmeter_dc">Ideal open circuit with zero current; reports the solved terminal voltage.</string>
+    <string name="electrical_component_voltmeter_tip">Connect the voltmeter in parallel with the component or nodes being measured.</string>
+    <string name="electrical_component_voltmeter_limitation">Ideal infinite-input-resistance meter. Range and loading are not simulated.</string>
+    <string name="electrical_component_voltmeter_example">Mini example: a voltmeter connected across a resistor.</string>
+
+    <!-- Lamp -->
+    <string name="electrical_component_lamp_title">Lamp</string>
+    <string name="electrical_component_lamp_short">Lamp</string>
+    <string name="electrical_component_lamp_definition">A resistive load represented by a fixed resistance and an optional power rating.</string>
+    <string name="electrical_component_lamp_use">Lamps provide a familiar example of resistance, current and electrical power.</string>
+    <string name="electrical_component_lamp_terminals">Two non-polar terminals.</string>
+    <string name="electrical_component_lamp_dc">Resistive at DC steady state: V = I R and P = V I.</string>
+    <string name="electrical_component_lamp_tip">Use the resistance to set the teaching current, then compare dissipated power with the rating.</string>
+    <string name="electrical_component_lamp_limitation">Constant-resistance approximation. Light output, filament temperature and brightness are not simulated.</string>
+    <string name="electrical_component_lamp_example">Mini example: a 120 Ω lamp supplied by 12 V.</string>
+</resources>

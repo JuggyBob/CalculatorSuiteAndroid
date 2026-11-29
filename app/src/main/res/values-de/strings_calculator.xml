@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rechnerbereich: Bedienelemente und Beschriftung -->
+    <string name="calc_history_cd">Verlauf</string>
+    <string name="calc_copy_cd">Kopieren</string>
+    <string name="calc_copy_label">Berechnung</string>
+    <string name="calc_backspace_cd">Rücktaste</string>
+
+    <!-- Wissenschaftlicher Rechner -->
+    <string name="sci_title">Wissenschaftlicher Rechner</string>
+    <string name="sci_subtitle">Funktionen, Konstanten, Speicher und Verlauf</string>
+    <string name="sci_expand_cd">Rechner ausklappen</string>
+    <string name="sci_collapse_cd">Rechner einklappen</string>
+    <string name="sci_keypad_title">Funktionen auf dem Tastenfeld</string>
+    <string name="sci_second_key_note">Die 2nd-Taste wechselt in derselben Reihe zur zweiten Funktion (sin ↔ sin⁻¹, x² ↔ x³, ln ↔ eˣ, log ↔ 10ˣ, √ ↔ ∛).</string>
+    <string name="sci_typed_title">Funktionen, die Sie eingeben können</string>
+    <string name="sci_typed_hint">Dafür gibt es keine eigene Taste – geben Sie den Namen im Ausdrucksfeld ein.</string>
+    <string name="sci_alias_note">Aliase, die Sie eingeben können: square = sqr(x), nroot = root(x, n), factorial = fact(n), arcsin/arccos/arctan = asin/acos/atan; p bedeutet π.</string>
+    <string name="sci_operators_title">Operatoren &amp; Syntax</string>
+    <string name="sci_constants_note">Konstanten: π (p), e, τ, φ – zum Beispiel 2π oder 1e3.</string>
+    <string name="sci_power_note">^ ist rechtsassoziativ und bindet stärker als das unäre Minus: −2^2 = −4.</string>
+    <string name="sci_precision_note">Arithmetik mit Dezimalzahlen ist exakt; Trigonometrie und Logarithmen verwenden Gleitkommazahlen mit hoher Genauigkeit (≈ kennzeichnet ungenaue Ergebnisse).</string>
+    <string name="sci_exact_note">Fakultäten, Kombinationen und ganzzahlige Potenzen werden exakt mit großen ganzen Zahlen berechnet (Fakultät bis 10000!).</string>
+    <!-- Ergänzte Schlüssel aus der abschließenden Prüfung -->
+    <!-- Fehler beim Auswerten von Rechnerausdrücken -->
+    <string name="error_calc_parse_malformed_number">Fehlerhafte Zahl \"%1$s\"</string>
+    <string name="error_calc_parse_exponent_too_large">Exponent ist zu groß (Grenze ±%1$d)</string>
+    <string name="error_calc_parse_unexpected_character">Unerwartetes Zeichen \'%1$s\'</string>
+    <string name="error_calc_parse_nesting_too_deep">Der Ausdruck ist zu tief verschachtelt</string>
+    <string name="error_calc_parse_expected">Erwartet \"%1$s\"</string>
+    <string name="error_calc_parse_empty">Leerer Ausdruck</string>
+    <string name="error_calc_parse_unexpected">Unerwartet \"%1$s\"</string>
+    <string name="error_calc_parse_unknown_function">Unbekannte Funktion \"%1$s\"</string>
+    <string name="error_calc_parse_wrong_arity">\"%1$s\" erwartet %2$s</string>
+    <string name="error_calc_parse_requires_parentheses">\"%1$s\" benötigt Klammern: %2$s</string>
+    <string name="error_calc_parse_missing_argument">Fehlendes Argument für \"%1$s\"</string>
+    <string name="error_calc_parse_unknown_name">Unbekannter Name \"%1$s\"</string>
+    <string name="error_calc_eval_remainder_zero">Der Rest kann nicht mit einem Divisor null gebildet werden</string>
+    <string name="error_calc_eval_division_by_zero">Division durch null</string>
+    <string name="error_calc_eval_exponent_too_large">Exponent ist zu groß</string>
+    <string name="error_calc_eval_zero_to_zero">0^0 ist undefiniert</string>
+    <string name="error_calc_eval_zero_negative_power">0 mit einer negativen Potenz ist undefiniert</string>
+    <string name="error_calc_eval_negative_noninteger_power">Eine negative Zahl kann nicht mit einer nicht ganzzahligen Potenz potenziert werden (kein reelles Ergebnis)</string>
+    <string name="error_calc_eval_power_not_representable">Das Potenzergebnis ist nicht darstellbar</string>
+    <string name="error_calc_eval_factorial_integer">Die Fakultät benötigt eine ganze Zahl</string>
+    <string name="error_calc_eval_factorial_nonnegative">Die Fakultät benötigt eine nichtnegative ganze Zahl</string>
+    <string name="error_calc_eval_factorial_too_large">Fakultäten größer als 10000! werden nicht unterstützt</string>
+    <string name="error_calc_eval_tan_undefined">tan ist bei 90° + k·180° undefiniert</string>
+    <string name="error_calc_eval_csc_undefined">csc ist undefiniert, wenn sin null ist</string>
+    <string name="error_calc_eval_sec_undefined">sec ist undefiniert, wenn cos null ist</string>
+    <string name="error_calc_eval_cot_undefined">cot ist undefiniert, wenn tan null ist</string>
+    <string name="error_calc_eval_asin_range">asin benötigt einen Wert zwischen −1 und 1</string>
+    <string name="error_calc_eval_acos_range">acos benötigt einen Wert zwischen −1 und 1</string>
+    <string name="error_calc_eval_atanh_range">atanh benötigt einen Wert zwischen −1 und 1</string>
+    <string name="error_calc_eval_acosh_range">acosh benötigt einen Wert ≥ 1</string>
+    <string name="error_calc_eval_ln_positive">ln benötigt einen positiven Wert</string>
+    <string name="error_calc_eval_log_positive">log benötigt einen positiven Wert</string>
+    <string name="error_calc_eval_log_base">Die Basis von log muss positiv und ungleich 1 sein</string>
+    <string name="error_calc_eval_log2_positive">log2 benötigt einen positiven Wert</string>
+    <string name="error_calc_eval_sqrt_nonnegative">sqrt benötigt einen nichtnegativen Wert</string>
+    <string name="error_calc_eval_root_degree_zero">Der Wurzelgrad darf nicht null sein</string>
+    <string name="error_calc_eval_even_root_nonnegative">Eine gerade Wurzel benötigt einen nichtnegativen Wert</string>
+    <string name="error_calc_eval_round_digits_integer">round benötigt eine ganze Anzahl von Ziffern</string>
+    <string name="error_calc_eval_round_digits_range">Die Ziffern von round müssen zwischen −1000 und 1000 liegen</string>
+    <string name="error_calc_eval_unknown_function">Unbekannte Funktion \"%1$s\"</string>
+    <string name="error_calc_eval_round_too_large">Der Wert ist zu groß zum Runden</string>
+    <string name="error_calc_eval_requires_integer">%1$s benötigt ganzzahlige Argumente</string>
+    <string name="error_calc_eval_integer_too_large">Das ganzzahlige Argument ist zu groß</string>
+    <string name="error_calc_eval_ncr_nonnegative">n und r müssen nichtnegative ganze Zahlen sein</string>
+    <string name="error_calc_eval_r_exceeds_n">r darf n nicht überschreiten</string>
+    <string name="error_calc_eval_n_too_large">n ist zu groß (Grenze 1.000.000)</string>
+    <string name="error_calc_eval_terms_limit">Zu viele Terme für eine exakte Berechnung (Grenze 10000)</string>
+    <string name="error_calc_eval_result_too_large">Das Ergebnis ist zu groß für die Berechnung</string>
+    <string name="error_calc_eval_root_not_representable">Das Wurzelergebnis ist nicht darstellbar</string>
+    <string name="error_calc_eval_function_not_representable">Das Ergebnis von \"%1$s\" ist nicht darstellbar</string>
+    <string name="error_calc_eval_not_a_number">Das Ergebnis ist keine Zahl</string>
+    <string name="error_calc_eval_angle_not_representable">Das Winkelergebnis ist nicht darstellbar</string>
+    <string name="error_calc_engine_invalid_expression">Ungültiger Ausdruck</string>
+    <string name="error_calc_engine_too_deep">Der Ausdruck ist zu tief verschachtelt</string>
+    <string name="error_calc_engine_cannot_evaluate">Der Ausdruck kann nicht ausgewertet werden</string>
+    <!-- Wissenschaftlicher Rechner: Funktionsbeschreibungen -->
+    <string name="sci_fn_desc_sin">Sinus</string>
+    <string name="sci_fn_desc_cos">Kosinus</string>
+    <string name="sci_fn_desc_tan">Tangens</string>
+    <string name="sci_fn_desc_csc">Kosekans (1/sin)</string>
+    <string name="sci_fn_desc_sec">Sekans (1/cos)</string>
+    <string name="sci_fn_desc_cot">Kotangens (1/tan)</string>
+    <string name="sci_fn_desc_asin">Arkussinus (Ergebnis in der aktuellen Winkeleinheit)</string>
+    <string name="sci_fn_desc_acos">Arkuskosinus</string>
+    <string name="sci_fn_desc_atan">Arkustangens</string>
+    <string name="sci_fn_desc_atan2">Winkel des Punkts (x, y)</string>
+    <string name="sci_fn_desc_sinh">Sinus hyperbolicus</string>
+    <string name="sci_fn_desc_cosh">Kosinus hyperbolicus</string>
+    <string name="sci_fn_desc_tanh">Tangens hyperbolicus</string>
+    <string name="sci_fn_desc_asinh">Areasinus hyperbolicus</string>
+    <string name="sci_fn_desc_acosh">Areakosinus hyperbolicus</string>
+    <string name="sci_fn_desc_atanh">Areatangens hyperbolicus</string>
+    <string name="sci_fn_desc_ln">Natürlicher Logarithmus</string>
+    <string name="sci_fn_desc_log">Logarithmus zur Basis 10 oder log(x, Basis)</string>
+    <string name="sci_fn_desc_log2">Logarithmus zur Basis 2</string>
+    <string name="sci_fn_desc_exp">e potenziert mit x</string>
+    <string name="sci_fn_desc_sqrt">Quadratwurzel</string>
+    <string name="sci_fn_desc_cbrt">Kubikwurzel</string>
+    <string name="sci_fn_desc_root">n-te Wurzel aus x</string>
+    <string name="sci_fn_desc_abs">Betrag</string>
+    <string name="sci_fn_desc_sign">−1, 0 oder 1</string>
+    <string name="sci_fn_desc_floor">Abrunden</string>
+    <string name="sci_fn_desc_ceil">Aufrunden</string>
+    <string name="sci_fn_desc_round">Runden, bei dem die Hälfte von null weggerundet wird</string>
+    <string name="sci_fn_desc_fact">Fakultät einer nichtnegativen ganzen Zahl</string>
+    <string name="sci_fn_desc_ncr">Kombinationen (exakte ganze Zahl)</string>
+    <string name="sci_fn_desc_npr">Permutationen (exakte ganze Zahl)</string>
+    <string name="sci_fn_desc_gcd">Größter gemeinsamer Teiler</string>
+    <string name="sci_fn_desc_lcm">Kleinstes gemeinsames Vielfaches</string>
+    <string name="sci_fn_desc_min">Kleinster Wert</string>
+    <string name="sci_fn_desc_max">Größter Wert</string>
+    <string name="sci_fn_desc_hypot">√(x² + y²)</string>
+    <string name="sci_fn_desc_deg">Radiant in Grad umrechnen</string>
+    <string name="sci_fn_desc_rad">Grad in Radiant umrechnen</string>
+    <!-- Wissenschaftlicher Rechner: Bedeutung der Operatoren -->
+    <string name="sci_op_meaning_arithmetic">Grundrechenarten</string>
+    <string name="sci_op_meaning_power">Potenz, rechtsassoziativ: 2^3^2 = 2^9</string>
+    <string name="sci_op_meaning_mod">Rest der ganzzahligen Division (mod-Taste)</string>
+    <string name="sci_op_meaning_sign">Vorzeichen der Zahl am Cursor umschalten</string>
+    <string name="sci_op_meaning_factorial">Postfix-Fakultät, exakt für ganze Zahlen bis 10000!</string>
+    <string name="sci_op_meaning_percent" formatted="false">Prozent des linken Terms: 200 + 10% = 220</string>
+    <string name="sci_op_meaning_implicit">Implizite Multiplikation</string>
+    <string name="sci_op_usage_sign">(±)5 oder 5(±)</string>
+    <!-- Neue Rechnertasten und Funktionsbeschreibungen -->
+    <string name="calc_fx_cd">Wissenschaftliche Funktionen umschalten</string>
+    <string name="calc_ans_cd">Letztes Ergebnis</string>
+    <string name="sci_root_cd">n-te Wurzel</string>
+    <string name="sci_root_dialog_title">Wurzelindex</string>
+    <string name="sci_root_index_label">Index (n)</string>
+    <string name="sci_root_insert">Einfügen</string>
+    <string name="sci_root_cancel">Abbrechen</string>
+    <string name="sci_root_hint">Tippen fügt root( ein; langes Drücken fügt root(, n) ein und setzt den Cursor hinter die Klammer — zum Beispiel root(27, 3) = 3.</string>
+    <string name="sci_fn_desc_log10">Logarithmus zur Basis 10</string>
+    <string name="sci_fn_desc_sqr">Quadrat von x (x²)</string>
+    <string name="sci_fn_desc_cube">Kubik von x (x³)</string>
+    <string name="sci_fn_desc_pow">x potenziert mit y (gleiche Regeln wie ^)</string>
+    <!-- Neu hinzugefügte Beschriftung (übersetzt) -->
+    <string name="calc_answer_cd">Berechnungsergebnis</string>
+</resources>

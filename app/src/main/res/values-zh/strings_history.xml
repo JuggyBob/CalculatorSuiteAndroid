@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">历史记录</string>
+    <string name="history_back_cd">返回</string>
+    <string name="history_clear_all_cd">清除全部历史记录</string>
+
+    <string name="history_empty_title">暂无计算记录</string>
+    <string name="history_empty_body">你计算出的结果会保存在这里，仅存于本设备。</string>
+
+    <plurals name="history_entry_count">
+        <item quantity="other">%1$d 条记录 · 本地存储</item>
+    </plurals>
+
+    <string name="history_copy_label">历史记录</string>
+    <string name="history_copy_entry_cd">复制记录</string>
+    <string name="history_delete_entry_cd">删除记录</string>
+
+    <string name="history_clear_title">清除全部历史记录？</string>
+    <plurals name="history_clear_body">
+        <item quantity="other">这将从此设备永久删除 %1$d 条已保存的计算记录。</item>
+    </plurals>
+    <string name="history_clear_confirm">全部清除</string>
+    <string name="history_cancel">取消</string>
+    <!-- 已保存的英文输入，在渲染时按当前语言重新解析（对应 values/ 中的同名条目） -->
+    <string name="history_input_ai_picture">通过图片解答的问题</string>
+    <string name="history_input_random_integer">%1$d 个整数，范围 [%2$s, %3$s]%4$s</string>
+    <string name="history_input_random_decimal">%1$d 个小数，范围 [%2$s, %3$s]，保留 %4$s 位小数</string>
+    <string name="history_input_random_suffix_unique">，唯一</string>
+    <string name="history_input_random_suffix_even">，偶数</string>
+    <string name="history_input_random_suffix_odd">，奇数</string>
+</resources>

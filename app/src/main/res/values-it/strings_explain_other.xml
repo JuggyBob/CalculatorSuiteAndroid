@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) - testi delle schede di spiegazione per le altre formule.
+    L\'identità dell\'unità arriva come argomento posizionale %1$s così resta
+    invariata. I significati delle variabili di questa categoria sono già
+    gestiti altrove.
+-->
+<resources>
+    <string name="explain_other_mileage_explanation">Rendimento e consumo del carburante sono reciproci; i valori con gallone USA e gallone imperiale differiscono di circa il 20%% perché i galloni sono diversi (%1$s). Il costo del viaggio è il prezzo del carburante moltiplicato per il volume di carburante.</string>
+
+    <!-- Testi generati dal motore, risolti nel layer Compose con fallback inglese per singola voce -->
+    <string name="explain_other_mileage_note_definitions" formatted="false">Definizioni esatte: 1 miglio = 1.609 344 km, 1 gallone USA = 3.785 411 784 L, 1 gallone imperiale = 4.546 09 L.</string>
+    <string name="explain_other_mileage_note_distinct" formatted="false">Distanza del viaggio, rendimento del carburante (L/100 km, mpg), consumo di carburante (km/L) e costo del viaggio sono quantità distinte e vengono mostrate separatamente.</string>
+    <string name="explain_other_mileage_note_gallons" formatted="false">I galloni USA e imperiale differiscono di circa il 20%: controlla quale gallone usano i dati della pompa e del veicolo.</string>
+    <string name="explain_other_mileage_note_price_unit">Il prezzo viene interpretato per %1$s, l\'unità in cui hai inserito il carburante.</string>
+</resources>

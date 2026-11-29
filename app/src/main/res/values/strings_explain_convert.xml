@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) prose for Converter FormulaCard explanations and the six
+    hard-coded variable meanings. The shared linear-converter template takes
+    the family name as %1$s; formulas, symbols, units and numeric literals are
+    also passed as positional arguments so notation stays unchanged. Translation
+    agents add the translatable keys under values-<locale>.
+-->
+<resources>
+    <!-- Shared explainer section label (English fallback; translate later) -->
+    <string name="explain_convert_notes_title">Notes</string>
+
+    <!-- Shared template for all linear/affine converter screens -->
+    <string name="explain_convert_linear_explanation">Conversions in this family are defined relative to the %1$s base unit and applied without loss of precision before the result is rounded for display.</string>
+
+    <!-- Cooking -->
+    <string name="explain_convert_cooking_explanation">Spoons, cups and millilitres are volumes; grams, ounces and pounds are masses. Within one dimension the conversion is a fixed factor; across dimensions a density is required.</string>
+    <string name="explain_convert_cooking_var_density">ingredient density in %1$s</string>
+    <string name="explain_convert_cooking_var_cup_us" translatable="false">236.5882365 mL</string>
+    <string name="explain_convert_cooking_var_cup_imp" translatable="false">284.130625 mL</string>
+
+    <!-- Fuel -->
+    <string name="explain_convert_fuel_explanation">Fuel consumption is reciprocal: litres per 100 km is the canonical form and every other unit is converted through it. Constants are computed from exact gallon and mile definitions.</string>
+
+    <!-- Flow -->
+    <string name="explain_convert_flow_explanation">The volume is converted to %1$s and the rate to %2$s before dividing, so any combination of flow and volume units is valid.</string>
+
+    <!-- Roman -->
+    <string name="explain_convert_roman_explanation">Subtractive notation is used for 4, 9, 40, 90, 400 and 900 (IV, IX, XL, XC, CD, CM). Only canonical spellings are accepted: IIII, VX or IC are rejected and the canonical form is given.</string>
+
+    <!-- Temperature -->
+    <string name="explain_convert_temperature_explanation">Each scale is affine: %1$s. The conversion is computed at the 34-digit working precision and rounded for display only.</string>
+    <string name="explain_convert_temperature_var_celsius">Celsius, %1$s</string>
+    <string name="explain_convert_temperature_var_fahrenheit">Fahrenheit, %1$s</string>
+    <string name="explain_convert_temperature_var_kelvin">Kelvin, thermodynamic temperature</string>
+
+    <!-- Engine-generated prose, resolved at the Compose seam with per-item English fallback -->
+    <string name="explain_convert_acceleration_note_0" formatted="false">1 g₀ = 9.80665 m/s² exactly (standard gravity, CGPM 1901).</string>
+    <string name="explain_convert_acceleration_note_1" formatted="false">1 ft/s² = 0.3048 m/s² exactly, from 1 foot = 0.3048 m.</string>
+    <string name="explain_convert_angle_note_0" formatted="false">180° = π rad, 400 grad = 2π rad and 1 turn = 2π rad.</string>
+    <string name="explain_convert_angle_note_1" formatted="false">1° = 60 arcminutes = 3600 arcseconds.</string>
+    <string name="explain_convert_angle_note_2" formatted="false">Negative angles (clockwise) and angles above one revolution are fully supported.</string>
+    <string name="explain_convert_area_note_0" formatted="false">1 ha = 10 000 m² and 1 acre = 4046.8564224 m² exactly (international acre).</string>
+    <string name="explain_convert_area_note_1" formatted="false">Square foot, yard and mile factors are exact squares of the linear factors.</string>
+    <string name="explain_convert_datastorage_note_0" formatted="false">1 byte = 8 bits exactly: 1 MB = 8 000 000 bits and 1 MiB = 8 388 608 bits.</string>
+    <string name="explain_convert_datastorage_note_1" formatted="false">Decimal prefixes (kB, MB, GB) step by 1000 as required by SI; binary prefixes (KiB, MiB, GiB) step by 1024.</string>
+    <string name="explain_convert_datastorage_note_2" formatted="false">Operating systems often show binary sizes with decimal labels — check which convention a figure follows.</string>
+    <string name="explain_convert_energy_note_0" formatted="false">1 kWh = 3 600 000 J and 1 Wh = 3600 J exactly.</string>
+    <string name="explain_convert_energy_note_1" formatted="false">The food Calorie printed on nutrition labels equals one kilocalorie (4184 J); it is not the small thermochemical calorie.</string>
+    <string name="explain_convert_energy_note_2" formatted="false">1 eV = 1.602176634×10⁻¹⁹ J exactly (SI 2019 definition of the elementary charge).</string>
+    <string name="explain_convert_flow_note_0" formatted="false">1 US gpm = 3.785411784 L/min = 6.30901964e-5 m³/s exactly; the Imperial gpm is larger (4.54609 L/min).</string>
+    <string name="explain_convert_flow_note_1" formatted="false">1 m³/s = 1000 L/s = 60 000 L/min.</string>
+    <string name="explain_convert_flow_note_2" formatted="false">The US gpm is used for plumbing and pumps; cfs (ft³/s) is used for rivers and large flows.</string>
+    <string name="explain_convert_force_note_0" formatted="false">1 kgf = 9.80665 N exactly, from the standard gravity definition.</string>
+    <string name="explain_convert_force_note_1" formatted="false">1 lbf = 0.45359237 kg × 9.80665 m/s² = 4.4482216152605 N exactly.</string>
+    <string name="explain_convert_force_note_2" formatted="false">1 N = 100 000 dyn (1 dyn = 1e-5 N, CGS).</string>
+    <string name="explain_convert_length_note_0" formatted="false">1 inch = 25.4 mm exactly; 1 nautical mile = 1852 m exactly.</string>
+    <string name="explain_convert_length_note_1" formatted="false">Astronomical units, light years and parsecs use IAU 2012 exact definitions.</string>
+    <string name="explain_convert_power_note_0" formatted="false">1 mechanical hp = 550 ft·lbf/s = 745.69987158227022 W.</string>
+    <string name="explain_convert_power_note_1" formatted="false">1 metric hp (PS, cv) = 75 kgf·m/s = 735.49875 W — about 1.4% less than mechanical hp.</string>
+    <string name="explain_convert_power_note_2" formatted="false">1 BTU/h (IT) ≈ 0.293071 W, from 1 BTU_IT = 1055.05585262 J over 3600 s.</string>
+    <string name="explain_convert_pressure_note_0" formatted="false">1 atm = 101 325 Pa and 1 bar = 100 000 Pa exactly.</string>
+    <string name="explain_convert_pressure_note_1" formatted="false">1 atm = 760 torr; 1 torr = 101325/760 Pa exactly and equals 1 mmHg.</string>
+    <string name="explain_convert_pressure_note_2" formatted="false">1 psi = 4.4482216152605 N / 0.0254² m² = 6894.757293168361 Pa exactly.</string>
+    <string name="explain_convert_speed_note_0" formatted="false">1 m/s = 3.6 km/h exactly (km/h is defined as 1000 m per 3600 s).</string>
+    <string name="explain_convert_speed_note_1" formatted="false">1 knot = 1852 m/h exactly (1 nautical mile = 1852 m).</string>
+    <string name="explain_convert_speed_note_2" formatted="false">1 mph = 0.44704 m/s exactly.</string>
+    <string name="explain_convert_temperature_note_0" formatted="false">0 °C = 32 °F = 273.15 K, and −40 °C = −40 °F.</string>
+    <string name="explain_convert_temperature_note_1" formatted="false">Absolute zero is 0 K = −273.15 °C = −459.67 °F; values below it are rejected.</string>
+    <string name="explain_convert_temperature_note_2" formatted="false">Kelvin is the thermodynamic base unit; the same temperature interval is 1 K = 1 °C.</string>
+    <string name="explain_convert_time_note_0" formatted="false">The month and year entries are averages: 1 month = 30.436875 days and 1 year = 365.2425 days (mean Gregorian).</string>
+    <string name="explain_convert_time_note_1" formatted="false">Actual calendar months have 28–31 days and calendar years 365 or 366 days — use the average only for estimates.</string>
+    <string name="explain_convert_time_note_2" formatted="false">1 day = 24 h = 1440 min exactly; 1 week = 7 days exactly.</string>
+    <string name="explain_convert_torque_note_0" formatted="false">Torque and energy have the same dimension but are different quantities: 1 N·m of torque is not 1 J of energy.</string>
+    <string name="explain_convert_torque_note_1" formatted="false">1 lbf·ft = 1.3558179483314004 N·m exactly (exact product of the lbf and foot definitions).</string>
+    <string name="explain_convert_torque_note_2" formatted="false">1 lbf·in = 1/12 lbf·ft = 0.1129848290276167 N·m exactly.</string>
+    <string name="explain_convert_volume_note_0" formatted="false">1 US gallon = 3.785411784 L; 1 Imperial gallon = 4.54609 L — the two gallons differ by about 20%.</string>
+    <string name="explain_convert_volume_note_1" formatted="false">1 L = 1000 mL and 1 m³ = 1000 L exactly.</string>
+    <string name="explain_convert_volume_note_2" formatted="false">US and Imperial fluid ounces, pints, quarts and gallons are different sizes; check the group before converting.</string>
+    <string name="explain_convert_weight_note_0" formatted="false">These units measure mass, not force; "weight" here means mass in everyday language.</string>
+    <string name="explain_convert_weight_note_1" formatted="false">1 lb = 0.45359237 kg exactly and 1 oz = 1/16 lb = 0.028349523125 kg exactly.</string>
+    <string name="explain_convert_weight_note_2" formatted="false">1 stone = 14 lb and 1 US short ton = 2000 lb; the long ton (UK) is 2240 lb.</string>
+    <string name="explain_convert_roman_rule_i" formatted="false">subtracts from V and X (IV = 4, IX = 9)</string>
+    <string name="explain_convert_roman_rule_x" formatted="false">subtracts from L and C (XL = 40, XC = 90)</string>
+    <string name="explain_convert_roman_rule_c" formatted="false">subtracts from D and M (CD = 400, CM = 900)</string>
+    <string name="explain_convert_roman_rule_never" formatted="false">never subtracts</string>
+    <string name="explain_convert_fuel_note_mpg_us" formatted="false">Litres derived from the US gallon: 1 US gal = 3.785411784 L</string>
+    <string name="explain_convert_fuel_note_mpg_uk" formatted="false">Litres derived from the Imperial gallon: 1 Imp gal = 4.54609 L</string>
+    <string name="explain_convert_fuel_note_mi_l" formatted="false">Litres derived from 1 mile = 1.609344 km</string>
+    <string name="explain_convert_ring_note_exact">Within 0.05 mm of the listed %1$s %2$s mm.</string>
+    <string name="explain_convert_ring_note_nearest">%1$s mm is %2$s mm %3$s the nearest row (US %4$s, %5$s %6$s mm).</string>
+    <string name="explain_convert_shoe_note_exact">Measured foot length matches the %1$s mm row.</string>
+    <string name="explain_convert_shoe_note_nearest">%1$s mm %2$s the %3$s mm row; fit varies by brand</string>
+
+    <!-- Device-scoped C/D: FormulaCard bodies and the shared base note -->
+    <string name="explain_convert_temperature_formula">value in kelvin = value × factor + offset</string>
+    <string name="explain_convert_cooking_formula">mass = volume × density        volume = mass ÷ density</string>
+    <string name="explain_convert_cooking_var_density_symbol">density</string>
+    <string name="explain_convert_common_base_note">(base: %1$s %2$s per %3$s)</string>
+</resources>

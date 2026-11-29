@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fehlermeldungen der Geometrie-Engine (deutsche Übersetzung).
+    Schlüsselnamen, Platzhalter, Formatzeichen und Formeln entsprechen
+    values/strings_errors_geometry.xml. Schlüsselformat:
+    error_geometry_<tool>_<code>.
+-->
+<resources>
+    <string name="error_geometry_shape_included_angle_range">Der eingeschlossene Winkel muss größer als 0° und kleiner als 180° sein</string>
+    <string name="error_geometry_shape_triangle_inequality">Die Seiten %1$s, %2$s und %3$s bilden kein Dreieck: %4$s + %5$s = %6$s ist nicht größer als %7$s</string>
+    <string name="error_geometry_triangle_included_angle_too_close">Der eingeschlossene Winkel liegt für diese Seiten zu nahe an 180°</string>
+    <string name="error_geometry_parallelogram_slanted_shorter_than_height">Die schräge Seite (%1$s) kann nicht kürzer sein als die Höhe (%2$s)</string>
+    <string name="error_geometry_rhombus_angle_theta_range">Der Winkel θ muss größer als 0° und kleiner als 180° sein</string>
+    <string name="error_geometry_trapezoid_leg_one_shorter_than_height">Schenkel 1 (%1$s) kann nicht kürzer sein als die Höhe (%2$s)</string>
+    <string name="error_geometry_trapezoid_leg_two_shorter_than_height">Schenkel 2 (%1$s) kann nicht kürzer sein als die Höhe (%2$s)</string>
+    <string name="error_geometry_polygon_undefined_cotangent">Der Winkel des Vielecks ergibt eine undefinierte Kotangente</string>
+    <string name="error_geometry_polygon_degenerate">Die Geometrie des Vielecks ist entartet</string>
+    <string name="error_geometry_polygon_min_sides">Ein regelmäßiges Vieleck benötigt mindestens 3 Seiten</string>
+    <string name="error_geometry_shape_must_be_positive">%1$s muss größer als null sein</string>
+    <string name="error_geometry_body_triangle_inequality">Die Grundseiten %1$s, %2$s und %3$s bilden kein Dreieck: %4$s + %5$s = %6$s ist nicht größer als %7$s</string>
+    <string name="error_geometry_body_must_be_positive">%1$s muss größer als null sein</string>
+</resources>

@@ -1,4 +1,6 @@
 package com.calcsuite.ui.tools.health
+import android.content.Context
+import androidx.annotation.StringRes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -9,7 +11,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.health.BmiEngine
@@ -24,6 +29,10 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.HealthExplanationProse
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineNotesWithTokens
+import com.calcsuite.ui.i18n.localizedToken
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.RoundingMode
@@ -37,6 +46,7 @@ import java.math.RoundingMode
 fun BmiToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val context = LocalContext.current
 
     var metric by rememberSaveable { mutableStateOf(true) }
     var isMinor by rememberSaveable { mutableStateOf(false) }
@@ -65,7 +75,7 @@ fun BmiToolScreen(args: ToolArgs) {
         }
     }
     val result = (computed as? CalcResult.Ok)?.value
-    val error = (computed as? CalcResult.Err)?.error?.message
+    val calcError = (computed as? CalcResult.Err)?.error
 
     ToolScaffold(
         title = args.tool.title,
@@ -75,36 +85,39 @@ fun BmiToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         SegmentedChoice(
-            options = listOf(true to "Metric", false to "Imperial"),
+            options = listOf(
+                true to stringResource(R.string.tools_misc_metric),
+                false to stringResource(R.string.tools_misc_imperial),
+            ),
             selected = metric,
             onSelect = { metric = it },
-            label = "Unit system",
+            label = stringResource(R.string.tools_misc_label_unit_system),
         )
 
         if (metric) {
             NumberField(
-                label = "Body mass",
+                label = stringResource(R.string.tools_misc_body_mass),
                 value = mass,
                 onValueChange = { mass = it },
                 unit = "kg",
-                placeholder = "70",
+                placeholder = stringResource(R.string.tools_misc_placeholder_mass_kg),
                 error = parseError(mass),
             )
             NumberField(
-                label = "Height",
+                label = stringResource(R.string.tools_misc_height),
                 value = heightCm,
                 onValueChange = { heightCm = it },
                 unit = "cm",
-                placeholder = "175",
+                placeholder = stringResource(R.string.tools_misc_placeholder_height_cm),
                 error = parseError(heightCm),
             )
         } else {
             NumberField(
-                label = "Body mass",
+                label = stringResource(R.string.tools_misc_body_mass),
                 value = mass,
                 onValueChange = { mass = it },
                 unit = "lb",
-                placeholder = "154",
+                placeholder = stringResource(R.string.tools_misc_placeholder_mass_lb),
                 error = parseError(mass),
             )
             Row(
@@ -112,21 +125,25 @@ fun BmiToolScreen(args: ToolArgs) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 NumberField(
-                    label = "Height (feet)",
+                    label = stringResource(R.string.tools_misc_height_feet),
                     value = feet,
                     onValueChange = { feet = it },
                     unit = "ft",
-                    placeholder = "5",
+                    placeholder = stringResource(R.string.tools_misc_placeholder_feet),
                     integerOnly = true,
-                    error = if (feet.isNotBlank() && feetValue == null) "Enter whole feet 0–20" else null,
+                    error = if (feet.isNotBlank() && feetValue == null) {
+                        stringResource(R.string.tools_misc_error_height_feet)
+                    } else {
+                        null
+                    },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    label = "Height (inches)",
+                    label = stringResource(R.string.tools_misc_height_inches),
                     value = inches,
                     onValueChange = { inches = it },
                     unit = "in",
-                    placeholder = "10",
+                    placeholder = stringResource(R.string.tools_misc_placeholder_inches),
                     error = parseError(inches),
                     modifier = Modifier.weight(1f),
                 )
@@ -134,38 +151,58 @@ fun BmiToolScreen(args: ToolArgs) {
         }
 
         SegmentedChoice(
-            options = listOf(false to "Adult (18+)", true to "Under 18"),
+            options = listOf(
+                false to stringResource(R.string.tools_misc_age_adult),
+                true to stringResource(R.string.tools_misc_age_under_18),
+            ),
             selected = isMinor,
             onSelect = { isMinor = it },
-            label = "Age band",
+            label = stringResource(R.string.tools_misc_age_band),
         )
         if (isMinor) {
-            InfoNote(
-                "The WHO weight classification is for adults. For under-18s this screen shows the " +
-                    "BMI value only: pediatric interpretation uses age- and sex-specific growth " +
-                    "charts, which this tool does not implement.",
-            )
+            InfoNote(stringResource(R.string.tools_misc_info_bmi_minor))
         }
 
+        // Resolved during composition: onSave is a plain callback, not a composable.
+        val minorSuffix = stringResource(R.string.tools_misc_record_minor_suffix)
+        val categoryLabel = result?.category?.let { localizedToken(it.label) }
+        val categoryRange = result?.category?.let { localizedToken(it.range) }
         ResultCard(
-            label = "Body mass index",
+            label = stringResource(R.string.tools_misc_body_mass_index),
             value = result?.let { fmt.num(it.bmi, precision = maxOf(fmt.precision, 10)) },
             approx = true,
             caption = result?.let { r ->
-                r.category?.let { "${it.label} (${it.range}) — WHO adult category" }
+                r.category?.let {
+                    stringResource(
+                        R.string.tools_misc_caption_bmi_category,
+                        categoryLabel ?: it.label,
+                        categoryRange ?: it.range,
+                    )
+                }
             },
-            error = error,
+            error = calcError?.let { localizedEngineError(it) },
             onCopy = { copy(it, "BMI") },
             copyValue = result?.let { Num.formatForCopy(it.bmi) },
             onSave = result?.let { r ->
                 {
+                    val suffix = if (isMinor) minorSuffix else ""
                     val summary = if (metric) {
-                        "BMI: $mass kg, $heightCm cm${if (isMinor) ", under 18" else ""}"
+                        str(context, R.string.tools_misc_record_bmi_metric, mass, heightCm, suffix)
                     } else {
-                        "BMI: $mass lb, $feet ft $inches in${if (isMinor) ", under 18" else ""}"
+                        str(context, R.string.tools_misc_record_bmi_imperial, mass, feet, inches, suffix)
                     }
-                    val text = "BMI ${fmt.num(r.bmi, precision = maxOf(fmt.precision, 10))}" +
-                        (r.category?.let { " — ${it.label}" } ?: " (no classification: under 18)")
+                    val text = str(context, 
+                        R.string.tools_misc_record_bmi_value,
+                        fmt.num(r.bmi, precision = maxOf(fmt.precision, 10)),
+                    ) + (
+                        r.category?.let {
+                            str(
+                                context,
+                                R.string.tools_misc_record_bmi_category_suffix,
+                                categoryLabel ?: it.label,
+                            )
+                        } ?: str(context, R.string.tools_misc_record_bmi_no_classification)
+                        )
                     args.onRecord(summary, text)
                 }
             },
@@ -177,20 +214,23 @@ fun BmiToolScreen(args: ToolArgs) {
 
         FormulaCard(
             formula = "BMI = mass(kg) ÷ height(m)²\nBMI = 703 × mass(lb) ÷ height(in)²",
-            explanation = "The imperial constant 703 folds in the exact unit definitions " +
-                "(1 lb = 0.453 592 37 kg, 1 in = 2.54 cm), so both forms give the same BMI for the " +
-                "same person. The category bands are applied to the BMI rounded to one decimal place.",
+            explanation = stringResource(
+                R.string.explain_health_bmi_explanation,
+                "703",
+                "1 lb = 0.453 592 37 kg, 1 in = 2.54 cm",
+            ),
             variables = listOf(
-                "kg" to "body mass in kilograms",
-                "m" to "height in metres",
-                "lb" to "body mass in pounds",
-                "in" to "height in inches",
+                "kg" to stringResource(R.string.tools_misc_var_body_mass_kg),
+                "m" to stringResource(R.string.tools_misc_var_height_metres),
+                "lb" to stringResource(R.string.tools_misc_var_body_mass_pounds),
+                "in" to stringResource(R.string.tools_misc_var_height_inches),
             ),
         )
 
-        result?.notes?.forEach { InfoNote(it) }
+        localizedEngineNotesWithTokens(result?.notes.orEmpty(), HealthExplanationProse::text)
+            .forEach { InfoNote(it) }
         if (result == null) {
-            InfoNote("Enter a body mass and a height to see the BMI and the healthy weight range.")
+            InfoNote(stringResource(R.string.tools_misc_info_bmi_empty))
         }
     }
 }
@@ -199,12 +239,12 @@ fun BmiToolScreen(args: ToolArgs) {
 private fun SectionBody(result: BmiResult, metric: Boolean) {
     val fmt = rememberFmt()
     ResultRow(
-        label = "Category (WHO adult)",
-        value = result.category?.let { "${it.label} — ${it.range}" }
-            ?: "Not applied (under 18)",
+        label = stringResource(R.string.tools_misc_category_who),
+        value = result.category?.let { "${localizedToken(it.label)} — ${localizedToken(it.range)}" }
+            ?: stringResource(R.string.tools_misc_not_applied_minor),
     )
     ResultRow(
-        label = "Healthy weight range",
+        label = stringResource(R.string.tools_misc_healthy_weight_range),
         value = "${fmt.num(result.healthyMinKg.setScale(1, RoundingMode.HALF_UP))} – " +
             fmt.num(result.healthyMaxKg.setScale(1, RoundingMode.HALF_UP)),
         unit = "kg",
@@ -212,7 +252,7 @@ private fun SectionBody(result: BmiResult, metric: Boolean) {
     if (!metric) {
         val lbFactor = BigDecimal("0.45359237")
         ResultRow(
-            label = "Healthy weight range",
+            label = stringResource(R.string.tools_misc_healthy_weight_range),
             value = "${fmt.num(result.healthyMinKg.divide(lbFactor, Num.EVAL_CONTEXT).setScale(1, RoundingMode.HALF_UP))} – " +
                 fmt.num(result.healthyMaxKg.divide(lbFactor, Num.EVAL_CONTEXT).setScale(1, RoundingMode.HALF_UP)),
             unit = "lb",
@@ -221,5 +261,14 @@ private fun SectionBody(result: BmiResult, metric: Boolean) {
 }
 
 /** Blank fields carry no error while the user is still typing. */
+@Composable
 private fun parseError(raw: String): String? =
-    if (raw.isBlank() || Num.parseOrNull(raw) != null) null else "Enter a valid number"
+    if (raw.isBlank() || Num.parseOrNull(raw) != null) {
+        null
+    } else {
+        stringResource(R.string.tools_misc_error_enter_valid_number)
+    }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

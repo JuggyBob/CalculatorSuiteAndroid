@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Shared UI text for the common Compose components. English (en-GB)
+     baseline only; translation agents add these keys under values-<locale>.
+     Formula notation, unit symbols, animation labels and test tags are never
+     part of this file.
+-->
+<resources>
+    <!-- ToolScaffold / PageTopBar / ExpandablePanel -->
+    <string name="common_back_cd">Retour</string>
+    <string name="common_favourite_add_cd">Ajouter aux favoris</string>
+    <string name="common_favourite_remove_cd">Retirer des favoris</string>
+    <string name="common_collapse_cd">Réduire</string>
+    <string name="common_expand_cd">Développer</string>
+
+    <!-- Inputs: selector sheet and search -->
+    <string name="common_search">Recherche</string>
+    <string name="common_select">Sélectionner</string>
+    <string name="common_selected_cd">Sélectionné</string>
+    <string name="common_close">Fermer</string>
+    <string name="common_invalid_number">Saisissez un nombre valide</string>
+    <string name="common_number_out_of_range">Le nombre est hors de la plage prise en charge</string>
+    <string name="common_storage_error">Les paramètres n\'ont pas pu être enregistrés ou lus. Vérifiez l\'espace libre ; des valeurs par défaut peuvent être utilisées.</string>
+    <string name="common_history_corrupt">L\'historique enregistré n\'a pas pu être lu. Une copie lisible a été conservée comme sauvegarde avant le remplacement ; un nouveau calcul démarrera un historique vide.</string>
+
+    <!-- Results: clipboard, copy actions and step overflow -->
+    <string name="common_clipboard_label">Résultat</string>
+    <string name="common_copied">Copié</string>
+    <string name="common_copy_result_cd">Copier le résultat</string>
+    <string name="common_copy_labelled">Copier %1$s</string>
+    <string name="common_save_to_history_cd">Enregistrer dans l\'historique</string>
+    <plurals name="common_more_count">
+        <item quantity="one">… (%1$d de plus)</item>
+        <item quantity="other">… (%1$d de plus)</item>
+        <item quantity="many">… (%1$d de plus)</item>
+    </plurals>
+
+    <!-- Explainer section titles -->
+    <string name="explain_definition_title">Définition</string>
+    <string name="explain_formula_title">Formule</string>
+    <string name="explain_conditions_title">Conditions</string>
+    <string name="explain_method_title">Méthode</string>
+    <string name="explain_steps_title">Étapes</string>
+    <string name="explain_step_by_step_work_title">Démarche pas à pas</string>
+    <string name="explain_working_title">Démarche</string>
+    <string name="explain_interpretation_title">Interprétation</string>
+    <string name="explain_verification_title">Vérification</string>
+    <string name="explain_limitations_title">Limites</string>
+    <string name="explain_result_and_meaning_title">Résultat et signification</string>
+    <string name="explain_formula_and_variables_title">Formule et variables</string>
+    <string name="explain_where_title">Où</string>
+    <string name="explain_step_by_step_calculation_title">Calcul pas à pas</string>
+    <string name="explain_why_formula_applies_title">Pourquoi cette formule s\'applique</string>
+    <string name="explain_variable_symbol_meaning">%1$s — %2$s</string>
+    <string name="explain_used_value">Utilisé : %1$s %2$s</string>
+</resources>

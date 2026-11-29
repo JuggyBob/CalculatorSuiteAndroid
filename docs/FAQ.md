@@ -19,11 +19,11 @@ Because the APK is not from the Play Store, Android shows a "blocked by Play Pro
 Each release includes a `.sha256` file.
 
 ```bash
-sha256sum CalculatorSuite-v3.1.0.apk
-# compare the output with the contents of CalculatorSuite-v3.1.0.apk.sha256
+sha256sum CalculatorSuite-v4.0.0.apk
+# compare the output with the contents of CalculatorSuite-v4.0.0.apk.sha256
 ```
 
-The APK is signed with a release key, so Android also verifies its integrity during installation. 3.1.0 uses the same signing key as 3.0.3 (certificate 55071A…), so it installs in place over an existing version.
+The APK is signed with a release key, so Android also verifies its integrity during installation. 4.0.0 uses the same signing key as 3.1.0 and 3.0.3 (certificate 55071A…), so it installs in place over an existing version.
 
 ### Can I install it on more than one device?
 
@@ -55,7 +55,7 @@ They are hidden app-wide so the content uses the whole screen. Swipe in from a s
 
 ### Does it have a true-black theme?
 
-Yes. Choose **Settings → Appearance → Theme → Amoled** for a true-black theme — pure black surfaces with the emerald accent — paired with a 200 ms fullscreen animation. One caveat outside the app's control: on stock Android the system splash is light, so you may see a white screen for roughly 1.2 seconds before the Amoled UI appears. On MIUI the splash is dark.
+Yes. Choose **Settings → Preferences → Theme → Amoled** for a true-black theme — pure black surfaces with the emerald accent — paired with a 200 ms fullscreen animation. One caveat outside the app's control: on stock Android the system splash is light, so you may see a white screen for roughly 1.2 seconds before the Amoled UI appears. On MIUI the splash is dark.
 
 ### What is the difference between `=` and the live preview?
 
@@ -155,7 +155,11 @@ Through Android-app support, yes.
 
 ### Can I translate the app?
 
-Not yet — there is no localisation infrastructure. All strings are in English in the source. If you want to help with this, an issue would be a good start.
+The interface already ships in **seven languages**: English, Italian, French, German, Simplified Chinese, Japanese and Russian. Pick one in **Settings → Preferences → Language**; tool names, search, explanations and keypad help follow the choice without a restart. If you spot a wrong or missing translation, an issue (or a pull request with the string) is the best way to help.
+
+### Can I change the font?
+
+Yes. **Settings → Preferences → Font** opens a searchable list of **63 faces** — four system faces and 59 bundled open-font families. The choice applies immediately and survives a restart.
 
 ---
 
@@ -181,7 +185,7 @@ It is kept by the phone's own **Android keystore**, encrypted with AES/GCM, and 
 
 ### Can I change the colour of the app?
 
-Yes — **Settings → Appearance → Accent colour**. There are seven presets and a custom colour picker. The accent reaches the buttons, the selection, the icons, the surfaces and the curves in the graphs, while every colour keeps the lightness the app already had, so the contrast is the same whatever you choose. Green is the app's original colour exactly.
+Yes — **Settings → Preferences → Accent colour**. There are seven presets and a custom colour picker. The accent reaches the buttons, the selection, the icons, the surfaces and the curves in the graphs, while every colour keeps the lightness the app already had, so the contrast is the same whatever you choose. Green is the app's original colour exactly.
 
 Only one thing: if you use the Currency converter, the base currency code you select is sent to `open.er-api.com` in the request URL. Nothing else — no device identifier, no analytics parameters, no data about your other calculations.
 

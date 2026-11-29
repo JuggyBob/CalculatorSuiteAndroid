@@ -25,8 +25,11 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.engine.advanced.PdeClassification
 import com.calcsuite.engine.advanced.PdeEngine
 import com.calcsuite.engine.advanced.PdeKind
@@ -36,7 +39,6 @@ import com.calcsuite.engine.advanced.formatReal
 import com.calcsuite.engine.calculus.CalculusParser
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.ui.components.ErrorNotice
-import com.calcsuite.ui.components.ExplanationCards
 import com.calcsuite.ui.components.FormulaCard
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.theme.fromHsl
@@ -48,6 +50,9 @@ import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
+import com.calcsuite.ui.i18n.localizedCalculusString
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.tools.ToolArgs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -85,6 +90,8 @@ private data class PdeSolveState(
     val solution1D: PdeSolution1D? = null,
     val solution2D: PdeSolution2D? = null,
     val failure: String? = null,
+    /** Stable error key for [failure]; the English text stays canonical. */
+    val failureKey: String? = null,
 )
 
 /** Runs one request. Pure Kotlin: it is called on a background dispatcher. */
@@ -95,7 +102,10 @@ private fun solvePde(request: PdeSolveRequest): PdeSolveState = when (request.ki
             is CalcResult.Err -> null
         }
         if (initial == null) {
-            PdeSolveState(failure = "The initial condition could not be read.")
+            PdeSolveState(
+                failure = "The initial condition could not be read.",
+                failureKey = EngineErrorKeysCalculus.PDE_INITIAL_UNREADABLE,
+            )
         } else {
             val velocity = if (request.kind == PdeKind.WAVE) {
                 when (val r = CalculusParser.parse(request.velocityText)) {
@@ -105,27 +115,50 @@ private fun solvePde(request: PdeSolveRequest): PdeSolveState = when (request.ki
             } else {
                 null
             }
-            val answer = PdeEngine.solve1D(
-                kind = request.kind,
-                initial = initial,
-                variable = "x",
-                length = request.length.trim().toDoubleOrNull() ?: 1.0,
-                spaceSteps = request.spaceSteps.trim().toIntOrNull() ?: 40,
-                timeSteps = request.timeSteps.trim().toIntOrNull() ?: 200,
-                timeEnd = request.timeEnd.trim().toDoubleOrNull() ?: 0.5,
-                left = request.leftValue.trim().toDoubleOrNull() ?: 0.0,
-                right = request.rightValue.trim().toDoubleOrNull() ?: 0.0,
-                alpha = request.alpha.trim().toDoubleOrNull() ?: 0.1,
-                speed = request.speed.trim().toDoubleOrNull() ?: 1.0,
-                initialVelocity = velocity,
+            // Numeric fields are read strictly: an invalid value is reported,
+            // never replaced by a default that would change the problem solved.
+            val length = CalculusInputValidation.finiteDouble(request.length)
+            val spaceSteps = CalculusInputValidation.boundedInt(
+                request.spaceSteps, 2, PdeEngine.MAX_POINTS,
             )
-            if (answer == null) {
+            val timeSteps = CalculusInputValidation.boundedInt(
+                request.timeSteps, 1, PdeEngine.MAX_TIME_STEPS,
+            )
+            val timeEnd = CalculusInputValidation.finiteDouble(request.timeEnd)
+            val left = CalculusInputValidation.finiteDouble(request.leftValue)
+            val right = CalculusInputValidation.finiteDouble(request.rightValue)
+            val alpha = CalculusInputValidation.finiteDouble(request.alpha)
+            val speed = CalculusInputValidation.finiteDouble(request.speed)
+            if (length == null || spaceSteps == null || timeSteps == null || timeEnd == null ||
+                left == null || right == null || alpha == null || speed == null
+            ) {
                 PdeSolveState(
                     failure = "The numbers were not acceptable. Check the length, " +
                         "the number of steps and the time.",
+                    failureKey = EngineErrorKeysCalculus.PDE_NUMBERS_UNACCEPTABLE_1D,
                 )
             } else {
-                PdeSolveState(solution1D = answer)
+                val answer = PdeEngine.solve1DResult(
+                    kind = request.kind,
+                    initial = initial,
+                    variable = "x",
+                    length = length,
+                    spaceSteps = spaceSteps,
+                    timeSteps = timeSteps,
+                    timeEnd = timeEnd,
+                    left = left,
+                    right = right,
+                    alpha = alpha,
+                    speed = speed,
+                    initialVelocity = velocity,
+                )
+                when (answer) {
+                    is CalcResult.Ok -> PdeSolveState(solution1D = answer.value)
+                    is CalcResult.Err -> PdeSolveState(
+                        failure = answer.error.message,
+                        failureKey = null,
+                    )
+                }
             }
         }
     }
@@ -135,7 +168,10 @@ private fun solvePde(request: PdeSolveRequest): PdeSolveState = when (request.ki
             is CalcResult.Err -> null
         }
         if (boundary == null) {
-            PdeSolveState(failure = "The boundary values could not be read.")
+            PdeSolveState(
+                failure = "The boundary values could not be read.",
+                failureKey = EngineErrorKeysCalculus.PDE_BOUNDARY_UNREADABLE,
+            )
         } else {
             val source = if (request.kind == PdeKind.POISSON) {
                 when (val r = CalculusParser.parse(request.sourceText)) {
@@ -145,23 +181,37 @@ private fun solvePde(request: PdeSolveRequest): PdeSolveState = when (request.ki
             } else {
                 null
             }
-            val answer = PdeEngine.solve2D(
-                kind = request.kind,
-                boundary = boundary,
-                source = source,
-                xVar = "x",
-                yVar = "y",
-                size = request.length.trim().toDoubleOrNull() ?: 1.0,
-                gridPoints = request.gridPoints.trim().toIntOrNull() ?: 30,
-                iterations = request.iterations.trim().toIntOrNull() ?: 500,
+            val size = CalculusInputValidation.finiteDouble(request.length)
+            val gridPoints = CalculusInputValidation.boundedInt(
+                request.gridPoints, 3, PdeEngine.MAX_POINTS,
             )
-            if (answer == null) {
+            val iterations = CalculusInputValidation.boundedInt(
+                request.iterations, 1, PdeEngine.MAX_ITERATIONS,
+            )
+            if (size == null || gridPoints == null || iterations == null) {
                 PdeSolveState(
                     failure = "The numbers were not acceptable. Check the size of " +
                         "the square and the number of grid points.",
+                    failureKey = EngineErrorKeysCalculus.PDE_NUMBERS_UNACCEPTABLE_2D,
                 )
             } else {
-                PdeSolveState(solution2D = answer)
+                val answer = PdeEngine.solve2DResult(
+                    kind = request.kind,
+                    boundary = boundary,
+                    source = source,
+                    xVar = "x",
+                    yVar = "y",
+                    size = size,
+                    gridPoints = gridPoints,
+                    iterations = iterations,
+                )
+                when (answer) {
+                    is CalcResult.Ok -> PdeSolveState(solution2D = answer.value)
+                    is CalcResult.Err -> PdeSolveState(
+                        failure = answer.error.message,
+                        failureKey = null,
+                    )
+                }
             }
         }
     }
@@ -179,7 +229,7 @@ private fun solvePde(request: PdeSolveRequest): PdeSolveState = when (request.ki
 @Composable
 fun PdeToolScreen(args: ToolArgs) {
     ToolScaffold(
-        title = "Partial Differential Equations",
+        title = args.tool.title,
         subtitle = args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
@@ -229,14 +279,11 @@ fun PdeToolContent(args: ToolArgs) {
         formula = "uₜ = α·uₓₓ\n" +
             "uₜₜ = c²·uₓₓ\n" +
             "uₓₓ + u_yy = f(x, y)",
-        explanation = "A partial differential equation describes how a quantity " +
-            "changes with several variables at once. The tool solves the equations " +
-            "it supports by finite differences, and says plainly that the answer is " +
-            "a numerical approximation.",
+        explanation = stringResource(R.string.tools_calculus_pde_formula_explanation),
         variables = listOf(
-            "α" to "the diffusivity, how fast the heat spreads",
-            "c" to "the speed of the wave",
-            "u" to "the quantity being modelled, such as the temperature",
+            "α" to stringResource(R.string.tools_calculus_pde_symbol_diffusivity),
+            "c" to stringResource(R.string.tools_calculus_pde_symbol_speed),
+            "u" to stringResource(R.string.tools_calculus_pde_symbol_quantity),
         ),
     )
 
@@ -244,27 +291,29 @@ fun PdeToolContent(args: ToolArgs) {
     // four equal columns on a narrow screen; the full name is given in the
     // panel below.
     SegmentedChoice(
-        options = PdeKind.entries.map { it to it.shortLabel },
+        options = PdeKind.entries.map {
+            it to localizedCalculusString(PdeL10n.shortLabel(it), it.shortLabel)
+        },
         selected = kind,
         onSelect = { kindName = it.name },
-        label = "The equation",
+        label = stringResource(R.string.tools_calculus_pde_equation_label),
     )
 
-    SectionCard(title = "The problem") {
+    SectionCard(title = stringResource(R.string.tools_calculus_pde_problem_title)) {
         Text(
             kind.formula,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.primary,
         )
         Text(
-            kind.description,
+            localizedCalculusString(PdeL10n.description(kind), kind.description),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 
     // The classification of a second-order equation.
-    SectionCard(title = "Classification") {
+    SectionCard(title = stringResource(R.string.tools_calculus_pde_classification_title)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             NumberField(
                 label = "A (uₓₓ)",
@@ -290,16 +339,23 @@ fun PdeToolContent(args: ToolArgs) {
             classificationB.trim().toDoubleOrNull() ?: 0.0,
             classificationC.trim().toDoubleOrNull() ?: 0.0,
         )
-        ResultRow(label = "The equation is", value = classification.label)
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_pde_equation_is_label),
+            value = localizedCalculusString(
+                PdeL10n.classificationLabel(classification),
+                classification.label,
+            ),
+        )
         Text(
-            classification.meaning,
+            localizedCalculusString(
+                PdeL10n.classificationMeaning(classification),
+                classification.meaning,
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         InfoNote(
-            "The classification uses the discriminant B² − 4AC of the second-order part " +
-                "of the equation. It assumes the equation is in two variables and that " +
-                "the highest-order part is not degenerate.",
+            stringResource(R.string.tools_calculus_pde_classification_note),
         )
     }
 
@@ -347,91 +403,109 @@ fun PdeToolContent(args: ToolArgs) {
     // ------------------------------------------------------- the inputs
 
     if (kind == PdeKind.HEAT || kind == PdeKind.WAVE) {
-        SectionCard(title = "The rod") {
-            NumberField(label = "Length", value = length, onValueChange = { length = it })
+        SectionCard(title = stringResource(R.string.tools_calculus_pde_rod_title)) {
+            NumberField(
+                label = stringResource(R.string.tools_calculus_pde_length_label),
+                value = length,
+                onValueChange = { length = it },
+            )
             PlainField(
-                label = "Initial condition u(x, 0)",
+                label = stringResource(R.string.tools_calculus_pde_initial_condition_label),
                 value = initialText,
                 onValueChange = { initialText = it },
                 monospace = true,
-                placeholder = "sin(pi*x)",
+                placeholder = stringResource(R.string.tools_calculus_pde_placeholder_initial),
             )
             if (kind == PdeKind.WAVE) {
                 PlainField(
-                    label = "Initial velocity u_t(x, 0)",
+                    label = stringResource(R.string.tools_calculus_pde_initial_velocity_label),
                     value = velocityText,
                     onValueChange = { velocityText = it },
                     monospace = true,
-                    placeholder = "0",
+                    placeholder = stringResource(R.string.tools_calculus_pde_placeholder_zero),
                 )
                 Text(
-                    "The wave equation is second order in time, so it needs the velocity as " +
-                        "well as the displacement. Leave it at zero for a wave that starts " +
-                        "at rest.",
+                    stringResource(R.string.tools_calculus_pde_wave_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 NumberField(
-                    label = "u at the left end",
+                    label = stringResource(R.string.tools_calculus_pde_left_end_label),
                     value = leftValue,
                     onValueChange = { leftValue = it },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    label = "u at the right end",
+                    label = stringResource(R.string.tools_calculus_pde_right_end_label),
                     value = rightValue,
                     onValueChange = { rightValue = it },
                     modifier = Modifier.weight(1f),
                 )
             }
             NumberField(
-                label = "Number of points in space",
+                label = stringResource(R.string.tools_calculus_pde_space_points_label),
                 value = spaceSteps,
                 onValueChange = { spaceSteps = it },
                 integerOnly = true,
             )
             NumberField(
-                label = "Number of steps in time",
+                label = stringResource(R.string.tools_calculus_pde_time_steps_label),
                 value = timeSteps,
                 onValueChange = { timeSteps = it },
                 integerOnly = true,
             )
-            NumberField(label = "Time to reach", value = timeEnd, onValueChange = { timeEnd = it })
+            NumberField(
+                label = stringResource(R.string.tools_calculus_pde_time_to_reach_label),
+                value = timeEnd,
+                onValueChange = { timeEnd = it },
+            )
             if (kind == PdeKind.HEAT) {
-                NumberField(label = "Diffusivity α", value = alpha, onValueChange = { alpha = it })
+                NumberField(
+                    label = stringResource(R.string.tools_calculus_pde_diffusivity_label),
+                    value = alpha,
+                    onValueChange = { alpha = it },
+                )
             } else {
-                NumberField(label = "Speed c", value = speed, onValueChange = { speed = it })
+                NumberField(
+                    label = stringResource(R.string.tools_calculus_pde_speed_label),
+                    value = speed,
+                    onValueChange = { speed = it },
+                )
             }
         }
     } else {
-        SectionCard(title = "The square") {
-            NumberField(label = "Size of the side", value = length, onValueChange = { length = it })
+        SectionCard(title = stringResource(R.string.tools_calculus_pde_square_title)) {
+            NumberField(
+                label = stringResource(R.string.tools_calculus_pde_side_size_label),
+                value = length,
+                onValueChange = { length = it },
+            )
             PlainField(
-                label = "Boundary values",
+                label = stringResource(R.string.tools_calculus_pde_boundary_values_label),
                 value = boundaryText,
                 onValueChange = { boundaryText = it },
                 monospace = true,
-                placeholder = "0",
+                placeholder = stringResource(R.string.tools_calculus_pde_placeholder_zero),
             )
             if (kind == PdeKind.POISSON) {
                 PlainField(
-                    label = "The source f(x, y)",
+                    label = stringResource(R.string.tools_calculus_pde_source_label),
                     value = sourceText,
                     onValueChange = { sourceText = it },
                     monospace = true,
-                    placeholder = "0",
+                    placeholder = stringResource(R.string.tools_calculus_pde_placeholder_zero),
                 )
             }
             NumberField(
-                label = "Points on each side",
+                label = stringResource(R.string.tools_calculus_pde_grid_points_label),
                 value = gridPoints,
                 onValueChange = { gridPoints = it },
                 integerOnly = true,
             )
             NumberField(
-                label = "Maximum sweeps",
+                label = stringResource(R.string.tools_calculus_pde_max_sweeps_label),
                 value = iterations,
                 onValueChange = { iterations = it },
                 integerOnly = true,
@@ -441,10 +515,16 @@ fun PdeToolContent(args: ToolArgs) {
 
     // ------------------------------------------------------ the answer
 
-    state.failure?.let { ErrorNotice(it) }
+    state.failure?.let { failure ->
+        ErrorNotice(
+            localizedEngineError(
+                state.failureKey?.let { EngineErrorMessage(it) }, failure,
+            ) ?: failure,
+        )
+    }
     if (recalculating) {
         Text(
-            "Recalculating…",
+            stringResource(R.string.tools_calculus_recalculating),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -454,22 +534,31 @@ fun PdeToolContent(args: ToolArgs) {
     if (oneD != null) {
         val oneDValue = remember(oneD) { { row: Int, column: Int -> oneD.values[row][column] } }
         ResultCard(
-            label = "The solution",
-            value = "u at the last time is " +
+            label = stringResource(R.string.tools_calculus_pde_solution_label),
+            value = stringResource(
+                R.string.tools_calculus_pde_last_time_value,
                 formatReal(oneD.values.last().max()),
-            caption = oneD.method,
+            ),
+            caption = localizedCalculusString(PdeL10n.method(oneD.method), oneD.method),
             approx = true,
         )
-        ResultRow(label = "Stability number", value = formatReal(oneD.stability.courant))
         ResultRow(
-            label = "The limit is",
+            label = stringResource(R.string.tools_calculus_pde_stability_number_label),
+            value = formatReal(oneD.stability.courant),
+        )
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_pde_limit_is_label),
             value = formatReal(oneD.stability.limit),
         )
         ResultRow(
-            label = "Stable",
-            value = if (oneD.stability.stable) "yes" else "no — the numbers will blow up",
+            label = stringResource(R.string.tools_calculus_pde_stable_label),
+            value = if (oneD.stability.stable) {
+                stringResource(R.string.tools_calculus_yes)
+            } else {
+                stringResource(R.string.tools_calculus_pde_unstable_value)
+            },
         )
-        SectionCard(title = "Over space and time") {
+        SectionCard(title = stringResource(R.string.tools_calculus_pde_over_space_time_title)) {
             PdeFieldView(
                 columns = oneD.values.first().size,
                 rows = oneD.values.size,
@@ -477,14 +566,16 @@ fun PdeToolContent(args: ToolArgs) {
                 modifier = Modifier.height(260.dp),
             )
             Text(
-                "The horizontal axis is x, from 0 to ${formatReal(oneD.x.last())}, and the " +
-                    "vertical axis is time, from 0 to ${formatReal(oneD.times.last())}. " +
-                    "The colour is the value of u.",
+                stringResource(
+                    R.string.tools_calculus_pde_space_time_caption,
+                    formatReal(oneD.x.last()),
+                    formatReal(oneD.times.last()),
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        ExplanationCards(
+        CalculusExplanationCards(
             com.calcsuite.engine.advanced.Explanation(
                 definition = "The heat equation describes how heat spreads along a rod, " +
                     "and the wave equation describes how a wave travels along a string.",
@@ -508,6 +599,7 @@ fun PdeToolContent(args: ToolArgs) {
                 limitations = "This is a numerical approximation with a truncation error " +
                     "of order Δx² in space. It is not the exact solution of the " +
                     "equation.",
+                l10n = CalculusExplanationL10n.pdeOneDimensional(oneD.method, oneD.steps),
             ),
         )
     }
@@ -518,27 +610,43 @@ fun PdeToolContent(args: ToolArgs) {
         val flat = remember(twoD.values) { PdeEngine.isConstant(twoD.values) }
         val twoDValue = remember(twoD) { { row: Int, column: Int -> twoD.values[row][column] } }
         ResultCard(
-            label = "The steady state",
-            value = "the values run from " + formatReal(range.first) + " to " +
+            label = if (twoD.converged) {
+                stringResource(R.string.tools_calculus_pde_steady_state_label)
+            } else {
+                "Current field (not converged)"
+            },
+            value = stringResource(
+                R.string.tools_calculus_pde_steady_state_value,
+                formatReal(range.first),
                 formatReal(range.second),
-            caption = twoD.method,
+            ),
+            caption = localizedCalculusString(PdeL10n.method(twoD.method), twoD.method),
             approx = true,
         )
-        ResultRow(label = "Sweeps used", value = twoD.iterations.toString())
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_pde_sweeps_used_label),
+            value = twoD.iterations.toString(),
+        )
+        ResultRow(
+            label = "Converged",
+            value = stringResource(
+                if (twoD.converged) R.string.tools_advanced_common_yes
+                else R.string.tools_advanced_common_no,
+            ),
+        )
+        ResultRow(
+            label = "Final largest change",
+            value = formatReal(twoD.largestChange),
+        )
         if (flat) {
             // A steady state with one value everywhere is the right answer
             // for a constant boundary, but the picture is then a single
             // colour, which looks like a fault unless it is explained.
             InfoNote(
-                "Every value in the field is the same to within a fraction " +
-                    "of a percent, so the picture is one colour. That is what " +
-                    "Laplace's equation gives when the boundary is a " +
-                    "constant: the steady state is that same value all the " +
-                    "way through. Give the boundary an expression that " +
-                    "varies, such as sin(pi*x) or x, to see the field change.",
+                stringResource(R.string.tools_calculus_pde_flat_note),
             )
         }
-        SectionCard(title = "The field") {
+        SectionCard(title = stringResource(R.string.tools_calculus_pde_field_title)) {
             PdeFieldView(
                 columns = twoD.x.size,
                 rows = twoD.y.size,
@@ -546,13 +654,15 @@ fun PdeToolContent(args: ToolArgs) {
                 modifier = Modifier.height(300.dp),
             )
             Text(
-                "The colour is the value of u. The horizontal axis is x and the " +
-                    "vertical axis is y, both from 0 to ${formatReal(twoD.x.last())}.",
+                stringResource(
+                    R.string.tools_calculus_pde_field_caption,
+                    formatReal(twoD.x.last()),
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        ExplanationCards(
+        CalculusExplanationCards(
             com.calcsuite.engine.advanced.Explanation(
                 definition = "Laplace's equation says the value is an average of its " +
                     "neighbours, and Poisson's equation adds a source term.",
@@ -564,18 +674,28 @@ fun PdeToolContent(args: ToolArgs) {
                 conditions = listOf(
                     "The boundary values have to be given, or the problem has no " +
                         "unique answer.",
-                    "The relaxation is stopped when the values stop changing, so the " +
-                        "answer is as accurate as the tolerance allows.",
+                    "The relaxation stops when the largest change is below the tolerance, " +
+                        "or when the iteration limit is reached; the result says which happened.",
                 ),
                 method = twoD.method,
                 steps = twoD.steps,
-                interpretation = "The picture is the steady state: the shape the " +
-                    "quantity settles into once it has stopped changing.",
+                interpretation = if (twoD.converged) {
+                    "The picture is the steady state: the shape the quantity settles into " +
+                        "once it has stopped changing."
+                } else {
+                    "The iteration limit was reached, so the picture is the current iterate " +
+                        "rather than a confirmed steady state."
+                },
                 verification = "The boundary values are never changed by the " +
                     "relaxation, so they hold exactly.",
                 limitations = "This is a numerical approximation. The region is a " +
                     "square, and the boundary is given by a single expression along " +
                     "all four sides.",
+                l10n = if (twoD.converged) {
+                    CalculusExplanationL10n.pdeTwoDimensional(twoD.method, twoD.steps)
+                } else {
+                    null
+                },
             ),
         )
     }

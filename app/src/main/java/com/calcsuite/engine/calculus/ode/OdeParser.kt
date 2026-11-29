@@ -3,6 +3,8 @@ package com.calcsuite.engine.calculus.ode
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.core.ok
 import com.calcsuite.engine.calculus.CalculusParser
 import com.calcsuite.engine.calculus.Node
@@ -47,7 +49,9 @@ object OdeParser {
     // The whitespace after the denominator is kept, so that `dy/dx = 2y` does
     // not lose the space in front of the equals sign.
     private val FRACTION_DERIVATIVE = Regex("""d\s*(\d*)\s*y\s*/\s*d\s*x(\s*)(\d*)""")
-    private val PRIME_DERIVATIVE = Regex("""y(\s*')+""")
+    // Both the ASCII apostrophe and the typographic prime marks are accepted.
+    private val PRIME_MARKS = charArrayOf('\'', '′', '″', '‴', '⁗')
+    private val PRIME_DERIVATIVE = Regex("""y((?:\s*['′″‴⁗])+)""")
 
     /**
      * Parses [text] into a [ParsedOde].
@@ -55,19 +59,19 @@ object OdeParser {
     fun parse(text: String): CalcResult<ParsedOde> {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) {
-            return err(ErrorKind.InvalidInput, "Enter a differential equation.")
+            return errLocalized(ErrorKind.InvalidInput, "Enter a differential equation.", EngineErrorKeysCalculus.ODE_ENTER_EQUATION)
         }
         // Check before any regex runs: a huge equation can make repeated
         // replacement scans needlessly slow.
         if (trimmed.length > MAX_EQUATION_LENGTH) {
-            return err(ErrorKind.InvalidInput, "The equation is too long")
+            return errLocalized(ErrorKind.InvalidInput, "The equation is too long", EngineErrorKeysCalculus.ODE_EQUATION_TOO_LONG)
         }
         return try {
             ok(parseChecked(trimmed))
         } catch (e: OdeParseException) {
             err(ErrorKind.Syntax, e.message ?: "The equation could not be read.")
         } catch (e: StackOverflowError) {
-            err(ErrorKind.Syntax, TOO_DEEP_MESSAGE)
+            errLocalized(ErrorKind.Syntax, TOO_DEEP_MESSAGE, EngineErrorKeysCalculus.GUARD_NESTED_TOO_DEEP)
         }
     }
 
@@ -164,24 +168,37 @@ object OdeParser {
             throw OdeParseException("The equation is too long")
         }
         var out = FRACTION_DERIVATIVE.replace(text) { match ->
-            val first = match.groupValues[1].toIntOrNull() ?: 0
-            val second = match.groupValues[3].toIntOrNull() ?: 0
+            val first = checkedDerivativeOrder(match.groupValues[1])
+            val second = checkedDerivativeOrder(match.groupValues[3])
             val order = maxOf(first, second, 1)
-            if (order > MAX_DERIVATIVE_ORDER) {
-                throw OdeParseException("The derivative order must not exceed $MAX_DERIVATIVE_ORDER")
-            }
             // The whitespace after the denominator is kept, so the space in
             // front of the equals sign survives.
             derivativeName(order) + match.groupValues[2]
         }
         out = PRIME_DERIVATIVE.replace(out) { match ->
-            val order = match.value.count { it == '\'' }
+            val order = match.value.count { it in PRIME_MARKS }
             if (order > MAX_DERIVATIVE_ORDER) {
                 throw OdeParseException("The derivative order must not exceed $MAX_DERIVATIVE_ORDER")
             }
             derivativeName(order)
         }
         return out
+    }
+
+    /**
+     * Reads a derivative order written in digits. An empty group means the
+     * plain first derivative. A number too large for an Int used to wrap to
+     * zero through `toIntOrNull() ?: 0` and was then coerced to first order;
+     * it is now reported as an error instead.
+     */
+    private fun checkedDerivativeOrder(digits: String): Int {
+        if (digits.isEmpty()) return 0
+        val value = digits.toIntOrNull()
+            ?: throw OdeParseException("The derivative order must not exceed $MAX_DERIVATIVE_ORDER")
+        if (value > MAX_DERIVATIVE_ORDER) {
+            throw OdeParseException("The derivative order must not exceed $MAX_DERIVATIVE_ORDER")
+        }
+        return value
     }
 
     /** Splits an equation at its equals sign. */

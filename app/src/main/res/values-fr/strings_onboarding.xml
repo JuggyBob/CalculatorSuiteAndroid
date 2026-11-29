@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     First-launch welcome copy. English (en-GB) baseline only; translation agents
+     add the same keys under values-<locale>. Symbols, formulas and English search
+     examples are marked translatable="false" and must stay verbatim.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
+    <!-- Navigation and screen-reader labels -->
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_previous">Précédent</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_get_started">Commencer</string>
+    <string name="onboarding_page_indicator">Page %1$d sur %2$d</string>
+
+    <!-- Page 1: welcome -->
+    <string name="onboarding_page1_eyebrow">Bienvenue</string>
+    <string name="onboarding_page1_title">Toutes les calculatrices dans une seule application</string>
+    <string name="onboarding_page1_body">Des calculs rapides quand vous en avez besoin, et %1$d outils conçus pour les tâches qu\'un clavier de téléphone ne peut pas effectuer.</string>
+    <string name="onboarding_page1_bullet_preview">Une calculatrice rapide avec un aperçu en direct</string>
+    <string name="onboarding_page1_bullet_tools">%1$d outils spécialisés que vous pouvez rechercher par nom ou par mot-clé</string>
+    <string name="onboarding_page1_bullet_history">Un historique enregistré pour retrouver votre travail de la veille</string>
+    <!-- Pure notation: the "=" badge caption is never translated. -->
+
+    <!-- Page 2: organisation -->
+    <string name="onboarding_page2_eyebrow">Organisé</string>
+    <plurals name="onboarding_page2_title">
+        <item quantity="one">%1$d catégorie</item>
+        <item quantity="other">%1$d catégories</item>
+        <item quantity="many">%1$d catégories</item>
+    </plurals>
+    <string name="onboarding_page2_body">Tout est classé par catégorie, et la recherche le retrouve par ce dont vous vous souvenez — %1$s.</string>
+    <!-- Example search terms, translated with the rest of the copy. Use terms
+         that find tools in this locale's search index. -->
+    <string name="onboarding_search_examples_terms">“prêt”, “calories”, “octal”, “pourboire”</string>
+    <string name="onboarding_page2_category_bullet">%1$s — %2$s</string>
+    <plurals name="onboarding_category_tool_count">
+        <item quantity="one">%1$d outil</item>
+        <item quantity="other">%1$d outils</item>
+        <item quantity="many">%1$d outils</item>
+    </plurals>
+
+    <!-- Page 3: calculus workbench -->
+    <string name="onboarding_page3_eyebrow">Mathématiques</string>
+    <string name="onboarding_page3_title">Un espace de travail complet pour le calcul différentiel et intégral</string>
+    <string name="onboarding_page3_body">Dérivées symboliques, intégrales, limites, séries et développements de Taylor — chacun avec son détail de calcul, et pas seulement un résultat.</string>
+    <string name="onboarding_page3_bullet_differentiation">Différenciation symbolique et numérique, dérivées partielles incluses</string>
+    <string name="onboarding_page3_bullet_integration">Intégration indéfinie et définie, avec des résultats exacts</string>
+    <string name="onboarding_page3_bullet_series">Limites, séries infinies et convergence, notation %1$s et %2$s</string>
+    <string name="onboarding_page3_bullet_taylor">Développements de Taylor et Maclaurin, racines et extrema</string>
+    <string name="onboarding_page3_bullet_graph">Un graphique interactif que vous pouvez zoomer et déplacer, avec %1$s et des aires</string>
+
+    <!-- Page 4: personalisation -->
+    <string name="onboarding_page4_eyebrow">À votre façon</string>
+    <string name="onboarding_page4_title">Personnalisez l\'application</string>
+    <string name="onboarding_page4_body">Choisissez la notation des nombres, la précision affichée et le suivi du thème de votre système.</string>
+    <string name="onboarding_page4_bullet_separator">Séparateur de milliers : automatique, virgule, point, espace ou apostrophe</string>
+    <string name="onboarding_page4_bullet_precision">Précision des résultats de 3 à 15 chiffres significatifs</string>
+    <string name="onboarding_page4_bullet_angle">Degrés, radians ou gradians par défaut</string>
+    <string name="onboarding_page4_bullet_theme">Clair, sombre ou les couleurs de votre fond d\'écran</string>
+    <string name="onboarding_page4_bullet_privacy">Vos calculs restent sur votre appareil</string>
+</resources>

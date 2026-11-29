@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Texte der Erststart-Begrüßung. Symbole, Formeln und englische
+    Suchbeispiele sind mit translatable="false" markiert und bleiben unverändert.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
+    <!-- Navigation und Labels für Screenreader -->
+    <string name="onboarding_skip">Überspringen</string>
+    <string name="onboarding_previous">Vorherige</string>
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_get_started">Loslegen</string>
+    <string name="onboarding_page_indicator">Seite %1$d von %2$d</string>
+
+    <!-- Seite 1: Willkommen -->
+    <string name="onboarding_page1_eyebrow">Willkommen</string>
+    <string name="onboarding_page1_title">Alle Rechner in einer App</string>
+    <string name="onboarding_page1_body">Schnelles Rechnen, wann immer Sie es brauchen, und %1$d eigens entwickelte Werkzeuge für Aufgaben, die das Tastenfeld eines Telefons nicht bewältigt.</string>
+    <string name="onboarding_page1_bullet_preview">Ein schneller Alltagsrechner mit Live-Vorschau</string>
+    <string name="onboarding_page1_bullet_tools">%1$d Spezialwerkzeuge, die Sie nach Name oder Stichwort suchen können</string>
+    <string name="onboarding_page1_bullet_history">Gespeicherter Verlauf, damit Sie Ihre Berechnungen von gestern wiederfinden</string>
+    <!-- Reine Notation: die Beschriftung mit "=" wird nie übersetzt. -->
+
+    <!-- Seite 2: Ordnung -->
+    <string name="onboarding_page2_eyebrow">Übersichtlich</string>
+    <plurals name="onboarding_page2_title">
+        <item quantity="one">%1$d Kategorie</item>
+        <item quantity="other">%1$d Kategorien</item>
+    </plurals>
+    <string name="onboarding_page2_body">Alles ist einer Kategorie zugeordnet, und die Suche findet es über das, woran Sie sich erinnern – %1$s.</string>
+    <!-- Lokalisierte Beispielbegriffe für den Suchhinweis auf dieser Seite. -->
+    <string name="onboarding_search_examples_terms">“Kredit”, “Kalorien”, “Oktal”, “Trinkgeld”</string>
+    <string name="onboarding_page2_category_bullet">%1$s – %2$s</string>
+    <plurals name="onboarding_category_tool_count">
+        <item quantity="one">%1$d Werkzeug</item>
+        <item quantity="other">%1$d Werkzeuge</item>
+    </plurals>
+
+    <!-- Seite 3: Analysis-Werkbank -->
+    <string name="onboarding_page3_eyebrow">Mathematik</string>
+    <string name="onboarding_page3_title">Ein vollständiger Analysis-Arbeitsbereich</string>
+    <string name="onboarding_page3_body">Symbolische Ableitungen, Stammfunktionen, Grenzwerte, Reihen und Taylor-Entwicklungen – jeweils mit vollständigem Rechenweg, nicht nur mit dem Ergebnis.</string>
+    <string name="onboarding_page3_bullet_differentiation">Symbolische und numerische Differentiation, einschließlich partieller Ableitungen</string>
+    <string name="onboarding_page3_bullet_integration">Unbestimmte und bestimmte Integration mit exakten Ergebnissen</string>
+    <string name="onboarding_page3_bullet_series">Grenzwerte, unendliche Reihen und Konvergenz, Schreibweise mit %1$s und %2$s</string>
+    <string name="onboarding_page3_bullet_taylor">Taylor- und Maclaurin-Entwicklungen, Wurzeln und Extrema</string>
+    <string name="onboarding_page3_bullet_graph">Ein interaktiver Graph, den Sie zoomen und verschieben können, mit %1$s und Flächen</string>
+
+    <!-- Seite 4: Personalisierung -->
+    <string name="onboarding_page4_eyebrow">Nach Ihren Wünschen</string>
+    <string name="onboarding_page4_title">Passen Sie es an</string>
+    <string name="onboarding_page4_body">Wählen Sie, wie Zahlen geschrieben werden, wie genau die Ergebnisse sein sollen und ob die App dem Systemdesign folgt.</string>
+    <string name="onboarding_page4_bullet_separator">Tausendertrennzeichen: automatisch, Komma, Punkt, Leerzeichen oder Apostroph</string>
+    <string name="onboarding_page4_bullet_precision">Ergebnisgenauigkeit von 3 bis 15 signifikanten Stellen</string>
+    <string name="onboarding_page4_bullet_angle">Grad, Radiant oder Gon als Standardeinheit</string>
+    <string name="onboarding_page4_bullet_theme">Hell, dunkel oder die Farben Ihres Hintergrundbilds</string>
+    <string name="onboarding_page4_bullet_privacy">Berechnungen bleiben auf Ihrem Gerät</string>
+</resources>

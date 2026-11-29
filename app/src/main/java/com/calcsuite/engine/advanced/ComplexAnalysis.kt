@@ -16,6 +16,9 @@ import kotlin.math.abs
  */
 object ComplexAnalysis {
 
+    /** The highest pole order the numerical limit search will try. */
+    private const val MAX_POLE_ORDER = 32
+
     /**
      * The value of a complex function at a point.
      */
@@ -171,7 +174,7 @@ object ComplexAnalysis {
     ): SingularityResult {
         val steps = mutableListOf<String>()
         val value = evaluate(function, variable, at)
-        if (value != null && value.modulus < 1e10) {
+        if (value != null && value.isFinite) {
             steps.add("The function is defined and finite at the point, so it is a regular point.")
             return SingularityResult(Singularity.REGULAR, ComplexNum(0.0, 0.0), 0, steps)
         }
@@ -186,15 +189,15 @@ object ComplexAnalysis {
         // Find the order of the pole.
         var order = 1
         var limit: ComplexNum? = null
-        while (order <= 6) {
+        while (order <= MAX_POLE_ORDER) {
             limit = limitOfProduct(function, variable, at, order)
-            if (limit != null && limit.modulus.isFinite()) break
+            if (limit != null && limit.isFinite) break
             order++
         }
-        if (limit == null || !limit.modulus.isFinite()) {
-            steps.add("No finite limit was found for any power up to six, so the " +
-                "singularity is treated as essential.")
-            return SingularityResult(Singularity.ESSENTIAL, null, order, steps)
+        if (limit == null || !limit.isFinite) {
+            steps.add("No finite limit was found for any power up to $MAX_POLE_ORDER, so the " +
+                "singularity could not be classified. It is not assumed to be essential.")
+            return SingularityResult(Singularity.UNKNOWN, null, 0, steps)
         }
         if (limit.re.isNaN() || limit.im.isNaN()) {
             steps.add("The limit could not be evaluated, so the singularity could not be " +

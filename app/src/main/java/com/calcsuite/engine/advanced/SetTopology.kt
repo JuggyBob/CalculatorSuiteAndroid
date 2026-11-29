@@ -131,9 +131,13 @@ data class RealSet(val intervals: List<Interval>) {
     fun isConnected(): Boolean {
         if (intervals.size <= 1) return true
         for (i in 0 until intervals.size - 1) {
-            // Two pieces that only touch at a point are still connected, so
-            // the test is whether there is a gap between them.
-            if (intervals[i].to < intervals[i + 1].from) return false
+            val left = intervals[i]
+            val right = intervals[i + 1]
+            // Equal ends join the set only when at least one interval contains
+            // the shared point. (0,1) ∪ (1,2) is separated by the missing 1.
+            if (left.to < right.from ||
+                (left.to == right.from && left.openTo && right.openFrom)
+            ) return false
         }
         return true
     }
@@ -141,8 +145,22 @@ data class RealSet(val intervals: List<Interval>) {
     /** The isolated points: the points of the set with no other point near. */
     fun isolatedPoints(): List<Double> = intervals.filter { it.isPoint }.map { it.from }
 
-    /** The limit points: the ends of the intervals. */
-    fun limitPoints(): List<Double> = intervals.flatMap { listOf(it.from, it.to) }
+    /**
+     * The finite endpoints of the intervals, retained for callers that want a
+     * list. This is not the full derived set; use [derivedSet] for limit points.
+     */
+    fun limitPoints(): List<Double> = intervals.flatMap { interval ->
+        listOf(interval.from, interval.to).filter { it.isFinite() }
+    }.distinct()
+
+    /**
+     * The derived set: every point with another point of the set arbitrarily
+     * close by. For an interval this is its closure; isolated points contribute
+     * nothing. Unlike [limitPoints], this can represent uncountably many points.
+     */
+    fun derivedSet(): RealSet = fromIntervals(
+        intervals.filter { it.to > it.from }.map { it.closure() },
+    )
 
     /** True when the point belongs to the set. */
     fun contains(x: Double): Boolean = intervals.any { it.contains(x) }
@@ -265,20 +283,43 @@ data class FiniteSpace(
          */
         fun ofOrNull(points: List<String>, neighbourhoods: List<List<Int>>): FiniteSpace? {
             if (points.isEmpty() || points.size > MAX_POINTS) return null
+            if (points.any { it.isBlank() } || points.distinct().size != points.size) return null
             if (neighbourhoods.size != points.size) return null
             if (neighbourhoods.any { it.any { index -> index !in points.indices } }) return null
-            return FiniteSpace(points, neighbourhoods)
+            val normalized = neighbourhoods.map { it.distinct() }
+            for (i in points.indices) {
+                if (i !in normalized[i]) return null
+                for (j in normalized[i]) {
+                    if (normalized[j].any { it !in normalized[i] }) return null
+                }
+            }
+            return FiniteSpace(points, normalized)
         }
     }
 
     init {
         // The engine guard as well as the parser guard: no space may be built
         // that would make the enumeration overflow or run for a long time.
-        require(points.size <= MAX_POINTS) {
+        require(points.isNotEmpty() && points.size <= MAX_POINTS) {
             "a finite space may have at most $MAX_POINTS points"
+        }
+        require(points.none { it.isBlank() } && points.distinct().size == points.size) {
+            "the point names must be non-empty and distinct"
         }
         require(neighbourhoods.size == points.size) {
             "there must be one neighbourhood for every point"
+        }
+        require(neighbourhoods.all { row -> row.all { it in points.indices } }) {
+            "a neighbourhood contains an unknown point"
+        }
+        for (i in points.indices) {
+            val own = neighbourhoods[i]
+            require(i in own) { "every point must belong to its own neighbourhood" }
+            for (j in own) {
+                require(neighbourhoods[j].all { it in own }) {
+                    "a neighbourhood of a contained point must be contained in turn"
+                }
+            }
         }
     }
 
@@ -378,6 +419,12 @@ data class PlaneRegion(
     val centreX: Double = 0.0,
     val centreY: Double = 0.0,
     val radius: Double = 1.0,
+    /** Whether the edge belongs to this region. Defaults match the rendered shape. */
+    val includeBoundary: Boolean = kind != Kind.DISC,
+    /** True for an edge-only result such as a circle or square boundary. */
+    val boundaryOnly: Boolean = false,
+    /** True for the empty region returned by the interior of an edge. */
+    val isEmptyRegion: Boolean = false,
 ) {
     /** The shapes the tool knows. */
     enum class Kind(val label: String) {
@@ -388,50 +435,81 @@ data class PlaneRegion(
     }
 
     /** The interior: the shape with its edge taken off. */
-    fun interior(): PlaneRegion = when (kind) {
-        Kind.RECTANGLE -> PlaneRegion(kind, a, b, centreX, centreY, radius)
-        Kind.DISC -> PlaneRegion(kind, a, b, centreX, centreY, radius)
-        else -> this
+    fun interior(): PlaneRegion = when {
+        isEmptyRegion -> this
+        boundaryOnly -> copy(isEmptyRegion = true, boundaryOnly = false, includeBoundary = false)
+        kind == Kind.WHOLE_PLANE -> this
+        else -> copy(includeBoundary = false, boundaryOnly = false)
     }
 
     /** The closure: the shape with its edge included. */
-    fun closure(): PlaneRegion = this
+    fun closure(): PlaneRegion = when {
+        isEmptyRegion -> this
+        kind == Kind.WHOLE_PLANE -> this
+        else -> copy(includeBoundary = true)
+    }
 
-    /**
-     * The boundary: the edge of the shape.
-     */
-    fun boundary(): PlaneRegion = when (kind) {
-        Kind.RECTANGLE -> PlaneRegion(Kind.RECTANGLE, 0.0, 0.0, centreX, centreY, radius)
-        Kind.DISC -> PlaneRegion(Kind.DISC, 0.0, 0.0, centreX, centreY, radius)
-        Kind.HALF_PLANE -> PlaneRegion(Kind.HALF_PLANE, 0.0, 0.0, centreX, centreY, radius)
-        Kind.WHOLE_PLANE -> PlaneRegion(Kind.WHOLE_PLANE)
+    /** The boundary: the edge of the shape, not a filled copy of it. */
+    fun boundary(): PlaneRegion = when {
+        isEmptyRegion || kind == Kind.WHOLE_PLANE ->
+            copy(isEmptyRegion = true, boundaryOnly = false, includeBoundary = false)
+        else -> copy(includeBoundary = true, boundaryOnly = true)
     }
 
     /** True when the region is open. */
-    fun isOpen(): Boolean = kind != Kind.WHOLE_PLANE || true
+    fun isOpen(): Boolean = when {
+        isEmptyRegion || kind == Kind.WHOLE_PLANE -> true
+        boundaryOnly -> false
+        else -> !includeBoundary
+    }
 
     /** True when the region is closed. */
-    fun isClosed(): Boolean = kind == Kind.WHOLE_PLANE
+    fun isClosed(): Boolean = when {
+        isEmptyRegion || kind == Kind.WHOLE_PLANE -> true
+        boundaryOnly -> true
+        else -> includeBoundary
+    }
 
     /** True when the region is connected. */
     fun isConnected(): Boolean = true
 
     /** The area of the region. */
     val area: Double
-        get() = when (kind) {
-            Kind.RECTANGLE -> 4 * radius * radius
-            Kind.DISC -> Math.PI * radius * radius
-            Kind.HALF_PLANE, Kind.WHOLE_PLANE -> Double.POSITIVE_INFINITY
+        get() = when {
+            isEmptyRegion || boundaryOnly -> 0.0
+            kind == Kind.RECTANGLE -> 4 * radius * radius
+            kind == Kind.DISC -> Math.PI * radius * radius
+            else -> Double.POSITIVE_INFINITY
         }
 
     /** The region written out. */
-    fun render(): String = when (kind) {
-        Kind.RECTANGLE -> "the square [${formatReal(centreX - radius)}, ${formatReal(centreX + radius)}] × " +
-            "[${formatReal(centreY - radius)}, ${formatReal(centreY + radius)}]"
-        Kind.DISC -> "the disc of radius ${formatReal(radius)} about " +
-            "(${formatReal(centreX)}, ${formatReal(centreY)})"
-        Kind.HALF_PLANE -> "the half plane ${if (a >= 0) "x ≥ 0" else "x ≤ 0"}"
-        Kind.WHOLE_PLANE -> "the whole plane"
+    fun render(): String = when {
+        isEmptyRegion -> "∅"
+        boundaryOnly -> when (kind) {
+            Kind.RECTANGLE -> "the boundary of the square " +
+                "[${formatReal(centreX - radius)}, ${formatReal(centreX + radius)}] × " +
+                "[${formatReal(centreY - radius)}, ${formatReal(centreY + radius)}]"
+            Kind.DISC -> "the circle of radius ${formatReal(radius)} about " +
+                "(${formatReal(centreX)}, ${formatReal(centreY)})"
+            Kind.HALF_PLANE -> "the line x = 0"
+            Kind.WHOLE_PLANE -> "∅"
+        }
+        else -> when (kind) {
+            Kind.RECTANGLE -> {
+                val left = if (includeBoundary) "[" else "("
+                val right = if (includeBoundary) "]" else ")"
+                "the square $left${formatReal(centreX - radius)}, ${formatReal(centreX + radius)}$right × " +
+                    "$left${formatReal(centreY - radius)}, ${formatReal(centreY + radius)}$right"
+            }
+            Kind.DISC -> (if (includeBoundary) "the closed disc of radius " else "the disc of radius ") +
+                "${formatReal(radius)} about (${formatReal(centreX)}, ${formatReal(centreY)})"
+            Kind.HALF_PLANE -> "the half plane " + if (a >= 0.0) {
+                if (includeBoundary) "x ≥ 0" else "x > 0"
+            } else {
+                if (includeBoundary) "x ≤ 0" else "x < 0"
+            }
+            Kind.WHOLE_PLANE -> "the whole plane"
+        }
     }
 }
 

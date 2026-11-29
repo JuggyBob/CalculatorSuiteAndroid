@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings hub and page titles -->
+    <string name="settings_page_settings">Настройки</string>
+    <string name="settings_page_preferences">Параметры</string>
+    <string name="settings_page_calculation">Вычисление</string>
+    <string name="settings_page_history_and_data">История и данные</string>
+    <string name="settings_page_about">О программе CalcSuite</string>
+    <string name="settings_page_support">Поддержка</string>
+
+    <string name="settings_preferences_description">Язык, шрифт, тема и цвета</string>
+    <string name="settings_calculation_description">Углы, точность, разделители и тактильная обратная связь</string>
+    <string name="settings_about_description">Версия %1$s и список изменений</string>
+    <string name="settings_support_description">Подпишитесь на каналы, которые поддерживают проект</string>
+
+    <!-- Clear-history confirmation -->
+    <string name="settings_clear_history_title">Очистить историю?</string>
+    <plurals name="settings_clear_history_message">
+        <item quantity="one">Это безвозвратно удалит %1$d сохранённое вычисление.</item>
+        <item quantity="few">Это безвозвратно удалит %1$d сохранённых вычисления.</item>
+        <item quantity="many">Это безвозвратно удалит %1$d сохранённых вычислений.</item>
+        <item quantity="other">Это безвозвратно удалит %1$d сохранённого вычисления.</item>
+    </plurals>
+    <string name="settings_clear_all">Очистить всё</string>
+
+    <!-- History and data -->
+    <string name="settings_history_section">История</string>
+    <string name="settings_saved_calculations">Сохранённые вычисления</string>
+    <string name="settings_history_private">История никогда не покидает ваше устройство</string>
+    <plurals name="settings_history_count">
+        <item quantity="one">%1$d сохранённое вычисление</item>
+        <item quantity="few">%1$d сохранённых вычисления</item>
+        <item quantity="many">%1$d сохранённых вычислений</item>
+        <item quantity="other">%1$d сохранённого вычисления</item>
+    </plurals>
+    <string name="settings_clear_all_history">Очистить историю</string>
+    <string name="settings_data_sources">Источники данных</string>
+    <string name="settings_currency_sources_note">Для конвертации валюты используются ежедневные справочные курсы с open.er-api.com, кэшированные на этом устройстве для работы офлайн. Справочные курсы могут отличаться от курсов, комиссий и спредов, которые применяют банки, эмитенты карт или обменные сервисы.</string>
+    <string name="settings_local_only_note">Все остальные вычисления выполняются полностью на вашем устройстве.</string>
+
+    <!-- About and version footer -->
+    <string name="settings_about_row_label">О программе Calc Suite</string>
+    <string name="settings_about_row_description">Установленная версия, последний выпуск и что в нём изменилось</string>
+    <string name="settings_open">Открыть</string>
+    <string name="settings_version_footer">Calc Suite %1$s · %2$s на %3$s</string>
+    <plurals name="settings_tool_count">
+        <item quantity="one">%1$d инструмент</item>
+        <item quantity="few">%1$d инструмента</item>
+        <item quantity="many">%1$d инструментов</item>
+        <item quantity="other">%1$d инструмента</item>
+    </plurals>
+    <plurals name="settings_category_count">
+        <item quantity="one">%1$d категория</item>
+        <item quantity="few">%1$d категории</item>
+        <item quantity="many">%1$d категорий</item>
+        <item quantity="other">%1$d категории</item>
+    </plurals>
+
+    <!-- Installer problems shown on the About page -->
+    <string name="settings_install_open_failed">Не удалось открыть установщик на этом телефоне.</string>
+    <string name="settings_install_settings_failed">Не удалось открыть настройки телефона.</string>
+
+    <!-- Preferences: language and font -->
+    <string name="pref_language">Язык</string>
+    <string name="pref_font">Шрифт</string>
+    <string name="pref_font_search_placeholder">Поиск шрифтов</string>
+    <string name="pref_search_clear_cd">Очистить поиск</string>
+    <string name="pref_font_no_results">Шрифты не найдены</string>
+    <string name="pref_selected_cd">Выбрано</string>
+
+    <!-- Preferences: theme, system colours and accent -->
+    <string name="pref_theme">Тема</string>
+    <string name="pref_theme_system">Системная</string>
+    <string name="pref_theme_light">Светлая</string>
+    <string name="pref_theme_dark">Тёмная</string>
+    <string name="pref_theme_amoled">AMOLED</string>
+    <string name="pref_system_colours">Использовать системные цвета</string>
+    <string name="pref_system_colours_description">Следовать палитре обоев Android (Android 12+)</string>
+    <string name="pref_accent_colour">Акцентный цвет</string>
+    <string name="pref_accent_colour_description">Цвет кнопок, выделений и кривых на графиках.</string>
+    <string name="pref_accent_custom">Пользовательский цвет</string>
+    <string name="pref_accent_default">Вернуться к зелёному по умолчанию</string>
+    <string name="pref_accent_in_use_cd">%1$s, используется</string>
+    <string name="pref_cancel">Отмена</string>
+
+    <!-- Preferences: calculation -->
+    <string name="pref_angle">Единица угла по умолчанию</string>
+    <string name="pref_angle_degrees">Градусы</string>
+    <string name="pref_angle_radians">Радианы</string>
+    <string name="pref_angle_gradians">Грады</string>
+    <string name="pref_precision">Точность результата</string>
+    <plurals name="pref_precision_value">
+        <item quantity="one">%1$d значащая цифра</item>
+        <item quantity="few">%1$d значащие цифры</item>
+        <item quantity="many">%1$d значащих цифр</item>
+        <item quantity="other">%1$d значащей цифры</item>
+    </plurals>
+    <string name="pref_thousands_separators">Разделители тысяч</string>
+    <string name="pref_thousands_separators_description">Группировать цифры в больших числах для удобства чтения</string>
+    <string name="pref_separator_style">Стиль разделителя</string>
+    <string name="pref_large_numbers">Теперь большие числа выглядят так: %1$s</string>
+    <string name="pref_separator_note">Влияет только на отображение результатов. Вы по-прежнему можете вводить, вставлять и вычислять числа вида 1,234.56 или 1 234,56 — как вам удобно. Десятичная точка всегда определяется регионом устройства.</string>
+    <string name="pref_separator_conflict">В вашем регионе в качестве десятичной точки используется &quot;%1$s&quot; — тот же символ, который вы выбрали разделителем. Число с группировкой, например 1%1$s234%1$s56, нельзя ввести однозначно — выберите другой разделитель, если часто вводите результаты вручную.</string>
+    <string name="pref_haptics">Тактильная обратная связь</string>
+    <string name="pref_haptics_description">Небольшая вибрация при нажатии клавиш калькулятора</string>
+
+    <!-- Thousands separator option names (the glyphs themselves stay in code) -->
+    <string name="sep_auto">Автоматически</string>
+    <string name="sep_comma">Запятая</string>
+    <string name="sep_period">Точка</string>
+    <string name="sep_space">Пробел</string>
+    <string name="sep_apostrophe">Апостроф</string>
+
+    <!-- Accent preset names and the custom-colour sheet -->
+    <string name="accent_green">Зелёный</string>
+    <string name="accent_blue">Синий</string>
+    <string name="accent_teal">Бирюзовый</string>
+    <string name="accent_purple">Фиолетовый</string>
+    <string name="accent_rose">Розовый</string>
+    <string name="accent_orange">Оранжевый</string>
+    <string name="accent_slate">Серо-синий</string>
+    <string name="accent_picker_title">Пользовательский акцентный цвет</string>
+    <string name="accent_chosen_cd">Выбранный цвет</string>
+    <string name="accent_hue">Оттенок</string>
+    <string name="accent_invalid_hex">Это не цвет. Используйте #RRGGBB.</string>
+    <string name="accent_hexadecimal">Шестнадцатеричный</string>
+    <string name="accent_use_this_colour">Использовать этот цвет</string>
+    <string name="accent_picker_cd">Палитра цветов</string>
+    <!-- Общие категории системных шрифтов -->
+    <string name="font_system_sans">Системный без засечек</string>
+    <string name="font_system_serif">Системный с засечками</string>
+    <string name="font_system_monospace">Системный моноширинный</string>
+    <string name="font_system_cursive">Системный курсивный</string>
+</resources>

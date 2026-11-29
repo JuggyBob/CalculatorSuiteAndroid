@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    金融类 FormulaCard 解释文本及变量含义的简体中文（zh）版本。记号、符号、常数和
+    数值字面量均作为显式位置参数（%1$s、%2$s 等）传入，译者无法改写。
+-->
+<resources>
+    <!-- 贷款 -->
+    <string name="explain_finance_loan_explanation">余额、利息和还款均以整数分（%1$s）记录。每期等额本息还款额四舍五入到分，最后一期结清小额尾差，因此 Σ 各期本金还款恰好等于本金。</string>
+    <string name="explain_finance_loan_var_p">贷款本金</string>
+    <string name="explain_finance_loan_var_i">每个还款期的利率</string>
+    <string name="explain_finance_loan_var_n">还款期数</string>
+
+    <!-- 利息 -->
+    <string name="explain_finance_interest_explanation_simple">利息仅按原始本金计算，因此增长呈一条直线。</string>
+    <string name="explain_finance_interest_explanation_compound">利息会产生利息。%1$s 为每年的复利期数；%2$s 为每个缴款期的利率，%3$s 为缴款次数。</string>
+    <string name="explain_finance_interest_var_p">本金</string>
+    <string name="explain_finance_interest_var_r">年利率，以百分数表示</string>
+    <string name="explain_finance_interest_var_t">期限，以年计</string>
+    <string name="explain_finance_interest_var_n">每年的复利期数</string>
+
+    <!-- 税 -->
+    <string name="explain_finance_tax_explanation_multi">各分项税率作用于同一净额基数，结果相加，因此 %1$s 相当于单一税率 %2$s。</string>
+    <string name="explain_finance_tax_explanation_single">税率为百分数：%1$s 表示 %2$s。中间计算保留 20 位有效数字；只有凭单各行四舍五入到分（%3$s）。</string>
+    <string name="explain_finance_tax_var_r">税率，以百分数表示</string>
+    <string name="explain_finance_tax_var_net">税前金额</string>
+    <string name="explain_finance_tax_var_gross">税后金额</string>
+
+    <!-- 小费 -->
+    <string name="explain_finance_tip_explanation">基数可以是税前账单或账单加税，取决于开关设置。四舍五入只作用于总额；分摊按整数分采用最大余数法，因此各份之和恰好等于总额。</string>
+    <string name="explain_finance_tip_var_base">计算小费百分比所依据的金额</string>
+    <string name="explain_finance_tip_var_shares">总额的整分分摊结果</string>
+
+    <!-- 货币 -->
+    <string name="explain_finance_currency_explanation">交叉汇率由单一的美元基准快照推算；显示金额四舍五入到目标货币的最小单位，完整精度的值仍可复制。</string>
+    <string name="explain_finance_currency_var_rate">数据提供方给出的货币 %1$s 相对快照基准的汇率</string>
+
+    <!-- 引擎生成的说明文本，在 Compose 层按条目回退到英文 -->
+    <string name="explain_finance_loan_disclaimer" formatted="false">仅为估算。不包含费用、保险、房产税及利率变动，结果不构成贷款机构的报价。</string>
+    <string name="explain_finance_tax_multi_note" formatted="false">每个分项税率都作用于同一税前基数，结果相加；任何分项都不会对另一分项的税额再征税（不存在税上税式的复利计算）。</string>
+    <string name="explain_finance_unit_price_cross_dimension_note" formatted="false">同一量纲的商品可以比较（每千克质量、每升体积、每件数量或每米长度）；不同量纲的商品无法比较。</string>
+    <string name="explain_finance_loan_schedule_note">显示全部 %2$s 期中的前 %1$s 期。</string>
+    <string name="explain_finance_unit_price_rejected">%1$s 以 %2$s 计量（%3$s），无法与 %4$s（%5$s）比较。</string>
+    <string name="explain_finance_loan_payoff_unavailable" formatted="false">不可用</string>
+    <string name="explain_finance_loan_payoff_months">%1$s 个月</string>
+    <string name="explain_finance_loan_payoff_month">%1$s 个月</string>
+    <string name="explain_finance_loan_payoff_years">%1$s 年</string>
+    <string name="explain_finance_loan_payoff_year">%1$s 年</string>
+    <string name="explain_finance_loan_payoff_years_months">%1$s 年 %2$s 个月</string>
+    <string name="explain_finance_loan_payoff_years_month">%1$s 年 %2$s 个月</string>
+    <string name="explain_finance_loan_payoff_year_months">%1$s 年 %2$s 个月</string>
+    <string name="explain_finance_loan_payoff_year_month">%1$s 年 %2$s 个月</string>
+    <string name="explain_finance_currency_age_just_now" formatted="false">刚刚</string>
+    <string name="explain_finance_currency_age_minutes_ago">%1$s 分钟前</string>
+    <string name="explain_finance_currency_age_minute_ago">%1$s 分钟前</string>
+    <string name="explain_finance_currency_age_hours_ago">%1$s 小时前</string>
+    <string name="explain_finance_currency_age_hour_ago">%1$s 小时前</string>
+    <string name="explain_finance_currency_age_days_ago">%1$s 天前</string>
+    <string name="explain_finance_currency_age_day_ago">%1$s 天前</string>
+    <string name="explain_finance_currency_age_months_ago">%1$s 个月前</string>
+    <string name="explain_finance_currency_age_month_ago">%1$s 个月前</string>
+
+    <!-- 设备限定 B/C：税额步骤与单一税率公式 -->
+    <string name="explain_finance_tax_step_tax">税额 = %1$s × %2$s%% = %3$s</string>
+    <string name="explain_finance_tax_step_gross">税后金额 = %1$s + %2$s = %3$s</string>
+    <string name="explain_finance_tax_formula_single">税后金额 = 税前金额 × (1 + r ÷ 100)</string>
+    <!-- 补充：税额提取步骤及公式词元 -->
+    <string name="explain_finance_tax_step_net">净额 = %1$s ÷ (1 + %2$s%%) = %3$s</string>
+    <string name="explain_finance_tax_step_tax_extract">税额 = %1$s − %2$s = %3$s</string>
+    <string name="explain_finance_loan_formula_payment">%1$s = P · i ÷ (1 − (1 + i)^−n)</string>
+    <string name="explain_finance_tax_formula_multi_add">%1$s = %2$s + Σ %2$s · rᵢ</string>
+    <string name="explain_finance_tax_formula_extract">%1$s = %2$s ÷ (1 + r ÷ 100)</string>
+    <string name="explain_finance_tax_formula_multi_extract">%1$s = %2$s ÷ (1 + Σrᵢ)</string>
+
+    <!-- 新增的分步说明标签 -->
+    <string name="explain_finance_unit_price_formula">单价 = 实际价格 ÷ 比较单位下的数量</string>
+    <string name="explain_finance_unit_price_explanation">每个商品在比较前都会统一换算为同一单位（每千克、每升、每件或每米）。先应用折扣；最低价标记依据归一化后的单价，而非包装价格。</string>
+    <string name="explain_finance_tip_formula" formatted="false">小费 = 基数 × 小费% ÷ 100 · 总额 = 账单 + 税 + 小费</string>
+    <string name="explain_finance_currency_formula">换算金额 = 金额 × 汇率（目标） ÷ 汇率（来源）</string>
+</resources>

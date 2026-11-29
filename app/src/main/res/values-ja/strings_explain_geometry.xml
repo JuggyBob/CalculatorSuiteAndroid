@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    幾何の解説カード用日本語テキスト。キー、数式、記号は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$s、...）で渡されるため、記号やリテラルは変更せずにそのまま使用しています。
+    翻訳不可（translatable="false"）の項目は含みません。
+-->
+<resources>
+    <!-- 2 次元の図形 -->
+    <string name="explain_geometry_shape_square_explanation">辺が %1$s の正方形について、面積、周長、対角線を求めます。</string>
+    <string name="explain_geometry_shape_rectangle_explanation">幅が %1$s、高さが %2$s の長方形です。</string>
+    <string name="explain_geometry_shape_triangle_base_height_explanation">底辺とそれに対応する高さでは面積しか決まりません。周長と角はこれらからは決まりません。</string>
+    <string name="explain_geometry_shape_triangle_three_sides_explanation">ヘロンの公式です。3 つの辺によって三角形全体が決まり、角は余弦定理から求まります。</string>
+    <string name="explain_geometry_shape_triangle_two_sides_angle_explanation">2 つの辺とその間の角です。3 番目の辺は余弦定理から求まります。</string>
+    <string name="explain_geometry_shape_equilateral_triangle_explanation">辺が %1$s の正三角形です。外接円の半径は内接円の半径のちょうど 2 倍です。</string>
+    <string name="explain_geometry_shape_parallelogram_explanation">底辺と垂直な高さで面積が求まります。周長と角には斜めの辺が必要です。</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_explanation">対角線が %1$s と %2$s のひし形です。対角線は直角に互いを二等分します。</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_explanation">辺が %1$s、内角が %2$s のひし形です。対角線はそれぞれ %3$s と %4$s になります。</string>
+    <string name="explain_geometry_shape_trapezoid_explanation">平行な 2 辺が %1$s と %2$s、高さが %3$s です。周長には脚の長さ %4$s と %5$s が必要です。</string>
+    <string name="explain_geometry_shape_circle_explanation">半径が %1$s の円です。半径、直径、円周のうちちょうど 1 つを指定してください。</string>
+    <string name="explain_geometry_shape_semicircle_explanation">円板の半分です。周長には直径に沿った直線の辺が含まれます。</string>
+    <string name="explain_geometry_shape_ellipse_explanation">半軸が %1$s と %2$s の楕円です。周長を初等関数で厳密に表すことはできないため、ラマヌジャンの第 2 近似式を用います。</string>
+    <string name="explain_geometry_shape_polygon_side_explanation">辺が %2$s の正 %1$s 角形です。</string>
+    <string name="explain_geometry_shape_polygon_circumradius_explanation">半径 %2$s の円に内接する正 %1$s 角形です。</string>
+
+    <!-- 3 次元の立体 -->
+    <string name="explain_geometry_body_cube_explanation">稜が %1$s の立方体について、体積、全面積、側面積、対角線を求めます。</string>
+    <string name="explain_geometry_body_rectangular_prism_explanation">3 辺が %1$s、%2$s、%3$s の直方体です。</string>
+    <string name="explain_geometry_body_sphere_explanation">半径 %1$s の球です。%2$s は大円の円周です。</string>
+    <string name="explain_geometry_body_hemisphere_explanation">球の半分で、平らな円形の底面も全面積に含まれます。</string>
+    <string name="explain_geometry_body_cylinder_explanation">半径 %1$s、高さ %2$s の直円柱です。</string>
+    <string name="explain_geometry_body_cone_explanation">直円錐です。%1$s は側面に沿った母線の長さです。</string>
+    <string name="explain_geometry_body_square_pyramid_explanation">正四角錐です。頂点は底面の中心の真上にあります。</string>
+    <string name="explain_geometry_body_triangular_prism_explanation">辺 %1$s の正三角形を底面とする直三角柱です。</string>
+    <string name="explain_geometry_body_tetrahedron_explanation">正四面体です。4 つの面はすべて辺 %1$s の正三角形です。</string>
+    <string name="explain_geometry_body_general_pyramid_explanation">底面は任意の三角形で、垂直な高さが %1$s です。側面の面積には頂点の水平位置も必要です。</string>
+
+    <!-- エンジン生成のテキスト（Compose 層で解決し、項目ごとに英語フォールバックを保持） -->
+    <string name="explain_geometry_shape_square_validation_0" formatted="false">対角線 s√2 は無理数です。表示値は丸められています。</string>
+    <string name="explain_geometry_shape_rectangle_validation_0" formatted="false">対角線 √(w² + h²) が有理数になるのは幅と高さが特別な値のときだけです。表示値は丸められています。</string>
+    <string name="explain_geometry_shape_triangle_base_height_validation_0" formatted="false">底辺と高さでは面積しか決まりません。同じ底辺と高さを持つ三角形は無数にあるため、辺の長さ、周長、角は決まりません。</string>
+    <string name="explain_geometry_shape_triangle_three_sides_validation_0" formatted="false">余弦定理は逆三角関数で計算されるため、角は約 15 桁の有効数字の近似値です。</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_angle">C = %1$s° は辺 a と辺 b の間の角です。</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_precision" formatted="false">3 番目の辺は余弦定理から求まります。角は約 15 桁の有効数字の近似値です。</string>
+    <string name="explain_geometry_shape_equilateral_triangle_validation_0" formatted="false">周長を除くすべての値は √3 を含み、丸められています。外接円の半径は内接円の半径のちょうど 2 倍です（√3/3 = 2 × √3/6）。</string>
+    <string name="explain_geometry_shape_parallelogram_validation_angle">角は sin θ = height / slanted side = %1$s/%2$s ≈ %3$s° から求まります（表示値は丸められています）。</string>
+    <string name="explain_geometry_shape_parallelogram_validation_side" formatted="false">斜めの辺は周長と角を求めるときにだけ必要です。面積は底辺と高さだけで求まります。</string>
+    <string name="explain_geometry_shape_parallelogram_validation_diagonals" formatted="false">対角線は斜めの辺がどちらに傾いているかによって変わりますが、入力値からは決まりません。</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_0" formatted="false">対角線が p と q のひし形の辺は √((p/2)² + (q/2)²) です。対角線は直角に互いを二等分します。</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_1" formatted="false">角は約 15 桁の有効数字の近似値です。</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_0" formatted="false">2 つの対角線は、与えられた辺 a について p² + q² = 4a² を満たします。</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_1" formatted="false">sin θ、cos θ、平方根を含む値は丸められています。</string>
+    <string name="explain_geometry_shape_trapezoid_validation_both_legs" formatted="false">2 つの底辺と高さで面積は決まります。周長を求めるには両方の脚の長さを指定してください。</string>
+    <string name="explain_geometry_shape_trapezoid_validation_one_leg" formatted="false">周長には両方の脚の長さが必要ですが、片方しか指定されていません。</string>
+    <string name="explain_geometry_shape_trapezoid_validation_area" formatted="false">脚の長さは面積に影響しません。また、脚の長さだけから高さは求まりません。</string>
+    <string name="explain_geometry_common_validation_pi" formatted="false">π は 34 桁の精度で使用されます。表示値は丸められています。</string>
+    <string name="explain_geometry_shape_semicircle_validation_0" formatted="false">半円の周長には直径に沿った直線の辺が含まれます（arc + 2r = r(π + 2)）。</string>
+    <string name="explain_geometry_shape_ellipse_validation_axes" formatted="false">半軸 a が b より小さかったため、入力された軸をそのまま使用しました（楕円は回転した同じ形です）。</string>
+    <string name="explain_geometry_shape_polygon_validation_0" formatted="false">多角形は正多角形（すべての辺と角が等しい）とみなされます。三角関数の値は 34 桁の精度で計算され、丸めて表示されます。</string>
+    <string name="explain_geometry_body_cube_validation_0" formatted="false">対角線には √2 と √3 が含まれます。表示値は丸められています。</string>
+    <string name="explain_geometry_body_rectangular_prism_validation_0" formatted="false">空間対角線 √(a² + b² + c²) は丸めて表示されます。</string>
+    <string name="explain_geometry_body_hemisphere_validation_0" formatted="false">全面積には平らな円形の底面が含まれます（3πr²）。</string>
+    <string name="explain_geometry_body_cylinder_validation_0" formatted="false">直円柱とみなされます。軸は円形の底面に対して垂直です。</string>
+    <string name="explain_geometry_body_cone_validation_0" formatted="false">直円錐とみなされます。頂点角は先端での全開き角で、約 15 桁の有効数字の近似値です。</string>
+    <string name="explain_geometry_body_square_pyramid_validation_0" formatted="false">正四角錐とみなされます。頂点は正方形の底面の中心の真上にあり、4 つの三角形の面はすべて合同です。</string>
+    <string name="explain_geometry_body_triangular_prism_validation_0" formatted="false">直柱とみなされます。3 つの長方形の側面は、辺 a の正三角形の底面に対して垂直に立ち上がります。</string>
+    <string name="explain_geometry_body_tetrahedron_validation_0" formatted="false">正四面体とみなされます。4 つの面はすべて辺 a の正三角形で、頂点は底面の重心の上方にあります。</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_height" formatted="false">高さは頂点から底面の平面への垂直距離です。体積は頂点が底面のどの位置の上方にあるかには依存しません。</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_faces" formatted="false">側面は底面の辺と高さだけでは決まりません。頂点の水平位置も必要です。</string>
+
+    <!-- エンジン生成の 5 つのステップ文。他のステップは記号のみで英語のままです。 -->
+    <string name="explain_geometry_shape_triangle_two_sides_step_perimeter">周長 = a + b + c ≈ %1$s。したがって s ≈ %2$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_p">p 対角線の端点の角 = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_q">q 対角線の端点の角 = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_long_diagonal">θ の頂点を結ぶ対角線 = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_short_diagonal">他の頂点を結ぶ対角線 = %1$s</string>
+</resources>

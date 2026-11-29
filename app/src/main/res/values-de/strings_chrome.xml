@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Texte der Navigation und der unteren Leiste sowie der Karte
+    „Projekt unterstützen“. Routennamen, Test-Tags und Kanal-URLs
+    stehen nicht in den Ressourcen.
+-->
+<resources>
+    <!-- Ziele der unteren Leiste, zugleich Beschriftungen und Content Descriptions. -->
+    <string name="nav_calculator">Rechner</string>
+    <string name="nav_tools">Werkzeuge</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Griff zum Wiederherstellen der ausgeblendeten Leiste -->
+    <string name="dock_restore_show_bar_cd">Leiste am unteren Rand anzeigen</string>
+
+    <!-- Karte „Projekt unterstützen“ -->
+    <string name="support_card_title">Projekt unterstützen</string>
+    <string name="support_card_body">Wenn Sie meine 2 Kanäle abonnieren, hilft das, das Projekt weiterzuführen. Ich freue mich sehr über Ihre Unterstützung.</string>
+    <!-- Markenname: bleibt in jeder Sprache unverändert. -->
+    <string name="support_main_channel_cd">Hauptkanal auf YouTube abonnieren</string>
+    <string name="support_coding_channel_cd">Programmierkanal auf YouTube abonnieren</string>
+    <!-- Der Griff wird als Argument übergeben und deshalb nie übersetzt. -->
+    <string name="support_subscribe_main_channel">Hauptkanal abonnieren (%1$s)</string>
+    <string name="support_subscribe_coding_channel">Programmierkanal abonnieren (%1$s)</string>
+</resources>

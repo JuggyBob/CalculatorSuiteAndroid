@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    微积分运行时的简体中文文本。这些键由 CalculusExplanationRes 解析，
+    而不是由共享的 ExplanationRes 或 EngineExplanationRes 注册表解析。
+    公式记号、符号、变量名和数值字面量保持原样。
+-->
+<resources>
+    <!-- 结果方法说明与极限判定。 -->
+    <string name="explain_calculus_method_definite">定积分</string>
+    <string name="explain_calculus_method_definite_simpson">定积分（自适应辛普森法）</string>
+    <string name="explain_calculus_method_definite_simpson_unconverged">定积分（自适应辛普森法——未完全收敛）</string>
+    <string name="explain_calculus_method_indefinite_not_elementary">不定积分（无初等原函数）</string>
+    <string name="explain_calculus_method_limit_direct">直接代入</string>
+    <string name="explain_calculus_method_limit_numeric_both">数值法（双侧）</string>
+    <string name="explain_calculus_method_limit_numeric_right">数值法（右侧）</string>
+    <string name="explain_calculus_method_limit_numeric_left">数值法（左侧）</string>
+    <string name="explain_calculus_method_limit_numeric_infinity">数值法（x 较大时）</string>
+    <string name="explain_calculus_limit_value_does_not_exist">不存在</string>
+
+    <!-- 积分计算过程。 -->
+    <string name="explain_calculus_work_integral_equal_limits">上下限相同，因此曲线下的面积为 0。</string>
+    <string name="explain_calculus_work_integral_definite_range">∫ 从 %1$s 到 %2$s 的 %3$s d%4$s</string>
+    <string name="explain_calculus_work_integral_adaptive_simpson">使用自适应辛普森细化对区间进行数值积分。</string>
+    <string name="explain_calculus_work_integral_refinement_limit">在达到误差目标前已到达细化深度上限；此值仅为估计值。</string>
+    <string name="explain_calculus_work_integral_refinement_met">细化已达到误差目标。</string>
+    <string name="explain_calculus_work_integral_result_approx">结果 ≈ %1$s</string>
+    <string name="explain_calculus_work_integral_antiderivative_relation">原函数 F 满足 F\'(%1$s) = %2$s。</string>
+    <string name="explain_calculus_work_integral_differentiate_check">对结果求导以进行验证。</string>
+    <string name="explain_calculus_work_integral_indefinite_range">∫ %1$s d%2$s = %3$s + C</string>
+    <string name="explain_calculus_work_integral_no_elementary">%1$s 没有初等原函数。</string>
+    <string name="explain_calculus_work_integral_use_definite">使用定积分可求出某个区间上的数值。</string>
+
+    <!-- 极限计算过程。 -->
+    <string name="explain_calculus_work_limit_continuous">函数在该点连续，因此 lim = f(%1$s) = %2$s</string>
+    <string name="explain_calculus_work_limit_numeric_both">直接代入得到 0/0 或未定义值，因此用数值法从两侧求极限。</string>
+    <string name="explain_calculus_work_limit_numeric_right">直接代入得到 0/0 或未定义值，因此用数值法从右侧求极限。</string>
+    <string name="explain_calculus_work_limit_numeric_left">直接代入得到 0/0 或未定义值，因此用数值法从左侧求极限。</string>
+    <string name="explain_calculus_work_limit_numeric_scales">直接代入无定义，因此从两侧按多个相近的尺度取极限。</string>
+    <string name="explain_calculus_work_limit_result">lim(%1$s → %2$s) = %3$s</string>
+    <string name="explain_calculus_work_limit_result_does_not_exist">lim(%1$s → %2$s) = 不存在</string>
+    <string name="explain_calculus_work_limit_infinity_sample">在 x = ±10⁶, ±10⁷, … 处求值，以观察趋向无穷时的行为。</string>
+    <string name="explain_calculus_work_limit_infinity_scales">在若干个相隔较远的 x 量级处求值，以检验收敛性、增长与振荡。</string>
+
+    <!-- 无穷级数计算过程。 -->
+    <string name="explain_calculus_work_series_range">∑ 从 %1$s 到 %2$s 的 %3$s</string>
+    <string name="explain_calculus_work_series_p_rule">当且仅当指数小于 −1 时，p 级数收敛。</string>
+    <string name="explain_calculus_work_series_sampled_terms">各项：%1$s, … , %2$s</string>
+    <string name="explain_calculus_work_series_necessary_condition">收敛的必要条件是各项趋近于 0。</string>
+    <string name="explain_calculus_work_series_partial_sum">部分和 = %1$s</string>
+    <string name="explain_calculus_work_series_terms_unreadable">无法计算各项。</string>
+    <string name="explain_calculus_work_series_geometric_range">∑ 从 %1$s 到 %2$s 的 r^%3$s，其中 r = %4$s</string>
+    <string name="explain_calculus_work_series_geometric_rule">当 |r| &lt; 1 时，等比级数收敛；这里 |r| = %1$s。</string>
+    <string name="explain_calculus_work_series_ratio_test_diverges">比值检验表明各项不趋于零，因此该和没有有限值。</string>
+    <string name="explain_calculus_work_series_exact_sum">精确和 = (r^%1$s − r^%2$s) ÷ (1 − r) = %3$s</string>
+
+    <!-- 泰勒计算过程。 -->
+    <string name="explain_calculus_work_taylor_expansion">%1$s 在 %2$s 处的麦克劳林/泰勒展开 = %3$s</string>
+    <string name="explain_calculus_work_taylor_constant">f(a) = %1$s</string>
+    <string name="explain_calculus_work_taylor_coefficient">(f^%1$d / %2$d!) = %3$s  →  %4$s</string>
+    <string name="explain_calculus_work_taylor_derivative_undefined">第 %1$d 阶导数在中心处无定义。</string>
+
+    <!-- 求和与求积计算过程。 -->
+    <string name="explain_calculus_work_sum_evaluated">已计算 %1$d 项 → %2$s</string>
+    <string name="explain_calculus_work_sum_exact">结果为精确值（常数项）。</string>
+    <string name="explain_calculus_work_sum_numerical">结果为数值累加值。</string>
+    <string name="explain_calculus_work_product_range">∏ 从 %1$s 到 %2$s 的 %3$s</string>
+    <string name="explain_calculus_work_product_evaluated">已计算 %1$d 个因子 → %2$s</string>
+
+    <!-- 求根计算过程。 -->
+    <string name="explain_calculus_work_roots_scanned">已在 [%1$s, %2$s] 内扫描 %3$s = 0 的变号点。</string>
+    <string name="explain_calculus_work_roots_bisection">用二分法细化每个区间。</string>
+    <string name="explain_calculus_work_roots_none">在此区间内未找到根——请尝试更大的范围。</string>
+    <string name="explain_calculus_work_roots_found">找到 %1$d 个根。</string>
+
+    <!-- 驻点计算过程。 -->
+    <string name="explain_calculus_work_extrema_derivative">求导：f\'(x) = %1$s。</string>
+    <string name="explain_calculus_work_extrema_stationary_condition">驻点满足 [%1$s, %2$s] 内的 f\'(x) = 0。</string>
+    <string name="explain_calculus_work_extrema_second_derivative">用二阶导数 f\'\'(x) 对每个驻点分类。</string>
+    <string name="explain_calculus_work_extrema_classification_detail">用 f\'\'(x) 对每个驻点分类；当它为零时，则检查更高阶导数以及 f\'(x) 的符号变化。</string>
+    <string name="explain_calculus_work_extrema_none">在此区间内未找到驻点。</string>
+    <string name="explain_calculus_work_extrema_found">找到 %1$d 个驻点。</string>
+
+    <!-- 复奇点标签。 -->
+    <string name="explain_calculus_singularity_regular">正则点</string>
+    <string name="explain_calculus_singularity_removable">可去奇点</string>
+    <string name="explain_calculus_singularity_simple_pole">单极点</string>
+    <string name="explain_calculus_singularity_pole">极点</string>
+    <string name="explain_calculus_singularity_essential">本性奇点</string>
+    <string name="explain_calculus_singularity_unknown">未分类</string>
+
+    <!-- 偏微分方程类型标签与说明。 -->
+    <string name="explain_calculus_pde_kind_heat_short">热</string>
+    <string name="explain_calculus_pde_kind_wave_short">波</string>
+    <string name="explain_calculus_pde_kind_laplace_short">拉普拉斯</string>
+    <string name="explain_calculus_pde_kind_poisson_short">泊松</string>
+    <string name="explain_calculus_pde_kind_heat_description">热量沿细杆传播。更新使用空间上的二阶差分和时间上的一阶差分。</string>
+    <string name="explain_calculus_pde_kind_wave_description">弦上的波沿直线传播。更新使用当前值、左右两个相邻值以及前一时间步的值。</string>
+    <string name="explain_calculus_pde_kind_laplace_description">无源的稳态。每个内部点的值等于其四个相邻点值的平均值。</string>
+    <string name="explain_calculus_pde_kind_poisson_description">有源的稳态。每个内部点的值等于其四个相邻点值的平均值减去源项。</string>
+
+    <!-- 偏微分方程分类标签与含义。 -->
+    <string name="explain_calculus_pde_class_elliptic_label">椭圆型</string>
+    <string name="explain_calculus_pde_class_parabolic_label">抛物型</string>
+    <string name="explain_calculus_pde_class_hyperbolic_label">双曲型</string>
+    <string name="explain_calculus_pde_class_unknown_label">无法分类</string>
+    <string name="explain_calculus_pde_class_elliptic_meaning">某点的值是其相邻点值的平均值，且问题有唯一的稳态。</string>
+    <string name="explain_calculus_pde_class_parabolic_meaning">方程描述沿一个方向扩散的过程，例如热量沿细杆扩散。</string>
+    <string name="explain_calculus_pde_class_hyperbolic_meaning">方程描述波，信息沿特征线传播。</string>
+    <string name="explain_calculus_pde_class_unknown_meaning">这些系数无法描述二阶方程。</string>
+
+    <!-- 偏微分方程方法说明。 -->
+    <string name="explain_calculus_pde_method_heat">时间上采用前向差分，空间上采用中心差分</string>
+    <string name="explain_calculus_pde_method_wave">标准三层波动格式</string>
+    <string name="explain_calculus_pde_method_relaxation">在网格上反复松弛（高斯-赛德尔迭代）</string>
+
+    <!-- 一维偏微分方程计算过程。 -->
+    <string name="explain_calculus_pde_step_space_grid">将区间 [0, %1$s] 分成 %2$d 个相等部分，因此 Δx = %3$s。</string>
+    <string name="explain_calculus_pde_step_time_grid">将时间 [0, %1$s] 分成 %2$d 步，因此 Δt = %3$s。</string>
+    <string name="explain_calculus_pde_step_heat_update_intro">热方程的更新公式为</string>
+    <string name="explain_calculus_pde_step_heat_update_formula">%1$suᵢ^{n+1} = uᵢⁿ + r·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  其中 r = α·Δt ÷ Δx²。</string>
+    <string name="explain_calculus_pde_step_heat_r">这里 r = %1$s。</string>
+    <string name="explain_calculus_pde_step_wave_update_intro">波动方程的更新公式为</string>
+    <string name="explain_calculus_pde_step_wave_update_formula">%1$suᵢ^{n+1} = 2·uᵢⁿ − uᵢ^{n−1} + s²·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  其中 s = c·Δt ÷ Δx。</string>
+    <string name="explain_calculus_pde_step_wave_s">这里 s = %1$s。</string>
+    <string name="explain_calculus_pde_step_stability_holds">稳定性条件成立：%1$s ≤ %2$s。</string>
+    <string name="explain_calculus_pde_step_stability_fails">稳定性条件不成立：%1$s 大于 %2$s。结果会发散，因此需要减小时间步长。</string>
+    <string name="explain_calculus_pde_step_wave_rest">未给出初始速度，因此波从静止开始。</string>
+    <string name="explain_calculus_pde_step_wave_velocity">第一步使用初始速度，通过对解的二阶展开计算。</string>
+    <string name="explain_calculus_pde_step_boundary">每一步都将边界值 %1$s 和 %2$s 固定在两端，因此精确满足边界条件。</string>
+    <string name="explain_calculus_pde_step_approximation">结果是数值近似；有限差分格式的空间截断误差为 Δx² 阶。</string>
+
+    <!-- 二维偏微分方程计算过程。 -->
+    <string name="explain_calculus_pde_step_square_grid">将正方形 [0, %1$s]² 在每个方向上分成 %2$d 个相等部分，因此 h = %3$s。</string>
+    <string name="explain_calculus_pde_step_average_laplace">在每个内部点，方程要求该点的值等于其四个相邻点值的平均值。</string>
+    <string name="explain_calculus_pde_step_average_poisson">在每个内部点，方程要求该点的值等于其四个相邻点值的平均值减去该点的源项。</string>
+    <string name="explain_calculus_pde_step_relaxation">反复松弛，直到相邻两次迭代的最大变化小于 %1$s；共进行了 %2$d 次迭代。</string>
+    <string name="explain_calculus_pde_step_steady_approximation">结果是稳态的数值近似。</string>
+</resources>

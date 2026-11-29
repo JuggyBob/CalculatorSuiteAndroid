@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 代数ツールの日本語テキスト。キーと英語版の構成は変更しないでください。 -->
+<resources>
+    <!-- 共通 -->
+
+    <string name="tools_algebra_reset">リセット</string>
+    <string name="tools_algebra_mode">モード</string>
+    <string name="tools_algebra_result">結果</string>
+    <string name="tools_algebra_results">結果</string>
+    <string name="tools_algebra_value">値</string>
+    <string name="tools_algebra_number">数</string>
+    <string name="tools_algebra_count">個数</string>
+    <string name="tools_algebra_sum">合計</string>
+    <string name="tools_algebra_smallest">最小</string>
+    <string name="tools_algebra_largest">最大</string>
+    <string name="tools_algebra_distinct">異なる値</string>
+    <string name="tools_algebra_values">値</string>
+    <string name="tools_algebra_equation">方程式</string>
+    <string name="tools_algebra_variable">変数</string>
+    <string name="tools_algebra_method">方法</string>
+    <string name="tools_algebra_solution">解</string>
+    <string name="tools_algebra_roots">根</string>
+    <string name="tools_algebra_no_solution">解なし</string>
+    <string name="tools_algebra_formula_row">数式</string>
+    <string name="tools_algebra_generate">生成</string>
+    <string name="tools_algebra_regenerate">再生成</string>
+    <string name="tools_algebra_copy_all">すべてコピー</string>
+    <string name="tools_algebra_clear">クリア</string>
+    <string name="tools_algebra_example">例</string>
+    <string name="tools_algebra_step_by_step">段階的な解法</string>
+    <string name="tools_algebra_why_it_works">なぜこの方法が成り立つのか</string>
+    <string name="tools_algebra_syntax_help">構文ヘルプ</string>
+    <string name="tools_algebra_number_line">数直線</string>
+    <string name="tools_algebra_sign_chart">符号表</string>
+    <string name="tools_algebra_feasible_region">実行可能領域</string>
+    <string name="tools_algebra_reset_view">表示をリセット</string>
+    <string name="tools_algebra_expand_cd">展開</string>
+    <string name="tools_algebra_collapse_cd">折りたたむ</string>
+    <string name="tools_algebra_error_enter_value">値を入力してください</string>
+    <string name="tools_algebra_error_valid_number">有効な数値を入力してください</string>
+    <string name="tools_algebra_error_whole_number">整数を入力してください</string>
+    <string name="tools_algebra_error_valid_whole_number">有効な整数を入力してください</string>
+    <string name="tools_algebra_error_valid_percentage">有効なパーセントを入力してください</string>
+    <!-- 最大公約数と最小公倍数 -->
+
+    <string name="tools_algebra_gcf_numbers">数</string>
+    <string name="tools_algebra_gcf_note">整数をコンマ、セミコロン、または改行で区切ってください。負の数は絶対値として扱われます。</string>
+    <plurals name="tools_algebra_gcf_result_label">
+        <item quantity="other">%1$d 個の数の最大公約数</item>
+    </plurals>
+    <string name="tools_algebra_gcf_lcm_zero_caption">最小公倍数は 0 です（0 が含まれています）</string>
+    <string name="tools_algebra_gcf_copy_cd">最大公約数</string>
+    <string name="tools_algebra_gcf_saved_title">%1$s の最大公約数と最小公倍数</string>
+    <string name="tools_algebra_gcf_saved_value">最大公約数 = %1$s、最小公倍数 = %2$s</string>
+    <string name="tools_algebra_gcf_least_common_multiple">最小公倍数</string>
+    <string name="tools_algebra_gcf_prime_factorizations">素因数分解</string>
+    <string name="tools_algebra_gcf_formula_explanation">ユークリッドのアルゴリズムは、剰余が 0 になるまで大きい数を剰余で置き換えます。集合の最小公倍数は、2 つの数に対する公式を順に適用して求めます。</string>
+    <string name="tools_algebra_gcf_var_gcd">最大公約数（除数）</string>
+    <string name="tools_algebra_gcf_var_lcm">最小公倍数。lcm(x, 0) = 0</string>
+    <string name="tools_algebra_gcf_exact_note">任意精度整数（BigInteger）による正確な計算です。どんなに大きな入力でも結果は正確です。</string>
+    <!-- 数直線の読み上げ用説明 -->
+
+    <string name="tools_algebra_number_line_empty">数直線：不等式を満たす値はありません。</string>
+    <string name="tools_algebra_number_line_prefix">解集合を示す数直線： </string>
+    <string name="tools_algebra_number_line_minus_infinity">負の無限大</string>
+    <string name="tools_algebra_number_line_plus_infinity">正の無限大</string>
+    <string name="tools_algebra_number_line_interval">%1$s %2$s から %3$s %4$s まで</string>
+    <string name="tools_algebra_number_line_including">含む</string>
+    <string name="tools_algebra_number_line_excluding">含まない</string>
+    <!-- 座標平面の読み上げ用説明 -->
+
+    <plurals name="tools_algebra_plane_boundary_count">
+        <item quantity="other">%1$d 本の境界線を持つ座標平面です。</item>
+    </plurals>
+    <string name="tools_algebra_plane_no_overlap">塗りつぶされた側どうしが重ならないため、この連立方程式には解がありません。</string>
+    <string name="tools_algebra_plane_region">実行可能領域には角点が %1$d 個あります：%2$s。</string>
+    <!-- 不等式 -->
+
+    <string name="tools_algebra_inequality_title">不等式</string>
+    <string name="tools_algebra_inequality_expression">式</string>
+    <string name="tools_algebra_inequality_expression_numbered">式 %1$d</string>
+    <string name="tools_algebra_inequality_syntax_functions">関数：sqrt(x)、cbrt(x)、sqr(x)/square(x)、cube(x)、root(x, n)/nroot(x, n)、pow(x, y)、abs(x) または |x|、ln(x)、log(x)、log2(x)、exp(x)、sin/cos/tan とその逆関数、sign、floor、ceil、round、fact(x)。p は π を表します。</string>
+    <string name="tools_algebra_inequality_add_expression">式を追加</string>
+    <string name="tools_algebra_inequality_could_not_solve">解けませんでした</string>
+    <string name="tools_algebra_inequality_solution_in">%1$s における解</string>
+    <string name="tools_algebra_inequality_approx_caption">数値的に計算しているため、臨界点は近似値です。</string>
+    <string name="tools_algebra_inequality_set_builder">集合の記述表記</string>
+    <string name="tools_algebra_inequality_legend">塗りつぶした点は含まれ、白抜きの点は含まれません。赤い輪は式が定義されない点です。</string>
+    <string name="tools_algebra_inequality_included">含む</string>
+    <string name="tools_algebra_inequality_excluded">含まない</string>
+    <string name="tools_algebra_inequality_sign_row">%1$s → %2$s</string>
+    <string name="tools_algebra_inequality_formula_explanation">すべての項を一方に移すと、不等式は 0 との比較になり、符号表が作れるようになります。</string>
+    <string name="tools_algebra_inequality_var_left">不等式の左辺</string>
+    <string name="tools_algebra_inequality_var_right">右辺</string>
+    <string name="tools_algebra_inequality_no_region_caption">塗りつぶされた側どうしはどこでも重なりません。</string>
+    <string name="tools_algebra_inequality_clipped_caption">表示されている領域は可視範囲で切り取られており、その外側に続いている可能性があります。</string>
+    <plurals name="tools_algebra_inequality_corner_points">
+        <item quantity="other">%1$d 個の角点</item>
+    </plurals>
+    <string name="tools_algebra_inequality_coordinate_plane">座標平面</string>
+    <string name="tools_algebra_inequality_plane_legend">実線は含むことのある境界、破線は含まない境界です。塗りつぶし部分はすべての不等式が同時に成り立つ領域です。平面をドラッグすると移動し、ピンチで拡大縮小します。平面の外側からのドラッグはページをスクロールします。</string>
+    <string name="tools_algebra_inequality_check_point">点を確認</string>
+    <string name="tools_algebra_inequality_satisfies_all">すべての不等式を満たします</string>
+    <string name="tools_algebra_inequality_not_satisfy_all">すべては満たしません</string>
+    <string name="tools_algebra_inequality_holds">成り立つ</string>
+    <string name="tools_algebra_inequality_fails">成り立たない</string>
+    <string name="tools_algebra_inequality_enter_coordinates">両方の座標を入力すると、その点が連立方程式を満たすかどうかを確認できます。</string>
+    <!-- 素数判定 -->
+
+    <string name="tools_algebra_verdict">判定</string>
+    <string name="tools_algebra_prime_verdict_prime">素数</string>
+    <string name="tools_algebra_prime_verdict_negative">負の数は素数ではありません</string>
+    <string name="tools_algebra_prime_verdict_zero">素数ではありません（0）</string>
+    <string name="tools_algebra_prime_verdict_neither">素数でも合成数でもありません</string>
+    <string name="tools_algebra_prime_verdict_composite">合成数</string>
+    <string name="tools_algebra_prime_caption_divisor">約数またはミラー・ラビンの反例となる値を見つけて判定しました</string>
+    <string name="tools_algebra_prime_caption_proven">素数の判定が証明されました</string>
+    <string name="tools_algebra_prime_caption_probable">強い疑似素数です（固定された 40 個のミラー・ラビン基数を使用。既知の反例はありません）</string>
+    <string name="tools_algebra_prime_error_digits">%1$d 桁を超える数はここでは判定できません</string>
+    <string name="tools_algebra_prime_note">%1$d 桁までの整数はミラー・ラビン法で判定します。それより大きい値は、画面の応答性を保つため受け付けません。</string>
+    <string name="tools_algebra_prime_no_smaller">なし（2 より小さい素数はありません）</string>
+    <string name="tools_algebra_digits">桁数</string>
+    <string name="tools_algebra_next_prime">次の素数</string>
+    <string name="tools_algebra_previous_prime">前の素数</string>
+    <string name="tools_algebra_prime_factorization">素因数分解</string>
+    <string name="tools_algebra_prime_no_factors_text">1 には素因数がありません</string>
+    <string name="tools_algebra_factor">因数</string>
+    <string name="tools_algebra_prime_no_factors_inline">1（素因数なし）</string>
+    <string name="tools_algebra_prime_factorization_error">因数分解：%1$s</string>
+    <string name="tools_algebra_prime_skipped_note">%1$d 桁を超える数では、画面の応答性を保つため因数分解を省略します</string>
+    <string name="tools_algebra_prime_step_definition">素数とは、1 より大きく約数がちょうど 2 つある整数のことです</string>
+    <string name="tools_algebra_prime_step_proven">1000 までの素数で割り切れず、決定的なミラー・ラビン基数でも反例が見つかりませんでした</string>
+    <string name="tools_algebra_prime_step_probable">固定基数による 40 回のミラー・ラビン判定で反例が見つかりませんでした。強い疑似素数です</string>
+    <string name="tools_algebra_prime_step_composite">1 と元の数以外の約数が 1 つ見つかれば、その数が合成数であることが証明されます</string>
+    <string name="tools_algebra_prime_step_divisor_found">約数が見つかりました：%1$s</string>
+    <string name="tools_algebra_prime_select_note">長い数はタップして選択するとコピーできます。結果ボックスにもコピーボタンがあります。</string>
+    <string name="tools_algebra_prime_formula_explanation">小さな因数は試除法で見つけ、ミラー・ラビン法で 3.3 × 10^24 未満の素数性を証明し、それ以上では非常に信頼度の高い疑似素数として判定します。</string>
+    <string name="tools_algebra_prime_var_miller_rabin">a^d mod n の証拠を調べて合成数を除外します</string>
+    <string name="tools_algebra_prime_var_proven">その大きさに対して判定が厳密な場合に true</string>
+    <string name="tools_algebra_prime_trial_note">因数分解では、1000 までの素数による試除の後、Pollard の rho 法と厳密な確認を行います。報告された因数の積が入力と一致することを検証します。</string>
+    <!-- 数値生成 -->
+
+    <string name="tools_algebra_random_mode_integer">整数</string>
+    <string name="tools_algebra_random_mode_decimal">小数</string>
+    <string name="tools_algebra_random_parity_any">すべて</string>
+    <string name="tools_algebra_random_parity_odd">奇数</string>
+    <string name="tools_algebra_random_parity_even">偶数</string>
+    <string name="tools_algebra_random_min_inclusive">最小値（含む）</string>
+    <string name="tools_algebra_random_max_inclusive">最大値（含む）</string>
+    <string name="tools_algebra_random_how_many">生成する個数</string>
+    <string name="tools_algebra_random_decimal_places">小数の桁数</string>
+    <string name="tools_algebra_random_parity">偶奇</string>
+    <string name="tools_algebra_random_generation_options">生成オプション</string>
+    <string name="tools_algebra_random_unique">重複なし</string>
+    <string name="tools_algebra_random_unique_description">各値は最大 1 回だけ現れます（範囲が十分広い必要があります）</string>
+    <string name="tools_algebra_random_seed_optional">シード（任意）</string>
+    <string name="tools_algebra_random_secure">暗号学的に安全</string>
+    <string name="tools_algebra_random_secure_description">java.util.Random の代わりに java.security.SecureRandom を使用します。シードは無視されます。</string>
+    <string name="tools_algebra_random_error_count_min">1 以上の整数を入力してください</string>
+    <string name="tools_algebra_random_error_max_count">一度に生成できるのは最大 %1$d 個です</string>
+    <string name="tools_algebra_random_error_seed">シードは整数で入力してください</string>
+    <string name="tools_algebra_random_error_minmax_whole">最小値と最大値は整数で入力してください</string>
+    <string name="tools_algebra_random_error_minmax_valid">最小値と最大値は有効な数値で入力してください</string>
+    <string name="tools_algebra_random_error_places_range">小数の桁数は 0 から 12 の間で指定してください</string>
+    <string name="tools_algebra_random_generated_values">生成された値</string>
+    <plurals name="tools_algebra_random_generated_label">
+        <item quantity="other">%1$d 個の値を生成しました</item>
+    </plurals>
+    <string name="tools_algebra_random_caption_secure">安全な乱数（java.security.SecureRandom）</string>
+    <string name="tools_algebra_random_caption_seeded">シード %1$s を使用（再現可能）</string>
+    <string name="tools_algebra_random_caption_insecure">java.util.Random — 暗号学的に安全ではありません</string>
+    <string name="tools_algebra_random_all_values">すべての値</string>
+    <string name="tools_algebra_random_formula_explanation">整数は（必要なら偶奇で絞った）範囲から一様に生成し、小数は指定した桁数の目盛りから一様に生成します。</string>
+    <string name="tools_algebra_random_var_seed">java.util.Random で同じリストを再現します</string>
+    <string name="tools_algebra_random_var_secure">java.security.SecureRandom。秘密情報にも適しています</string>
+    <!-- 組み合わせ、順列、確率 -->
+
+    <string name="tools_algebra_combo_combinations">組み合わせ</string>
+    <string name="tools_algebra_combo_permutations">順列</string>
+    <string name="tools_algebra_probability">確率</string>
+    <string name="tools_algebra_combo_error_enter_n">n を入力してください</string>
+    <string name="tools_algebra_combo_error_n_whole">n は整数で入力してください</string>
+    <string name="tools_algebra_combo_error_enter_r">r を入力してください</string>
+    <string name="tools_algebra_combo_error_r_whole">r は整数で入力してください</string>
+    <string name="tools_algebra_combo_population">母集団 N</string>
+    <string name="tools_algebra_combo_special">特別な項目 K（例：当選者）</string>
+    <string name="tools_algebra_combo_drawn">抽出する項目 n</string>
+    <string name="tools_algebra_combo_matches">一致する項目 k</string>
+    <string name="tools_algebra_combo_note">超幾何分布のモデルです。N 個の項目のうち K 個が特別で、n 個を非復元抽出します。結果はちょうど k 個一致する確率です。</string>
+    <string name="tools_algebra_combo_pool_size">n（母集団の大きさ）</string>
+    <string name="tools_algebra_combo_chosen">r（選ぶ個数）</string>
+    <string name="tools_algebra_combo_caption_rounded">有効数字 %1$d 桁に丸めました</string>
+    <string name="tools_algebra_combo_caption_exact">厳密な値です。下のボックスをスクロールするとすべての桁を読んだりコピーしたりできます</string>
+    <string name="tools_algebra_exact_value">厳密な値</string>
+    <string name="tools_algebra_combo_digits_note">%1$d 桁。厳密な BigInteger 演算で計算しました</string>
+    <string name="tools_algebra_combo_one_in">1 /</string>
+    <string name="tools_algebra_combo_probability_explanation">抽出される n 個の項目の集合はどれも同じ確率なので、確率は有利な抽出の数をすべての可能な抽出の数で割ったものです。</string>
+    <string name="tools_algebra_combo_var_pool">母集団の大きさ</string>
+    <string name="tools_algebra_combo_var_selected">選んだ項目の数</string>
+    <string name="tools_algebra_combo_var_population">母集団、特別な項目、抽出した項目、一致した項目</string>
+    <string name="tools_algebra_combo_small_note">値が小さいため %1$s となります。同じ n と r で C と P を比べると r! の因子が分かります。</string>
+    <string name="tools_algebra_combo_saved_combination">C(%1$s, %2$s)</string>
+    <string name="tools_algebra_combo_saved_permutation">P(%1$s, %2$s)</string>
+    <string name="tools_algebra_combo_saved_probability">%1$s 個中ちょうど %2$s 個が一致する確率（母集団 %3$s、特別な項目 %4$s 個）</string>
+    <!-- 比例 -->
+
+    <string name="tools_algebra_proportion_mode_direct">正比例 a/b = c/d</string>
+    <string name="tools_algebra_proportion_mode_inverse">反比例 a·b = c·d</string>
+    <string name="tools_algebra_unknown">未知数</string>
+    <string name="tools_algebra_proportion_a_direct">a（左辺の分子）</string>
+    <string name="tools_algebra_proportion_b_direct">b（左辺の分母）</string>
+    <string name="tools_algebra_proportion_c_direct">c（右辺の分子）</string>
+    <string name="tools_algebra_proportion_d_direct">d（右辺の分母）</string>
+    <string name="tools_algebra_proportion_a_inverse">x₁（最初の量）</string>
+    <string name="tools_algebra_proportion_b_inverse">y₁（最初の組）</string>
+    <string name="tools_algebra_proportion_c_inverse">x₂（2 番目の量）</string>
+    <string name="tools_algebra_proportion_d_inverse">y₂（2 番目の組）</string>
+    <string name="tools_algebra_proportion_unknown_placeholder">未知数</string>
+    <string name="tools_algebra_proportion_solve_error">既知の 3 つの値を入力してください。未知数は %1$s だけです</string>
+    <string name="tools_algebra_proportion_label_direct">a / b = c / d を %1$s について解く</string>
+    <string name="tools_algebra_proportion_label_inverse">a × b = c × d を %1$s について解く</string>
+    <string name="tools_algebra_proportion_saved">%1$s の比例を %2$s について解く：%3$s</string>
+    <string name="tools_algebra_verification">検証</string>
+    <string name="tools_algebra_proportion_explanation_direct">2 つの比が等しいとは、a が増えると c も同じ割合で増えることです。3 つの値から 4 番目の値が決まります。</string>
+    <string name="tools_algebra_proportion_explanation_inverse">反比例では、一方の量が増えるともう一方が減り、積が一定に保たれます（例：作業者 × 日数）。</string>
+    <string name="tools_algebra_proportion_var_first">比例の最初の組</string>
+    <string name="tools_algebra_proportion_var_second">比例の 2 番目の組</string>
+    <string name="tools_algebra_proportion_note_direct">分母が 0 だと比例が定義されないため、b と d を 0 にしてはいけません。</string>
+    <string name="tools_algebra_proportion_note_inverse">解く値は 0 で割ってはいけません。その値と組になる因数を 0 にしてはいけません。</string>
+    <!-- 平均 -->
+
+    <string name="tools_algebra_average_mean">平均</string>
+    <string name="tools_algebra_average_weighted">加重</string>
+    <string name="tools_algebra_average_median">中央値</string>
+    <string name="tools_algebra_average_mode">最頻値</string>
+    <string name="tools_algebra_average_geometric">幾何</string>
+    <string name="tools_algebra_average_geometric_mean">幾何平均</string>
+    <string name="tools_algebra_average_error_enter_data">少なくとも 1 つの数値を入力してください</string>
+    <string name="tools_algebra_average_data_explanation">データセットをコンマ、セミコロン、または改行で区切った数値として入力してください。</string>
+    <plurals name="tools_algebra_average_arithmetic_label">
+        <item quantity="other">%1$d 個の値の算術平均</item>
+    </plurals>
+    <string name="tools_algebra_average_step_add">すべての値を足します：%1$s = %2$s</string>
+    <string name="tools_algebra_average_step_divide_count">個数で割ります：%1$s ÷ %2$d</string>
+    <string name="tools_algebra_average_explanation_mean">算術平均は、合計をすべての値に均等に分けたものです。</string>
+    <string name="tools_algebra_average_var_sum">すべての値の合計</string>
+    <string name="tools_algebra_average_var_count">値の個数</string>
+    <string name="tools_algebra_average_weighted_mean">加重平均</string>
+    <string name="tools_algebra_average_error_weights_count">値 1 つにつき重みを 1 つ指定してください。値は %1$d 個ですが重みは %2$d 個です</string>
+    <string name="tools_algebra_average_error_weights_nonnegative">値 1 つにつき 0 以上の重みを指定してください</string>
+    <plurals name="tools_algebra_average_weighted_label">
+        <item quantity="other">%1$d 個の値の加重平均</item>
+    </plurals>
+    <string name="tools_algebra_average_caption_total_weight">重みの合計：%1$s</string>
+    <string name="tools_algebra_average_step_multiply_weight">各値に重みを掛けます：%1$s</string>
+    <string name="tools_algebra_average_step_products_sum">積の合計：%1$s</string>
+    <string name="tools_algebra_average_step_divide_weight">重みの合計で割ります：%1$s ÷ %2$s</string>
+    <string name="tools_algebra_average_explanation_weighted">重みは各値の寄与の大きさを示します。重みは 0 以上で、すべて 0 であってはいけません。</string>
+    <string name="tools_algebra_average_explanation_weighted_short">平均を取る前に、各値に重みを掛けます。</string>
+    <string name="tools_algebra_average_explanation_weighted_contributes">重みは各値の寄与の大きさを示します。</string>
+    <plurals name="tools_algebra_average_median_label">
+        <item quantity="other">%1$d 個の値の中央値</item>
+    </plurals>
+    <string name="tools_algebra_average_median_middle_odd">中央の値は %1$s です</string>
+    <string name="tools_algebra_average_median_middle_even">中央の 2 つの値は %1$s と %2$s です。これらを平均します</string>
+    <string name="tools_algebra_average_step_sort">値を並べ替えます：%1$s</string>
+    <string name="tools_algebra_average_step_with_count">値が %1$d 個の場合、%2$s</string>
+    <string name="tools_algebra_average_explanation_median">中央値はデータを半分に分け、値の極端さに左右されません。</string>
+    <string name="tools_algebra_average_caption_no_mode">すべての値が 1 回ずつ現れるため、最頻値はありません</string>
+    <string name="tools_algebra_average_explanation_no_mode">すべての値が同じ回数現れるとき、データセットに最頻値はありません。</string>
+    <string name="tools_algebra_average_modes_count">最頻値（%1$d 個）</string>
+    <string name="tools_algebra_average_step_count_frequency">各値の出現回数を数えます</string>
+    <string name="tools_algebra_average_step_appears_most">%1$s が最も多く現れます</string>
+    <string name="tools_algebra_average_step_shared_frequency">複数の値が同じ最高頻度です：%1$s</string>
+    <string name="tools_algebra_average_explanation_mode">データセットに最頻値が 1 つ、複数（多峰性）、または存在しない場合があります。</string>
+    <plurals name="tools_algebra_average_geometric_label">
+        <item quantity="other">%1$d 個の値の幾何平均</item>
+    </plurals>
+    <string name="tools_algebra_average_caption_irrational">近似値です。無理数根です</string>
+    <string name="tools_algebra_average_step_multiply_values">すべての値を掛けます：%1$s = %2$s</string>
+    <string name="tools_algebra_average_step_nth_root">積の %1$d 乗根を取ります</string>
+    <string name="tools_algebra_average_explanation_geometric">成長率や比に適しています。すべての値が厳密に正である必要があります。</string>
+    <string name="tools_algebra_data_set">データセット</string>
+    <string name="tools_algebra_weights">重み</string>
+    <string name="tools_algebra_data_summary">データの要約</string>
+    <string name="tools_algebra_minimum">最小値</string>
+    <string name="tools_algebra_maximum">最大値</string>
+    <string name="tools_algebra_sorted">並べ替え済み</string>
+    <string name="tools_algebra_modes">最頻値</string>
+    <string name="tools_algebra_none_unique">なし（すべての値が一意）</string>
+    <string name="tools_algebra_value_weight_row">値 %1$d × 重み</string>
+    <string name="tools_algebra_average_note">数値をコンマ、セミコロン、または改行で区切ってください。数値内のスペースは桁区切りとして扱われます（1 234 = 1234）。</string>
+    <plurals name="tools_algebra_average_saved">
+        <item quantity="other">%1$s（%2$d 個の値）</item>
+    </plurals>
+    <string name="tools_algebra_average_saved_mean">平均</string>
+    <string name="tools_algebra_average_saved_weighted">加重平均</string>
+    <string name="tools_algebra_average_saved_median">中央値</string>
+    <string name="tools_algebra_average_saved_mode">最頻値</string>
+    <string name="tools_algebra_average_saved_geometric">幾何平均</string>
+    <!-- 比 -->
+
+    <string name="tools_algebra_ratio_label">比</string>
+    <string name="tools_algebra_ratio_simplified">簡約した比</string>
+    <string name="tools_algebra_ratio_scaled">拡大・縮小した比</string>
+    <string name="tools_algebra_ratio_shares">配分</string>
+    <string name="tools_algebra_ratio_unknown_share">未知の配分</string>
+    <string name="tools_algebra_ratio_combined">結合した比</string>
+    <string name="tools_algebra_ratio_comparison">比較</string>
+    <string name="tools_algebra_ratio_chained">連鎖した比</string>
+    <string name="tools_algebra_ratio_error_scale_factor">有効な倍率を入力してください</string>
+    <string name="tools_algebra_ratio_error_total">有効な合計を入力してください</string>
+    <string name="tools_algebra_ratio_error_decimal_places">小数の桁数は 0 から 12 の間で指定してください</string>
+    <string name="tools_algebra_ratio_error_known_share">有効な既知の配分を入力してください</string>
+    <string name="tools_algebra_ratio_error_terms_whole">各項は整数で入力してください</string>
+    <string name="tools_algebra_ratio_caption_divisor">最大公約数 %1$s で割りました</string>
+    <plurals name="tools_algebra_ratio_caption_unallocated">
+        <item quantity="other">配分の合計は %1$s です。%2$s は小数 %3$d 桁では表せません</item>
+    </plurals>
+    <string name="tools_algebra_ratio_caption_remainder">残りの %1$s は 1 単位ずつ配りました</string>
+    <string name="tools_algebra_ratio_caption_exact_shares">配分の合計はちょうど %1$s です</string>
+    <string name="tools_algebra_ratio_caption_chained">%1$s と %2$s を共通の項で連鎖させました</string>
+    <string name="tools_algebra_ratio_terms">項</string>
+    <string name="tools_algebra_ratio_integers_after_decimals">小数を消去した後の整数</string>
+    <string name="tools_algebra_ratio_greatest_common_divisor">最大公約数</string>
+    <string name="tools_algebra_ratio_simplified_form">簡約形</string>
+    <string name="tools_algebra_ratio_one_unit">比の 1 単位</string>
+    <string name="tools_algebra_ratio_known_term">既知の項 %1$d</string>
+    <string name="tools_algebra_ratio_first_rescaled">最初の比を拡大・縮小</string>
+    <string name="tools_algebra_ratio_second_rescaled">2 番目の比を拡大・縮小</string>
+    <string name="tools_algebra_ratio_first_decimal">最初の比の小数表現</string>
+    <string name="tools_algebra_ratio_second_decimal">2 番目の比の小数表現</string>
+    <string name="tools_algebra_ratio_label_multiplied">比に %1$s を掛けました</string>
+    <string name="tools_algebra_ratio_label_split">%1$s を %2$s の比で分けます</string>
+    <string name="tools_algebra_ratio_label_term">項 %1$d（比 %2$s）</string>
+    <string name="tools_algebra_ratio_share">配分 %1$d</string>
+    <string name="tools_algebra_ratio_share_term">配分 %1$d（項 %2$s）</string>
+    <string name="tools_algebra_ratio_step_verification">検証：%1$s</string>
+    <string name="tools_algebra_ratio_relation_less">最初の比のほうが小さい</string>
+    <string name="tools_algebra_ratio_relation_equal">比は等しい</string>
+    <string name="tools_algebra_ratio_relation_greater">最初の比のほうが大きい</string>
+    <string name="tools_algebra_ratio_explanation_simplify">各項を最大公約数で割ると、同じ比を表す最小の整数が得られます。</string>
+    <string name="tools_algebra_ratio_explanation_scale">すべての項に同じ正の数を掛けても比の値は変わりません。</string>
+    <string name="tools_algebra_ratio_explanation_split">各配分は対応する項に比例します。端数は 1 単位ずつ、小数部分の大きい順に配られます。</string>
+    <string name="tools_algebra_ratio_explanation_unknown">比は各項が表す単位の数を固定するため、いずれかの配分が分かれば単位の大きさが分かります。</string>
+    <string name="tools_algebra_ratio_explanation_combine">最初の比の最後の項と 2 番目の比の最初の項は同じ量を表すため、両方の比をその共通値に合わせてから結合します。</string>
+    <string name="tools_algebra_ratio_explanation_compare">判定には厳密な交差乗法を使用します。小数値は表示用に有効数字 12 桁に丸められています。</string>
+    <string name="tools_algebra_ratio_mode_simplify">簡約</string>
+    <string name="tools_algebra_ratio_mode_scale">拡大・縮小</string>
+    <string name="tools_algebra_ratio_mode_split_total">合計を分配</string>
+    <string name="tools_algebra_ratio_mode_unknown_part">未知の配分</string>
+    <string name="tools_algebra_ratio_mode_combine">結合</string>
+    <string name="tools_algebra_ratio_mode_compare">比較</string>
+    <string name="tools_algebra_ratio_scale_factor">倍率</string>
+    <string name="tools_algebra_ratio_total_to_split">分配する合計</string>
+    <string name="tools_algebra_ratio_decimal_places_money">金額の小数桁数</string>
+    <string name="tools_algebra_ratio_known_term_number">既知の項の番号（1 から始まる）</string>
+    <string name="tools_algebra_ratio_known_share">既知の配分</string>
+    <string name="tools_algebra_ratio_unknown_term_number">未知の項の番号（1 から始まる）</string>
+    <string name="tools_algebra_ratio_first_ratio">最初の比</string>
+    <string name="tools_algebra_ratio_second_ratio">2 番目の比</string>
+    <string name="tools_algebra_ratio_note_combine">結合には共通する結びの量が必要です。最初の比の最後の項が 2 番目の比の最初の項と同じものを表します。</string>
+    <string name="tools_algebra_ratio_note_compare">比は分数（a ÷ b）として比較します。交差積が厳密なので誤差許容値は不要です。</string>
+    <string name="tools_algebra_ratio_saved_simplify">簡約</string>
+    <string name="tools_algebra_ratio_saved_scale">拡大・縮小</string>
+    <string name="tools_algebra_ratio_saved_split">合計を分配</string>
+    <string name="tools_algebra_ratio_saved_unknown">未知の配分</string>
+    <string name="tools_algebra_ratio_saved_combine">結合</string>
+    <string name="tools_algebra_ratio_saved_compare">比較</string>
+    <!-- パーセント -->
+
+    <string name="tools_algebra_percentage_whole">全体</string>
+    <string name="tools_algebra_percentage">パーセント</string>
+    <string name="tools_algebra_percentage_change">変化</string>
+    <string name="tools_algebra_percentage_original_value">元の値</string>
+    <string name="tools_algebra_percentage_final_value">変化後の値</string>
+    <string name="tools_algebra_percentage_difference">差</string>
+    <string name="tools_algebra_percentage_relative_difference">相対差</string>
+    <string name="tools_algebra_percentage_error_valid_part">有効な部分を入力してください</string>
+    <string name="tools_algebra_percentage_error_valid_whole">有効な全体を入力してください</string>
+    <string name="tools_algebra_percentage_error_zero_part" formatted="false">部分が値の 0% になることはないため、全体は定義されません</string>
+    <string name="tools_algebra_percentage_error_starting">有効な開始値を入力してください</string>
+    <string name="tools_algebra_percentage_error_final">有効な変化後の値を入力してください</string>
+    <string name="tools_algebra_percentage_error_first_percentage">有効な 1 番目のパーセントを入力してください</string>
+    <string name="tools_algebra_percentage_error_second_percentage">有効な 2 番目のパーセントを入力してください</string>
+    <string name="tools_algebra_percentage_error_first_value">有効な 1 番目の値を入力してください</string>
+    <string name="tools_algebra_percentage_error_second_value">有効な 2 番目の値を入力してください</string>
+    <string name="tools_algebra_percentage_unit_points">パーセントポイント</string>
+    <string name="tools_algebra_percentage_increase">増加</string>
+    <string name="tools_algebra_percentage_decrease">減少</string>
+    <string name="tools_algebra_percentage_no_change">変化なし</string>
+    <!-- 「パーセント」の数式カード行と凡例記号。数式の記号は保持します。 -->
+    <string name="tools_algebra_percentage_formula_percent_of">金額 = 値 × パーセント ÷ 100</string>
+    <string name="tools_algebra_percentage_formula_percent_of_incomplete">金額 = 値 × p ÷ 100</string>
+    <string name="tools_algebra_percentage_symbol_value">値</string>
+    <string name="tools_algebra_percentage_label_percent_of">%1$s%%（%2$s に対する割合）</string>
+    <string name="tools_algebra_percentage_label_is_percent_of">%1$s は全体の %2$s%% です</string>
+    <string name="tools_algebra_percentage_label_as_percentage">%1$s の %2$s に対するパーセント</string>
+    <string name="tools_algebra_percentage_label_change">%1$s から %2$s への変化</string>
+    <string name="tools_algebra_percentage_label_original">%1$s%% の%2$s 前の元の値</string>
+    <plurals name="tools_algebra_percentage_label_final">
+        <item quantity="other">%1$d 回の変化後の値</item>
+    </plurals>
+    <string name="tools_algebra_percentage_label_compared">%1$s%% と %2$s%% の比較</string>
+    <string name="tools_algebra_percentage_label_relative">%1$s と %2$s の相対差</string>
+    <string name="tools_algebra_percentage_caption_change">%1$s%% の%2$s</string>
+    <string name="tools_algebra_percentage_caption_effective">実質的な変化：%1$s%%</string>
+    <string name="tools_algebra_percentage_row_fraction">パーセントを分数にする</string>
+    <string name="tools_algebra_percentage_row_base">基準値</string>
+    <string name="tools_algebra_percentage_row_fraction_of_whole">全体に対する割合</string>
+    <string name="tools_algebra_percentage_row_absolute_change">絶対変化</string>
+    <string name="tools_algebra_percentage_row_ratio_end_start">比（変化後 ÷ 開始時）</string>
+    <string name="tools_algebra_percentage_row_double_change">2 乗する：×2 回の変化なら</string>
+    <string name="tools_algebra_percentage_row_multiplier">倍率</string>
+    <string name="tools_algebra_percentage_row_check">確認：元の値 × 倍率</string>
+    <string name="tools_algebra_percentage_row_total_change">合計の変化</string>
+    <string name="tools_algebra_percentage_row_simple_sum">パーセントの単純な和</string>
+    <string name="tools_algebra_percentage_row_reversed">逆の差</string>
+    <string name="tools_algebra_percentage_row_relative_change">%1$s%% からの相対変化</string>
+    <string name="tools_algebra_percentage_row_absolute_difference">絶対差</string>
+    <string name="tools_algebra_percentage_row_mean_reference">平均（基準）</string>
+    <string name="tools_algebra_percentage_row_after">%1$s%% 後</string>
+    <!-- パーセント：計算過程、解説、操作 -->
+
+    <string name="tools_algebra_percentage_step_write_fraction">パーセントを分数にします：%1$s%% = %1$s ÷ 100</string>
+    <string name="tools_algebra_percentage_step_multiply_value">値を掛けます：%1$s × %2$s ÷ 100</string>
+    <string name="tools_algebra_percentage_step_result">結果：%1$s</string>
+    <string name="tools_algebra_percentage_step_part_formula">part = whole × p ÷ 100</string>
+    <string name="tools_algebra_percentage_step_rearrange">変形：whole = part × 100 ÷ p</string>
+    <string name="tools_algebra_percentage_step_whole_calc">whole = %1$s × 100 ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_divide_part">部分を全体で割ります：%1$s ÷ %2$s</string>
+    <string name="tools_algebra_percentage_step_multiply_hundred">100 を掛けてパーセントにします：× 100</string>
+    <string name="tools_algebra_percentage_step_result_percent">結果：%1$s%%</string>
+    <string name="tools_algebra_percentage_step_subtract">変化後の値から開始値を引きます：%1$s − %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_divide_start">開始値で割ります：%1$s ÷ %2$s</string>
+    <string name="tools_algebra_percentage_step_multiply_percent">100 を掛けます：%1$s%%</string>
+    <string name="tools_algebra_percentage_step_final_formula">final = original × (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_formula">original = final ÷ (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_calc">original = %1$s ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_start">%1$s から始めます</string>
+    <string name="tools_algebra_percentage_step_apply">%1$s%% を適用：%2$s を掛けます</string>
+    <string name="tools_algebra_percentage_step_final">変化後の値：%1$s</string>
+    <string name="tools_algebra_percentage_step_compound">パーセントは複利的に働きます。単純に足すことはできません（%1$s%% と %2$s%%）</string>
+    <string name="tools_algebra_percentage_step_subtract_second">1 番目のパーセントから 2 番目のパーセントを引きます</string>
+    <string name="tools_algebra_percentage_step_points_calc">%1$s − %2$s = %3$s パーセントポイント</string>
+    <string name="tools_algebra_percentage_step_points_meaning">パーセントポイントは 2 つのパーセントを直接比較したもので、相対変化は開始時のパーセントで割ったものです</string>
+    <string name="tools_algebra_percentage_step_abs_difference">絶対差：|%1$s − %2$s| = %3$s</string>
+    <string name="tools_algebra_percentage_step_mean">平均を基準に：(%1$s + %2$s) ÷ 2 = %3$s</string>
+    <string name="tools_algebra_percentage_step_scale_hundred">割って 100 に換算：%1$s%%</string>
+    <string name="tools_algebra_percentage_explanation_percent_of" formatted="false">パーセントは 100 に対する割合です。値の p% は「値 × p ÷ 100」です。</string>
+    <string name="tools_algebra_percentage_explanation_find_whole" formatted="false">p% = part ÷ whole × 100 を逆にすると、部分とそのパーセントから全体を求められます。</string>
+    <string name="tools_algebra_percentage_explanation_what_percent">部分を基準値に対する割合として表し、100 を基準にしたものです。</string>
+    <string name="tools_algebra_percentage_explanation_change">正の結果は増加、負の結果は減少を表します。開始値を 0 にしてはいけません。</string>
+    <string name="tools_algebra_percentage_explanation_original">変化後の値をもたらした倍率で割ると、変化前の値に戻せます。</string>
+    <string name="tools_algebra_percentage_explanation_successive">変化は前の変化の結果に適用されるため、パーセント変化は加算ではなく乗算されます。</string>
+    <string name="tools_algebra_percentage_explanation_points" formatted="false">5% から 7% へ変えると +2 パーセントポイントで、これは +40% の相対変化でもあります。</string>
+    <string name="tools_algebra_percentage_explanation_relative">平均を基準にするため結果は対称で、2 つの値を入れ替えても同じ差になります。</string>
+    <string name="tools_algebra_percentage_var_amount">パーセントを取る元の量</string>
+    <string name="tools_algebra_percentage_var_p" formatted="false">パーセント。例：15% なら 15</string>
+    <string name="tools_algebra_percentage_var_expressing">表そうとしている量</string>
+    <string name="tools_algebra_percentage_var_reference">基準値（0 にしてはいけません）</string>
+    <string name="tools_algebra_percentage_var_starting">開始値</string>
+    <string name="tools_algebra_percentage_var_signed">符号付きの各パーセント（+ は増加、− は減少）</string>
+    <string name="tools_algebra_percentage_var_later">後のパーセント</string>
+    <string name="tools_algebra_percentage_var_earlier">前のパーセント</string>
+    <string name="tools_algebra_percentage_mode_percent_of">全体のパーセント</string>
+    <string name="tools_algebra_percentage_mode_find_whole" formatted="false">% から全体を求める</string>
+    <string name="tools_algebra_percentage_mode_what_percent" formatted="false">何 %</string>
+    <string name="tools_algebra_percentage_mode_original">元の値</string>
+    <string name="tools_algebra_percentage_mode_successive">連続</string>
+    <string name="tools_algebra_percentage_mode_points">ポイント</string>
+    <string name="tools_algebra_percentage_mode_relative">相対</string>
+    <string name="tools_algebra_percentage_part">部分</string>
+    <string name="tools_algebra_percentage_whole_reference">全体（基準）</string>
+    <string name="tools_algebra_percentage_starting_value">開始値</string>
+    <string name="tools_algebra_percentage_percentage_change">パーセント変化</string>
+    <string name="tools_algebra_percentage_changes">複数のパーセント変化</string>
+    <string name="tools_algebra_percentage_first_percentage">1 番目のパーセント</string>
+    <string name="tools_algebra_percentage_second_percentage">2 番目のパーセント</string>
+    <string name="tools_algebra_percentage_first_value">1 番目の値</string>
+    <string name="tools_algebra_percentage_second_value">2 番目の値</string>
+    <string name="tools_algebra_percentage_increase_toggle">変化は増加でした</string>
+    <string name="tools_algebra_percentage_decrease_hint">変化後の値が減少によるものの場合はオフにしてください</string>
+    <string name="tools_algebra_percentage_changes_note">正の数は値を増やし、負の数は値を減らします。変化はコンマまたは改行で区切ってください。</string>
+    <string name="tools_algebra_percentage_saved">%1$s · モード %2$s</string>
+    <string name="tools_algebra_percentage_saved_percent_of">全体のパーセント</string>
+    <string name="tools_algebra_percentage_saved_find_whole" formatted="false">% から全体を求める</string>
+    <string name="tools_algebra_percentage_saved_what_percent" formatted="false">何 %</string>
+    <string name="tools_algebra_percentage_saved_change">変化</string>
+    <string name="tools_algebra_percentage_saved_original">元の値</string>
+    <string name="tools_algebra_percentage_saved_successive">連続</string>
+    <string name="tools_algebra_percentage_saved_points">ポイント</string>
+    <string name="tools_algebra_percentage_saved_relative">相対</string>
+    <!-- 方程式 -->
+
+    <string name="tools_algebra_equations_linear">1 次</string>
+    <string name="tools_algebra_equations_quadratic">2 次</string>
+    <string name="tools_algebra_equations_system_mode">連立方程式 2×2</string>
+    <string name="tools_algebra_equations_linear_equation">1 次方程式</string>
+    <string name="tools_algebra_equations_quadratic_equation">2 次方程式</string>
+    <string name="tools_algebra_equations_system">2 × 2 の連立方程式</string>
+    <string name="tools_algebra_equations_error_for_coefficient">%1$s に有効な数値を入力してください</string>
+    <string name="tools_algebra_equations_every_value">%1$s のすべての値</string>
+    <string name="tools_algebra_equations_solved_variable">%1$s = %2$s</string>
+    <string name="tools_algebra_equations_two_roots">%1$s₁ = %2$s, %1$s₂ = %3$s</string>
+    <string name="tools_algebra_equations_complex_roots">実根はありません。%1$s = %2$s または %1$s = %3$s</string>
+    <string name="tools_algebra_equations_no_real_solution">実数解はありません</string>
+    <string name="tools_algebra_equations_caption_identity">0 = 0 — この方程式は恒等式です</string>
+    <string name="tools_algebra_equations_caption_contradiction">変数を含む項が打ち消し合い、成り立たない式が残りました</string>
+    <string name="tools_algebra_equations_caption_linear_route">x² の係数が 0 のため、この方程式は 1 次方程式です</string>
+    <string name="tools_algebra_equations_caption_two_roots">Δ &gt; 0：異なる 2 つの実根</string>
+    <string name="tools_algebra_equations_caption_double_root">Δ = 0：重根が 1 つ</string>
+    <string name="tools_algebra_equations_caption_complex_roots">Δ &lt; 0：実根はなく、共役な複素根が 2 つ</string>
+    <string name="tools_algebra_equations_row_standard_form">標準形</string>
+    <string name="tools_algebra_equations_row_coefficient">%1$s の係数</string>
+    <string name="tools_algebra_equations_row_constant">定数項</string>
+    <string name="tools_algebra_equations_row_discriminant">判別式 Δ = b² − 4ac</string>
+    <string name="tools_algebra_equations_row_real_root">実根 %1$d</string>
+    <string name="tools_algebra_equations_row_complex_root">複素根 %1$d</string>
+    <string name="tools_algebra_equations_row_solution">解 %1$d</string>
+    <string name="tools_algebra_equations_note_methods">この連立方程式に使える方法：%1$s</string>
+    <string name="tools_algebra_equations_explanation_linear_error">すべての項を左辺に移し、変数の係数で割ってください。</string>
+    <string name="tools_algebra_equations_explanation_identity">係数と定数項の両方が 0 になると、すべての値に対して成り立ちます。</string>
+    <string name="tools_algebra_equations_explanation_contradiction">矛盾する方程式には解がありません。両辺は交わらない平行な直線です。</string>
+    <string name="tools_algebra_equations_explanation_linear_solution">変数の係数が 0 でないとき、解は一意です。</string>
+    <string name="tools_algebra_equations_explanation_quadratic_error">判別式 b² − 4ac が実根の個数を決めます。</string>
+    <string name="tools_algebra_equations_explanation_quadratic">Δ &gt; 0 では実根が 2 つ、Δ = 0 では重根、Δ &lt; 0 では共役な複素根 a ± bi が 2 つです。</string>
+    <string name="tools_algebra_equations_explanation_system">各方程式は a·x + b·y = c の形で書かれます。</string>
+    <string name="tools_algebra_equations_system_hint">第 1 式：a₁x + b₁y = c₁   ·   第 2 式：a₂x + b₂y = c₂</string>
+    <string name="tools_algebra_equations_syntax_numbers">数値：小数点には . または , を使います（2.5 または 2,5）</string>
+    <string name="tools_algebra_equations_syntax_variable">変数：1 文字または単語。既定は x です。t、n、price なども入力できます。</string>
+    <string name="tools_algebra_equations_syntax_operators">演算子：+  −  × または *  ÷ または /  ^（指数は 0、1、2）</string>
+    <string name="tools_algebra_equations_syntax_implicit">暗黙の掛け算：2x、3(x+1)、x(x−1) はいずれも使えます</string>
+    <string name="tools_algebra_equations_syntax_fractions">分数：1/2 x + 3 = 4 では係数に厳密な 1/2 が使われます</string>
+    <string name="tools_algebra_equations_syntax_equals">方程式には = が 1 つ必要です。両辺に変数を含められます</string>
+    <string name="tools_algebra_equations_syntax_systems">連立方程式：a·x + b·y = c の 6 つの係数 a₁, b₁, c₁, a₂, b₂, c₂ を入力します</string>
+    <string name="tools_algebra_equations_syntax_functions">累乗の別名：sqr(x) と square(x) は x²、cube(x) は x³、pow(x, n) は x^n（n = 0、1 または 2）、p は π を表します。cbrt と root(x, n) は定数の根が正確に求まる場合にのみ機能します。</string>
+    <string name="tools_algebra_equations_saved_linear">1 次：%1$s</string>
+    <string name="tools_algebra_equations_saved_quadratic">2 次：%1$s</string>
+    <string name="tools_algebra_equations_saved_system">連立：%1$s x + %2$s y = %3$s ; %4$s x + %5$s y = %6$s</string>
+
+    <!-- 監査修正：英語版とのキー差を解消する追加キー -->
+    <string name="tools_algebra_system_method_automatic">自動</string>
+    <string name="tools_algebra_system_method_cramer">クラメルの公式</string>
+    <string name="tools_algebra_system_method_substitution">代入法</string>
+    <string name="tools_algebra_system_method_elimination">消去法</string>
+    <string name="tools_algebra_system_method_comparison">比較法</string>
+    <string name="tools_algebra_system_method_desc_automatic">方程式に合った方法を自動で選びます。</string>
+    <string name="tools_algebra_system_method_desc_cramer">係数の行列式から各変数を直接求めます。</string>
+    <string name="tools_algebra_system_method_desc_substitution">一方の方程式を変数について解き、もう一方に代入します。</string>
+    <string name="tools_algebra_system_method_desc_elimination">変数が打ち消し合うように方程式を組み合わせます。</string>
+    <string name="tools_algebra_system_method_desc_comparison">両方の方程式を同じ変数について解き、両者を等しいとおきます。</string>
+    <string name="tools_algebra_system_status_infinitely_many">解が無数にあります。</string>
+    <string name="tools_algebra_system_status_no_solution_conflict">解がありません（方程式が互いに矛盾しています）。</string>
+    <string name="tools_algebra_system_status_no_solution_inconsistent">解がありません（矛盾した連立方程式です）。</string>
+    <string name="tools_algebra_system_status_no_real">実数解がありません。</string>
+    <string name="tools_algebra_system_status_not_reached">この連立方程式はソルバーが処理する対象外です。</string>
+    <string name="tools_algebra_system_status_undetermined">解が無数にあります（%1$s は確定しません）。</string>
+    <string name="tools_algebra_system_status_unique">一意の解：%1$s = %2$s、%3$s = %4$s</string>
+    <string name="tools_algebra_system_status_one">解が 1 つ：%1$s = %2$s、%3$s = %4$s</string>
+    <string name="tools_algebra_system_status_multiple">%1$d 個の実数解</string>
+    <string name="tools_algebra_random_seed_placeholder">例：42</string>
+</resources>

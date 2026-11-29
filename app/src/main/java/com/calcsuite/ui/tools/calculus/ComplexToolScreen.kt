@@ -17,8 +17,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.engine.advanced.ComplexAnalysis
 import com.calcsuite.engine.advanced.ComplexNum
 import com.calcsuite.engine.advanced.Explanation
@@ -36,6 +40,9 @@ import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
+import com.calcsuite.ui.i18n.localizedCalculusString
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.tools.ToolArgs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -52,7 +59,7 @@ import com.calcsuite.ui.tools.prefill
 @Composable
 fun ComplexToolScreen(args: ToolArgs) {
     ToolScaffold(
-        title = "Complex Analysis",
+        title = args.tool.title,
         subtitle = args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
@@ -74,26 +81,24 @@ fun ComplexToolContent(args: ToolArgs) {
             "arg z = atan2(b, a)\n" +
             "z = |z|·e^(i·arg z)\n" +
             "e^(iθ) = cos θ + i·sin θ",
-        explanation = "A complex number is a point in the plane. The modulus is its " +
-            "distance from the origin and the argument is the angle it makes with the " +
-            "real axis, and together they give the polar form.",
+        explanation = stringResource(R.string.tools_calculus_complex_formula_explanation),
         variables = listOf(
-            "a, b" to "the real and imaginary parts",
-            "|z|" to "the modulus, the distance from the origin",
-            "arg z" to "the argument, the angle, taken in (−π, π]",
+            "a, b" to stringResource(R.string.tools_calculus_complex_symbol_parts),
+            "|z|" to stringResource(R.string.tools_calculus_complex_symbol_modulus),
+            "arg z" to stringResource(R.string.tools_calculus_complex_symbol_argument),
         ),
     )
 
     SegmentedChoice(
         options = listOf(
-            "Calculator" to "Calculator",
-            "Function" to "Function",
-            "Contour" to "Contour",
-            "Residue" to "Residue",
+            "Calculator" to stringResource(R.string.tools_calculus_complex_mode_calculator),
+            "Function" to stringResource(R.string.tools_calculus_complex_mode_function),
+            "Contour" to stringResource(R.string.tools_calculus_complex_mode_contour),
+            "Residue" to stringResource(R.string.tools_calculus_complex_mode_residue),
         ),
         selected = mode,
         onSelect = { modeName = it },
-        label = "What to do",
+        label = stringResource(R.string.tools_calculus_complex_what_to_do_label),
     )
 
     when (mode) {
@@ -119,16 +124,16 @@ private fun CalculatorSection(args: ToolArgs) {
     val a = ComplexNum(realA.trim().toDoubleOrNull() ?: 0.0, imagA.trim().toDoubleOrNull() ?: 0.0)
     val b = ComplexNum(realB.trim().toDoubleOrNull() ?: 0.0, imagB.trim().toDoubleOrNull() ?: 0.0)
 
-    SectionCard(title = "Two complex numbers") {
+    SectionCard(title = stringResource(R.string.tools_calculus_complex_two_numbers_title)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             NumberField(
-                label = "a (real)",
+                label = stringResource(R.string.tools_calculus_complex_real_a_label),
                 value = realA,
                 onValueChange = { realA = it },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
-                label = "a (imaginary)",
+                label = stringResource(R.string.tools_calculus_complex_imag_a_label),
                 value = imagA,
                 onValueChange = { imagA = it },
                 modifier = Modifier.weight(1f),
@@ -136,13 +141,13 @@ private fun CalculatorSection(args: ToolArgs) {
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             NumberField(
-                label = "b (real)",
+                label = stringResource(R.string.tools_calculus_complex_real_b_label),
                 value = realB,
                 onValueChange = { realB = it },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
-                label = "b (imaginary)",
+                label = stringResource(R.string.tools_calculus_complex_imag_b_label),
                 value = imagB,
                 onValueChange = { imagB = it },
                 modifier = Modifier.weight(1f),
@@ -158,11 +163,11 @@ private fun CalculatorSection(args: ToolArgs) {
             ),
             selected = operation,
             onSelect = { operation = it },
-            label = "Operation",
+            label = stringResource(R.string.tools_calculus_complex_operation_label),
         )
         if (operation == "Power") {
             NumberField(
-                label = "Exponent",
+                label = stringResource(R.string.tools_calculus_complex_exponent_label),
                 value = power,
                 onValueChange = { power = it },
                 integerOnly = true,
@@ -170,19 +175,28 @@ private fun CalculatorSection(args: ToolArgs) {
         }
     }
 
+    val parsedExponent = power.trim().toIntOrNull()
+    val validPowerExponent = parsedExponent?.let { ComplexNum.isValidPowerExponent(it) } == true
     val result = when (operation) {
         "Add" -> a + b
         "Subtract" -> a - b
         "Multiply" -> a * b
-        "Divide" -> if (b.modulus < 1e-12) null else a / b
-        else -> {
-            val n = power.trim().toIntOrNull() ?: 0
-            a.pow(n)
-        }
+        "Divide" -> if (b.isZero) null else a / b
+        else -> if (validPowerExponent) a.pow(parsedExponent!!) else null
     }
 
+    val resultText = result?.takeIf { it.isFinite }?.cartesian() ?: "not defined"
+
     if (result == null) {
-        ErrorNotice("b is zero, so the division is not defined.")
+        ErrorNotice(
+            if (operation == "Power") {
+                "Enter a whole-number exponent between -${ComplexNum.MAX_POWER_EXPONENT} and ${ComplexNum.MAX_POWER_EXPONENT}."
+            } else {
+                stringResource(R.string.tools_calculus_complex_division_undefined)
+            },
+        )
+    } else if (!result.isFinite) {
+        ErrorNotice("The result is not finite.")
     } else {
         ResultCard(
             label = operation,
@@ -191,30 +205,63 @@ private fun CalculatorSection(args: ToolArgs) {
             onCopy = { copied -> args.onRecord("z = ${result.cartesian()}", copied) },
             copyValue = result.cartesian(),
         )
-        ResultRow(label = "Real part", value = formatReal(result.re))
-        ResultRow(label = "Imaginary part", value = formatReal(result.im))
-        ResultRow(label = "Modulus", value = formatReal(result.modulus))
         ResultRow(
-            label = "Argument",
+            label = stringResource(R.string.tools_calculus_complex_real_part_label),
+            value = formatReal(result.re),
+        )
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_complex_imaginary_part_label),
+            value = formatReal(result.im),
+        )
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_complex_modulus_label),
+            value = formatReal(result.modulus),
+        )
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_complex_argument_label),
             value = "${formatReal(result.argument * 180 / Math.PI)}°",
         )
-        ResultRow(label = "Polar form", value = result.polarRectangular())
-        ResultRow(label = "Conjugate", value = result.conjugate.cartesian())
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_complex_polar_form_label),
+            value = result.polarRectangular(),
+        )
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_complex_conjugate_label),
+            value = result.conjugate.cartesian(),
+        )
     }
 
-    SectionCard(title = "The powers and the roots") {
-        val n = power.trim().toIntOrNull() ?: 2
-        ResultRow(label = "a²", value = a.pow(2).cartesian())
-        ResultRow(label = "a³", value = a.pow(3).cartesian())
-        ResultRow(label = "aⁿ (n = $n)", value = a.pow(n).cartesian())
-        ResultRow(label = "The principal square root", value = a.sqrt().cartesian())
-        val roots = a.roots(if (n >= 1) n else 2)
+    SectionCard(title = stringResource(R.string.tools_calculus_complex_powers_roots_title)) {
+        val rootCount = parsedExponent?.takeIf { ComplexNum.isValidRootCount(it) }
+        ResultRow(label = "a²", value = finiteComplexText(a.pow(2)))
+        ResultRow(label = "a³", value = finiteComplexText(a.pow(3)))
+        if (validPowerExponent) {
+            ResultRow(label = "aⁿ (n = $parsedExponent)", value = finiteComplexText(a.pow(parsedExponent!!)))
+        } else {
+            ErrorNotice(
+                "Enter a whole-number exponent between -${ComplexNum.MAX_POWER_EXPONENT} and ${ComplexNum.MAX_POWER_EXPONENT}.",
+            )
+        }
         ResultRow(
-            label = "All $n-th roots",
-            value = roots.joinToString("   ") { it.cartesian() },
+            label = stringResource(R.string.tools_calculus_complex_principal_square_root_label),
+            value = finiteComplexText(a.sqrt()),
         )
-        ResultRow(label = "e^(ia)", value = a.exp().cartesian())
-        ResultRow(label = "The principal logarithm of a", value = a.ln().cartesian())
+        if (rootCount != null) {
+            val roots = a.roots(rootCount)
+            ResultRow(
+                label = pluralStringResource(
+                    R.plurals.tools_calculus_complex_all_nth_roots, rootCount, rootCount,
+                ),
+                value = roots.joinToString("   ") { finiteComplexText(it) },
+            )
+        } else {
+            ErrorNotice("Enter a whole-number root count between 1 and ${ComplexNum.MAX_ROOTS}.")
+        }
+        ResultRow(label = "e^(ia)", value = finiteComplexText(a.exp()))
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_complex_principal_log_label),
+            value = finiteComplexText(a.ln()),
+        )
     }
 
     ExplanationCards(
@@ -236,7 +283,7 @@ private fun CalculatorSection(args: ToolArgs) {
                 "conjugate.",
             steps = listOf(
                 "a = ${a.cartesian()} and b = ${b.cartesian()}.",
-                "The result is ${result?.cartesian() ?: "not defined"}.",
+                "The result is $resultText.",
             ),
             interpretation = "The modulus is the distance from the origin and the " +
                 "argument is the angle, so a complex number is a point and a length " +
@@ -245,6 +292,9 @@ private fun CalculatorSection(args: ToolArgs) {
             limitations = "The logarithm, the roots and the powers are all taken on the " +
                 "principal branch, so a value with an imaginary part between −π and π. " +
                 "The other values differ by multiples of 2πi.",
+            l10n = CalculusExplanationL10n.complexArithmetic(
+                a.cartesian(), b.cartesian(), resultText,
+            ),
         ),
     )
 }
@@ -275,7 +325,7 @@ private fun FunctionSection(args: ToolArgs) {
     val parseError = remember(functionText) {
         when (val result = CalculusParser.parse(functionText)) {
             is CalcResult.Ok -> null
-            is CalcResult.Err -> result.error.message
+            is CalcResult.Err -> result.error
         }
     }
 
@@ -297,6 +347,7 @@ private fun FunctionSection(args: ToolArgs) {
                     com.calcsuite.core.CalcError(
                         com.calcsuite.core.ErrorKind.Domain,
                         "The function has no value at that point.",
+                        EngineErrorMessage(EngineErrorKeysCalculus.COMPLEX_NO_VALUE_AT_POINT),
                     ),
                 )
             } else {
@@ -305,35 +356,35 @@ private fun FunctionSection(args: ToolArgs) {
         }
     }
 
-    SectionCard(title = "The function") {
+    SectionCard(title = stringResource(R.string.tools_calculus_the_function_title)) {
         PlainField(
             label = "f(z) =",
             value = functionText,
             onValueChange = { functionText = it },
             monospace = true,
-            placeholder = "z^2",
+            placeholder = stringResource(R.string.tools_calculus_complex_placeholder_z2),
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             NumberField(
-                label = "Real part of z",
+                label = stringResource(R.string.tools_calculus_complex_real_part_of_z_label),
                 value = pointReal,
                 onValueChange = { pointReal = it },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
-                label = "Imaginary part of z",
+                label = stringResource(R.string.tools_calculus_complex_imaginary_part_of_z_label),
                 value = pointImag,
                 onValueChange = { pointImag = it },
                 modifier = Modifier.weight(1f),
             )
         }
-        parseError?.let { ErrorNotice(it) }
-        InfoNote("Use z as the complex variable, for example z^2, 1/z or exp(z).")
+        parseError?.let { ErrorNotice(localizedEngineError(it)) }
+        InfoNote(stringResource(R.string.tools_calculus_complex_function_note))
     }
 
     when (val current = outcome) {
-        null -> if (parseError == null) InfoNote("Working…")
-        is CalcResult.Err -> ErrorNotice(current.error.message)
+        null -> if (parseError == null) InfoNote(stringResource(R.string.tools_calculus_working))
+        is CalcResult.Err -> ErrorNotice(localizedEngineError(current.error))
         is CalcResult.Ok -> {
             val (value, check) = current.value
             ResultCard(
@@ -341,14 +392,17 @@ private fun FunctionSection(args: ToolArgs) {
                 value = value.cartesian(),
                 caption = value.polar(),
             )
-            ResultRow(label = "Modulus", value = formatReal(value.modulus))
             ResultRow(
-                label = "Argument",
+                label = stringResource(R.string.tools_calculus_complex_modulus_label),
+                value = formatReal(value.modulus),
+            )
+            ResultRow(
+                label = stringResource(R.string.tools_calculus_complex_argument_label),
                 value = "${formatReal(value.argument * 180 / Math.PI)}°",
             )
             if (check != null) {
                 ResultRow(
-                    label = "Cauchy–Riemann residual",
+                    label = stringResource(R.string.tools_calculus_complex_cauchy_residual_label),
                     value = formatReal(check.residual),
                 )
                 ResultRow(
@@ -392,13 +446,17 @@ private fun FunctionSection(args: ToolArgs) {
                         "single point where the equations happen to hold says nothing " +
                         "about the function elsewhere, and the finite differences can " +
                         "be fooled by a function that is not differentiable.",
+                    l10n = CalculusExplanationL10n.complexHolomorphic(
+                        check?.step?.let { formatReal(it) } ?: "1e-5",
+                        check?.let { formatReal(it.residual) } ?: "not available",
+                    ),
                 ),
             )
         }
     }
 
     // The picture: the image of a circle under the function.
-    SectionCard(title = "The complex plane") {
+    SectionCard(title = stringResource(R.string.tools_calculus_complex_plane_title)) {
         // The circle that is mapped is fixed: it is the circle of radius two
         // about the origin, so that moving the picture only shows a different
         // part of the same image and never changes the function.
@@ -428,12 +486,12 @@ private fun FunctionSection(args: ToolArgs) {
                 .aspectRatio(1f),
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = { view = PlotViewport(span = 8.0) }) { Text("Reset view") }
+            TextButton(onClick = { view = PlotViewport(span = 8.0) }) {
+                Text(stringResource(R.string.tools_calculus_reset_view))
+            }
         }
         Text(
-            "The mint curve is the image of the unit circle under the function. " +
-                "Moving the picture shows another part of the same image; the function " +
-                "itself does not change.",
+            stringResource(R.string.tools_calculus_complex_plane_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -491,6 +549,7 @@ private fun ContourSection(args: ToolArgs) {
                     com.calcsuite.core.CalcError(
                         com.calcsuite.core.ErrorKind.Domain,
                         "The integral could not be evaluated along the whole curve.",
+                        EngineErrorMessage(EngineErrorKeysCalculus.COMPLEX_CONTOUR_INTEGRAL_FAILED),
                     ),
                 )
             } else {
@@ -499,56 +558,55 @@ private fun ContourSection(args: ToolArgs) {
         }
     }
 
-    SectionCard(title = "The function and the contour") {
+    SectionCard(title = stringResource(R.string.tools_calculus_complex_function_contour_title)) {
         PlainField(
             label = "f(z) =",
             value = functionText,
             onValueChange = { functionText = it },
             monospace = true,
-            placeholder = "1/z",
+            placeholder = stringResource(R.string.tools_calculus_complex_placeholder_one_over_z),
         )
         PlainField(
             label = "x(t)",
             value = xText,
             onValueChange = { xText = it },
             monospace = true,
-            placeholder = "cos(t)",
+            placeholder = stringResource(R.string.tools_calculus_complex_placeholder_cos_t),
         )
         PlainField(
             label = "y(t)",
             value = yText,
             onValueChange = { yText = it },
             monospace = true,
-            placeholder = "sin(t)",
+            placeholder = stringResource(R.string.tools_calculus_complex_placeholder_sin_t),
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             NumberField(
-                label = "From t",
+                label = stringResource(R.string.tools_calculus_from_t_label),
                 value = from,
                 onValueChange = { from = it },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
-                label = "To t",
+                label = stringResource(R.string.tools_calculus_to_t_label),
                 value = to,
                 onValueChange = { to = it },
                 modifier = Modifier.weight(1f),
             )
         }
         InfoNote(
-            "The contour is given parametrically. The unit circle counter-clockwise " +
-                "is x(t) = cos t, y(t) = sin t, for t from 0 to 2π.",
+            stringResource(R.string.tools_calculus_complex_contour_note),
         )
     }
 
     when (val current = outcome) {
-        null -> InfoNote("Working…")
-        is CalcResult.Err -> ErrorNotice(current.error.message)
+        null -> InfoNote(stringResource(R.string.tools_calculus_working))
+        is CalcResult.Err -> ErrorNotice(localizedEngineError(current.error))
         is CalcResult.Ok -> {
             ResultCard(
                 label = "∮ f(z) dz",
                 value = current.value.cartesian(),
-                caption = "around the contour, counter-clockwise",
+                caption = stringResource(R.string.tools_calculus_complex_contour_caption),
                 approx = true,
             )
             ExplanationCards(
@@ -579,12 +637,15 @@ private fun ContourSection(args: ToolArgs) {
                     verification = null,
                     limitations = "The result is a numerical approximation of the " +
                         "contour integral, not a closed form.",
+                    l10n = CalculusExplanationL10n.complexContour(
+                        xText, yText, current.value.cartesian(),
+                    ),
                 ),
             )
         }
     }
 
-    SectionCard(title = "The contour") {
+    SectionCard(title = stringResource(R.string.tools_calculus_complex_contour_title)) {
         val points = remember(curveX, curveY, from, to) {
             if (curveX == null || curveY == null) {
                 emptyList()
@@ -612,7 +673,9 @@ private fun ContourSection(args: ToolArgs) {
                 .aspectRatio(1f),
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = { view = PlotViewport(span = 8.0) }) { Text("Reset view") }
+            TextButton(onClick = { view = PlotViewport(span = 8.0) }) {
+                Text(stringResource(R.string.tools_calculus_reset_view))
+            }
         }
     }
 }
@@ -648,23 +711,23 @@ private fun ResidueSection(args: ToolArgs) {
         }
     }
 
-    SectionCard(title = "The function and the point") {
+    SectionCard(title = stringResource(R.string.tools_calculus_complex_function_point_title)) {
         PlainField(
             label = "f(z) =",
             value = functionText,
             onValueChange = { functionText = it },
             monospace = true,
-            placeholder = "1/z",
+            placeholder = stringResource(R.string.tools_calculus_complex_placeholder_one_over_z),
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             NumberField(
-                label = "Real part of z₀",
+                label = stringResource(R.string.tools_calculus_complex_real_part_z0_label),
                 value = pointReal,
                 onValueChange = { pointReal = it },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
-                label = "Imaginary part of z₀",
+                label = stringResource(R.string.tools_calculus_complex_imaginary_part_z0_label),
                 value = pointImag,
                 onValueChange = { pointImag = it },
                 modifier = Modifier.weight(1f),
@@ -673,16 +736,24 @@ private fun ResidueSection(args: ToolArgs) {
     }
 
     when (val current = outcome) {
-        null -> InfoNote("Working…")
-        is CalcResult.Err -> ErrorNotice(current.error.message)
+        null -> InfoNote(stringResource(R.string.tools_calculus_working))
+        is CalcResult.Err -> ErrorNotice(localizedEngineError(current.error))
         is CalcResult.Ok -> {
             val result = current.value
             ResultCard(
-                label = "The point",
-                value = result.classification.label,
-                caption = result.residue?.let { "residue = ${it.cartesian()}" },
+                label = stringResource(R.string.tools_calculus_complex_point_label),
+                value = localizedCalculusString(
+                    ComplexSingularityL10n.label(result.classification),
+                    result.classification.label,
+                ),
+                caption = result.residue?.let {
+                stringResource(R.string.tools_calculus_complex_residue_caption, it.cartesian())
+            },
             )
-            ResultRow(label = "Order of the pole", value = result.order.toString())
+            ResultRow(
+                label = stringResource(R.string.tools_calculus_complex_order_of_pole_label),
+                value = result.order.toString(),
+            )
             ExplanationCards(
                 Explanation(
                     definition = "A residue is the coefficient of (z − z₀)⁻¹ in the " +
@@ -708,8 +779,13 @@ private fun ResidueSection(args: ToolArgs) {
                     limitations = "The residue is a numerical estimate from a limit, and " +
                         "the limit is taken only along a few directions. It is not a " +
                         "symbolic calculation of the coefficient.",
+                    l10n = CalculusExplanationL10n.complexResidue(),
                 ),
             )
         }
     }
 }
+
+/** Non-finite complex results are errors, not ordinary calculator values. */
+private fun finiteComplexText(value: ComplexNum): String =
+    if (value.isFinite) value.cartesian() else "undefined"

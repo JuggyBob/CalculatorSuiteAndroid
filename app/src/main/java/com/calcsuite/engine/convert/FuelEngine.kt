@@ -2,8 +2,9 @@ package com.calcsuite.engine.convert
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigDecimal
 
 /**
@@ -72,25 +73,51 @@ object FuelEngine {
 
     /** Converts a consumption value between any two fuel units via L/100 km. */
     fun convert(value: BigDecimal, fromId: String, toId: String): CalcResult<BigDecimal> {
-        if (fromId !in FuelFamily.unitIds) return err(ErrorKind.InvalidInput, "Unknown source unit")
-        if (toId !in FuelFamily.unitIds) return err(ErrorKind.InvalidInput, "Unknown target unit")
+        if (fromId !in FuelFamily.unitIds) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown source unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_SOURCE,
+            )
+        }
+        if (toId !in FuelFamily.unitIds) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown target unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
+            )
+        }
         when {
             value.signum() == 0 && fromId == "l_100km" ->
-                return err(
+                return errLocalized(
                     ErrorKind.Domain,
                     "Zero consumption cannot be converted; 0 L/100 km would mean no fuel is ever needed",
+                    EngineErrorKeysConvert.CONVERT_FUEL_ZERO_L_PER_100KM,
                 )
             value.signum() == 0 ->
-                return err(
+                return errLocalized(
                     ErrorKind.Domain,
                     "Zero consumption cannot be converted; it implies infinite distance per unit fuel",
+                    EngineErrorKeysConvert.CONVERT_FUEL_ZERO_INFINITE_DISTANCE,
                 )
-            value.signum() < 0 -> return err(ErrorKind.Domain, "Consumption must be greater than zero")
+            value.signum() < 0 -> return errLocalized(
+                ErrorKind.Domain,
+                "Consumption must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_FUEL_CONSUMPTION_NOT_POSITIVE,
+            )
         }
         val canonical = toCanonical(value, fromId)
-            ?: return err(ErrorKind.InvalidInput, "Unknown source unit")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown source unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_SOURCE,
+            )
         val result = fromCanonical(canonical, toId)
-            ?: return err(ErrorKind.InvalidInput, "Unknown target unit")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown target unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
+            )
         return ok(result)
     }
 
@@ -137,21 +164,43 @@ object FuelEngine {
         pricePerLitre: BigDecimal,
     ): CalcResult<TripFuel> {
         if (consumptionUnit !in FuelFamily.unitIds) {
-            return err(ErrorKind.InvalidInput, "Unknown consumption unit")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown consumption unit",
+                EngineErrorKeysConvert.CONVERT_FUEL_UNKNOWN_CONSUMPTION_UNIT,
+            )
         }
-        if (distanceKm.signum() <= 0) return err(ErrorKind.Domain, "Distance must be greater than zero")
-        if (pricePerLitre.signum() < 0) return err(ErrorKind.Domain, "Price must not be negative")
+        if (distanceKm.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Distance must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_FUEL_DISTANCE_NOT_POSITIVE,
+            )
+        }
+        if (pricePerLitre.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Price must not be negative",
+                EngineErrorKeysConvert.CONVERT_FUEL_PRICE_NEGATIVE,
+            )
+        }
         val canonical = when {
-            consumptionValue.signum() == 0 -> return err(
+            consumptionValue.signum() == 0 -> return errLocalized(
                 ErrorKind.Domain,
                 "Zero consumption cannot be converted; it implies infinite distance per unit fuel",
+                EngineErrorKeysConvert.CONVERT_FUEL_ZERO_INFINITE_DISTANCE,
             )
-            consumptionValue.signum() < 0 -> return err(
+            consumptionValue.signum() < 0 -> return errLocalized(
                 ErrorKind.Domain,
                 "Consumption must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_FUEL_CONSUMPTION_NOT_POSITIVE,
             )
             else -> toCanonical(consumptionValue, consumptionUnit)
-                ?: return err(ErrorKind.InvalidInput, "Unknown consumption unit")
+                ?: return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "Unknown consumption unit",
+                    EngineErrorKeysConvert.CONVERT_FUEL_UNKNOWN_CONSUMPTION_UNIT,
+                )
         }
         val litres = distanceKm.multiply(canonical, UnitFamily.CTX).divide(bd("100"), UnitFamily.CTX)
         val cost = litres.multiply(pricePerLitre, UnitFamily.CTX)
@@ -170,11 +219,27 @@ object FuelEngine {
         litresPer100km: BigDecimal,
         pricePerLitre: BigDecimal,
     ): CalcResult<TripFuel> {
-        if (distanceKm.signum() <= 0) return err(ErrorKind.Domain, "Distance must be greater than zero")
-        if (litresPer100km.signum() <= 0) {
-            return err(ErrorKind.Domain, "Consumption must be greater than zero")
+        if (distanceKm.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Distance must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_FUEL_DISTANCE_NOT_POSITIVE,
+            )
         }
-        if (pricePerLitre.signum() < 0) return err(ErrorKind.Domain, "Price must not be negative")
+        if (litresPer100km.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Consumption must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_FUEL_CONSUMPTION_NOT_POSITIVE,
+            )
+        }
+        if (pricePerLitre.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Price must not be negative",
+                EngineErrorKeysConvert.CONVERT_FUEL_PRICE_NEGATIVE,
+            )
+        }
         val litres = distanceKm.multiply(litresPer100km, UnitFamily.CTX).divide(bd("100"), UnitFamily.CTX)
         return ok(
             TripFuel(

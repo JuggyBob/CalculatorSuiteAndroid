@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к финансовым инструментам. Ключи совпадают с исходным
+    файлом values/strings_explain_finance.xml. Обозначения, символы, числовые
+    литералы и аргументы (%1$s, %2$s, ...) не переводятся.
+-->
+<resources>
+    <!-- Кредит -->
+    <string name="explain_finance_loan_explanation">Остатки, проценты и платежи учитываются в целых центах (%1$s). Равный платёж округляется до ближайшего цента, а последний взнос погашает небольшой остаток, поэтому Σ выплат по основному долгу в точности равна исходной сумме кредита.</string>
+    <string name="explain_finance_loan_var_p">сумма кредита (основной долг)</string>
+    <string name="explain_finance_loan_var_i">процентная ставка за один платёжный период</string>
+    <string name="explain_finance_loan_var_n">число платежей</string>
+
+    <!-- Проценты -->
+    <string name="explain_finance_interest_explanation_simple">Проценты начисляются только на исходную основную сумму, поэтому рост идёт по прямой.</string>
+    <string name="explain_finance_interest_explanation_compound">Проценты приносят проценты. %1$s — число периодов капитализации в году; %2$s — ставка за период между взносами, а %3$s — число взносов.</string>
+    <string name="explain_finance_interest_var_p">основная сумма</string>
+    <string name="explain_finance_interest_var_r">годовая ставка в процентах</string>
+    <string name="explain_finance_interest_var_t">срок в годах</string>
+    <string name="explain_finance_interest_var_n">число периодов капитализации в году</string>
+
+    <!-- Налог -->
+    <string name="explain_finance_tax_explanation_multi">Каждая ставка применяется к одной и той же чистой базе (сумме до налога), а результаты складываются, поэтому %1$s действует так же, как одна ставка %2$s.</string>
+    <string name="explain_finance_tax_explanation_single">Ставка задана в процентах: %1$s означает %2$s. Промежуточные вычисления ведутся с 20 значащими цифрами; до центов округляются только строки чека (%3$s).</string>
+    <string name="explain_finance_tax_var_r">ставка налога в процентах</string>
+    <string name="explain_finance_tax_var_net">сумма до уплаты налога</string>
+    <string name="explain_finance_tax_var_gross">сумма с учётом налога</string>
+
+    <!-- Чаевые -->
+    <string name="explain_finance_tip_explanation">Базой служит счёт без налога или счёт вместе с налогом — в зависимости от переключателя. Округление применяется только к итоговой сумме, а разделение делается в целых центах методом наибольших остатков, поэтому сумма всех долей в точности равна итоговой.</string>
+    <string name="explain_finance_tip_var_base">сумма, к которой применяется процент чаевых</string>
+    <string name="explain_finance_tip_var_shares">доли итоговой суммы, выраженные в целых центах</string>
+
+    <!-- Валюта -->
+    <string name="explain_finance_currency_explanation">Кросс-курсы выводятся из одного снимка котировок, привязанного к доллару США; отображаемая сумма округляется до младшей денежной единицы валюты назначения, а значение полной точности остаётся доступным для копирования.</string>
+    <string name="explain_finance_currency_var_rate">курс валюты %1$s от поставщика данных относительно базовой валюты снимка</string>
+    <!-- Сгенерированные движком пояснения: подставляются в Compose с резервным английским текстом -->
+    <string name="explain_finance_loan_disclaimer" formatted="false">Только оценка. Комиссии, страхование, налоги на недвижимость и изменение ставки не учитываются; результат не является предложением кредитора.</string>
+    <string name="explain_finance_tax_multi_note" formatted="false">Каждая ставка применяется к одной и той же базе до уплаты налога, и результаты складываются; налог не начисляется на налог другой ставки (исключена капитализация налога на налог).</string>
+    <string name="explain_finance_unit_price_cross_dimension_note" formatted="false">Товары, измеряемые в одной физической величине, можно сравнивать (масса на кг, объём на L, количество на штуку или длина на м). Товары в разных величинах сравнивать нельзя.</string>
+    <string name="explain_finance_loan_schedule_note">Показаны первые %1$s из %2$s периодов.</string>
+    <string name="explain_finance_unit_price_rejected">%1$s измеряется в %2$s (%3$s); его нельзя сравнить с %4$s (%5$s)</string>
+    <string name="explain_finance_loan_payoff_unavailable" formatted="false">Недоступно</string>
+    <string name="explain_finance_loan_payoff_months">%1$s месяцев</string>
+    <string name="explain_finance_loan_payoff_month">%1$s месяц</string>
+    <string name="explain_finance_loan_payoff_years">%1$s лет</string>
+    <string name="explain_finance_loan_payoff_year">%1$s год</string>
+    <string name="explain_finance_loan_payoff_years_months">%1$s лет %2$s месяцев</string>
+    <string name="explain_finance_loan_payoff_years_month">%1$s лет %2$s месяц</string>
+    <string name="explain_finance_loan_payoff_year_months">%1$s год %2$s месяцев</string>
+    <string name="explain_finance_loan_payoff_year_month">%1$s год %2$s месяц</string>
+    <string name="explain_finance_currency_age_just_now" formatted="false">только что</string>
+    <string name="explain_finance_currency_age_minutes_ago">%1$s минут назад</string>
+    <string name="explain_finance_currency_age_minute_ago">%1$s минуту назад</string>
+    <string name="explain_finance_currency_age_hours_ago">%1$s часов назад</string>
+    <string name="explain_finance_currency_age_hour_ago">%1$s час назад</string>
+    <string name="explain_finance_currency_age_days_ago">%1$s дней назад</string>
+    <string name="explain_finance_currency_age_day_ago">%1$s день назад</string>
+    <string name="explain_finance_currency_age_months_ago">%1$s месяцев назад</string>
+    <string name="explain_finance_currency_age_month_ago">%1$s месяц назад</string>
+    <!-- Устройство B/C: шаги расчёта налога и тело формулы для одной ставки -->
+    <string name="explain_finance_tax_step_tax">налог = %1$s × %2$s%% = %3$s</string>
+    <string name="explain_finance_tax_step_gross">сумма с налогом = %1$s + %2$s = %3$s</string>
+    <string name="explain_finance_tax_formula_single">сумма с налогом = сумма без налога × (1 + r ÷ 100)</string>
+    <!-- Шаги выделения налога и тела формул: обозначения не переводятся -->
+    <string name="explain_finance_tax_step_net">сумма без налога = %1$s ÷ (1 + %2$s%%) = %3$s</string>
+    <string name="explain_finance_tax_step_tax_extract">налог = %1$s − %2$s = %3$s</string>
+    <string name="explain_finance_loan_formula_payment">%1$s = P · i ÷ (1 − (1 + i)^−n)</string>
+    <string name="explain_finance_tax_formula_multi_add">%1$s = %2$s + Σ %2$s · rᵢ</string>
+    <string name="explain_finance_tax_formula_extract">%1$s = %2$s ÷ (1 + r ÷ 100)</string>
+    <string name="explain_finance_tax_formula_multi_extract">%1$s = %2$s ÷ (1 + Σrᵢ)</string>
+
+    <!-- Новые подписи пояснений: формулы и тексты шагов. -->
+    <string name="explain_finance_unit_price_formula">цена за единицу = фактическая цена ÷ количество в единице сравнения</string>
+    <string name="explain_finance_unit_price_explanation">Перед сравнением каждый товар приводится к общей единице (за кг, за L, за штуку или за м). Сначала применяются скидки, и отметка «самый дешёвый» выставляется по нормализованной цене за единицу, а не по цене упаковки.</string>
+    <string name="explain_finance_tip_formula" formatted="false">чаевые = база × процент чаевых ÷ 100 · итого = счёт + налог + чаевые</string>
+    <string name="explain_finance_currency_formula">сумма после перевода = сумма × курс(to) ÷ курс(from)</string>
+</resources>

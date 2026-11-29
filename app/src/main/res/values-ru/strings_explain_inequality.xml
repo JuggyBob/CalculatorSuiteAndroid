@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к пошаговым решениям неравенств. Ключи совпадают
+    с исходным файлом values/strings_explain_inequality.xml. Формулы,
+    обозначения, интервалы, корни, имена переменных и числа передаются
+    позиционными аргументами (%1$s, %2$d, ...) и не переводятся.
+-->
+<resources>
+    <!-- Шаги для одной переменной: начало и конец -->
+    <string name="explain_inequality_step_absolute_opening">Выражение содержит модуль, поэтому оно разбивается на случаи, которые порождает модуль, а ответ — там, где эти случаи пересекаются.</string>
+    <string name="explain_inequality_step_empty_solution">Ни одно значение не удовлетворяет всем условиям, поэтому множество решений пусто.</string>
+    <string name="explain_inequality_step_solution_set">Множество решений — %1$s.</string>
+    <string name="explain_inequality_step_union">Объедините с предыдущим множеством: значение подходит, если выполняется хотя бы одна из частей.</string>
+    <string name="explain_inequality_step_intersect">Пересеките с предыдущим множеством: значение подходит только если выполняются все части.</string>
+
+    <!-- Шаги для одной переменной: семь видов неравенств -->
+    <string name="explain_inequality_step_kind_rational">Это рациональное неравенство относительно %1$s.</string>
+    <string name="explain_inequality_step_kind_constant">Это постоянное неравенство относительно %1$s.</string>
+    <string name="explain_inequality_step_kind_linear">Это линейное неравенство относительно %1$s.</string>
+    <string name="explain_inequality_step_kind_quadratic">Это квадратное неравенство относительно %1$s.</string>
+    <string name="explain_inequality_step_kind_cubic">Это кубическое неравенство относительно %1$s.</string>
+    <string name="explain_inequality_step_kind_quartic">Это неравенство четвёртой степени относительно %1$s.</string>
+    <string name="explain_inequality_step_kind_polynomial">Это многочленное неравенство степени %1$d относительно %2$s.</string>
+
+    <!-- Шаги для одной переменной: приведение к нулю и дискриминант -->
+    <string name="explain_inequality_step_move_to_one_side">Перенесите всё в одну часть неравенства: %1$s.</string>
+    <string name="explain_inequality_step_already_f_zero">Неравенство уже имеет вид %1$s.</string>
+    <string name="explain_inequality_step_quadratic_coefficients">f(%1$s) — квадратный трёхчлен %2$s, поэтому a = %3$s, b = %4$s и c = %5$s.</string>
+    <string name="explain_inequality_step_discriminant">Его дискриминант равен %1$s.</string>
+    <string name="explain_inequality_step_delta_zero">Δ = 0, поэтому квадратный трёхчлен касается оси в одной точке: у него один кратный корень, %1$s.</string>
+    <string name="explain_inequality_step_repeated_root_sign">На кратном корне знак не меняется: квадратный трёхчлен сохраняет знак старшего коэффициента по обе стороны от него.</string>
+    <string name="explain_inequality_step_delta_positive">Δ &gt; 0, поэтому квадратный трёхчлен пересекает ось дважды: у него два различных действительных корня, x = (−b ± √Δ) ÷ 2a.</string>
+    <string name="explain_inequality_step_sign_pattern_positive">Знак меняется на каждом из них, и поскольку старший коэффициент равен %1$s, квадратный трёхчлен положителен вне двух корней и отрицателен между ними.</string>
+    <string name="explain_inequality_step_sign_pattern_negative">Знак меняется на каждом из них, и поскольку старший коэффициент равен %1$s, квадратный трёхчлен отрицателен вне двух корней и положителен между ними.</string>
+    <string name="explain_inequality_step_delta_negative">Δ &lt; 0, поэтому квадратный трёхчлен никогда не пересекает ось: действительных корней нет.</string>
+    <string name="explain_inequality_step_everywhere_positive">Знак везде равен знаку старшего коэффициента, поэтому квадратный трёхчлен положителен при любом значении %1$s.</string>
+    <string name="explain_inequality_step_everywhere_negative">Знак везде равен знаку старшего коэффициента, поэтому квадратный трёхчлен отрицателен при любом значении %1$s.</string>
+    <string name="explain_inequality_step_no_zeros_no_poles">f(%1$s) не имеет ни нулей, ни полюсов, поэтому её знак везде одинаков.</string>
+    <string name="explain_inequality_step_test_zero_satisfies">Проверим %1$s = 0: получается f = %2$s, что удовлетворяет неравенству.</string>
+    <string name="explain_inequality_step_test_zero_not_satisfies">Проверим %1$s = 0: получается f = %2$s, что не удовлетворяет неравенству.</string>
+    <string name="explain_inequality_step_every_value_solution">Значит, любое значение %1$s является решением.</string>
+    <string name="explain_inequality_step_no_value_solution">Значит, ни одно значение %1$s не является решением.</string>
+
+    <!-- Шаги для одной переменной: нули, полюсы и таблица знаков -->
+    <string name="explain_inequality_step_find_zeros">Найдите точки, в которых %1$s.</string>
+    <string name="explain_inequality_step_no_real_zeros">Действительных нулей нет, значит f никогда не обращается в ноль.</string>
+    <string name="explain_inequality_step_zeros_are">Нули — %1$s.</string>
+    <string name="explain_inequality_step_zeros_are_numeric">Нули — %1$s (%2$d из них найдено численно).</string>
+    <string name="explain_inequality_step_denominator_vanishes">Знаменатель обращается в ноль при %1$s, поэтому эти точки не входят в область определения и всегда исключаются.</string>
+    <string name="explain_inequality_step_sign_each_interval">Знак %1$s на каждом интервале определяет ответ.</string>
+    <string name="explain_inequality_step_interval_satisfies_positive">На %1$s: f = %2$s → положительна — неравенство выполняется.</string>
+    <string name="explain_inequality_step_interval_satisfies_negative">На %1$s: f = %2$s → отрицательна — неравенство выполняется.</string>
+    <string name="explain_inequality_step_interval_satisfies_zero">На %1$s: f = %2$s → равна нулю — неравенство выполняется.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_positive">На %1$s: f = %2$s → положительна — неравенство не выполняется.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_negative">На %1$s: f = %2$s → отрицательна — неравенство не выполняется.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_zero">На %1$s: f = %2$s → равна нулю — неравенство не выполняется.</string>
+    <string name="explain_inequality_step_at_root_undefined">При %1$s = %2$s выражение не определено, поэтому эта точка исключается.</string>
+    <string name="explain_inequality_step_at_root_included">При %1$s = %2$s f = 0, поэтому точка включается.</string>
+    <string name="explain_inequality_step_at_root_excluded_strict">При %1$s = %2$s f = 0, но строгий знак неравенства исключает эту точку.</string>
+
+    <!-- Шаги для одной переменной: численное сканирование -->
+    <string name="explain_inequality_step_non_polynomial_intro">В этом неравенстве есть функция, которую нельзя привести к многочлену, поэтому его решают сканированием числовой прямой.</string>
+    <string name="explain_inequality_step_scan_found_no_zeros">Сканирование точек смены знака f не нашло нулей.</string>
+    <string name="explain_inequality_step_scan_found_zeros">Сканирование точек смены знака f выявило %1$d нулевых точек.</string>
+    <string name="explain_inequality_step_scan_found_no_zeros_with_poles">Сканирование точек смены знака f не нашло нулей и выявило %1$d точек, в которых f не определена.</string>
+    <string name="explain_inequality_step_scan_found_zeros_with_poles">Сканирование точек смены знака f выявило %1$d нулевых точек и %2$d точек, в которых f не определена.</string>
+    <string name="explain_inequality_step_scan_approximate">Сканирование может пропустить нули между двумя соседними точками, поэтому критические точки ниже приблизительны.</string>
+    <string name="explain_inequality_step_scan_results_approximate">Эти результаты получены численным сканированием, поэтому критические точки приблизительны.</string>
+
+    <!-- Замечания об области определения и таблице знаков -->
+    <string name="explain_inequality_domain_excludes">Область определения исключает %1$s, где знаменатель равен нулю.</string>
+    <string name="explain_inequality_domain_scan_approximate">Область определения найдена сканированием, поэтому она приблизительна.</string>
+    <string name="explain_inequality_chart_note_denominator_zero">здесь знаменатель равен нулю, поэтому точка исключена</string>
+    <string name="explain_inequality_chart_note_undefined">здесь выражение не определено, поэтому точка исключена</string>
+
+    <!-- Принципы: «почему это работает» -->
+    <string name="explain_inequality_principle_rational">Рациональное выражение меняет знак только там, где равен нуль числитель или знаменатель. Эти точки разбивают числовую прямую на интервалы, и на каждом интервале знак постоянен. Поэтому проверка одной точки на интервале определяет всё неравенство.</string>
+    <string name="explain_inequality_principle_linear">Линейное выражение меняет знак ровно один раз — в своём единственном нуле. Этот нуль разбивает прямую на два интервала с противоположными знаками, поэтому проверки одной точки с каждой стороны достаточно.</string>
+    <string name="explain_inequality_principle_polynomial">Многочлен меняет знак только в своих действительных нулях. Эти нули разбивают числовую прямую на интервалы, а из непрерывности следует, что внутри интервала знак измениться не может, — значит, проверки одной точки на интервале достаточно для всего неравенства. Нуль включается только если знак неравенства допускает равенство.</string>
+    <string name="explain_inequality_principle_constant">Выражение не зависит от переменной, поэтому либо все значения удовлетворяют неравенству, либо ни одно.</string>
+    <string name="explain_inequality_principle_non_polynomial">Выражение не является многочленом, поэтому его решают сканированием числовой прямой: находят точки, где оно равно нулю или не определено, и проверяют знак между ними. Результат приблизителен.</string>
+    <string name="explain_inequality_principle_plane">Каждое линейное неравенство задаёт одну сторону прямой, а решение системы — область, где все эти стороны пересекаются. Проверка точки с каждой стороны прямой показывает, какую сторону закрасить, а область пересечения — это множество точек, одновременно удовлетворяющих всем неравенствам.</string>
+
+    <!-- Шаги для двух переменных / плоскости -->
+    <string name="explain_inequality_plane_step_system_one">Это система из одного линейного неравенства с переменными %1$s и %2$s.</string>
+    <string name="explain_inequality_plane_step_system_many">Это система из %1$d линейных неравенств с переменными %2$s и %3$s.</string>
+    <string name="explain_inequality_plane_step_rewrite">Перепишите «%1$s» как %2$s.</string>
+    <string name="explain_inequality_plane_step_boundary">Его граница — прямая %1$s.</string>
+    <string name="explain_inequality_plane_step_test_point_on_side">Проверим точку (0, 0): левая часть равна %1$s, она с нужной стороны, значит эту сторону закрашиваем.</string>
+    <string name="explain_inequality_plane_step_test_point_off_side">Проверим точку (0, 0): левая часть равна %1$s, она не с нужной стороны.</string>
+    <string name="explain_inequality_plane_step_shade">Закрасьте нужную сторону каждой границы и оставьте область, где все они пересекаются.</string>
+    <string name="explain_inequality_plane_step_no_overlap">Закрашенные стороны нигде не пересекаются, поэтому система не имеет решений.</string>
+    <string name="explain_inequality_plane_step_vertices">У допустимой области есть угловые точки %1$s.</string>
+
+    <!-- Слова для таблицы знаков -->
+    <string name="explain_inequality_sign_positive">положительный</string>
+    <string name="explain_inequality_sign_negative">отрицательный</string>
+    <string name="explain_inequality_sign_zero">ноль</string>
+
+    <!-- Фишки режимов и подсказки -->
+    <string name="explain_inequality_mode_single_label">Одно</string>
+    <string name="explain_inequality_mode_single_hint">Одно неравенство с одной переменной, например 2x + 3 &lt; 11</string>
+    <string name="explain_inequality_mode_compound_label">Цепочка</string>
+    <string name="explain_inequality_mode_compound_hint">Одна цепочка, например -2 &lt; 3x + 1 &lt;= 10</string>
+    <string name="explain_inequality_mode_system_label">Система</string>
+    <string name="explain_inequality_mode_system_hint">Несколько неравенств, по одному в каждом поле; все должны выполняться</string>
+    <string name="explain_inequality_mode_two_vars_label">Две переменные</string>
+    <string name="explain_inequality_mode_two_vars_hint">Линейные неравенства с x и y, например y &gt; 2x - 1</string>
+</resources>

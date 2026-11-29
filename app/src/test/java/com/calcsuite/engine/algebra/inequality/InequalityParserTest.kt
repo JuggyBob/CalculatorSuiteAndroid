@@ -38,6 +38,15 @@ class InequalityParserTest {
         assertEquals(CompareOp.EQ, (parse("x = 1").relation as Rel.Simple).op)
     }
 
+    @Test fun parsesUnicodeNonStrictComparisonsAndRoundTripsPrintedNotation() {
+        for ((input, expected) in listOf("2x + 3 ≤ 11" to CompareOp.LE, "2x + 3 ≥ 11" to CompareOp.GE)) {
+            val relation = parse(input).relation as Rel.Simple
+            assertEquals(expected, relation.op)
+            val printed = "${IExprPrinter.print(relation.lhs)} ${relation.op.symbol} ${IExprPrinter.print(relation.rhs)}"
+            assertEquals(expected, (parse(printed).relation as Rel.Simple).op)
+        }
+    }
+
     @Test fun parsesAPolynomial() {
         val p = parse("x^2 - 5x + 6 <= 0")
         assertEquals("x", p.variable)
@@ -120,6 +129,11 @@ class InequalityParserTest {
 
     @Test fun rejectsAnUnknownFunction() {
         assertTrue(error("frobnicate(x) < 2").contains("Unknown function"))
+    }
+
+    @Test fun rejectsWrongFunctionArityInsteadOfDeferringACrash() {
+        assertTrue(error("x + sin() < 1").contains("one argument"))
+        assertTrue(error("x + sin(1, 2) < 1").contains("one argument"))
     }
 
     @Test fun rejectsAnUnknownCharacter() {

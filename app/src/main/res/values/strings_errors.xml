@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Shared/core engine error messages only. Every category owns its own file
+    (strings_errors_<category>.xml) so parallel category agents never have to
+    edit a shared resource file. Add a key here only when the same key is used
+    by more than one engine category.
+
+    Key naming: error_<category>_<tool>_<code>, all lower case with underscores.
+    Static messages have no placeholders. Templated messages use explicit
+    positional placeholders (%1$s, %2$s, ...) and are formatted with
+    ExplanationFormat; a missing or extra argument falls back to the engine's
+    canonical English message. Do not change an English value here without also
+    updating the engine message it mirrors — the English value must stay
+    byte-identical to the fallback for existing JVM assertions.
+-->
+<resources></resources>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Convert engine error messages (English / en-GB canonical values).
+    Convert agents append strings here only; never change an existing value,
+    it is the byte-exact fallback for JVM assertions. Add the matching entry to
+    EngineErrorResConvert.IDS in the same change.
+    Key naming: error_convert_<tool>_<code>.
+-->
+<resources>
+    <!-- Shared unit lookups. -->
+    <string name="error_convert_unit_unknown_source">Unknown source unit</string>
+    <string name="error_convert_unit_unknown_target">Unknown target unit</string>
+
+    <!-- Cooking. -->
+    <string name="error_convert_cooking_cross_dimension">Converting between volume and mass requires an ingredient density</string>
+    <string name="error_convert_cooking_density_not_positive">Density must be greater than zero</string>
+
+    <!-- Fuel consumption. -->
+    <string name="error_convert_fuel_zero_l_per_100km">Zero consumption cannot be converted; 0 L/100 km would mean no fuel is ever needed</string>
+    <string name="error_convert_fuel_zero_infinite_distance">Zero consumption cannot be converted; it implies infinite distance per unit fuel</string>
+    <string name="error_convert_fuel_consumption_not_positive">Consumption must be greater than zero</string>
+    <string name="error_convert_fuel_unknown_consumption_unit">Unknown consumption unit</string>
+    <string name="error_convert_fuel_distance_not_positive">Distance must be greater than zero</string>
+    <string name="error_convert_fuel_price_negative">Price must not be negative</string>
+
+    <!-- Numeric base / two's complement. -->
+    <string name="error_convert_base_out_of_range">Base must be between %1$s and %2$s</string>
+    <string name="error_convert_base_input_too_long">Input is too long (at most %1$s characters)</string>
+    <string name="error_convert_base_empty">Enter a value in base %1$s</string>
+    <string name="error_convert_base_invalid_digit">Character \'%1$s\' is not a valid digit in base %2$s (valid digits: %3$s)</string>
+    <string name="error_convert_base_fixed_width">Fixed width must be 8, 16, 32 or 64 bits</string>
+    <string name="error_convert_base_signed_overflow">%1$s does not fit in a signed %2$s-bit value (range %3$s)</string>
+    <string name="error_convert_base_unsigned_negative">%1$s is negative and cannot be an unsigned %2$s-bit value (range %3$s)</string>
+    <string name="error_convert_base_unsigned_overflow">%1$s does not fit in an unsigned %2$s-bit value (range %3$s)</string>
+    <string name="error_convert_base_twos_negative">Two\'s complement input is a bit pattern; remove the minus sign</string>
+    <string name="error_convert_base_twos_overflow">%1$s does not fit in %2$s bits (maximum %3$s)</string>
+
+    <!-- Roman numerals. -->
+    <string name="error_convert_roman_negative">Roman numerals cannot represent negative numbers</string>
+    <string name="error_convert_roman_zero">Roman numerals have no symbol for zero</string>
+    <string name="error_convert_roman_too_large">Roman numerals are limited to %1$s (MMMCMXCIX)</string>
+    <string name="error_convert_roman_outside_range">Value is outside the Roman range</string>
+    <string name="error_convert_roman_empty">Enter a Roman numeral</string>
+    <string name="error_convert_roman_input_too_long">A Roman numeral is at most %1$s characters</string>
+    <string name="error_convert_roman_invalid_symbol">\'%1$s\' is not a Roman numeral symbol (I, V, X, L, C, D, M)</string>
+    <string name="error_convert_roman_nonstandard_above_max">%1$s is not standard Roman notation and %2$s is above the maximum %3$s (largest standard numeral: MMMCMXCIX)</string>
+    <string name="error_convert_roman_nonstandard_canonical">%1$s is not standard Roman notation; %2$s is written %3$s</string>
+    <string name="error_convert_roman_invalid">%1$s is not a valid Roman numeral</string>
+
+    <!-- Ring sizes. -->
+    <string name="error_convert_ring_measurement_required">Enter a measurement in millimetres</string>
+    <string name="error_convert_ring_measurement_not_positive">Measurement must be greater than zero</string>
+    <string name="error_convert_ring_table_empty">Ring size table is empty</string>
+    <string name="error_convert_ring_size_required">Enter a %1$s size</string>
+    <string name="error_convert_ring_size_not_positive">Size must be greater than zero</string>
+    <string name="error_convert_ring_uk_not_listed">\'%1$s\' is not a UK ring size in this chart (F to Z+1)</string>
+    <string name="error_convert_ring_unknown_system">Unknown ring size system</string>
+
+    <!-- Shoe sizes. -->
+    <string name="error_convert_shoe_unknown_system">Unknown shoe size system</string>
+    <string name="error_convert_shoe_size_required">Enter a %1$s shoe size</string>
+    <string name="error_convert_shoe_size_negative">Size must not be negative</string>
+    <string name="error_convert_shoe_no_sizes">No sizes are listed for %1$s</string>
+    <string name="error_convert_shoe_size_not_listed">%1$s %2$s is not a listed %3$s size; nearest sizes: %4$s</string>
+    <string name="error_convert_shoe_foot_length_not_positive">Foot length must be greater than zero</string>
+    <string name="error_convert_shoe_foot_length_outside_range">%1$s mm is far outside the %2$s range (%3$s); check the audience or the measurement</string>
+
+    <!-- Data transfer / file size. -->
+    <string name="error_convert_transfer_rate_negative">Transfer rate must not be negative</string>
+    <string name="error_convert_transfer_file_size_negative">File size must not be negative</string>
+    <string name="error_convert_transfer_unknown_file_size_unit">Unknown file size unit</string>
+    <string name="error_convert_transfer_rate_not_positive">Transfer rate must be greater than zero</string>
+    <string name="error_convert_transfer_unknown_rate_unit">Unknown rate unit</string>
+    <string name="error_convert_transfer_duration_not_positive">Duration must be greater than zero</string>
+    <string name="error_convert_transfer_duration_negative">Duration must not be negative</string>
+
+    <!-- Linear/affine family plumbing. -->
+    <string name="error_convert_unit_zero_factor">Target unit has a zero factor</string>
+    <string name="error_convert_temperature_below_absolute_zero">Temperature cannot be below absolute zero (-273.15 °C / 0 K)</string>
+
+    <!-- Volumetric flow. -->
+    <string name="error_convert_flow_unknown_flow_unit">Unknown flow unit</string>
+    <string name="error_convert_flow_time_negative">Time must not be negative</string>
+    <string name="error_convert_flow_rate_negative">Flow rate must not be negative</string>
+    <string name="error_convert_flow_unknown_volume_unit">Unknown volume unit</string>
+    <string name="error_convert_flow_volume_negative">Volume must not be negative</string>
+    <string name="error_convert_flow_rate_not_positive">Flow rate must be greater than zero</string>
+</resources>

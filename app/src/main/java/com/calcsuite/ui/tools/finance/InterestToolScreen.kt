@@ -5,6 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.finance.CompoundFrequency
@@ -12,7 +15,7 @@ import com.calcsuite.engine.finance.ContributionPlan
 import com.calcsuite.engine.finance.InterestEngine
 import com.calcsuite.engine.finance.InterestMode
 import com.calcsuite.ui.components.ExpandablePanel
-import com.calcsuite.ui.components.FormulaCard
+import com.calcsuite.ui.components.ExplanationCards
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.Option
@@ -24,6 +27,8 @@ import com.calcsuite.ui.components.SelectField
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedToken
 import com.calcsuite.ui.tools.ToolArgs
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -40,6 +45,8 @@ private val CONTRIBUTION_FREQUENCIES = CompoundFrequency.entries.filter { !it.is
 fun InterestToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val finalAmountLabel = stringResource(R.string.tools_finance_interest_final_amount)
+    val interestEarnedLabel = stringResource(R.string.tools_finance_interest_earned)
 
     var modeId by rememberSaveable { mutableStateOf(InterestMode.COMPOUND.id) }
     var principal by rememberSaveable { mutableStateOf("1000") }
@@ -65,27 +72,27 @@ fun InterestToolScreen(args: ToolArgs) {
     val contributionValue = if (contributionAmount.isBlank()) null else Num.parseOrNull(contributionAmount)
 
     val principalError = when {
-        principal.isBlank() -> "Enter the principal"
-        principalValue == null -> "Enter a valid amount"
-        principalValue.signum() < 0 -> "Principal must not be negative"
+        principal.isBlank() -> stringResource(R.string.tools_finance_error_principal_required)
+        principalValue == null -> stringResource(R.string.tools_finance_error_valid_amount)
+        principalValue.signum() < 0 -> stringResource(R.string.tools_finance_error_principal_negative)
         else -> null
     }
     val rateError = when {
-        rate.isBlank() -> "Enter the interest rate"
-        rateValue == null -> "Enter a valid rate"
-        rateValue.signum() < 0 -> "Rate must not be negative"
+        rate.isBlank() -> stringResource(R.string.tools_finance_error_rate_required)
+        rateValue == null -> stringResource(R.string.tools_finance_error_valid_rate)
+        rateValue.signum() < 0 -> stringResource(R.string.tools_finance_error_rate_negative)
         else -> null
     }
     val durationError = when {
-        duration.isBlank() -> "Enter the duration"
-        durationValue == null -> "Enter a valid number"
-        durationValue.signum() < 0 -> "Duration must not be negative"
+        duration.isBlank() -> stringResource(R.string.tools_finance_error_duration_required)
+        durationValue == null -> stringResource(R.string.tools_finance_error_valid_number)
+        durationValue.signum() < 0 -> stringResource(R.string.tools_finance_error_duration_negative)
         else -> null
     }
     val contributionError = when {
         contributionAmount.isBlank() -> null
-        contributionValue == null -> "Enter a valid amount"
-        contributionValue.signum() < 0 -> "Contribution must not be negative"
+        contributionValue == null -> stringResource(R.string.tools_finance_error_valid_amount)
+        contributionValue.signum() < 0 -> stringResource(R.string.tools_finance_error_contribution_negative)
         else -> null
     }
 
@@ -116,7 +123,7 @@ fun InterestToolScreen(args: ToolArgs) {
         null
     }
     val value = (result as? CalcResult.Ok<com.calcsuite.engine.finance.InterestResult>)?.value
-    val resultError = (result as? CalcResult.Err)?.error?.message
+    val resultError = (result as? CalcResult.Err)?.error
 
     val comparison = if (
         mode == InterestMode.COMPOUND && contributions == null &&
@@ -165,6 +172,52 @@ fun InterestToolScreen(args: ToolArgs) {
         emptyList()
     }
 
+    // Explainer fields are resolved here; the contributions ExpandablePanel and
+    // all result tables remain outside the shared card.
+    val interestFormula = if (mode == InterestMode.SIMPLE) {
+        "A = P · (1 + r · t ÷ 100)"
+    } else {
+        "A = P · (1 + r ÷ (100n))^(n·t)" +
+            (if (contributions != null) " + PMT · ((1 + j)^m − 1) ÷ j" else "")
+    }
+    val interestMethod = if (mode == InterestMode.SIMPLE) {
+        stringResource(R.string.explain_finance_interest_explanation_simple)
+    } else {
+        stringResource(
+            R.string.explain_finance_interest_explanation_compound,
+            "n",
+            "j",
+            "m",
+        )
+    }
+    val interestCaption = value?.let {
+        if (it.mode == InterestMode.SIMPLE) {
+            stringResource(R.string.tools_finance_interest_caption_simple)
+        } else if (contributions != null) {
+            stringResource(
+                R.string.tools_finance_interest_caption_compound_contrib,
+                localizedToken(it.mode.label),
+                localizedToken(compounding.label).lowercase(),
+            )
+        } else {
+            stringResource(
+                R.string.tools_finance_interest_caption_compound,
+                localizedToken(it.mode.label),
+                localizedToken(compounding.label).lowercase(),
+            )
+        }
+    }
+    val interestVariables = listOf(
+        "P" to stringResource(R.string.explain_finance_interest_var_p),
+        "r" to stringResource(R.string.explain_finance_interest_var_r),
+        "t" to stringResource(R.string.explain_finance_interest_var_t),
+        "n" to stringResource(R.string.explain_finance_interest_var_n),
+    )
+    val interestLimitations = buildList {
+        add(stringResource(R.string.tools_finance_interest_note))
+        if (value?.approximate == true) add(stringResource(R.string.tools_finance_interest_approx_note))
+    }.joinToString("\n")
+
     ToolScaffold(
         title = args.tool.title,
         subtitle = args.tool.description,
@@ -173,20 +226,20 @@ fun InterestToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         SegmentedChoice(
-            options = InterestMode.entries.map { it.id to it.label },
+            options = InterestMode.entries.map { it.id to localizedToken(it.label) },
             selected = modeId,
             onSelect = { modeId = it },
-            label = "Interest type",
+            label = stringResource(R.string.tools_finance_interest_type),
         )
         NumberField(
-            label = "Principal",
+            label = stringResource(R.string.tools_finance_principal),
             value = principal,
             onValueChange = { principal = it },
             error = principalError,
             placeholder = "1000",
         )
         NumberField(
-            label = "Annual interest rate",
+            label = stringResource(R.string.tools_finance_annual_interest_rate),
             value = rate,
             onValueChange = { rate = it },
             unit = "%",
@@ -194,78 +247,100 @@ fun InterestToolScreen(args: ToolArgs) {
             placeholder = "5",
         )
         NumberField(
-            label = "Duration",
+            label = stringResource(R.string.tools_finance_interest_duration),
             value = duration,
             onValueChange = { duration = it },
-            unit = if (durationUnit == "months") "months" else "years",
+            unit = stringResource(
+                if (durationUnit == "months") R.string.tools_finance_unit_months
+                else R.string.tools_finance_unit_years,
+            ),
             error = durationError,
             placeholder = "1",
         )
         SegmentedChoice(
-            options = listOf("years" to "Years", "months" to "Months"),
+            options = listOf(
+                "years" to stringResource(R.string.tools_finance_duration_years),
+                "months" to stringResource(R.string.tools_finance_duration_months),
+            ),
             selected = durationUnit,
             onSelect = { durationUnit = it },
-            label = "Duration unit",
+            label = stringResource(R.string.tools_finance_interest_duration_unit),
         )
         if (mode == InterestMode.COMPOUND) {
             SelectField(
-                label = "Compounding",
-                options = CompoundFrequency.entries.map { Option(it.id, it.label) },
+                label = stringResource(R.string.tools_finance_interest_compounding),
+                options = CompoundFrequency.entries.map {
+                    Option(it.id, localizedToken(it.label))
+                },
                 selected = compoundingId,
                 onSelect = { compoundingId = it },
             )
         }
 
         if (mode == InterestMode.COMPOUND) {
-            ExpandablePanel(title = "Regular contributions") {
+            ExpandablePanel(title = stringResource(R.string.tools_finance_interest_regular_contributions)) {
                 NumberField(
-                    label = "Contribution amount",
+                    label = stringResource(R.string.tools_finance_interest_contribution_amount),
                     value = contributionAmount,
                     onValueChange = { contributionAmount = it },
                     error = contributionError,
                     placeholder = "0",
                 )
                 SelectField(
-                    label = "Contribution frequency",
-                    options = CONTRIBUTION_FREQUENCIES.map { Option(it.id, it.label) },
+                    label = stringResource(R.string.tools_finance_interest_contribution_frequency),
+                    options = CONTRIBUTION_FREQUENCIES.map {
+                        Option(it.id, localizedToken(it.label))
+                    },
                     selected = contributionFrequencyId,
                     onSelect = { contributionFrequencyId = it },
                 )
                 SegmentedChoice(
-                    options = listOf(false to "End of period", true to "Beginning"),
+                    options = listOf(
+                        false to stringResource(R.string.tools_finance_interest_timing_end),
+                        true to stringResource(R.string.tools_finance_interest_timing_beginning),
+                    ),
                     selected = contributionAtBeginning,
                     onSelect = { contributionAtBeginning = it },
-                    label = "Contribution timing",
+                    label = stringResource(R.string.tools_finance_interest_contribution_timing),
                 )
-                InfoNote(
-                    "Beginning-of-period contributions earn one extra period of interest " +
-                        "(annuity due).",
-                )
+                InfoNote(stringResource(R.string.tools_finance_interest_timing_note))
             }
         }
 
+        val savedDurationUnit = stringResource(
+            if (durationUnit == "months") R.string.tools_finance_unit_months
+            else R.string.tools_finance_unit_years,
+        )
+        val savedTitle = if (mode == InterestMode.SIMPLE) {
+            stringResource(
+                R.string.tools_finance_interest_saved_simple,
+                Num.formatForCopy(principalValue ?: BigDecimal.ZERO),
+                Num.formatForCopy(rateValue ?: BigDecimal.ZERO),
+                Num.formatForCopy(durationValue ?: BigDecimal.ZERO),
+                savedDurationUnit,
+            )
+        } else {
+            stringResource(
+                R.string.tools_finance_interest_saved_compound,
+                Num.formatForCopy(principalValue ?: BigDecimal.ZERO),
+                Num.formatForCopy(rateValue ?: BigDecimal.ZERO),
+                Num.formatForCopy(durationValue ?: BigDecimal.ZERO),
+                savedDurationUnit,
+                localizedToken(compounding.label).lowercase(),
+            )
+        }
         ResultCard(
-            label = "Final amount",
+            label = stringResource(R.string.tools_finance_interest_final_amount),
             value = value?.let { fmt.num(it.finalAmount, precision = maxOf(fmt.precision, 10)) },
             approx = value?.approximate == true,
-            caption = value?.let {
-                if (it.mode == InterestMode.SIMPLE) {
-                    "Simple interest: linear growth, no compounding"
-                } else {
-                    "${it.mode.label} interest, ${compounding.label.lowercase()} compounding" +
-                        (if (contributions != null) " plus regular contributions" else "")
-                }
-            },
-            error = resultError,
-            onCopy = { copy(it, "Final amount") },
+            caption = interestCaption,
+            error = resultError?.let { localizedEngineError(it) },
+            onCopy = { copy(it, finalAmountLabel) },
             copyValue = value?.let { Num.formatForCopy(it.finalAmount) },
             onSave = value?.let { saved ->
                 {
                     args.onRecord(
-                        "${Num.formatForCopy(principalValue ?: BigDecimal.ZERO)} at " +
-                            "${Num.formatForCopy(rateValue ?: BigDecimal.ZERO)}% for " +
-                            "${Num.formatForCopy(durationValue ?: BigDecimal.ZERO)} $durationUnit" +
-                            (if (mode == InterestMode.SIMPLE) ", simple" else ", ${compounding.label.lowercase()}"),
+                        savedTitle,
                         fmt.num(saved.finalAmount, precision = maxOf(fmt.precision, 10)),
                     )
                 }
@@ -273,62 +348,58 @@ fun InterestToolScreen(args: ToolArgs) {
         )
 
         if (value != null) {
-            SectionCard(title = "Summary") {
+            SectionCard(title = stringResource(R.string.tools_finance_interest_summary)) {
                 ResultRow(
-                    label = "Interest earned",
+                    label = stringResource(R.string.tools_finance_interest_earned),
                     value = fmt.num(value.interestEarned, precision = maxOf(fmt.precision, 10)),
                     emphasis = true,
-                    onCopy = { copy(Num.formatForCopy(value.interestEarned), "Interest earned") },
+                    onCopy = { copy(Num.formatForCopy(value.interestEarned), interestEarnedLabel) },
                 )
                 ResultRow(
-                    label = "Principal",
+                    label = stringResource(R.string.tools_finance_principal),
                     value = fmt.num(value.principal, precision = maxOf(fmt.precision, 10)),
                 )
                 if (value.contributionsTotal.signum() > 0) {
                     ResultRow(
-                        label = "Regular contributions",
+                        label = stringResource(R.string.tools_finance_interest_regular_contributions),
                         value = fmt.num(value.contributionsTotal, precision = maxOf(fmt.precision, 10)),
                     )
                 }
                 ResultRow(
-                    label = "Total contributed",
+                    label = stringResource(R.string.tools_finance_interest_total_contributed),
                     value = fmt.num(value.totalContributed, precision = maxOf(fmt.precision, 10)),
                 )
                 ResultRow(
-                    label = "EAR / APY",
+                    label = stringResource(R.string.tools_finance_interest_ear),
                     value = (if (value.effectiveRateApproximate) "≈ " else "") +
                         fmt.num(value.effectiveAnnualRatePct, precision = maxOf(fmt.precision, 4)),
                     unit = "%",
                 )
                 value.periods?.let { periods ->
                     ResultRow(
-                        label = "Compounding periods",
+                        label = stringResource(R.string.tools_finance_interest_compounding_periods),
                         value = fmt.num(periods, precision = 6),
                     )
                 }
             }
 
             if (value.approximate) {
-                InfoNote(
-                    "≈ Continuous compounding or a fractional number of periods has no exact " +
-                        "decimal value; the final step uses double precision. Integer periods " +
-                        "stay exact.",
-                )
+                InfoNote(stringResource(R.string.tools_finance_interest_approx_note))
             }
         }
 
         if (comparisonValue != null) {
-            SectionCard(title = "Simple vs compound (no contributions)") {
+            SectionCard(title = stringResource(R.string.tools_finance_interest_comparison_title)) {
                 ResultRow(
-                    label = "Simple interest",
+                    label = stringResource(R.string.tools_finance_interest_simple_interest),
                     value = fmt.num(comparisonValue.simpleFinal, precision = maxOf(fmt.precision, 10)),
                 )
                 ResultRow(
-                    label = "Compound interest",
+                    label = stringResource(R.string.tools_finance_interest_compound_interest),
                     value = fmt.num(comparisonValue.compoundFinal, precision = maxOf(fmt.precision, 10)),
                 )
                 ResultRow(
-                    label = "Difference",
+                    label = stringResource(R.string.tools_finance_interest_difference),
                     value = fmt.num(comparisonValue.difference, precision = maxOf(fmt.precision, 10)),
                     emphasis = true,
                 )
@@ -337,45 +408,38 @@ fun InterestToolScreen(args: ToolArgs) {
 
         if (growthRows.isNotEmpty()) {
             SectionCard(
-                title = if (mode == InterestMode.SIMPLE) {
-                    "Growth over time"
+                title = if (mode == InterestMode.SIMPLE || contributions == null) {
+                    stringResource(R.string.tools_finance_interest_growth_title)
                 } else {
-                    "Growth over time" + (if (contributions != null) " (with contributions)" else "")
+                    stringResource(R.string.tools_finance_interest_growth_with_contrib_title)
                 },
             ) {
                 growthRows.forEach { (year, amount) ->
                     ResultRow(
-                        label = "After $year year${if (year == 1) "" else "s"}",
+                        label = pluralStringResource(
+                            R.plurals.tools_finance_interest_after_years,
+                            year,
+                            year,
+                        ),
                         value = fmt.num(amount, precision = maxOf(fmt.precision, 10)),
                     )
                 }
             }
         }
 
-        FormulaCard(
-            formula = if (mode == InterestMode.SIMPLE) {
-                "A = P · (1 + r · t ÷ 100)"
-            } else {
-                "A = P · (1 + r ÷ (100n))^(n·t)" +
-                    (if (contributions != null) " + PMT · ((1 + j)^m − 1) ÷ j" else "")
-            },
-            explanation = if (mode == InterestMode.SIMPLE) {
-                "Interest is paid on the original principal only, so growth is a straight line."
-            } else {
-                "Interest earns interest. n is the number of compounding periods per year; " +
-                    "j is the rate per contribution period and m the number of contributions."
-            },
-            variables = listOf(
-                "P" to "principal",
-                "r" to "annual rate in percent",
-                "t" to "duration in years",
-                "n" to "compounding periods per year",
-            ),
-        )
+        InfoNote(stringResource(R.string.tools_finance_interest_note))
 
-        InfoNote(
-            "Interest is compounded with 20-digit decimal arithmetic; interest and tax rules " +
-                "at your bank may differ, and inflation is not accounted for.",
+        ExplanationCards(
+            explanation = FinanceExplanations.build(
+                FinanceExplanations.Content(
+                    definition = args.tool.description,
+                    formula = interestFormula,
+                    symbols = interestVariables,
+                    method = interestMethod,
+                    interpretation = interestCaption,
+                    limitations = interestLimitations,
+                ),
+            ),
         )
     }
 }

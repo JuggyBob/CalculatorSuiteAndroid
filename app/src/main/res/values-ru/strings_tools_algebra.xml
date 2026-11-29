@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_algebra_reset">Сбросить</string>
+    <string name="tools_algebra_mode">Режим</string>
+    <string name="tools_algebra_result">Результат</string>
+    <string name="tools_algebra_results">Результаты</string>
+    <string name="tools_algebra_value">Значение</string>
+    <string name="tools_algebra_number">Число</string>
+    <string name="tools_algebra_count">Количество</string>
+    <string name="tools_algebra_sum">Сумма</string>
+    <string name="tools_algebra_smallest">Наименьшее</string>
+    <string name="tools_algebra_largest">Наибольшее</string>
+    <string name="tools_algebra_distinct">Различные</string>
+    <string name="tools_algebra_values">Значения</string>
+    <string name="tools_algebra_equation">Уравнение</string>
+    <string name="tools_algebra_variable">Переменная</string>
+    <string name="tools_algebra_method">Метод</string>
+    <string name="tools_algebra_solution">Решение</string>
+    <string name="tools_algebra_roots">Корни</string>
+    <string name="tools_algebra_no_solution">Нет решения</string>
+    <string name="tools_algebra_formula_row">Формула</string>
+    <string name="tools_algebra_generate">Сгенерировать</string>
+    <string name="tools_algebra_regenerate">Сгенерировать заново</string>
+    <string name="tools_algebra_copy_all">Копировать всё</string>
+    <string name="tools_algebra_clear">Очистить</string>
+    <string name="tools_algebra_example">Пример</string>
+    <string name="tools_algebra_step_by_step">Пошаговое решение</string>
+    <string name="tools_algebra_why_it_works">Почему это работает?</string>
+    <string name="tools_algebra_syntax_help">Справка по синтаксису</string>
+    <string name="tools_algebra_number_line">Числовая ось</string>
+    <string name="tools_algebra_sign_chart">Таблица знаков</string>
+    <string name="tools_algebra_feasible_region">Область допустимых решений</string>
+    <string name="tools_algebra_reset_view">Сбросить вид</string>
+    <string name="tools_algebra_expand_cd">Развернуть</string>
+    <string name="tools_algebra_collapse_cd">Свернуть</string>
+    <string name="tools_algebra_error_enter_value">Введите значение</string>
+    <string name="tools_algebra_error_valid_number">Введите корректное число</string>
+    <string name="tools_algebra_error_whole_number">Введите целое число</string>
+    <string name="tools_algebra_error_valid_whole_number">Введите корректное целое число</string>
+    <string name="tools_algebra_error_valid_percentage">Введите корректный процент</string>
+    <string name="tools_algebra_gcf_numbers">Числа</string>
+    <string name="tools_algebra_gcf_note">Разделяйте целые числа запятыми, точками с запятой или переводами строк. Отрицательные числа используются по абсолютной величине.</string>
+    <plurals name="tools_algebra_gcf_result_label">
+        <item quantity="one">НОД для %1$d числа</item>
+        <item quantity="few">НОД для %1$d чисел</item>
+        <item quantity="many">НОД для %1$d чисел</item>
+        <item quantity="other">НОД для %1$d числа</item>
+    </plurals>
+    <string name="tools_algebra_gcf_lcm_zero_caption">НОК равен 0 (присутствует нуль)</string>
+    <string name="tools_algebra_gcf_copy_cd">НОД</string>
+    <string name="tools_algebra_gcf_saved_title">НОД и НОК чисел %1$s</string>
+    <string name="tools_algebra_gcf_saved_value">НОД = %1$s, НОК = %2$s</string>
+    <string name="tools_algebra_gcf_least_common_multiple">Наименьшее общее кратное</string>
+    <string name="tools_algebra_gcf_prime_factorizations">Разложение на простые множители</string>
+    <string name="tools_algebra_gcf_formula_explanation">Алгоритм Евклида заменяет большее число остатком, пока остаток не станет нулём. НОК набора находится последовательным применением формулы для двух чисел.</string>
+    <string name="tools_algebra_gcf_var_gcd">наибольший общий делитель</string>
+    <string name="tools_algebra_gcf_var_lcm">наименьшее общее кратное; lcm(x, 0) = 0</string>
+    <string name="tools_algebra_gcf_exact_note">Точная целочисленная арифметика (BigInteger): результаты остаются точными для сколь угодно больших входных данных.</string>
+    <string name="tools_algebra_number_line_empty">Числовая ось: ни одно значение не удовлетворяет неравенству.</string>
+    <string name="tools_algebra_number_line_prefix">"Числовая ось с множеством решений: "</string>
+    <string name="tools_algebra_number_line_minus_infinity">минус бесконечность</string>
+    <string name="tools_algebra_number_line_plus_infinity">плюс бесконечность</string>
+    <string name="tools_algebra_number_line_interval">от %1$s %2$s до %3$s %4$s</string>
+    <string name="tools_algebra_number_line_including">включительно</string>
+    <string name="tools_algebra_number_line_excluding">исключительно</string>
+    <plurals name="tools_algebra_plane_boundary_count">
+        <item quantity="one">Координатная плоскость с %1$d граничной линией.</item>
+        <item quantity="few">Координатная плоскость с %1$d граничными линиями.</item>
+        <item quantity="many">Координатная плоскость с %1$d граничными линиями.</item>
+        <item quantity="other">Координатная плоскость с %1$d граничной линией.</item>
+    </plurals>
+    <string name="tools_algebra_plane_no_overlap">Закрашенные стороны не пересекаются, поэтому система не имеет решения.</string>
+    <string name="tools_algebra_plane_region">Число угловых точек области допустимых решений: %1$d. Точки: %2$s.</string>
+    <string name="tools_algebra_inequality_title">Неравенство</string>
+    <string name="tools_algebra_inequality_expression">Выражение</string>
+    <string name="tools_algebra_inequality_expression_numbered">Выражение %1$d</string>
+    <string name="tools_algebra_inequality_syntax_functions">Функции: sqrt(x), cbrt(x), sqr(x)/square(x), cube(x), root(x, n)/nroot(x, n), pow(x, y), abs(x) или |x|, ln(x), log(x), log2(x), exp(x), sin/cos/tan и обратные им функции, sign, floor, ceil, round, fact(x); p означает π.</string>
+    <string name="tools_algebra_inequality_add_expression">Добавить выражение</string>
+    <string name="tools_algebra_inequality_could_not_solve">Не удалось решить</string>
+    <string name="tools_algebra_inequality_solution_in">Решение в %1$s</string>
+    <string name="tools_algebra_inequality_approx_caption">Вычислено численно, поэтому критические точки приблизительны.</string>
+    <string name="tools_algebra_inequality_set_builder">Форма записи множества</string>
+    <string name="tools_algebra_inequality_legend">Залитый кружок означает включённую точку, пустой — исключённую, а кольцо красным цветом — точку, в которой выражение не определено.</string>
+    <string name="tools_algebra_inequality_included">включена</string>
+    <string name="tools_algebra_inequality_excluded">исключена</string>
+    <string name="tools_algebra_inequality_sign_row">%1$s → %2$s</string>
+    <string name="tools_algebra_inequality_formula_explanation">Перенос всего в одну сторону превращает неравенство в сравнение с нулём — это позволяет построить таблицу знаков.</string>
+    <string name="tools_algebra_inequality_var_left">левая часть неравенства</string>
+    <string name="tools_algebra_inequality_var_right">правая часть</string>
+    <string name="tools_algebra_inequality_no_region_caption">Закрашенные стороны нигде не пересекаются.</string>
+    <string name="tools_algebra_inequality_clipped_caption">Показанная область ограничена видимой частью окна; за его пределами она может продолжаться.</string>
+    <plurals name="tools_algebra_inequality_corner_points">
+        <item quantity="one">%1$d угловая точка</item>
+        <item quantity="few">%1$d угловые точки</item>
+        <item quantity="many">%1$d угловых точек</item>
+        <item quantity="other">%1$d угловой точки</item>
+    </plurals>
+    <string name="tools_algebra_inequality_coordinate_plane">Координатная плоскость</string>
+    <string name="tools_algebra_inequality_plane_legend">Сплошная линия — граница, которая может быть включена, пунктирная — строгая. Закрашенная область — где все неравенства выполняются одновременно. Перетаскивайте плоскость, чтобы сдвинуть её, и используйте жест масштабирования; перетаскивание рядом с плоскостью прокручивает страницу.</string>
+    <string name="tools_algebra_inequality_check_point">Проверить точку</string>
+    <string name="tools_algebra_inequality_satisfies_all">удовлетворяет всем неравенствам</string>
+    <string name="tools_algebra_inequality_not_satisfy_all">не удовлетворяет всем неравенствам</string>
+    <string name="tools_algebra_inequality_holds">выполняется</string>
+    <string name="tools_algebra_inequality_fails">не выполняется</string>
+    <string name="tools_algebra_inequality_enter_coordinates">Введите обе координаты, чтобы узнать, удовлетворяет ли точка системе.</string>
+    <string name="tools_algebra_verdict">Заключение</string>
+    <string name="tools_algebra_prime_verdict_prime">Простое</string>
+    <string name="tools_algebra_prime_verdict_negative">Отрицательные числа не являются простыми</string>
+    <string name="tools_algebra_prime_verdict_zero">Не простое (0)</string>
+    <string name="tools_algebra_prime_verdict_neither">Ни простое, ни составное</string>
+    <string name="tools_algebra_prime_verdict_composite">Составное</string>
+    <string name="tools_algebra_prime_caption_divisor">Доказано нахождением делителя или свидетеля Миллера-Рабина</string>
+    <string name="tools_algebra_prime_caption_proven">Доказано, что число простое</string>
+    <string name="tools_algebra_prime_caption_probable">Сильное вероятностное простое (40 фиксированных оснований Миллера-Рабина, известных контрпримеров нет)</string>
+    <string name="tools_algebra_prime_error_digits">Числа с более чем %1$d цифрами здесь проверить нельзя</string>
+    <string name="tools_algebra_prime_note">Целые числа длиной до %1$d цифр проверяются тестом Миллера-Рабина; более крупные значения отклоняются, чтобы экран оставался отзывчивым.</string>
+    <string name="tools_algebra_prime_no_smaller">нет (нет простых чисел меньше 2)</string>
+    <string name="tools_algebra_digits">Цифры</string>
+    <string name="tools_algebra_next_prime">Следующее простое</string>
+    <string name="tools_algebra_previous_prime">Предыдущее простое</string>
+    <string name="tools_algebra_prime_factorization">Разложение на простые множители</string>
+    <string name="tools_algebra_prime_no_factors_text">У числа 1 нет простых множителей</string>
+    <string name="tools_algebra_factor">Множитель</string>
+    <string name="tools_algebra_prime_no_factors_inline">1 (нет простых множителей)</string>
+    <string name="tools_algebra_prime_factorization_error">Разложение: %1$s</string>
+    <string name="tools_algebra_prime_skipped_note">Для чисел длиной более %1$d цифр разложение пропускается, чтобы экран оставался отзывчивым</string>
+    <string name="tools_algebra_prime_step_definition">Простое число — целое число больше 1 ровно с двумя делителями</string>
+    <string name="tools_algebra_prime_step_proven">Ни одно простое число до 1000 не делит это число, а детерминированные основания Миллера-Рабина не дали свидетеля</string>
+    <string name="tools_algebra_prime_step_probable">40 раундов Миллера-Рабина с фиксированными основаниями не выявили свидетеля — сильное вероятностное простое</string>
+    <string name="tools_algebra_prime_step_composite">Нахождение делителя, отличного от 1 и самого числа, доказывает, что число составное</string>
+    <string name="tools_algebra_prime_step_divisor_found">Найден делитель: %1$s</string>
+    <string name="tools_algebra_prime_select_note">Выделите любое длинное число, чтобы скопировать его; в поле результата также есть кнопка копирования.</string>
+    <string name="tools_algebra_prime_formula_explanation">Малые множители находятся перебором делителей; затем тест Миллера-Рабина доказывает простоту ниже 3.3 × 10^24 и даёт очень надёжный ответ «вероятно простое» выше него.</string>
+    <string name="tools_algebra_prime_var_miller_rabin">проверяет свидетелей a^d mod n, чтобы исключить составные числа</string>
+    <string name="tools_algebra_prime_var_proven">истинно, если тест точен для данного размера</string>
+    <string name="tools_algebra_prime_trial_note">Разложение выполняется перебором простых делителей до 1000, затем разложением Полларда ρ с точными проверками; произведение найденных множителей сверяется с исходным числом.</string>
+    <string name="tools_algebra_random_mode_integer">Целые числа</string>
+    <string name="tools_algebra_random_mode_decimal">Десятичные числа</string>
+    <string name="tools_algebra_random_parity_any">Любая</string>
+    <string name="tools_algebra_random_parity_odd">Нечётные</string>
+    <string name="tools_algebra_random_parity_even">Чётные</string>
+    <string name="tools_algebra_random_min_inclusive">Минимум (включительно)</string>
+    <string name="tools_algebra_random_max_inclusive">Максимум (включительно)</string>
+    <string name="tools_algebra_random_how_many">Сколько</string>
+    <string name="tools_algebra_random_decimal_places">Знаки после запятой</string>
+    <string name="tools_algebra_random_parity">Чётность</string>
+    <string name="tools_algebra_random_generation_options">Параметры генерации</string>
+    <string name="tools_algebra_random_unique">Уникальные значения</string>
+    <string name="tools_algebra_random_unique_description">Каждое значение встречается не более одного раза (диапазон должен быть достаточно большим)</string>
+    <string name="tools_algebra_random_seed_optional">Начальное значение (необязательно)</string>
+    <string name="tools_algebra_random_secure">Криптографически стойкий</string>
+    <string name="tools_algebra_random_secure_description">Использовать java.security.SecureRandom вместо java.util.Random; начальное значение игнорируется</string>
+    <string name="tools_algebra_random_error_count_min">Введите целое количество не меньше 1</string>
+    <string name="tools_algebra_random_error_max_count">За раз можно сгенерировать не более %1$d значений</string>
+    <string name="tools_algebra_random_error_seed">Начальное значение должно быть целым числом</string>
+    <string name="tools_algebra_random_error_minmax_whole">Введите целые числа для минимума и максимума</string>
+    <string name="tools_algebra_random_error_minmax_valid">Введите корректные числа для минимума и максимума</string>
+    <string name="tools_algebra_random_error_places_range">Количество знаков после запятой должно быть от 0 до 12</string>
+    <string name="tools_algebra_random_generated_values">Сгенерированные значения</string>
+    <plurals name="tools_algebra_random_generated_label">
+        <item quantity="one">Сгенерировано %1$d значение</item>
+        <item quantity="few">Сгенерировано %1$d значения</item>
+        <item quantity="many">Сгенерировано %1$d значений</item>
+        <item quantity="other">Сгенерировано %1$d значения</item>
+    </plurals>
+    <string name="tools_algebra_random_caption_secure">Стойкая случайность (java.security.SecureRandom)</string>
+    <string name="tools_algebra_random_caption_seeded">С начальным значением %1$s — воспроизводимо</string>
+    <string name="tools_algebra_random_caption_insecure">java.util.Random — не криптографически стойкий</string>
+    <string name="tools_algebra_random_all_values">Все значения</string>
+    <string name="tools_algebra_random_formula_explanation">Целые числа равномерно выбираются из диапазона (при необходимости с фильтрацией по чётности), десятичные — равномерно из сетки с выбранным числом знаков после запятой.</string>
+    <string name="tools_algebra_random_var_seed">воспроизводит один и тот же список для java.util.Random</string>
+    <string name="tools_algebra_random_var_secure">java.security.SecureRandom, подходит для секретов</string>
+    <string name="tools_algebra_combo_combinations">Сочетания</string>
+    <string name="tools_algebra_combo_permutations">Перестановки</string>
+    <string name="tools_algebra_probability">Вероятность</string>
+    <string name="tools_algebra_combo_error_enter_n">Введите n</string>
+    <string name="tools_algebra_combo_error_n_whole">n должно быть целым числом</string>
+    <string name="tools_algebra_combo_error_enter_r">Введите r</string>
+    <string name="tools_algebra_combo_error_r_whole">r должно быть целым числом</string>
+    <string name="tools_algebra_combo_population">Совокупность N</string>
+    <string name="tools_algebra_combo_special">Особые элементы K (например, победители розыгрыша)</string>
+    <string name="tools_algebra_combo_drawn">Извлечено элементов n</string>
+    <string name="tools_algebra_combo_matches">Точные совпадения k</string>
+    <string name="tools_algebra_combo_note">Гипергеометрическая модель: среди N элементов K особых; извлекаются n без возвращения. Результат — вероятность ровно k совпадений.</string>
+    <string name="tools_algebra_combo_pool_size">n (размер набора)</string>
+    <string name="tools_algebra_combo_chosen">r (выбрано)</string>
+    <string name="tools_algebra_combo_caption_rounded">Округлено до %1$d значащих цифр</string>
+    <string name="tools_algebra_combo_caption_exact">Точное значение — прокрутите поле ниже, чтобы прочитать или скопировать каждую цифру</string>
+    <string name="tools_algebra_exact_value">Точное значение</string>
+    <string name="tools_algebra_combo_digits_note">Число цифр: %1$d; вычислено с точной арифметикой BigInteger</string>
+    <string name="tools_algebra_combo_one_in">Один из</string>
+    <string name="tools_algebra_combo_probability_explanation">Любой набор из n извлечённых элементов равновероятен, поэтому вероятность — число благоприятных исходов, делённое на все возможные.</string>
+    <string name="tools_algebra_combo_var_pool">размер набора</string>
+    <string name="tools_algebra_combo_var_selected">сколько элементов выбрано</string>
+    <string name="tools_algebra_combo_var_population">совокупность, особые элементы, извлечённые элементы, точные совпадения</string>
+    <string name="tools_algebra_combo_small_note">Малый результат: %1$s — сравните C и P для тех же n и r, чтобы увидеть множитель r!.</string>
+    <string name="tools_algebra_combo_saved_combination">C(%1$s, %2$s)</string>
+    <string name="tools_algebra_combo_saved_permutation">P(%1$s, %2$s)</string>
+    <string name="tools_algebra_combo_saved_probability">P(ровно %1$s из %2$s) из %3$s при %4$s особых элементах</string>
+    <string name="tools_algebra_proportion_mode_direct">Прямая a/b = c/d</string>
+    <string name="tools_algebra_proportion_mode_inverse">Обратная a·b = c·d</string>
+    <string name="tools_algebra_unknown">Неизвестное</string>
+    <string name="tools_algebra_proportion_a_direct">a (числитель, слева)</string>
+    <string name="tools_algebra_proportion_b_direct">b (знаменатель, слева)</string>
+    <string name="tools_algebra_proportion_c_direct">c (числитель, справа)</string>
+    <string name="tools_algebra_proportion_d_direct">d (знаменатель, справа)</string>
+    <string name="tools_algebra_proportion_a_inverse">x₁ (первая величина)</string>
+    <string name="tools_algebra_proportion_b_inverse">y₁ (первая пара)</string>
+    <string name="tools_algebra_proportion_c_inverse">x₂ (вторая величина)</string>
+    <string name="tools_algebra_proportion_d_inverse">y₂ (вторая пара)</string>
+    <string name="tools_algebra_proportion_unknown_placeholder">неизвестное</string>
+    <string name="tools_algebra_proportion_solve_error">Заполните три известных значения; неизвестно только %1$s</string>
+    <string name="tools_algebra_proportion_label_direct">Решите a / b = c / d относительно %1$s</string>
+    <string name="tools_algebra_proportion_label_inverse">Решите a × b = c × d относительно %1$s</string>
+    <string name="tools_algebra_proportion_saved">Пропорция %1$s, решение для %2$s: %3$s</string>
+    <string name="tools_algebra_verification">Проверка</string>
+    <string name="tools_algebra_proportion_explanation_direct">Два отношения равны: с ростом a c растёт в той же пропорции. Три значения определяют четвёртое.</string>
+    <string name="tools_algebra_proportion_explanation_inverse">Обратная пропорция: когда одна величина растёт, другая уменьшается так, что произведение остаётся неизменным (например, рабочие × дни).</string>
+    <string name="tools_algebra_proportion_var_first">первая пара пропорции</string>
+    <string name="tools_algebra_proportion_var_second">вторая пара пропорции</string>
+    <string name="tools_algebra_proportion_note_direct">Нулевой знаменатель делает пропорцию неопределённой, поэтому b и d не должны быть нулём.</string>
+    <string name="tools_algebra_proportion_note_inverse">Значение, которое вы ищете, не должно делиться на ноль: сомножитель в его произведении не должен быть нулём.</string>
+    <string name="tools_algebra_average_mean">Среднее</string>
+    <string name="tools_algebra_average_weighted">Взвешенное</string>
+    <string name="tools_algebra_average_median">Медиана</string>
+    <string name="tools_algebra_average_mode">Мода</string>
+    <string name="tools_algebra_average_geometric">Геометрическое</string>
+    <string name="tools_algebra_average_geometric_mean">Среднее геометрическое</string>
+    <string name="tools_algebra_average_error_enter_data">Введите хотя бы одно число</string>
+    <string name="tools_algebra_average_data_explanation">Введите набор данных числами, разделёнными запятыми, точками с запятой или переводами строк.</string>
+    <plurals name="tools_algebra_average_arithmetic_label">
+        <item quantity="one">Среднее арифметическое %1$d значения</item>
+        <item quantity="few">Среднее арифметическое %1$d значений</item>
+        <item quantity="many">Среднее арифметическое %1$d значений</item>
+        <item quantity="other">Среднее арифметическое %1$d значения</item>
+    </plurals>
+    <string name="tools_algebra_average_step_add">Сложите все значения: %1$s = %2$s</string>
+    <string name="tools_algebra_average_step_divide_count">Разделите на количество: %1$s ÷ %2$d</string>
+    <string name="tools_algebra_average_explanation_mean">Среднее арифметическое равномерно распределяет сумму между всеми значениями.</string>
+    <string name="tools_algebra_average_var_sum">сумма всех значений</string>
+    <string name="tools_algebra_average_var_count">сколько значений</string>
+    <string name="tools_algebra_average_weighted_mean">Взвешенное среднее</string>
+    <string name="tools_algebra_average_error_weights_count">Укажите по одному весу на каждое значение: значений %1$d, а весов %2$d</string>
+    <string name="tools_algebra_average_error_weights_nonnegative">Укажите по одному неотрицательному весу на каждое значение</string>
+    <plurals name="tools_algebra_average_weighted_label">
+        <item quantity="one">Взвешенное среднее %1$d значения</item>
+        <item quantity="few">Взвешенное среднее %1$d значений</item>
+        <item quantity="many">Взвешенное среднее %1$d значений</item>
+        <item quantity="other">Взвешенное среднее %1$d значения</item>
+    </plurals>
+    <string name="tools_algebra_average_caption_total_weight">Сумма весов: %1$s</string>
+    <string name="tools_algebra_average_step_multiply_weight">Умножьте каждое значение на его вес: %1$s</string>
+    <string name="tools_algebra_average_step_products_sum">Сумма произведений: %1$s</string>
+    <string name="tools_algebra_average_step_divide_weight">Разделите на сумму весов: %1$s ÷ %2$s</string>
+    <string name="tools_algebra_average_explanation_weighted">Веса показывают вклад каждого значения; веса должны быть неотрицательными и не все равны нулю.</string>
+    <string name="tools_algebra_average_explanation_weighted_short">Каждое значение умножается на свой вес перед усреднением.</string>
+    <string name="tools_algebra_average_explanation_weighted_contributes">Веса показывают вклад каждого значения.</string>
+    <plurals name="tools_algebra_average_median_label">
+        <item quantity="one">Медиана %1$d значения</item>
+        <item quantity="few">Медиана %1$d значений</item>
+        <item quantity="many">Медиана %1$d значений</item>
+        <item quantity="other">Медиана %1$d значения</item>
+    </plurals>
+    <string name="tools_algebra_average_median_middle_odd">центральное значение равно %1$s</string>
+    <string name="tools_algebra_average_median_middle_even">два средних значения — %1$s и %2$s; усредните их</string>
+    <string name="tools_algebra_average_step_sort">Отсортируйте значения: %1$s</string>
+    <string name="tools_algebra_average_step_with_count">Для %1$d значений: %2$s</string>
+    <string name="tools_algebra_average_explanation_median">Медиана делит данные пополам и не зависит от того, насколько экстремальны значения.</string>
+    <string name="tools_algebra_average_caption_no_mode">Каждое значение встречается ровно один раз, поэтому моды нет</string>
+    <string name="tools_algebra_average_explanation_no_mode">У набора данных нет моды, когда все значения встречаются одинаково часто.</string>
+    <string name="tools_algebra_average_modes_count">Моды (%1$d)</string>
+    <string name="tools_algebra_average_step_count_frequency">Подсчитайте частоту каждого значения</string>
+    <string name="tools_algebra_average_step_appears_most">%1$s встречается чаще всего</string>
+    <string name="tools_algebra_average_step_shared_frequency">Несколько значений имеют одинаковую максимальную частоту: %1$s</string>
+    <string name="tools_algebra_average_explanation_mode">Набор данных может иметь одну моду, несколько мод (мультимодальный) или не иметь её вовсе.</string>
+    <plurals name="tools_algebra_average_geometric_label">
+        <item quantity="one">Среднее геометрическое %1$d значения</item>
+        <item quantity="few">Среднее геометрическое %1$d значений</item>
+        <item quantity="many">Среднее геометрическое %1$d значений</item>
+        <item quantity="other">Среднее геометрическое %1$d значения</item>
+    </plurals>
+    <string name="tools_algebra_average_caption_irrational">Приблизительно — иррациональный корень</string>
+    <string name="tools_algebra_average_step_multiply_values">Перемножьте все значения: %1$s = %2$s</string>
+    <string name="tools_algebra_average_step_nth_root">Извлеките %1$d-й корень из произведения</string>
+    <string name="tools_algebra_average_explanation_geometric">Полезно для темпов роста и отношений; каждое значение должно быть строго положительным.</string>
+    <string name="tools_algebra_data_set">Набор данных</string>
+    <string name="tools_algebra_weights">Веса</string>
+    <string name="tools_algebra_data_summary">Сводка данных</string>
+    <string name="tools_algebra_minimum">Минимум</string>
+    <string name="tools_algebra_maximum">Максимум</string>
+    <string name="tools_algebra_sorted">Отсортировано</string>
+    <string name="tools_algebra_modes">Моды</string>
+    <string name="tools_algebra_none_unique">нет (все значения уникальны)</string>
+    <string name="tools_algebra_value_weight_row">Значение %1$d × вес</string>
+    <string name="tools_algebra_average_note">Разделяйте числа запятыми, точками с запятой или переводами строк. Пробелы внутри числа считаются группировкой разрядов (1 234 = 1234).</string>
+    <plurals name="tools_algebra_average_saved">
+        <item quantity="one">%1$s %2$d значения</item>
+        <item quantity="few">%1$s %2$d значений</item>
+        <item quantity="many">%1$s %2$d значений</item>
+        <item quantity="other">%1$s %2$d значения</item>
+    </plurals>
+    <string name="tools_algebra_average_saved_mean">среднее арифметическое</string>
+    <string name="tools_algebra_average_saved_weighted">взвешенное среднее</string>
+    <string name="tools_algebra_average_saved_median">медиана</string>
+    <string name="tools_algebra_average_saved_mode">мода</string>
+    <string name="tools_algebra_average_saved_geometric">среднее геометрическое</string>
+    <string name="tools_algebra_ratio_label">Отношение</string>
+    <string name="tools_algebra_ratio_simplified">Упрощённое отношение</string>
+    <string name="tools_algebra_ratio_scaled">Масштабированное отношение</string>
+    <string name="tools_algebra_ratio_shares">Доли</string>
+    <string name="tools_algebra_ratio_unknown_share">Неизвестная доля</string>
+    <string name="tools_algebra_ratio_combined">Объединённое отношение</string>
+    <string name="tools_algebra_ratio_comparison">Сравнение</string>
+    <string name="tools_algebra_ratio_chained">Цепочка отношений</string>
+    <string name="tools_algebra_ratio_error_scale_factor">Введите корректный масштабный коэффициент</string>
+    <string name="tools_algebra_ratio_error_total">Введите корректную сумму</string>
+    <string name="tools_algebra_ratio_error_decimal_places">Количество знаков после запятой должно быть от 0 до 12</string>
+    <string name="tools_algebra_ratio_error_known_share">Введите корректную известную долю</string>
+    <string name="tools_algebra_ratio_error_terms_whole">Члены отношения должны быть целыми числами</string>
+    <string name="tools_algebra_ratio_caption_divisor">Разделено на наибольший общий делитель %1$s</string>
+    <plurals name="tools_algebra_ratio_caption_unallocated">
+        <item quantity="one">Доли в сумме дают %1$s; %2$s нельзя показать с %3$d знаком после запятой</item>
+        <item quantity="few">Доли в сумме дают %1$s; %2$s нельзя показать с %3$d знаками после запятой</item>
+        <item quantity="many">Доли в сумме дают %1$s; %2$s нельзя показать с %3$d знаками после запятой</item>
+        <item quantity="other">Доли в сумме дают %1$s; %2$s нельзя показать с %3$d знака после запятой</item>
+    </plurals>
+    <string name="tools_algebra_ratio_caption_remainder">Остаток %1$s раздавался по одной единице за раз</string>
+    <string name="tools_algebra_ratio_caption_exact_shares">Доли в точности дают %1$s</string>
+    <string name="tools_algebra_ratio_caption_chained">%1$s объединено с %2$s через связывающий член</string>
+    <string name="tools_algebra_ratio_terms">Члены</string>
+    <string name="tools_algebra_ratio_integers_after_decimals">Целые числа после устранения десятичных дробей</string>
+    <string name="tools_algebra_ratio_greatest_common_divisor">Наибольший общий делитель</string>
+    <string name="tools_algebra_ratio_simplified_form">Упрощённая форма</string>
+    <string name="tools_algebra_ratio_one_unit">Одна единица отношения</string>
+    <string name="tools_algebra_ratio_known_term">Известный член %1$d</string>
+    <string name="tools_algebra_ratio_first_rescaled">Первое отношение после масштабирования</string>
+    <string name="tools_algebra_ratio_second_rescaled">Второе отношение после масштабирования</string>
+    <string name="tools_algebra_ratio_first_decimal">Первое отношение в виде десятичной дроби</string>
+    <string name="tools_algebra_ratio_second_decimal">Второе отношение в виде десятичной дроби</string>
+    <string name="tools_algebra_ratio_label_multiplied">Отношение, умноженное на %1$s</string>
+    <string name="tools_algebra_ratio_label_split">Разделить %1$s в отношении %2$s</string>
+    <string name="tools_algebra_ratio_label_term">Член %1$d отношения %2$s</string>
+    <string name="tools_algebra_ratio_share">Доля %1$d</string>
+    <string name="tools_algebra_ratio_share_term">Доля %1$d (член %2$s)</string>
+    <string name="tools_algebra_ratio_step_verification">Проверка: %1$s</string>
+    <string name="tools_algebra_ratio_relation_less">Первое отношение меньше</string>
+    <string name="tools_algebra_ratio_relation_equal">Отношения равны</string>
+    <string name="tools_algebra_ratio_relation_greater">Первое отношение больше</string>
+    <string name="tools_algebra_ratio_explanation_simplify">Деление каждого члена на наибольший общий делитель даёт наименьшие целые числа с тем же отношением.</string>
+    <string name="tools_algebra_ratio_explanation_scale">Масштабирование умножает каждый член на одно и то же положительное число, поэтому значение отношения сохраняется.</string>
+    <string name="tools_algebra_ratio_explanation_split">Каждая доля пропорциональна своему члену; остаток распределяется по одной единице, начиная с наибольшей дробной части.</string>
+    <string name="tools_algebra_ratio_explanation_unknown">Отношение определяет, сколько единиц соответствует каждому члену; зная любую долю, можно найти размер единицы.</string>
+    <string name="tools_algebra_ratio_explanation_combine">Последний член первого отношения и первый член второго описывают одну и ту же величину, поэтому оба отношения приводятся к этому общему значению перед объединением.</string>
+    <string name="tools_algebra_ratio_explanation_compare">Решение принимается по точному перекрёстному умножению; десятичные значения для показа округляются до 12 значащих цифр.</string>
+    <string name="tools_algebra_ratio_mode_simplify">Упростить</string>
+    <string name="tools_algebra_ratio_mode_scale">Масштабировать</string>
+    <string name="tools_algebra_ratio_mode_split_total">Разделить сумму</string>
+    <string name="tools_algebra_ratio_mode_unknown_part">Неизвестная часть</string>
+    <string name="tools_algebra_ratio_mode_combine">Объединить</string>
+    <string name="tools_algebra_ratio_mode_compare">Сравнить</string>
+    <string name="tools_algebra_ratio_scale_factor">Масштабный коэффициент</string>
+    <string name="tools_algebra_ratio_total_to_split">Сумма для деления</string>
+    <string name="tools_algebra_ratio_decimal_places_money">Знаки после запятой для денег</string>
+    <string name="tools_algebra_ratio_known_term_number">Номер известного члена (с 1)</string>
+    <string name="tools_algebra_ratio_known_share">Известная доля</string>
+    <string name="tools_algebra_ratio_unknown_term_number">Номер неизвестного члена (с 1)</string>
+    <string name="tools_algebra_ratio_first_ratio">Первое отношение</string>
+    <string name="tools_algebra_ratio_second_ratio">Второе отношение</string>
+    <string name="tools_algebra_ratio_note_combine">Для объединения нужен общий связывающий элемент: последний член первого отношения означает то же, что первый член второго.</string>
+    <string name="tools_algebra_ratio_note_compare">Отношения сравниваются как дроби (a ÷ b); допуск не нужен, потому что перекрёстные произведения точны.</string>
+    <string name="tools_algebra_ratio_saved_simplify">упрощение</string>
+    <string name="tools_algebra_ratio_saved_scale">масштабирование</string>
+    <string name="tools_algebra_ratio_saved_split">разделение суммы</string>
+    <string name="tools_algebra_ratio_saved_unknown">неизвестная часть</string>
+    <string name="tools_algebra_ratio_saved_combine">объединение</string>
+    <string name="tools_algebra_ratio_saved_compare">сравнение</string>
+    <string name="tools_algebra_percentage_whole">Целое</string>
+    <string name="tools_algebra_percentage">Проценты</string>
+    <string name="tools_algebra_percentage_change">Изменение</string>
+    <string name="tools_algebra_percentage_original_value">Исходное значение</string>
+    <string name="tools_algebra_percentage_final_value">Конечное значение</string>
+    <string name="tools_algebra_percentage_difference">Разность</string>
+    <string name="tools_algebra_percentage_relative_difference">Относительная разность</string>
+    <string name="tools_algebra_percentage_error_valid_part">Введите корректную часть</string>
+    <string name="tools_algebra_percentage_error_valid_whole">Введите корректное целое</string>
+    <string name="tools_algebra_percentage_error_zero_part" formatted="false">Часть не может составлять 0% значения, поэтому целое не определено</string>
+    <string name="tools_algebra_percentage_error_starting">Введите корректное начальное значение</string>
+    <string name="tools_algebra_percentage_error_final">Введите корректное конечное значение</string>
+    <string name="tools_algebra_percentage_error_first_percentage">Введите корректный первый процент</string>
+    <string name="tools_algebra_percentage_error_second_percentage">Введите корректный второй процент</string>
+    <string name="tools_algebra_percentage_error_first_value">Введите корректное первое значение</string>
+    <string name="tools_algebra_percentage_error_second_value">Введите корректное второе значение</string>
+    <string name="tools_algebra_percentage_unit_points">процентные пункты</string>
+    <string name="tools_algebra_percentage_increase">увеличение</string>
+    <string name="tools_algebra_percentage_decrease">уменьшение</string>
+    <string name="tools_algebra_percentage_no_change">без изменений</string>
+    <string name="tools_algebra_percentage_formula_percent_of">сумма = значение × процент ÷ 100</string>
+    <string name="tools_algebra_percentage_formula_percent_of_incomplete">сумма = значение × p ÷ 100</string>
+    <string name="tools_algebra_percentage_symbol_value">значение</string>
+    <string name="tools_algebra_percentage_label_percent_of">%1$s%% от %2$s</string>
+    <string name="tools_algebra_percentage_label_is_percent_of">%1$s — это %2$s%% от</string>
+    <string name="tools_algebra_percentage_label_as_percentage">%1$s в процентах от %2$s</string>
+    <string name="tools_algebra_percentage_label_change">Изменение с %1$s до %2$s</string>
+    <string name="tools_algebra_percentage_label_original">Исходное значение до %1$s%% %2$s</string>
+    <plurals name="tools_algebra_percentage_label_final">
+        <item quantity="one">Конечное значение после %1$d изменения</item>
+        <item quantity="few">Конечное значение после %1$d изменений</item>
+        <item quantity="many">Конечное значение после %1$d изменений</item>
+        <item quantity="other">Конечное значение после %1$d изменения</item>
+    </plurals>
+    <string name="tools_algebra_percentage_label_compared">%1$s%% по сравнению с %2$s%%</string>
+    <string name="tools_algebra_percentage_label_relative">Относительная разность между %1$s и %2$s</string>
+    <string name="tools_algebra_percentage_caption_change">%1$s%% %2$s</string>
+    <string name="tools_algebra_percentage_caption_effective">Эффективное изменение: %1$s%%</string>
+    <string name="tools_algebra_percentage_row_fraction">Процент как дробь</string>
+    <string name="tools_algebra_percentage_row_base">Базовое значение</string>
+    <string name="tools_algebra_percentage_row_fraction_of_whole">Доля от целого</string>
+    <string name="tools_algebra_percentage_row_absolute_change">Абсолютное изменение</string>
+    <string name="tools_algebra_percentage_row_ratio_end_start">Отношение (конец ÷ начало)</string>
+    <string name="tools_algebra_percentage_row_double_change">Возведите в квадрат: изменение ×2 дало бы</string>
+    <string name="tools_algebra_percentage_row_multiplier">Множитель</string>
+    <string name="tools_algebra_percentage_row_check">Проверка: исходное × множитель</string>
+    <string name="tools_algebra_percentage_row_total_change">Общее изменение</string>
+    <string name="tools_algebra_percentage_row_simple_sum">Простая сумма процентов</string>
+    <string name="tools_algebra_percentage_row_reversed">Обратная разность</string>
+    <string name="tools_algebra_percentage_row_relative_change">Относительное изменение от %1$s%%</string>
+    <string name="tools_algebra_percentage_row_absolute_difference">Абсолютная разность</string>
+    <string name="tools_algebra_percentage_row_mean_reference">Среднее (эталон)</string>
+    <string name="tools_algebra_percentage_row_after">После %1$s%%</string>
+    <string name="tools_algebra_percentage_step_write_fraction">Запишите процент как дробь: %1$s%% = %1$s ÷ 100</string>
+    <string name="tools_algebra_percentage_step_multiply_value">Умножьте на значение: %1$s × %2$s ÷ 100</string>
+    <string name="tools_algebra_percentage_step_result">Результат: %1$s</string>
+    <string name="tools_algebra_percentage_step_part_formula">part = whole × p ÷ 100</string>
+    <string name="tools_algebra_percentage_step_rearrange">Преобразуйте: whole = part × 100 ÷ p</string>
+    <string name="tools_algebra_percentage_step_whole_calc">whole = %1$s × 100 ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_divide_part">Разделите часть на целое: %1$s ÷ %2$s</string>
+    <string name="tools_algebra_percentage_step_multiply_hundred">Умножьте на 100, чтобы получить проценты: × 100</string>
+    <string name="tools_algebra_percentage_step_result_percent">Результат: %1$s%%</string>
+    <string name="tools_algebra_percentage_step_subtract">Вычтите начальное значение из конечного: %1$s − %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_divide_start">Разделите на начальное значение: %1$s ÷ %2$s</string>
+    <string name="tools_algebra_percentage_step_multiply_percent">Умножьте на 100: %1$s%%</string>
+    <string name="tools_algebra_percentage_step_final_formula">final = original × (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_formula">original = final ÷ (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_calc">original = %1$s ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_start">Начните с %1$s</string>
+    <string name="tools_algebra_percentage_step_apply">Примените %1$s%%: умножьте на %2$s</string>
+    <string name="tools_algebra_percentage_step_final">Конечное значение: %1$s</string>
+    <string name="tools_algebra_percentage_step_compound">Проценты начисляются сложным образом — их нельзя просто складывать (%1$s%% и %2$s%%)</string>
+    <string name="tools_algebra_percentage_step_subtract_second">Вычтите второй процент из первого</string>
+    <string name="tools_algebra_percentage_step_points_calc">%1$s − %2$s = %3$s процентных пунктов</string>
+    <string name="tools_algebra_percentage_step_points_meaning">Процентные пункты сравнивают два процента напрямую; относительное изменение делится на начальный процент</string>
+    <string name="tools_algebra_percentage_step_abs_difference">Абсолютная разность: |%1$s − %2$s| = %3$s</string>
+    <string name="tools_algebra_percentage_step_mean">Среднее как эталон: (%1$s + %2$s) ÷ 2 = %3$s</string>
+    <string name="tools_algebra_percentage_step_scale_hundred">Разделите и приведите к 100: %1$s%%</string>
+    <string name="tools_algebra_percentage_explanation_percent_of" formatted="false">Процент — это доля от 100, поэтому p% от значения равно значение × p ÷ 100.</string>
+    <string name="tools_algebra_percentage_explanation_find_whole" formatted="false">Обратите p% = часть ÷ целое × 100, чтобы найти целое по части и её проценту.</string>
+    <string name="tools_algebra_percentage_explanation_what_percent">Выражает часть как долю от эталонного значения, приведённую к 100.</string>
+    <string name="tools_algebra_percentage_explanation_change">Положительный результат означает увеличение, отрицательный — уменьшение. Начальное значение не должно быть нулём.</string>
+    <string name="tools_algebra_percentage_explanation_original">Отмените процентное изменение делением на множитель, который дал конечное значение.</string>
+    <string name="tools_algebra_percentage_explanation_successive">Каждое изменение применяется к результату предыдущего, поэтому процентные изменения перемножаются, а не складываются.</string>
+    <string name="tools_algebra_percentage_explanation_points" formatted="false">Переход от 5% к 7% — это +2 процентных пункта, что также равно +40% относительного изменения.</string>
+    <string name="tools_algebra_percentage_explanation_relative">Среднее служит эталоном, поэтому результат симметричен: при перестановке двух значений разность не меняется.</string>
+    <string name="tools_algebra_percentage_var_amount">величина, от которой берётся процент</string>
+    <string name="tools_algebra_percentage_var_p" formatted="false">процент, например 15 для 15%</string>
+    <string name="tools_algebra_percentage_var_expressing">выражаемая величина</string>
+    <string name="tools_algebra_percentage_var_reference">эталонное значение (не должно быть нулём)</string>
+    <string name="tools_algebra_percentage_var_starting">начальное значение</string>
+    <string name="tools_algebra_percentage_var_signed">каждый процент со знаком (+ вверх, − вниз)</string>
+    <string name="tools_algebra_percentage_var_later">более поздний процент</string>
+    <string name="tools_algebra_percentage_var_earlier">более ранний процент</string>
+    <string name="tools_algebra_percentage_mode_percent_of">Процент от</string>
+    <string name="tools_algebra_percentage_mode_find_whole" formatted="false">% от</string>
+    <string name="tools_algebra_percentage_mode_what_percent" formatted="false">Какой %</string>
+    <string name="tools_algebra_percentage_mode_original">Исходное</string>
+    <string name="tools_algebra_percentage_mode_successive">Последовательные</string>
+    <string name="tools_algebra_percentage_mode_points">Пункты</string>
+    <string name="tools_algebra_percentage_mode_relative">Относительное</string>
+    <string name="tools_algebra_percentage_part">Часть</string>
+    <string name="tools_algebra_percentage_whole_reference">Целое (эталон)</string>
+    <string name="tools_algebra_percentage_starting_value">Начальное значение</string>
+    <string name="tools_algebra_percentage_percentage_change">Процентное изменение</string>
+    <string name="tools_algebra_percentage_changes">Процентные изменения</string>
+    <string name="tools_algebra_percentage_first_percentage">Первый процент</string>
+    <string name="tools_algebra_percentage_second_percentage">Второй процент</string>
+    <string name="tools_algebra_percentage_first_value">Первое значение</string>
+    <string name="tools_algebra_percentage_second_value">Второе значение</string>
+    <string name="tools_algebra_percentage_increase_toggle">Изменение было увеличением</string>
+    <string name="tools_algebra_percentage_decrease_hint">Отключите, если конечное значение получилось уменьшением</string>
+    <string name="tools_algebra_percentage_changes_note">Положительные числа увеличивают значение, отрицательные — уменьшают. Разделяйте изменения запятыми или переводами строк.</string>
+    <string name="tools_algebra_percentage_saved">%1$s · режим %2$s</string>
+    <string name="tools_algebra_percentage_saved_percent_of">процент от</string>
+    <string name="tools_algebra_percentage_saved_find_whole" formatted="false">% от (найти целое)</string>
+    <string name="tools_algebra_percentage_saved_what_percent" formatted="false">какой %</string>
+    <string name="tools_algebra_percentage_saved_change">изменение</string>
+    <string name="tools_algebra_percentage_saved_original">исходное</string>
+    <string name="tools_algebra_percentage_saved_successive">последовательные</string>
+    <string name="tools_algebra_percentage_saved_points">пункты</string>
+    <string name="tools_algebra_percentage_saved_relative">относительное</string>
+    <string name="tools_algebra_equations_linear">Линейное</string>
+    <string name="tools_algebra_equations_quadratic">Квадратное</string>
+    <string name="tools_algebra_equations_system_mode">Система 2×2</string>
+    <string name="tools_algebra_equations_linear_equation">Линейное уравнение</string>
+    <string name="tools_algebra_equations_quadratic_equation">Квадратное уравнение</string>
+    <string name="tools_algebra_equations_system">Система 2 × 2</string>
+    <string name="tools_algebra_equations_error_for_coefficient">Введите корректное число для %1$s</string>
+    <string name="tools_algebra_equations_every_value">Любое значение %1$s</string>
+    <string name="tools_algebra_equations_solved_variable">%1$s = %2$s</string>
+    <string name="tools_algebra_equations_two_roots">%1$s₁ = %2$s, %1$s₂ = %3$s</string>
+    <string name="tools_algebra_equations_complex_roots">Нет действительных корней; %1$s = %2$s или %1$s = %3$s</string>
+    <string name="tools_algebra_equations_no_real_solution">Нет действительного решения</string>
+    <string name="tools_algebra_equations_caption_identity">0 = 0 — уравнение является тождеством</string>
+    <string name="tools_algebra_equations_caption_contradiction">Члены с переменной сокращаются, остаётся ложное утверждение</string>
+    <string name="tools_algebra_equations_caption_linear_route">Коэффициент при x² равен нулю, значит уравнение линейное</string>
+    <string name="tools_algebra_equations_caption_two_roots">Δ > 0: два различных действительных корня</string>
+    <string name="tools_algebra_equations_caption_double_root">Δ = 0: один двукратный корень</string>
+    <string name="tools_algebra_equations_caption_complex_roots">Δ &lt; 0: нет действительных корней, два комплексно-сопряжённых корня</string>
+    <string name="tools_algebra_equations_row_standard_form">Стандартная форма</string>
+    <string name="tools_algebra_equations_row_coefficient">Коэффициент при %1$s</string>
+    <string name="tools_algebra_equations_row_constant">Свободный член</string>
+    <string name="tools_algebra_equations_row_discriminant">Дискриминант Δ = b² − 4ac</string>
+    <string name="tools_algebra_equations_row_real_root">Действительный корень %1$d</string>
+    <string name="tools_algebra_equations_row_complex_root">Комплексный корень %1$d</string>
+    <string name="tools_algebra_equations_row_solution">Решение %1$d</string>
+    <string name="tools_algebra_equations_note_methods">Методы, применимые к этой системе: %1$s</string>
+    <string name="tools_algebra_equations_explanation_linear_error">Перенесите все члены влево, затем разделите на коэффициент при переменной.</string>
+    <string name="tools_algebra_equations_explanation_identity">Когда коэффициент и свободный член обращаются в нуль, уравнение верно при любом значении.</string>
+    <string name="tools_algebra_equations_explanation_contradiction">Противоречие не имеет решения: две стороны — параллельные прямые, которые никогда не пересекаются.</string>
+    <string name="tools_algebra_equations_explanation_linear_solution">Решение единственно, когда коэффициент при переменной не равен нулю.</string>
+    <string name="tools_algebra_equations_explanation_quadratic_error">Дискриминант b² − 4ac определяет число действительных корней.</string>
+    <string name="tools_algebra_equations_explanation_quadratic">Δ > 0 даёт два действительных корня, Δ = 0 — двукратный корень, Δ &lt; 0 — два комплексно-сопряжённых корня a ± bi.</string>
+    <string name="tools_algebra_equations_explanation_system">Каждое уравнение записано в виде a·x + b·y = c.</string>
+    <string name="tools_algebra_equations_system_hint">"Первое уравнение: a₁x + b₁y = c₁   ·   Второе уравнение: a₂x + b₂y = c₂"</string>
+    <string name="tools_algebra_equations_syntax_numbers">Числа: десятичные с . или , (2.5 или 2,5)</string>
+    <string name="tools_algebra_equations_syntax_variable">Переменная: одна буква или слово, по умолчанию x — можно ввести t, n, price …</string>
+    <string name="tools_algebra_equations_syntax_operators">"Операторы: +  −  × или *  ÷ или /  ^ (степень 0, 1 или 2)"</string>
+    <string name="tools_algebra_equations_syntax_implicit">Неявное умножение: 2x, 3(x+1), x(x−1) — всё работает</string>
+    <string name="tools_algebra_equations_syntax_fractions">Дроби: 1/2 x + 3 = 4 использует точную половину как коэффициент</string>
+    <string name="tools_algebra_equations_syntax_equals">В уравнении должен быть один знак =; обе стороны могут содержать переменную</string>
+    <string name="tools_algebra_equations_syntax_systems">Системы: введите шесть коэффициентов a₁, b₁, c₁, a₂, b₂, c₂ для a·x + b·y = c</string>
+    <string name="tools_algebra_equations_syntax_functions">Псевдонимы для степеней: sqr(x) и square(x) — это x², cube(x) — x³, pow(x, n) — x^n для n = 0, 1 или 2, а p означает π. cbrt и root(x, n) работают только когда корень из константы извлекается точно.</string>
+    <string name="tools_algebra_equations_saved_linear">линейное: %1$s</string>
+    <string name="tools_algebra_equations_saved_quadratic">квадратное: %1$s</string>
+    <string name="tools_algebra_equations_saved_system">система: %1$s x + %2$s y = %3$s ; %4$s x + %5$s y = %6$s</string>
+
+    <!-- Методы и статусы системы уравнений. -->
+    <string name="tools_algebra_system_method_automatic">Автоматически</string>
+    <string name="tools_algebra_system_method_cramer">Правило Крамера</string>
+    <string name="tools_algebra_system_method_substitution">Подстановка</string>
+    <string name="tools_algebra_system_method_elimination">Исключение</string>
+    <string name="tools_algebra_system_method_comparison">Сравнение</string>
+    <string name="tools_algebra_system_method_desc_automatic">Метод, подходящий для данных уравнений, выбирается автоматически.</string>
+    <string name="tools_algebra_system_method_desc_cramer">Определитель коэффициентов сразу даёт каждую переменную.</string>
+    <string name="tools_algebra_system_method_desc_substitution">Одно уравнение преобразуется и подставляется в другое.</string>
+    <string name="tools_algebra_system_method_desc_elimination">Уравнения складываются так, чтобы одна переменная сократилась.</string>
+    <string name="tools_algebra_system_method_desc_comparison">Оба уравнения записываются с одной и той же переменной отдельно, после чего приравниваются.</string>
+    <string name="tools_algebra_system_status_infinitely_many">Бесконечно много решений</string>
+    <string name="tools_algebra_system_status_no_solution_conflict">Нет решений (уравнения противоречат друг другу)</string>
+    <string name="tools_algebra_system_status_no_solution_inconsistent">Нет решений (несовместная система)</string>
+    <string name="tools_algebra_system_status_no_real">Нет действительных решений</string>
+    <string name="tools_algebra_system_status_not_reached">Эту систему решатель не рассматривает</string>
+    <string name="tools_algebra_system_status_undetermined">Бесконечно много решений (%1$s не определено)</string>
+    <string name="tools_algebra_system_status_unique">Единственное решение: %1$s = %2$s, %3$s = %4$s</string>
+    <string name="tools_algebra_system_status_one">Одно решение: %1$s = %2$s, %3$s = %4$s</string>
+    <string name="tools_algebra_system_status_multiple">%1$d действительных решений</string>
+    <string name="tools_algebra_random_seed_placeholder">например, 42</string>
+</resources>

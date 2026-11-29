@@ -3,6 +3,8 @@ package com.calcsuite.engine.calculus
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.core.map
 import com.calcsuite.core.ok
 import java.math.BigDecimal
@@ -24,10 +26,10 @@ object DifferentiationEngine {
 
     fun derivative(expr: String, varName: String = "x"): CalcResult<DerivativeResult> = guarded {
         val parsed = CalculusParser.parse(expr)
-        if (parsed is CalcResult.Err) return err(parsed.error.kind, parsed.error.message)
+        if (parsed is CalcResult.Err) return err(parsed.error.kind, parsed.error.message, parsed.error.l10n)
         val node = (parsed as CalcResult.Ok).value
         val d = when (val r = differentiate(node, varName.lowercase())) {
-            is CalcResult.Err -> return err(r.error.kind, r.error.message)
+            is CalcResult.Err -> return err(r.error.kind, r.error.message, r.error.l10n)
             is CalcResult.Ok -> r.value
         }
         val simplified = Simplifier.simplify(d)
@@ -88,7 +90,10 @@ object DifferentiationEngine {
                 }
             }
             is Node.Pow -> powerDerivative(n, v)
-            is Node.Fun -> functionDerivative(n, v)
+            is Node.Fun -> {
+                val rewritten = CalculusFunctions.rewrite(n)
+                if (rewritten !== n) differentiateRaw(rewritten, v) else functionDerivative(n, v)
+            }
         }
     }
 
@@ -123,7 +128,8 @@ object DifferentiationEngine {
     }
 
     private fun functionDerivative(n: Node.Fun, v: String): CalcResult<Node> {
-        val arg = n.args.firstOrNull() ?: return err(ErrorKind.InvalidInput, "${n.name} needs an argument")
+        val arg = n.args.firstOrNull() ?: return errLocalized(ErrorKind.InvalidInput, "${n.name} needs an argument",
+                EngineErrorKeysCalculus.DERIVATIVE_NEEDS_ARGUMENT, n.name)
         val inner = differentiateRaw(arg, v)
         if (inner is CalcResult.Err) return inner
         val dInner = (inner as CalcResult.Ok).value
@@ -150,15 +156,34 @@ object DifferentiationEngine {
             "exp" -> Node.Fun("exp", listOf(arg))
             "sqrt" -> Node.Div(Node.Num(0.5), Node.Fun("sqrt", listOf(arg)))
             "cbrt" -> Node.Div(Node.Num(1.0 / 3.0), Node.Pow(Node.Fun("cbrt", listOf(arg)), Node.Num(2.0)))
-            "abs" -> Node.Fun("sign", listOf(arg))
+            // root(u, k) = u^(1/k), so d/du = u^(1/k − 1)/k. Only a numeric,
+            // non-zero degree can be differentiated symbolically; a variable
+            // degree keeps the existing "no symbolic derivative" error.
+            "root" -> {
+                val degree = (n.args.getOrNull(1) as? Node.Num)?.value
+                if (degree != null && degree != 0.0 && degree.isFinite()) {
+                    Node.Mul(
+                        Node.Num(1.0 / degree),
+                        Node.Pow(arg, Node.Num(1.0 / degree - 1.0)),
+                    )
+                } else {
+                    null
+                }
+            }
+            // |u|/u equals sign(u) away from zero, but unlike sign(0)=0 it
+            // remains undefined at the cusp. Evaluating d|u| there therefore
+            // reports a domain error instead of inventing a derivative.
+            "abs" -> Node.Div(Node.Fun("abs", listOf(arg)), arg)
             else -> null
         }
         if (outer == null) {
             // A NaN node used to travel silently through the engine and print as
             // "undefined". Say so at the point where the derivative is refused.
-            return err(
+            return errLocalized(
                 ErrorKind.Domain,
                 "No symbolic derivative is available for ${n.name}",
+                EngineErrorKeysCalculus.DERIVATIVE_NO_SYMBOLIC,
+                n.name,
             )
         }
         return ok(Node.Mul(outer, dInner))
@@ -215,11 +240,14 @@ object DifferentiationEngine {
         val plus = Evaluator.eval(node, mapOf(varName.lowercase() to at + h)).valueOrNull()
         val minus = Evaluator.eval(node, mapOf(varName.lowercase() to at - h)).valueOrNull()
         if (plus == null || minus == null) {
-            return err(ErrorKind.Domain, "The function is not defined near $varName = ${NodePrinter.format(at)}")
+            return errLocalized(ErrorKind.Domain,
+                "The function is not defined near $varName = ${NodePrinter.format(at)}",
+                EngineErrorKeysCalculus.DERIVATIVE_NOT_DEFINED_NEAR, varName, NodePrinter.format(at))
         }
         val derivative = (plus - minus) / (2 * h)
         if (!derivative.isFinite()) {
-            return err(ErrorKind.Overflow, "The numerical derivative is not representable")
+            return errLocalized(ErrorKind.Overflow, "The numerical derivative is not representable",
+                EngineErrorKeysCalculus.DERIVATIVE_NUMERICAL_NOT_REPRESENTABLE)
         }
         return ok(derivative)
     }
@@ -316,16 +344,19 @@ object Simplifier {
             }
         }
         is Node.Fun -> {
+            // Simplify the arguments first: exp(0·x) must fold to 1 just as
+            // exp(0) does, or an ODE basis prints exp(0)·cos(x).
+            val args = n.args.map { simplify(it) }
             // Fold log(e) -> 1 so e^x differentiates to e^x, not e^x·ln(e).
             val folded = when {
                 // ln(e) = 1, ln(π) = 1.1447… — fold to the numeric value so a
                 // derivative such as d/dx e^x comes out as e^x, not e^x·ln(e).
-                n.name == "ln" && n.args.size == 1 && n.args[0] is Node.Const ->
-                    Constants.value((n.args[0] as Node.Const).name)?.let { Node.Num(kotlin.math.ln(it)) }
-                n.name == "exp" && n.args.size == 1 && (n.args[0] as? Node.Num)?.value == 0.0 -> Node.Num(1.0)
+                n.name == "ln" && args.size == 1 && args[0] is Node.Const ->
+                    Constants.value((args[0] as Node.Const).name)?.let { Node.Num(kotlin.math.ln(it)) }
+                n.name == "exp" && args.size == 1 && (args[0] as? Node.Num)?.value == 0.0 -> Node.Num(1.0)
                 else -> null
             }
-            folded ?: Node.Fun(n.name, n.args.map { simplify(it) })
+            folded ?: Node.Fun(n.name, args)
         }
         else -> n
     }

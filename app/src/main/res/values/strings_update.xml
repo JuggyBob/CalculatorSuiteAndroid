@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Update card -->
+    <string name="update_card_title">Updates</string>
+    <string name="update_check_for_updates">Check for updates</string>
+    <string name="update_check">Check</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_check_on_start">Check on start</string>
+    <string name="update_check_on_start_description">Look for a newer version every time the app starts.</string>
+    <string name="update_startup_title">Update available</string>
+    <string name="update_startup_update">Update</string>
+    <string name="update_startup_dont_show_again">Don\'t show again for this version</string>
+    <string name="update_download_progress">Downloading %1$s of %2$s</string>
+    <string name="update_download_progress_unknown_total">Downloading %1$s</string>
+    <string name="update_cancel_download">Cancel the download</string>
+    <string name="update_download_update">Download the update</string>
+    <string name="update_open_release_page">Open the release page</string>
+    <string name="update_install_update">Install the update</string>
+    <string name="update_install_permission_note">Android will ask you to confirm the installation. The app cannot install anything by itself.</string>
+    <string name="update_no_package_note">The release was published, but it has no package that can be installed without guessing which one is meant. The release page has the files.</string>
+
+    <!-- About dialog -->
+    <string name="update_about_title">About Calc Suite</string>
+    <string name="update_installed_version">Installed version: %1$s</string>
+    <string name="update_latest_release">Latest release: %1$s · published %2$s</string>
+    <string name="update_latest_release_no_date">Latest release: %1$s</string>
+    <string name="update_latest_release_unreadable">The latest release could not be read.</string>
+    <string name="update_cached_notes_note">These are the notes of the last release that was read on this device.</string>
+    <string name="update_up_to_date">You have the newest version.</string>
+    <string name="update_available">Version %1$s is available to download.</string>
+    <string name="update_available_unknown">A newer version is available to download.</string>
+    <string name="update_downloading">Downloading the update…</string>
+    <string name="update_ready_to_install">The update is ready to install.</string>
+    <string name="update_no_package_about">The newest release has no package that can be installed from here.</string>
+    <string name="update_whats_new">What\'s new</string>
+    <string name="update_no_notes">This release has no notes.</string>
+    <string name="update_release_page">Release page</string>
+    <string name="update_download">Download</string>
+    <string name="update_download_install_now">Download &amp; install now</string>
+    <string name="update_cancel">Cancel</string>
+    <string name="update_install">Install</string>
+    <string name="update_never_show_again">Never show again</string>
+    <string name="update_close">Close</string>
+
+    <!-- One-line status -->
+    <string name="update_status_idle">See whether a newer version has been published on GitHub.</string>
+    <string name="update_status_checking">Looking for a newer release…</string>
+    <string name="update_status_up_to_date">You have the newest version (%1$s).</string>
+    <string name="update_status_available">Version %1$s is available.</string>
+    <string name="update_status_available_unknown">A newer version is available.</string>
+    <string name="update_status_no_package">Version %1$s is published, but it has no package that can be installed from here.</string>
+    <string name="update_status_no_package_unknown">A newer version is published, but it has no package that can be installed from here.</string>
+
+    <!-- Problems reported by the updater -->
+    <string name="update_installer_unavailable">The installer could not be opened on this phone.</string>
+    <string name="update_settings_unavailable">The settings screen of the phone could not be opened.</string>
+    <string name="update_version_unreadable">The version of the installed app could not be read.</string>
+    <string name="update_download_failed">The download failed.</string>
+    <string name="update_wrong_package">The downloaded file is for another app, so it was not opened.</string>
+    <string name="update_not_newer">The downloaded file is not newer than the app that is installed, so it was not opened.</string>
+    <string name="update_wrong_signature">The downloaded file is signed with another certificate, so Android would refuse it. It was not opened.</string>
+
+    <!-- Exception messages from the updater layer, mapped at the UI seam by
+         localizedUpdateMessage. The English text matches the canonical message
+         in UpdateService/GitHubReleaseClient/ApkDownloader/ApkInstaller exactly. -->
+    <string name="update_error_release_address">The release came from an unexpected address.</string>
+    <string name="update_error_no_release">There is no published release yet.</string>
+    <string name="update_error_rate_limited">GitHub is asking for fewer requests just now. Try again in a little while.</string>
+    <string name="update_error_github_status">GitHub could not be reached (it answered with %1$s).</string>
+    <string name="update_error_release_unreadable">The information about the newest release could not be read.</string>
+    <string name="update_error_no_connection">There is no connection to the internet.</string>
+    <string name="update_error_github_timeout">GitHub did not answer in time.</string>
+    <string name="update_error_newest_unreadable">The newest release could not be read.</string>
+    <string name="update_error_release_too_large">The information about the newest release is too large.</string>
+    <string name="update_error_release_version_unreadable">The version of the newest release could not be read. Open the release page to see it.</string>
+    <string name="update_error_download_host">The download does not come from GitHub.</string>
+    <string name="update_error_download_redirect">The download was redirected away from GitHub.</string>
+    <string name="update_error_download_status">The download could not be started (the server answered with %1$s).</string>
+    <string name="update_error_download_too_large">The download is too large to save on this phone.</string>
+    <string name="update_error_download_cancelled">The download was cancelled.</string>
+    <string name="update_error_download_empty">The download produced an empty file.</string>
+    <string name="update_error_download_cut_short">The download was cut short. Try again.</string>
+    <string name="update_error_digest_unreadable">The digest of the release could not be read.</string>
+    <string name="update_error_digest_unsupported">The digest of the release uses an unsupported algorithm.</string>
+    <string name="update_error_download_unverifiable">The download could not be checked.</string>
+    <string name="update_error_digest_mismatch">The download does not match the digest of the release. It was not saved.</string>
+    <string name="update_error_replace_failed">The old download could not be replaced.</string>
+    <string name="update_error_save_failed">The download could not be saved.</string>
+    <string name="update_error_download_failed_retry">The download failed. Try again.</string>
+    <string name="update_error_download_timeout">The download timed out.</string>
+    <string name="update_error_package_unreadable">The downloaded package could not be read.</string>
+    <string name="update_error_signature_unreadable">The signature of the downloaded package could not be read.</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.calcsuite.engine.electrical
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.ErrorKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -265,6 +266,31 @@ class ElectricalExtrasTest {
         assertTrue("the reason is given: $negativeL", negativeL.contains("inductance"))
         val zeroC = error(ElectricalExtras.ac(dec("50"), dec("230"), dec("100"), null, dec("0")))
         assertTrue("the reason is given: $zeroC", zeroC.contains("capacitance"))
+    }
+
+    @Test fun extrasRefuseValuesOutsideDoubleRange() {
+        val huge = dec("1e309")
+        val results = listOf(
+            ElectricalExtras.capacitor(huge, BigDecimal.ONE, null),
+            ElectricalExtras.timeConstant("capacitor", huge, BigDecimal.ONE),
+            ElectricalExtras.ac(huge, BigDecimal.ONE, BigDecimal.ONE, null, null),
+        )
+        results.forEach { result ->
+            assertTrue("expected a finite-input error, was $result", result is CalcResult.Err)
+            assertEquals(ErrorKind.InvalidInput, (result as CalcResult.Err).error.kind)
+        }
+    }
+
+    @Test fun extrasRefuseOverflowingIntermediateResults() {
+        val results = listOf(
+            ElectricalExtras.capacitor(dec("1e308"), dec("1e308"), null),
+            ElectricalExtras.timeConstant("capacitor", dec("1e308"), dec("1e308")),
+            ElectricalExtras.ac(dec("1e308"), BigDecimal.ONE, BigDecimal.ONE, null, null),
+        )
+        results.forEach { result ->
+            assertTrue("expected an overflow error, was $result", result is CalcResult.Err)
+            assertEquals(ErrorKind.Overflow, (result as CalcResult.Err).error.kind)
+        }
     }
 
     @Test fun everyExtraNamesItsVariablesAndChecks() {

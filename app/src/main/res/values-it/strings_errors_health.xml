@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Messaggi di errore del motore di salute (valori canonici inglesi / en-GB).
+    Gli agenti di salute aggiungono stringhe solo qui; non modificare mai un
+    valore esistente, è il fallback byte-exact per le asserzioni JVM. Aggiungi
+    la voce corrispondente a EngineErrorResHealth.IDS nella stessa modifica.
+    Convenzione dei nomi: error_health_<strumento>_<codice>.
+-->
+<resources>
+    <!-- IMC -->
+    <string name="error_health_bmi_height_not_positive">L\'altezza deve essere maggiore di zero</string>
+    <string name="error_health_bmi_height_out_of_range">L\'altezza deve essere tra 50 cm e 250 cm</string>
+    <string name="error_health_bmi_body_mass_not_positive">La massa corporea deve essere maggiore di zero</string>
+    <string name="error_health_bmi_body_mass_out_of_range">La massa corporea deve essere tra 1 kg e 500 kg</string>
+
+    <!-- Grasso corporeo -->
+    <string name="error_health_bodyfat_height_not_positive">L\'altezza deve essere maggiore di zero</string>
+    <string name="error_health_bodyfat_neck_not_positive">La circonferenza del collo deve essere maggiore di zero</string>
+    <string name="error_health_bodyfat_male_abdomen_missing">La formula maschile richiede la circonferenza addominale</string>
+    <string name="error_health_bodyfat_abdomen_not_positive">La circonferenza addominale deve essere maggiore di zero</string>
+    <string name="error_health_bodyfat_abdomen_not_greater_than_neck">La circonferenza addominale deve essere maggiore della circonferenza del collo</string>
+    <string name="error_health_bodyfat_female_waist_missing">La formula femminile richiede la circonferenza della vita</string>
+    <string name="error_health_bodyfat_female_hip_missing">La formula femminile richiede la circonferenza dei fianchi</string>
+    <string name="error_health_bodyfat_waist_not_positive">La circonferenza della vita deve essere maggiore di zero</string>
+    <string name="error_health_bodyfat_hip_not_positive">La circonferenza dei fianchi deve essere maggiore di zero</string>
+    <string name="error_health_bodyfat_waist_plus_hip_not_greater_than_neck">La somma delle circonferenze della vita e dei fianchi deve superare la circonferenza del collo</string>
+    <string name="error_health_bodyfat_measurements_out_of_range">Le misure sono fuori dall\'intervallo supportato</string>
+    <string name="error_health_bodyfat_body_mass_not_positive">La massa corporea deve essere maggiore di zero</string>
+
+    <!-- Calorie -->
+    <string name="error_health_calorie_unknown_activity">Attività sconosciuta</string>
+    <string name="error_health_calorie_body_mass_not_positive">La massa corporea deve essere maggiore di zero</string>
+    <string name="error_health_calorie_body_mass_out_of_range">La massa corporea deve essere tra 20 kg e 400 kg</string>
+    <string name="error_health_calorie_duration_not_positive">La durata deve essere maggiore di zero</string>
+    <string name="error_health_calorie_met_not_positive">Il valore MET deve essere maggiore di zero</string>
+</resources>

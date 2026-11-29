@@ -1,10 +1,15 @@
 package com.calcsuite.ui.tools.datetime
+import android.content.Context
+import androidx.annotation.StringRes
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.err
 import com.calcsuite.engine.datetime.DateMathEngine
@@ -19,6 +24,10 @@ import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.DateTimeExplanationProse
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineNotes
+import com.calcsuite.ui.i18n.localizedEngineString
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalTime
@@ -35,6 +44,8 @@ import java.time.ZoneId
  */
 @Composable
 fun DateMathToolScreen(args: ToolArgs) {
+    val context = LocalContext.current
+    val unitOptions = dateMathUnitOptions()
     var day by rememberSaveable { mutableStateOf("") }
     var month by rememberSaveable { mutableStateOf("") }
     var year by rememberSaveable { mutableStateOf("") }
@@ -45,8 +56,12 @@ fun DateMathToolScreen(args: ToolArgs) {
     var amount by rememberSaveable { mutableStateOf("") }
     var unit by rememberSaveable { mutableStateOf("days") }
 
-    val startDate = parseDateFields(day, month, year, "Start date")
-    val startTime = if (includeTime) parseTimeFields(hour, minute, "Start time") else null
+    val startDate = parseDateFields(day, month, year, stringResource(R.string.tools_misc_start_date))
+    val startTime = if (includeTime) {
+        parseTimeFields(hour, minute, stringResource(R.string.tools_misc_start_time))
+    } else {
+        null
+    }
     val amountValue = parseWholeNumber(amount)?.takeIf { it >= 0 && it <= 1_000_000 }
     val shift: DateMathEngine.Shift? = amountValue?.let { a ->
         val v = a.toLong()
@@ -64,8 +79,9 @@ fun DateMathToolScreen(args: ToolArgs) {
     val computed: CalcResult<DateMathEngine.Result>? = when {
         startDate == null || shift == null -> null
         includeTime && startTime == null -> null
-        startDate is CalcResult.Err -> err(startDate.error.kind, startDate.error.message)
-        includeTime && startTime is CalcResult.Err -> err(startTime.error.kind, startTime.error.message)
+        startDate is CalcResult.Err -> err(startDate.error.kind, startDate.error.message, startDate.error.l10n)
+        includeTime && startTime is CalcResult.Err ->
+            err(startTime.error.kind, startTime.error.message, startTime.error.l10n)
         else -> {
             val start = (startDate as CalcResult.Ok<LocalDate>).value
             if (includeTime) {
@@ -82,7 +98,9 @@ fun DateMathToolScreen(args: ToolArgs) {
         }
     }
     val result = (computed as? CalcResult.Ok)?.value
-    val error = (computed as? CalcResult.Err)?.error?.message
+    val computedError = computed as? CalcResult.Err
+    // Resolve at the existing error seam with the English message as fallback.
+    val error = if (computedError != null) localizedEngineError(computedError.error) else null
 
     ToolScaffold(
         title = args.tool.title,
@@ -92,59 +110,62 @@ fun DateMathToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         DateTripleField(
-            label = "Start date",
+            label = stringResource(R.string.tools_misc_start_date),
             day = day,
             month = month,
             year = year,
             onDay = { day = it },
             onMonth = { month = it },
             onYear = { year = it },
-            dayError = intFieldError(day, "Day", 1, 31),
-            monthError = intFieldError(month, "Month", 1, 12),
-            yearError = intFieldError(year, "Year", 1, 9999),
+            dayError = intFieldError(day, stringResource(R.string.tools_misc_day), 1, 31),
+            monthError = intFieldError(month, stringResource(R.string.tools_misc_month), 1, 12),
+            yearError = intFieldError(year, stringResource(R.string.tools_misc_year), 1, 9999),
         )
 
         ToggleRow(
-            label = "Include a start time",
+            label = stringResource(R.string.tools_misc_include_start_time),
             checked = includeTime,
             onCheckedChange = { includeTime = it },
-            description = "Needed for hour, minute and second units and for the DST-safe comparison",
+            description = stringResource(R.string.tools_misc_include_start_time_desc),
         )
         if (includeTime) {
             TimePairField(
-                label = "Start time",
+                label = stringResource(R.string.tools_misc_start_time),
                 hour = hour,
                 minute = minute,
                 onHour = { hour = it },
                 onMinute = { minute = it },
-                hourError = intFieldError(hour, "Hour", 0, 23),
-                minuteError = intFieldError(minute, "Minute", 0, 59),
+                hourError = intFieldError(hour, stringResource(R.string.tools_misc_hour), 0, 23),
+                minuteError = intFieldError(minute, stringResource(R.string.tools_misc_minute), 0, 59),
             )
         }
 
         SegmentedChoice(
-            options = listOf(true to "Add", false to "Subtract"),
+            options = listOf(
+                true to stringResource(R.string.tools_misc_add),
+                false to stringResource(R.string.tools_misc_subtract),
+            ),
             selected = add,
             onSelect = { add = it },
-            label = "Operation",
+            label = stringResource(R.string.tools_misc_operation),
         )
 
         NumberField(
-            label = "Amount",
+            label = stringResource(R.string.tools_misc_amount),
             value = amount,
             onValueChange = { amount = it },
             integerOnly = true,
-            placeholder = "1",
+            placeholder = stringResource(R.string.tools_misc_placeholder_amount),
             error = when {
                 amount.isBlank() -> null
-                parseWholeNumber(amount) == null -> "Enter a whole number"
-                amountValue == null -> "Amount must be between 0 and 1000000"
+                parseWholeNumber(amount) == null -> stringResource(R.string.tools_misc_error_whole_number)
+                amountValue == null -> stringResource(R.string.tools_misc_error_amount_range)
                 else -> null
             },
         )
 
         SelectField(
-            label = "Unit",
+            label = stringResource(R.string.tools_misc_unit),
             options = unitOptions,
             selected = unit,
             onSelect = {
@@ -154,15 +175,16 @@ fun DateMathToolScreen(args: ToolArgs) {
         )
 
         ResultCard(
-            label = "Result date",
+            label = stringResource(R.string.tools_misc_result_date),
             value = result?.let { r ->
                 isoDate(r.result.toLocalDate()) +
                     if (r.isDateTime) " ${r.result.toLocalTime()}" else ""
             },
             caption = result?.let { r ->
-                when {
-                    r.clamped -> "Clamped to the last day of the month"
-                    else -> "Calendar arithmetic"
+                if (r.clamped) {
+                    stringResource(R.string.tools_misc_caption_clamped)
+                } else {
+                    stringResource(R.string.tools_misc_caption_calendar)
                 }
             },
             error = error,
@@ -170,8 +192,11 @@ fun DateMathToolScreen(args: ToolArgs) {
                 {
                     val op = if (add) "+" else "−"
                     val start = "$year-$month-$day" + if (includeTime) " $hour:$minute" else ""
+                    // The stored unit id is English; history shows the label
+                    // from the same localized option list as the selector.
+                    val unitLabel = unitOptions.firstOrNull { it.value == unit }?.label ?: unit
                     args.onRecord(
-                        "Date math: $start $op $amount $unit",
+                        str(context, R.string.tools_misc_record_date_math, start, op, amount, unitLabel),
                         isoDate(r.result.toLocalDate()) +
                             if (r.isDateTime) " ${r.result.toLocalTime()}" else "",
                     )
@@ -181,50 +206,52 @@ fun DateMathToolScreen(args: ToolArgs) {
 
         if (result != null) {
             ResultRow(
-                label = "Day of week",
+                label = stringResource(R.string.tools_misc_day_of_week),
                 value = weekdayName(result.result.toLocalDate()),
             )
             result.clampNote?.let { note ->
-                InfoNote(note)
+                InfoNote(localizedEngineString(DateTimeExplanationProse.text(note), note))
             }
             if (result.fixedResult != null) {
                 ResultRow(
-                    label = "Fixed-duration result (${ZoneId.systemDefault().id})",
+                    label = stringResource(
+                        R.string.tools_misc_fixed_duration_result,
+                        ZoneId.systemDefault().id,
+                    ),
                     value = isoDate(result.fixedResult.toLocalDate()) + " ${result.fixedResult.toLocalTime()}",
                 )
             }
             result.elapsed?.let { elapsed ->
                 ResultRow(
-                    label = "Real elapsed time of the calendar result",
+                    label = stringResource(R.string.tools_misc_real_elapsed),
                     value = formatDuration(elapsed),
                 )
             }
         }
 
         FormulaCard(
-            formula = "calendar: add years/months first, then weeks/days/time\nday/month clamp: min(day, last day of target month)",
-            explanation = "Months and years use calendar arithmetic, so 31 January + 1 month is " +
-                "29 February in a leap year and 28 February otherwise (the day is clamped). " +
-                "Weeks, days and time are then added exactly. When a start time is given, the " +
-                "fixed-duration result adds exact seconds on the timeline: the two differ only " +
-                "when a daylight-saving transition lies inside the interval.",
+            formula = stringResource(R.string.explain_datetime_datemath_formula),
+            explanation = stringResource(R.string.explain_datetime_datemath_explanation),
         )
 
-        result?.notes?.forEach { InfoNote(it) }
+        localizedEngineNotes(result?.notes.orEmpty(), DateTimeExplanationProse::text)
+            .forEach { InfoNote(it) }
         if (result == null) {
-            InfoNote("Enter a start date and an amount to see the result.")
+            InfoNote(stringResource(R.string.tools_misc_info_datemath_empty))
         }
     }
 }
 
-private val unitOptions = listOf(
-    Option("years", "Years"),
-    Option("months", "Months"),
-    Option("weeks", "Weeks"),
-    Option("days", "Days"),
-    Option("hours", "Hours"),
-    Option("minutes", "Minutes"),
-    Option("seconds", "Seconds"),
+/** Unit labels only; the stored ids ("years", "days", …) stay unchanged. */
+@Composable
+private fun dateMathUnitOptions() = listOf(
+    Option("years", stringResource(R.string.tools_misc_unit_years)),
+    Option("months", stringResource(R.string.tools_misc_unit_months)),
+    Option("weeks", stringResource(R.string.tools_misc_unit_weeks)),
+    Option("days", stringResource(R.string.tools_misc_unit_days)),
+    Option("hours", stringResource(R.string.tools_misc_unit_hours)),
+    Option("minutes", stringResource(R.string.tools_misc_unit_minutes)),
+    Option("seconds", stringResource(R.string.tools_misc_unit_seconds)),
 )
 
 private val timeUnits = setOf("hours", "minutes", "seconds")
@@ -242,3 +269,7 @@ private fun formatDuration(duration: Duration): String {
         append(seconds).append(" s")
     }.trim()
 }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

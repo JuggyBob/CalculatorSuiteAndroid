@@ -3,7 +3,10 @@ package com.calcsuite.engine.advanced
 import com.calcsuite.engine.calculus.CalculusParser
 import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.CalcError
+import com.calcsuite.core.ErrorKind
 import kotlin.math.abs
+import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
@@ -80,11 +83,27 @@ object PdeClassification {
     fun classify(a: Double, b: Double, c: Double): Kind {
         if (a == 0.0 && b == 0.0 && c == 0.0) return Kind.UNKNOWN
         if (!a.isFinite() || !b.isFinite() || !c.isFinite()) return Kind.UNKNOWN
-        val discriminant = b * b - 4 * a * c
-        val tolerance = 1e-12 * max(1.0, max(abs(a), max(abs(b), abs(c))))
+        val acPositive = (a > 0.0 && c > 0.0) || (a < 0.0 && c < 0.0)
+        if (!acPositive) {
+            // A negative AC makes B² − 4AC strictly positive. If AC is zero,
+            // the sign is simply the sign of B².
+            return if (a == 0.0 || c == 0.0) {
+                if (b == 0.0) Kind.PARABOLIC else Kind.HYPERBOLIC
+            } else {
+                Kind.HYPERBOLIC
+            }
+        }
+        if (b == 0.0) return Kind.ELLIPTIC
+
+        // Compare B² with 4AC in the log domain. This is a relative comparison
+        // of the two discriminant terms, without overflowing their squares or
+        // underflowing products of very differently scaled coefficients.
+        val logB = 2.0 * ln(abs(b))
+        val logAC = ln(4.0) + ln(abs(a)) + ln(abs(c))
+        val tolerance = 1e-12
         return when {
-            discriminant < -tolerance -> Kind.ELLIPTIC
-            discriminant > tolerance -> Kind.HYPERBOLIC
+            logB > logAC + tolerance -> Kind.HYPERBOLIC
+            logB < logAC - tolerance -> Kind.ELLIPTIC
             else -> Kind.PARABOLIC
         }
     }
@@ -138,6 +157,10 @@ data class PdeSolution2D(
     val method: String,
     val steps: List<String>,
     val iterations: Int,
+    /** True when a sweep changed every interior value by less than the tolerance. */
+    val converged: Boolean = true,
+    /** The largest change in the final sweep. */
+    val largestChange: Double = 0.0,
     val numerical: Boolean = true,
 )
 
@@ -215,16 +238,52 @@ object PdeEngine {
          * only be taken to start at rest.
          */
         initialVelocity: com.calcsuite.engine.calculus.Node? = null,
-    ): PdeSolution1D? {
-        if (kind != PdeKind.HEAT && kind != PdeKind.WAVE) return null
-        if (!listOf(length, timeEnd, left, right, alpha, speed).all { it.isFinite() }) return null
-        if (length <= 0.0 || timeEnd <= 0.0) return null
-        if (alpha < 0.0 || speed < 0.0) return null
-        if (spaceSteps < 2 || spaceSteps > MAX_POINTS) return null
-        if (timeSteps < 1 || timeSteps > MAX_TIME_STEPS) return null
+    ): PdeSolution1D? = solve1DResult(
+        kind, initial, variable, length, spaceSteps, timeSteps, timeEnd,
+        left, right, alpha, speed, initialVelocity,
+    ).valueOrNull()
+
+    /**
+     * The checked form of [solve1D]. Invalid parameters and undefined grid
+     * values are reported as errors rather than being replaced by zero.
+     */
+    fun solve1DResult(
+        kind: PdeKind,
+        initial: com.calcsuite.engine.calculus.Node,
+        variable: String,
+        length: Double,
+        spaceSteps: Int,
+        timeSteps: Int,
+        timeEnd: Double,
+        left: Double,
+        right: Double,
+        alpha: Double,
+        speed: Double,
+        initialVelocity: com.calcsuite.engine.calculus.Node? = null,
+    ): CalcResult<PdeSolution1D> {
+        if (kind != PdeKind.HEAT && kind != PdeKind.WAVE) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "This equation is not one-dimensional."))
+        }
+        if (!listOf(length, timeEnd, left, right, alpha, speed).all { it.isFinite() }) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The numbers must be finite."))
+        }
+        if (length <= 0.0 || timeEnd <= 0.0) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The length and final time must be positive."))
+        }
+        if (alpha < 0.0 || speed < 0.0) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "Diffusivity and speed cannot be negative."))
+        }
+        if (spaceSteps < 2 || spaceSteps > MAX_POINTS) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The number of space steps is outside the supported range."))
+        }
+        if (timeSteps < 1 || timeSteps > MAX_TIME_STEPS) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The number of time steps is outside the supported range."))
+        }
         // One row per time step and one value per space point are all kept,
         // so bound the product and not just each dimension separately.
-        if ((spaceSteps + 1).toLong() * (timeSteps + 1).toLong() > MAX_WORK_1D) return null
+        if ((spaceSteps + 1).toLong() * (timeSteps + 1).toLong() > MAX_WORK_1D) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The requested field is too large."))
+        }
 
         val dx = length / spaceSteps
         val dt = timeEnd / timeSteps
@@ -262,7 +321,9 @@ object PdeEngine {
         // A very large diffusivity or speed can make the Courant number
         // overflow, and a tiny dx can make it infinite. Such a scheme can
         // never be evaluated, so refuse it before storing any rows.
-        if (!dx.isFinite() || !dt.isFinite() || !courant.isFinite()) return null
+        if (!dx.isFinite() || !dt.isFinite() || dx <= 0.0 || dt <= 0.0 || !courant.isFinite()) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The grid steps are too small or too large to use."))
+        }
         val stable = abs(courant) <= limit + 1e-9
         steps.add(
             if (stable) {
@@ -275,11 +336,13 @@ object PdeEngine {
         )
         val stability = StabilityInfo(courant, limit, stable, explanation)
 
-        // The initial row, with the boundary values imposed.
+        // The initial row, with the boundary values imposed. A missing value
+        // is a domain failure, not permission to invent a zero temperature.
         val first = DoubleArray(spaceSteps + 1)
         for (i in 0..spaceSteps) {
-            val value = Evaluator.eval(initial, mapOf(variable to x[i])).valueOrNull()
-            first[i] = if (value != null && value.isFinite()) value else 0.0
+            val evaluated = gridValue(initial, mapOf(variable to x[i]), "The initial condition")
+            if (evaluated is CalcResult.Err) return evaluated
+            first[i] = (evaluated as CalcResult.Ok).value
         }
         first[0] = left
         first[spaceSteps] = right
@@ -298,6 +361,9 @@ object PdeEngine {
                 for (i in 1 until spaceSteps) {
                     next[i] = previous[i] + courant * (previous[i + 1] - 2 * previous[i] + previous[i - 1])
                 }
+                if (next.any { !it.isFinite() }) {
+                    return CalcResult.Err(CalcError(ErrorKind.Overflow, "The numerical field stopped being finite."))
+                }
                 previous = next
                 times.add(n * dt)
                 rows.add(next.copyOf())
@@ -314,11 +380,13 @@ object PdeEngine {
             val velocity = DoubleArray(spaceSteps + 1)
             if (initialVelocity != null) {
                 for (i in 0..spaceSteps) {
-                    val value = Evaluator.eval(
+                    val evaluated = gridValue(
                         initialVelocity,
                         mapOf(variable to x[i]),
-                    ).valueOrNull()
-                    velocity[i] = if (value != null && value.isFinite()) value else 0.0
+                        "The initial velocity",
+                    )
+                    if (evaluated is CalcResult.Err) return evaluated
+                    velocity[i] = (evaluated as CalcResult.Ok).value
                 }
             }
             val s2 = courant * courant
@@ -328,6 +396,9 @@ object PdeEngine {
             for (i in 1 until spaceSteps) {
                 second[i] = first[i] + dt * velocity[i] +
                     (s2 / 2) * (first[i + 1] - 2 * first[i] + first[i - 1])
+            }
+            if (second.any { !it.isFinite() }) {
+                return CalcResult.Err(CalcError(ErrorKind.Overflow, "The first wave step stopped being finite."))
             }
             var older = first.copyOf()
             var previous = second.copyOf()
@@ -340,6 +411,9 @@ object PdeEngine {
                 for (i in 1 until spaceSteps) {
                     next[i] = 2 * previous[i] - older[i] +
                         courant * courant * (previous[i + 1] - 2 * previous[i] + previous[i - 1])
+                }
+                if (next.any { !it.isFinite() }) {
+                    return CalcResult.Err(CalcError(ErrorKind.Overflow, "The numerical field stopped being finite."))
                 }
                 older = previous
                 previous = next
@@ -365,14 +439,16 @@ object PdeEngine {
         steps.add("The result is a numerical approximation; the finite-difference scheme " +
             "carries a truncation error of order Δx² in space.")
 
-        return PdeSolution1D(
-            kind = kind,
-            x = x,
-            times = times,
-            values = rows.map { it.toList() },
-            stability = stability,
-            method = method,
-            steps = steps,
+        return CalcResult.Ok(
+            PdeSolution1D(
+                kind = kind,
+                x = x,
+                times = times,
+                values = rows.map { it.toList() },
+                stability = stability,
+                method = method,
+                steps = steps,
+            ),
         )
     }
 
@@ -392,19 +468,52 @@ object PdeEngine {
         gridPoints: Int,
         iterations: Int,
         tolerance: Double = 1e-8,
-    ): PdeSolution2D? {
-        if (kind != PdeKind.LAPLACE && kind != PdeKind.POISSON) return null
+    ): PdeSolution2D? = solve2DResult(
+        kind, boundary, source, xVar, yVar, size, gridPoints, iterations, tolerance,
+    ).valueOrNull()
+
+    /**
+     * The checked form of [solve2D]. Undefined boundary/source values are
+     * domain errors, and an exhausted iteration limit is not called convergence.
+     */
+    fun solve2DResult(
+        kind: PdeKind,
+        boundary: com.calcsuite.engine.calculus.Node,
+        source: com.calcsuite.engine.calculus.Node?,
+        xVar: String,
+        yVar: String,
+        size: Double,
+        gridPoints: Int,
+        iterations: Int,
+        tolerance: Double = 1e-8,
+    ): CalcResult<PdeSolution2D> {
+        if (kind != PdeKind.LAPLACE && kind != PdeKind.POISSON) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "This equation is not two-dimensional."))
+        }
         // A zero tolerance means the stopping rule can never fire, so every
         // permitted sweep would be spent even after the field has settled.
-        if (!size.isFinite() || !tolerance.isFinite() || tolerance <= 0.0) return null
-        if (size <= 0.0) return null
-        if (gridPoints < 3 || gridPoints > MAX_POINTS) return null
-        if (iterations < 1 || iterations > MAX_ITERATIONS) return null
+        if (!size.isFinite() || !tolerance.isFinite() || tolerance <= 0.0) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The size and tolerance must be finite and positive."))
+        }
+        if (size <= 0.0) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The square must have positive size."))
+        }
+        if (gridPoints < 3 || gridPoints > MAX_POINTS) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The number of grid points is outside the supported range."))
+        }
+        if (iterations < 1 || iterations > MAX_ITERATIONS) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The iteration limit is outside the supported range."))
+        }
         val interior = (gridPoints - 2).toLong()
-        if (interior * interior * iterations.toLong() > MAX_WORK_2D) return null
+        if (interior * interior * iterations.toLong() > MAX_WORK_2D) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The requested relaxation is too large."))
+        }
 
         val n = gridPoints
         val h = size / (n - 1)
+        if (!h.isFinite() || h <= 0.0) {
+            return CalcResult.Err(CalcError(ErrorKind.InvalidInput, "The grid spacing is too small to use."))
+        }
         val x = (0 until n).map { it * h }
         val y = (0 until n).map { it * h }
 
@@ -419,38 +528,42 @@ object PdeEngine {
             } + ".")
 
         val grid = Array(n) { DoubleArray(n) }
-        // The boundary.
+        // Every boundary value is required. If one is undefined, no field is
+        // returned: silently substituting zero changes the boundary problem.
         for (i in 0 until n) {
             for (j in 0 until n) {
                 if (i == 0 || i == n - 1 || j == 0 || j == n - 1) {
-                    val value = Evaluator.eval(
+                    val evaluated = gridValue(
                         boundary,
                         mapOf(xVar to x[j], yVar to y[i]),
-                    ).valueOrNull()
-                    grid[i][j] = if (value != null && value.isFinite()) value else 0.0
+                        "The boundary value",
+                    )
+                    if (evaluated is CalcResult.Err) return evaluated
+                    grid[i][j] = (evaluated as CalcResult.Ok).value
                 }
             }
         }
 
-        // The source is fixed for the whole relaxation. Evaluate it once on
-        // the grid, so that the inner loop reads a value instead of
-        // interpreting the expression again on every sweep. The fallback for
-        // a value that cannot be read, or that is not finite, stays 0.0.
+        // The source is fixed for the whole relaxation. Only interior values
+        // are used by the scheme, and every one of them must be defined.
         val sourceValues = DoubleArray(n * n)
         if (source != null) {
-            for (i in 0 until n) {
-                for (j in 0 until n) {
-                    val value = Evaluator.eval(
+            for (i in 1 until n - 1) {
+                for (j in 1 until n - 1) {
+                    val evaluated = gridValue(
                         source,
                         mapOf(xVar to x[j], yVar to y[i]),
-                    ).valueOrNull()
-                    sourceValues[i * n + j] = if (value != null && value.isFinite()) value else 0.0
+                        "The source",
+                    )
+                    if (evaluated is CalcResult.Err) return evaluated
+                    sourceValues[i * n + j] = (evaluated as CalcResult.Ok).value
                 }
             }
         }
 
         var largestChange = 0.0
         var used = 0
+        var converged = false
         for (iteration in 1..iterations) {
             largestChange = 0.0
             for (i in 1 until n - 1) {
@@ -459,27 +572,68 @@ object PdeEngine {
                     val old = grid[i][j]
                     val updated = (grid[i - 1][j] + grid[i + 1][j] + grid[i][j - 1] + grid[i][j + 1]
                         - h * h * f) / 4.0
+                    if (!updated.isFinite()) {
+                        return CalcResult.Err(CalcError(ErrorKind.Overflow, "The relaxation stopped producing finite values."))
+                    }
                     grid[i][j] = updated
                     val change = abs(updated - old)
                     if (change > largestChange) largestChange = change
                 }
             }
             used = iteration
-            if (largestChange < tolerance) break
+            if (largestChange < tolerance) {
+                converged = true
+                break
+            }
         }
 
-        steps.add("The relaxation was repeated until the largest change between " +
-            "successive sweeps fell below ${formatReal(tolerance)}, after $used sweeps.")
-        steps.add("The result is a numerical approximation of the steady state.")
+        if (converged) {
+            steps.add("The relaxation was repeated until the largest change between " +
+                "successive sweeps fell below ${formatReal(tolerance)}, after $used sweeps.")
+        } else {
+            steps.add("The iteration limit of $iterations sweeps was reached before the largest " +
+                "change fell below ${formatReal(tolerance)}. The final largest change was " +
+                "${formatReal(largestChange)}, so this field is not reported as converged.")
+        }
+        steps.add(
+            if (converged) {
+                "The result is a numerical approximation of the steady state."
+            } else {
+                "The result is only the field after $used sweeps, not a converged steady-state approximation."
+            },
+        )
 
-        return PdeSolution2D(
-            kind = kind,
-            x = x,
-            y = y,
-            values = (0 until n).map { i -> (0 until n).map { j -> grid[i][j] } },
-            method = "Repeated relaxation (the Gauss–Seidel sweep) on the grid",
-            steps = steps,
-            iterations = used,
+        return CalcResult.Ok(
+            PdeSolution2D(
+                kind = kind,
+                x = x,
+                y = y,
+                values = (0 until n).map { i -> (0 until n).map { j -> grid[i][j] } },
+                method = "Repeated relaxation (the Gauss–Seidel sweep) on the grid",
+                steps = steps,
+                iterations = used,
+                converged = converged,
+                largestChange = largestChange,
+            ),
+        )
+    }
+
+    /** Evaluates one required grid value without inventing a fallback. */
+    private fun gridValue(
+        expression: com.calcsuite.engine.calculus.Node,
+        environment: Map<String, Double>,
+        label: String,
+    ): CalcResult<Double> = when (val evaluated = Evaluator.eval(expression, environment)) {
+        is CalcResult.Ok -> if (evaluated.value.isFinite()) {
+            evaluated
+        } else {
+            CalcResult.Err(CalcError(ErrorKind.Overflow, "$label is not finite at a required grid point."))
+        }
+        is CalcResult.Err -> CalcResult.Err(
+            CalcError(
+                if (evaluated.error.kind == ErrorKind.Overflow) ErrorKind.Overflow else ErrorKind.Domain,
+                "$label could not be evaluated to a finite value at a required grid point.",
+            ),
         )
     }
 

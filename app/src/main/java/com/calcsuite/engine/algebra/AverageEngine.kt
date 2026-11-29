@@ -4,10 +4,12 @@ import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.Num
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.util.TreeMap
 import java.util.TreeSet
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 /**
  * Central-tendency statistics over a small data set.
@@ -35,23 +37,46 @@ object AverageEngine {
         val weightedSum: BigDecimal,
     )
 
+    /** A practical cap on a pasted dataset, checked before any token is allocated. */
+    const val MAX_DATASET_CHARS = 100_000
+    const val MAX_TOKENS = 1_000
+
     /** Splits and parses dataset text. Reports the first token that is not a number. */
     fun parseDataset(text: String): CalcResult<List<BigDecimal>> {
+        if (text.length > MAX_DATASET_CHARS) {
+            return err(ErrorKind.InvalidInput, "The data set is too long")
+        }
         val tokens = text.split(',', ';', '\n', '\r', '\t')
             .map { it.trim() }
             .filter { it.isNotEmpty() }
-        if (tokens.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (tokens.size > MAX_TOKENS) {
+            return err(ErrorKind.InvalidInput, "Too many numbers (limit $MAX_TOKENS)")
+        }
+        if (tokens.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient,
+            "Enter at least one number",
+            EngineErrorKeysAlgebra.AVERAGE_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         val values = ArrayList<BigDecimal>(tokens.size)
         for (token in tokens) {
             val value = Num.parseOrNull(token)
-                ?: return err(ErrorKind.InvalidInput, "Could not read \"$token\" as a number")
+                ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Could not read \"$token\" as a number",
+                EngineErrorKeysAlgebra.AVERAGE_COULD_NOT_READ_NUMBER,
+                token,
+            )
             values.add(value)
         }
         return ok(values)
     }
 
     fun summarize(values: List<BigDecimal>): CalcResult<Dataset> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient,
+            "Enter at least one number",
+            EngineErrorKeysAlgebra.AVERAGE_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         var sum = BigDecimal.ZERO
         for (value in values) sum = sum.add(value)
         val sorted = values.sortedWith(naturalOrder())
@@ -59,7 +84,11 @@ object AverageEngine {
     }
 
     fun arithmeticMean(values: List<BigDecimal>): CalcResult<BigDecimal> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient,
+            "Enter at least one number",
+            EngineErrorKeysAlgebra.AVERAGE_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         var sum = BigDecimal.ZERO
         for (value in values) sum = sum.add(value)
         return ok(sum.divide(BigDecimal.valueOf(values.size.toLong()), ALG_CTX))
@@ -67,15 +96,26 @@ object AverageEngine {
 
     /** Σ(vᵢ·wᵢ) ÷ Σwᵢ. Weights must be non-negative and must not sum to zero. */
     fun weightedMean(values: List<BigDecimal>, weights: List<BigDecimal>): CalcResult<WeightedResult> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient,
+            "Enter at least one number",
+            EngineErrorKeysAlgebra.AVERAGE_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         if (values.size != weights.size) {
-            return err(
+            return errLocalized(
                 ErrorKind.InvalidInput,
                 "Provide one weight per value: ${values.size} values but ${weights.size} weights",
+                EngineErrorKeysAlgebra.AVERAGE_WEIGHT_COUNT_MISMATCH,
+                values.size, weights.size,
             )
         }
         weights.firstOrNull { it.signum() < 0 }?.let {
-            return err(ErrorKind.Domain, "Weights must not be negative (found ${plain(it)})")
+            return errLocalized(
+                ErrorKind.Domain,
+                "Weights must not be negative (found ${plain(it)})",
+                EngineErrorKeysAlgebra.AVERAGE_NEGATIVE_WEIGHT,
+                plain(it),
+            )
         }
         var weighted = BigDecimal.ZERO
         var weightSum = BigDecimal.ZERO
@@ -84,14 +124,22 @@ object AverageEngine {
             weightSum = weightSum.add(weights[index], ALG_CTX)
         }
         if (weightSum.signum() == 0) {
-            return err(ErrorKind.Domain, "The weights add up to zero, so the weighted mean is undefined")
+            return errLocalized(
+                ErrorKind.Domain,
+                "The weights add up to zero, so the weighted mean is undefined",
+                EngineErrorKeysAlgebra.AVERAGE_WEIGHT_SUM_ZERO,
+            )
         }
         return ok(WeightedResult(weighted.divide(weightSum, ALG_CTX), weightSum, weighted))
     }
 
     /** Median: the middle value, or the mean of the two middle values for an even count. */
     fun median(values: List<BigDecimal>): CalcResult<BigDecimal> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient,
+            "Enter at least one number",
+            EngineErrorKeysAlgebra.AVERAGE_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         val sorted = values.sortedWith(naturalOrder())
         val middle = sorted.size / 2
         return if (sorted.size % 2 == 1) {
@@ -106,7 +154,11 @@ object AverageEngine {
      * appear exactly once, and several values for a multi-modal dataset.
      */
     fun mode(values: List<BigDecimal>): CalcResult<List<BigDecimal>> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient,
+            "Enter at least one number",
+            EngineErrorKeysAlgebra.AVERAGE_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         val counts = TreeMap<BigDecimal, Int>()
         for (value in values) counts[value] = (counts[value] ?: 0) + 1
         val most = counts.values.max()
@@ -118,18 +170,28 @@ object AverageEngine {
 
     /** Geometric mean `(Πxᵢ)^(1/n)`; requires at least one strictly positive value set. */
     fun geometricMean(values: List<BigDecimal>): CalcResult<BigDecimal> {
-        if (values.isEmpty()) return err(ErrorKind.Insufficient, "Enter at least one number")
+        if (values.isEmpty()) return errLocalized(
+            ErrorKind.Insufficient,
+            "Enter at least one number",
+            EngineErrorKeysAlgebra.AVERAGE_ENTER_AT_LEAST_ONE_NUMBER,
+        )
         values.firstOrNull { it.signum() <= 0 }?.let {
-            return err(
+            return errLocalized(
                 ErrorKind.Domain,
                 "The geometric mean needs positive values only (found ${plain(it)})",
+                EngineErrorKeysAlgebra.AVERAGE_GEOMETRIC_REQUIRES_POSITIVE,
+                plain(it),
             )
         }
         if (values.size == 1) return ok(values[0])
         var product = BigDecimal.ONE
         for (value in values) product = product.multiply(value)
         val root = bigNthRoot(product, values.size)
-            ?: return err(ErrorKind.Domain, "The geometric mean of these values is not defined")
+            ?: return errLocalized(
+                ErrorKind.Domain,
+                "The geometric mean of these values is not defined",
+                EngineErrorKeysAlgebra.AVERAGE_GEOMETRIC_UNDEFINED,
+            )
         return ok(root)
     }
 }

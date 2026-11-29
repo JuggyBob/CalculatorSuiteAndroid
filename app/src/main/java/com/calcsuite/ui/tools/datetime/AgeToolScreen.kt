@@ -1,4 +1,6 @@
 package com.calcsuite.ui.tools.datetime
+import android.content.Context
+import androidx.annotation.StringRes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -12,6 +14,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.err
 import com.calcsuite.engine.datetime.AgeEngine
@@ -23,6 +29,9 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.DateTimeExplanationProse
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineNotes
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.LocalTime
@@ -36,6 +45,7 @@ import java.time.LocalTime
 @Composable
 fun AgeToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
+    val context = LocalContext.current
     val today = remember { LocalDate.now() }
 
     var birthDay by rememberSaveable { mutableStateOf("") }
@@ -50,18 +60,28 @@ fun AgeToolScreen(args: ToolArgs) {
     var refHour by rememberSaveable { mutableStateOf("0") }
     var refMinute by rememberSaveable { mutableStateOf("0") }
 
-    val birthDate = parseDateFields(birthDay, birthMonth, birthYear, "Birth date")
-    val refDate = parseDateFields(refDay, refMonth, refYear, "Reference date")
-    val birthTime = if (includeTime) parseTimeFields(birthHour, birthMinute, "Birth time") else null
-    val refTime = if (includeTime) parseTimeFields(refHour, refMinute, "Reference time") else null
+    val birthDate = parseDateFields(birthDay, birthMonth, birthYear, stringResource(R.string.tools_misc_birth_date))
+    val refDate = parseDateFields(refDay, refMonth, refYear, stringResource(R.string.tools_misc_reference_date))
+    val birthTime = if (includeTime) {
+        parseTimeFields(birthHour, birthMinute, stringResource(R.string.tools_misc_birth_time))
+    } else {
+        null
+    }
+    val refTime = if (includeTime) {
+        parseTimeFields(refHour, refMinute, stringResource(R.string.tools_misc_reference_time))
+    } else {
+        null
+    }
 
     val computed: CalcResult<AgeEngine.Result>? = when {
         birthDate == null || refDate == null -> null
         includeTime && (birthTime == null || refTime == null) -> null
-        birthDate is CalcResult.Err -> err(birthDate.error.kind, birthDate.error.message)
-        refDate is CalcResult.Err -> err(refDate.error.kind, refDate.error.message)
-        includeTime && birthTime is CalcResult.Err -> err(birthTime.error.kind, birthTime.error.message)
-        includeTime && refTime is CalcResult.Err -> err(refTime.error.kind, refTime.error.message)
+        birthDate is CalcResult.Err -> err(birthDate.error.kind, birthDate.error.message, birthDate.error.l10n)
+        refDate is CalcResult.Err -> err(refDate.error.kind, refDate.error.message, refDate.error.l10n)
+        includeTime && birthTime is CalcResult.Err ->
+            err(birthTime.error.kind, birthTime.error.message, birthTime.error.l10n)
+        includeTime && refTime is CalcResult.Err ->
+            err(refTime.error.kind, refTime.error.message, refTime.error.l10n)
         else -> {
             val birth = (birthDate as CalcResult.Ok<LocalDate>).value
             val reference = (refDate as CalcResult.Ok<LocalDate>).value
@@ -75,7 +95,16 @@ fun AgeToolScreen(args: ToolArgs) {
         }
     }
     val result = (computed as? CalcResult.Ok)?.value
-    val error = (computed as? CalcResult.Err)?.error?.message
+    val computedError = computed as? CalcResult.Err
+    // Resolve at the existing error seam: an unregistered key, missing args or
+    // a carrier absent from an unmigrated engine keeps the English message.
+    val error = if (computedError != null) localizedEngineError(computedError.error) else null
+    val totalDaysText = result?.let {
+        // `%1$d` needs an integer, not fmt.num(...)'s String: the latter
+        // crashes pluralStringResource for every complete date pair.
+        val days = DaysCountFormatting.argument(it.totalDays)
+        pluralStringResource(R.plurals.tools_misc_days_count, days, days)
+    }
 
     ToolScaffold(
         title = args.tool.title,
@@ -85,29 +114,29 @@ fun AgeToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         DateTripleField(
-            label = "Birth date",
+            label = stringResource(R.string.tools_misc_birth_date),
             day = birthDay,
             month = birthMonth,
             year = birthYear,
             onDay = { birthDay = it },
             onMonth = { birthMonth = it },
             onYear = { birthYear = it },
-            dayError = intFieldError(birthDay, "Day", 1, 31),
-            monthError = intFieldError(birthMonth, "Month", 1, 12),
-            yearError = intFieldError(birthYear, "Year", 1, 9999),
+            dayError = intFieldError(birthDay, stringResource(R.string.tools_misc_day), 1, 31),
+            monthError = intFieldError(birthMonth, stringResource(R.string.tools_misc_month), 1, 12),
+            yearError = intFieldError(birthYear, stringResource(R.string.tools_misc_year), 1, 9999),
         )
 
         DateTripleField(
-            label = "Reference date (\"as of\")",
+            label = stringResource(R.string.tools_misc_reference_date),
             day = refDay,
             month = refMonth,
             year = refYear,
             onDay = { refDay = it },
             onMonth = { refMonth = it },
             onYear = { refYear = it },
-            dayError = intFieldError(refDay, "Day", 1, 31),
-            monthError = intFieldError(refMonth, "Month", 1, 12),
-            yearError = intFieldError(refYear, "Year", 1, 9999),
+            dayError = intFieldError(refDay, stringResource(R.string.tools_misc_day), 1, 31),
+            monthError = intFieldError(refMonth, stringResource(R.string.tools_misc_month), 1, 12),
+            yearError = intFieldError(refYear, stringResource(R.string.tools_misc_year), 1, 9999),
         )
         Row(
             Modifier.fillMaxWidth(),
@@ -126,49 +155,69 @@ fun AgeToolScreen(args: ToolArgs) {
                     }
                 },
             ) {
-                Text("Use today")
+                Text(stringResource(R.string.tools_misc_use_today))
             }
         }
 
         ToggleRow(
-            label = "Include time of day",
+            label = stringResource(R.string.tools_misc_include_time_of_day),
             checked = includeTime,
             onCheckedChange = { includeTime = it },
-            description = "When off, both moments are treated as midnight (date-only age)",
+            description = stringResource(R.string.tools_misc_include_time_desc),
         )
         if (includeTime) {
             TimePairField(
-                label = "Birth time",
+                label = stringResource(R.string.tools_misc_birth_time),
                 hour = birthHour,
                 minute = birthMinute,
                 onHour = { birthHour = it },
                 onMinute = { birthMinute = it },
-                hourError = intFieldError(birthHour, "Hour", 0, 23),
-                minuteError = intFieldError(birthMinute, "Minute", 0, 59),
+                hourError = intFieldError(birthHour, stringResource(R.string.tools_misc_hour), 0, 23),
+                minuteError = intFieldError(birthMinute, stringResource(R.string.tools_misc_minute), 0, 59),
             )
             TimePairField(
-                label = "Reference time",
+                label = stringResource(R.string.tools_misc_reference_time),
                 hour = refHour,
                 minute = refMinute,
                 onHour = { refHour = it },
                 onMinute = { refMinute = it },
-                hourError = intFieldError(refHour, "Hour", 0, 23),
-                minuteError = intFieldError(refMinute, "Minute", 0, 59),
+                hourError = intFieldError(refHour, stringResource(R.string.tools_misc_hour), 0, 23),
+                minuteError = intFieldError(refMinute, stringResource(R.string.tools_misc_minute), 0, 59),
             )
         }
 
         ResultCard(
-            label = "Exact age (years · months · days)",
-            value = result?.let { "${it.years} y · ${it.months} m · ${it.days} d" },
-            caption = "Completed calendar units from the birth date to the reference date",
+            label = stringResource(R.string.tools_misc_exact_age),
+            value = result?.let {
+                str(
+                    context,
+                    R.string.tools_misc_calendar_interval_value,
+                    "",
+                    it.years,
+                    it.months,
+                    it.days,
+                )
+            },
+            caption = stringResource(R.string.tools_misc_caption_age),
             error = error,
             onSave = result?.let { r ->
                 {
                     val born = "${birthYear.padStart(4, '0')}-${birthMonth.padStart(2, '0')}-${birthDay.padStart(2, '0')}"
                     val asOf = "${refYear.padStart(4, '0')}-${refMonth.padStart(2, '0')}-${refDay.padStart(2, '0')}"
+                    val timeSuffix = if (includeTime) {
+                        str(context, R.string.tools_misc_record_time_suffix, refHour, refMinute)
+                    } else {
+                        ""
+                    }
                     args.onRecord(
-                        "Age: born $born, as of $asOf${if (includeTime) " $refHour:$refMinute" else ""}",
-                        "${r.years} y ${r.months} m ${r.days} d (${fmt.num(BigDecimal.valueOf(r.totalDays))} days)",
+                        str(context, R.string.tools_misc_record_age, born, asOf, timeSuffix),
+                        str(context, 
+                            R.string.tools_misc_record_age_value,
+                            r.years,
+                            r.months,
+                            r.days,
+                            totalDaysText.orEmpty(),
+                        ),
                     )
                 }
             },
@@ -176,47 +225,49 @@ fun AgeToolScreen(args: ToolArgs) {
 
         if (result != null) {
             ResultRow(
-                label = "Total days",
+                label = stringResource(R.string.tools_misc_total_days),
                 value = fmt.num(BigDecimal.valueOf(result.totalDays), precision = maxOf(fmt.precision, 10)),
             )
             ResultRow(
-                label = "Total weeks",
+                label = stringResource(R.string.tools_misc_total_weeks),
                 value = fmt.num(BigDecimal.valueOf(result.totalWeeks), precision = maxOf(fmt.precision, 10)),
             )
             ResultRow(
-                label = "Total months",
+                label = stringResource(R.string.tools_misc_total_months),
                 value = fmt.num(BigDecimal.valueOf(result.totalMonths), precision = maxOf(fmt.precision, 10)),
             )
             ResultRow(
-                label = "Days until next birthday",
+                label = stringResource(R.string.tools_misc_days_until_birthday),
                 value = if (result.daysToNextBirthday == 0L) {
-                    "today"
+                    stringResource(R.string.tools_misc_today)
                 } else {
                     fmt.num(BigDecimal.valueOf(result.daysToNextBirthday), precision = maxOf(fmt.precision, 10))
                 },
             )
             ResultRow(
-                label = "Next birthday",
+                label = stringResource(R.string.tools_misc_next_birthday),
                 value = isoDate(result.nextBirthday),
                 unit = weekdayName(result.nextBirthday),
             )
             ResultRow(
-                label = "Weekday of birth",
+                label = stringResource(R.string.tools_misc_weekday_of_birth),
                 value = weekdayName((birthDate as CalcResult.Ok<LocalDate>).value),
             )
         }
 
         FormulaCard(
-            formula = "exact age = completed years, months and days between the two dates\n" +
-                "totals = exact elapsed days / weeks / months",
-            explanation = "Years and months use calendar arithmetic (a month is not a fixed number " +
-                "of days). Totals are exact elapsed counts from the birth date up to the reference " +
-                "date; the day itself is not counted as complete until its time has passed.",
+            formula = stringResource(R.string.explain_datetime_age_formula),
+            explanation = stringResource(R.string.explain_datetime_age_explanation),
         )
 
-        result?.notes?.forEach { InfoNote(it) }
+        localizedEngineNotes(result?.notes.orEmpty(), DateTimeExplanationProse::text)
+            .forEach { InfoNote(it) }
         if (result == null) {
-            InfoNote("Enter the birth date to see the exact age.")
+            InfoNote(stringResource(R.string.tools_misc_info_age_empty))
         }
     }
 }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

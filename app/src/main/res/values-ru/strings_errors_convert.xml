@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках движка перевода единиц (канонические значения — английский / en-GB).
+    Агенты по переводу единиц добавляют строки только сюда; никогда не изменяйте существующее
+    значение: оно служит побайтов совпадающим резервным вариантом для JVM-утверждений.
+    Добавьте соответствующий элемент в EngineErrorResConvert.IDS в той же правке.
+    Именование ключей: error_convert_<tool>_<code>.
+-->
+<resources>
+    <!-- Общий поиск единиц. -->
+    <string name="error_convert_unit_unknown_source">Неизвестная исходная единица</string>
+    <string name="error_convert_unit_unknown_target">Неизвестная итоговая единица</string>
+
+    <!-- Приготовление пищи. -->
+    <string name="error_convert_cooking_cross_dimension">Для перевода между объёмом и массой нужна плотность продукта</string>
+    <string name="error_convert_cooking_density_not_positive">Плотность должна быть больше нуля</string>
+
+    <!-- Расход топлива. -->
+    <string name="error_convert_fuel_zero_l_per_100km">Нулевой расход нельзя перевести: 0 L/100 km означало бы, что топливо никогда не требуется</string>
+    <string name="error_convert_fuel_zero_infinite_distance">Нулевой расход нельзя перевести: это означало бы бесконечный пробег на единицу топлива</string>
+    <string name="error_convert_fuel_consumption_not_positive">Расход должен быть больше нуля</string>
+    <string name="error_convert_fuel_unknown_consumption_unit">Неизвестная единица расхода</string>
+    <string name="error_convert_fuel_distance_not_positive">Расстояние должно быть больше нуля</string>
+    <string name="error_convert_fuel_price_negative">Цена не может быть отрицательной</string>
+
+    <!-- Системы счисления и дополнительный код. -->
+    <string name="error_convert_base_out_of_range">Основание должно быть в диапазоне от %1$s до %2$s</string>
+    <string name="error_convert_base_input_too_long">Ввод слишком длинный (не более %1$s символов)</string>
+    <string name="error_convert_base_empty">Введите значение в системе с основанием %1$s</string>
+    <string name="error_convert_base_invalid_digit">Символ \'%1$s\' не является допустимой цифрой в системе с основанием %2$s (допустимые цифры: %3$s)</string>
+    <string name="error_convert_base_fixed_width">Фиксированная ширина должна быть 8, 16, 32 или 64 бита</string>
+    <string name="error_convert_base_signed_overflow">%1$s не укладывается в знаковое %2$s-битное значение (диапазон %3$s)</string>
+    <string name="error_convert_base_unsigned_negative">%1$s отрицательно и не может быть беззнаковым %2$s-битным значением (диапазон %3$s)</string>
+    <string name="error_convert_base_unsigned_overflow">%1$s не укладывается в беззнаковое %2$s-битное значение (диапазон %3$s)</string>
+    <string name="error_convert_base_twos_negative">Ввод в дополнительном коде — это битовый шаблон; уберите знак минуса</string>
+    <string name="error_convert_base_twos_overflow">%1$s не укладывается в %2$s бит (максимум %3$s)</string>
+
+    <!-- Римские цифры. -->
+    <string name="error_convert_roman_negative">Римские цифры не могут обозначать отрицательные числа</string>
+    <string name="error_convert_roman_zero">В римской системе нет символа для нуля</string>
+    <string name="error_convert_roman_too_large">Римские цифры ограничены числом %1$s (MMMCMXCIX)</string>
+    <string name="error_convert_roman_outside_range">Значение вне диапазона римских чисел</string>
+    <string name="error_convert_roman_empty">Введите римское число</string>
+    <string name="error_convert_roman_input_too_long">Римское число может содержать не более %1$s символов</string>
+    <string name="error_convert_roman_invalid_symbol">\'%1$s\' не является символом римской записи (I, V, X, L, C, D, M)</string>
+    <string name="error_convert_roman_nonstandard_above_max">%1$s — нестандартная римская запись, и %2$s превышает максимум %3$s (крупнейшее стандартное число: MMMCMXCIX)</string>
+    <string name="error_convert_roman_nonstandard_canonical">%1$s — нестандартная римская запись; число %2$s пишется как %3$s</string>
+    <string name="error_convert_roman_invalid">%1$s не является корректным римским числом</string>
+
+    <!-- Размеры колец. -->
+    <string name="error_convert_ring_measurement_required">Введите значение в миллиметрах</string>
+    <string name="error_convert_ring_measurement_not_positive">Измерение должно быть больше нуля</string>
+    <string name="error_convert_ring_table_empty">Таблица размеров колец пуста</string>
+    <string name="error_convert_ring_size_required">Введите размер %1$s</string>
+    <string name="error_convert_ring_size_not_positive">Размер должен быть больше нуля</string>
+    <string name="error_convert_ring_uk_not_listed">\'%1$s\' нет в этой таблице размеров колец UK (от F до Z+1)</string>
+    <string name="error_convert_ring_unknown_system">Неизвестная система размеров колец</string>
+
+    <!-- Размеры обуви. -->
+    <string name="error_convert_shoe_unknown_system">Неизвестная система размеров обуви</string>
+    <string name="error_convert_shoe_size_required">Введите размер обуви %1$s</string>
+    <string name="error_convert_shoe_size_negative">Размер не может быть отрицательным</string>
+    <string name="error_convert_shoe_no_sizes">Для %1$s размеры не указаны</string>
+    <string name="error_convert_shoe_size_not_listed">%1$s %2$s отсутствует в перечне размеров %3$s; ближайшие размеры: %4$s</string>
+    <string name="error_convert_shoe_foot_length_not_positive">Длина стопы должна быть больше нуля</string>
+    <string name="error_convert_shoe_foot_length_outside_range">%1$s mm намного выходит за пределы диапазона %2$s (%3$s); проверьте целевую аудиторию или измерение</string>
+
+    <!-- Передача данных и размер файлов. -->
+    <string name="error_convert_transfer_rate_negative">Скорость передачи не может быть отрицательной</string>
+    <string name="error_convert_transfer_file_size_negative">Размер файла не может быть отрицательным</string>
+    <string name="error_convert_transfer_unknown_file_size_unit">Неизвестная единица размера файла</string>
+    <string name="error_convert_transfer_rate_not_positive">Скорость передачи должна быть больше нуля</string>
+    <string name="error_convert_transfer_unknown_rate_unit">Неизвестная единица скорости передачи</string>
+    <string name="error_convert_transfer_duration_not_positive">Длительность должна быть больше нуля</string>
+    <string name="error_convert_transfer_duration_negative">Длительность не может быть отрицательной</string>
+
+    <!-- Общие проверки линейных преобразований. -->
+    <string name="error_convert_unit_zero_factor">Коэффициент итоговой единицы равен нулю</string>
+    <string name="error_convert_temperature_below_absolute_zero">Температура не может быть ниже абсолютного нуля (-273.15 °C / 0 K)</string>
+
+    <!-- Объёмный расход. -->
+    <string name="error_convert_flow_unknown_flow_unit">Неизвестная единица расхода</string>
+    <string name="error_convert_flow_time_negative">Время не может быть отрицательным</string>
+    <string name="error_convert_flow_rate_negative">Расход не может быть отрицательным</string>
+    <string name="error_convert_flow_unknown_volume_unit">Неизвестная единица объёма</string>
+    <string name="error_convert_flow_volume_negative">Объём не может быть отрицательным</string>
+    <string name="error_convert_flow_rate_not_positive">Расход должен быть больше нуля</string>
+</resources>

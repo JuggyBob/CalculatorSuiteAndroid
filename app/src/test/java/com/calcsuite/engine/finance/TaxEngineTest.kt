@@ -182,4 +182,54 @@ class TaxEngineTest {
         assertMoney("1.01", TaxEngine.roundToCents(BigDecimal("1.005")))
         assertMoney("1.00", TaxEngine.roundToCents(BigDecimal("0.995")))
     }
+
+    @Test
+    fun extractedReceiptUsesTaxAsTheResidual() {
+        val exact = okBreakdown(TaxEngine.extractTax(BigDecimal("0.15"), BigDecimal("20")))
+        val receipt = TaxEngine.settleReceipt(exact)
+        assertMoney("0.13", receipt.net)
+        assertMoney("0.02", receipt.tax)
+        assertMoney("0.15", receipt.gross)
+        assertMoney(receipt.gross.toPlainString(), receipt.net.add(receipt.tax), "receipt reconciles")
+    }
+
+    @Test
+    fun multiRateReceiptAllocatesEveryTaxCent() {
+        val exact = okMulti(
+            TaxEngine.addComponents(
+                BigDecimal("1.00"),
+                listOf("State" to BigDecimal("0.5"), "City" to BigDecimal("0.5")),
+            ),
+        )
+        val receipt = TaxEngine.settleReceipt(exact)
+        assertMoney("1.00", receipt.net)
+        assertMoney("0.01", receipt.totalTax)
+        assertMoney("1.01", receipt.gross)
+        assertMoney("0.01", receipt.components[0].tax, "first equal remainder gets the cent")
+        assertMoney("0.00", receipt.components[1].tax)
+        assertMoney(
+            receipt.totalTax.toPlainString(),
+            receipt.components.fold(BigDecimal.ZERO) { sum, component -> sum.add(component.tax) },
+            "component rows reconcile",
+        )
+        assertMoney(receipt.gross.toPlainString(), receipt.net.add(receipt.totalTax), "receipt reconciles")
+    }
+
+    @Test
+    fun extractedMultiRateReceiptAlsoReconciles() {
+        val exact = okMulti(
+            TaxEngine.extractComponents(
+                BigDecimal("1.00"),
+                listOf("State" to BigDecimal("0.5"), "City" to BigDecimal("0.5")),
+            ),
+        )
+        val receipt = TaxEngine.settleReceipt(exact)
+        assertMoney("0.01", receipt.totalTax)
+        assertMoney(
+            receipt.totalTax.toPlainString(),
+            receipt.components.fold(BigDecimal.ZERO) { sum, component -> sum.add(component.tax) },
+            "component rows reconcile",
+        )
+        assertMoney(receipt.gross.toPlainString(), receipt.net.add(receipt.totalTax), "receipt reconciles")
+    }
 }

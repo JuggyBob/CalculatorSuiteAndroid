@@ -3,6 +3,8 @@ package com.calcsuite.engine.calculus
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.core.ok
 import kotlin.math.abs
 import kotlin.math.acos
@@ -37,7 +39,7 @@ object Evaluator {
     } catch (e: EvalError) {
         err(e.kind, e.message ?: "Could not evaluate the expression")
     } catch (e: StackOverflowError) {
-        err(ErrorKind.Overflow, TOO_DEEP_MESSAGE)
+        errLocalized(ErrorKind.Overflow, TOO_DEEP_MESSAGE, EngineErrorKeysCalculus.GUARD_NESTED_TOO_DEEP)
     }
 
     class EvalError(val kind: ErrorKind, override val message: String) : Exception(message)
@@ -74,7 +76,12 @@ object Evaluator {
             finiteResult(evalOrThrow(n.a, env) / d, "Division")
         }
         is Node.Pow -> powOf(evalOrThrow(n.a, env), evalOrThrow(n.b, env))
-        is Node.Fun -> callFunction(n, env)
+        is Node.Fun -> {
+            // Trees can be built directly in code (ODE/PDE solvers, tests), so
+            // normalise aliases here as well as in the parser.
+            val rewritten = CalculusFunctions.rewrite(n)
+            if (rewritten !== n) evalOrThrow(rewritten, env) else callFunction(n, env)
+        }
     }
 
     private fun requireFinite(x: Double, what: String): Double {

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    其他引擎错误消息的简体中文（zh）版本。位置参数（%1$s 至 %7$s）与英文源文件
+    逐一对应；物理量的名称与顺序保持不变。
+-->
+<resources>
+    <string name="error_other_mileage_trip_distance_not_positive">行程距离必须大于零</string>
+    <string name="error_other_mileage_fuel_used_not_positive">燃油用量必须大于零</string>
+    <string name="error_other_mileage_price_negative">价格不得为负数</string>
+    <string name="error_other_mileage_odometer_negative">里程表读数不得为负数</string>
+    <string name="error_other_mileage_end_odometer_less_than_start">结束里程不得小于起始里程</string>
+
+    <string name="error_other_ohms_quantity_negative">%1$s 不能为负数</string>
+    <string name="error_other_ohms_provide_two_quantities">请准确提供电压、电流、电阻或功率中的任意两个量</string>
+    <string name="error_other_ohms_values_not_combinable">提供的值无法组合使用</string>
+    <string name="error_other_ohms_provided_value_mismatch">提供的 %1$s（%2$s %3$s）与由 %4$s 和 %5$s 推出的值（%6$s %7$s）不一致</string>
+    <string name="error_other_ohms_zero_voltage_zero_current_undetermined">电压为零且电流为零时，电阻和功率无法确定</string>
+    <string name="error_other_ohms_zero_current_nonzero_voltage_infinite_resistance">电流为零而电压非零意味着电阻无穷大，这超出了本理想模型的范围</string>
+    <string name="error_other_ohms_zero_voltage_zero_resistance_undetermined">电压为零且电阻为零时，电流和功率无法确定</string>
+    <string name="error_other_ohms_zero_resistance_nonzero_voltage_not_physical">电阻为零而电压非零不是理想电路模型的物理解</string>
+    <string name="error_other_ohms_zero_voltage_zero_power_undetermined">电压为零且功率为零时，电流和功率无法确定</string>
+    <string name="error_other_ohms_nonzero_power_zero_voltage_not_physical">功率非零而电压为零不是理想电路模型的物理解</string>
+    <string name="error_other_ohms_zero_power_nonzero_voltage_infinite_resistance">功率为零而电压非零意味着电阻无穷大，这超出了本理想模型的范围</string>
+    <string name="error_other_ohms_zero_current_zero_power_undetermined">电流为零且功率为零时，电压和电阻无法确定</string>
+    <string name="error_other_ohms_nonzero_power_zero_current_not_physical">功率非零而电流为零不是理想电路模型的物理解</string>
+    <string name="error_other_ohms_zero_power_zero_resistance_undetermined">功率为零且电阻为零时，电压和电流无法确定</string>
+    <string name="error_other_ohms_nonzero_power_zero_resistance_not_physical">功率非零而电阻为零不是理想电路模型的物理解</string>
+</resources>

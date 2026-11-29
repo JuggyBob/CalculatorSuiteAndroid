@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) - testi delle schede di spiegazione per le formule di date e
+    ore. La notazione delle date che deve restare indipendente dalla lingua
+    arriva come argomento posizionale %1$s e va mantenuta tale.
+-->
+<resources>
+    <string name="explain_datetime_age_explanation">Anni e mesi usano il calendario (un mese non è un numero fisso di giorni). I totali sono conteggi esatti del tempo trascorso dalla data di nascita fino alla data di riferimento; il giorno stesso non si considera completo finché non è trascorso il suo tempo.</string>
+    <string name="explain_datetime_datemath_explanation">Mesi e anni usano il calendario, quindi 31 gennaio + 1 mese è 29 febbraio in un anno bisestile e 28 febbraio negli altri casi (il giorno viene limitato all\'ultimo giorno del mese). Settimane, giorni e orari vengono poi aggiunti esattamente. Quando viene indicato un orario di partenza, il risultato a durata fissa somma secondi esatti sulla linea del tempo: i due risultati differiscono solo quando un passaggio dell\'ora legale ricade nell\'intervallo.</string>
+    <string name="explain_datetime_interval_explanation">Le due righe rispondono a domande diverse: l\'intervallo di calendario segue il modo in cui le persone contano le date (%1$s corrisponde a 2 mesi), mentre i valori del tempo trascorso contano il tempo esatto tra i due momenti. I giorni lavorativi contano le date lunedì–venerdì dall\'inizio (incluso) alla fine (escluso); non c\'è un calendario delle festività, quindi i giorni festivi non vengono sottratti.</string>
+
+    <!-- Testi generati dal motore, risolti nel layer Compose con fallback inglese per singola voce -->
+    <string name="explain_datetime_age_note_calendar" formatted="false">Anni, mesi e giorni sono un periodo di calendario (unità complete), non una somma di mesi di durata fissa.</string>
+    <string name="explain_datetime_age_note_totals" formatted="false">I totali di giorni/settimane/mesi sono conteggi esatti del tempo trascorso; i mesi del calendario vanno da 28 a 31 giorni.</string>
+    <string name="explain_datetime_age_note_leap_day" formatted="false">Nato il 29 febbraio: negli anni non bisestili il compleanno successivo si conta il 1 marzo (convenzione documentata di questo motore).</string>
+    <string name="explain_datetime_age_note_next_year">Il prossimo compleanno cade nel %1$s.</string>
+    <string name="explain_datetime_datemath_clamp_note" formatted="false">Il calcolo con anni/mesi porterebbe a un giorno che non esiste nel mese di destinazione, quindi il risultato viene limitato all\'ultimo giorno di quel mese.</string>
+    <string name="explain_datetime_datemath_note_calendar" formatted="false">La modalità calendario mantiene l\'orario locale: aggiungere giorni porta alla stessa ora del giorno, quindi una giornata di calendario attraverso un cambio dell\'ora legale può durare 23 o 25 ore.</string>
+    <string name="explain_datetime_datemath_note_fixed" formatted="false">La modalità a durata fissa somma secondi esatti sulla linea del tempo (una settimana è 7 × 24 h, un giorno è 24 h); le due modalità danno lo stesso risultato salvo che un passaggio dell\'ora legale non ricada nell\'intervallo.</string>
+    <string name="explain_datetime_datemath_note_no_fixed" formatted="false">La modalità a durata fissa non è definita per gli spostamenti in anni/mesi perché i mesi del calendario non hanno una durata fissa; si applica solo la modalità calendario.</string>
+    <string name="explain_datetime_datemath_note_dst">In %1$s il risultato del calendario è %2$s di tempo reale, mentre quello a durata fissa è %3$s dopo l\'inizio (passaggio dell\'ora legale dentro l\'intervallo).</string>
+    <string name="explain_datetime_datemath_note_coincide">In %1$s il risultato del calendario e quello a durata fissa coincidono (nessun passaggio dell\'ora legale nell\'intervallo).</string>
+    <string name="explain_datetime_datemath_note_zero" formatted="false">Lo spostamento è zero, quindi il risultato è uguale all\'istante di partenza.</string>
+    <string name="explain_datetime_interval_note_calendar" formatted="false">L\'intervallo di calendario (anni/mesi/giorni) conta unità di calendario intere; i totali di giorni/ore/minuti/secondi contano il tempo esatto tra i due momenti.</string>
+    <string name="explain_datetime_interval_note_weeks" formatted="false">Settimane e giorni scompongono il totale dei giorni trascorsi (settimane = giorni / 7, resto = giorni % 7).</string>
+    <string name="explain_datetime_interval_note_business" formatted="false">I giorni lavorativi contano le date da lunedì–venerdì dall\'inizio (incluso) alla fine (escluso), senza un calendario delle festività; i giorni festivi non vengono sottratti.</string>
+    <string name="explain_datetime_interval_note_same" formatted="false">I due momenti sono identici, quindi ogni differenza è zero.</string>
+    <string name="explain_datetime_interval_note_times" formatted="false">L\'intervallo di calendario e il totale dei giorni trascorsi qui differiscono perché gli orari del giorno non sono entrambi a mezzanotte.</string>
+    <string name="explain_datetime_interval_note_months" formatted="false">I mesi sono mesi del calendario (28–31 giorni), quindi la parte anni/mesi dell\'intervallo di calendario non corrisponde a un numero intero di mesi di durata fissa.</string>
+
+    <!-- Corpi delle schede formula: età, intervallo e spostamento di date -->
+    <string name="explain_datetime_age_formula">età esatta = anni, mesi e giorni compiuti tra le due date\ntotali = giorni / settimane / mesi esatti trascorsi</string>
+    <string name="explain_datetime_interval_formula">intervallo di calendario = anni / mesi / giorni interi tra le date\ntotale trascorso = giorni / ore / minuti / secondi esatti</string>
+    <string name="explain_datetime_datemath_formula">calendario: aggiungi prima anni/mesi, poi settimane/giorni/orari\nlimite giorno/mese: min(giorno, ultimo giorno del mese di destinazione)</string>
+</resources>

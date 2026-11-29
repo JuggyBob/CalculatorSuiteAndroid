@@ -2,7 +2,7 @@
 
 The calculus tools take **one expression** and run a piece of mathematics on it, showing the working for each. There are fourteen of them — derivatives, integrals, limits, Taylor and Maclaurin, summations and products, infinite series, roots, extrema, the function graph, differential equations, multivariable calculus, Fourier analysis, complex analysis and partial differential equations — and they all share the expression language described below.
 
-Nine of these tools — Derivatives, Integrals, Limits, Taylor & Maclaurin, Summations & Products, Infinite Series, Roots, Extrema & Optimization and Function Graphing — share eight expandable **analysis panels**: Definition, Formula, Conditions, Method, Step-by-step work, Interpretation, Verification and Limitations.
+Nine of these tools — Derivatives, Integrals, Limits, Taylor & Maclaurin, Summations & Products, Infinite Series, Roots, Extrema & Optimization and Function Graphing — share eight expandable **analysis panels**: Definition, Formula, Conditions, Method, Step-by-step work, Interpretation, Verification and Limitations. They now render through the shared `ExplainerCard` / `ExplanationCards` accordion: one normal-width card with hairline dividers and one section open at a time.
 
 > **This guide is deliberately specific about limits.** Some of the symbolic engine's boundaries produce surprising results, and a document that glossed over them would be worse than useless. Everything in [Limitations](#9-limitations--read-this) is verified against the code.
 
@@ -348,7 +348,7 @@ Each tool's own **Conventions & Help** panel contains the symbol table, the full
 
 ## Related documentation
 
-- [Features and tools](FEATURES_AND_TOOLS.md) — all 66 tools
+- [Features and tools](FEATURES_AND_TOOLS.md) — all 66 tools; the shared explanation-card format is described in its introduction
 - [User guide](USER_GUIDE.md) — navigation, settings, errors
 - [Roadmap](../ROADMAP.md) — the limitations above are tracked as outstanding work
 - [Architecture](ARCHITECTURE.md) — how the engine is built

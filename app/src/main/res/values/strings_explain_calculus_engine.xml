@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     English (en-GB) runtime prose for the Calculus category. These keys are
+     resolved by CalculusExplanationRes, not the shared ExplanationRes or
+     EngineExplanationRes registries. Engines keep their canonical English
+     strings; only the Compose render seam resolves these carriers.
+-->
+<resources>
+    <!-- Result method captions and the limit verdict. -->
+    <string name="explain_calculus_method_definite">Definite</string>
+    <string name="explain_calculus_method_definite_simpson">Definite (adaptive Simpson)</string>
+    <string name="explain_calculus_method_definite_simpson_unconverged">Definite (adaptive Simpson — not fully converged)</string>
+    <string name="explain_calculus_method_indefinite_not_elementary">Indefinite (not elementary)</string>
+    <string name="explain_calculus_method_limit_direct">Direct substitution</string>
+    <string name="explain_calculus_method_limit_numeric_both">Numerical (both sides)</string>
+    <string name="explain_calculus_method_limit_numeric_right">Numerical (from the right)</string>
+    <string name="explain_calculus_method_limit_numeric_left">Numerical (from the left)</string>
+    <string name="explain_calculus_method_limit_numeric_infinity">Numerical (large x)</string>
+    <string name="explain_calculus_limit_value_does_not_exist">does not exist</string>
+
+    <!-- Integral working. -->
+    <string name="explain_calculus_work_integral_equal_limits">The limits are equal, so the area under the curve is zero.</string>
+    <string name="explain_calculus_work_integral_definite_range">∫ from %1$s to %2$s of %3$s d%4$s</string>
+    <string name="explain_calculus_work_integral_adaptive_simpson">The interval is integrated numerically with adaptive Simpson refinement.</string>
+    <string name="explain_calculus_work_integral_refinement_limit">The refinement depth limit was reached before the error target was met; this value is an estimate only.</string>
+    <string name="explain_calculus_work_integral_refinement_met">The refinement met the error target.</string>
+    <string name="explain_calculus_work_integral_result_approx">Result ≈ %1$s</string>
+    <string name="explain_calculus_work_integral_antiderivative_relation">An antiderivative F satisfies F\'(%1$s) = %2$s.</string>
+    <string name="explain_calculus_work_integral_differentiate_check">Differentiate the result to check it.</string>
+    <string name="explain_calculus_work_integral_indefinite_range">∫ %1$s d%2$s = %3$s + C</string>
+    <string name="explain_calculus_work_integral_no_elementary">%1$s has no elementary antiderivative.</string>
+    <string name="explain_calculus_work_integral_use_definite">Use Definite integral for a numerical value over an interval.</string>
+
+    <!-- Limit working. -->
+    <string name="explain_calculus_work_limit_continuous">The function is continuous at the point, so lim = f(%1$s) = %2$s</string>
+    <string name="explain_calculus_work_limit_numeric_both">Direct substitution gives 0/0 or an undefined value, so the limit is taken numerically from both sides.</string>
+    <string name="explain_calculus_work_limit_numeric_right">Direct substitution gives 0/0 or an undefined value, so the limit is taken numerically from the right.</string>
+    <string name="explain_calculus_work_limit_numeric_left">Direct substitution gives 0/0 or an undefined value, so the limit is taken numerically from the left.</string>
+    <string name="explain_calculus_work_limit_numeric_scales">Direct substitution is undefined, so the limit is taken from multiple nearby scales from both sides.</string>
+    <string name="explain_calculus_work_limit_result">lim(%1$s → %2$s) = %3$s</string>
+    <string name="explain_calculus_work_limit_result_does_not_exist">lim(%1$s → %2$s) = does not exist</string>
+    <string name="explain_calculus_work_limit_infinity_sample">Evaluated at x = ±10⁶, ±10⁷, … to observe the behaviour at infinity.</string>
+    <string name="explain_calculus_work_limit_infinity_scales">Evaluated at several separated magnitudes of x to test convergence, growth and oscillation.</string>
+
+    <!-- Infinite-series working. -->
+    <string name="explain_calculus_work_series_range">∑ from %1$s to %2$s of %3$s</string>
+    <string name="explain_calculus_work_series_p_rule">A p-series converges exactly when its exponent is less than −1.</string>
+    <string name="explain_calculus_work_series_sampled_terms">Terms: %1$s, … , %2$s</string>
+    <string name="explain_calculus_work_series_necessary_condition">A necessary condition for convergence is that the terms approach 0.</string>
+    <string name="explain_calculus_work_series_partial_sum">Partial sum = %1$s</string>
+    <string name="explain_calculus_work_series_terms_unreadable">The terms could not be evaluated</string>
+    <string name="explain_calculus_work_series_geometric_range">∑ from %1$s to %2$s of r^%3$s with r = %4$s</string>
+    <string name="explain_calculus_work_series_geometric_rule">Geometric series converges when |r| &lt; 1; here |r| = %1$s.</string>
+    <string name="explain_calculus_work_series_ratio_test_diverges">The ratio test shows the terms do not shrink, so the sum has no finite value.</string>
+    <string name="explain_calculus_work_series_exact_sum">Exact sum = (r^%1$s − r^%2$s) ÷ (1 − r) = %3$s</string>
+
+    <!-- Taylor working. -->
+    <string name="explain_calculus_work_taylor_expansion">Maclaurin/Taylor expansion of %1$s about %2$s = %3$s</string>
+    <string name="explain_calculus_work_taylor_constant">f(a) = %1$s</string>
+    <string name="explain_calculus_work_taylor_coefficient">(f^%1$d / %2$d!) = %3$s  →  %4$s</string>
+    <string name="explain_calculus_work_taylor_derivative_undefined">The %1$d-th derivative is undefined at the centre.</string>
+
+    <!-- Summation and product working. -->
+    <string name="explain_calculus_work_sum_evaluated">Evaluated %1$d terms → %2$s</string>
+    <string name="explain_calculus_work_sum_exact">The result is exact (constant term).</string>
+    <string name="explain_calculus_work_sum_numerical">The result is a numerical accumulation.</string>
+    <string name="explain_calculus_work_product_range">∏ from %1$s to %2$s of %3$s</string>
+    <string name="explain_calculus_work_product_evaluated">Evaluated %1$d factors → %2$s</string>
+
+    <!-- Root-finding working. -->
+    <string name="explain_calculus_work_roots_scanned">Scanned [%1$s, %2$s] for sign changes of %3$s = 0.</string>
+    <string name="explain_calculus_work_roots_bisection">Each bracket is refined by bisection.</string>
+    <string name="explain_calculus_work_roots_none">No root was found in this interval — try a wider range.</string>
+    <string name="explain_calculus_work_roots_found">Found %1$d root(s).</string>
+
+    <!-- Stationary-point working. -->
+    <string name="explain_calculus_work_extrema_derivative">Differentiate: f\'(x) = %1$s.</string>
+    <string name="explain_calculus_work_extrema_stationary_condition">Stationary points satisfy f\'(x) = 0 inside [%1$s, %2$s].</string>
+    <string name="explain_calculus_work_extrema_second_derivative">Each is classified with the second derivative f\'\'(x).</string>
+    <string name="explain_calculus_work_extrema_classification_detail">Each is classified with f\'\'(x); when that is zero, higher derivatives and the sign change of f\'(x) are checked.</string>
+    <string name="explain_calculus_work_extrema_none">No stationary point was found in this interval.</string>
+    <string name="explain_calculus_work_extrema_found">Found %1$d stationary point(s).</string>
+
+    <!-- Complex singularity labels. -->
+    <string name="explain_calculus_singularity_regular">Regular point</string>
+    <string name="explain_calculus_singularity_removable">Removable singularity</string>
+    <string name="explain_calculus_singularity_simple_pole">Simple pole</string>
+    <string name="explain_calculus_singularity_pole">Pole</string>
+    <string name="explain_calculus_singularity_essential">Essential singularity</string>
+    <string name="explain_calculus_singularity_unknown">Not classified</string>
+
+    <!-- PDE kind chips and descriptions. -->
+    <string name="explain_calculus_pde_kind_heat_short">Heat</string>
+    <string name="explain_calculus_pde_kind_wave_short">Wave</string>
+    <string name="explain_calculus_pde_kind_laplace_short">Laplace</string>
+    <string name="explain_calculus_pde_kind_poisson_short">Poisson</string>
+    <string name="explain_calculus_pde_kind_heat_description">Heat spreads along a rod. The second difference in space and the first difference in time give the update.</string>
+    <string name="explain_calculus_pde_kind_wave_description">A string or a wave travels along a line. The update uses the current value, its two neighbours and the previous value in time.</string>
+    <string name="explain_calculus_pde_kind_laplace_description">A steady state with no source. The value at each interior point is the average of its four neighbours.</string>
+    <string name="explain_calculus_pde_kind_poisson_description">A steady state with a source. The value at each interior point is the average of its four neighbours, less the source.</string>
+
+    <!-- PDE classification labels and meanings. -->
+    <string name="explain_calculus_pde_class_elliptic_label">Elliptic</string>
+    <string name="explain_calculus_pde_class_parabolic_label">Parabolic</string>
+    <string name="explain_calculus_pde_class_hyperbolic_label">Hyperbolic</string>
+    <string name="explain_calculus_pde_class_unknown_label">Not classifiable</string>
+    <string name="explain_calculus_pde_class_elliptic_meaning">The value at a point is an average of its neighbours, and the problem has a unique steady state.</string>
+    <string name="explain_calculus_pde_class_parabolic_meaning">The equation describes a process that spreads in one direction, such as heat diffusing along a rod.</string>
+    <string name="explain_calculus_pde_class_hyperbolic_meaning">The equation describes a wave, and information travels along characteristics.</string>
+    <string name="explain_calculus_pde_class_unknown_meaning">The coefficients do not describe a second-order equation.</string>
+
+    <!-- PDE method captions. -->
+    <string name="explain_calculus_pde_method_heat">Forward differences in time, central differences in space</string>
+    <string name="explain_calculus_pde_method_wave">The standard three-level wave scheme</string>
+    <string name="explain_calculus_pde_method_relaxation">Repeated relaxation (the Gauss–Seidel sweep) on the grid</string>
+
+    <!-- One-dimensional PDE working. -->
+    <string name="explain_calculus_pde_step_space_grid">The interval [0, %1$s] is divided into %2$d equal parts, so Δx = %3$s.</string>
+    <string name="explain_calculus_pde_step_time_grid">The time [0, %1$s] is divided into %2$d steps, so Δt = %3$s.</string>
+    <string name="explain_calculus_pde_step_heat_update_intro">For the heat equation the update is</string>
+    <string name="explain_calculus_pde_step_heat_update_formula">%1$suᵢ^{n+1} = uᵢⁿ + r·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  with r = α·Δt ÷ Δx².</string>
+    <string name="explain_calculus_pde_step_heat_r">Here r = %1$s.</string>
+    <string name="explain_calculus_pde_step_wave_update_intro">For the wave equation the update is</string>
+    <string name="explain_calculus_pde_step_wave_update_formula">%1$suᵢ^{n+1} = 2·uᵢⁿ − uᵢ^{n−1} + s²·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  with s = c·Δt ÷ Δx.</string>
+    <string name="explain_calculus_pde_step_wave_s">Here s = %1$s.</string>
+    <string name="explain_calculus_pde_step_stability_holds">The stability condition holds: %1$s ≤ %2$s.</string>
+    <string name="explain_calculus_pde_step_stability_fails">The stability condition does not hold: %1$s is above %2$s. The result would blow up, so a smaller step in time is needed.</string>
+    <string name="explain_calculus_pde_step_wave_rest">No initial velocity was given, so the wave starts at rest.</string>
+    <string name="explain_calculus_pde_step_wave_velocity">The initial velocity is used in the first step, through the second-order expansion of the solution.</string>
+    <string name="explain_calculus_pde_step_boundary">The boundary values %1$s and %2$s are held at the ends at every step, so the boundary conditions are satisfied exactly.</string>
+    <string name="explain_calculus_pde_step_approximation">The result is a numerical approximation; the finite-difference scheme carries a truncation error of order Δx² in space.</string>
+
+    <!-- Two-dimensional PDE working. -->
+    <string name="explain_calculus_pde_step_square_grid">The square [0, %1$s]² is divided into %2$d equal parts in each direction, so h = %3$s.</string>
+    <string name="explain_calculus_pde_step_average_laplace">At each interior point the equation says the value is the average of the four neighbours.</string>
+    <string name="explain_calculus_pde_step_average_poisson">At each interior point the equation says the value is the average of the four neighbours, less the source at that point.</string>
+    <string name="explain_calculus_pde_step_relaxation">The relaxation was repeated until the largest change between successive sweeps fell below %1$s, after %2$d sweeps.</string>
+    <string name="explain_calculus_pde_step_steady_approximation">The result is a numerical approximation of the steady state.</string>
+</resources>

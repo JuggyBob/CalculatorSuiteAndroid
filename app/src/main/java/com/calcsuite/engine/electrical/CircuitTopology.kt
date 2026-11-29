@@ -132,18 +132,9 @@ class CircuitTopology(private val circuit: Circuit) {
                     join(wire.from, wire.to)
                 }
             }
-            // A closed switch is a conductor, so it joins its two terminals
-            // exactly as a wire would. An open switch joins nothing.
-            for (component in circuit.components) {
-                if (!component.kind.isSwitch || !component.switchClosed) continue
-                val terminals = component.terminals
-                if (terminals.size == 2 &&
-                    parent.containsKey(terminals[0]) &&
-                    parent.containsKey(terminals[1])
-                ) {
-                    join(terminals[0], terminals[1])
-                }
-            }
+            // Closed switches are not collapsed into wires here. Keeping their
+            // terminals as separate nodes lets the solver stamp a zero-volt
+            // branch and recover the switch current instead of always reporting 0 A.
             // The ground is the reference node.
             val grounds = circuit.components
                 .filter { it.kind == ComponentKind.GROUND }

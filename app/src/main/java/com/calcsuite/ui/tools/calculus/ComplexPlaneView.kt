@@ -16,8 +16,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.calcsuite.R
 import com.calcsuite.engine.advanced.ComplexNum
 import kotlin.math.abs
 import kotlin.math.floor
@@ -44,17 +47,18 @@ fun ComplexPlaneView(
     var liveView by remember { mutableStateOf(view) }
     if (view != liveView) liveView = view
 
-    val describe = buildString {
-        append("The complex plane, centred at ")
-        append(view.centreX)
-        append(" and ")
-        append(view.centreY)
-        append(", spanning ")
-        append(view.span)
-        append(" on each side. ")
-        append(points.size)
-        append(" points are marked.")
-    }
+    val centre = stringResource(
+        R.string.tools_calculus_complex_plane_cd_centre,
+        view.centreX,
+        view.centreY,
+    )
+    val span = stringResource(R.string.tools_calculus_complex_plane_cd_span, view.span)
+    val marked = pluralStringResource(
+        R.plurals.tools_calculus_complex_plane_cd_points,
+        points.size,
+        points.size,
+    )
+    val describe = centre + span + marked
 
     val accent = MaterialTheme.colorScheme.primary
     Box(

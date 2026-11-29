@@ -2,7 +2,7 @@ package com.calcsuite.engine.datetime
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.time.DateTimeException
 import java.time.DayOfWeek
@@ -56,18 +56,32 @@ object AgeEngine {
      */
     fun compute(birth: LocalDateTime, reference: LocalDateTime): CalcResult<Result> {
         if (reference.isBefore(birth)) {
-            return err(ErrorKind.InvalidInput, "Birth date must be on or before the reference date")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Birth date must be on or before the reference date",
+                EngineErrorKeysDatetime.AGE_BIRTH_AFTER_REFERENCE,
+            )
         }
 
         val effectiveReferenceDate =
             if (reference.toLocalTime().isBefore(birth.toLocalTime())) reference.toLocalDate().minusDays(1)
             else reference.toLocalDate()
 
-        val period = Period.between(birth.toLocalDate(), effectiveReferenceDate)
-        val totalDays = ChronoUnit.DAYS.between(birth.toLocalDate(), effectiveReferenceDate)
-        val totalMonths = ChronoUnit.MONTHS.between(birth.toLocalDate(), effectiveReferenceDate)
+        val birthDate = birth.toLocalDate()
+        // Measure completed years from the same anniversary convention used by
+        // birthdayInYear (1 March for a leap-day birth in common years).
+        val anniversaryThisYear = birthdayInYear(birthDate, effectiveReferenceDate.year)
+        val completedYears = if (effectiveReferenceDate.isBefore(anniversaryThisYear)) {
+            effectiveReferenceDate.year - birthDate.year - 1
+        } else {
+            effectiveReferenceDate.year - birthDate.year
+        }
+        val lastAnniversary = birthdayInYear(birthDate, birthDate.year + completedYears)
+        val period = Period.between(lastAnniversary, effectiveReferenceDate)
+        val totalDays = ChronoUnit.DAYS.between(birthDate, effectiveReferenceDate)
+        val totalMonths = completedYears.toLong() * 12L + period.months
 
-        val next = nextBirthday(birth.toLocalDate(), reference.toLocalDate())
+        val next = nextBirthday(birthDate, reference.toLocalDate())
         val daysToNext = ChronoUnit.DAYS.between(reference.toLocalDate(), next)
 
         val notes = buildList {
@@ -85,7 +99,7 @@ object AgeEngine {
         }
         return ok(
             Result(
-                years = period.years,
+                years = completedYears,
                 months = period.months,
                 days = period.days,
                 totalDays = totalDays,
@@ -124,9 +138,15 @@ object AgeEngine {
     fun dateOf(year: Int, month: Int, day: Int): CalcResult<LocalDate> = try {
         ok(LocalDate.of(year, month, day))
     } catch (_: DateTimeException) {
-        err(
+        // The pieces keep the same Locale.ROOT zero padding as the canonical
+        // English message, so the resource template reproduces it byte for byte.
+        errLocalized(
             ErrorKind.InvalidInput,
             "%04d-%02d-%02d is not a valid calendar date".format(Locale.ROOT, year, month, day),
+            EngineErrorKeysDatetime.AGE_INVALID_CALENDAR_DATE,
+            "%04d".format(Locale.ROOT, year),
+            "%02d".format(Locale.ROOT, month),
+            "%02d".format(Locale.ROOT, day),
         )
     }
 
@@ -134,9 +154,13 @@ object AgeEngine {
     fun timeOf(hour: Int, minute: Int, second: Int = 0): CalcResult<LocalTime> = try {
         ok(LocalTime.of(hour, minute, second))
     } catch (_: DateTimeException) {
-        err(
+        errLocalized(
             ErrorKind.InvalidInput,
             "%02d:%02d:%02d is not a valid time of day".format(Locale.ROOT, hour, minute, second),
+            EngineErrorKeysDatetime.AGE_INVALID_TIME_OF_DAY,
+            "%02d".format(Locale.ROOT, hour),
+            "%02d".format(Locale.ROOT, minute),
+            "%02d".format(Locale.ROOT, second),
         )
     }
 }

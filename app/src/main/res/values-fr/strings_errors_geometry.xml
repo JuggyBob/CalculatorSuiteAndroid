@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Messages d\'erreur du moteur de géométrie (valeurs canoniques anglaises / en-GB).
+     Les agents géométrie n\'ajoutent que des chaînes ici ; ne modifiez jamais une
+     valeur existante, elle sert de repli exact pour les assertions JVM.
+     Nomenclature des clés : error_geometry_<outil>_<code>.
+-->
+<resources>
+    <string name="error_geometry_shape_included_angle_range">L\'angle inclus doit être supérieur à 0° et inférieur à 180°</string>
+    <string name="error_geometry_shape_triangle_inequality">Les côtés %1$s, %2$s et %3$s ne forment pas un triangle : %4$s + %5$s = %6$s n\'est pas supérieur à %7$s</string>
+    <string name="error_geometry_triangle_included_angle_too_close">L\'angle inclus est trop proche de 180° pour ces côtés</string>
+    <string name="error_geometry_parallelogram_slanted_shorter_than_height">Le côté oblique (%1$s) ne peut pas être plus court que la hauteur (%2$s)</string>
+    <string name="error_geometry_rhombus_angle_theta_range">L\'angle θ doit être supérieur à 0° et inférieur à 180°</string>
+    <string name="error_geometry_trapezoid_leg_one_shorter_than_height">Le côté latéral 1 (%1$s) ne peut pas être plus court que la hauteur (%2$s)</string>
+    <string name="error_geometry_trapezoid_leg_two_shorter_than_height">Le côté latéral 2 (%1$s) ne peut pas être plus court que la hauteur (%2$s)</string>
+    <string name="error_geometry_polygon_undefined_cotangent">L\'angle du polygone donne une cotangente indéfinie</string>
+    <string name="error_geometry_polygon_degenerate">La géométrie du polygone est dégénérée</string>
+    <string name="error_geometry_polygon_min_sides">Un polygone régulier doit avoir au moins 3 côtés</string>
+    <string name="error_geometry_shape_must_be_positive">%1$s doit être supérieur à zéro</string>
+    <string name="error_geometry_body_triangle_inequality">Les côtés de la base %1$s, %2$s et %3$s ne forment pas un triangle : %4$s + %5$s = %6$s n\'est pas supérieur à %7$s</string>
+    <string name="error_geometry_body_must_be_positive">%1$s doit être supérieur à zéro</string>
+</resources>

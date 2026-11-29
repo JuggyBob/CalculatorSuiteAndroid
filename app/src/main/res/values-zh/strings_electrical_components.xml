@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- 元件目录字段 -->
+    <string name="electrical_field_label">参考标号</string>
+    <string name="electrical_field_resistance">电阻</string>
+    <string name="electrical_field_voltage">电源电压</string>
+    <string name="electrical_field_current">电源电流</string>
+    <string name="electrical_field_switch">开关状态</string>
+    <string name="electrical_field_capacitance">电容</string>
+    <string name="electrical_field_inductance">电感</string>
+    <string name="electrical_field_power_rating">额定功率</string>
+    <string name="electrical_error_label_blank">参考标号不能为空。</string>
+    <string name="electrical_error_label_duplicate">同类元件必须使用唯一的参考标号。</string>
+    <string name="electrical_error_number">请输入有限数值。</string>
+    <string name="electrical_error_positive">请输入大于零的数值。</string>
+    <string name="electrical_error_nonnegative">请输入大于或等于零的数值。</string>
+
+    <!-- 信息卡片分区标题 -->
+    <string name="electrical_info_definition">定义</string>
+    <string name="electrical_info_use">常见用途</string>
+    <string name="electrical_info_terminals">接线端与极性</string>
+    <string name="electrical_info_properties">可编辑属性</string>
+    <string name="electrical_info_no_editable_value">没有可编辑的电学量。</string>
+    <string name="electrical_info_dc_behavior">直流稳态特性</string>
+    <string name="electrical_info_formulas">相关公式</string>
+    <string name="electrical_info_tip">实用接线提示</string>
+    <string name="electrical_info_limitation">局限性</string>
+    <string name="electrical_info_current_values">当前求解值</string>
+
+    <!-- 电阻器 -->
+    <string name="electrical_component_resistor_title">电阻器</string>
+    <string name="electrical_component_resistor_short">电阻器</string>
+    <string name="electrical_component_resistor_definition">电阻器限制电流，并产生与流过它的电流成正比的电压降。</string>
+    <string name="electrical_component_resistor_use">电阻器用于设定电流、分压、偏置电路和耗散功率。</string>
+    <string name="electrical_component_resistor_terminals">两个无极性接线端。电流方向定义为从接线端 1 到接线端 2。</string>
+    <string name="electrical_component_resistor_dc">直流稳态下呈电阻性：V = I R。</string>
+    <string name="electrical_component_resistor_tip">将电阻器接在需要控制其电流或电压降的支路上。</string>
+    <string name="electrical_component_resistor_limitation">理想恒定电阻。不模拟温度、容差和发热。</string>
+    <string name="electrical_component_resistor_example">小示例：一个 12 V 电源和一个 100 Ω 电阻器。</string>
+
+    <!-- 电压源 -->
+    <string name="electrical_component_voltage_source_title">电压源</string>
+    <string name="electrical_component_voltage_source_short">电压源</string>
+    <string name="electrical_component_voltage_source_definition">在其两个接线端之间保持指定电压的理想电源。</string>
+    <string name="electrical_component_voltage_source_use">电压源用于表示电池、电源和施加的测试电压。</string>
+    <string name="electrical_component_voltage_source_terminals">当电源值为正时，接线端 1 为正极，接线端 2 为负极。</string>
+    <string name="electrical_component_voltage_source_dc">电压约束：接线端电压等于电源值。</string>
+    <string name="electrical_component_voltage_source_tip">当希望节点电压为正时，将接地参考点放在负端一侧。</string>
+    <string name="electrical_component_voltage_source_limitation">理想电压源。不模拟内阻、电压下降和能量耗尽。</string>
+    <string name="electrical_component_voltage_source_example">小示例：一个 12 V 电源向一个 100 Ω 电阻器供电。</string>
+
+    <!-- 电流源 -->
+    <string name="electrical_component_current_source_title">电流源</string>
+    <string name="electrical_component_current_source_short">电流源</string>
+    <string name="electrical_component_current_source_definition">从其第一个接线端向第二个接线端提供指定电流的理想电源。</string>
+    <string name="electrical_component_current_source_use">电流源用于模拟受控注入、偏置和测试激励。</string>
+    <string name="electrical_component_current_source_terminals">正电流在内部从接线端 1 流向接线端 2。</string>
+    <string name="electrical_component_current_source_dc">电流注入：支路电流等于指定的电源电流。</string>
+    <string name="electrical_component_current_source_tip">提供回路和接地参考点，使注入的电流有处可流。</string>
+    <string name="electrical_component_current_source_limitation">理想电流源。不模拟顺从性限制和电源内阻。</string>
+    <string name="electrical_component_current_source_example">小示例：一个 0.1 A 电源驱动一个 100 Ω 电阻器。</string>
+
+    <!-- 开关 -->
+    <string name="electrical_component_switch_title">开关</string>
+    <string name="electrical_component_switch_short">开关</string>
+    <string name="electrical_component_switch_definition">一种双状态控制元件，要么以理想短路连接其接线端，要么将其断开。</string>
+    <string name="electrical_component_switch_use">开关在教学电路和控制示例中用于接通或断开支路。</string>
+    <string name="electrical_component_switch_terminals">两个无极性接线端。</string>
+    <string name="electrical_component_switch_dc">闭合时为理想短路，断开时为开路。</string>
+    <string name="electrical_component_switch_tip">将开关与其控制的支路串联。</string>
+    <string name="electrical_component_switch_limitation">理想瞬时开关。不模拟接触电阻、触点抖动和电弧。</string>
+    <string name="electrical_component_switch_example">小示例：一个开关与电源和电阻器串联。</string>
+
+    <!-- 接地 -->
+    <string name="electrical_component_ground_title">接地</string>
+    <string name="electrical_component_ground_short">接地</string>
+    <string name="electrical_component_ground_definition">零伏参考点，其他节点电压均相对于它测量。</string>
+    <string name="electrical_component_ground_use">接地为电路提供完整的电压参考。</string>
+    <string name="electrical_component_ground_terminals">一个参考接线端。</string>
+    <string name="electrical_component_ground_dc">参考节点，电压为 0 V。</string>
+    <string name="electrical_component_ground_tip">将接地连接到电源回路，或其他选定为电压参考的点。</string>
+    <string name="electrical_component_ground_limitation">理想参考点。不模拟接地电阻、噪声和接地故障。</string>
+    <string name="electrical_component_ground_example">小示例：电源回路接地。</string>
+
+    <!-- 电容器 -->
+    <string name="electrical_component_capacitor_title">电容器</string>
+    <string name="electrical_component_capacitor_short">电容器</string>
+    <string name="electrical_component_capacitor_definition">在电场中储存电荷和能量的元件。</string>
+    <string name="electrical_component_capacitor_use">电容器用于储存能量、耦合信号，并在单独的静态计算器中设定时间常数。</string>
+    <string name="electrical_component_capacitor_terminals">在此理想教学模型中为两个无极性接线端。</string>
+    <string name="electrical_component_capacitor_dc">直流稳态下为开路，因此稳态电流为零。</string>
+    <string name="electrical_component_capacitor_tip">连接两个接线端。跨接在电阻器两端的电容器具有与电阻器相同的电压，但不流过直流电流。</string>
+    <string name="electrical_component_capacitor_limitation">不进行瞬态或交流仿真。不建模漏电流、介质损耗和极性。</string>
+    <string name="electrical_component_capacitor_example">小示例：跨接在电阻器两端的电容器。</string>
+
+    <!-- 电感器 -->
+    <string name="electrical_component_inductor_title">电感器</string>
+    <string name="electrical_component_inductor_short">电感器</string>
+    <string name="electrical_component_inductor_definition">在磁场中储存能量并阻碍电流变化的元件。</string>
+    <string name="electrical_component_inductor_use">电感器用于滤波器、扼流圈和 RL 电路；RL 时间常数仍在计算器中处理。</string>
+    <string name="electrical_component_inductor_terminals">两个无极性接线端。</string>
+    <string name="electrical_component_inductor_dc">直流稳态下为理想短路，因此其稳态电压为零。</string>
+    <string name="electrical_component_inductor_tip">将电感器与需要通过其直流电流的支路串联。</string>
+    <string name="electrical_component_inductor_limitation">不进行瞬态或交流仿真。不建模绕组电阻、饱和和损耗。</string>
+    <string name="electrical_component_inductor_example">小示例：理想电感器与电阻器串联。</string>
+
+    <!-- 电流表 -->
+    <string name="electrical_component_ammeter_title">电流表</string>
+    <string name="electrical_component_ammeter_short">电流表</string>
+    <string name="electrical_component_ammeter_definition">用于显示流过某支路的电流的仪表。</string>
+    <string name="electrical_component_ammeter_use">用电流表查看串联支路的电流。</string>
+    <string name="electrical_component_ammeter_terminals">两个无极性接线端；显示的电流以从接线端 1 到接线端 2 为正方向。</string>
+    <string name="electrical_component_ammeter_dc">理想短路，电压降为零；显示求解出的支路电流。</string>
+    <string name="electrical_component_ammeter_tip">将电流表串联接入，切勿直接跨接在电源两端。</string>
+    <string name="electrical_component_ammeter_limitation">理想仪表，不产生负担、量程或负载误差。</string>
+    <string name="electrical_component_ammeter_example">小示例：与电阻器串联的电流表。</string>
+
+    <!-- 电压表 -->
+    <string name="electrical_component_voltmeter_title">电压表</string>
+    <string name="electrical_component_voltmeter_short">电压表</string>
+    <string name="electrical_component_voltmeter_definition">用于显示两个节点之间电压的仪表。</string>
+    <string name="electrical_component_voltmeter_use">用电压表查看支路两端的电势差。</string>
+    <string name="electrical_component_voltmeter_terminals">两个无极性接线端；电压以从接线端 1 到接线端 2 的方向测量。</string>
+    <string name="electrical_component_voltmeter_dc">理想开路，电流为零；显示求解出的接线端电压。</string>
+    <string name="electrical_component_voltmeter_tip">将电压表与被测元件或节点并联。</string>
+    <string name="electrical_component_voltmeter_limitation">理想无限输入电阻仪表。不模拟量程和负载效应。</string>
+    <string name="electrical_component_voltmeter_example">小示例：跨接在电阻器两端的电压表。</string>
+
+    <!-- 灯泡 -->
+    <string name="electrical_component_lamp_title">灯泡</string>
+    <string name="electrical_component_lamp_short">灯泡</string>
+    <string name="electrical_component_lamp_definition">以固定电阻和可选额定功率表示的阻性负载。</string>
+    <string name="electrical_component_lamp_use">灯泡是演示电阻、电流和电功率的常见例子。</string>
+    <string name="electrical_component_lamp_terminals">两个无极性接线端。</string>
+    <string name="electrical_component_lamp_dc">直流稳态下呈电阻性：V = I R，P = V I。</string>
+    <string name="electrical_component_lamp_tip">用电阻设定教学电流，再将耗散功率与额定功率比较。</string>
+    <string name="electrical_component_lamp_limitation">恒定电阻近似。不模拟光输出、灯丝温度和亮度。</string>
+    <string name="electrical_component_lamp_example">小示例：由 12 V 供电的 120 Ω 灯泡。</string>
+</resources>

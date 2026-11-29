@@ -24,27 +24,57 @@ enum class ComponentGroup(val label: String) {
     REFERENCE("Ground and connections"),
 }
 
-/** The kinds of component the first release supports. */
+/** How a component behaves in a static DC circuit. */
+enum class DcBehavior {
+    RESISTIVE,
+    VOLTAGE_SOURCE,
+    CURRENT_SOURCE,
+    IDEAL_SHORT,
+    OPEN,
+    REFERENCE,
+}
+
+/** The kinds of component the circuit editor supports. */
 enum class ComponentKind(
     val label: String,
     val group: ComponentGroup,
     val terminalCount: Int,
     val prefix: String,
+    val dcBehavior: DcBehavior,
     /**
      * The short name of the part, for a place where there is only room for
      * one line, such as the palette on a narrow phone.
      */
     val shortLabel: String = label,
 ) {
-    RESISTOR("Resistor", ComponentGroup.PASSIVE, 2, "R"),
-    VOLTAGE_SOURCE("Voltage source", ComponentGroup.SOURCE, 2, "V", "V source"),
-    CURRENT_SOURCE("Current source", ComponentGroup.SOURCE, 2, "I", "I source"),
-    SWITCH("Switch", ComponentGroup.CONTROL, 2, "S"),
-    GROUND("Ground", ComponentGroup.REFERENCE, 1, "GND"),
+    RESISTOR("Resistor", ComponentGroup.PASSIVE, 2, "R", DcBehavior.RESISTIVE),
+    VOLTAGE_SOURCE(
+        "Voltage source",
+        ComponentGroup.SOURCE,
+        2,
+        "V",
+        DcBehavior.VOLTAGE_SOURCE,
+        "V source",
+    ),
+    CURRENT_SOURCE(
+        "Current source",
+        ComponentGroup.SOURCE,
+        2,
+        "I",
+        DcBehavior.CURRENT_SOURCE,
+        "I source",
+    ),
+    SWITCH("Switch", ComponentGroup.CONTROL, 2, "S", DcBehavior.IDEAL_SHORT),
+    GROUND("Ground", ComponentGroup.REFERENCE, 1, "GND", DcBehavior.REFERENCE),
+    CAPACITOR("Capacitor", ComponentGroup.PASSIVE, 2, "C", DcBehavior.OPEN),
+    INDUCTOR("Inductor", ComponentGroup.PASSIVE, 2, "L", DcBehavior.IDEAL_SHORT),
+    AMMETER("Ammeter", ComponentGroup.MEASUREMENT, 2, "A", DcBehavior.IDEAL_SHORT),
+    VOLTMETER("Voltmeter", ComponentGroup.MEASUREMENT, 2, "VM", DcBehavior.OPEN),
+    LAMP("Lamp", ComponentGroup.PASSIVE, 2, "LMP", DcBehavior.RESISTIVE),
     ;
 
     /** True when the component takes part in the equations as a resistance. */
-    val isResistive: Boolean get() = this == RESISTOR
+    val isResistive: Boolean get() = this == RESISTOR || this == LAMP
 
     /** True when the component imposes a voltage. */
     val isVoltageSource: Boolean get() = this == VOLTAGE_SOURCE
@@ -70,13 +100,15 @@ data class TerminalRef(val componentId: String, val index: Int) {
  * @param label the reference designator the user sees, such as `R1`.
  * @param x where the component is drawn.
  * @param y where the component is drawn.
- * @param rotation the turn of the symbol, in quarter turns.
- * @param resistance the resistance in ohms, for a resistor.
+ * @param rotationDegrees the clockwise turn of the symbol in degrees, as seen
+ *   on screen. Editor commands normalize this to `[0, 360)`.
+ * @param resistance the resistance in ohms, for a resistor or lamp.
  * @param voltage the voltage in volts, for a voltage source.
  * @param current the current in amperes, for a current source.
  * @param switchClosed whether a switch is closed.
- * @param powerRating the power a resistor can stand, in watts, when the user
- *   has said so.
+ * @param powerRating the rated power in watts, for a resistor or lamp.
+ * @param capacitance the capacitance in farads, for a capacitor.
+ * @param inductance the inductance in henries, for an inductor.
  */
 data class CircuitComponent(
     val id: String,
@@ -84,12 +116,14 @@ data class CircuitComponent(
     val label: String,
     val x: Double = 0.0,
     val y: Double = 0.0,
-    val rotation: Int = 0,
+    val rotationDegrees: Double = 0.0,
     val resistance: BigDecimal? = null,
     val voltage: BigDecimal? = null,
     val current: BigDecimal? = null,
     val switchClosed: Boolean = true,
     val powerRating: BigDecimal? = null,
+    val capacitance: BigDecimal? = null,
+    val inductance: BigDecimal? = null,
 ) {
     /** How many terminals the component has. */
     val terminalCount: Int get() = kind.terminalCount
@@ -98,15 +132,13 @@ data class CircuitComponent(
     val terminals: List<TerminalRef>
         get() = (0 until terminalCount).map { TerminalRef(id, it) }
 
+    /** The component's DC behavior, including the state-dependent switch case. */
+    val dcBehavior: DcBehavior
+        get() = if (kind == ComponentKind.SWITCH && !switchClosed) DcBehavior.OPEN else kind.dcBehavior
+
     /** True when the component takes part in the equations. */
     val isActive: Boolean
-        get() = when (kind) {
-            ComponentKind.RESISTOR -> true
-            ComponentKind.SWITCH -> switchClosed
-            ComponentKind.VOLTAGE_SOURCE -> true
-            ComponentKind.CURRENT_SOURCE -> true
-            ComponentKind.GROUND -> true
-        }
+        get() = dcBehavior != DcBehavior.OPEN
 
     /** A copy with the next free reference designator. */
     fun withLabel(newLabel: String): CircuitComponent = copy(label = newLabel)
@@ -117,6 +149,8 @@ data class CircuitWire(
     val id: String,
     val from: TerminalRef,
     val to: TerminalRef,
+    /** Null means a legacy or unresolved automatic route. */
+    val route: WireRoute? = null,
 )
 
 /**

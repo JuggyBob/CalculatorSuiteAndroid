@@ -2,6 +2,8 @@ package com.calcsuite.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.catch
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -23,6 +25,10 @@ class CircuitRepository(context: Context) {
     fun circuit(toolId: String): Flow<String?> {
         if (!CircuitLimits.isValidToolId(toolId)) return flowOf(null)
         return store.data.map { prefs -> prefs[circuitKey(toolId)] }
+            .catch { e ->
+                if (e is CancellationException) throw e
+                emit(null)
+            }
     }
 
     /** Saves the circuit of a tool; invalid ids and oversized text are ignored. */

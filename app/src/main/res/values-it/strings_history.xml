@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Cronologia</string>
+    <string name="history_back_cd">Indietro</string>
+    <string name="history_clear_all_cd">Cancella tutta la cronologia</string>
+
+    <string name="history_empty_title">Nessun calcolo ancora</string>
+    <string name="history_empty_body">I risultati che calcoli vengono salvati qui, solo su questo dispositivo.</string>
+
+    <plurals name="history_entry_count">
+        <item quantity="one">%1$d voce · salvata in locale</item>
+        <item quantity="many">%1$d voci · salvate in locale</item>
+        <item quantity="other">%1$d voci · salvate in locale</item>
+    </plurals>
+
+    <string name="history_copy_label">Voce della cronologia</string>
+    <string name="history_copy_entry_cd">Copia la voce</string>
+    <string name="history_delete_entry_cd">Elimina la voce</string>
+
+    <string name="history_clear_title">Cancella tutta la cronologia?</string>
+    <plurals name="history_clear_body">
+        <item quantity="one">Questa operazione elimina definitivamente %1$d calcolo salvato da questo dispositivo.</item>
+        <item quantity="many">Questa operazione elimina definitivamente %1$d calcoli salvati da questo dispositivo.</item>
+        <item quantity="other">Questa operazione elimina definitivamente %1$d calcoli salvati da questo dispositivo.</item>
+    </plurals>
+    <string name="history_clear_confirm">Cancella tutto</string>
+    <string name="history_cancel">Annulla</string>
+
+    <!-- Testi di input salvati in inglese e risolti al momento della visualizzazione:
+         cambiando lingua si aggiornano anche le voci vecchie. -->
+    <string name="history_input_ai_picture">Problema risolto da una foto</string>
+    <string name="history_input_random_integer">%1$d interi in [%2$s, %3$s]%4$s</string>
+    <string name="history_input_random_decimal">%1$d decimali in [%2$s, %3$s] con %4$s cifre decimali</string>
+    <string name="history_input_random_suffix_unique">, unici</string>
+    <string name="history_input_random_suffix_even">, pari</string>
+    <string name="history_input_random_suffix_odd">, dispari</string>
+</resources>

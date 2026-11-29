@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_intro">Calc Suite が役に立つなら、最も簡単な支援方法は 2 つのチャンネルを購読することです。無料で、プロジェクトの継続に役立ちます。</string>
+
+    <!-- Star on GitHub card -->
+    <string name="support_github_title">GitHub でスターをつける</string>
+    <string name="support_github_body">Calc Suite を気に入っていただけたら、GitHub でプロジェクトにスターをつけてください。他の方に見つけてもらいやすくなり、開発の励みになります。</string>
+    <string name="support_github_button">GitHub のリポジトリにスターをつける</string>
+    <!-- Content description for the whole tappable card. -->
+    <string name="support_github_card_cd">Calc Suite の GitHub リポジトリを開いてプロジェクトにスターをつける</string>
+</resources>

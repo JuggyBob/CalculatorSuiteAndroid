@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Health engine error messages (English / en-GB canonical values).
+    Health agents append strings here only; never change an existing value,
+    it is the byte-exact fallback for JVM assertions. Add the matching entry to
+    EngineErrorResHealth.IDS in the same change.
+    Key naming: error_health_<tool>_<code>.
+-->
+<resources>
+    <!-- BMI -->
+    <string name="error_health_bmi_height_not_positive">Height must be greater than zero</string>
+    <string name="error_health_bmi_height_out_of_range">Height must be between 50 cm and 250 cm</string>
+    <string name="error_health_bmi_body_mass_not_positive">Body mass must be greater than zero</string>
+    <string name="error_health_bmi_body_mass_out_of_range">Body mass must be between 1 kg and 500 kg</string>
+
+    <!-- Body fat -->
+    <string name="error_health_bodyfat_height_not_positive">Height must be greater than zero</string>
+    <string name="error_health_bodyfat_neck_not_positive">Neck circumference must be greater than zero</string>
+    <string name="error_health_bodyfat_male_abdomen_missing">The male formula needs an abdomen circumference</string>
+    <string name="error_health_bodyfat_abdomen_not_positive">Abdomen circumference must be greater than zero</string>
+    <string name="error_health_bodyfat_abdomen_not_greater_than_neck">Abdomen circumference must be greater than the neck circumference</string>
+    <string name="error_health_bodyfat_female_waist_missing">The female formula needs a waist circumference</string>
+    <string name="error_health_bodyfat_female_hip_missing">The female formula needs a hip circumference</string>
+    <string name="error_health_bodyfat_waist_not_positive">Waist circumference must be greater than zero</string>
+    <string name="error_health_bodyfat_hip_not_positive">Hip circumference must be greater than zero</string>
+    <string name="error_health_bodyfat_waist_plus_hip_not_greater_than_neck">Waist plus hip circumference must exceed the neck circumference</string>
+    <string name="error_health_bodyfat_measurements_out_of_range">Measurements are outside the supported range</string>
+    <string name="error_health_bodyfat_body_mass_not_positive">Body mass must be greater than zero</string>
+
+    <!-- Calorie -->
+    <string name="error_health_calorie_unknown_activity">Unknown activity</string>
+    <string name="error_health_calorie_body_mass_not_positive">Body mass must be greater than zero</string>
+    <string name="error_health_calorie_body_mass_out_of_range">Body mass must be between 20 kg and 400 kg</string>
+    <string name="error_health_calorie_duration_not_positive">Duration must be greater than zero</string>
+    <string name="error_health_calorie_met_not_positive">MET value must be greater than zero</string>
+</resources>

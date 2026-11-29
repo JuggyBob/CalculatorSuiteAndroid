@@ -30,10 +30,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.calcsuite.ui.theme.NumberTextStyle
+import com.calcsuite.R
+import com.calcsuite.ui.theme.LocalNumberTextStyle
 
 /** Maximum number of steps rendered in one [StepsCard]; the rest are counted. */
 private const val MAX_VISIBLE_STEPS = 200
@@ -42,17 +45,24 @@ private const val MAX_VISIBLE_STEPS = 200
 @Composable
 fun rememberCopyAction(): (String, String?) -> Unit {
     val context = LocalContext.current
-    return remember(context) { { text: String, label: String? ->
+    val clipboardLabel = stringResource(R.string.common_clipboard_label)
+    val copiedMessage = stringResource(R.string.common_copied)
+    return remember(context, clipboardLabel, copiedMessage) { { text: String, label: String? ->
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        // Clipboard metadata is visible to other apps; keep it fixed and never
-        // put a caller-supplied label there. The copied text is unchanged.
-        clipboard.setPrimaryClip(ClipData.newPlainText("Result", text))
-        Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+        // The label names the copied value for other apps; callers pass a
+        // localized name when they have one. Fall back to the generic,
+        // resource-backed label when they do not. The copied text is unchanged.
+        clipboard.setPrimaryClip(ClipData.newPlainText(label ?: clipboardLabel, text))
+        Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
     } }
 }
 
 @Composable
-fun CopyIconButton(onClick: () -> Unit, modifier: Modifier = Modifier, description: String = "Copy result") {
+fun CopyIconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    description: String = stringResource(R.string.common_copy_result_cd),
+) {
     IconButton(onClick = onClick, modifier = modifier.size(36.dp)) {
         Icon(
             Icons.Filled.ContentCopy,
@@ -103,7 +113,7 @@ fun ResultCard(
                     IconButton(onClick = onSave, modifier = Modifier.size(36.dp)) {
                         Icon(
                             Icons.Filled.BookmarkAdd,
-                            contentDescription = "Save to history",
+                            contentDescription = stringResource(R.string.common_save_to_history_cd),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp),
                         )
@@ -125,7 +135,7 @@ fun ResultCard(
                         if (approx) {
                             Text(
                                 "≈ ",
-                                style = NumberTextStyle.copy(
+                                style = LocalNumberTextStyle.current.copy(
                                     fontSize = MaterialTheme.typography.headlineMedium.fontSize,
                                 ),
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -133,7 +143,7 @@ fun ResultCard(
                         }
                         Text(
                             value,
-                            style = NumberTextStyle.copy(
+                            style = LocalNumberTextStyle.current.copy(
                                 fontSize = MaterialTheme.typography.headlineMedium.fontSize,
                                 fontWeight = FontWeight.SemiBold,
                             ),
@@ -201,7 +211,7 @@ fun ResultRow(
                 ) {
                     Text(
                         value,
-                        style = if (emphasis) NumberTextStyle.copy(fontWeight = FontWeight.SemiBold, fontSize = MaterialTheme.typography.bodyLarge.fontSize) else NumberTextStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
+                        style = if (emphasis) LocalNumberTextStyle.current.copy(fontWeight = FontWeight.SemiBold, fontSize = MaterialTheme.typography.bodyLarge.fontSize) else LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
                         color = if (emphasis) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f),
@@ -211,7 +221,10 @@ fun ResultRow(
                         Text(unit, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (onCopy != null) {
-                        CopyIconButton(onClick = { onCopy(value) }, description = "Copy $label")
+                        CopyIconButton(
+                            onClick = { onCopy(value) },
+                            description = stringResource(R.string.common_copy_labelled, label),
+                        )
                     } else {
                         Spacer(Modifier.width(36.dp))
                     }
@@ -231,7 +244,7 @@ fun ResultRow(
                 )
                 Text(
                     value,
-                    style = if (emphasis) NumberTextStyle.copy(fontWeight = FontWeight.SemiBold, fontSize = MaterialTheme.typography.bodyLarge.fontSize) else NumberTextStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
+                    style = if (emphasis) LocalNumberTextStyle.current.copy(fontWeight = FontWeight.SemiBold, fontSize = MaterialTheme.typography.bodyLarge.fontSize) else LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
                     color = if (emphasis) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.End,
                     modifier = Modifier.weight(1.2f),
@@ -241,7 +254,10 @@ fun ResultRow(
                     Text(unit, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (onCopy != null) {
-                    CopyIconButton(onClick = { onCopy(value) }, description = "Copy $label")
+                    CopyIconButton(
+                        onClick = { onCopy(value) },
+                        description = stringResource(R.string.common_copy_labelled, label),
+                    )
                 } else {
                     Spacer(Modifier.width(36.dp))
                 }
@@ -258,7 +274,7 @@ fun ResultRow(
 fun StepsCard(
     steps: List<String>,
     modifier: Modifier = Modifier,
-    title: String = "Steps",
+    title: String = stringResource(R.string.explain_steps_title),
     /**
      * True when the list is used inside a card. It is then a plain block
      * with a heading, so that it starts at the same edge as the rest of the
@@ -287,7 +303,7 @@ fun StepsCard(
         }
         if (hiddenCount > 0) {
             Text(
-                "… ($hiddenCount more)",
+                pluralStringResource(R.plurals.common_more_count, hiddenCount, hiddenCount),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 30.dp),
@@ -316,7 +332,7 @@ fun FormulaCard(
     modifier: Modifier = Modifier,
     variables: List<Pair<String, String>> = emptyList(),
 ) {
-    SectionCard(modifier, title = "Formula") {
+    SectionCard(modifier, title = stringResource(R.string.explain_formula_title)) {
         FormulaText(formula)
         if (explanation.isNotBlank()) {
             Text(
@@ -331,7 +347,7 @@ fun FormulaCard(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         name,
-                        style = NumberTextStyle.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
+                        style = LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.width(70.dp),
                     )

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ツール一覧、カテゴリ、検索、ツール表示画面の日本語テキスト。
+    キーは英語版と同一です。
+-->
+<resources>
+    <!-- ツール一覧 -->
+    <string name="screen_tools_title">ツール</string>
+    <string name="screen_tools_search_placeholder">ツールを検索</string>
+    <string name="screen_tools_clear_search_cd">検索をクリア</string>
+    <string name="screen_tools_favourites_title">お気に入り</string>
+    <string name="screen_tools_recent_title">最近使用したもの</string>
+    <string name="screen_tools_scientific_title">関数電卓</string>
+    <string name="screen_tools_scientific_description">三角関数、累乗、対数、定数を備えた本格的な関数電卓</string>
+    <string name="screen_tools_categories_title">カテゴリ</string>
+    <string name="screen_tools_ai_title">AI 問題解決</string>
+    <!-- 矢印は記号のため翻訳しません。 -->
+    <string name="screen_tools_ai_description">写真 %1$s 適切なツール</string>
+    <string name="screen_tools_no_results">「%1$s」に一致するツールがありません</string>
+    <string name="screen_tools_no_results_hint">ツール名、同義語、カテゴリで検索してください</string>
+    <plurals name="screen_tools_tool_count">
+        <item quantity="other">%1$d 個のツール</item>
+    </plurals>
+
+    <!-- カテゴリ画面 -->
+    <string name="screen_category_back_cd">戻る</string>
+    <string name="screen_category_favourite_cd">お気に入り</string>
+    <plurals name="screen_category_tool_count">
+        <item quantity="other">%1$d 個のツール</item>
+    </plurals>
+
+    <!-- 検索画面 -->
+    <string name="screen_search_title">検索</string>
+    <string name="screen_search_back_cd">戻る</string>
+    <string name="screen_search_clear_cd">クリア</string>
+    <!-- 検索例は日本語の語句、単位記号は英語のままにします。 -->
+    <string name="screen_search_examples_terms">“パーセント”, “16 進”, “mpg”, “BMI”, “電気回路” …</string>
+    <string name="screen_search_no_results">「%1$s」に一致するツールがありません</string>
+    <string name="screen_search_no_results_hint">%1$s をお試しください</string>
+    <string name="screen_search_related_title">%1$s にも含まれます</string>
+    <string name="screen_search_favourite_cd">お気に入り</string>
+    <plurals name="screen_search_placeholder">
+        <item quantity="other">%1$d 個のツールを検索</item>
+    </plurals>
+
+    <!-- ツール表示画面：「ツールを使用できません」の代替表示 -->
+    <string name="screen_tools_unavailable_title">ツールを使用できません</string>
+    <string name="screen_tools_unavailable_subtitle">この計算は、このバージョンに含まれないツールで行われました。</string>
+    <string name="screen_tools_unavailable_body">このバージョンのアプリには「%1$s」というツールはありません。</string>
+    <string name="screen_tools_unavailable_history_note">計算自体は履歴に残っています。</string>
+    <string name="screen_tools_unavailable_dispatch_body">このビルドでは「%1$s」に対応する画面が登録されていません。</string>
+
+    <!-- 矢印の記号（値は英語版と同じ） -->
+</resources>

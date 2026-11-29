@@ -3,7 +3,9 @@ package com.calcsuite.engine.convert
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
@@ -41,6 +43,12 @@ class UnitFamily(
     val notes: List<String> = emptyList(),
     /** Extra validation, e.g. rejecting temperatures below absolute zero. */
     val baseValidator: ((BigDecimal) -> String?)? = null,
+    /**
+     * Optional stable key for a message returned by [baseValidator]. The English
+     * message stays the canonical fallback; a family that supplies a key gets an
+     * additive localization carrier attached to the resulting error.
+     */
+    val baseValidatorKey: String? = null,
 ) {
     init {
         require(units.isNotEmpty()) { "A family needs at least one unit" }
@@ -55,25 +63,55 @@ class UnitFamily(
 
     /** Converts [value] between two units of this family. */
     fun convert(value: BigDecimal, fromId: String, toId: String): CalcResult<BigDecimal> {
-        val from = unit(fromId) ?: return err(ErrorKind.InvalidInput, "Unknown source unit")
-        val to = unit(toId) ?: return err(ErrorKind.InvalidInput, "Unknown target unit")
+        val from = unit(fromId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown source unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_SOURCE,
+            )
+        val to = unit(toId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown target unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
+            )
         return convert(value, from, to)
     }
 
     fun convert(value: BigDecimal, from: UnitDef, to: UnitDef): CalcResult<BigDecimal> {
         val base = value.multiply(from.factor, CTX).add(from.offset, CTX)
         baseValidator?.invoke(base)?.let { message ->
-            return err(ErrorKind.Domain, message)
+            return if (baseValidatorKey == null) {
+                err<BigDecimal>(ErrorKind.Domain, message)
+            } else {
+                errLocalized<BigDecimal>(ErrorKind.Domain, message, baseValidatorKey)
+            }
         }
-        if (to.factor.signum() == 0) return err(ErrorKind.DivisionByZero, "Target unit has a zero factor")
+        if (to.factor.signum() == 0) {
+            return errLocalized(
+                ErrorKind.DivisionByZero,
+                "Target unit has a zero factor",
+                EngineErrorKeysConvert.CONVERT_UNIT_ZERO_FACTOR,
+            )
+        }
         val result = base.subtract(to.offset, CTX).divide(to.factor, CTX)
         return ok(result)
     }
 
     /** The multiplicative factor between two units (for display: 1 from = x to). */
     fun factorBetween(fromId: String, toId: String): CalcResult<BigDecimal> {
-        val from = unit(fromId) ?: return err(ErrorKind.InvalidInput, "Unknown source unit")
-        val to = unit(toId) ?: return err(ErrorKind.InvalidInput, "Unknown target unit")
+        val from = unit(fromId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown source unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_SOURCE,
+            )
+        val to = unit(toId)
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown target unit",
+                EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
+            )
         if (!from.isLinear || !to.isLinear) {
             // Affine families do not have a single factor; report the value of 1.
             return convert(BigDecimal.ONE, from, to)

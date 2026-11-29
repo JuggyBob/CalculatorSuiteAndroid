@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к геометрическим инструментам. Ключи совпадают
+    с исходным файлом values/strings_explain_geometry.xml. Формулы, обозначения,
+    символы и аргументы (%1$s, %2$s, ...) не переводятся. Записи с атрибутом
+    translatable="false" в локализованный файл не переносятся.
+-->
+<resources>
+    <!-- Плоские фигуры -->
+    <string name="explain_geometry_shape_square_explanation">Квадрат со стороной %1$s: площадь, периметр и диагональ.</string>
+    <string name="explain_geometry_shape_rectangle_explanation">Прямоугольник с шириной %1$s и высотой %2$s.</string>
+    <string name="explain_geometry_shape_triangle_base_height_explanation">Основание и соответствующая ему высота определяют только площадь: периметр и углы ими не определяются.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_explanation">Формула Герона. Три стороны однозначно задают весь треугольник; углы находятся по теореме косинусов.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_angle_explanation">Две стороны и угол между ними; третья сторона находится по теореме косинусов.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_explanation">Равносторонний треугольник со стороной %1$s. Радиус описанной окружности ровно вдвое больше радиуса вписанной окружности.</string>
+    <string name="explain_geometry_shape_parallelogram_explanation">Основание и перпендикулярная высота дают площадь; для периметра и углов нужна боковая сторона.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_explanation">Ромб с диагоналями %1$s и %2$s; диагонали делятся пополам под прямым углом.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_explanation">Ромб со стороной %1$s и внутренним углом %2$s; длины двух диагоналей равны %3$s и %4$s.</string>
+    <string name="explain_geometry_shape_trapezoid_explanation">Параллельные стороны %1$s и %2$s с высотой %3$s; для периметра нужны боковые стороны %4$s и %5$s.</string>
+    <string name="explain_geometry_shape_circle_explanation">Окружность с радиусом %1$s; укажите ровно одно из трёх: радиус, диаметр или длина окружности.</string>
+    <string name="explain_geometry_shape_semicircle_explanation">Половина диска: периметр включает прямолинейный край по диаметру.</string>
+    <string name="explain_geometry_shape_ellipse_explanation">Полуоси %1$s и %2$s. Точной элементарной формулы для периметра нет, поэтому используется вторая аппроксимация Рамануджана.</string>
+    <string name="explain_geometry_shape_polygon_side_explanation">Правильный %1$s-угольник со стороной %2$s.</string>
+    <string name="explain_geometry_shape_polygon_circumradius_explanation">Правильный %1$s-угольник, вписанный в окружность радиуса %2$s.</string>
+
+    <!-- Объёмные тела -->
+    <string name="explain_geometry_body_cube_explanation">Куб с ребром %1$s: объём, полная и боковая поверхность, диагонали.</string>
+    <string name="explain_geometry_body_rectangular_prism_explanation">Прямоугольный параллелепипед с рёбрами %1$s, %2$s и %3$s.</string>
+    <string name="explain_geometry_body_sphere_explanation">Сфера радиуса %1$s; %2$s — длина окружности большого круга.</string>
+    <string name="explain_geometry_body_hemisphere_explanation">Половина сферы: плоское круговое основание включено в полную поверхность.</string>
+    <string name="explain_geometry_body_cylinder_explanation">Прямой круговой цилиндр с радиусом %1$s и высотой %2$s.</string>
+    <string name="explain_geometry_body_cone_explanation">Прямой круговой конус; %1$s — длина образующей по боковой поверхности.</string>
+    <string name="explain_geometry_body_square_pyramid_explanation">Правильная прямая четырёхугольная пирамида: вершина находится над центром основания.</string>
+    <string name="explain_geometry_body_triangular_prism_explanation">Прямая призма с равносторонним треугольником со стороной %1$s в качестве основания.</string>
+    <string name="explain_geometry_body_tetrahedron_explanation">Правильный тетраэдр: все четыре грани — равносторонние треугольники со стороной %1$s.</string>
+    <string name="explain_geometry_body_general_pyramid_explanation">Произвольное треугольное основание с перпендикулярной высотой %1$s; для боковых граней нужно ещё и горизонтальное положение вершины.</string>
+    <!-- Сгенерированные движком пояснения: подставляются в Compose с резервным английским текстом -->
+    <string name="explain_geometry_shape_square_validation_0" formatted="false">Диагональ s√2 — иррациональное число; отображаемое значение округлено.</string>
+    <string name="explain_geometry_shape_rectangle_validation_0" formatted="false">Диагональ √(w² + h²) рациональна только при особых значениях ширины и высоты; отображаемое значение округлено.</string>
+    <string name="explain_geometry_shape_triangle_base_height_validation_0" formatted="false">Основание и высота определяют только площадь: существует бесконечно много треугольников с такими основанием и высотой, поэтому длины сторон, периметр и углы не определены.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_validation_0" formatted="false">Теорема косинусов вычисляется с помощью обратных тригонометрических функций, поэтому углы приблизительны примерно до 15 значащих цифр.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_angle">C = %1$s° — угол между сторонами a и b.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_precision" formatted="false">Третья сторона находится по теореме косинусов; углы приблизительны примерно до 15 значащих цифр.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_validation_0" formatted="false">Все значения, кроме периметра, содержат √3 и округлены; радиус описанной окружности ровно вдвое больше радиуса вписанной (√3/3 = 2 × √3/6).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_angle">Угол следует из sin θ = height / slanted side = %1$s/%2$s ≈ %3$s° (отображаемое значение округлено).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_side" formatted="false">Боковая сторона нужна только для периметра и углов; площадь вычисляется лишь по основанию и высоте.</string>
+    <string name="explain_geometry_shape_parallelogram_validation_diagonals" formatted="false">Диагонали зависят от того, в какую сторону наклонена боковая сторона, а входные данные этого не задают.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_0" formatted="false">У ромба с диагоналями p и q сторона равна √((p/2)² + (q/2)²); диагонали делятся пополам под прямым углом.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_1" formatted="false">Углы приблизительны примерно до 15 значащих цифр.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_0" formatted="false">Для заданной стороны a две диагонали удовлетворяют соотношению p² + q² = 4a².</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_1" formatted="false">Значения, содержащие sin θ, cos θ и квадратные корни, округлены.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_both_legs" formatted="false">Основания и высота определяют площадь; чтобы получить периметр, укажите обе боковые стороны.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_one_leg" formatted="false">Для периметра нужны обе боковые стороны; указана только одна.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_area" formatted="false">Боковые стороны не влияют на площадь, а высота не определяется одними лишь боковыми сторонами.</string>
+    <string name="explain_geometry_common_validation_pi" formatted="false">π используется с точностью 34 цифр; отображаемые значения округлены.</string>
+    <string name="explain_geometry_shape_semicircle_validation_0" formatted="false">Периметр полуокружности включает прямолинейный край по диаметру (arc + 2r = r(π + 2)).</string>
+    <string name="explain_geometry_shape_ellipse_validation_axes" formatted="false">Полуось a оказалась меньше b; оси использованы точно так, как введены (получается тот же эллипс, только повёрнутый).</string>
+    <string name="explain_geometry_shape_polygon_validation_0" formatted="false">Многоугольник считается правильным (все стороны и углы равны); тригонометрические значения вычисляются с точностью 34 цифр и отображаются округлёнными.</string>
+    <string name="explain_geometry_body_cube_validation_0" formatted="false">Диагонали содержат √2 и √3; отображаемые значения округлены.</string>
+    <string name="explain_geometry_body_rectangular_prism_validation_0" formatted="false">Пространственная диагональ √(a² + b² + c²) показана округлённой.</string>
+    <string name="explain_geometry_body_hemisphere_validation_0" formatted="false">Площадь полной поверхности включает плоское круговое основание (3πr²).</string>
+    <string name="explain_geometry_body_cylinder_validation_0" formatted="false">Предполагается прямой круговой цилиндр: ось перпендикулярна круговым основаниям.</string>
+    <string name="explain_geometry_body_cone_validation_0" formatted="false">Предполагается прямой круговой конус; угол при вершине — это полный угол раствора у кончика и приблизителен примерно до 15 значащих цифр.</string>
+    <string name="explain_geometry_body_square_pyramid_validation_0" formatted="false">Предполагается правильная прямая четырёхугольная пирамида: вершина находится вертикально над центром квадратного основания, и все четыре треугольные грани равны.</string>
+    <string name="explain_geometry_body_triangular_prism_validation_0" formatted="false">Предполагается прямая призма: три прямоугольные боковые грани идут перпендикулярно равностороннему основанию со стороной a.</string>
+    <string name="explain_geometry_body_tetrahedron_validation_0" formatted="false">Предполагается правильный тетраэдр: все четыре грани — равносторонние треугольники со стороной a, а вершина лежит над центроидом основания.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_height" formatted="false">Высота — это перпендикулярное расстояние от вершины до плоскости основания; объём не зависит от того, где именно вершина находится над основанием.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_faces" formatted="false">Боковые грани не определяются одними лишь сторонами основания и высотой — нужно ещё и горизонтальное положение вершины.</string>
+
+    <!-- Пять текстовых шагов, создаваемых движком; остальные шаги содержат только обозначения -->
+    <string name="explain_geometry_shape_triangle_two_sides_step_perimeter">Периметр = a + b + c ≈ %1$s, значит s ≈ %2$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_p">Угол при вершинах на диагонали p = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_q">Угол при вершинах на диагонали q = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_long_diagonal">Диагональ через вершины с углом θ = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_short_diagonal">Диагональ через остальные вершины = %1$s</string>
+</resources>

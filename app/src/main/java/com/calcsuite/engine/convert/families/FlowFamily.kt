@@ -2,13 +2,14 @@ package com.calcsuite.engine.convert.families
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import com.calcsuite.engine.convert.UnitFamily
 import com.calcsuite.engine.convert.UnitFamily.Companion.CTX
 import com.calcsuite.engine.convert.bd
 import com.calcsuite.engine.convert.linear
 import com.calcsuite.engine.convert.pow10
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigDecimal
 
 /**
@@ -68,11 +69,31 @@ object FlowTimeEngine {
      */
     fun volumeFrom(flowRate: BigDecimal, flowUnitId: String, seconds: BigDecimal): CalcResult<BigDecimal> {
         val flowUnit = FlowFamily.unit(flowUnitId)
-            ?: return err(ErrorKind.InvalidInput, "Unknown flow unit")
-        if (seconds.signum() < 0) return err(ErrorKind.Domain, "Time must not be negative")
-        if (flowRate.signum() < 0) return err(ErrorKind.Domain, "Flow rate must not be negative")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown flow unit",
+                EngineErrorKeysConvert.CONVERT_FLOW_UNKNOWN_FLOW_UNIT,
+            )
+        if (seconds.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Time must not be negative",
+                EngineErrorKeysConvert.CONVERT_FLOW_TIME_NEGATIVE,
+            )
+        }
+        if (flowRate.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Flow rate must not be negative",
+                EngineErrorKeysConvert.CONVERT_FLOW_RATE_NEGATIVE,
+            )
+        }
         val targetVolumeUnit = volumeUnitFor(flowUnitId)
-            ?: return err(ErrorKind.InvalidInput, "Unknown flow unit")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown flow unit",
+                EngineErrorKeysConvert.CONVERT_FLOW_UNKNOWN_FLOW_UNIT,
+            )
         val cubicMetres = flowRate.multiply(flowUnit.factor, CTX).multiply(seconds, CTX)
         val litres = cubicMetres.multiply(bd("1000"), CTX)
         return VolumeFamily.convert(litres, "L", targetVolumeUnit)
@@ -89,12 +110,38 @@ object FlowTimeEngine {
         flowUnitId: String,
     ): CalcResult<BigDecimal> {
         val flowUnit = FlowFamily.unit(flowUnitId)
-            ?: return err(ErrorKind.InvalidInput, "Unknown flow unit")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown flow unit",
+                EngineErrorKeysConvert.CONVERT_FLOW_UNKNOWN_FLOW_UNIT,
+            )
         val volumeUnit = VolumeFamily.unit(volumeUnitId)
-            ?: return err(ErrorKind.InvalidInput, "Unknown volume unit")
-        if (volume.signum() < 0) return err(ErrorKind.Domain, "Volume must not be negative")
-        if (flowRate.signum() == 0) return err(ErrorKind.DivisionByZero, "Flow rate must be greater than zero")
-        if (flowRate.signum() < 0) return err(ErrorKind.Domain, "Flow rate must be greater than zero")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown volume unit",
+                EngineErrorKeysConvert.CONVERT_FLOW_UNKNOWN_VOLUME_UNIT,
+            )
+        if (volume.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Volume must not be negative",
+                EngineErrorKeysConvert.CONVERT_FLOW_VOLUME_NEGATIVE,
+            )
+        }
+        if (flowRate.signum() == 0) {
+            return errLocalized(
+                ErrorKind.DivisionByZero,
+                "Flow rate must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_FLOW_RATE_NOT_POSITIVE,
+            )
+        }
+        if (flowRate.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Flow rate must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_FLOW_RATE_NOT_POSITIVE,
+            )
+        }
         val volumeCubicMetres = volume.multiply(volumeUnit.factor, CTX).divide(bd("1000"), CTX)
         val rateCubicMetresPerSecond = flowRate.multiply(flowUnit.factor, CTX)
         return ok(volumeCubicMetres.divide(rateCubicMetresPerSecond, CTX))

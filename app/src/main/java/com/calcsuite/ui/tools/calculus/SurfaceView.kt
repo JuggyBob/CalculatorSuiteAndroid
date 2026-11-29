@@ -17,8 +17,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.calcsuite.R
 import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.engine.calculus.Node
 import kotlin.math.abs
@@ -53,11 +55,9 @@ fun SurfaceView(
     var liveView by remember { mutableStateOf(view) }
     if (view != liveView) liveView = view
 
-    val describe = buildString {
-        append("Three-dimensional plot of ")
-        append(function?.let { com.calcsuite.engine.calculus.NodePrinter.print(it) } ?: "nothing")
-        append(". Drag to turn the surface, drag down to tip it, and pinch to zoom.")
-    }
+    val functionText = function?.let { com.calcsuite.engine.calculus.NodePrinter.print(it) }
+        ?: stringResource(R.string.tools_calculus_nothing)
+    val describe = stringResource(R.string.tools_calculus_surface_cd_prefix, functionText)
 
     Box(
         modifier

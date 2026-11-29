@@ -2,10 +2,12 @@ package com.calcsuite.engine.calculus.multivariable
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.engine.advanced.Explanation
 import com.calcsuite.engine.advanced.formatReal
 import com.calcsuite.engine.calculus.Node
+import com.calcsuite.ui.tools.calculus.CalculusExplanationL10n
 
 /**
  * The extra inputs an operation may need.
@@ -49,8 +51,9 @@ object MultivariableOperations {
         variables: List<String>,
         point: DoubleArray,
         extras: MultiExtras,
+        checkCancelled: () -> Unit = {},
     ): CalcResult<MultiResult> = when (operation) {
-        MultiOperation.PARTIAL -> partial(function, variables, point, extras)
+        MultiOperation.PARTIAL -> partial(function, variables, point, extras, checkCancelled)
         MultiOperation.GRADIENT -> gradient(function, variables, point)
         MultiOperation.DIRECTIONAL -> directional(function, variables, point, extras)
         MultiOperation.JACOBIAN -> jacobian(function, variables, point, extras)
@@ -71,10 +74,13 @@ object MultivariableOperations {
         variables: List<String>,
         point: DoubleArray,
         extras: MultiExtras,
+        checkCancelled: () -> Unit,
     ): CalcResult<MultiResult> {
         val variable = variables.firstOrNull()
-            ?: return err(ErrorKind.InvalidInput, "Name at least one variable.")
-        val derivative = MultivariableEngine.partialDerivative(function, variable, extras.order)
+            ?: return errLocalized(ErrorKind.InvalidInput, "Name at least one variable.", EngineErrorKeysCalculus.MULTI_NAME_VARIABLE)
+        val derivative = MultivariableEngine.partialDerivative(
+            function, variable, extras.order, checkCancelled,
+        )
         if (derivative is CalcResult.Err) return derivative
         val node = (derivative as CalcResult.Ok).value
         val text = MultivariableEngine.render(node)
@@ -119,6 +125,11 @@ object MultivariableOperations {
                         "the operations the engine can differentiate. A function the engine " +
                         "cannot differentiate symbolically is reported as such rather than " +
                         "guessed at.",
+                    l10n = CalculusExplanationL10n.multiPartial(
+                        variable, variables.size > 1,
+                        value?.let { pointText(variables, point) },
+                        value?.let { formatReal(it) },
+                    ),
                 ),
             ),
         )
@@ -178,6 +189,10 @@ object MultivariableOperations {
                     limitations = "The gradient is only defined where the function is " +
                         "differentiable; at a point where a partial derivative does not exist " +
                         "the evaluation fails and that is reported.",
+                    l10n = CalculusExplanationL10n.multiGradient(
+                        vector, variables.size,
+                        atPoint?.let { pointText(variables, point) }, atPoint,
+                    ),
                 ),
             ),
         )
@@ -192,7 +207,7 @@ object MultivariableOperations {
         extras: MultiExtras,
     ): CalcResult<MultiResult> {
         val direction = extras.direction
-            ?: return err(ErrorKind.InvalidInput, "Give a direction vector.")
+            ?: return errLocalized(ErrorKind.InvalidInput, "Give a direction vector.", EngineErrorKeysCalculus.MULTI_GIVE_DIRECTION)
         val gradient = MultivariableEngine.gradient(function, variables)
         if (gradient is CalcResult.Err) return gradient
         val components = (gradient as CalcResult.Ok).value
@@ -202,8 +217,10 @@ object MultivariableOperations {
         if (extras.normalise) {
             val length = kotlin.math.sqrt(unit.sumOf { it * it })
             if (length < 1e-12) {
-                return err(ErrorKind.InvalidInput, "The direction vector has no direction, " +
-                    "because it is the zero vector.")
+                return errLocalized(ErrorKind.InvalidInput,
+                    "The direction vector has no direction, " +
+                        "because it is the zero vector.",
+                    EngineErrorKeysCalculus.MULTI_DIRECTION_ZERO)
             }
             steps.add("The direction vector is normalised, so that the result is the rate " +
                 "of change per unit of distance:")
@@ -260,6 +277,9 @@ object MultivariableOperations {
                         pointText(variables, point) + ".",
                     limitations = "This is the first-order rate of change. Along a curve the " +
                         "actual change also depends on how the direction turns.",
+                    l10n = CalculusExplanationL10n.multiDirectional(
+                        extras.normalise, pointText(variables, point),
+                    ),
                 ),
             ),
         )
@@ -275,8 +295,10 @@ object MultivariableOperations {
     ): CalcResult<MultiResult> {
         val field = extras.vectorField
         if (field.isEmpty()) {
-            return err(ErrorKind.InvalidInput, "Give the components of the vector-valued " +
-                "function, one per line.")
+            return errLocalized(ErrorKind.InvalidInput,
+                "Give the components of the vector-valued " +
+                    "function, one per line.",
+                EngineErrorKeysCalculus.MULTI_GIVE_COMPONENTS)
         }
         val computed = MultivariableEngine.jacobian(field, variables)
         if (computed is CalcResult.Err) return computed
@@ -316,6 +338,7 @@ object MultivariableOperations {
                     verification = null,
                     limitations = "The Jacobian is the linear part of the map; it does not " +
                         "describe what happens far from the point.",
+                    l10n = CalculusExplanationL10n.multiJacobian(),
                 ),
             ),
         )
@@ -379,6 +402,11 @@ object MultivariableOperations {
                     verification = null,
                     limitations = "When the determinant is zero the second-derivative test " +
                         "says nothing, and the tool reports that rather than guessing.",
+                    l10n = CalculusExplanationL10n.multiHessian(
+                        determinant?.let { pointText(variables, point) },
+                        determinant?.let { formatReal(it) },
+                        variables.size * variables.size,
+                    ),
                 ),
             ),
         )
@@ -394,8 +422,10 @@ object MultivariableOperations {
     ): CalcResult<MultiResult> {
         val field = extras.vectorField
         if (field.isEmpty()) {
-            return err(ErrorKind.InvalidInput, "Give the components of the vector field, one " +
-                "per line.")
+            return errLocalized(ErrorKind.InvalidInput,
+                "Give the components of the vector field, one " +
+                    "per line.",
+                EngineErrorKeysCalculus.MULTI_GIVE_FIELD_COMPONENTS)
         }
         val computed = MultivariableEngine.divergence(field, variables)
         if (computed is CalcResult.Err) return computed
@@ -433,6 +463,10 @@ object MultivariableOperations {
                     },
                     limitations = "The divergence is a local measure; it does not say how " +
                         "large the field is.",
+                    l10n = CalculusExplanationL10n.multiDivergence(
+                        MultivariableEngine.render(node), field.size,
+                        value?.let { pointText(variables, point) },
+                    ),
                 ),
             ),
         )
@@ -446,12 +480,16 @@ object MultivariableOperations {
     ): CalcResult<MultiResult> {
         val field = extras.vectorField
         if (field.isEmpty()) {
-            return err(ErrorKind.InvalidInput, "Give the components of the vector field, one " +
-                "per line.")
+            return errLocalized(ErrorKind.InvalidInput,
+                "Give the components of the vector field, one " +
+                    "per line.",
+                EngineErrorKeysCalculus.MULTI_GIVE_FIELD_COMPONENTS)
         }
         if (field.size != 3 || variables.size != 3) {
-            return err(ErrorKind.InvalidInput, "The curl needs a vector field in three " +
-                "dimensions.")
+            return errLocalized(ErrorKind.InvalidInput,
+                "The curl needs a vector field in three " +
+                    "dimensions.",
+                EngineErrorKeysCalculus.MULTI_CURL_NEEDS_THREE_DIMS)
         }
         val computed = MultivariableEngine.curl(field, variables)
         if (computed is CalcResult.Err) return computed
@@ -498,6 +536,9 @@ object MultivariableOperations {
                     },
                     limitations = "The curl is defined for three-dimensional fields; in two " +
                         "dimensions the scalar curl ∂F₂/∂x − ∂F₁/∂y is used instead.",
+                    l10n = CalculusExplanationL10n.multiCurl(
+                        atPoint?.let { pointText(variables, point) }, atPoint, components.size,
+                    ),
                 ),
             ),
         )
@@ -546,6 +587,10 @@ object MultivariableOperations {
                     },
                     limitations = "The Laplacian is the trace of the Hessian, so it says " +
                         "nothing about the direction of the curvature.",
+                    l10n = CalculusExplanationL10n.multiLaplacian(
+                        MultivariableEngine.render(node), variables.size,
+                        value?.let { pointText(variables, point) },
+                    ),
                 ),
             ),
         )
@@ -560,8 +605,10 @@ object MultivariableOperations {
     ): CalcResult<MultiResult> {
         val box = extras.box
         if (box.size < 2) {
-            return err(ErrorKind.InvalidInput, "Give the region to search, as two pairs of " +
-                "bounds.")
+            return errLocalized(ErrorKind.InvalidInput,
+                "Give the region to search, as two pairs of " +
+                    "bounds.",
+                EngineErrorKeysCalculus.MULTI_GIVE_REGION)
         }
         val computed = MultivariableEngine.criticalPoints(function, variables, box)
         if (computed is CalcResult.Err) return computed
@@ -613,6 +660,11 @@ object MultivariableOperations {
                     limitations = "The scan can miss a critical point that the grid does " +
                         "not land near, so the region should be chosen carefully. When the " +
                         "Hessian test is inconclusive the point is reported as inconclusive.",
+                    l10n = CalculusExplanationL10n.multiCritical(
+                        "[" + formatReal(box[0][0]) + ", " + formatReal(box[0][1]) + "] × " +
+                            "[" + formatReal(box[1][0]) + ", " + formatReal(box[1][1]) + "]",
+                        points.isEmpty(),
+                    ),
                 ),
                 classifications = points,
                 points = points.map { it.point },
@@ -628,7 +680,7 @@ object MultivariableOperations {
         extras: MultiExtras,
     ): CalcResult<MultiResult> {
         if (extras.bounds.size < 2) {
-            return err(ErrorKind.InvalidInput, "Give two pairs of bounds.")
+            return errLocalized(ErrorKind.InvalidInput, "Give two pairs of bounds.", EngineErrorKeysCalculus.MULTI_GIVE_TWO_BOUNDS)
         }
         val computed = MultivariableEngine.doubleIntegral(function, variables, extras.bounds)
         if (computed is CalcResult.Err) return computed
@@ -669,6 +721,11 @@ object MultivariableOperations {
                     limitations = "The result is a numerical approximation, not a closed " +
                         "form. The error is controlled by the adaptive rule and is far below " +
                         "the last digit shown.",
+                    l10n = CalculusExplanationL10n.multiDoubleIntegral(
+                        formatReal(extras.bounds[0][0]), formatReal(extras.bounds[0][1]),
+                        formatReal(extras.bounds[1][0]), formatReal(extras.bounds[1][1]),
+                        variables[1], variables[0], formatReal(value),
+                    ),
                 ),
             ),
         )
@@ -680,7 +737,7 @@ object MultivariableOperations {
         extras: MultiExtras,
     ): CalcResult<MultiResult> {
         if (extras.bounds.size < 3) {
-            return err(ErrorKind.InvalidInput, "Give three pairs of bounds.")
+            return errLocalized(ErrorKind.InvalidInput, "Give three pairs of bounds.", EngineErrorKeysCalculus.MULTI_GIVE_THREE_BOUNDS)
         }
         val computed = MultivariableEngine.tripleIntegral(function, variables, extras.bounds)
         if (computed is CalcResult.Err) return computed
@@ -717,6 +774,12 @@ object MultivariableOperations {
                     limitations = "The result is a numerical approximation. Only a box is " +
                         "supported as the region; other shapes would need the bounds to be " +
                         "written out separately.",
+                    l10n = CalculusExplanationL10n.multiTripleIntegral(
+                        extras.bounds.joinToString(" × ") {
+                            "[" + formatReal(it[0]) + ", " + formatReal(it[1]) + "]"
+                        },
+                        variables[2], variables[1], variables[0], formatReal(value),
+                    ),
                 ),
             ),
         )
@@ -728,8 +791,10 @@ object MultivariableOperations {
         extras: MultiExtras,
     ): CalcResult<MultiResult> {
         if (extras.curve.size != 2) {
-            return err(ErrorKind.InvalidInput, "Give the curve as two functions of the " +
-                "parameter t.")
+            return errLocalized(ErrorKind.InvalidInput,
+                "Give the curve as two functions of the " +
+                    "parameter t.",
+                EngineErrorKeysCalculus.MULTI_GIVE_CURVE)
         }
         val computed = MultivariableEngine.lineIntegral(
             function, variables, extras.curve, extras.curveFrom, extras.curveTo,
@@ -771,6 +836,12 @@ object MultivariableOperations {
                     verification = null,
                     limitations = "The result is a numerical approximation of the integral " +
                         "along the curve.",
+                    l10n = CalculusExplanationL10n.multiLineIntegral(
+                        MultivariableEngine.render(extras.curve[0]),
+                        MultivariableEngine.render(extras.curve[1]),
+                        formatReal(extras.curveFrom), formatReal(extras.curveTo),
+                        formatReal(value),
+                    ),
                 ),
             ),
         )

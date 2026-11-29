@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    代数の解説カード用日本語テキスト。キー、数式、記号、変数名は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$d、...）で渡されるため、日本語の語順に合わせて並べ替えています。
+-->
+<resources>
+    <!-- パーセント：全体のパーセント -->
+    <string name="explain_algebra_percentage_percent_of_definition" formatted="false">パーセントは分母が 100 の分数です。値の p% を取るとは、その値を 100 等分してそのうち p 個分を取ることです。</string>
+    <string name="explain_algebra_percentage_percent_of_condition_0" formatted="false">両方の数値を入力してください。ツールはパーセントをそのまま数値として読むため、15 は 15% を意味します。</string>
+    <string name="explain_algebra_percentage_percent_of_condition_1">値は 0 または負でもかまいません。パーセントを掛ける計算はすべての値に対して定義されています。</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_0">パーセントを取る元の量</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_1" formatted="false">パーセント。例：15% なら 15</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_2" formatted="false">p% が取り出す値の部分</string>
+    <string name="explain_algebra_percentage_percent_of_method">パーセントを 100 で割り、アプリの計算精度でその値に掛けます。計算過程には分数と掛け算が表示されます。</string>
+    <string name="explain_algebra_percentage_percent_of_interpretation" formatted="false">結果は、そのパーセントが示す値の部分です。たとえば 200 の 15% は 30 です。</string>
+    <string name="explain_algebra_percentage_percent_of_verification">画面には結果のそばにパーセントを分数で表したものと基準値が表示されるため、掛け算を直接確認できます。</string>
+    <string name="explain_algebra_percentage_percent_of_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。このモードは 1 つの値に対する単純なパーセントを扱います。「15% 多い」のような表現は「変化」または「元の値」で扱ってください。</string>
+
+    <!-- パーセント：全体を求める -->
+    <string name="explain_algebra_percentage_find_whole_definition">全体を求めることはパーセント計算の逆算です。部分とそれに対応するパーセントが分かっているとき、元の量を求めます。</string>
+    <string name="explain_algebra_percentage_find_whole_condition_0" formatted="false">パーセントを 0 にしてはいけません。画面には「部分が値の 0% になることはないため、全体は定義されません」と表示され、結果は返されません。</string>
+    <string name="explain_algebra_percentage_find_whole_condition_1">部分とパーセントはともに数値として入力してください。</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_0">全体のうち分かっている部分</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_1">その部分が表すパーセント</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_2">求める元の量</string>
+    <string name="explain_algebra_percentage_find_whole_method">画面は part = whole × p ÷ 100 を whole = part × 100 ÷ p に変形し、アプリの計算精度で割り算を行います。</string>
+    <string name="explain_algebra_percentage_find_whole_interpretation" formatted="false">結果はその部分がもとになった量です。25% に対応する部分が 50 なら、全体は 200 です。</string>
+    <string name="explain_algebra_percentage_find_whole_verification">画面にはパーセントが分数で表示されます。求めた全体にその分数を掛けると、入力した部分に戻ります。</string>
+    <string name="explain_algebra_percentage_find_whole_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。パーセントが 0 の場合は全体が定義されないため受け付けません。負の値はこのモードでは拒否されないため、符号の解釈は利用者に委ねられます。</string>
+
+    <!-- パーセント：何パーセント -->
+    <string name="explain_algebra_percentage_what_percent_definition">このモードは、ある値を基準値に対する割合として表し、100 を基準に換算します。</string>
+    <string name="explain_algebra_percentage_what_percent_condition_0">基準値を 0 にしてはいけません。PercentageEngine は「基準値が 0 のため、この値に対するパーセントは定義されません」と報告します。</string>
+    <string name="explain_algebra_percentage_what_percent_condition_1">部分と全体はともに数値として入力してください。</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_0">表そうとしている量</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_1">基準値</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_2">100 分率で表した割合</string>
+    <string name="explain_algebra_percentage_what_percent_method">PercentageEngine は部分を基準値で割り、アプリの計算精度で 100 を掛けます。</string>
+    <string name="explain_algebra_percentage_what_percent_interpretation" formatted="false">結果は、部分が全体の 100 分のいくつにあたるかを示します。部分が基準値より大きい場合は 100% を超えることがあります。</string>
+    <string name="explain_algebra_percentage_what_percent_verification">画面には結果のそばに比 part ÷ whole と分数 part / whole が表示されるため、100 倍の換算を確認できます。</string>
+    <string name="explain_algebra_percentage_what_percent_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。基準値を 0 にしてはいけません。入力された数値は厳密な値として扱われ、丸めによる誤差は考慮されません。</string>
+
+    <!-- パーセント：変化 -->
+    <string name="explain_algebra_percentage_change_definition">パーセント変化は、2 つの値の差を開始値と比較し、その比較を 100 を基準に換算したものです。</string>
+    <string name="explain_algebra_percentage_change_condition_0">開始値を 0 にしてはいけません。PercentageEngine は「開始値が 0 のため、パーセント変化は定義されません」と報告します。</string>
+    <string name="explain_algebra_percentage_change_condition_1">開始値と変化後の値の両方を入力してください。</string>
+    <string name="explain_algebra_percentage_change_symbol_0">変化前の値</string>
+    <string name="explain_algebra_percentage_change_symbol_1">変化後の値</string>
+    <string name="explain_algebra_percentage_change_symbol_2">開始値を基準にした符号付きの変化</string>
+    <string name="explain_algebra_percentage_change_method">PercentageEngine.percentIncrease は変化後の値から開始値を引き、開始値で割って 100 を掛けます。結果が正なら増加、負なら減少です。</string>
+    <string name="explain_algebra_percentage_change_interpretation">結果の大きさは、変化後の値ではなく開始値を基準にした変化です。画面には向き（増加または減少）も表示されます。</string>
+    <string name="explain_algebra_percentage_change_verification">画面には絶対変化と比 end ÷ start が表示されます。この比を 1 から引いて 100 を掛けると、パーセントが再現されます。</string>
+    <string name="explain_algebra_percentage_change_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。開始値を 0 にしてはいけません。負の値も認められますが、その場合の結果の符号は両方の符号に依存するため、読み取りに注意が必要です。</string>
+
+    <!-- パーセント：元の値 -->
+    <string name="explain_algebra_percentage_original_definition">このモードはパーセントの増加または減少を取り消し、変化前の値を求めます。</string>
+    <string name="explain_algebra_percentage_original_condition_0" formatted="false">ちょうど 100% の減少は元に戻せません。PercentageEngine.recoverOriginal は「ちょうど 100% の減少では何も残らないため、元の値を求められません」と報告します。</string>
+    <string name="explain_algebra_percentage_original_condition_1">切り替えで倍率を選びます。増加ならプラス、減少ならマイナスです。</string>
+    <string name="explain_algebra_percentage_original_symbol_0">変化後の値</string>
+    <string name="explain_algebra_percentage_original_symbol_1">増加または減少のパーセント</string>
+    <string name="explain_algebra_percentage_original_symbol_2">変化前の値</string>
+    <string name="explain_algebra_percentage_original_method">画面は切り替えに応じて倍率 1 + p ÷ 100 または 1 − p ÷ 100 を作成し、アプリの計算精度で変化後の値をその倍率で割ります。</string>
+    <string name="explain_algebra_percentage_original_interpretation">結果は、選択したパーセント変化を適用すると入力した変化後の値になる値です。</string>
+    <string name="explain_algebra_percentage_original_verification">画面の「確認：元の値 × 倍率」の行は、求めた値に倍率を掛け直すため、変化後の値と直接比較できます。</string>
+    <string name="explain_algebra_percentage_original_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。取り消せるのは 1 回のパーセント変化だけです。変化が連続する場合は「連続」を使用してください。100% の減少には求められる元の値がありません。</string>
+
+    <!-- パーセント：連続 -->
+    <string name="explain_algebra_percentage_successive_definition">連続するパーセント変化は順に適用され、それぞれ前の変化の結果に対して働くため、加算ではなく複利的に働きます。</string>
+    <string name="explain_algebra_percentage_successive_condition_0">変化は 1 つ以上必要です。リストが空の場合、PercentageEngine は「パーセント変化を 1 つ以上入力してください」と報告します。</string>
+    <string name="explain_algebra_percentage_successive_condition_1">開始値を 0 にしてはいけません。PercentageEngine は「開始値が 0 のため、パーセント変化は定義されません」と報告します。</string>
+    <string name="explain_algebra_percentage_successive_condition_2">変化はコンマ、セミコロン、または改行で区切って数値として入力します。</string>
+    <string name="explain_algebra_percentage_successive_symbol_0">開始値</string>
+    <string name="explain_algebra_percentage_successive_symbol_1">符号付きの各パーセント（正は増加、負は減少）</string>
+    <string name="explain_algebra_percentage_successive_symbol_2">すべての変化後の値</string>
+    <string name="explain_algebra_percentage_successive_method">PercentageEngine は基準値に各因数 1 + changeᵢ ÷ 100 を順に掛け、最終的な値と実質的なパーセント変化を報告します。</string>
+    <string name="explain_algebra_percentage_successive_interpretation">各変化はその時点の値に働くため、実質的な変化はパーセントの単純な和とは異なります。画面には比較のため、その単純な和も並べて表示されます。</string>
+    <string name="explain_algebra_percentage_successive_verification">画面には各変化後のその時点の値が一覧表示され、パーセントの単純な和と実質的な変化が並べられるため、複利的な合成を確認できます。</string>
+    <string name="explain_algebra_percentage_successive_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。リストは数値としてのみ解析され、開始値を 0 にしてはいけません。負のパーセントは減少を表します。</string>
+
+    <!-- パーセント：ポイント -->
+    <string name="explain_algebra_percentage_points_definition">パーセントポイントは 2 つのパーセントを直接比較するための単位で、それらの単純な差を表します。</string>
+    <string name="explain_algebra_percentage_points_condition_0">両方の入力はパーセントでなければなりません。画面では数値として読み取られます。</string>
+    <string name="explain_algebra_percentage_points_condition_1" formatted="false">前のパーセントは 0 でもかまいません。その場合、画面は 0 で割る代わりに 0% の相対変化を表示します。</string>
+    <string name="explain_algebra_percentage_points_symbol_0">後のパーセント</string>
+    <string name="explain_algebra_percentage_points_symbol_1">前のパーセント</string>
+    <string name="explain_algebra_percentage_points_symbol_2">2 つのパーセントの直接の差</string>
+    <string name="explain_algebra_percentage_points_method">PercentageEngine.percentagePoints は 1 番目のパーセントから 2 番目のパーセントを引きます。画面には逆の差と、前のパーセントからの相対変化も表示されます。</string>
+    <string name="explain_algebra_percentage_points_interpretation" formatted="false">5% から 7% へは +2 パーセントポイントです。相対変化はその差を前のパーセントで割るため、同じ差が +40% になります。</string>
+    <string name="explain_algebra_percentage_points_verification">画面には逆の差と相対変化が表示されるため、差の向きと大きさを照らし合わせて確認できます。</string>
+    <string name="explain_algebra_percentage_points_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。これは値の変化ではなくパーセント同士の比較です。値の変化には「変化」を使用してください。</string>
+
+    <!-- パーセント：相対差 -->
+    <string name="explain_algebra_percentage_relative_definition">相対パーセント差は、2 つの値の差をそれらの平均に対して測ったものです。そのため 2 つの値を入れ替えても同じ結果になります。</string>
+    <string name="explain_algebra_percentage_relative_condition_0">2 つの値がともに 0 であってはいけません。PercentageEngine は「両方の値が 0 のため、相対差は定義されません」と報告します。</string>
+    <string name="explain_algebra_percentage_relative_condition_1">2 つの値が打ち消し合ってはいけません。平均が 0 になると、PercentageEngine は「2 つの値が打ち消し合うため、相対差は定義されません」と報告します。</string>
+    <string name="explain_algebra_percentage_relative_symbol_0">1 番目の値</string>
+    <string name="explain_algebra_percentage_relative_symbol_1">2 番目の値</string>
+    <string name="explain_algebra_percentage_relative_symbol_2">(a + b) ÷ 2、差を測る基準</string>
+    <string name="explain_algebra_percentage_relative_method">PercentageEngine は絶対差を取り、それを平均の絶対値で割って 100 を掛けます。</string>
+    <string name="explain_algebra_percentage_relative_interpretation">結果は、2 つの値の平均に対する差のパーセントです。平均は両方の値を同じに扱うため、向きはありません。</string>
+    <string name="explain_algebra_percentage_relative_verification">画面には絶対差と基準とした平均が表示されるため、割り算を確認できます。</string>
+    <string name="explain_algebra_percentage_relative_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。両方が 0 の組や完全に打ち消し合う組は拒否され、この判定に数値的な許容誤差は適用されません。</string>
+
+    <!-- パーセント：一般のフォールバック -->
+    <string name="explain_algebra_percentage_general_definition">パーセント計算は割合を 100 に対する数として表します。値のパーセントを取る場合と、2 つの値をその尺度で比較する場合があります。</string>
+    <string name="explain_algebra_percentage_general_condition_0">パーセントツールには 8 つのモードのいずれかを指定してください。認識できないモードの場合は、この一般形にフォールバックします。</string>
+    <string name="explain_algebra_percentage_general_symbol_0">比較する量</string>
+    <string name="explain_algebra_percentage_general_symbol_1">基準とする量</string>
+    <string name="explain_algebra_percentage_general_symbol_2">100 分率で表した割合</string>
+    <string name="explain_algebra_percentage_general_method">画面は部分を基準値で割り、アプリの計算精度で 100 を掛けます。</string>
+    <string name="explain_algebra_percentage_general_interpretation">入力された値にかかわらず、結果は 100 分率で表した割合です。</string>
+    <string name="explain_algebra_percentage_general_verification">画面が用意した計算過程はそのまま表示されるため、そこから計算を確認できます。</string>
+    <string name="explain_algebra_percentage_general_limitations" formatted="false">パーセントの形式は 8 種類に対応しています：全体のパーセント、全体を求める、何 %、変化、元の値、連続、ポイント、相対差です。認識できないモードでは、モード固有の数式ではなくこの一般式が表示されます。</string>
+
+    <!-- 平均：算術平均 -->
+    <string name="explain_algebra_average_mean_definition">算術平均は、データセットの合計をその値たちに均等に分けたものです。</string>
+    <string name="explain_algebra_average_mean_condition_0">数値は 1 つ以上必要です。空のセットでは、AverageEngine.parseDataset は「数値を 1 つ以上入力してください」と報告します。</string>
+    <string name="explain_algebra_average_mean_condition_1">数値はコンマ、セミコロン、または改行で区切ります。数値内のスペースは桁区切りです（1 234 = 1234）。</string>
+    <string name="explain_algebra_average_mean_symbol_0">すべての値の合計</string>
+    <string name="explain_algebra_average_mean_symbol_1">値の個数</string>
+    <string name="explain_algebra_average_mean_symbol_2">均等に分けた値</string>
+    <string name="explain_algebra_average_mean_method">AverageEngine はすべての値を足し、アプリの計算精度で合計を個数で割ります。</string>
+    <string name="explain_algebra_average_mean_interpretation">平均は、合計を均等に割り振った場合に各データが持つ値です。極端な値が 1 つあるだけで大きく動くことがあります。</string>
+    <string name="explain_algebra_average_mean_verification">画面の「データの要約」には平均のもとになった合計と個数が表示されるため、割り算を確認できます。</string>
+    <string name="explain_algebra_average_mean_limitations">平均には 5 種類に対応しています：算術平均、加重平均、中央値、最頻値、幾何平均です。このモードは数値の単純なリストを読み取ります。式は読み取らず、データのグループ化も行いません。</string>
+
+    <!-- 平均：加重平均 -->
+    <string name="explain_algebra_average_weighted_definition">加重平均では、各値が均等に寄与するのではなく、指定された重みに応じて寄与します。</string>
+    <string name="explain_algebra_average_weighted_condition_0">値 1 つにつき重みを 1 つ指定してください。個数が一致しない場合、画面には値と重みの数がそれぞれ表示されます。</string>
+    <string name="explain_algebra_average_weighted_condition_1">重みを負にしてはいけません。AverageEngine.weightedMean は「重みは負にできません」と報告し、該当する値を表示します。</string>
+    <string name="explain_algebra_average_weighted_condition_2">重みの合計を 0 にしてはいけません。AverageEngine は「重みの合計が 0 のため、加重平均は定義されません」と報告します。</string>
+    <string name="explain_algebra_average_weighted_symbol_0">データセットの値</string>
+    <string name="explain_algebra_average_weighted_symbol_1">その値に対応する重み</string>
+    <string name="explain_algebra_average_weighted_symbol_2">重みの合計</string>
+    <string name="explain_algebra_average_weighted_method">AverageEngine は各値に重みを掛け、その積を足して重みの合計で割ります。画面には各積が個別の行に表示されます。</string>
+    <string name="explain_algebra_average_weighted_interpretation">重みが大きい値は平均を引き寄せます。重みが 0 の値は平均から完全に除外されます。</string>
+    <string name="explain_algebra_average_weighted_verification">画面には結果のそばにすべての「値 × 重み」と重みの合計が表示されるため、割り算を項ごとに確認できます。</string>
+    <string name="explain_algebra_average_weighted_limitations">平均には 5 種類に対応しています：算術平均、加重平均、中央値、最頻値、幾何平均です。重みは 0 以上で、すべて 0 であってはいけません。重みの調整には、合計で割ることだけが使われます。</string>
+
+    <!-- 平均：中央値（最頻値の項目と条件を共有） -->
+    <string name="explain_algebra_average_median_definition">中央値は、データセットを並べ替えたときの中央の値です。</string>
+    <string name="explain_algebra_common_at_least_one_number">数値は 1 つ以上必要です。空のセットは受け付けません。</string>
+    <string name="explain_algebra_average_median_condition_1">個数が偶数の場合は中央の 2 つの値を平均し、画面には使用した組が表示されます。</string>
+    <string name="explain_algebra_average_median_symbol_0">順に並べた値</string>
+    <string name="explain_algebra_average_median_symbol_1">値の個数</string>
+    <string name="explain_algebra_average_median_symbol_2">n が偶数のときに平均する 2 つの値</string>
+    <string name="explain_algebra_average_median_method">AverageEngine は値を並べ替え、中央の値を取ります。個数が偶数の場合は中央の 2 つの値の平均を取ります。</string>
+    <string name="explain_algebra_average_median_interpretation">値の半分は中央値以下、半分は中央値以上であるため、極端な値があっても平均ほどには動きません。</string>
+    <string name="explain_algebra_average_median_verification">画面には並べ替えたリストが表示され、中央の値を取ったのか中央の 2 つを平均したのかが示されます。</string>
+    <string name="explain_algebra_average_median_limitations">平均には 5 種類に対応しています：算術平均、加重平均、中央値、最頻値、幾何平均です。中央値は値の順序だけを使い、他の値が中央からどれだけ離れているかは考慮しません。</string>
+
+    <!-- 平均：最頻値 -->
+    <string name="explain_algebra_average_mode_definition">最頻値は、データセットで最も多く現れる値です。</string>
+    <string name="explain_algebra_average_mode_condition_1">すべての値が 1 回ずつしか現れない場合、画面は「すべての値が 1 回ずつ現れるため、最頻値はありません」と報告します。複数の値が同じ最高頻度を共有することもあります。</string>
+    <string name="explain_algebra_average_mode_symbol_0">値の出現回数</string>
+    <string name="explain_algebra_average_mode_symbol_1">最高頻度のすべての値</string>
+    <string name="explain_algebra_average_mode_method">AverageEngine は各値の出現回数を数え、最も多い回数の値をすべて返します。</string>
+    <string name="explain_algebra_average_mode_interpretation">最頻値が 1 つなら最も一般的な値を示します。複数ある場合はデータに複数の山があり、最頻値がない場合はすべての値が異なります。</string>
+    <string name="explain_algebra_average_mode_verification">計算過程には、最頻値となった値の出現回数が表示され、「データの要約」にも最頻値が示されます。</string>
+    <string name="explain_algebra_average_mode_limitations">平均には 5 種類に対応しています：算術平均、加重平均、中央値、最頻値、幾何平均です。値は解析後に厳密に比較されるため、近いだけでは等しくない数はまとめられません。</string>
+
+    <!-- 平均：幾何平均 -->
+    <string name="explain_algebra_average_geometric_definition">幾何平均は、n 個の正の値の積の n 乗根です。成長率や比に用いられます。</string>
+    <string name="explain_algebra_average_geometric_condition_0">すべての値が厳密に正でなければなりません。0 または負の値がある場合、AverageEngine.geometricMean は「幾何平均には正の値のみ使用できます」と報告し、該当する値を表示します。</string>
+    <string name="explain_algebra_average_geometric_condition_1">数値は 1 つ以上必要です。空のセットは受け付けません。</string>
+    <string name="explain_algebra_average_geometric_symbol_0">厳密に正の値</string>
+    <string name="explain_algebra_average_geometric_symbol_1">値の個数</string>
+    <string name="explain_algebra_average_geometric_symbol_2">すべての値を掛けた積</string>
+    <string name="explain_algebra_average_geometric_method">AverageEngine は値を掛け合わせ、n 乗根を取ります。値が 1 つだけの場合はそのまま返されます。</string>
+    <string name="explain_algebra_average_geometric_interpretation">幾何平均は代表的な乗数です。正の値に対して、算術平均を超えることはありません。</string>
+    <string name="explain_algebra_average_geometric_verification">画面には積と取った根が表示され、根が厳密でない場合は結果が近似値として示されます。</string>
+    <string name="explain_algebra_average_geometric_limitations">平均には 5 種類に対応しています：算術平均、加重平均、中央値、最頻値、幾何平均です。0 と負の値は受け付けません。厳密でない根はアプリの精度で表示され、近似値として示されます。</string>
+
+    <!-- 平均：一般のフォールバック -->
+    <string name="explain_algebra_average_general_definition">平均はデータセット全体を代表する 1 つの値です。ツールはその選び方をいくつか提供します。</string>
+    <string name="explain_algebra_average_general_condition_0">平均ツールには 5 つのモードのいずれかを指定してください。認識できないモードの場合は算術平均にフォールバックします。</string>
+    <string name="explain_algebra_average_general_symbol_0">すべての値の合計</string>
+    <string name="explain_algebra_average_general_symbol_1">値の個数</string>
+    <string name="explain_algebra_average_general_method">画面は入力された値を足し、アプリの計算精度でその個数で割ります。</string>
+    <string name="explain_algebra_average_general_interpretation">結果は、入力されたデータを表す 1 つの数値です。</string>
+    <string name="explain_algebra_average_general_verification">画面が用意した計算過程はそのまま表示されるため、そこから計算を確認できます。</string>
+    <string name="explain_algebra_average_general_limitations">平均には 5 種類に対応しています：算術平均、加重平均、中央値、最頻値、幾何平均です。認識できないモードでは、モード固有の数式ではなく算術平均の式が表示されます。</string>
+
+    <!-- 比例：正比例 -->
+    <string name="explain_algebra_proportion_direct_definition">正比例は 2 つの比が等しいことを表します。a/b = c/d の 4 つの値のうち 3 つが分かれば、残りの 1 つが決まります。</string>
+    <string name="explain_algebra_proportion_direct_definition_target">正比例は 2 つの比が等しいことを表します。a/b = c/d の 4 つの値のうち 3 つが分かれば、残りの 1 つが決まります。%1$s について解きます。</string>
+    <string name="explain_algebra_proportion_direct_condition_0">4 つの値のうち 3 つが必要です。それより少ない場合、ProportionEngine は入力された数を報告します。</string>
+    <string name="explain_algebra_proportion_direct_condition_1">割り算に使う項を 0 にしてはいけません。その項が 0 の場合、エンジンは割り算で未知数を求められないと報告します。</string>
+    <string name="explain_algebra_proportion_direct_symbol_0">最初の組、a / b</string>
+    <string name="explain_algebra_proportion_direct_symbol_1">2 番目の組、c / d</string>
+    <string name="explain_algebra_proportion_direct_symbol_2">a × d と b × c。これらは一致しなければなりません</string>
+    <string name="explain_algebra_proportion_direct_method">ProportionEngine は交差乗法を行い、割り算で未知の項を求め、答えを比例式に代入して確認します。</string>
+    <string name="explain_algebra_proportion_direct_interpretation">4 番目の値は 2 つの比を等しく保つ値です。そのため 2 つの組は同じ割合で拡大・縮小します。</string>
+    <string name="explain_algebra_proportion_direct_interpretation_target">4 番目の値は 2 つの比を等しく保つ値です。そのため 2 つの組は同じ割合で拡大・縮小します。%1$s について解きます。</string>
+    <string name="explain_algebra_proportion_direct_verification">解が存在する場合、画面には ProportionEngine の「検証」行が表示され、答えを代入した後の 2 つの交差積が比較されます。</string>
+    <string name="explain_algebra_proportion_direct_limitations">比例には 2 つの形式に対応しています：正比例 a/b = c/d と反比例 a·b = c·d です。未知の項は 4 つのうちちょうど 1 つだけにできます。割るべき位置が 0 の場合は受け付けません。比例の連立には対応していません。</string>
+
+    <!-- 比例：反比例 -->
+    <string name="explain_algebra_proportion_inverse_definition">反比例は、組になった 2 つの量の積を一定に保ちます。一方が増えるともう一方が減ります。</string>
+    <string name="explain_algebra_proportion_inverse_definition_target">反比例は、組になった 2 つの量の積を一定に保ちます。一方が増えるともう一方が減ります。%1$s について解きます。</string>
+    <string name="explain_algebra_proportion_inverse_condition_0">4 つの値のうち 3 つが必要です。それ以外の場合、エンジンは入力された数を報告します。</string>
+    <string name="explain_algebra_proportion_inverse_condition_1">未知数と組になる因数を 0 にしてはいけません。その因数が 0 の場合、エンジンは割り算で未知数を求められないと報告します。</string>
+    <string name="explain_algebra_proportion_inverse_symbol_0">最初の組になった量</string>
+    <string name="explain_algebra_proportion_inverse_symbol_1">2 番目の組になった量</string>
+    <string name="explain_algebra_proportion_inverse_symbol_2">a × b。c × d に等しい</string>
+    <string name="explain_algebra_proportion_inverse_method">ProportionEngine は既知の積を計算し、組になった因数で割って未知数を求め、2 つの積が一致することを確認します。</string>
+    <string name="explain_algebra_proportion_inverse_interpretation">答えは 2 つの積を等しくする組み合わせです。そのため一方の量の増加はもう一方の減少に対応します。</string>
+    <string name="explain_algebra_proportion_inverse_interpretation_target">答えは 2 つの積を等しくする組み合わせです。そのため一方の量の増加はもう一方の減少に対応します。%1$s について解きます。</string>
+    <string name="explain_algebra_proportion_inverse_verification">解が存在する場合、画面には ProportionEngine の「検証」行が表示され、答えを代入した後の 2 つの積が比較されます。</string>
+    <string name="explain_algebra_proportion_inverse_limitations">比例には 2 つの形式に対応しています：正比例 a/b = c/d と反比例 a·b = c·d です。未知の項は 4 つのうちちょうど 1 つだけにできます。未知数と組になる因数が 0 の場合は受け付けません。積が一定でない関係には対応していません。</string>
+
+    <!-- 比：簡約 -->
+    <string name="explain_algebra_ratio_simplify_definition">比を簡約すると、各項を最大公約数で割り、同じ関係を表す最小の整数が残ります。</string>
+    <string name="explain_algebra_ratio_simplify_condition_0">RatioEngine.parse には、\':\' で区切られた 2 つ以上の項が必要です。</string>
+    <string name="explain_algebra_ratio_simplify_condition_1">項は 0 より大きくなければなりません。負の項は「比の項を負にできません」、0 は「比の項は 0 より大きくなければなりません」として拒否されます。</string>
+    <string name="explain_algebra_ratio_simplify_condition_2">小数点以下が 30 桁を超える項は厳密に簡約できないため受け付けません。</string>
+    <string name="explain_algebra_ratio_simplify_symbol_0">入力された項</string>
+    <string name="explain_algebra_ratio_simplify_symbol_1">項の最大公約数</string>
+    <string name="explain_algebra_ratio_simplify_symbol_2">同じ比を表す最小の整数</string>
+    <string name="explain_algebra_ratio_simplify_method">RatioEngine は 10 のべき乗を掛けて小数を消去し、整数になった項の最大公約数を求めて各項をそれで割ります。</string>
+    <string name="explain_algebra_ratio_simplify_interpretation">簡約後の項は、入力された項と同じ比を表す最小の整数です。</string>
+    <string name="explain_algebra_ratio_simplify_verification">計算過程には拡大・縮小後の整数、その最大公約数、割り算が表示されるため、掛け戻して結果を確認できます。</string>
+    <string name="explain_algebra_ratio_simplify_limitations">比には 6 つの形式に対応しています：簡約、拡大・縮小、合計を分配、未知の配分、結合、比較です。項は正で、小数点以下 30 桁以内のものだけが厳密に簡約できます。3/4 のような分数も読み取れます。</string>
+
+    <!-- 比：拡大・縮小 -->
+    <string name="explain_algebra_ratio_scale_definition">比を拡大・縮小すると、すべての項に同じ正の倍率を掛け、等価な比が得られます。</string>
+    <string name="explain_algebra_ratio_positive_terms">項は 0 より大きくなければなりません。RatioEngine は負の項と 0 の項を拒否します。</string>
+    <string name="explain_algebra_ratio_scale_condition_1">倍率は 0 より大きくなければなりません。RatioEngine.scale は「倍率は 0 より大きくなければなりません」と報告します。</string>
+    <string name="explain_algebra_ratio_scale_symbol_0">入力された項</string>
+    <string name="explain_algebra_ratio_scale_symbol_1">倍率</string>
+    <string name="explain_algebra_ratio_scale_symbol_2">掛けた後の項</string>
+    <string name="explain_algebra_ratio_scale_method">RatioEngine は各項に倍率を掛けます。画面には比較用に ×10 と ÷10 の形、および簡約形も表示されます。</string>
+    <string name="explain_algebra_ratio_scale_interpretation">拡大・縮小した比は項が変わっても関係は同じです。すべての項が同じ倍率で拡大・縮小したためです。</string>
+    <string name="explain_algebra_ratio_scale_verification">画面には ×10 と ÷10 の等価な比と簡約形が表示されるため、項を元に戻して等価性を確認できます。</string>
+    <string name="explain_algebra_ratio_scale_limitations">比には 6 つの形式に対応しています：簡約、拡大・縮小、合計を分配、未知の配分、結合、比較です。倍率とすべての項は正でなければならず、0 以下の倍率は受け付けません。</string>
+
+    <!-- 比：合計を分配 -->
+    <string name="explain_algebra_ratio_split_definition">合計を比で分配すると、各項にその大きさに比例した配分が与えられます。</string>
+    <string name="explain_algebra_ratio_split_condition_0">合計を負にしてはいけません。RatioEngine.splitTotal は「合計は負にできません」と報告します。</string>
+    <string name="explain_algebra_ratio_split_condition_2">小数の桁数は 0 から 12 の間で指定してください。画面は「小数の桁数は 0 から 12 の間で指定してください」と報告します。</string>
+    <string name="explain_algebra_ratio_split_symbol_0">分配する額</string>
+    <string name="explain_algebra_ratio_split_symbol_1">1 つの配分を決める項</string>
+    <string name="explain_algebra_ratio_split_symbol_2">その項に与えられる額</string>
+    <string name="explain_algebra_ratio_split_symbol_3">配分に選んだ精度</string>
+    <string name="explain_algebra_ratio_split_method">RatioEngine は厳密な配分を求め、それぞれを指定した小数桁まで切り捨て、残りを端数が大きい順に 1 単位ずつ配ります。</string>
+    <string name="explain_algebra_ratio_split_interpretation">各配分は対応する項の合計に占める割合に一致します。指定した精度で完全に分配できない場合、画面には残りを受け取った配分が表示されます。</string>
+    <string name="explain_algebra_ratio_split_verification">画面には配分の合計が表示され、割り算が厳密だったか、残りをどれだけ配ったか、その精度で表せなかった額がどれだけかが示されます。</string>
+    <string name="explain_algebra_ratio_split_limitations">比には 6 つの形式に対応しています：簡約、拡大・縮小、合計を分配、未知の配分、結合、比較です。合計は 0 以上、項は正、小数の桁数は 0 から 12 の間でなければなりません。丸めは最大端数法で、銀行家の丸めではありません。</string>
+
+    <!-- 比：未知の配分 -->
+    <string name="explain_algebra_ratio_unknown_part_definition">比による分配で 1 つの配分が分かれば、比の 1 単位の値を求めて他のどの項にも使えます。</string>
+    <string name="explain_algebra_ratio_unknown_part_condition_1">既知の配分は 0 より大きくなければなりません。RatioEngine は「既知の配分は 0 より大きくなければなりません」と報告します。</string>
+    <string name="explain_algebra_ratio_unknown_part_condition_2">項の番号は 1 から項数までの範囲で、2 つの項は異ならなければなりません。いずれかの条件を満たさない場合、エンジンはその旨を報告し、「異なる 2 つの項を選んでください」とも表示します。</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_0">入力された配分</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_1">その配分に対応する項（1 から始まる）</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_2">求める項（1 から始まる）</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_3">比の 1 単位の値</string>
+    <string name="explain_algebra_ratio_unknown_part_method">RatioEngine は既知の配分をその項で割って比の 1 単位を求め、その単位に未知の項を掛けます。</string>
+    <string name="explain_algebra_ratio_unknown_part_interpretation">答えは、同じ比の単位がすべての項に成り立つという前提で、選んだ項に対応する配分です。</string>
+    <string name="explain_algebra_ratio_unknown_part_verification">画面には、既知の配分と計算した配分が入力された比を保っているかというエンジンの確認が表示されます。</string>
+    <string name="explain_algebra_ratio_unknown_part_limitations">比には 6 つの形式に対応しています：簡約、拡大・縮小、合計を分配、未知の配分、結合、比較です。項の番号は 1 から始まり、異なる 2 つの項を指定しなければなりません。既知の配分は正でなければなりません。</string>
+
+    <!-- 比：結合 -->
+    <string name="explain_algebra_ratio_combine_definition">共通の結びの量を持つ 2 つの比を結合すると、すべての量を含む 1 つの連鎖した比が得られます。</string>
+    <string name="explain_algebra_ratio_combine_condition_0">両方の比の項は正でなければなりません。負の項と 0 の項は受け付けません。</string>
+    <string name="explain_algebra_ratio_combine_condition_1">結びの項は同じ量を表さなければなりません。画面には、結合には共通の結びの量が必要であることが示されます。</string>
+    <string name="explain_algebra_ratio_combine_condition_2">小数点以下が 30 桁を超える項は厳密に簡約できません。両方の比は結合する前に簡約されます。</string>
+    <string name="explain_algebra_ratio_combine_symbol_0">最初の比</string>
+    <string name="explain_algebra_ratio_combine_symbol_1">2 番目の比</string>
+    <string name="explain_algebra_ratio_combine_symbol_2">最初の比の最後の項と 2 番目の比の最初の項</string>
+    <string name="explain_algebra_ratio_combine_method">RatioEngine は両方の比を簡約し、結びの項が最小公倍数で一致するように拡大・縮小してから結合し、共通の約数で割ります。</string>
+    <string name="explain_algebra_ratio_combine_interpretation">連鎖した比はすべての量を同じ尺度に置き、結びの量は 1 回だけ現れます。</string>
+    <string name="explain_algebra_ratio_combine_verification">計算過程には拡大・縮小した両方の比と結びの値が表示されるため、結合を項ごとに確認できます。</string>
+    <string name="explain_algebra_ratio_combine_limitations">比には 6 つの形式に対応しています：簡約、拡大・縮小、合計を分配、未知の配分、結合、比較です。扱えるのは 2 つの比の連鎖だけで、最初の比の最後の項が 2 番目の比の最初の項に結びつきます。それより長い連鎖や、関係のない結びの項には対応していません。</string>
+
+    <!-- 比：比較 -->
+    <string name="explain_algebra_ratio_compare_definition">2 つの比を比較するとは、2 つの分数のどちらが大きいかを判断することです。</string>
+    <string name="explain_algebra_ratio_compare_condition_0">両方の比はちょうど 2 つの項でなければなりません。RatioEngine は「比較には 2 つの項からなる比が必要です。例：2 : 3 と 4 : 6」と報告します。</string>
+    <string name="explain_algebra_ratio_compare_symbol_0">最初の比。a ÷ b として読む</string>
+    <string name="explain_algebra_ratio_compare_symbol_1">2 番目の比。c ÷ d として読む</string>
+    <string name="explain_algebra_ratio_compare_symbol_2">a × d と c × b。判定を決める値です</string>
+    <string name="explain_algebra_ratio_compare_method">RatioEngine は交差積を厳密に比較します。表示される小数値は表示用に有効数字 12 桁に丸められています。</string>
+    <string name="explain_algebra_ratio_compare_interpretation">判定はどちらの比が小さいか、等しいか、大きいかを示します。小数値は大きさを把握するのに役立ちますが、判定自体はそれに依存しません。</string>
+    <string name="explain_algebra_ratio_compare_verification">計算過程には両方の交差積が示され、許容誤差なしの厳密な比較であることが記されています。画面の注記も同じ内容です。</string>
+    <string name="explain_algebra_ratio_compare_limitations">比には 6 つの形式に対応しています：簡約、拡大・縮小、合計を分配、未知の配分、結合、比較です。比較できるのは 2 つの項からなる比だけで、判定に数値的な許容誤差は使われません。</string>
+
+    <!-- 比：一般のフォールバック -->
+    <string name="explain_algebra_ratio_general_definition">比は割り算によって量を比較します。ツールでは簡約、拡大・縮小、分配、未知の項を求める、結合、比較ができます。</string>
+    <string name="explain_algebra_ratio_general_condition_0">比ツールには 6 つのモードのいずれかを指定してください。認識できないモードの場合は簡約にフォールバックします。</string>
+    <string name="explain_algebra_ratio_general_symbol_0">比の項</string>
+    <string name="explain_algebra_ratio_general_symbol_1">項の最大公約数</string>
+    <string name="explain_algebra_ratio_general_method">項は正の数として読み取られ、計算過程にはエンジンの簡約が使われます。</string>
+    <string name="explain_algebra_ratio_general_interpretation">結果は入力された比と同じ関係を保ちます。</string>
+    <string name="explain_algebra_ratio_general_verification">画面が用意した計算過程はそのまま表示されるため、そこから計算を確認できます。</string>
+    <string name="explain_algebra_ratio_general_limitations">比には 6 つの形式に対応しています：簡約、拡大・縮小、合計を分配、未知の配分、結合、比較です。認識できないモードでは、モード固有の数式ではなく簡約の式が表示されます。</string>
+
+    <!-- 最大公約数と最小公倍数 -->
+    <string name="explain_algebra_gcf_lcm_definition">最大公約数は、セット内のすべての値を割り切る最大の整数です。最小公倍数は、すべての値が割り切る最小の正の整数です。通常、これらの概念は 2 つ以上の正の整数に対して述べられます。</string>
+    <string name="explain_algebra_gcf_lcm_condition_0">古典的な定義では 2 つ以上の正の整数を使いますが、このツールは 1 つ以上の整数を受け付け、値が 1 つだけの場合はその値自身を約数とも倍数ともして報告します。</string>
+    <string name="explain_algebra_gcf_lcm_condition_1">負の値は絶対値として扱われるため、どちらの結果も負になりません。</string>
+    <string name="explain_algebra_gcf_lcm_condition_2">0 が含まれると、慣例により最小公倍数は 0 になり、最大公約数を求めるときは除外されます。0 だけのセットには最大公約数がありません。</string>
+    <string name="explain_algebra_gcf_lcm_condition_3">素因数分解を試みるのは、0 でない値が最大 4 つで、それぞれ 18 桁以内の場合だけです。</string>
+    <string name="explain_algebra_gcf_lcm_symbol_0">いずれかの値。負の値は絶対値として読まれます</string>
+    <string name="explain_algebra_gcf_lcm_symbol_1">最大公約数。最大公因数とも呼ばれます</string>
+    <string name="explain_algebra_gcf_lcm_symbol_2">最小公倍数。慣例により lcm(x, 0) = 0</string>
+    <string name="explain_algebra_gcf_lcm_symbol_3">絶対値の積</string>
+    <string name="explain_algebra_gcf_lcm_method">ユークリッドのアルゴリズムは、剰余が 0 になるまで大きい値を剰余で置き換え、最後の 0 でない剰余が約数になります。値が 3 つ以上の場合は、2 つの値の結果を 1 つずつ畳み込んでいきます。素因数分解が利用できる場合は、最大公約数には各素数の共通するべき乗のうち最小の指数を、最小公倍数にはすべての素数のべき乗のうち最大の指数を取ります。</string>
+    <string name="explain_algebra_gcf_lcm_step_0">各値を絶対値に置き換え、最大公約数を求めるために 0 を脇に置く</string>
+    <string name="explain_algebra_gcf_lcm_step_1">2 つの値にユークリッドのアルゴリズムを適用し、残りの値について結果を畳み込む</string>
+    <string name="explain_algebra_gcf_lcm_step_2">lcm(a, b) = |a × b| ÷ gcd(a, b) から最小公倍数を求め、ここでも 1 つずつ畳み込む</string>
+    <string name="explain_algebra_gcf_lcm_interpretation_zero">%1$s は 0 でないすべての値を割り切る最大の数です。0 が含まれるため最小公倍数は 0 です。これはツールの慣例であり、正の倍数ではありません。</string>
+    <string name="explain_algebra_gcf_lcm_interpretation">%1$s はすべての値を割り切る最大の数で、%2$s は各値が割り切る最小の数です。</string>
+    <string name="explain_algebra_gcf_lcm_interpretation_none">求める 2 つの量は、入力された値の最大の共通約数と最小の共通倍数です。</string>
+    <string name="explain_algebra_gcf_lcm_verification_none">値が 2 つの場合は、gcd × lcm = |a × b| という恒等式で確認します。それ以上のセットでは、報告された約数がすべての値を割り切るか、報告された倍数が各値で割り切れるかを確認します。</string>
+    <string name="explain_algebra_gcf_lcm_verification_pair">値が 2 つの場合は gcd × lcm = |a × b| が成り立ちます：%1$s × %2$s = %3$s、%4$s × %5$s = %6$s。</string>
+    <string name="explain_algebra_gcf_lcm_verification_check">2 つの値の積の恒等式は 2 つの値にしか成り立ちません。この %1$d 個の 0 でない値では、すべての値が %2$s で割り切れ、%3$s を割り切れることを確認します。</string>
+    <string name="explain_algebra_gcf_lcm_verification_failed">2 つの値の積の恒等式は 2 つの値にしか成り立たず、単純な整除の確認ではこの報告を裏付けられませんでした。</string>
+    <string name="explain_algebra_gcf_lcm_limitations">どちらの結果も任意精度整数（BigInteger）による厳密な演算を使用するため、非常に大きな入力でも正確です。ただし素数のべき乗による見方には制限があり、素因数分解は最大 18 桁の値を最大 4 つまでしか試みず、それ以外では省略されます。読み取れるのは整数だけで、分数や小数は扱えません。</string>
+
+    <!-- 組み合わせ：確率 -->
+    <string name="explain_algebra_combinations_probability_definition">確率モードは超幾何分布のモデルを使用します。N 個の母集団に K 個の特別な項目があり、そこから n 個を非復元抽出します。結果は、ちょうど k 個が特別である確率です。n 個の項目のどの部分集合も同じ確率で選ばれます。</string>
+    <string name="explain_algebra_combinations_probability_symbol_0">母集団の大きさ</string>
+    <string name="explain_algebra_combinations_probability_symbol_1">母集団に含まれる特別な項目の数</string>
+    <string name="explain_algebra_combinations_probability_symbol_2">抽出する項目の数</string>
+    <string name="explain_algebra_combinations_probability_symbol_3">抽出した項目のうち一致するものの正確な数</string>
+    <string name="explain_algebra_combinations_probability_symbol_4">a 個から b 個を選ぶ方法の数</string>
+    <string name="explain_algebra_combinations_probability_method">有利な選び方の数 C(K, k) · C(N − K, n − k) を、すべての選び方の数 C(N, n) で割ります。各数は厳密な BigInteger で、割り算は計算コンテキスト内で行われます。</string>
+    <string name="explain_algebra_combinations_probability_step_0">有利な抽出を数える：C(K, k) · C(N − K, n − k)</string>
+    <string name="explain_algebra_combinations_probability_step_1">すべての可能な抽出を数える：C(N, n)</string>
+    <string name="explain_algebra_combinations_probability_step_2">有利な数を総数で割って確率を求める</string>
+    <string name="explain_algebra_combinations_probability_interpretation">結果は、n 回の非復元抽出でちょうど k 回一致する確率です。確率が正の場合、「1 /」の行はその逆数です。これは二項分布モデルではありません。二項確率 C(n, k) · p^k · (1 − p)^(n − k) は確率 p が一定で復元ありの独立試行を仮定しますが、ここでは抽出のたびに母集団が変化します。</string>
+    <string name="explain_algebra_combinations_probability_verification">有利な数と総数は、比を取る前にそれぞれ厳密な整数として計算されます。結果は 0 から 1 の範囲に収まり、「1 /」の値はその比で 1 を割ったものです。</string>
+
+    <!-- 組み合わせ：順列 -->
+    <string name="explain_algebra_combinations_permutation_definition">順列は、n 個の項目から r 個を選んで並べたもので、順序が重要です。同じ r 個でも順序が異なれば別の並べ方として数えます。各項目は最大 1 回しか使われず、重複を許すモードはありません。</string>
+    <string name="explain_algebra_combinations_symbol_0">母集団の大きさ</string>
+    <string name="explain_algebra_combinations_symbol_1">選ぶ項目の数</string>
+    <string name="explain_algebra_combinations_symbol_2">階乗。1 からその数までの整数の積</string>
+    <string name="explain_algebra_combinations_symbol_3">組み合わせ。順序は重要ではありません</string>
+    <string name="explain_algebra_combinations_symbol_4">順列。順序が重要です</string>
+    <string name="explain_algebra_combinations_permutation_method">個数は n から n − r + 1 までの r 個の降順の因数の厳密な積として求められます。n の階乗を実際に計算することはありません。</string>
+    <string name="explain_algebra_combinations_permutation_step_0">P(n, r) = n! ÷ (n − r)! を立式する</string>
+    <string name="explain_algebra_combinations_permutation_step_1">降順の因数 n × (n − 1) × … × (n − r + 1) を掛ける</string>
+    <string name="explain_algebra_combinations_permutation_step_2">順序が重要なため、それぞれの並べ方を個別に数える</string>
+    <string name="explain_algebra_combinations_permutation_interpretation">結果は順序付きの並べ方の数で、ここでは %1$s です。順序が重要なため、同じ r 個でも並べ方が異なれば個別に数えます。同じ n と r に対して P(n, r) = C(n, r) × r! が成り立つため、この数は組み合わせの数より大きくなります。</string>
+    <string name="explain_algebra_combinations_permutation_interpretation_none">結果は順序付きの並べ方の数です。順序が重要なため、同じ r 個でも並べ方が異なれば個別に数えます。同じ n と r に対して P(n, r) = C(n, r) × r! が成り立つため、この数は組み合わせの数より大きくなります。</string>
+
+    <!-- 組み合わせ：combination -->
+    <string name="explain_algebra_combinations_combination_definition">組み合わせは、n 個の項目から r 個を選んだもので、順序は重要ではありません。(a, b) と (b, a) は同じ選び方です。各項目は最大 1 回しか使われず、重複を許すモードはありません。</string>
+    <string name="explain_algebra_combinations_combination_method">個数は min(r, n − r) 個の因数の厳密な積として求められ、各段階で厳密な割り算を行います。そのため n の階乗を実際に計算することはありません。</string>
+    <string name="explain_algebra_combinations_combination_step_0">C(n, r) = n! ÷ (r! · (n − r)!) を立式する</string>
+    <string name="explain_algebra_combinations_combination_step_1">階乗を約分し、r 個の因数の積を r! で割った形にする</string>
+    <string name="explain_algebra_combinations_combination_step_2">順序は重要ではないため、各集合を 1 回だけ数える</string>
+    <string name="explain_algebra_combinations_combination_interpretation">結果は r 個の項目の異なる集合の数で、ここでは %1$s です。順序は重要ではないため、(a, b) と (b, a) は同じ選び方として 1 回だけ数えられます。</string>
+    <string name="explain_algebra_combinations_combination_interpretation_none">結果は r 個の項目の異なる集合の数です。順序は重要ではないため、(a, b) と (b, a) は同じ選び方として 1 回だけ数えられます。</string>
+    <string name="explain_algebra_combinations_selection_verification">2 つの個数は P(n, r) = C(n, r) × r! で結びついています。同じ n と r で nCr モードと nPr モードを比較すると、r! の因子が適用されたかを確認できます。順列のほうが大きい個数になります。</string>
+    <string name="explain_algebra_combinations_condition_0">n と r は整数で、n ≥ r ≥ 0 でなければなりません。</string>
+    <string name="explain_algebra_combinations_condition_1">確率モードでは、0 ≤ K ≤ N、0 ≤ n ≤ N、0 ≤ k ≤ min(K, n) でなければなりません。</string>
+    <string name="explain_algebra_combinations_condition_2">二項計算における成功確率 p は 0 から 1 の間でなければなりません。ここで示される確率も個数の比なので、0 から 1 の間に収まります。</string>
+    <string name="explain_algebra_combinations_condition_3">選択と抽出は非復元で、各項目は最大 1 回しか使われません。</string>
+    <string name="explain_algebra_combinations_limitations">個数は厳密な整数ですが、表示される値が数千桁になることがあります。組み合わせは最大 min(r, n − r) 個、順列は最大 r 個の因数を計算し、1 000 000 ステップの上限が設けられています。100 000! を超える階乗と、n が 100 000 を超える確率計算は拒否されます。確率は表示用に有効数字 %1$d 桁に丸められます。重複を許す個数や、復元ありの二項モデルはこの画面では計算されません。</string>
+
+    <!-- 素数 -->
+    <string name="explain_algebra_prime_definition">素数とは、1 より大きく約数がちょうど 2 つ（1 とその数自身）ある整数です。合成数はさらに約数を持ちます。1 は素数でも合成数でもなく、2 より小さい数は素数ではありません。</string>
+    <string name="explain_algebra_prime_condition_0">整数ならどの値でも受け付けます。負の数、0、1 は素数ではないと報告されます。</string>
+    <string name="explain_algebra_prime_condition_1">試除法では、ふるいで求めた 1000 までの素数を使います。それより大きな候補にはミラー・ラビン法が使われます。</string>
+    <string name="explain_algebra_prime_condition_2">3 317 044 064 679 887 385 961 981 未満では、固定された 12 個の基数 2、3、5、7、11、13、17、19、23、29、31、37 によって証明できます。それ以上では、40 個の固定基数による強い疑似素数判定となり、証明にはなりません。</string>
+    <string name="explain_algebra_prime_condition_3">この画面では 20 桁までの値に対してのみ素因数分解を表示します。エンジン自体は 27 桁を超える値を拒否します。</string>
+    <string name="explain_algebra_prime_symbol_0">判定する整数</string>
+    <string name="explain_algebra_prime_symbol_1">ミラー・ラビン法で使う n − 1 の奇数部分</string>
+    <string name="explain_algebra_prime_symbol_2">2 が n − 1 を割り切れる回数</string>
+    <string name="explain_algebra_prime_symbol_3">ミラー・ラビンの基数。3.3 × 10^24 未満では 12 個の固定基数で答えが証明されます</string>
+    <string name="explain_algebra_prime_symbol_4">確実な判定なら true、強い疑似素数なら false</string>
+    <string name="explain_algebra_prime_method">小さな候補はふるいにかけた素数と照合され、1000 までのすべての素数で割られます。大きな候補では、n − 1 を d が奇数の 2^s · d と表し、各基数をべき乗剰余演算で検定します。反例が 1 つ見つかれば合成数であることが証明されます。素因数分解を表示する場合は、小さな素数での試除の後、Pollard の rho 法と厳密な確認を行います。</string>
+    <string name="explain_algebra_prime_step_0">素数は約数がちょうど 2 つ（1 とその数自身）です</string>
+    <string name="explain_algebra_prime_step_1">まず 1000 までの素数で割って調べます</string>
+    <string name="explain_algebra_prime_step_2">次に n − 1 の奇数部分に対してミラー・ラビンの反例を検定します</string>
+    <string name="explain_algebra_prime_step_number">判定した数：%1$s</string>
+    <string name="explain_algebra_prime_step_below_two">2 より小さい値は素数の定義を満たしません</string>
+    <string name="explain_algebra_prime_step_small">小さな候補は 1000 までの素数で確認します</string>
+    <string name="explain_algebra_prime_step_composite">約数またはミラー・ラビンの反例が見つかれば合成数と証明されます</string>
+    <string name="explain_algebra_prime_step_proven">決定的な基数で反例が見つからず、3.3 × 10^24 未満での素数性が証明されました</string>
+    <string name="explain_algebra_prime_step_probable">40 個の固定ミラー・ラビン基数で反例が見つからなかったため、強い疑似素数です</string>
+    <string name="explain_algebra_prime_step_powers">見つかった素数のべき乗：%1$s</string>
+    <string name="explain_algebra_prime_step_factorisation">素因数分解：%1$s</string>
+    <string name="explain_algebra_prime_interpretation_none">素数という判定は約数がちょうど 2 つあることを意味し、合成数という判定は別の約数が見つかったことを意味します。</string>
+    <string name="explain_algebra_prime_verification_ok">報告された素因数を掛け戻して入力と比較します。この確認が通った場合にのみ %1$s が表示されます。</string>
+    <string name="explain_algebra_prime_verification_err">素因数分解は表示されません：%1$s。素数の判定とは独立しています。</string>
+    <string name="explain_algebra_prime_verification_none">エンジンは素因数を掛け戻し、その積が入力と一致することを確認してから表示します。</string>
+    <string name="explain_algebra_prime_limitations">判定が厳密なのは 3 317 044 064 679 887 385 961 981 未満だけで、この範囲では 12 個の固定ミラー・ラビン基数によって証明されます。それより大きな入力には 40 個の固定ミラー・ラビン基数が使われるため、「素数」という判定は既知の反例がない強い疑似素数であり、証明ではありません。素因数分解はさらに限定的で、この画面では 20 桁まで、エンジンでも 27 桁を超える値は拒否されるため、大きな半素数は分解できないことがあります。最も近い素数も同じ素数判定を使用します。</string>
+
+    <!-- 乱数 -->
+    <string name="explain_algebra_random_decimal_definition">小数の生成では、指定した小数桁数の目盛りの値から 1 点を選びます。すべての目盛り点が同じ確率です。連続な区間からの抽出ではありません。シードを指定すると java.util.Random が決定的になります。安全なオプションでは java.security.SecureRandom に切り替わり、シードは無視されます。</string>
+    <string name="explain_algebra_random_integer_definition">整数の一様生成では、範囲内のすべての整数が同じ確率で選ばれます。偶数または奇数のフィルターをかけると、範囲内の同じ偶奇の値間で一様になります。シードを指定すると java.util.Random が決定的になります。安全なオプションでは java.security.SecureRandom に切り替わり、シードは無視されます。</string>
+    <string name="explain_algebra_random_symbol_0">範囲の下限と上限（両方とも含む）</string>
+    <string name="explain_algebra_random_symbol_1">母集合の大きさに対する一様な整数の抽出</string>
+    <string name="explain_algebra_random_symbol_2">小数の桁数。0 から 12 まで</string>
+    <string name="explain_algebra_random_symbol_3">java.util.Random に同じリストを再現させる整数</string>
+    <string name="explain_algebra_random_symbol_4">非復元抽出。各値は最大 1 回だけ現れます</string>
+    <string name="explain_algebra_random_condition_0">個数は 1 から 1000 の整数でなければならず、両端を含みます。最小値が最大値を超える場合は境界が入れ替えられ、注記が表示されます。</string>
+    <string name="explain_algebra_random_condition_1">重複なしの場合、母集合には生成個数以上の値が必要です。偶数または奇数のフィルターをかけた場合、範囲内に少なくとも 1 つの値が残らなければなりません。</string>
+    <string name="explain_algebra_random_condition_2">小数の桁数は 0 から 12 の間で、範囲内に少なくとも 1 つの目盛り点が必要です。</string>
+    <string name="explain_algebra_random_condition_3">シードは Long に収まる整数でなければなりません。安全なオプションでは無視されます。</string>
+    <string name="explain_algebra_random_method">母集合の大きさに必要なランダムビットを取り、範囲外の候補は破棄するため、採用された値は一様になります。重複なしの整数生成では、母集合が 20 000 個以下なら全体をシャッフルし、そうでなければ試行回数の上限を設けて集合に追加します。小数の生成では、目盛り上の整数を選んでから指定した桁数を適用します。</string>
+    <string name="explain_algebra_random_step_action">記録された操作：%1$s</string>
+    <string name="explain_algebra_random_step_summary">この実行の要約：%1$s</string>
+    <string name="explain_algebra_random_step_empty">「生成」を押すと、選択した範囲から値を生成します</string>
+    <string name="explain_algebra_random_interpretation">リストは選択したルールによる 1 つの標本です。要約の行には最小値、最大値、合計、異なる値の数が示されます。等確率はルールを表すもので、短いリストが均等に散らばることを保証するものではありません。</string>
+    <string name="explain_algebra_random_interpretation_run">リストは選択したルールによる 1 つの標本で、要約の行にはこの実行の最小値、最大値、合計、異なる値の数が示されます。等確率はルールを表すもので、短いリストが均等に散らばることを保証するものではありません。</string>
+    <string name="explain_algebra_random_interpretation_unique">リストは選択したルールによる 1 つの標本です。要約の行には最小値、最大値、合計、異なる値の数が示されます。等確率はルールを表すもので、短いリストが均等に散らばることを保証するものではありません。ここではすべての値が異なります。</string>
+    <string name="explain_algebra_random_interpretation_run_unique">リストは選択したルールによる 1 つの標本で、要約の行にはこの実行の最小値、最大値、合計、異なる値の数が示されます。等確率はルールを表すもので、短いリストが均等に散らばることを保証するものではありません。ここではすべての値が異なります。</string>
+    <string name="explain_algebra_random_verification_secure">安全な生成ではシードでリストを再現できません。java.security.SecureRandom はシードを無視するため、「生成」をもう一度押すと新しいリストが得られます。最小値と最大値の行は範囲と照らして確認できます。</string>
+    <string name="explain_algebra_random_verification_seeded">モード、境界、個数、偶奇、重複なしの設定、シードを変えずに「生成」をもう一度押すとリストが再現されます。java.util.Random は決定的なので同じ値が返ります。生成の注記には使用したシードが記録されます。</string>
+    <string name="explain_algebra_random_verification_unseeded">固定シードがないため、「生成」をもう一度押すと新しい java.util.Random の抽出が行われます。シードを入力するとリストを再現できます。</string>
+    <string name="explain_algebra_random_limitations">これらは統計的な標本であり、ランダム性の証明ではありません。短いリストは偏って見えることがあります。java.util.Random はシードの有無にかかわらず暗号学的に安全ではありません。java.security.SecureRandom を使うのは安全なオプションだけです。一度に生成できるのは最大 1000 個です。非常に大きな母集合での重複なし抽出には試行回数の上限があり、失敗することがあります。小数値は連続値ではなく固定された目盛り上の点です。</string>
+
+    <!-- 方程式：1 次 -->
+    <string name="explain_algebra_equations_linear_definition">方程式を解くとは、両辺が等しくなる未知数の値を求めることです。1 次方程式では未知数は 1 乗だけなので、解は 1 つ、または存在しません。</string>
+    <string name="explain_algebra_equations_linear_condition_0">未知数の係数を 0 にしてはいけません。0 の場合は 1 次方程式ではないため、ツールは 0 で割る代わりにその旨を報告します。</string>
+    <string name="explain_algebra_equations_linear_symbol_0">未知数の係数</string>
+    <string name="explain_algebra_equations_linear_symbol_1">左辺の定数</string>
+    <string name="explain_algebra_equations_linear_symbol_2">右辺の定数</string>
+    <string name="explain_algebra_equations_linear_method">両辺を標準形 ax + b = c に変形し、厳密な分数を使って未知数を孤立させます。</string>
+    <string name="explain_algebra_equations_linear_interpretation">その値は両辺を等しくする値です。確認ではその値を方程式に代入して等しくなることを示します。</string>
+    <string name="explain_algebra_equations_linear_limitations">扱えるのは未知数 1 つの方程式 1 つで、未知数は 1 乗までです。未知数が積の中にある場合や両辺にある場合は読み取れません。</string>
+
+    <!-- 方程式：2 次 -->
+    <string name="explain_algebra_equations_quadratic_definition">2 次方程式では未知数は 2 乗です。標準形 ax² + bx + c = 0 に変形し、判別式から解を求めます。</string>
+    <string name="explain_algebra_equations_quadratic_condition_0">2 乗の係数を 0 にしてはいけません。0 の場合は 1 次方程式として解かれます。</string>
+    <string name="explain_algebra_equations_quadratic_condition_1">根の個数は判別式で決まります。2 つ、重根 1 つ、またはなしです。</string>
+    <string name="explain_algebra_equations_quadratic_symbol_0">未知数の 2 乗の係数</string>
+    <string name="explain_algebra_equations_quadratic_symbol_1">未知数の係数</string>
+    <string name="explain_algebra_equations_quadratic_symbol_2">定数項</string>
+    <string name="explain_algebra_equations_quadratic_symbol_3">判別式 b² − 4ac。根の個数を表します</string>
+    <string name="explain_algebra_equations_quadratic_method">方程式を標準形 ax² + bx + c = 0 に変形し、判別式を計算して根を求めます。判別式が負の場合は複素数として示されます。</string>
+    <string name="explain_algebra_equations_quadratic_interpretation">根は放物線が軸と交わる点です。判別式が負の場合は交わりません。</string>
+    <string name="explain_algebra_equations_quadratic_limitations">扱えるのは未知数 1 つの方程式 1 つで、未知数は 2 乗までです。次数がそれより高い方程式やその連立は読み取れません。</string>
+
+    <!-- 方程式：連立 -->
+    <string name="explain_algebra_equations_system_definition">未知数 2 つの方程式 2 つからなる連立方程式を同時に解きます。2 つの方程式は平面上の直線で、答えはその交点です。</string>
+    <string name="explain_algebra_equations_system_condition_0">行列式を 0 にしてはいけません。0 の場合、2 つの直線は平行か一致するため、ツールは点ではなくその旨を報告します。</string>
+    <string name="explain_algebra_equations_system_symbol_0">第 1 式の係数</string>
+    <string name="explain_algebra_equations_system_symbol_1">第 2 式の係数</string>
+    <string name="explain_algebra_equations_system_symbol_2">行列式 a₁b₂ − a₂b₁。0 にしてはいけません</string>
+    <string name="explain_algebra_equations_system_method">選択した方法で 2 つの方程式を同時に解き、全体を厳密な分数で計算します。各方法が行う計算過程が表示されます。</string>
+    <string name="explain_algebra_equations_system_formula_automatic">入力された方程式に適した方法を選びます</string>
+    <string name="explain_algebra_equations_system_formula_substitution">一方の方程式を変形して他方に代入し、未知数 1 つの方程式にします</string>
+    <string name="explain_algebra_equations_system_formula_elimination">変数が 1 つ打ち消し合うように方程式を組み合わせます</string>
+    <string name="explain_algebra_equations_system_formula_comparison">両方の方程式を同じ変数について解いた形にして、等しいと置きます</string>
+    <string name="explain_algebra_equations_system_interpretation">その点は 2 つの直線の交点です。確認ではその点を両方の方程式に代入します。</string>
+    <string name="explain_algebra_equations_system_limitations">扱えるのは未知数 2 つの 1 次方程式 2 つだけです。方程式が 3 つの場合や 2 次方程式の連立は読み取れません。</string>
+
+    <!-- デバイス固有 B：エンジン生成の 1 次方程式・比率の手順 -->
+    <string name="explain_algebra_equations_linear_step_0">すべての項を左辺に移します：%1$s</string>
+    <string name="explain_algebra_equations_linear_step_1">%1$s の項を孤立させます：%2$s</string>
+    <string name="explain_algebra_equations_linear_step_2">両辺を %1$s で割ります：%2$s</string>
+    <string name="explain_algebra_equations_linear_check">代入して確認：左辺 %1$s、右辺 %2$s — この根は方程式を満たします。</string>
+    <string name="explain_algebra_ratio_simplify_step_0">各項はすでに整数です：%1$s</string>
+    <string name="explain_algebra_ratio_simplify_step_1">%1$s の最大公約数は %2$s です</string>
+    <string name="explain_algebra_ratio_simplify_step_2">すべての項を %1$s で割ります：%2$s</string>
+
+    <!-- 複数形：explain_algebra_random_draw_count -->
+    <plurals name="explain_algebra_random_draw_count">
+        <item quantity="other">%1$d 個の値を生成しました。最初の数個は %2$s です</item>
+    </plurals>
+
+
+    <!-- 監査修正：英語版とのキー差を解消する追加キー -->
+    <string name="explain_algebra_prime_verdict_digit_limit">この数は %1$d 桁を超えているため、ここでは素性を判定できません。</string>
+    <string name="explain_algebra_prime_verdict_negative">負の数は素数ではありません。素数は 1 より大きい数です。</string>
+    <string name="explain_algebra_prime_verdict_zero">0 は素数ではありません。どの整数でも割り切れるからです。</string>
+    <string name="explain_algebra_prime_verdict_one">1 は素数でも合成数でもありません。素数は約数がちょうど 2 つだからです。</string>
+    <string name="explain_algebra_prime_verdict_prime">%1$s は素数です。</string>
+    <string name="explain_algebra_prime_verdict_composite_divisor">%1$s は合成数です。%2$s で割り切れるからです。</string>
+    <string name="explain_algebra_prime_verdict_composite_witness">%1$s は合成数です。%2$s はミラー・ラビン法で素数ではないことを示す証拠です。</string>
+    <string name="explain_algebra_prime_verdict_proven">%1$s は素数です（証明済み：決定論的ミラー・ラビンの底は 3.3 × 10^24 未満で厳密です）。</string>
+    <string name="explain_algebra_prime_verdict_probable">%1$s は固定した底でミラー・ラビン法を 40 回適用しても合成数と判定されなかった、強疑似素数です。既知の反例はありません。</string>
+    <string name="explain_algebra_proportion_verdict_exact">両方の交差積は %1$s です。比例は厳密に成り立ちます。</string>
+    <string name="explain_algebra_proportion_verdict_agree">両方の交差積は 34 桁の有効数字で一致します（%1$s ≈ %2$s）。</string>
+    <string name="explain_algebra_proportion_verdict_differ">交差積が一致しません：%1$s と %2$s です。</string>
+
+    <!-- 代数エンジンの計算過程：1 次方程式の分岐 -->
+    <string name="explain_algebra_equations_linear_step_identity_same">両辺が同じ式に簡約されるため、この方程式は常に成り立ちます。</string>
+    <string name="explain_algebra_equations_linear_step_identity_every">%1$s のすべての値が解です（解は無限にあります）。</string>
+    <string name="explain_algebra_equations_linear_step_contradiction_cancel">%1$s の項が打ち消し合い、%2$s = 0 が残ります。</string>
+    <string name="explain_algebra_equations_linear_step_contradiction_false">この式は偽であるため、%1$s のどの値も方程式を満たしません。</string>
+    <string name="explain_algebra_equations_linear_check_identity">代入する単一の値はありません。どの数値でも成り立ちます。</string>
+    <string name="explain_algebra_equations_linear_check_contradiction">矛盾した式 %1$s = 0 に解はありません。</string>
+    <string name="explain_algebra_equations_linear_check_rounded">代入すると %1$s と %2$s になります。この根は丸められた値です。</string>
+
+    <!-- 代数エンジンの計算過程：2 次方程式 -->
+    <string name="explain_algebra_equations_quadratic_step_standard_form">標準形：%1$s</string>
+    <string name="explain_algebra_equations_quadratic_step_coefficients">a = %1$s、b = %2$s、c = %3$s と読み取ります</string>
+    <string name="explain_algebra_equations_quadratic_step_discriminant">判別式 Δ = b² − 4ac = %1$s² − 4 × %2$s × %3$s = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_two_real_roots">Δ &gt; 0 → 異なる 2 つの実数解があります</string>
+    <string name="explain_algebra_equations_quadratic_step_real_formula">%1$s = (−b ± √Δ) ÷ 2a = (%2$s ± %3$s) ÷ %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_real_values">%1$s₁ = %2$s、%3$s₂ = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_double_root">Δ = 0 → 重根が 1 つあります</string>
+    <string name="explain_algebra_equations_quadratic_step_double_value">%1$s = −b ÷ 2a = %2$s</string>
+    <string name="explain_algebra_equations_quadratic_step_no_real_root">Δ &lt; 0 → 実数解はありません</string>
+    <string name="explain_algebra_equations_quadratic_step_complex_roots">複素数解：%1$s = −b ÷ 2a ± (√(−Δ) ÷ |2a|)i = %2$s ± %3$si</string>
+    <string name="explain_algebra_equations_quadratic_note_double_root">2 つの根は一致します。放物線は %1$s 軸に 1 点で接します。</string>
+    <string name="explain_algebra_equations_quadratic_note_complex_approximate">複素数解は近似値です。平方根が無理数になるためです（有効数字 34 桁）。</string>
+    <string name="explain_algebra_equations_quadratic_note_real_approximate">実数解は近似値です（有効数字 34 桁）。表示値は丸められています。</string>
+    <string name="explain_algebra_equations_quadratic_check_real">%1$s = %2$s を代入すると %3$s ≈ 0 になります。</string>
+    <string name="explain_algebra_equations_quadratic_check_no_real">この方程式を満たす実数の %1$s はありません。</string>
+
+    <!-- 2 次方程式モードの 1 次式へのフォールバック -->
+    <string name="explain_algebra_equations_quadratic_linear_step_fallback">2 乗の係数が 0 なので、この方程式は 1 次方程式です：%1$s</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_identity">両辺が同一であるため、%1$s のすべての値が解です。</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_contradiction">%1$s の項が打ち消し合い、%2$s = 0 が残りますが、これは偽です。</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_value">%1$s = −(%2$s) ÷ %3$s = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_identity">どの値でもこの方程式を満たします。</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_contradiction">この方程式を満たす値はありません。</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_value">%1$s = %2$s を代入すると 0 になります。</string>
+    <string name="explain_algebra_equations_quadratic_linear_note_fallback">2 次方程式の解の公式には a ≠ 0 が必要です。この方程式は 1 次方程式として解かれました。</string>
+
+    <!-- 代数エンジンの計算過程：2 元 1 次連立方程式 -->
+    <string name="explain_algebra_equations_system_step_equations">連立方程式：%1$s\u0020\u0020%2$s</string>
+    <string name="explain_algebra_equations_system_step_coefficients">a₁%1$s + b₁%2$s = c₁ および a₂%3$s + b₂%4$s = c₂ と表します：%5$s</string>
+    <string name="explain_algebra_equations_system_step_coefficients_short">a₁%1$s + b₁%2$s = c₁ および a₂%3$s + b₂%4$s = c₂ と表します</string>
+    <string name="explain_algebra_equations_system_step_determinant">行列式 D = a₁b₂ − a₂b₁ = %1$s × %2$s − %3$s × %4$s = %5$s</string>
+    <string name="explain_algebra_equations_system_step_determinant_zero">D = 0 のため、方程式は従属または矛盾しています</string>
+    <string name="explain_algebra_equations_system_step_same_line">定数項を含めて 2 つの行が比例しているため、2 つの方程式は同じ直線を表します。その直線上のすべての点が解です。</string>
+    <string name="explain_algebra_equations_system_step_contradiction">方程式は互いに矛盾しています（定数が 0 でない 0 の行、または平行な直線）。解はありません。</string>
+    <string name="explain_algebra_equations_system_step_unique">D ≠ 0 のため、2 つの直線は 1 点で交わります。解はちょうど 1 つです。</string>
+    <string name="explain_algebra_equations_system_step_x">%1$s = (c₁b₂ − c₂b₁) ÷ D = %2$s</string>
+    <string name="explain_algebra_equations_system_step_y">%1$s = (a₁c₂ − a₂c₁) ÷ D = %2$s</string>
+    <string name="explain_algebra_equations_system_check_agree">%1$s = %2$s、%3$s = %4$s を確認します。第 1 式は %5$s、第 2 式は %6$s となり、両辺が一致します。</string>
+    <string name="explain_algebra_equations_system_check_rounded">%1$s = %2$s、%3$s = %4$s を確認します。第 1 式は %5$s、第 2 式は %6$s となり、値が異なるため、この根は丸められた値です。</string>
+    <string name="explain_algebra_equations_system_step_substitution_unavailable">どちらの方程式も %1$s について単独で解けないため、この方法では連立方程式を解けません。</string>
+    <string name="explain_algebra_equations_system_note_substitution_unavailable">このソルバーは、一方の方程式を他方の未知数を使って 1 つの未知数について解ける場合に連立方程式を解きます。</string>
+    <string name="explain_algebra_equations_system_step_solve_for_y_first">第 1 式を使って %1$s について解きます：%2$s</string>
+    <string name="explain_algebra_equations_system_step_solve_for_y_second">第 2 式を使って %1$s について解きます：%2$s</string>
+    <string name="explain_algebra_equations_system_step_substitute_first">それを第 1 式に代入すると、%1$s だけが残ります。</string>
+    <string name="explain_algebra_equations_system_step_substitute_second">それを第 2 式に代入すると、%1$s だけが残ります。</string>
+    <string name="explain_algebra_equations_system_step_substitution_degree">代入すると次数が 2 を超える多項式になります。このソルバーでは解けません。</string>
+    <string name="explain_algebra_equations_system_note_substitution_degree">得られた多項式の次数が高すぎます。</string>
+    <string name="explain_algebra_equations_system_step_result">これにより %1$s = 0 が得られます。</string>
+    <string name="explain_algebra_equations_system_step_no_cancel">どの未知数も打ち消し合いません。</string>
+    <string name="explain_algebra_equations_system_step_multiply_first">第 1 式に %1$s を掛け、%2$s の項を一致させます。</string>
+    <string name="explain_algebra_equations_system_step_subtract_second">第 2 式を引くと、%1$s の項が打ち消し合い、%2$s = 0 が残ります。</string>
+    <string name="explain_algebra_equations_system_step_subtract_not_one_unknown">方程式を引いても未知数が 1 つになりません。</string>
+    <string name="explain_algebra_equations_system_note_use_substitution">代入法を使用してください。一方の方程式を他方の未知数を使って 1 つの未知数について解ける場合、この方法で連立方程式を解けます。</string>
+    <string name="explain_algebra_equations_system_step_subtract_first_from_second">第 1 式を第 2 式から引きます。</string>
+    <string name="explain_algebra_equations_system_step_leaves">これにより %1$s = 0 が残ります。</string>
+    <string name="explain_algebra_equations_system_step_comparison_unavailable">どちらかの方程式を %1$s だけの形にできません。</string>
+    <string name="explain_algebra_equations_system_step_comparison_first">第 1 式から %1$s = %2$s が得られます。</string>
+    <string name="explain_algebra_equations_system_step_comparison_second">第 2 式から %1$s = %2$s が得られます。</string>
+    <string name="explain_algebra_equations_system_step_equate">%1$s が同じであるため、両方を等しいと置きます。</string>
+    <string name="explain_algebra_equations_system_step_quadratic_one">2 次方程式です。判別式は %1$s なので、実数解は %2$d 個です。</string>
+    <string name="explain_algebra_equations_system_step_quadratic_many">2 次方程式です。判別式は %1$s なので、実数解は %2$d 個です。</string>
+    <string name="explain_algebra_equations_system_step_linear">%1$s についての 1 次方程式です。</string>
+    <string name="explain_algebra_equations_system_step_constant_false">%1$s = 0 以外はすべて打ち消し合いますが、これはすべての %2$s に対して偽です。</string>
+    <string name="explain_algebra_equations_system_step_everything_cancels">すべてが打ち消し合うため、2 つの方程式は同じことを述べています。</string>
+    <string name="explain_algebra_equations_system_step_no_real_root">実数解がないため、この連立方程式に実数の解はありません。</string>
+    <string name="explain_algebra_equations_system_note_no_real_root">得られた多項式には実数解がありません。</string>
+    <string name="explain_algebra_equations_system_step_y_undetermined">どちらの方程式にも %1$s が含まれないため、%2$s は定まりません。</string>
+    <string name="explain_algebra_equations_system_note_y_free">縮約した方程式の各根について、%1$s はどの値でも成り立ちます。</string>
+    <string name="explain_algebra_equations_system_step_solution_pair">%1$s = %2$s のとき、%3$s = %4$s となります。</string>
+
+    <!-- 代数エンジンの計算過程：比の各モード -->
+    <string name="explain_algebra_ratio_simplify_step_decimals">すべての項に 10^%1$d を掛けて小数を消去します：%2$s</string>
+    <string name="explain_algebra_ratio_scale_step_multiply">%1$s のすべての項に %2$s を掛けます</string>
+    <string name="explain_algebra_ratio_scale_step_equivalent">等価な比：%1$s</string>
+    <string name="explain_algebra_ratio_split_step_sum">比の項の合計：%1$s = %2$s</string>
+    <string name="explain_algebra_ratio_split_step_share">配分 %1$d = %2$s × %3$s ÷ %4$s = %5$s</string>
+    <string name="explain_algebra_ratio_split_step_round">各配分を小数点以下 %1$d 桁に切り捨て、残りの %2$s を 1 つの %3$s ずつ配ります</string>
+    <string name="explain_algebra_ratio_split_step_shares">配分：%1$s</string>
+    <string name="explain_algebra_ratio_unknown_step_ratio">比：%1$s</string>
+    <string name="explain_algebra_ratio_unknown_step_unit">比の 1 単位 = %1$s ÷ %2$s = %3$s</string>
+    <string name="explain_algebra_ratio_unknown_step_term">項 %1$d = %2$s × %3$s = %4$s</string>
+    <string name="explain_algebra_ratio_unknown_verification">%1$s : %2$s は比 %3$s を保っています</string>
+    <string name="explain_algebra_ratio_combine_step_simplify">両方の比を簡約します：%1$s と %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_link">結びの項は %1$s と %2$s です。それらの最小公倍数は %3$s です</string>
+    <string name="explain_algebra_ratio_combine_step_rescale">拡大・縮小：%1$s と %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_merge">共通の項を通じて結合します：%1$s</string>
+    <string name="explain_algebra_ratio_combine_step_divisor">共通の約数 %1$s で割ります：%2$s</string>
+    <string name="explain_algebra_ratio_combine_step_result">結合した比：%1$s</string>
+    <string name="explain_algebra_ratio_compare_detail_less">%1$s は %2$s より小さいです\u0020\u0020（%3$s 対 %4$s）</string>
+    <string name="explain_algebra_ratio_compare_detail_equal">%1$s は %2$s と等しいです\u0020\u0020（%3$s 対 %4$s）</string>
+    <string name="explain_algebra_ratio_compare_detail_greater">%1$s は %2$s より大きいです\u0020\u0020（%3$s 対 %4$s）</string>
+    <string name="explain_algebra_ratio_compare_step_fractions">値を分数として比較します：%1$s/%2$s と %3$s/%4$s</string>
+    <string name="explain_algebra_ratio_compare_step_cross">交差乗法：%1$s × %2$s = %3$s、%4$s × %5$s = %6$s</string>
+    <string name="explain_algebra_ratio_compare_step_exact">比較は厳密です（許容誤差なし）。表示される小数値は表示用に丸められています。</string>
+
+    <!-- 代数エンジンの注記：乱数生成 -->
+    <string name="explain_algebra_random_note_bounds_swapped">最小値が最大値より大きかったため、2 つの境界を入れ替えました。</string>
+    <string name="explain_algebra_random_note_unique_pool_any">%1$d 個の値はすべて異なります（%2$s 個の値の母集合から抽出）</string>
+    <string name="explain_algebra_random_note_unique_pool_even">%1$d 個の値はすべて異なります（%2$s 個の偶数の母集合から抽出）</string>
+    <string name="explain_algebra_random_note_unique_pool_odd">%1$d 個の値はすべて異なります（%2$s 個の奇数の母集合から抽出）</string>
+    <string name="explain_algebra_random_note_unique">%1$d 個の値はすべて異なります。</string>
+    <string name="explain_algebra_random_note_endpoints">両端を含みます：%1$s と %2$s は現れる可能性があります。</string>
+    <string name="explain_algebra_random_note_decimals">値は小数点以下ちょうど %1$d 桁で、両端を含みます。</string>
+    <string name="explain_algebra_random_note_secure">値は java.security.SecureRandom から生成されます（暗号学的に強力）。シードは無視されます。</string>
+    <string name="explain_algebra_random_note_seeded">シード %1$s を使用しています。同じルールでこのリストを再現できます（java.util.Random は暗号学的に安全ではありません）。</string>
+    <string name="explain_algebra_random_note_unseeded">java.util.Random は暗号学的に安全ではありません。機密用途では安全なオプションを有効にしてください。</string>
+</resources>

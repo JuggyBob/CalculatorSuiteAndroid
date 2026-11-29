@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -37,26 +38,37 @@ class FiniteSpaceRobustnessTest {
         assertNull(FiniteSpace.ofOrNull(emptyList(), emptyList()))
     }
 
+    @Test fun theAuditExampleIsRejectedBecauseItIsNotATopology() {
+        val names = listOf("a", "b", "c")
+        val invalid = listOf(listOf(0), listOf(0, 1), listOf(1, 2))
+        assertNull(FiniteSpace.ofOrNull(names, invalid))
+        assertThrows(IllegalArgumentException::class.java) {
+            FiniteSpace(points = names, neighbourhoods = invalid)
+        }
+    }
+
+    @Test fun aPointMustBelongToItsOwnNeighbourhood() {
+        assertNull(FiniteSpace.ofOrNull(listOf("a"), listOf(emptyList())))
+    }
+
     @Test fun theFamilyIsComputedOnlyOnce() {
-        // The smallest neighbourhoods are {0}, {0, 1} and {1, 2}. Their
-        // unions are exactly ∅, {0}, {0, 1}, {1, 2} and the whole space:
-        // there is no union that keeps 1 without also keeping 0 or 2, so
-        // {1} is not open and the family has five members, not six.
+        // Valid nested smallest neighbourhoods {0}, {0,1}, {0,1,2}. Their
+        // unions are exactly ∅, {0}, {0,1} and {0,1,2}.
         val space = FiniteSpace(
             points = listOf("a", "b", "c"),
-            neighbourhoods = listOf(listOf(0), listOf(0, 1), listOf(1, 2)),
+            neighbourhoods = listOf(listOf(0), listOf(0, 1), listOf(0, 1, 2)),
         )
         val expected = setOf(
-            emptySet<Int>(), setOf(0), setOf(0, 1), setOf(1, 2), setOf(0, 1, 2),
+            emptySet<Int>(), setOf(0), setOf(0, 1), setOf(0, 1, 2),
         )
         assertEquals(expected, space.openSets().toSet())
         assertTrue(space.isOpen(setOf(0)))
-        assertTrue(space.isClosed(setOf(0, 1, 2) - setOf(0)))
+        assertTrue(space.isClosed(setOf(1, 2)))
 
         // The point of the test: asking again must return the very same
         // cached family, after membership questions as well.
         assertSame("repeated openSets calls must reuse the family", space.openSets(), space.openSets())
-        assertFalse("the space splits into {0} and {1, 2}", space.isConnected())
+        assertTrue("the nested space is connected", space.isConnected())
         assertSame(
             "membership questions must not rebuild the family",
             space.openSets(),
@@ -65,17 +77,16 @@ class FiniteSpaceRobustnessTest {
     }
 
     @Test fun smallSpaceResultsAreUnchanged() {
-        // The three-point space from the original regression test must keep
-        // exactly the same topology after the guard and caching were added.
+        // The valid three-point nested topology keeps its four open sets.
         val space = FiniteSpace.ofOrNull(
             listOf("a", "b", "c"),
-            listOf(listOf(0), listOf(0, 1), listOf(1, 2)),
+            listOf(listOf(0), listOf(0, 1), listOf(0, 1, 2)),
         )!!
         val open = space.openSets()
         assertTrue(open.any { it.isEmpty() })
         assertTrue(open.any { it == setOf(0, 1, 2) })
         assertTrue(open.any { it == setOf(0) })
-        assertTrue(open.any { it == setOf(1, 2) })
+        assertTrue(open.any { it == setOf(0, 1) })
         assertTrue("b is in the interior of {a, b}", 1 in space.interior(setOf(0, 1)))
         assertTrue("c is in the closure of {b}", 2 in space.closure(setOf(1)))
     }

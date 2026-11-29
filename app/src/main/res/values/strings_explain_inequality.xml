@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) prose for inequality step-by-step explanations. Keys are
+    consumed by InequalityExplanationRes and are carried by LocalizedText from
+    the pure Kotlin mapper InequalityExplanationL10n.
+
+    Formula notation, symbols, intervals, roots, variable names and numeric
+    values arrive as explicit positional arguments (%1$s, %2$d, ...) so they
+    can be reordered by a translator and are never translated. Translation
+    agents add the same keys under values-<locale>; the resolver falls back to
+    these English values when a key or resource is missing.
+-->
+<resources>
+    <!-- One-variable steps: opening and closing -->
+    <string name="explain_inequality_step_absolute_opening">The expression contains an absolute value, so it is split into the cases that an absolute value creates, and the answer is where they overlap.</string>
+    <string name="explain_inequality_step_empty_solution">No value satisfies every condition, so the solution set is empty.</string>
+    <string name="explain_inequality_step_solution_set">The solution set is %1$s.</string>
+    <string name="explain_inequality_step_union">Take the union with the previous set: a value qualifies if either part is satisfied.</string>
+    <string name="explain_inequality_step_intersect">Intersect with the previous set: a value qualifies only if every part is satisfied.</string>
+
+    <!-- One-variable steps: the seven inequality kinds are part of the opening sentence -->
+    <string name="explain_inequality_step_kind_rational">This is a rational inequality in %1$s.</string>
+    <string name="explain_inequality_step_kind_constant">This is a constant inequality in %1$s.</string>
+    <string name="explain_inequality_step_kind_linear">This is a linear inequality in %1$s.</string>
+    <string name="explain_inequality_step_kind_quadratic">This is a quadratic inequality in %1$s.</string>
+    <string name="explain_inequality_step_kind_cubic">This is a cubic inequality in %1$s.</string>
+    <string name="explain_inequality_step_kind_quartic">This is a quartic inequality in %1$s.</string>
+    <string name="explain_inequality_step_kind_polynomial">This is a polynomial inequality of degree %1$d in %2$s.</string>
+
+    <!-- One-variable steps: rearranging and the discriminant -->
+    <string name="explain_inequality_step_move_to_one_side">Move everything to one side: %1$s.</string>
+    <string name="explain_inequality_step_already_f_zero">The inequality is already of the form %1$s.</string>
+    <string name="explain_inequality_step_quadratic_coefficients">f(%1$s) is the quadratic %2$s, so a = %3$s, b = %4$s and c = %5$s.</string>
+    <string name="explain_inequality_step_discriminant">Its discriminant is %1$s.</string>
+    <string name="explain_inequality_step_delta_zero">Δ = 0, so the quadratic touches the axis at one point: it has one repeated root, %1$s.</string>
+    <string name="explain_inequality_step_repeated_root_sign">The sign does not change at a repeated root: the quadratic keeps the sign of its leading coefficient on both sides of it.</string>
+    <string name="explain_inequality_step_delta_positive">Δ &gt; 0, so the quadratic crosses the axis twice: it has two distinct real roots, x = (−b ± √Δ) ÷ 2a.</string>
+    <string name="explain_inequality_step_sign_pattern_positive">The sign changes at each of them, and because the leading coefficient is %1$s, the quadratic is positive outside the two roots and negative between them.</string>
+    <string name="explain_inequality_step_sign_pattern_negative">The sign changes at each of them, and because the leading coefficient is %1$s, the quadratic is negative outside the two roots and positive between them.</string>
+    <string name="explain_inequality_step_delta_negative">Δ &lt; 0, so the quadratic never crosses the axis: it has no real roots.</string>
+    <string name="explain_inequality_step_everywhere_positive">The sign is the sign of the leading coefficient everywhere, so the quadratic is positive for every value of %1$s.</string>
+    <string name="explain_inequality_step_everywhere_negative">The sign is the sign of the leading coefficient everywhere, so the quadratic is negative for every value of %1$s.</string>
+    <string name="explain_inequality_step_no_zeros_no_poles">f(%1$s) has no zeros and no poles, so its sign is the same everywhere.</string>
+    <string name="explain_inequality_step_test_zero_satisfies">Testing %1$s = 0 gives f = %2$s, which satisfies the inequality.</string>
+    <string name="explain_inequality_step_test_zero_not_satisfies">Testing %1$s = 0 gives f = %2$s, which does not satisfy the inequality.</string>
+    <string name="explain_inequality_step_every_value_solution">So every value of %1$s is a solution.</string>
+    <string name="explain_inequality_step_no_value_solution">So no value of %1$s is a solution.</string>
+
+    <!-- One-variable steps: zeros, poles and the sign chart -->
+    <string name="explain_inequality_step_find_zeros">Find where %1$s.</string>
+    <string name="explain_inequality_step_no_real_zeros">There are no real zeros, so f never passes through zero.</string>
+    <string name="explain_inequality_step_zeros_are">The zeros are %1$s.</string>
+    <string name="explain_inequality_step_zeros_are_numeric">The zeros are %1$s (%2$d of them found numerically).</string>
+    <string name="explain_inequality_step_denominator_vanishes">The denominator vanishes at %1$s, so those points are not in the domain and are always excluded.</string>
+    <string name="explain_inequality_step_sign_each_interval">The sign of %1$s on each interval decides the answer.</string>
+    <string name="explain_inequality_step_interval_satisfies_positive">On %1$s, f = %2$s → positive — satisfies the inequality.</string>
+    <string name="explain_inequality_step_interval_satisfies_negative">On %1$s, f = %2$s → negative — satisfies the inequality.</string>
+    <string name="explain_inequality_step_interval_satisfies_zero">On %1$s, f = %2$s → zero — satisfies the inequality.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_positive">On %1$s, f = %2$s → positive — does not satisfy the inequality.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_negative">On %1$s, f = %2$s → negative — does not satisfy the inequality.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_zero">On %1$s, f = %2$s → zero — does not satisfy the inequality.</string>
+    <string name="explain_inequality_step_at_root_undefined">At %1$s = %2$s the expression is undefined, so it is excluded.</string>
+    <string name="explain_inequality_step_at_root_included">At %1$s = %2$s, f = 0, so the point is included.</string>
+    <string name="explain_inequality_step_at_root_excluded_strict">At %1$s = %2$s, f = 0, so the point is excluded by the strict comparison.</string>
+
+    <!-- One-variable steps: the numeric scan fallback -->
+    <string name="explain_inequality_step_non_polynomial_intro">This inequality uses a function that cannot be rearranged into a polynomial, so it is solved by scanning the number line.</string>
+    <string name="explain_inequality_step_scan_found_no_zeros">Scanning for where f changes sign found no zeros.</string>
+    <string name="explain_inequality_step_scan_found_zeros">Scanning for where f changes sign found %1$d zero(s).</string>
+    <string name="explain_inequality_step_scan_found_no_zeros_with_poles">Scanning for where f changes sign found no zeros and %1$d point(s) where f is undefined.</string>
+    <string name="explain_inequality_step_scan_found_zeros_with_poles">Scanning for where f changes sign found %1$d zero(s) and %2$d point(s) where f is undefined.</string>
+    <string name="explain_inequality_step_scan_approximate">A scan can miss zeros that fall between two sample points, so the critical points below are approximate.</string>
+    <string name="explain_inequality_step_scan_results_approximate">These results come from a numerical scan, so the critical points are approximate.</string>
+
+    <!-- Domain and sign-chart notes -->
+    <string name="explain_inequality_domain_excludes">The domain excludes %1$s, where the denominator is zero.</string>
+    <string name="explain_inequality_domain_scan_approximate">The domain was found by scanning, so it is approximate.</string>
+    <string name="explain_inequality_chart_note_denominator_zero">the denominator is zero here, so this point is excluded</string>
+    <string name="explain_inequality_chart_note_undefined">the expression is undefined here, so this point is excluded</string>
+
+    <!-- "Why it works" principles -->
+    <string name="explain_inequality_principle_rational">A rational expression changes sign only where its numerator is zero or its denominator is zero. Those points split the number line into intervals, and on each interval the sign is fixed. Testing one point per interval therefore settles the whole inequality.</string>
+    <string name="explain_inequality_principle_linear">A linear expression changes sign exactly once, at its single zero. That zero splits the number line into two intervals with opposite signs, so testing one point on each side settles it.</string>
+    <string name="explain_inequality_principle_polynomial">A polynomial changes sign only at its real zeros. Those zeros split the number line into intervals, and because the sign is continuous it cannot change inside an interval — so testing one point per interval settles the whole inequality. A zero is included only when the comparison allows equality.</string>
+    <string name="explain_inequality_principle_constant">The expression does not depend on the variable, so either every value satisfies the inequality or none does.</string>
+    <string name="explain_inequality_principle_non_polynomial">The expression is not a polynomial, so it is solved by scanning the number line for the points where it is zero or undefined and testing the sign between them. The result is approximate.</string>
+    <string name="explain_inequality_principle_plane">Each linear inequality is one side of a line, and the solution of the system is where all those sides overlap. Testing one point on each side of a line tells you which side to shade, and the overlapping region is the set of points that satisfy every inequality at once.</string>
+
+    <!-- Two-variable / plane steps -->
+    <string name="explain_inequality_plane_step_system_one">This is a system of 1 linear inequality in %1$s and %2$s.</string>
+    <!-- "inequalitys" mirrors the engine's canonical plural exactly, so English stays byte-identical. -->
+    <string name="explain_inequality_plane_step_system_many">This is a system of %1$d linear inequalitys in %2$s and %3$s.</string>
+    <string name="explain_inequality_plane_step_rewrite">Rewrite “%1$s” as %2$s.</string>
+    <string name="explain_inequality_plane_step_boundary">Its boundary is the line %1$s.</string>
+    <string name="explain_inequality_plane_step_test_point_on_side">Test the point (0, 0): the left side is %1$s, which is on the required side, so that side is shaded.</string>
+    <string name="explain_inequality_plane_step_test_point_off_side">Test the point (0, 0): the left side is %1$s, which is not on the required side.</string>
+    <string name="explain_inequality_plane_step_shade">Shade the required side of every boundary and keep the region where all of them overlap.</string>
+    <string name="explain_inequality_plane_step_no_overlap">The shaded sides do not overlap anywhere, so the system has no solution.</string>
+    <string name="explain_inequality_plane_step_vertices">The feasible region has the corner points %1$s.</string>
+
+    <!-- Sign words used in the sign chart -->
+    <string name="explain_inequality_sign_positive">positive</string>
+    <string name="explain_inequality_sign_negative">negative</string>
+    <string name="explain_inequality_sign_zero">zero</string>
+
+    <!-- Mode chips and hints -->
+    <string name="explain_inequality_mode_single_label">Single</string>
+    <string name="explain_inequality_mode_single_hint">One inequality in one variable, for example 2x + 3 &lt; 11</string>
+    <string name="explain_inequality_mode_compound_label">Compound</string>
+    <string name="explain_inequality_mode_compound_hint">One chain, for example -2 &lt; 3x + 1 &lt;= 10</string>
+    <string name="explain_inequality_mode_system_label">System</string>
+    <string name="explain_inequality_mode_system_hint">Several inequalities, one in each field, all of which must hold</string>
+    <string name="explain_inequality_mode_two_vars_label">Two vars</string>
+    <string name="explain_inequality_mode_two_vars_hint">Linear inequalities in x and y, for example y &gt; 2x - 1</string>
+</resources>

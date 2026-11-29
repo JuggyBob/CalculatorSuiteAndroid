@@ -1,4 +1,6 @@
-﻿package com.calcsuite.ui.tools.calculus
+package com.calcsuite.ui.tools.calculus
+import android.content.Context
+import androidx.annotation.StringRes
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +29,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.engine.calculus.CalculusEngine
 import com.calcsuite.engine.calculus.CalculusParser
@@ -44,6 +50,7 @@ import com.calcsuite.engine.calculus.OdeResult
 import com.calcsuite.engine.calculus.RootResult
 import com.calcsuite.engine.calculus.SeriesResult
 import com.calcsuite.ui.components.ErrorNotice
+import com.calcsuite.ui.components.rememberBackground
 import com.calcsuite.ui.components.clickableRow
 import com.calcsuite.ui.components.ExpandablePanel
 import com.calcsuite.ui.components.ExplanationCards
@@ -58,7 +65,11 @@ import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
-import com.calcsuite.ui.theme.NumberTextStyle
+import com.calcsuite.ui.i18n.localizedCalculusNotes
+import com.calcsuite.ui.i18n.localizedCalculusString
+import com.calcsuite.ui.i18n.localizedText
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.theme.LocalNumberTextStyle
 import com.calcsuite.ui.tools.ToolArgs
 import kotlin.math.abs
 import com.calcsuite.ui.tools.prefill
@@ -107,21 +118,24 @@ fun CalculusToolScreen(args: ToolArgs, tool: CalculusTool) {
 
     val parsed = remember(expression) { CalculusParser.parse(expression) }
     val node: Node? = (parsed as? CalcResult.Ok)?.value
-    val parseError: String? = (parsed as? CalcResult.Err)?.error?.message
+    val parseError = parsed as? CalcResult.Err
 
     val v = variable.trim().ifBlank { "x" }
     val second = secondVariable.trim().ifBlank { "y" }
 
-    val derivative: DerivativeResult? = remember(expression, v) {
+    val derivative: DerivativeResult? = rememberBackground("derivative:$expression:$v") {
         DifferentiationEngine.derivative(expression, v).valueOrNull()
     }
     val derivativeNode: Node? = remember(derivative) {
         derivative?.let { (CalculusParser.parse(it.derivative) as? CalcResult.Ok)?.value }
     }
 
+    // The screen is shared by eight calculus tools, so the header comes from
+    // the localized ToolDef resolved in ToolHostScreen, not the enum's English
+    // fields. This fixes Derivatives and every other tool on this screen.
     ToolScaffold(
-        title = tool.title,
-        subtitle = if (expanded) null else tool.description,
+        title = args.tool.title,
+        subtitle = if (expanded) null else args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
         onToggleFavorite = args.onToggleFavorite,
@@ -132,21 +146,22 @@ fun CalculusToolScreen(args: ToolArgs, tool: CalculusTool) {
             IconButton(onClick = { expanded = !expanded }) {
                 Icon(
                     if (expanded) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen,
-                    contentDescription = if (expanded) "Collapse tool" else "Expand tool",
+                    contentDescription = if (expanded) stringResource(R.string.tools_calculus_collapse_tool_cd)
+                    else stringResource(R.string.tools_calculus_expand_tool_cd),
                 )
             }
         },
     ) {
         PlainField(
-            label = "f($v) =",
+            label = stringResource(R.string.tools_calculus_function_label, v),
             value = expression,
             onValueChange = { expression = it },
             monospace = true,
-            placeholder = "e.g. x^3 - 2x + 1",
+            placeholder = stringResource(R.string.tools_calculus_placeholder_function_example),
         )
 
         if (parseError != null && expression.isNotBlank()) {
-            ErrorNotice(parseError)
+            ErrorNotice(localizedEngineError(parseError))
         }
 
         when (operation) {
@@ -249,7 +264,7 @@ fun CalculusToolScreen(args: ToolArgs, tool: CalculusTool) {
             CalcOperation.FOURIER,
             CalcOperation.COMPLEX,
             CalcOperation.PDE -> InfoNote(
-                "This operation has a tool of its own in the Calculus category.",
+                stringResource(R.string.tools_calculus_operation_has_own_tool),
             )
 
             CalcOperation.GRAPH -> GraphPanel(
@@ -271,7 +286,7 @@ fun CalculusToolScreen(args: ToolArgs, tool: CalculusTool) {
         }
 
         if (!expanded) {
-            ExpandablePanel(title = "Conventions & Help") {
+            ExpandablePanel(title = stringResource(R.string.tools_calculus_conventions_help_title)) {
                 CalculusHelp()
             }
 
@@ -301,17 +316,15 @@ private fun DerivativePanel(
 ) {
     FormulaCard(
         formula = "f′(x) = lim(h→0) (f(x+h) − f(x)) ÷ h  =  d/dx f(x)",
-        explanation = "The derivative is the slope of the tangent line. It is applied " +
-            "symbolically with the sum, product, quotient, power and chain rules, so " +
-            "the printed answer is exact.",
+        explanation = stringResource(R.string.tools_calculus_derivative_formula_explanation),
         variables = listOf(
-            "d/dx" to "Differentiate with respect to x",
-            "∂f/∂y" to "Partial derivative — hold the other variables fixed",
+            "d/dx" to stringResource(R.string.tools_calculus_derivative_symbol_d_dx),
+            "∂f/∂y" to stringResource(R.string.tools_calculus_derivative_symbol_partial),
         ),
     )
 
     PlainField(
-        label = "Differentiate with respect to",
+        label = stringResource(R.string.tools_calculus_differentiate_wrt_label),
         value = variable,
         onValueChange = onVariable,
         monospace = true,
@@ -336,8 +349,13 @@ private fun DerivativePanel(
     ResultCard(
         label = "d/d$variable ($expression)",
         value = derivative?.derivative,
-        caption = derivative?.steps?.firstOrNull(),
-        error = if (derivative == null) "Enter a function of $variable." else null,
+        // The caption is the same rule label the explanation card shows, so it
+        // goes through the same localized step slot. Notation stays as-is.
+        caption = localizedText(
+            derivativeRuleStep(variable, derivative?.steps?.firstOrNull()),
+            derivative?.steps?.firstOrNull(),
+        ),
+        error = if (derivative == null) stringResource(R.string.tools_calculus_enter_function_of, variable) else null,
         onCopy = { args -> onRecord.record(
                             "d/d$variable ($expression) = $args", args,
                             mapOf(
@@ -351,16 +369,19 @@ private fun DerivativePanel(
     )
 
     if (derivative != null) {
-        SectionCard(title = "Checks at a point") {
+        SectionCard(title = stringResource(R.string.tools_calculus_checks_at_point_title)) {
             NumberField(
-                label = "$variable =",
+                label = stringResource(R.string.tools_calculus_variable_equals_label, variable),
                 value = atPoint,
                 onValueChange = onAtPoint,
-                placeholder = "e.g. 2",
+                placeholder = stringResource(R.string.tools_calculus_placeholder_number_example),
             )
-            ResultRow("f($variable) at $pointLabel", functionValue?.let { NodePrinter.format(it) } ?: "—")
             ResultRow(
-                "f′($variable) at $pointLabel",
+                stringResource(R.string.tools_calculus_function_at_point, variable, pointLabel),
+                functionValue?.let { NodePrinter.format(it) } ?: "—",
+            )
+            ResultRow(
+                stringResource(R.string.tools_calculus_derivative_at_point, variable, pointLabel),
                 derivativeValue?.let { NodePrinter.format(it) } ?: "—",
                 emphasis = true,
             )
@@ -368,22 +389,21 @@ private fun DerivativePanel(
                 val agrees = abs(numericCheck - derivativeValue) <=
                     1e-3 * maxOf(1.0, abs(numericCheck))
                 ResultRow(
-                    "Central-difference check",
+                    stringResource(R.string.tools_calculus_central_difference_check),
                     NodePrinter.format(numericCheck) +
-                        if (agrees) "  — agrees" else "  — differs, the expression may not be differentiable here",
+                        if (agrees) stringResource(R.string.tools_calculus_check_agrees)
+                        else stringResource(R.string.tools_calculus_check_differs),
                 )
             }
-            InfoNote("The numeric check differentiates the original function numerically, so it " +
-                "confirms the symbolic answer rather than repeating it.")
+            InfoNote(stringResource(R.string.tools_calculus_numeric_check_note))
         }
 
-        ExpandablePanel(title = "Partial derivatives") {
+        ExpandablePanel(title = stringResource(R.string.tools_calculus_partial_derivatives_title)) {
             InfoNote(
-                "A partial derivative treats every variable except the one being " +
-                    "differentiated as a constant.",
+                stringResource(R.string.tools_calculus_partial_note),
             )
             PlainField(
-                label = "Second variable",
+                label = stringResource(R.string.tools_calculus_second_variable_label),
                 value = secondVariable,
                 onValueChange = onSecondVariable,
                 monospace = true,
@@ -403,8 +423,7 @@ private fun DerivativePanel(
             ResultRow("∂f/∂$secondVariable", dSecond?.derivative ?: "—")
             ResultRow("∂²f/∂$secondVariable∂$variable", mixed?.derivative ?: "—")
             InfoNote(
-                "For f(x, y) = x^2·y^3 the derivatives are ∂f/∂x = 2x·y^3, " +
-                    "∂f/∂y = 3x^2·y^2 and ∂²f/∂y∂x = 6x·y^2.",
+                stringResource(R.string.tools_calculus_partial_example_note),
             )
         }
         if (!expanded) {
@@ -428,20 +447,21 @@ private fun IntegralPanel(
 ) {
     FormulaCard(
         formula = "∫ f(x) dx = F(x) + C   where F′(x) = f(x)      ∫ₐᵇ f(x) dx = F(b) − F(a)",
-        explanation = "The definite integral is the signed area between the curve and the axis. " +
-            "Where no elementary antiderivative exists, the indefinite panel says so instead " +
-            "of guessing, and the definite panel falls back to numeric integration.",
+        explanation = stringResource(R.string.tools_calculus_integral_formula_explanation),
     )
 
-    val indefinite = remember(expression, variable) {
+    val indefinite = rememberBackground("indefinite:$expression:$variable") {
         IntegrationEngine.indefinite(expression, variable)
     }
     val antiderivative = (indefinite as? CalcResult.Ok)?.value
     ResultCard(
         label = "∫ ($expression) d$variable",
         value = antiderivative?.value,
-        error = (indefinite as? CalcResult.Err)?.error?.message,
-        caption = antiderivative?.let { if (it.exact) "Antiderivative — found exactly" else it.method },
+        error = (indefinite as? CalcResult.Err)?.let { localizedEngineError(it) },
+        caption = antiderivative?.let {
+            if (it.exact) stringResource(R.string.tools_calculus_antiderivative_exact)
+            else localizedCalculusString(CalculusMethodL10n.method(it.method), it.method)
+        },
         onCopy = { onRecord.record(
                             "∫ $expression d$variable", it,
                             mapOf(
@@ -452,12 +472,20 @@ private fun IntegralPanel(
         copyValue = antiderivative?.value,
     )
 
-    SectionCard(title = "Definite integral") {
-        NumberField(label = "Lower limit a", value = lowerLimit, onValueChange = onLower)
-        NumberField(label = "Upper limit b", value = upperLimit, onValueChange = onUpper)
+    SectionCard(title = stringResource(R.string.tools_calculus_definite_integral_title)) {
+        NumberField(
+            label = stringResource(R.string.tools_calculus_lower_limit_a_label),
+            value = lowerLimit,
+            onValueChange = onLower,
+        )
+        NumberField(
+            label = stringResource(R.string.tools_calculus_upper_limit_b_label),
+            value = upperLimit,
+            onValueChange = onUpper,
+        )
     }
 
-    val definite = remember(expression, variable, lowerLimit, upperLimit) {
+    val definite = rememberBackground("definite:$expression:$variable:$lowerLimit:$upperLimit") {
         IntegrationEngine.definite(expression, variable, lowerLimit, upperLimit)
     }
     val definiteResult = (definite as? CalcResult.Ok)?.value
@@ -465,8 +493,10 @@ private fun IntegralPanel(
         label = "∫ from ${lowerLimit.ifBlank { "a" }} to ${upperLimit.ifBlank { "b" }} of $expression",
         value = definiteResult?.value,
         approx = definiteResult?.let { !it.exact } ?: false,
-        error = (definite as? CalcResult.Err)?.error?.message,
-        caption = definiteResult?.method,
+        error = (definite as? CalcResult.Err)?.let { localizedEngineError(it) },
+        caption = definiteResult?.let {
+            localizedCalculusString(CalculusMethodL10n.method(it.method), it.method)
+        },
         onCopy = { onRecord.record(
                             "∫ from $lowerLimit to $upperLimit of $expression", it,
                             mapOf(
@@ -478,9 +508,12 @@ private fun IntegralPanel(
                         ) },
         copyValue = definiteResult?.value,
     )
-    definiteResult?.let { StepsCard(steps = it.steps, title = "How this was computed") }
+    definiteResult?.let { StepsCard(
+            steps = localizedCalculusNotes(it.steps, CalculusStepL10n::step),
+            title = stringResource(R.string.tools_calculus_how_computed_title),
+        ) }
     if (!expanded) {
-        ExplanationCards(integralExplanation(expression, definiteResult, lowerLimit, upperLimit))
+        CalculusExplanationCards(integralExplanation(expression, definiteResult, lowerLimit, upperLimit))
     }
 }
 
@@ -499,24 +532,26 @@ private fun LimitPanel(
 ) {
     FormulaCard(
         formula = "lim($variable→a) f($variable) = the value f approaches as $variable gets close to a",
-        explanation = "If direct substitution is defined and continuous the limit is that " +
-            "value. Otherwise it is taken numerically from the chosen side; when the two " +
-            "sides disagree the limit does not exist and is reported as such.",
+        explanation = stringResource(R.string.tools_calculus_limit_formula_explanation),
     )
 
     PlainField(
-        label = "$variable approaches",
+        label = stringResource(R.string.tools_calculus_approaches_label, variable),
         value = point,
         onValueChange = onPoint,
         monospace = true,
-        placeholder = "a number, or Infinity / -Infinity",
+        placeholder = stringResource(R.string.tools_calculus_limit_placeholder),
     )
 
     SegmentedChoice(
-        options = listOf(BothSides, FromRight, FromLeft).map { it to it },
+        options = listOf(
+            BothSides to stringResource(R.string.tools_calculus_side_both),
+            FromRight to stringResource(R.string.tools_calculus_side_right),
+            FromLeft to stringResource(R.string.tools_calculus_side_left),
+        ),
         selected = side,
         onSelect = onSide,
-        label = "Approach",
+        label = stringResource(R.string.tools_calculus_approach_label),
     )
 
     val limit = remember(expression, variable, point, side) {
@@ -531,9 +566,13 @@ private fun LimitPanel(
     val result: LimitResult? = (limit as? CalcResult.Ok)?.value
     ResultCard(
         label = "lim($variable → ${point.ifBlank { "a" }}) $expression",
-        value = result?.value,
-        error = (limit as? CalcResult.Err)?.error?.message,
-        caption = result?.method,
+        value = result?.let {
+            localizedCalculusString(CalculusMethodL10n.limitValue(it.value), it.value)
+        },
+        error = (limit as? CalcResult.Err)?.let { localizedEngineError(it) },
+        caption = result?.let {
+            localizedCalculusString(CalculusMethodL10n.method(it.method), it.method)
+        },
         onCopy = { onRecord.record(
                             "lim($variable → $point) $expression", it,
                             mapOf(
@@ -544,9 +583,12 @@ private fun LimitPanel(
                         ) },
         copyValue = result?.value,
     )
-    result?.let { StepsCard(steps = it.steps, title = "How this was computed") }
+    result?.let { StepsCard(
+            steps = localizedCalculusNotes(it.steps, CalculusStepL10n::step),
+            title = stringResource(R.string.tools_calculus_how_computed_title),
+        ) }
     if (!expanded) {
-        ExplanationCards(limitExplanation(expression, result, variable, point))
+        CalculusExplanationCards(limitExplanation(expression, result, variable, point))
     }
 }
 
@@ -565,29 +607,44 @@ private fun SeriesPanel(
 ) {
     FormulaCard(
         formula = "∑ₖ₌₁^∞ r^k converges ⇔ |r| < 1, summing to 1 ÷ (1 − r)      ∑ₖ₌₁^∞ 1/k^2 = π^2 ÷ 6",
-        explanation = "A geometric series converges exactly when the ratio has magnitude " +
-            "below one. For any other term the series is reported with its partial sum.",
+        explanation = stringResource(R.string.tools_calculus_series_formula_explanation),
     )
 
-    NumberField(label = "First index k =", value = start, onValueChange = onStart, integerOnly = true)
-    NumberField(label = "Last index k =", value = end, onValueChange = onEnd, integerOnly = true)
+    NumberField(
+        label = stringResource(R.string.tools_calculus_first_index_label),
+        value = start,
+        onValueChange = onStart,
+        integerOnly = true,
+    )
+    NumberField(
+        label = stringResource(R.string.tools_calculus_last_index_label),
+        value = end,
+        onValueChange = onEnd,
+        integerOnly = true,
+    )
 
     val from = start.trim().toLongOrNull()
     val to = end.trim().toLongOrNull()
-    val series = remember(expression, variable, from, to) {
+    val series = rememberBackground("series:$expression:$variable:$from:$to") {
         if (from == null || to == null) null else CalculusEngine.series(expression, variable, from, to)
     }
     val result: SeriesResult? = (series as? CalcResult.Ok)?.value
+    val seriesResultLabel = stringResource(
+        R.string.tools_calculus_series_result_label, start, expression,
+    )
+    val seriesHistoryLabel = stringResource(
+        R.string.tools_calculus_series_history_label, start, expression,
+    )
     ResultCard(
-        label = "Series ∑ from k = $start of $expression",
+        label = seriesResultLabel,
         value = result?.verdict,
         error = if (from == null || to == null) {
-            "Both indices must be whole numbers."
+            stringResource(R.string.tools_calculus_both_indices_whole)
         } else {
-            (series as? CalcResult.Err)?.error?.message
+            (series as? CalcResult.Err)?.let { localizedEngineError(it) }
         },
         onCopy = { onRecord.record(
-                            "series ∑ from k = $start of $expression", it,
+                            seriesHistoryLabel, it,
                             mapOf(
                             "expression" to expression,
                             "variable" to variable,
@@ -597,16 +654,30 @@ private fun SeriesPanel(
                         ) },
         copyValue = result?.verdict,
     )
-    result?.let { StepsCard(steps = it.steps, title = "Convergence test") }
+    result?.let {
+        StepsCard(
+            steps = localizedCalculusNotes(it.steps, CalculusStepL10n::step),
+            title = stringResource(R.string.tools_calculus_convergence_test_title),
+        )
+    }
 
-    SectionCard(title = "Known convergent series") {
-        ResultRow("∑ from 0 to ∞ of 0.5^k", "2  (ratio 0.5)")
+    SectionCard(title = stringResource(R.string.tools_calculus_known_series_title)) {
+        ResultRow(
+            "∑ from 0 to ∞ of 0.5^k",
+            stringResource(R.string.tools_calculus_series_ratio_example),
+        )
         ResultRow("∑ from 1 to ∞ of 1/k^2", "π^2 ÷ 6 = " + NodePrinter.format(Math.PI * Math.PI / 6))
-        ResultRow("∑ from 1 to ∞ of 1/k", "Diverges (harmonic)")
-        ResultRow("∑ from 0 to ∞ of 1", "Diverges (terms do not approach zero)")
+        ResultRow(
+            "∑ from 1 to ∞ of 1/k",
+            stringResource(R.string.tools_calculus_diverges_harmonic),
+        )
+        ResultRow(
+            "∑ from 0 to ∞ of 1",
+            stringResource(R.string.tools_calculus_diverges_terms),
+        )
     }
     if (!expanded) {
-        ExplanationCards(seriesExplanation(expression, result, variable, start, end))
+        CalculusExplanationCards(seriesExplanation(expression, result, variable, start, end))
     }
 }
 
@@ -624,17 +695,20 @@ private fun TaylorPanel(
 ) {
     FormulaCard(
         formula = "f(x) = f(a) + f′(a)(x−a) + f″(a)/2! (x−a)^2 + f‴(a)/3! (x−a)^3 + …",
-        explanation = "The Taylor series about a = 0 is the Maclaurin series. Each " +
-            "coefficient is the n-th derivative at the centre divided by n!.",
+        explanation = stringResource(R.string.tools_calculus_taylor_formula_explanation),
     )
 
-    NumberField(label = "Centre a", value = centre, onValueChange = onCentre)
     NumberField(
-        label = "Order",
+        label = stringResource(R.string.tools_calculus_centre_a_label),
+        value = centre,
+        onValueChange = onCentre,
+    )
+    NumberField(
+        label = stringResource(R.string.tools_calculus_order_label),
         value = order,
         onValueChange = onOrder,
         integerOnly = true,
-        placeholder = "0 to 12",
+        placeholder = stringResource(R.string.tools_calculus_order_placeholder),
     )
 
     val taylor = remember(expression, variable, centre, order) {
@@ -642,14 +716,21 @@ private fun TaylorPanel(
     }
     val result: SeriesResult? = (taylor as? CalcResult.Ok)?.value
     ResultCard(
-        label = "Taylor series of $expression about $variable = $centre",
+        label = stringResource(
+            R.string.tools_calculus_taylor_result_label, expression, variable, centre,
+        ),
         value = result?.verdict,
-        error = (taylor as? CalcResult.Err)?.error?.message,
-        caption = "e^x about 0: 1 + x + x^2/2! + x^3/3! + x^4/4! + …",
+        error = (taylor as? CalcResult.Err)?.let { localizedEngineError(it) },
+        caption = stringResource(R.string.tools_calculus_taylor_example_caption),
     )
-    result?.let { StepsCard(steps = it.steps, title = "Terms") }
+    result?.let {
+        StepsCard(
+            steps = localizedCalculusNotes(it.steps, CalculusStepL10n::step),
+            title = stringResource(R.string.tools_calculus_terms_title),
+        )
+    }
     if (!expanded) {
-        ExplanationCards(taylorExplanation(expression, result, variable, centre, order))
+        CalculusExplanationCards(taylorExplanation(expression, result, variable, centre, order))
     }
 }
 
@@ -668,16 +749,25 @@ private fun SumProductPanel(
 ) {
     FormulaCard(
         formula = "∑ from k=a to b of g(k)      ∏ from k=a to b of g(k)",
-        explanation = "Summation adds every term, product notation multiplies them. " +
-            "Each term is evaluated at every integer index in the stated range.",
+        explanation = stringResource(R.string.tools_calculus_sum_product_formula_explanation),
     )
 
-    NumberField(label = "From k =", value = start, onValueChange = onStart, integerOnly = true)
-    NumberField(label = "To k =", value = end, onValueChange = onEnd, integerOnly = true)
+    NumberField(
+        label = stringResource(R.string.tools_calculus_from_k_label),
+        value = start,
+        onValueChange = onStart,
+        integerOnly = true,
+    )
+    NumberField(
+        label = stringResource(R.string.tools_calculus_to_k_label),
+        value = end,
+        onValueChange = onEnd,
+        integerOnly = true,
+    )
 
     val from = start.trim().toIntOrNull()
     val to = end.trim().toIntOrNull()
-    val sum = remember(expression, variable, from, to) {
+    val sum = rememberBackground("sum:$expression:$variable:$from:$to") {
         if (from == null || to == null) null else CalculusEngine.summation(expression, variable, start, end)
     }
     val sumResult: SeriesResult? = (sum as? CalcResult.Ok)?.value
@@ -685,9 +775,9 @@ private fun SumProductPanel(
         label = "∑ from $start to $end of $expression",
         value = sumResult?.verdict,
         error = if (from == null || to == null) {
-            "Limits must be whole numbers."
+            stringResource(R.string.tools_calculus_limits_whole_numbers)
         } else {
-            (sum as? CalcResult.Err)?.error?.message
+            (sum as? CalcResult.Err)?.let { localizedEngineError(it) }
         },
         onCopy = { onRecord.record(
                             "∑ from $start to $end of $expression", it,
@@ -700,9 +790,14 @@ private fun SumProductPanel(
                         ) },
         copyValue = sumResult?.verdict,
     )
-    sumResult?.let { StepsCard(steps = it.steps, title = "Terms evaluated") }
+    sumResult?.let {
+        StepsCard(
+            steps = localizedCalculusNotes(it.steps, CalculusStepL10n::step),
+            title = stringResource(R.string.tools_calculus_terms_title),
+        )
+    }
 
-    val product = remember(expression, variable, from, to) {
+    val product = rememberBackground("product:$expression:$variable:$from:$to") {
         if (from == null || to == null) null else CalculusEngine.product(expression, variable, start, end)
     }
     val productResult: SeriesResult? = (product as? CalcResult.Ok)?.value
@@ -710,9 +805,9 @@ private fun SumProductPanel(
         label = "∏ from $start to $end of $expression",
         value = productResult?.verdict,
         error = if (from == null || to == null) {
-            "Limits must be whole numbers."
+            stringResource(R.string.tools_calculus_limits_whole_numbers)
         } else {
-            (product as? CalcResult.Err)?.error?.message
+            (product as? CalcResult.Err)?.let { localizedEngineError(it) }
         },
         onCopy = { onRecord.record(
                             "∏ from $start to $end of $expression", it,
@@ -725,16 +820,24 @@ private fun SumProductPanel(
                         ) },
         copyValue = productResult?.verdict,
     )
-    productResult?.let { StepsCard(steps = it.steps, title = "Factors evaluated") }
+    productResult?.let {
+        StepsCard(
+            steps = localizedCalculusNotes(it.steps, CalculusStepL10n::step),
+            title = stringResource(R.string.tools_calculus_factors_evaluated_title),
+        )
+    }
 
-    SectionCard(title = "Worked examples") {
+    SectionCard(title = stringResource(R.string.tools_calculus_worked_examples_title)) {
         ResultRow("∑ from 1 to 10 of k", "55")
         ResultRow("∑ from 1 to 100 of 1/k^2", NodePrinter.format(1.6449340668482264))
-        ResultRow("∏ from 1 to 5 of k", "120  (that is 5!)")
+        ResultRow(
+            "∏ from 1 to 5 of k",
+            stringResource(R.string.tools_calculus_factorial_example_value),
+        )
         ResultRow("∑ from 0 to 20 of 0.5^k", NodePrinter.format(2.0 - 1.0 / 1048576.0))
     }
     if (!expanded) {
-        ExplanationCards(sumProductExplanation(expression, sumResult, productResult, variable, start, end))
+        CalculusExplanationCards(sumProductExplanation(expression, sumResult, productResult, variable, start, end))
     }
 }
 
@@ -751,27 +854,43 @@ private fun RootsPanel(
     expanded: Boolean,
 ) {
     FormulaCard(
-        formula = "Solve f(x) = 0 on [a, b]",
-        explanation = "The interval is scanned for sign changes and each bracket is " +
-            "refined by bisection, which always converges. Roots that touch the axis " +
-            "without changing sign are found too.",
+        formula = stringResource(R.string.tools_calculus_roots_formula),
+        explanation = stringResource(R.string.tools_calculus_roots_formula_explanation),
     )
 
-    NumberField(label = "Search from", value = lowerLimit, onValueChange = onLower)
-    NumberField(label = "Search to", value = upperLimit, onValueChange = onUpper)
+    NumberField(
+        label = stringResource(R.string.tools_calculus_search_from_label),
+        value = lowerLimit,
+        onValueChange = onLower,
+    )
+    NumberField(
+        label = stringResource(R.string.tools_calculus_search_to_label),
+        value = upperLimit,
+        onValueChange = onUpper,
+    )
 
     val roots = remember(expression, lowerLimit, upperLimit) {
         EquationEngine.solveRoots(expression, lowerLimit, upperLimit)
     }
     val result: RootResult? = (roots as? CalcResult.Ok)?.value
     ResultCard(
-        label = "Roots of $expression = 0",
+        label = stringResource(R.string.tools_calculus_roots_result_label, expression),
         value = result?.let { r ->
-            if (r.roots.isEmpty()) "none in [$lowerLimit, $upperLimit]"
+            if (r.roots.isEmpty()) stringResource(
+                R.string.tools_calculus_none_in_interval, lowerLimit, upperLimit,
+            )
             else r.roots.joinToString(", ") { NodePrinter.format(it) }
         },
-        error = (roots as? CalcResult.Err)?.error?.message,
-        caption = result?.let { "${it.roots.size} root(s) in [$lowerLimit, $upperLimit]" },
+        error = (roots as? CalcResult.Err)?.let { localizedEngineError(it) },
+        caption = result?.let {
+            pluralStringResource(
+                R.plurals.tools_calculus_root_count,
+                it.roots.size,
+                it.roots.size,
+                lowerLimit,
+                upperLimit,
+            )
+        },
         onCopy = { onRecord.record(
                             "roots of $expression = 0", it,
                             mapOf(
@@ -781,9 +900,12 @@ private fun RootsPanel(
                             ),
                         ) },
     )
-    result?.let { StepsCard(steps = it.steps, title = "How this was computed") }
+    result?.let { StepsCard(
+            steps = localizedCalculusNotes(it.steps, CalculusStepL10n::step),
+            title = stringResource(R.string.tools_calculus_how_computed_title),
+        ) }
 
-    SectionCard(title = "Worked examples") {
+    SectionCard(title = stringResource(R.string.tools_calculus_worked_examples_title)) {
         ResultRow("x^2 - 4 = 0", "-2, 2")
         ResultRow(
             "x^2 - 2 = 0",
@@ -792,7 +914,7 @@ private fun RootsPanel(
         ResultRow("x^3 - x = 0", "-1, 0, 1")
     }
     if (!expanded) {
-        ExplanationCards(rootsExplanation(expression, result, lowerLimit, upperLimit))
+        CalculusExplanationCards(rootsExplanation(expression, result, lowerLimit, upperLimit))
     }
 }
 
@@ -808,29 +930,49 @@ private fun ExtremaPanel(
     onRecord: HistoryRecorder,
     expanded: Boolean,
 ) {
+    val context = LocalContext.current
     FormulaCard(
         formula = "Extrema: solve f′(x) = 0, then classify with f″(x)",
-        explanation = "A negative second derivative marks a local maximum, a positive one " +
-            "a local minimum.",
+        explanation = stringResource(R.string.tools_calculus_extrema_formula_explanation),
     )
 
-    NumberField(label = "Interval from", value = lowerLimit, onValueChange = onLower)
-    NumberField(label = "Interval to", value = upperLimit, onValueChange = onUpper)
+    NumberField(
+        label = stringResource(R.string.tools_calculus_interval_from_label),
+        value = lowerLimit,
+        onValueChange = onLower,
+    )
+    NumberField(
+        label = stringResource(R.string.tools_calculus_interval_to_label),
+        value = upperLimit,
+        onValueChange = onUpper,
+    )
 
     val extrema = remember(expression, lowerLimit, upperLimit) {
         EquationEngine.extrema(expression, lowerLimit, upperLimit)
     }
     val result: ExtremaResult? = (extrema as? CalcResult.Ok)?.value
     ResultCard(
-        label = "Stationary points of $expression on [$lowerLimit, $upperLimit]",
+        label = stringResource(
+            R.string.tools_calculus_stationary_points_result_label,
+            expression, lowerLimit, upperLimit,
+        ),
         value = result?.let { r ->
-            if (r.points.isEmpty()) "none in this interval"
+            if (r.points.isEmpty()) stringResource(R.string.tools_calculus_none_in_interval_short)
             else r.points.joinToString("\n") {
-                "x = ${NodePrinter.format(it.first)}    f(x) = ${NodePrinter.format(it.second)}    ${it.third}"
+                str(context, 
+                    R.string.tools_calculus_stationary_point_row,
+                    NodePrinter.format(it.first),
+                    NodePrinter.format(it.second),
+                    it.third,
+                )
             }
         },
-        error = (extrema as? CalcResult.Err)?.error?.message,
-        caption = result?.let { "${it.points.size} point(s)" },
+        error = (extrema as? CalcResult.Err)?.let { localizedEngineError(it) },
+        caption = result?.let {
+            pluralStringResource(
+                R.plurals.tools_calculus_point_count, it.points.size, it.points.size,
+            )
+        },
         onCopy = { onRecord.record(
                             "extrema of $expression", it,
                             mapOf(
@@ -840,9 +982,12 @@ private fun ExtremaPanel(
                             ),
                         ) },
     )
-    result?.let { StepsCard(steps = it.steps, title = "How this was computed") }
+    result?.let { StepsCard(
+            steps = localizedCalculusNotes(it.steps, CalculusStepL10n::step),
+            title = stringResource(R.string.tools_calculus_how_computed_title),
+        ) }
     if (!expanded) {
-        ExplanationCards(extremaExplanation(expression, result, lowerLimit, upperLimit))
+        CalculusExplanationCards(extremaExplanation(expression, result, lowerLimit, upperLimit))
     }
 }
 
@@ -870,18 +1015,21 @@ private fun GraphPanel(
     val areaFrom = lowerLimit.trim().toDoubleOrNull()
     val areaTo = upperLimit.trim().toDoubleOrNull()
 
-    SectionCard(title = "View") {
+    SectionCard(title = stringResource(R.string.tools_calculus_view_title)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill(
-                if (view.showFunction) "f shown" else "f hidden",
+                if (view.showFunction) stringResource(R.string.tools_calculus_f_shown)
+                else stringResource(R.string.tools_calculus_f_hidden),
                 color = if (view.showFunction) curveColor else MaterialTheme.colorScheme.outline,
             )
             Pill(
-                if (view.showDerivative) "f′ shown" else "f′ hidden",
+                if (view.showDerivative) stringResource(R.string.tools_calculus_derivative_shown)
+                else stringResource(R.string.tools_calculus_derivative_hidden),
                 color = if (view.showDerivative) derivativeColor else MaterialTheme.colorScheme.outline,
             )
             Pill(
-                if (view.showIntegral) "area shown" else "area hidden",
+                if (view.showIntegral) stringResource(R.string.tools_calculus_area_shown)
+                else stringResource(R.string.tools_calculus_area_hidden),
                 color = if (view.showIntegral) curveColor else MaterialTheme.colorScheme.outline,
             )
         }
@@ -890,12 +1038,20 @@ private fun GraphPanel(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             TextButton(onClick = { onView(view.copy(showDerivative = !view.showDerivative)) }) {
-                Text(if (view.showDerivative) "Hide f′" else "Show f′")
+                Text(
+                if (view.showDerivative) stringResource(R.string.tools_calculus_hide_derivative)
+                else stringResource(R.string.tools_calculus_show_derivative),
+            )
             }
             TextButton(onClick = { onView(view.copy(showIntegral = !view.showIntegral)) }) {
-                Text(if (view.showIntegral) "Hide area" else "Show area")
+                Text(
+                if (view.showIntegral) stringResource(R.string.tools_calculus_hide_area)
+                else stringResource(R.string.tools_calculus_show_area),
+            )
             }
-            TextButton(onClick = { onView(GraphView.Default) }) { Text("Reset view") }
+            TextButton(onClick = { onView(GraphView.Default) }) {
+                Text(stringResource(R.string.tools_calculus_reset_view))
+            }
         }
         if (expanded) {
             // Fullscreen: the two limits share a row so the plot gets the room.
@@ -904,21 +1060,29 @@ private fun GraphPanel(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 NumberField(
-                    label = "Area from a",
+                    label = stringResource(R.string.tools_calculus_area_from_a_label),
                     value = lowerLimit,
                     onValueChange = onLower,
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    label = "Area to b",
+                    label = stringResource(R.string.tools_calculus_area_to_b_label),
                     value = upperLimit,
                     onValueChange = onUpper,
                     modifier = Modifier.weight(1f),
                 )
             }
         } else {
-            NumberField(label = "Shade area from a", value = lowerLimit, onValueChange = onLower)
-            NumberField(label = "Shade area to b", value = upperLimit, onValueChange = onUpper)
+            NumberField(
+                label = stringResource(R.string.tools_calculus_shade_area_from_a_label),
+                value = lowerLimit,
+                onValueChange = onLower,
+            )
+            NumberField(
+                label = stringResource(R.string.tools_calculus_shade_area_to_b_label),
+                value = upperLimit,
+                onValueChange = onUpper,
+            )
         }
     }
 
@@ -928,7 +1092,7 @@ private fun GraphPanel(
     // must always give more room, not less.
     SectionCard(
         modifier = graphCardModifier.fillMaxWidth(),
-        title = "Graph",
+        title = stringResource(R.string.tools_calculus_graph_title),
     ) {
         Surface(
             modifier = Modifier
@@ -964,12 +1128,12 @@ private fun GraphPanel(
     // Explanatory notes sit outside the box and are dropped in fullscreen, the
     // same way the other calculators drop their subtitles.
     if (!expanded) {
-        InfoNote("Drag to pan, pinch to zoom about the point you touch, Reset view to start over.")
-        InfoNote("The dashed curve is f′; the shaded band is the area under f from a to b.")
+        InfoNote(stringResource(R.string.tools_calculus_graph_gesture_note))
+        InfoNote(stringResource(R.string.tools_calculus_graph_legend_note))
     }
 
     if (node == null) {
-        ErrorNotice("Enter a function to plot.")
+        ErrorNotice(stringResource(R.string.tools_calculus_enter_function_to_plot))
     } else if (areaFrom != null) {
         ResultRow("f($lowerLimit)", NodePrinter.format(Evaluator.eval(node, mapOf("x" to areaFrom)).valueOrNull() ?: Double.NaN))
     }
@@ -989,7 +1153,7 @@ private fun HelpLine(symbol: String, meaning: String) {
     ) {
         Text(
             symbol,
-            style = NumberTextStyle.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
+            style = LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.fillMaxWidth(0.38f),
         )
@@ -1004,83 +1168,106 @@ private fun HelpLine(symbol: String, meaning: String) {
 
 @Composable
 private fun CalculusHelp() {
-    SectionCard(title = "Symbols") {
-        HelpLine("f′(x), df/dx", "Derivative of f with respect to x.")
-        HelpLine("f″(x)", "Second derivative.")
-        HelpLine("∂f/∂y", "Partial derivative with respect to y.")
-        HelpLine("∫ f(x) dx", "Indefinite integral; the answer includes + C.")
-        HelpLine("∫ₐᵇ f(x) dx", "Definite integral from a to b — the signed area.")
-        HelpLine("lim(x→a) f(x)", "Limit as x approaches a.")
-        HelpLine("Σ, ∑", "Summation: add every term from k = a to b.")
-        HelpLine("Π, ∏", "Product notation: multiply every term from k = a to b.")
-        HelpLine("dy/dx = f(x, y)", "Differential equation; enter only the right-hand side.")
+    SectionCard(title = stringResource(R.string.tools_calculus_help_symbols_title)) {
+        HelpLine("f′(x), df/dx", stringResource(R.string.tools_calculus_help_symbol_derivative))
+        HelpLine("f″(x)", stringResource(R.string.tools_calculus_help_symbol_second_derivative))
+        HelpLine("∂f/∂y", stringResource(R.string.tools_calculus_help_symbol_partial))
+        HelpLine("∫ f(x) dx", stringResource(R.string.tools_calculus_help_symbol_indefinite_integral))
+        HelpLine("∫ₐᵇ f(x) dx", stringResource(R.string.tools_calculus_help_symbol_definite_integral))
+        HelpLine("lim(x→a) f(x)", stringResource(R.string.tools_calculus_help_symbol_limit))
+        HelpLine("Σ, ∑", stringResource(R.string.tools_calculus_help_symbol_summation))
+        HelpLine("Π, ∏", stringResource(R.string.tools_calculus_help_symbol_product))
+        HelpLine("dy/dx = f(x, y)", stringResource(R.string.tools_calculus_help_symbol_differential_equation))
     }
 
-    SectionCard(title = "Input syntax") {
-        HelpLine("^", "Power: x^2, e^x. Right-associative, so 2^3^2 = 2^9.")
-        HelpLine("2x, 3(x+1)", "Implicit multiplication.")
-        HelpLine("2sin(x)", "A number next to a function is a product.")
-        HelpLine("π, τ, φ, e", "Constants; p is also accepted for π.")
-        HelpLine("sin cos tan", "Angles are in radians, as in the scientific calculator.")
-        HelpLine("asin acos atan", "Inverse trigonometric functions.")
-        HelpLine("ln, log, log2, exp", "Natural, base-10 and base-2 logarithms, and e^x.")
-        HelpLine("sqrt, cbrt, root(x, n)", "Square root, cube root, n-th root.")
-        HelpLine("abs sign floor ceil round", "Sign and rounding helpers.")
-        HelpLine("!", "Factorial, so 5! = 120.")
-        HelpLine("min(a, b), max(a, b)", "Two-argument minimum and maximum.")
+    SectionCard(title = stringResource(R.string.tools_calculus_help_syntax_title)) {
+        HelpLine("^", stringResource(R.string.tools_calculus_help_symbol_power))
+        HelpLine("2x, 3(x+1)", stringResource(R.string.tools_calculus_help_symbol_implicit_multiplication))
+        HelpLine("2sin(x)", stringResource(R.string.tools_calculus_help_symbol_adjacent_function))
+        HelpLine("π, τ, φ, e", stringResource(R.string.tools_calculus_help_symbol_constants))
+        HelpLine("sin cos tan", stringResource(R.string.tools_calculus_help_symbol_radians))
+        HelpLine("asin acos atan", stringResource(R.string.tools_calculus_help_symbol_inverse_trig))
+        HelpLine("ln, log, log2, exp", stringResource(R.string.tools_calculus_help_symbol_logarithms))
+        HelpLine("sqrt, cbrt, root(x, n)", stringResource(R.string.tools_calculus_help_symbol_roots))
+        HelpLine(
+            "sqr(x), square(x), cube(x), pow(x, y)",
+            stringResource(R.string.tools_calculus_help_symbol_power_aliases),
+        )
+        HelpLine(
+            "cbrt(x), root(x, n), nroot(x, n)",
+            stringResource(R.string.tools_calculus_help_symbol_root_aliases),
+        )
+        HelpLine("abs sign floor ceil round", stringResource(R.string.tools_calculus_help_symbol_rounding))
+        HelpLine("!, fact(n)", stringResource(R.string.tools_calculus_help_symbol_factorial))
+        HelpLine("min(a, b), max(a, b)", stringResource(R.string.tools_calculus_help_symbol_min_max))
     }
 
-    SectionCard(title = "What each operation does") {
+    SectionCard(title = stringResource(R.string.tools_calculus_help_operations_title)) {
         HelpLine(
             "d/dx",
-            "Exact symbolic differentiation using the sum, product, quotient, power " +
-                "and chain rules. Choose any variable to get a partial derivative.",
+            stringResource(R.string.tools_calculus_help_op_derivative),
         )
         HelpLine(
             "∫ indefinite",
-            "Exact for polynomials, 1/x, e^x, sin, cos and sums of those. When no " +
-                "elementary antiderivative exists it says so rather than inventing one.",
+            stringResource(R.string.tools_calculus_help_op_indefinite_integral),
         )
         HelpLine(
             "∫ definite",
-            "Adaptive Simpson refinement, accurate to roughly 1 part in 10^12.",
+            stringResource(R.string.tools_calculus_help_op_definite_integral),
         )
         HelpLine(
             "lim",
-            "Direct substitution when the function is continuous, otherwise a numeric " +
-                "limit that reports failure when the two sides disagree.",
+            stringResource(R.string.tools_calculus_help_op_limit),
         )
         HelpLine(
             "Series",
-            "Ratio test for geometric series, and partial sums for any other term.",
+            stringResource(R.string.tools_calculus_help_op_series),
         )
-        HelpLine("Taylor", "Repeated symbolic differentiation, order 0 to 12.")
-        HelpLine("Roots", "Scans for sign changes, then bisects each bracket to 1e-12.")
-        HelpLine("Extrema", "Solves f′(x) = 0 and classifies each point with f″(x).")
-        HelpLine("y′ = f(x, y)", "Classic fourth-order Runge–Kutta integration.")
-        HelpLine("Graph", "Plots f and, on request, f′ and the area under the curve.")
+        HelpLine(
+            "Taylor",
+            stringResource(R.string.tools_calculus_help_op_taylor),
+        )
+        HelpLine(
+            "Roots",
+            stringResource(R.string.tools_calculus_help_op_roots),
+        )
+        HelpLine(
+            "Extrema",
+            stringResource(R.string.tools_calculus_help_op_extrema),
+        )
+        HelpLine(
+            "y′ = f(x, y)",
+            stringResource(R.string.tools_calculus_help_op_ode),
+        )
+        HelpLine(
+            "Graph",
+            stringResource(R.string.tools_calculus_help_op_graph),
+        )
     }
 
-    SectionCard(title = "Worked examples") {
-        HelpLine("d/dx x^3", "3x^2 — the power rule.")
-        HelpLine("d/dx sin(x^2)", "cos(x^2)·2x — the chain rule.")
-        HelpLine("d/dx x·sin(x)", "sin(x) + x·cos(x) — the product rule.")
-        HelpLine("∫ x^2 dx", "x^3 ÷ 3 + C — exact.")
-        HelpLine("∫ 1/x dx", "ln(x) + C — exact.")
-        HelpLine("∫ 0 to π sin(x) dx", "2 — the area under one half-wave.")
-        HelpLine("lim(x→0) sin(x)/x", "1 — an indeterminate 0 ÷ 0 form.")
-        HelpLine("Σ from 1 to 10 of k", "55.")
-        HelpLine("Π from 1 to 5 of k", "120, that is 5!.")
-        HelpLine("roots of x^2 - 4 = 0", "-2 and 2.")
-        HelpLine("extrema of x^2 - 4x", "Local minimum at x = 2 where f(2) = -4.")
-        HelpLine("y′ = y, y(0) = 1", "y(2) ≈ 7.389, the value of e².")
+    SectionCard(title = stringResource(R.string.tools_calculus_worked_examples_title)) {
+        HelpLine("d/dx x^3", stringResource(R.string.tools_calculus_help_example_power_rule))
+        HelpLine("d/dx sin(x^2)", stringResource(R.string.tools_calculus_help_example_chain_rule))
+        HelpLine("d/dx x·sin(x)", stringResource(R.string.tools_calculus_help_example_product_rule))
+        HelpLine("∫ x^2 dx", stringResource(R.string.tools_calculus_help_example_exact_integral))
+        HelpLine("∫ 1/x dx", stringResource(R.string.tools_calculus_help_example_log_integral))
+        HelpLine("∫ 0 to π sin(x) dx", stringResource(R.string.tools_calculus_help_example_half_wave))
+        HelpLine("lim(x→0) sin(x)/x", stringResource(R.string.tools_calculus_help_example_indeterminate))
+        HelpLine("Σ from 1 to 10 of k", stringResource(R.string.tools_calculus_help_example_sum_fifty_five))
+        HelpLine("Π from 1 to 5 of k", stringResource(R.string.tools_calculus_help_example_product_one_twenty))
+        HelpLine("roots of x^2 - 4 = 0", stringResource(R.string.tools_calculus_help_example_roots))
+        HelpLine("extrema of x^2 - 4x", stringResource(R.string.tools_calculus_help_example_extrema))
+        HelpLine("y′ = y, y(0) = 1", stringResource(R.string.tools_calculus_help_example_ode))
     }
 
-    InfoNote("Symbolic results are exact. Anything computed numerically is marked with ≈.")
+    InfoNote(stringResource(R.string.tools_calculus_help_exact_note))
     InfoNote(
-        "The graph always plots along x, so use x as the independent variable. " +
-            "For a partial derivative, change the “differentiate with respect to” field.",
+        stringResource(R.string.tools_calculus_help_graph_note),
     )
 }
 
 /** Operations offered by the tool, in the order they appear in the selector. */
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

@@ -5,7 +5,7 @@ How Calculator Suite is put together, what to type, what the messages mean, and 
 ## Contents
 
 1. [First launch](#1-first-launch)
-2. [The main screen](#2-the-main-screen)
+2. [Calculator and Tools pages](#2-calculator-and-tools-pages)
 3. [Finding a tool](#3-finding-a-tool)
 4. [Entering numbers](#4-entering-numbers)
 5. [The scientific calculator](#5-the-scientific-calculator)
@@ -32,27 +32,24 @@ Use **Next** to move forward, **Previous** to go back, **Get started** on the la
 
 You only see these once. If you skip and later want to see them again, clear the app's storage in Android settings (this also clears history and settings).
 
-## 2. The main screen
+## 2. Calculator and Tools pages
 
-From top to bottom:
+The app has three pages behind a floating liquid-glass **dock** at the bottom: **Calculator**, **Tools** and **Settings**. The dock auto-hides after three seconds; swipe or tap the handle to bring it back. Tapping a key also hides it immediately.
+
+On the **Calculator** page, from top to bottom:
 
 | Element | What it does |
 |---|---|
-| **Calc Suite** | Title, and a count of the available tools |
-| **History icon** | Your saved calculations |
-| **Brain icon** | The AI problem solver — read a mathematical problem from a picture |
-| **Gear icon** | Settings |
+| **DEG / RAD / GRAD** | The current angle unit — tap to cycle |
+| **fx** | Show or hide the 18-key scientific layer with `2nd`, `ⁿ√` and `Ans` |
 | **Fullscreen icon** | Expand the keypad to fill the screen over 200 ms; tap again to restore. The `=` key keeps its position and the display keeps its value |
-| **Search field** | Tap and type keywords |
-| **DEG** | The current angle unit — tap to cycle DEG → RAD → GRAD |
-| **Σ / fx** | Toggle the live preview of the current expression |
-| **Display** | The expression on top, the result beneath |
+| **Round History / Copy icons** | Your saved calculations; copy the current value |
+| **Display** | The typed expression, right-aligned, with the answer preview directly beneath in larger type |
 | **MC MR M+ M−** | Memory: clear, recall, add, subtract |
-| **Keypad** | Digits, operators, `%`, `±`, `C`, backspace, `=` |
-| **Recently used** | The last tools you opened, if any |
-| **Categories** | The nine category cards |
+| **Keypad** | Digits, operators, `%`, `±`, `C`, backspace, `=`; `=` colours the answer green |
+| **Dock** | Switch to Tools or Settings |
 
-The result previews live as you type. Press `=` to commit it to history.
+The result previews live as you type. Press `=` to commit it to history. On **Tools** you get the persistent **Search tools** field, the nine category cards, favourites, recents, a **Scientific calculator** card and an **AI problem solver** card. **Settings** opens the settings hub described in [section 7](#7-settings).
 
 ## 3. Finding a tool
 
@@ -83,32 +80,35 @@ Results are shown rounded to your chosen precision (3–15 significant digits), 
 
 ## 5. The scientific calculator
 
-Open it from the **Scientific calculator** card on the main screen.
+Open it from the **Scientific calculator** card on the **Tools** page.
 
 ### Controls
 
 | Control | Effect |
 |---|---|
 | **DEG / RAD / GRAD** | Angle unit. Tap to cycle. It affects trigonometric input and inverse-trigonometric output. |
-| **Σ fx** | Toggle the live preview |
+| **fx** | Show or hide the scientific layer with a fade-and-slide animation; the keypad stays bottom-anchored |
 | **History icon** | Copy or clear the display |
 | **Fullscreen icon** | Expand to fill the screen |
 | **MC MR M+ M−** | Memory keys, shared with the main keypad |
-| **2nd** | Switches the top two function rows to their inverse/hyperbolic forms |
+| **2nd** | Flips the trigonometric, power/root, inverse and exponential keys to their alternate forms |
+| **ⁿ√** | Inserts `root(`. Long-press to choose an integer index (default 3, range 2–64), which inserts `root(x, n)` with the caret after the first argument |
+| **Ans** | Inserts the last committed result; with an empty expression it inserts `0` |
 | **C**, **⌫** | Clear, backspace |
 | **`%`** | Percent of the left-hand term: `200 + 10%` → `220` |
 | **`±`** | Toggle the sign of the number at the cursor |
 
 ### Keypad
 
+The `fx` layer is a uniform **3 × 6 grid of 18 keys** (the same grid in both layers):
+
 | Row | Keys |
 |---|---|
-| 1 | `sin` `cos` `tan` `π` `e` |
-| 2 | `x²` `xʸ` `ln` `log` `√` |
-| 3 | `x⁻¹` `(` `)` `n!` `mod` |
-| 4 | `2nd` (toggles the two rows above) |
+| 1 | `sin` `cos` `tan` `2nd` `(` `)` |
+| 2 | `π` `e` `x²` `xʸ` `ln` `log` |
+| 3 | `√` `x⁻¹` `ⁿ√` `Ans` `n!` `mod` |
 
-With `2nd` active, rows 1 and 2 become `sin⁻¹ cos⁻¹ tan⁻¹ π e`, `x³ xʸ eˣ 10ˣ ∛`.
+With `2nd` active the labels and insertions change to `sin⁻¹ cos⁻¹ tan⁻¹`, `1st`, `x³`, `eˣ`, `10ˣ` and `∛`; `(` and `)` appear only once. The main digit keypad is a separate 4-column grid and stays anchored at the bottom while the scientific rows slide in above it.
 
 ### Operators
 
@@ -135,22 +135,22 @@ With `2nd` active, rows 1 and 2 become `sin⁻¹ cos⁻¹ tan⁻¹ π e`, `x³ x
 
 They are carried to 36 significant digits.
 
-### Functions you can type (38)
+### Functions you can type (42 canonical names, plus aliases)
 
 Trigonometric: `sin` `cos` `tan` `csc` `sec` `cot` `asin` `acos` `atan` `atan2(y,x)`
 Hyperbolic: `sinh` `cosh` `tanh` `asinh` `acosh` `atanh`
-Logarithms and exponentials: `ln` `log(x)` `log(x, base)` `log2` `exp`
-Roots: `sqrt` `cbrt` `root(x, n)`
+Logarithms and exponentials: `ln` `log(x)` `log(x, base)` `log10` `log2` `exp`
+Powers and roots: `sqr(x)` / `square(x)`, `cube(x)`, `pow(x, y)`, `sqrt` `cbrt` `root(x, n)` / `nroot`
 Rounding and sign: `abs` `sign` `floor` `ceil` `round(x)` `round(x, digits)`
 Integer maths: `fact(n)` `nCr(n,r)` `nPr(n,r)` `gcd(a,b)` `lcm(a,b)`
 Selection: `min(a,b,…)` `max(a,b,…)` (1–8 arguments)
 Geometry and angles: `hypot(x,y)` `deg(x)` `rad(x)`
 
-`2nd` is only a shortcut — `asin(30)` and the `sin⁻¹` key produce exactly the same result.
+`2nd` and the keypad are only shortcuts — `asin(30)` and the `sin⁻¹` key produce exactly the same result, as do `sqr(5)`, `cube(3)`, `cbrt(27)`, `pow(2, 10)` and `root(16, 4)`. The argument order is always **radicand first, integer index second**: `root(16, 4)` = 2 exactly. The same names are understood by the calculus, inequality and equation tools where those engines support them, and by the AI problem solver's tool grammar; a tool that cannot evaluate a name says so instead of guessing.
 
 ### Reference panels
 
-Below the keypad are three collapsible panels: **Functions on the keypad**, **Functions you can type**, and **Operators & syntax**. They are generated from the same catalogue the evaluator uses, so they cannot drift out of date.
+The three older reference panels (**Functions on the keypad**, **Functions you can type**, **Operators & syntax**) are now one explanation card. Its rows are generated from the same `FunctionCatalog` the evaluator uses, so they cannot drift out of date, and only one section is open at a time.
 
 ### Memory
 
@@ -163,7 +163,7 @@ Every tool screen has the same shape:
 - **Top bar** — title, the tool's one-line description, a favourite star, and a **Reset** action that restores that tool's defaults.
 - **Input fields** — clearly labelled, with the unit in the label where relevant.
 - **Results** — a headline value in a card, then additional rows for each distinct quantity, then any working steps.
-- **Formula card** — the formula used, with each symbol explained.
+- **Explanation card** — one accordion card with hairline dividers: the formula used, its symbols, the working, and the caveats. One section is open at a time; Finance no longer shows a separate formula card above it.
 - **Notes** — assumptions, caveats, and the exact definitions of any constants used.
 
 Two interaction patterns:
@@ -179,32 +179,40 @@ Results can be **copied** at full precision or **saved** to history from the res
 
 **Electrical Circuits** (in *Other*) has two halves, and the builder is the one that is new.
 
-**Putting a circuit together.**
+**Putting a circuit together.** The document page shows a fitted, **read-only preview**. Tap **Edit Circuit** to open a full-screen editor overlay:
 
-- **Choose a part** from the *Parts* panel and tap the canvas to put it down, or **drag the part straight out of the panel** onto the canvas. The part opens as soon as it is down, so you can give it its value straight away.
-- **Move a part** by dragging it. **Turn it** with the *Turn* action in its editor, which turns the symbol a quarter at a time.
-- **Wire two terminals together** by tapping one and then the other. A wire follows your finger while you are choosing where it goes, and a dot marks every point where three or more terminals meet.
-- **Pan and zoom** the picture by dragging the empty canvas and by pinching. The picture is cut off at the edge of the canvas, so nothing spills over the rest of the screen.
-- **Undo and redo** with the two arrows above the canvas.
-- **Examples** opens seven ready-made circuits; **Clear** empties the canvas.
+- **Choose a part** from the scrollable shelf and tap the grid to put it down, or drag it into position. Tap a part to edit its value, including its power rating.
+- **Select a part or a wire** to get Delete / Rotate / Info / Edit actions. **Rotate** turns a component **45° clockwise** at a time and keeps attached wires connected. **Info** opens a sheet with the definition, terminals/polarity, editable properties, DC behaviour, formulas and an explicit limitation.
+- **Wire two terminals together** by pressing one and dragging to the other. Wires are routed orthogonally around obstacles; you can also add, move and remove manual waypoints and re-route them. Crossing wires stay unconnected; only a real terminal joins them.
+- **Undo / redo**, **Fit circuit**, the title and the back and **Done** actions live in the editor header. The back button closes the overlay rather than leaving the tool.
+- Besides resistors, sources, switches and ground, the shelf now has a **capacitor, inductor, ammeter, voltmeter and lamp**. In steady DC a capacitor is open, an inductor is a short, an ammeter reports branch current, a voltmeter reports terminal voltage and a lamp dissipates constant resistance; there is no transient or waveform simulation.
+- **Examples** opens ready-made circuits; **Clear** empties the canvas.
 
 **Working it out.** Press **Calculate the circuit**. The app solves the circuit and shows:
 
 - the voltage across, the current through and the power in **every part**;
 - the resistance the source sees and the power it delivers;
-- the working, in the same expandable sections as the rest of the app — the result and what it means, the formula and its symbols, the step-by-step calculation, why the formula applies, and a check.
+- the working, in the same accordion explanation card as the rest of the app — the result and what it means, the formula and its symbols, the step-by-step calculation, why the formula applies, and a check.
 
 If the circuit cannot be worked out, the message says why and names the part at fault: a part that is not joined, a value that is missing, a resistance of zero, a short-circuited source, or no ground.
 
 **Your circuit is kept.** It is still on the canvas when you come back to the tool, and a circuit you calculate is saved in the history — tap that entry and the tool opens with that circuit on the canvas.
 
+**Saved presets.** The folder icon opens a **Presets** sheet. You can save the current circuit under a name (up to **24** presets), rename it with the pen icon, open one — replacing the current circuit after a confirmation — and delete it with the trash icon. Presets survive force-stopping the app; preset operations do not add history entries. A corrupt preset document is quarantined rather than silently overwritten.
+
 The **Calculators** tab beside the builder holds eleven calculations that need no drawing: Ohm's law, resistors in series and in parallel, a series part with a parallel part, the voltage and current dividers, writing a value in another prefix, the resistor colour code, a capacitor, the time constant of an RC or an RL circuit, and an alternating circuit.
 
 ## 7. Settings
 
-Open with the gear icon on the main screen. Settings is a hub of four pages, each with a leading icon: **Appearance**, **Calculation**, **History and data** and **About CalcSuite**.
+Open **Settings** from the dock. It is a hub of **five pages**, each with a leading icon: **Preferences**, **Calculation**, **History and data**, **About CalcSuite** and **Support**.
 
-### Appearance
+### Preferences
+
+This page holds the **Language**, **Font**, **Theme**, **Use system colours** and **Accent colour** rows.
+
+**Language** opens a picker with the flag and native name of each of the seven languages — English, Italian, French, German, Simplified Chinese, Japanese and Russian. Tool names, search, explanations and keypad help change immediately, without a restart.
+
+**Font** opens a searchable list of **63 faces**: four system faces and 59 bundled open-font families. The choice applies at once and is remembered across restarts.
 
 The **Accent colour** row is where the colour of the app comes from. There are seven preset swatches — green, blue, teal, purple, rose, orange and slate — and a **custom colour** button that opens a picker with a colour square, a hue slider, a hexadecimal field and a preview. **Back to the default green** puts the original colour back.
 
@@ -263,21 +271,25 @@ The notes are read from the release itself, so they always say what the release 
 
 **Data sources** notes that currency conversion uses daily reference rates from a public provider, cached on the device, and that reference rates differ from what banks actually charge. The optional AI problem solver sends a picture to the provider you choose, and the GitHub update check contacts the release page. Everything else runs entirely on the device.
 
+### Support
+
+The fifth page carries links to the project's documentation, issue tracker and support channels. It opens the links in the phone's browser and does not ask for any data or permission.
+
 ## 8. History and favourites
 
 **History** records a calculation when you press `=` on a calculator or save a result from a tool. Each entry stores the tool, a summary of the input, the result, and a timestamp. Up to **500** entries are kept; the oldest are dropped.
 
 Tap an entry to reopen its tool.
 
-**Favourites** — star a tool from its top bar and it appears in your favourites on the main screen.
+**Favourites** — star a tool from its top bar and it appears in favourites on the **Tools** page.
 
-**Recently used** — the last eight tools you opened are listed on the main screen.
+**Recently used** — the last eight tools you opened are listed on the **Tools** page.
 
 All three are local. Nothing is uploaded.
 
 ## 9. The AI problem solver
 
-The **brain icon** on the main screen opens a feature that reads a mathematical problem from a picture and works it out.
+The **AI problem solver** card on the **Tools** page opens a feature that reads a mathematical problem from a picture and works it out.
 
 ### What it actually does
 
@@ -291,7 +303,7 @@ The mathematics is done by Calculator Suite, not by the model. If the model pick
 
 ### Setting it up
 
-The feature is off until you turn it on. Open the brain icon, then the **gear icon** beside it.
+The feature is off until you turn it on. Open the AI card, then the **gear icon** in its header.
 
 | Field | What to put |
 |---|---|

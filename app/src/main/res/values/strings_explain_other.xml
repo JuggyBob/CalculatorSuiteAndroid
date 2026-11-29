@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) prose for Other FormulaCard explanations. The unit identity
+    is passed as a positional %1$s argument so it stays unchanged. Variable
+    meanings in this category are already stringResource-backed. Translation
+    agents add the same key under values-<locale>.
+-->
+<resources>
+    <string name="explain_other_mileage_explanation">Fuel economy and fuel consumption are reciprocals of each other; the US and imperial gallon figures differ by about 20%% because the gallons differ (%1$s). The trip cost is the fuel price multiplied by the fuel volume.</string>
+
+    <!-- Engine-generated prose, resolved at the Compose seam with per-item English fallback -->
+    <string name="explain_other_mileage_note_definitions" formatted="false">Exact definitions: 1 mile = 1.609 344 km, 1 US gallon = 3.785 411 784 L, 1 imperial gallon = 4.546 09 L.</string>
+    <string name="explain_other_mileage_note_distinct" formatted="false">Trip distance, fuel economy (L/100 km, mpg), fuel consumption (km/L) and trip cost are distinct quantities and are shown separately.</string>
+    <string name="explain_other_mileage_note_gallons" formatted="false">US and imperial gallons differ by about 20%: check which gallon your pump and vehicle figures use.</string>
+    <string name="explain_other_mileage_note_price_unit">The price is interpreted per %1$s, the unit the fuel was entered in.</string>
+</resources>

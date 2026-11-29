@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fehlermeldungen der Analysis-Engine (deutsche Übersetzung), einschließlich
+    der Engines für Differentialgleichungen und mehrere Variablen.
+    Schlüsselnamen, Platzhalter, Formatzeichen und Formeln entsprechen
+    values/strings_errors_calculus.xml. Schlüsselformat:
+    error_calculus_<tool>_<code>.
+-->
+<resources>
+    <string name="error_calculus_guard_nested_too_deep">Der Ausdruck ist zu tief verschachtelt</string>
+    <string name="error_calculus_parser_expression_too_long">Der Ausdruck ist zu lang</string>
+    <string name="error_calculus_parser_unexpected_text">Unerwarteter Text „%1$s“</string>
+    <string name="error_calculus_parser_enter_expression">Geben Sie einen Ausdruck ein</string>
+    <string name="error_calculus_limit_point_not_number">Der Grenzwertpunkt muss eine Zahl sein</string>
+    <string name="error_calculus_limit_undetermined">Der Grenzwert konnte nicht bestimmt werden (unstetig oder in der Nähe des Punkts undefiniert)</string>
+    <string name="error_calculus_series_last_index_below_first">Der letzte Index darf nicht kleiner sein als der erste Index</string>
+    <string name="error_calculus_series_geometric_last_index_too_large">Der letzte Index ist zu groß für eine geometrische Summe</string>
+    <string name="error_calculus_series_geometric_not_representable">Die geometrische Summe ist nicht darstellbar</string>
+    <string name="error_calculus_taylor_centre_not_number">Das Zentrum muss eine Zahl sein</string>
+    <string name="error_calculus_taylor_order_not_whole">Die Ordnung muss eine ganze Zahl sein</string>
+    <string name="error_calculus_taylor_order_out_of_range">Wählen Sie eine Ordnung zwischen 0 und 12</string>
+    <string name="error_calculus_taylor_not_defined_at">Die Funktion ist bei %1$s = %2$s nicht definiert</string>
+    <string name="error_calculus_taylor_differentiation_failed">Die Funktion kann nicht so oft symbolisch abgeleitet werden</string>
+    <string name="error_calculus_series_lower_limit_not_whole">Die untere Grenze muss eine ganze Zahl sein</string>
+    <string name="error_calculus_series_upper_limit_not_whole">Die obere Grenze muss eine ganze Zahl sein</string>
+    <string name="error_calculus_series_upper_below_lower">Die obere Grenze darf nicht unter der unteren Grenze liegen</string>
+    <string name="error_calculus_summation_range_too_large">Der Bereich ist zu groß (höchstens 100000 Glieder)</string>
+    <string name="error_calculus_summation_limits_too_large">Die Summationsgrenzen sind zu groß</string>
+    <string name="error_calculus_summation_term_undefined">Der Term bei %1$s = %2$s ist undefiniert</string>
+    <string name="error_calculus_summation_term_not_representable">Der Term bei %1$s = %2$s ist nicht darstellbar</string>
+    <string name="error_calculus_summation_sum_not_representable">Die Summe ist nicht darstellbar</string>
+    <string name="error_calculus_product_range_too_large">Der Bereich ist zu groß (höchstens 5000 Faktoren)</string>
+    <string name="error_calculus_product_limits_too_large">Die Produktgrenzen sind zu groß</string>
+    <string name="error_calculus_product_factor_undefined">Der Faktor bei %1$s = %2$s ist undefiniert</string>
+    <string name="error_calculus_product_factor_not_representable">Der Faktor bei %1$s = %2$s ist nicht darstellbar</string>
+    <string name="error_calculus_product_not_representable">Das Produkt ist nicht darstellbar</string>
+    <string name="error_calculus_derivative_needs_argument">%1$s benötigt ein Argument</string>
+    <string name="error_calculus_derivative_no_symbolic">Für %1$s ist keine symbolische Ableitung verfügbar</string>
+    <string name="error_calculus_derivative_not_defined_near">Die Funktion ist in der Nähe von %1$s = %2$s nicht definiert</string>
+    <string name="error_calculus_derivative_numerical_not_representable">Die numerische Ableitung ist nicht darstellbar</string>
+    <string name="error_calculus_integral_lower_not_number">Die untere Grenze muss eine Zahl sein</string>
+    <string name="error_calculus_integral_upper_not_number">Die obere Grenze muss eine Zahl sein</string>
+    <string name="error_calculus_integral_singularity">Der Integrand hat innerhalb des Intervalls eine Singularität oder ist dort nicht definiert</string>
+    <string name="error_calculus_integral_not_representable">Das Integral ist nicht darstellbar</string>
+    <string name="error_calculus_equation_interval_start_not_number">Der Intervallanfang muss eine Zahl sein</string>
+    <string name="error_calculus_equation_interval_end_not_number">Das Intervallende muss eine Zahl sein</string>
+    <string name="error_calculus_equation_interval_not_increasing">Das Intervall muss aufsteigend sein</string>
+    <string name="error_calculus_extrema_scan_failed">Die Ableitung konnte nicht nach stationären Punkten durchsucht werden</string>
+    <string name="error_calculus_ode_initial_x_not_number">Der Anfangswert x muss eine Zahl sein</string>
+    <string name="error_calculus_ode_initial_y_not_number">Der Anfangswert y muss eine Zahl sein</string>
+    <string name="error_calculus_ode_steps_not_whole">Die Anzahl der Schritte muss eine ganze Zahl sein</string>
+    <string name="error_calculus_ode_step_not_number">Die Schrittweite muss eine Zahl sein</string>
+    <string name="error_calculus_ode_steps_out_of_range">Wählen Sie zwischen 1 und 10000 Schritten</string>
+    <string name="error_calculus_ode_step_not_positive">Die Schrittweite muss größer als null sein</string>
+    <string name="error_calculus_ode_rhs_undefined">y\' ist bei x = %1$s, y = %2$s undefiniert</string>
+    <string name="error_calculus_ode_left_region">Die Lösung hat den definierten Bereich verlassen</string>
+    <string name="error_calculus_ode_numerical_not_representable">Die numerische Lösung ist nicht darstellbar</string>
+    <string name="error_calculus_multi_field_component_mismatch">Ein Vektorfeld in %1$s Dimensionen benötigt %2$s Komponenten, aber es wurden %3$s angegeben.</string>
+    <string name="error_calculus_multi_curl_needs_three_dims">Die Rotation ist nur für ein Vektorfeld in drei Dimensionen definiert.</string>
+    <string name="error_calculus_multi_derivative_failed">Eine der Ableitungen konnte nicht gebildet werden.</string>
+    <string name="error_calculus_multi_direction_size">Der Richtungsvektor muss für jede Variable einen Eintrag haben.</string>
+    <string name="error_calculus_multi_direction_zero">Der Richtungsvektor hat keine Richtung, da er der Nullvektor ist.</string>
+    <string name="error_calculus_multi_gradient_eval_failed">Der Gradient konnte an diesem Punkt nicht ausgewertet werden.</string>
+    <string name="error_calculus_multi_critical_needs_two_vars">Die Suche nach kritischen Punkten funktioniert bei einer Funktion mit zwei Variablen.</string>
+    <string name="error_calculus_multi_integral_budget">Das Integral benötigt zu viele Auswertungen; versuchen Sie eine glattere Funktion oder kleinere Grenzen</string>
+    <string name="error_calculus_multi_double_integral_bounds">Ein Doppelintegral benötigt zwei Variablen und zwei Grenzenpaare.</string>
+    <string name="error_calculus_multi_double_integral_region">Das Integral konnte nicht auf dem gesamten Bereich ausgewertet werden; die Funktion ist möglicherweise an einer Stelle innerhalb undefiniert.</string>
+    <string name="error_calculus_multi_triple_integral_bounds">Ein Dreifachintegral benötigt drei Variablen und drei Grenzenpaare.</string>
+    <string name="error_calculus_multi_triple_integral_box">Das Integral konnte nicht auf dem gesamten Quader ausgewertet werden.</string>
+    <string name="error_calculus_multi_line_integral_curve">Ein Kurvenintegral benötigt zwei Variablen und eine durch zwei Funktionen gegebene Kurve.</string>
+    <string name="error_calculus_multi_line_curve_diff_failed">Die Kurve konnte nicht abgeleitet werden.</string>
+    <string name="error_calculus_multi_line_integral_curve_eval">Das Integral konnte nicht entlang der gesamten Kurve ausgewertet werden.</string>
+    <string name="error_calculus_multi_name_variable">Geben Sie mindestens eine Variable an.</string>
+    <string name="error_calculus_multi_give_direction">Geben Sie einen Richtungsvektor an.</string>
+    <string name="error_calculus_multi_give_components">Geben Sie die Komponenten der vektorwertigen Funktion an, eine pro Zeile.</string>
+    <string name="error_calculus_multi_give_field_components">Geben Sie die Komponenten des Vektorfeldes an, eine pro Zeile.</string>
+    <string name="error_calculus_multi_give_region">Geben Sie den zu durchsuchenden Bereich als zwei Grenzenpaare an.</string>
+    <string name="error_calculus_multi_give_two_bounds">Geben Sie zwei Grenzenpaare an.</string>
+    <string name="error_calculus_multi_give_three_bounds">Geben Sie drei Grenzenpaare an.</string>
+    <string name="error_calculus_multi_give_curve">Geben Sie die Kurve als zwei Funktionen des Parameters t an.</string>
+    <string name="error_calculus_ode_enter_equation">Geben Sie eine Differentialgleichung ein.</string>
+    <string name="error_calculus_ode_equation_too_long">Die Gleichung ist zu lang</string>
+    <string name="error_calculus_complex_no_value_at_point">Die Funktion hat an diesem Punkt keinen Wert.</string>
+    <string name="error_calculus_complex_contour_integral_failed">Das Integral konnte nicht entlang der gesamten Kurve ausgewertet werden.</string>
+    <string name="error_calculus_ode_needs_initial_value">Ein Anfangswertproblem benötigt einen Startwert y(x₀) = …</string>
+    <string name="error_calculus_ode_numerical_step_not_positive">Die Schrittweite muss größer als null sein.</string>
+    <string name="error_calculus_ode_interval_not_increasing">Das Ende des Intervalls muss größer als sein Anfang sein.</string>
+    <string name="error_calculus_ode_too_many_steps">Das würden %1$s Schritte erfordern, mehr als das Werkzeug ausführt. Verwenden Sie eine größere Schrittweite oder ein kürzeres Intervall.</string>
+    <!-- Final audit-fix keys (German) -->
+    <string name="error_calculus_pde_initial_unreadable">Die Anfangsbedingung konnte nicht gelesen werden.</string>
+    <string name="error_calculus_pde_numbers_unacceptable_1d">Die Zahlen waren nicht akzeptabel. Prüfen Sie die Länge, die Anzahl der Schritte und die Zeit.</string>
+    <string name="error_calculus_pde_boundary_unreadable">Die Randwerte konnten nicht gelesen werden.</string>
+    <string name="error_calculus_pde_numbers_unacceptable_2d">Die Zahlen waren nicht akzeptabel. Prüfen Sie die Größe des Quadrats und die Anzahl der Gitterpunkte.</string>
+</resources>

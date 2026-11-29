@@ -9,6 +9,8 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
@@ -100,31 +102,33 @@ class ApkInstaller(private val context: Context) {
      * the person is told before the installer opens.
      */
     @SuppressLint("InlinedApi")
-    fun check(file: File): InstallCheck {
+    suspend fun check(file: File): InstallCheck = withContext(Dispatchers.IO) {
         val manager = context.packageManager
         val info = try {
             manager.getPackageArchiveInfo(file.absolutePath, signingFlags())
         } catch (e: Exception) {
             null
-        } ?: return InstallCheck.Unreadable("The downloaded package could not be read.")
+        } ?: return@withContext InstallCheck.Unreadable("The downloaded package could not be read.")
 
         if (info.packageName != context.packageName) {
-            return InstallCheck.WrongPackage(info.packageName)
+            return@withContext InstallCheck.WrongPackage(info.packageName)
         }
         val code = versionCodeOf(info)
         val installed = installed()
         if (code <= installed.versionCode) {
-            return InstallCheck.NotNewer(code)
+            return@withContext InstallCheck.NotNewer(code)
         }
         val downloaded = signaturesOf(info)
         val mine = signaturesOf(installedInfo())
         if (downloaded.isEmpty() || mine.isEmpty()) {
-            return InstallCheck.Unreadable("The signature of the downloaded package could not be read.")
+            return@withContext InstallCheck.Unreadable(
+                "The signature of the downloaded package could not be read.",
+            )
         }
         if (!sameSignature(downloaded, mine)) {
-            return InstallCheck.WrongSignature(downloaded.joinToString(", ") { it.toString() })
+            return@withContext InstallCheck.WrongSignature(downloaded.joinToString(", ") { it.toString() })
         }
-        return InstallCheck.Valid
+        InstallCheck.Valid
     }
 
     private fun installedInfo(): PackageInfo =

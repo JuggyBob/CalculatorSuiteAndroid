@@ -1,6 +1,7 @@
 package com.calcsuite.engine.electrical
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
@@ -109,5 +110,43 @@ class SeriesParallelReducerTest {
         val reduction = reduce(circuit)
         assertTrue("the network is reduced", reduction.reduced)
         assertEquals("the resistances add", 300.0, reduction.equivalent!!, 1e-9)
+    }
+
+    @Test fun aLampIsReducedAsAConstantResistance() {
+        val lamp = CircuitComponent(
+            "LMP1",
+            ComponentKind.LAMP,
+            "LMP1",
+            resistance = BigDecimal("300"),
+        )
+        val circuit = Circuit(
+            components = listOf(source("V1"), resistor("R1", "100"), lamp, ground()),
+            wires = listOf(
+                wire("w1", "V1", 0, "R1", 0),
+                wire("w2", "R1", 1, lamp.id, 0),
+                wire("w3", lamp.id, 1, "V1", 1),
+                wire("w4", "V1", 1, "GND", 0),
+            ),
+        )
+        val reduction = reduce(circuit)
+        assertTrue(reduction.reduced)
+        assertEquals(400.0, reduction.equivalent!!, 1e-9)
+        assertTrue(reduction.steps.single().names.contains("LMP1"))
+    }
+
+    @Test fun nonResistiveComponentsReportUnsupportedForNodalFallback() {
+        for (kind in listOf(
+            ComponentKind.CURRENT_SOURCE,
+            ComponentKind.SWITCH,
+            ComponentKind.CAPACITOR,
+            ComponentKind.INDUCTOR,
+            ComponentKind.AMMETER,
+            ComponentKind.VOLTMETER,
+        )) {
+            val extra = CircuitComponent("X1", kind, "X1")
+            val result = reduce(Circuit(components = listOf(source("V1"), resistor("R1", "100"), extra, ground())))
+            assertFalse("$kind must not use resistive reduction", result.reduced)
+            assertTrue("$kind reports why", !result.unsupportedReason.isNullOrBlank())
+        }
     }
 }

@@ -33,7 +33,8 @@ object AlgebraExplanationsBasic {
     fun percentageExplanation(
         modeName: String?,
         steps: List<String>? = null,
-    ): Explanation = when (modeName ?: "") {
+    ): Explanation {
+        val result = when (modeName ?: "") {
         "PercentOf" -> Explanation(
             definition = "A percentage is a fraction with a denominator of 100. " +
                 "Taking p% of a value means splitting the value into 100 equal " +
@@ -308,6 +309,8 @@ object AlgebraExplanationsBasic {
                 " An unrecognised mode is shown with this general formula " +
                 "rather than a mode-specific one.",
         )
+        }
+        return result.copy(l10n = AlgebraExplanationL10n.percentage(modeName))
     }
 
     // ----------------------------------------------------------------- average
@@ -316,7 +319,8 @@ object AlgebraExplanationsBasic {
     fun averageExplanation(
         modeName: String?,
         steps: List<String>? = null,
-    ): Explanation = when (modeName ?: "") {
+    ): Explanation {
+        val result = when (modeName ?: "") {
         "Mean" -> Explanation(
             definition = "The arithmetic mean is the total of a data set " +
                 "shared equally between its values.",
@@ -488,6 +492,8 @@ object AlgebraExplanationsBasic {
                 " An unrecognised mode is shown with the arithmetic mean " +
                 "formula rather than a mode-specific one.",
         )
+        }
+        return result.copy(l10n = AlgebraExplanationL10n.average(modeName))
     }
 
     // --------------------------------------------------------------- proportion
@@ -500,7 +506,7 @@ object AlgebraExplanationsBasic {
         unknown: ProportionSlot? = null,
     ): Explanation {
         val target = unknown?.label?.let { " Solving for $it." } ?: ""
-        return when (mode ?: ProportionMode.Direct) {
+        val result = when (mode ?: ProportionMode.Direct) {
             ProportionMode.Direct -> Explanation(
                 definition = "A direct proportion states that two ratios are " +
                     "equal, a/b = c/d. Three of the four values fix the fourth." +
@@ -566,6 +572,13 @@ object AlgebraExplanationsBasic {
                     "relations other than a constant product are not handled.",
             )
         }
+        return result.copy(
+            l10n = AlgebraExplanationL10n.proportion(
+                mode = (mode ?: ProportionMode.Direct).name,
+                unknownLabel = unknown?.label,
+                verification = verification,
+            ),
+        )
     }
 
     // --------------------------------------------------------------------- ratio
@@ -575,7 +588,8 @@ object AlgebraExplanationsBasic {
         modeName: String?,
         steps: List<String>? = null,
         verification: String? = null,
-    ): Explanation = when (modeName ?: "") {
+    ): Explanation {
+        val result = when (modeName ?: "") {
         "Simplify" -> Explanation(
             definition = "Simplifying a ratio divides every term by their " +
                 "greatest common divisor, leaving the smallest whole numbers " +
@@ -797,6 +811,10 @@ object AlgebraExplanationsBasic {
             limitations = ratioScope +
                 " An unrecognised mode is shown with the simplification " +
                 "formula rather than a mode-specific one.",
+        )
+        }
+        return result.copy(
+            l10n = AlgebraExplanationL10n.ratio(modeName, verification?.isNotBlank() == true),
         )
     }
 }

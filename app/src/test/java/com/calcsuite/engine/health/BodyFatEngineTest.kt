@@ -141,12 +141,37 @@ class BodyFatEngineTest {
     fun extremeLowEstimateIsClampedWithNote() {
         val result = value(
             BodyFatEngine.estimate(
-                BodyFatInput(FormulaVariant.MALE, BigDecimal("250"), BigDecimal("100"), BigDecimal("101")),
+                BodyFatInput(FormulaVariant.MALE, BigDecimal("180"), BigDecimal("38"), BigDecimal("70")),
             ),
         )
         assertTrue(result.clamped)
         assertEquals(0, result.percent.compareTo(BigDecimal("3.0")))
         assertTrue(result.notes.any { it.contains("unreliable") })
+    }
+
+    @Test
+    fun estimateAboveOneHundredPercentIsRejectedBeforeMassDecomposition() {
+        val result = BodyFatEngine.estimate(
+            BodyFatInput(
+                FormulaVariant.MALE,
+                BigDecimal("50"),
+                BigDecimal("1"),
+                BigDecimal("200"),
+                bodyMassKg = BigDecimal("80"),
+            ),
+        )
+        assertTrue("Expected failure, was $result", result is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (result as CalcResult.Err).error.kind)
+        assertEquals("Measurements are outside the supported range", result.error.message)
+    }
+
+    @Test
+    fun negativeRegressionEstimateIsRejectedInsteadOfClamped() {
+        val result = BodyFatEngine.estimate(
+            BodyFatInput(FormulaVariant.MALE, BigDecimal("250"), BigDecimal("100"), BigDecimal("101")),
+        )
+        assertTrue("Expected failure, was $result", result is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (result as CalcResult.Err).error.kind)
     }
 
     @Test

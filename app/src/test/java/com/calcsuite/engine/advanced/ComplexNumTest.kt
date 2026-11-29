@@ -34,6 +34,28 @@ class ComplexNumTest {
         assertEquals(-0.4, quotient.im, 1e-12)
     }
 
+    @Test fun divisionHandlesHugeAndTinyFiniteOperands() {
+        val huge = ComplexNum(1e200, 0.0)
+        val quotient = huge / huge
+        assertEquals(1.0, quotient.re, 1e-12)
+        assertEquals(0.0, quotient.im, 1e-12)
+        val tinyDivisor = ComplexNum(1e-200, 0.0)
+        val largeQuotient = ComplexNum(1.0, 0.0) / tinyDivisor
+        assertEquals(1e200, largeQuotient.re, 1e188)
+        assertTrue(largeQuotient.isFinite)
+    }
+
+    @Test fun theSquareRootDoesNotOverflowForHugeParts() {
+        val root = ComplexNum(1e308, 1e308).sqrt()
+        val expectedReal = Math.sqrt(kotlin.math.hypot(1e308, 1e308) / 2.0 + 1e308 / 2.0)
+        val expectedImaginary = 1e308 / (2.0 * expectedReal)
+        assertTrue(root.isFinite)
+        assertEquals(expectedReal, root.re, expectedReal * 1e-14)
+        assertEquals(expectedImaginary, root.im, expectedImaginary * 1e-14)
+        val largest = ComplexNum(Double.MAX_VALUE, Double.MAX_VALUE).sqrt()
+        assertTrue("scaling must handle a modulus larger than Double.MAX_VALUE", largest.isFinite)
+    }
+
     @Test fun theModulusAndTheArgumentAreRight() {
         val z = ComplexNum(3.0, 4.0)
         assertEquals(5.0, z.modulus, 1e-12)

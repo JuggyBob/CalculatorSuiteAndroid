@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Prose française (fr-FR) pour les cartes d\'explication des mathématiques avancées,
+    associée aux noms stables utilisés par AdvancedExplanationL10n. Les notations de formules,
+    les symboles, les noms de variables et les valeurs numériques ne sont jamais traduits.
+    Les valeurs dynamiques arrivent sous forme d\'arguments positionnels explicites
+    (%1$s, %2$d, ...) afin de pouvoir être réordonnés.
+-->
+<resources>
+    <!-- Analyse fonctionnelle : normes et produits scalaires -->
+    <string name="explain_advanced_functional_norms_definition">Un produit scalaire est une façon de multiplier deux vecteurs qui renseigne aussi sur leur angle. La norme en découle, et la distance entre deux points découle de la norme.</string>
+    <string name="explain_advanced_functional_norms_condition_0">Les vecteurs doivent avoir le même nombre de composantes.</string>
+    <string name="explain_advanced_functional_norms_condition_1">L\'angle n\'est défini que si aucun des deux vecteurs n\'est le vecteur nul.</string>
+    <string name="explain_advanced_functional_norms_method">Le produit scalaire est la somme des produits des composantes, et tout le reste en découle.</string>
+    <string name="explain_advanced_functional_norms_step_vectors">u = (%1$s) et v = (%2$s).</string>
+    <string name="explain_advanced_functional_norms_step_inner">Leur produit scalaire vaut %1$s.</string>
+    <string name="explain_advanced_functional_norms_step_norms">Leurs normes valent %1$s et %2$s.</string>
+    <string name="explain_advanced_functional_norms_interpretation">Un produit scalaire nul signifie que les deux vecteurs sont perpendiculaires : c\'est cette propriété qui rend une base orthonormée si utile.</string>
+    <string name="explain_advanced_functional_norms_limitations">Il s\'agit ici du produit scalaire réel sur un espace de dimension finie. Sur un espace de fonctions, le produit scalaire est une intégrale plutôt qu\'une somme, ce qui est expliqué plus loin.</string>
+
+    <!-- Analyse fonctionnelle : projection et moindres carrés -->
+    <string name="explain_advanced_functional_projection_definition">La projection orthogonale d\'un vecteur sur un sous-espace est le point de ce sous-espace le plus proche. Le point le plus proche est celui dont la différence avec le vecteur est perpendiculaire au sous-espace.</string>
+    <string name="explain_advanced_functional_projection_condition_0">La base doit engendrer le sous-espace, et Gram–Schmidt la transforme en une base orthonormée.</string>
+    <string name="explain_advanced_functional_projection_method">Gram–Schmidt orthonormalise la base, puis la projection est la somme des composantes de u le long de chaque vecteur orthonormé.</string>
+    <string name="explain_advanced_functional_projection_step_orthonormal">La base a été orthonormalisée par Gram–Schmidt.</string>
+    <string name="explain_advanced_functional_projection_step_projection">La projection est (%1$s).</string>
+    <string name="explain_advanced_functional_projection_step_residual">Le résidu est (%1$s), qui est perpendiculaire au sous-espace.</string>
+    <string name="explain_advanced_functional_projection_interpretation">La projection est la partie de u qui se trouve dans le sous-espace, et le résidu la partie qui n\'y est pas. La même idée donne l\'ajustement d\'une droite aux moindres carrés pour des points donnés.</string>
+    <string name="explain_advanced_functional_projection_verification">Le résidu a été vérifié perpendiculaire à la base, ce qui est la propriété qui fait de la projection le point le plus proche.</string>
+    <string name="explain_advanced_functional_projection_limitations">Tout ici est de dimension finie. Les mêmes idées valent en dimension infinie, mais une projection sur un sous-espace de dimension infinie exige que celui-ci soit fermé, ce que cet outil ne peut pas vérifier.</string>
+
+    <!-- Analyse fonctionnelle : opérateurs et valeurs propres -->
+    <string name="explain_advanced_functional_operator_definition">Un vecteur propre est une direction qu\'un opérateur ne détourne pas : il ne fait que la dilater. Le facteur est la valeur propre.</string>
+    <string name="explain_advanced_functional_operator_condition_0">La matrice doit être carrée pour avoir des valeurs propres.</string>
+    <string name="explain_advanced_functional_operator_condition_1">Une matrice symétrique a des valeurs propres réelles et un jeu orthonormal de vecteurs propres : c\'est le cas que l\'outil calcule avec la plus grande exactitude.</string>
+    <string name="explain_advanced_functional_operator_method">Une matrice symétrique est traitée par la méthode de rotation de Jacobi, qui est à la fois stable et précise. Pour toute autre matrice, le polynôme caractéristique est formé et ses racines sont cherchées.</string>
+    <string name="explain_advanced_functional_operator_step_characteristic">Le polynôme caractéristique a été formé et ses racines cherchées.</string>
+    <string name="explain_advanced_functional_operator_step_eigenvalues">Les valeurs propres sont %1$s.</string>
+    <string name="explain_advanced_functional_operator_interpretation">Les vecteurs propres donnent les directions dans lesquelles l\'opérateur n\'effectue aucune rotation, et les valeurs propres indiquent de combien il les étire chacune.</string>
+    <string name="explain_advanced_functional_operator_limitations">Pour une matrice non symétrique, les valeurs propres sont trouvées numériquement et peuvent être complexes. Les vecteurs propres sont le noyau de A − λI, calculé numériquement : ils ne sont donc qu\'aussi bons que la racine trouvée.</string>
+
+    <!-- Analyse fonctionnelle : notions de dimension infinie -->
+    <string name="explain_advanced_functional_concepts_definition">Un espace de Banach est un espace normé complet : toute suite de Cauchy de ses points converge vers un point de l\'espace. Un espace de Hilbert est un espace de Banach dont la norme provient d\'un produit scalaire : il possède donc une notion d\'angle autant que de taille.</string>
+    <string name="explain_advanced_functional_concepts_condition_0">La complétude est une propriété de tout l\'espace, et non d\'un seul élément ; elle ne peut pas être vérifiée par un calcul fini.</string>
+    <string name="explain_advanced_functional_concepts_method">Les concepts sont énoncés plutôt que calculés. Les exemples finis ci-dessus sont les mêmes idées dans un cadre où l\'arithmétique est exacte.</string>
+    <string name="explain_advanced_functional_concepts_step_finite">L\'exemple de dimension finie calcule ⟨u, v⟩ comme une somme.</string>
+    <string name="explain_advanced_functional_concepts_step_function_space">La version sur un espace de fonctions le calcule comme une intégrale, ce qui exige que les fonctions soient de carré intégrable.</string>
+    <string name="explain_advanced_functional_concepts_interpretation">La série de Fourier est exactement cela : les fonctions trigonométriques forment un système orthonormé dans L², et les coefficients sont les produits scalaires de la fonction avec chacune d\'elles.</string>
+    <string name="explain_advanced_functional_concepts_limitations">Rien ici ne calcule dans un espace de dimension infinie. Une matrice finie est un modèle d\'opérateur, et non un opérateur sur un espace de fonctions ; un théorème sur l\'un ne s\'applique pas à l\'autre sans travail.</string>
+
+    <!-- Analyse fonctionnelle : corps de la FormulaCard -->
+    <string name="explain_advanced_functional_formula_body">L\'analyse fonctionnelle étudie les espaces de fonctions en leur donnant une géométrie : une norme mesure la taille et un produit scalaire mesure l\'angle. L\'outil effectue les calculs pour des exemples finis, où les réponses sont exactes.</string>
+
+    <!-- Théorie de la mesure : ensembles et mesures -->
+    <string name="explain_advanced_measure_sets_definition">Une mesure associe à un ensemble un nombre qui indique sa taille. Ici la mesure est la longueur : un ensemble de mesure 3 a une longueur de trois unités.</string>
+    <string name="explain_advanced_measure_sets_condition_0">La mesure implémentée ici est la longueur d\'une réunion finie d\'intervalles. Ce n\'est pas une mesure générale sur tous les ensembles possibles.</string>
+    <string name="explain_advanced_measure_sets_condition_1">Un intervalle non borné a une mesure infinie.</string>
+    <string name="explain_advanced_measure_sets_method">Les ensembles sont stockés sous forme d\'intervalles disjoints et triés, et la mesure est la somme de leurs longueurs.</string>
+    <string name="explain_advanced_measure_sets_step_first">Le premier ensemble est %1$s, de mesure %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_second">Le deuxième ensemble est %1$s, de mesure %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_overlap">Ils se recouvrent sur un ensemble de mesure %1$s.</string>
+    <string name="explain_advanced_measure_sets_step_union">La réunion a donc pour mesure %1$s.</string>
+    <string name="explain_advanced_measure_sets_interpretation">La réunion est plus petite que la somme des deux mesures exactement de la mesure du recouvrement. C\'est la correction apportée par la formule d\'inclusion–exclusion.</string>
+    <string name="explain_advanced_measure_sets_verification">La mesure de la réunion a été calculée à partir des intervalles fusionnés et concorde avec la somme des mesures moins le recouvrement.</string>
+    <string name="explain_advanced_measure_sets_limitations">Seules les réunions finies d\'intervalles sont traitées. La mesure d\'un ensemble qui n\'est pas constitué d\'intervalles n\'est pas calculée ici, et l\'outil le signale plutôt que de deviner.</string>
+
+    <!-- Théorie de la mesure : additivité dénombrable -->
+    <string name="explain_advanced_measure_additivity_definition">Une mesure est dénombrablement additive lorsque la mesure d\'une réunion d\'ensembles disjoints est la somme de leurs mesures — et cette somme peut être infinie.</string>
+    <string name="explain_advanced_measure_additivity_condition_0">Les ensembles doivent être disjoints, sinon les recouvrements sont comptés deux fois.</string>
+    <string name="explain_advanced_measure_additivity_condition_1">La série doit converger pour que la somme soit un nombre.</string>
+    <string name="explain_advanced_measure_additivity_method">Les intervalles de longueurs ½, ¼, ⅛, … sont placés côte à côte dans [0, 1], et le total de leurs longueurs est comparé à la somme de la série.</string>
+    <string name="explain_advanced_measure_additivity_step_partial_sums">Les sommes partielles de la série sont %1$s …</string>
+    <string name="explain_advanced_measure_additivity_step_limit">Elles tendent vers %1$s.</string>
+    <string name="explain_advanced_measure_additivity_step_intervals">Les douze intervalles placés côte à côte ont une longueur totale de %1$s.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">Les intervalles ne se recouvrent pas : leurs mesures s\'additionnent donc, et le total est la limite des sommes partielles. C\'est l\'additivité dénombrable à l\'œuvre.</string>
+    <string name="explain_advanced_measure_additivity_verification">La longueur totale des intervalles et la limite des sommes partielles concordent aux chiffres affichés.</string>
+    <string name="explain_advanced_measure_additivity_limitations">Il s\'agit d\'un exemple particulier. L\'énoncé général exigerait une mesure définie sur une classe entière d\'ensembles, ce qui n\'est pas construit ici.</string>
+
+    <!-- Théorie de la mesure : sommes inférieure et supérieure -->
+    <string name="explain_advanced_measure_integrals_definition">L\'intégrale de Riemann est la limite des sommes de la fonction sur une partition. Les sommes inférieure et supérieure en sont les deux extrêmes, et l\'intégrale existe exactement lorsqu\'elles se rejoignent.</string>
+    <string name="explain_advanced_measure_integrals_condition_0">La fonction doit être bornée sur l\'intervalle.</string>
+    <string name="explain_advanced_measure_integrals_condition_1">Les sommes inférieure et supérieure doivent tendre vers le même nombre lorsque la partition est raffinée.</string>
+    <string name="explain_advanced_measure_integrals_method">Chaque sous-intervalle est échantillonné, et son minimum et son maximum servent à former les sommes inférieure et supérieure.</string>
+    <string name="explain_advanced_measure_integrals_step_sums">Avec %1$d sous-intervalles, la somme inférieure vaut %2$s et la somme supérieure vaut %3$s.</string>
+    <string name="explain_advanced_measure_integrals_step_gap">L\'écart vaut %1$s.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">La fonction règle est l\'exemple classique d\'une fonction dont les sommes inférieure et supérieure coïncident alors qu\'elle est discontinue en tout point rationnel. L\'intégrale vaut 0.</string>
+    <string name="explain_advanced_measure_integrals_verification">Les deux sommes ont été calculées indépendamment et leur écart est affiché.</string>
+    <string name="explain_advanced_measure_integrals_limitations">Les sommes sont calculées avec un nombre fini d\'échantillons : le test est donc numérique. Une fonction dont les sommes inférieure et supérieure ne se rejoignent jamais — l\'indicateur des rationnels, par exemple — n\'a pas d\'intégrale de Riemann, et l\'outil affiche l\'écart plutôt qu\'une intégrale.</string>
+
+    <!-- Théorie de la mesure : ensembles négligeables -->
+    <string name="explain_advanced_measure_null_sets_definition">Deux fonctions sont égales presque partout lorsqu\'elles ne diffèrent que sur un ensemble de mesure nulle. Un tel ensemble est un ensemble négligeable.</string>
+    <string name="explain_advanced_measure_null_sets_condition_0">L\'ensemble où elles diffèrent doit être de mesure nulle.</string>
+    <string name="explain_advanced_measure_null_sets_condition_1">Un ensemble dénombrable est toujours de mesure nulle.</string>
+    <string name="explain_advanced_measure_null_sets_method">La fonction qui présente des pics en quelques points est intégrée par sommes de Riemann, et le résultat est comparé à l\'intégrale de la fonction nulle.</string>
+    <string name="explain_advanced_measure_null_sets_step_spikes">La fonction vaut 1 en %1$d point(s) et 0 ailleurs.</string>
+    <string name="explain_advanced_measure_null_sets_step_upper">Sa somme supérieure vaut %1$s.</string>
+    <string name="explain_advanced_measure_null_sets_step_zero">L\'intégrale de la fonction nulle est 0 : les deux sont donc égales presque partout.</string>
+    <string name="explain_advanced_measure_null_sets_interpretation">Un nombre fini de points ne peut pas modifier une intégrale : les pics ne changent donc rien à la valeur. C\'est cela, l\'égalité presque partout.</string>
+    <string name="explain_advanced_measure_null_sets_verification">La somme supérieure est la mesure de l\'ensemble où la fonction vaut 1, laquelle est nulle puisque cet ensemble est fini.</string>
+    <string name="explain_advanced_measure_null_sets_limitations">L\'exemple porte sur un ensemble fini de points. Un ensemble dénombrable mais infini est également de mesure nulle, et le même raisonnement s\'applique, mais l\'outil ne calcule pas avec un tel ensemble ici.</string>
+
+    <!-- Théorie de la mesure : corps de la FormulaCard -->
+    <string name="explain_advanced_measure_formula_body">Une mesure indique combien il y a d\'un ensemble. La mesure utilisée ici est la longueur, qui est exacte pour une réunion finie d\'intervalles. L\'additivité dénombrable et les deux intégrales sont explorées à l\'aide d\'exemples détaillés.</string>
+
+    <!-- Topologie : ouverts sur les réels -->
+    <string name="explain_advanced_topology_open_sets_definition">Une topologie sur un ensemble est une famille d\'ouverts qui contient l\'ensemble vide et l\'ensemble entier, et qui est fermée sous les réunions et les intersections finies. Sur la droite réelle munie de la topologie usuelle, un ouvert est un ensemble qui contient un petit intervalle autour de chacun de ses points.</string>
+    <string name="explain_advanced_topology_open_sets_condition_0">Toutes les propriétés ici sont relatives à la topologie de l\'espace. Sur un autre espace, le même ensemble peut avoir d\'autres propriétés.</string>
+    <string name="explain_advanced_topology_open_sets_condition_1">Un ensemble de ℝ est compact exactement lorsqu\'il est fermé et borné, d\'après le théorème de Heine–Borel.</string>
+    <string name="explain_advanced_topology_open_sets_method">L\'ensemble est stocké comme une réunion d\'intervalles, et l\'intérieur, l\'adhérence et la frontière se lisent aux extrémités de ces intervalles.</string>
+    <string name="explain_advanced_topology_open_sets_step_set">L\'ensemble est %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_interior">Son intérieur est %1$s et son adhérence est %2$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_boundary">Sa frontière est donc %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_interpretation">L\'intérieur est la partie solidement à l\'intérieur, l\'adhérence est la partie vers laquelle l\'ensemble se rassemble, et la frontière est là où les deux se rencontrent.</string>
+    <string name="explain_advanced_topology_open_sets_verification">La frontière a été calculée comme l\'adhérence moins l\'intérieur, puis tracée sur la droite pour vérification.</string>
+    <string name="explain_advanced_topology_open_sets_limitations">Seuls les ensembles qui sont des réunions d\'intervalles sont traités. Un ensemble comme les rationnels a un intérieur et une adhérence très différents, et l\'outil ne les aborde pas.</string>
+
+    <!-- Topologie : espaces finis -->
+    <string name="explain_advanced_topology_finite_definition">Un espace topologique fini se décrit en donnant, pour chaque point, le plus petit ouvert qui le contient. Tout ouvert est une réunion de ces ensembles-là.</string>
+    <string name="explain_advanced_topology_finite_condition_0">Les voisinages doivent être cohérents : si un point appartient au voisinage d\'un autre, le voisinage du premier est contenu dans celui du second.</string>
+    <string name="explain_advanced_topology_finite_method">Toutes les réunions des plus petits voisinages sont formées, puis les doublons sont supprimés. Cette famille est la topologie.</string>
+    <string name="explain_advanced_topology_finite_step_points">L\'espace compte %1$d points.</string>
+    <string name="explain_advanced_topology_finite_step_open_sets">Il y a %1$d ouverts, et ils sont listés ci-dessus.</string>
+    <string name="explain_advanced_topology_finite_interpretation">Un espace est connexe lorsqu\'il ne peut pas être séparé en deux parties ouvertes non vides. Un espace fini réduit à un seul point est toujours connexe.</string>
+    <string name="explain_advanced_topology_finite_verification">Les ouverts ont été formés par réunion, et la liste a été vérifiée comme contenant l\'ensemble vide et l\'espace entier.</string>
+    <string name="explain_advanced_topology_finite_limitations">Il s\'agit d\'une topologie finie authentique, mais les exemples sont petits. Rien ici ne concerne un espace infini.</string>
+
+    <!-- Topologie : régions dans le plan -->
+    <string name="explain_advanced_topology_plane_definition">Dans le plan muni de la topologie usuelle, un ouvert contient un petit disque autour de chacun de ses points. Un fermé contient tous ses points limites.</string>
+    <string name="explain_advanced_topology_plane_condition_0">Les propriétés sont relatives à la topologie usuelle sur le plan.</string>
+    <string name="explain_advanced_topology_plane_method">La région est stockée par son centre, son rayon et sa forme, et les propriétés découlent de cette description.</string>
+    <string name="explain_advanced_topology_plane_step_region">La région est %1$s.</string>
+    <string name="explain_advanced_topology_plane_step_area">Son aire est %1$s.</string>
+    <string name="explain_advanced_topology_plane_interpretation">Le plan entier est à la fois ouvert et fermé ; un disque est ouvert mais non fermé, car son bord est un point limite de celui-ci.</string>
+    <string name="explain_advanced_topology_plane_verification">La frontière est tracée autour de la région : c\'est la partie de l\'adhérence qui n\'est pas dans l\'intérieur.</string>
+    <string name="explain_advanced_topology_plane_limitations">Seuls un disque, un carré, un demi-plan et le plan entier sont traités. Une région arbitraire exigerait sa propre description.</string>
+
+    <!-- Topologie : homéomorphismes -->
+    <string name="explain_advanced_topology_shapes_definition">Un homéomorphisme est une application continue dont l\'inverse est continu. Deux espaces sont homéomorphes lorsqu\'une telle application les relie : ce sont alors le même espace à déformation près.</string>
+    <string name="explain_advanced_topology_shapes_condition_0">Un homéomorphisme préserve les propriétés topologiques : connexité, compacité, nombre de trous.</string>
+    <string name="explain_advanced_topology_shapes_condition_1">Il ne préserve pas les propriétés métriques : distances et angles.</string>
+    <string name="explain_advanced_topology_shapes_method">Les exemples sont donnés avec leurs applications et leurs inverses, et la propriété qu\'elles préservent est nommée.</string>
+    <string name="explain_advanced_topology_shapes_step_line_interval">La droite réelle et l\'intervalle ouvert sont reliés par une application qui peut être annulée de façon continue.</string>
+    <string name="explain_advanced_topology_shapes_step_square_disc">Un carré et un disque sont reliés en étirant le carré.</string>
+    <string name="explain_advanced_topology_shapes_interpretation">Un cercle et un carré ne se ressemblent pas, mais on peut déformer l\'un en l\'autre sans le déchirer : ce sont donc le même espace du point de vue de la topologie.</string>
+    <string name="explain_advanced_topology_shapes_limitations">Les applications sont données, et non cherchées. Déterminer si deux espaces arbitraires sont homéomorphes est une question profonde que cet outil n\'aborde pas.</string>
+
+    <!-- Topologie : corps de la FormulaCard -->
+    <string name="explain_advanced_topology_formula_body">La topologie porte sur les ensembles ouverts et sur ce que cela dit de la forme d\'un espace. L\'outil calcule les propriétés des exemples et montre les ensembles sur la droite ou dans le plan.</string>
+    <!-- Le libellé de la condition et les significations des variables.
+         La notation ensembliste est un argument : seuls les mots sont traduits. -->
+    <string name="explain_advanced_topology_formula_open_condition">A est ouvert lorsque tout point de %1$s possède un voisinage contenu dans %1$s</string>
+    <string name="explain_advanced_topology_formula_var_interior">l\'intérieur : les points qui admettent un voisinage entièrement contenu dans %1$s</string>
+    <string name="explain_advanced_topology_formula_var_closure">l\'adhérence : %1$s avec ses points limites</string>
+    <string name="explain_advanced_topology_formula_var_boundary">la frontière : l\'adhérence moins l\'intérieur</string>
+
+    <!-- Device-scoped A/C : exemples d\'homéomorphisme et significations des variables des FormulaCard -->
+    <string name="explain_advanced_topology_example_0_name">La droite réelle et l\'intervalle ouvert</string>
+    <string name="explain_advanced_topology_example_1_name">La droite réelle et l\'intervalle ouvert, par une autre formule</string>
+    <string name="explain_advanced_topology_example_0_note">Les deux espaces paraissent différents, mais l\'application est continue avec un inverse continu : ce sont donc le même espace à déformation près.</string>
+    <string name="explain_advanced_topology_example_1_note">Il existe de nombreuses applications de ce type. Ce qui compte, c\'est qu\'elles puissent être annulées de façon continue, et non l\'apparence de la formule.</string>
+    <string name="explain_advanced_topology_example_2_name">Un cercle et un carré</string>
+    <string name="explain_advanced_topology_example_2_from">le cercle unité</string>
+    <string name="explain_advanced_topology_example_2_to">le carré [−1, 1]²</string>
+    <string name="explain_advanced_topology_example_2_note">Un carré et un disque sont le même espace à déformation près : vous pouvez étirer l\'un dans l\'autre et revenir en arrière.</string>
+    <string name="explain_advanced_measure_var_m">la mesure, la longueur d\'un ensemble</string>
+    <string name="explain_advanced_measure_var_e">une suite d\'ensembles dont les mesures s\'additionnent</string>
+    <string name="explain_advanced_measure_var_ul">les sommes supérieure et inférieure de Riemann d\'une fonction</string>
+    <string name="explain_advanced_functional_var_inner">le produit scalaire, qui mesure l\'angle entre deux vecteurs</string>
+    <string name="explain_advanced_functional_var_norm">la norme, la longueur d\'un vecteur</string>
+    <string name="explain_advanced_functional_var_op">un opérateur, une matrice agissant sur un vecteur</string>
+    <!-- Audit fix : lignes de formule et libellés de régions du plan -->
+    <string name="explain_advanced_functional_projection_formula">proj = Σ ⟨u, eᵢ⟩·eᵢ,  où les eᵢ sont orthonormés</string>
+    <string name="explain_advanced_functional_operator_formula">Av = λv   avec   v ≠ 0</string>
+    <string name="explain_advanced_functional_concepts_formula">‖f‖² = ∫ |f|²   et   ⟨f, g⟩ = ∫ f·ḡ</string>
+    <string name="explain_advanced_measure_additivity_formula">m(⋃ₙ₌₁^∞ Eₙ) = Σₙ₌₁^∞ m(Eₙ),  quand les Eₙ sont disjoints</string>
+    <string name="explain_advanced_measure_integrals_formula">L(P) ≤ ∫ f ≤ U(P)   pour toute partition P</string>
+    <string name="explain_advanced_measure_null_sets_formula">f = g  presque partout   quand   m({x : f(x) ≠ g(x)}) = 0</string>
+    <string name="explain_advanced_topology_finite_formula">Un ensemble est ouvert  ⇔  c\'est une réunion des plus petits voisinages</string>
+    <string name="explain_advanced_topology_plane_formula">U est ouvert  ⇔  tout point de U possède un disque dans U</string>
+    <string name="explain_advanced_topology_shapes_formula">f est un homéomorphisme  ⇔  f et f⁻¹ sont tous deux continus</string>
+    <string name="explain_advanced_topology_shape_rectangle">Rectangle</string>
+    <string name="explain_advanced_topology_shape_disc">Disque</string>
+    <string name="explain_advanced_topology_shape_half_plane">Demi-plan</string>
+    <string name="explain_advanced_topology_shape_whole_plane">Le plan entier</string>
+    <string name="explain_advanced_topology_region_square">le carré [%1$s, %2$s] × [%3$s, %4$s]</string>
+    <string name="explain_advanced_topology_region_disc">le disque de rayon %1$s centré en (%2$s, %3$s)</string>
+    <string name="explain_advanced_topology_region_half_plane">le demi-plan %1$s</string>
+    <string name="explain_advanced_topology_region_whole_plane">le plan entier</string>
+</resources>

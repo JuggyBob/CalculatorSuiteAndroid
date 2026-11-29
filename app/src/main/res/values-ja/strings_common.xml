@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    共通 Compose コンポーネントの日本語テキスト。数式、単位記号、
+    アニメーションラベル、テストタグは含みません。キーは英語版と同一です。
+-->
+<resources>
+    <!-- ToolScaffold / PageTopBar / ExpandablePanel -->
+    <string name="common_back_cd">戻る</string>
+    <string name="common_favourite_add_cd">お気に入りに追加</string>
+    <string name="common_favourite_remove_cd">お気に入りから削除</string>
+    <string name="common_collapse_cd">折りたたむ</string>
+    <string name="common_expand_cd">展開</string>
+
+    <!-- 入力：選択シートと検索 -->
+    <string name="common_search">検索</string>
+    <string name="common_select">選択</string>
+    <string name="common_selected_cd">選択済み</string>
+    <string name="common_close">閉じる</string>
+    <string name="common_invalid_number">有効な数値を入力してください</string>
+    <string name="common_number_out_of_range">数値がサポートされている範囲外です</string>
+    <string name="common_storage_error">設定を保存または読み込めませんでした。空き容量を確認してください。既定値が使用されている可能性があります。</string>
+    <string name="common_history_corrupt">保存済みの履歴を読み込めませんでした。置き換える前に読み取り可能なコピーをバックアップとして保存しました。新しい計算で履歴が作り直されます。</string>
+
+    <!-- 結果：クリップボード、コピー操作、手順のオーバーフロー -->
+    <string name="common_clipboard_label">結果</string>
+    <string name="common_copied">コピーしました</string>
+    <string name="common_copy_result_cd">結果をコピー</string>
+    <string name="common_copy_labelled">%1$s をコピー</string>
+    <string name="common_save_to_history_cd">履歴に保存</string>
+    <plurals name="common_more_count">
+        <item quantity="other">…（あと %1$d 件）</item>
+    </plurals>
+
+    <!-- 解説のセクション見出し -->
+    <string name="explain_definition_title">定義</string>
+    <string name="explain_formula_title">数式</string>
+    <string name="explain_conditions_title">条件</string>
+    <string name="explain_method_title">方法</string>
+    <string name="explain_steps_title">手順</string>
+    <string name="explain_step_by_step_work_title">段階的な計算</string>
+    <string name="explain_working_title">計算過程</string>
+    <string name="explain_interpretation_title">解釈</string>
+    <string name="explain_verification_title">検証</string>
+    <string name="explain_limitations_title">制限事項</string>
+    <string name="explain_result_and_meaning_title">結果と意味</string>
+    <string name="explain_formula_and_variables_title">数式と変数</string>
+    <string name="explain_where_title">変数の意味</string>
+    <string name="explain_step_by_step_calculation_title">段階的な計算手順</string>
+    <string name="explain_why_formula_applies_title">この数式が使える理由</string>
+    <string name="explain_variable_symbol_meaning">%1$s — %2$s</string>
+    <string name="explain_used_value">使用した値：%1$s %2$s</string>
+</resources>

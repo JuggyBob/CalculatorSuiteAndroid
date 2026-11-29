@@ -1,8 +1,9 @@
 package com.calcsuite.engine.finance
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysFinance
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.BigInteger
@@ -47,6 +48,8 @@ object TipEngine {
      * @param tax tax added on top of [bill]; kept separate so the "tip on
      *        pre-tax vs post-tax" choice is visible and exact.
      * @param tipOnPreTax when false the tip base is `bill + tax`.
+     * Bill and tax are normalized to whole cents (HALF_UP) before the tip and
+     * settlement total are calculated.
      */
     data class TipInput(
         val bill: BigDecimal,
@@ -74,34 +77,65 @@ object TipEngine {
 
     fun calculate(input: TipInput): CalcResult<TipResult> {
         if (input.bill.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Bill must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Bill must not be negative",
+                EngineErrorKeysFinance.TIP_BILL_NEGATIVE,
+            )
         }
         if (input.tax.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Tax must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Tax must not be negative",
+                EngineErrorKeysFinance.TIP_TAX_NEGATIVE,
+            )
         }
         if (input.tipPct.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Tip percentage must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Tip percentage must not be negative",
+                EngineErrorKeysFinance.TIP_PERCENTAGE_NEGATIVE,
+            )
         }
         if (input.people < 1) {
-            return err(ErrorKind.InvalidInput, "At least one person is required")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "At least one person is required",
+                EngineErrorKeysFinance.TIP_AT_LEAST_ONE_PERSON,
+            )
         }
         if (input.people > MAX_PEOPLE) {
-            return err(ErrorKind.InvalidInput, "At most $MAX_PEOPLE people can share one bill")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "At most $MAX_PEOPLE people can share one bill",
+                EngineErrorKeysFinance.TIP_MAX_PEOPLE,
+                MAX_PEOPLE,
+            )
         }
 
-        val tipBase = if (input.tipOnPreTax) input.bill else input.bill.add(input.tax, MC)
+        // Settle the inputs before any percentage math. Otherwise a half-cent
+        // bill can be rounded once as the total and again as the residual tip.
+        val bill = input.bill.setScale(2, RoundingMode.HALF_UP)
+        val tax = input.tax.setScale(2, RoundingMode.HALF_UP)
+        val tipBase = if (input.tipOnPreTax) bill else bill.add(tax, MC)
         val rawTip = tipBase.multiply(input.tipPct, MC).divide(HUNDRED, MC)
-        val unroundedTotal = input.bill.add(input.tax, MC).add(rawTip, MC)
+        val unroundedTotal = bill.add(tax, MC).add(rawTip, MC)
         val total = applyRounding(unroundedTotal, input.rounding)
-        val tip = total.subtract(input.bill, MC).subtract(input.tax, MC)
+        val tip = total.subtract(bill, MC).subtract(tax, MC)
             .coerceAtLeastMin(BigDecimal.ZERO)
             .setScale(2, RoundingMode.HALF_UP)
-        val settledTotal = input.bill.add(input.tax, MC).add(tip, MC).setScale(2, RoundingMode.HALF_UP)
+        // bill, tax and tip are already cent amounts, so this is an exact sum
+        // rather than a second settlement rounding step.
+        val settledTotal = bill.add(tax, MC).add(tip, MC)
 
         val shares = split(settledTotal, input.people)
         val tipShares = split(tip, input.people)
         if (shares.isEmpty() || tipShares.isEmpty()) {
-            return err(ErrorKind.Overflow, "The bill total is too large to split")
+            return errLocalized(
+                ErrorKind.Overflow,
+                "The bill total is too large to split",
+                EngineErrorKeysFinance.TIP_TOTAL_OVERFLOW,
+            )
         }
         return ok(
             TipResult(

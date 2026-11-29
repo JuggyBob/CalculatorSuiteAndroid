@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    微积分引擎错误提示（简体中文），含常微分方程与多元微积分引擎。
+    键名与 values/ 中保持一致，仅翻译显示文本；占位符、格式符号与公式保持不变。
+    键名格式：error_calculus_<tool>_<code>。
+-->
+<resources>
+    <string name="error_calculus_guard_nested_too_deep">表达式嵌套过深</string>
+    <string name="error_calculus_parser_expression_too_long">表达式过长</string>
+    <string name="error_calculus_parser_unexpected_text">意外的“%1$s”</string>
+    <string name="error_calculus_parser_enter_expression">请输入表达式</string>
+    <string name="error_calculus_limit_point_not_number">极限点必须是数字</string>
+    <string name="error_calculus_limit_undetermined">无法确定极限（该点附近不连续或无定义）</string>
+    <string name="error_calculus_series_last_index_below_first">末项索引不能小于首项索引</string>
+    <string name="error_calculus_series_geometric_last_index_too_large">末项索引过大，无法计算等比求和</string>
+    <string name="error_calculus_series_geometric_not_representable">等比和无法表示</string>
+    <string name="error_calculus_taylor_centre_not_number">展开中心必须是数字</string>
+    <string name="error_calculus_taylor_order_not_whole">阶数必须为整数</string>
+    <string name="error_calculus_taylor_order_out_of_range">请选择 0 到 12 之间的阶数</string>
+    <string name="error_calculus_taylor_not_defined_at">函数在 %1$s = %2$s 处无定义</string>
+    <string name="error_calculus_taylor_differentiation_failed">无法对该函数进行如此多次的符号求导</string>
+    <string name="error_calculus_series_lower_limit_not_whole">下限必须为整数</string>
+    <string name="error_calculus_series_upper_limit_not_whole">上限必须为整数</string>
+    <string name="error_calculus_series_upper_below_lower">上限不能小于下限</string>
+    <string name="error_calculus_summation_range_too_large">范围过大（最多 100000 项）</string>
+    <string name="error_calculus_summation_limits_too_large">求和上下限过大</string>
+    <string name="error_calculus_summation_term_undefined">%1$s = %2$s 处的项无定义</string>
+    <string name="error_calculus_summation_term_not_representable">%1$s = %2$s 处的项无法表示</string>
+    <string name="error_calculus_summation_sum_not_representable">求和结果无法表示</string>
+    <string name="error_calculus_product_range_too_large">范围过大（最多 5000 项）</string>
+    <string name="error_calculus_product_limits_too_large">求积上下限过大</string>
+    <string name="error_calculus_product_factor_undefined">%1$s = %2$s 处的因子无定义</string>
+    <string name="error_calculus_product_factor_not_representable">%1$s = %2$s 处的因子无法表示</string>
+    <string name="error_calculus_product_not_representable">求积结果无法表示</string>
+    <string name="error_calculus_derivative_needs_argument">%1$s 需要一个参数</string>
+    <string name="error_calculus_derivative_no_symbolic">%1$s 没有可用的符号导数</string>
+    <string name="error_calculus_derivative_not_defined_near">函数在 %1$s = %2$s 附近无定义</string>
+    <string name="error_calculus_derivative_numerical_not_representable">数值导数无法表示</string>
+    <string name="error_calculus_integral_lower_not_number">下限必须是数字</string>
+    <string name="error_calculus_integral_upper_not_number">上限必须是数字</string>
+    <string name="error_calculus_integral_singularity">被积函数在区间内存在奇点，或区间内有未定义点</string>
+    <string name="error_calculus_integral_not_representable">积分结果无法表示</string>
+    <string name="error_calculus_equation_interval_start_not_number">区间起点必须是数字</string>
+    <string name="error_calculus_equation_interval_end_not_number">区间终点必须是数字</string>
+    <string name="error_calculus_equation_interval_not_increasing">区间必须递增</string>
+    <string name="error_calculus_extrema_scan_failed">无法扫描导数以寻找驻点</string>
+    <string name="error_calculus_ode_initial_x_not_number">初始 x 必须是数字</string>
+    <string name="error_calculus_ode_initial_y_not_number">初始 y 必须是数字</string>
+    <string name="error_calculus_ode_steps_not_whole">步数必须为整数</string>
+    <string name="error_calculus_ode_step_not_number">步长必须是数字</string>
+    <string name="error_calculus_ode_steps_out_of_range">请选择 1 到 10000 之间的步数</string>
+    <string name="error_calculus_ode_step_not_positive">步长必须大于零</string>
+    <string name="error_calculus_ode_rhs_undefined">y\' 在 x = %1$s、y = %2$s 处无定义</string>
+    <string name="error_calculus_ode_left_region">解超出了定义区域</string>
+    <string name="error_calculus_ode_numerical_not_representable">数值解无法表示</string>
+    <string name="error_calculus_multi_field_component_mismatch">%1$s 维向量场需要 %2$s 个分量，但提供了 %3$s 个。</string>
+    <string name="error_calculus_multi_curl_needs_three_dims">旋度仅对三维向量场有定义。</string>
+    <string name="error_calculus_multi_derivative_failed">其中一个导数无法构造。</string>
+    <string name="error_calculus_multi_direction_size">方向向量必须为每个变量提供一个分量。</string>
+    <string name="error_calculus_multi_direction_zero">方向向量没有方向，因为它是零向量。</string>
+    <string name="error_calculus_multi_gradient_eval_failed">无法在该点计算梯度。</string>
+    <string name="error_calculus_multi_critical_needs_two_vars">临界点搜索适用于二元函数。</string>
+    <string name="error_calculus_multi_integral_budget">该积分需要过多计算量；请尝试更平滑的函数或更小的积分限</string>
+    <string name="error_calculus_multi_double_integral_bounds">二重积分需要两个变量和两组积分限。</string>
+    <string name="error_calculus_multi_double_integral_region">无法在整个区域上计算该积分；函数可能在区域内某些点无定义。</string>
+    <string name="error_calculus_multi_triple_integral_bounds">三重积分需要三个变量和三组积分限。</string>
+    <string name="error_calculus_multi_triple_integral_box">无法在整个长方体区域上计算该积分。</string>
+    <string name="error_calculus_multi_line_integral_curve">曲线积分需要两个变量，以及由两个函数给出的曲线。</string>
+    <string name="error_calculus_multi_line_curve_diff_failed">无法对该曲线求导。</string>
+    <string name="error_calculus_multi_line_integral_curve_eval">无法沿整条曲线计算该积分。</string>
+    <string name="error_calculus_multi_name_variable">请至少指定一个变量。</string>
+    <string name="error_calculus_multi_give_direction">请给出方向向量。</string>
+    <string name="error_calculus_multi_give_components">请给出向量值函数的各个分量，每行一个。</string>
+    <string name="error_calculus_multi_give_field_components">请给出向量场的各个分量，每行一个。</string>
+    <string name="error_calculus_multi_give_region">请以两组积分限的形式给出要搜索的区域。</string>
+    <string name="error_calculus_multi_give_two_bounds">请给出两组积分限。</string>
+    <string name="error_calculus_multi_give_three_bounds">请给出三组积分限。</string>
+    <string name="error_calculus_multi_give_curve">请以参数 t 的两个函数形式给出曲线。</string>
+    <string name="error_calculus_ode_enter_equation">请输入微分方程。</string>
+    <string name="error_calculus_ode_equation_too_long">方程过长</string>
+    <string name="error_calculus_complex_no_value_at_point">该函数在该点没有取值。</string>
+    <string name="error_calculus_complex_contour_integral_failed">无法沿整条曲线计算该积分。</string>
+    <string name="error_calculus_ode_needs_initial_value">初值问题需要给出起始值 y(x₀) = …</string>
+    <string name="error_calculus_ode_numerical_step_not_positive">步长必须大于零。</string>
+    <string name="error_calculus_ode_interval_not_increasing">区间终点必须大于起点。</string>
+    <string name="error_calculus_ode_too_many_steps">这将需要 %1$s 步，超出本工具可运行的步数。请增大步长或缩短区间。</string>
+
+    <!-- 补充：偏微分方程输入校验 -->
+    <string name="error_calculus_pde_initial_unreadable">无法读取初始条件。</string>
+    <string name="error_calculus_pde_numbers_unacceptable_1d">这些数值不合规。请检查长度、步数和时间。</string>
+    <string name="error_calculus_pde_boundary_unreadable">无法读取边界值。</string>
+    <string name="error_calculus_pde_numbers_unacceptable_2d">这些数值不合规。请检查正方形的大小和网格点数。</string>
+</resources>

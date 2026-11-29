@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Testi italiani dei componenti Compose condivisi. Notazione delle formule,
+    simboli delle unità, etichette di animazione e test tag non sono inclusi.
+-->
+<resources>
+    <!-- ToolScaffold / PageTopBar / ExpandablePanel -->
+    <string name="common_back_cd">Indietro</string>
+    <string name="common_favourite_add_cd">Aggiungi ai preferiti</string>
+    <string name="common_favourite_remove_cd">Rimuovi dai preferiti</string>
+    <string name="common_collapse_cd">Comprimi</string>
+    <string name="common_expand_cd">Espandi</string>
+
+    <!-- Input: foglio del selettore e ricerca -->
+    <string name="common_search">Cerca</string>
+    <string name="common_select">Seleziona</string>
+    <string name="common_selected_cd">Selezionato</string>
+    <string name="common_close">Chiudi</string>
+    <string name="common_invalid_number">Inserisci un numero valido</string>
+    <string name="common_number_out_of_range">Il numero è fuori dall\'intervallo supportato</string>
+    <string name="common_storage_error">Impossibile salvare o leggere le impostazioni. Controlla lo spazio libero; potrebbero essere usati i valori predefiniti.</string>
+    <string name="common_history_corrupt">La cronologia salvata non è leggibile. Una copia leggibile è stata conservata come backup prima della sostituzione; un nuovo calcolo inizierà una cronologia vuota.</string>
+
+    <!-- Risultati: appunti, azioni di copia e menu dei passaggi -->
+    <string name="common_clipboard_label">Risultato</string>
+    <string name="common_copied">Copiato</string>
+    <string name="common_copy_result_cd">Copia il risultato</string>
+    <string name="common_copy_labelled">Copia %1$s</string>
+    <string name="common_save_to_history_cd">Salva nella cronologia</string>
+    <plurals name="common_more_count">
+        <item quantity="one">… (ancora %1$d)</item>
+        <item quantity="many">… (ancora %1$d)</item>
+        <item quantity="other">… (ancora %1$d)</item>
+    </plurals>
+
+    <!-- Titoli delle sezioni esplicative -->
+    <string name="explain_definition_title">Definizione</string>
+    <string name="explain_formula_title">Formula</string>
+    <string name="explain_conditions_title">Condizioni</string>
+    <string name="explain_method_title">Metodo</string>
+    <string name="explain_steps_title">Passaggi</string>
+    <string name="explain_step_by_step_work_title">Svolgimento passo per passo</string>
+    <string name="explain_working_title">Svolgimento</string>
+    <string name="explain_interpretation_title">Interpretazione</string>
+    <string name="explain_verification_title">Verifica</string>
+    <string name="explain_limitations_title">Limitazioni</string>
+    <string name="explain_result_and_meaning_title">Risultato e significato</string>
+    <string name="explain_formula_and_variables_title">Formula e variabili</string>
+    <string name="explain_where_title">Dove</string>
+    <string name="explain_step_by_step_calculation_title">Calcolo passo per passo</string>
+    <string name="explain_why_formula_applies_title">Perché vale questa formula</string>
+    <string name="explain_variable_symbol_meaning">%1$s — %2$s</string>
+    <string name="explain_used_value">Usato: %1$s %2$s</string>
+</resources>

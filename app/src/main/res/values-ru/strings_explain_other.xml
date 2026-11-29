@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к прочим инструментам. Ключи совпадают с исходным
+    файлом values/strings_explain_other.xml. Тождество единиц передаётся
+    аргументом %1$s и не переводится; %% сохраняется в точности как в исходнике.
+-->
+<resources>
+    <string name="explain_other_mileage_explanation">Экономичность и расход топлива взаимно обратны; показатели для американского и британского галлона отличаются примерно на 20%%, поскольку сами галлоны различны (%1$s). Стоимость поездки — это цена топлива, умноженная на его объём.</string>
+    <!-- Сгенерированные движком пояснения: подставляются в Compose с резервным английским текстом -->
+    <string name="explain_other_mileage_note_definitions" formatted="false">Точные определения: 1 mile = 1.609 344 km, 1 US gallon = 3.785 411 784 L, 1 imperial gallon = 4.546 09 L.</string>
+    <string name="explain_other_mileage_note_distinct" formatted="false">Расстояние поездки, экономичность (L/100 km, mpg), расход топлива (km/L) и стоимость поездки — разные величины и показываются отдельно.</string>
+    <string name="explain_other_mileage_note_gallons" formatted="false">Американский и британский галлоны отличаются примерно на 20%: проверьте, какой галлон используется в показаниях вашей колонки и автомобиля.</string>
+    <string name="explain_other_mileage_note_price_unit">Цена понимается за %1$s — единицу, в которой введено топливо.</string>
+</resources>

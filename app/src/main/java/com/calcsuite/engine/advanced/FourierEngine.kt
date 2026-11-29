@@ -236,7 +236,7 @@ object FourierEngine {
     data class FrequencyBin(
         /** The index of the bin. */
         val index: Int,
-        /** The frequency of the bin, in cycles per unit of `x`. */
+        /** The signed frequency in cycles per unit; upper-half bins are negative. */
         val frequency: Double,
         /** The magnitude of the transform at this bin. */
         val magnitude: Double,
@@ -271,7 +271,8 @@ object FourierEngine {
             throw IllegalArgumentException("a transform needs at least two samples")
         }
         return transformOrNull(samples, interval) ?: throw IllegalArgumentException(
-            "the transform needs finite samples and at most $MAX_SAMPLES of them",
+            "the transform needs finite samples, a positive finite interval and at most " +
+                "$MAX_SAMPLES of them",
         )
     }
 
@@ -279,21 +280,23 @@ object FourierEngine {
      * The discrete transform, or null when the input cannot be used.
      *
      * This is the shape callers should use for user data: an over-long list,
-     * a non-finite sample or a non-finite interval is reported as null rather
+     * a non-finite sample or an interval that is not finite and positive is reported as null rather
      * than as an exception. [transform] keeps the throwing shape for callers
      * that already expect a value.
      */
     fun transformOrNull(samples: DoubleArray, interval: Double = 1.0): Transform? {
         val n = samples.size
         if (n < 2 || n > MAX_SAMPLES) return null
-        if (!interval.isFinite() || samples.any { !it.isFinite() }) return null
+        if (!interval.isFinite() || interval <= 0.0 || samples.any { !it.isFinite() }) return null
         val values = if ((n and (n - 1)) == 0) fftUnchecked(samples) else dftUnchecked(samples)
         val bins = (0 until n).map { k ->
             val magnitude = values[k].modulus
             val phase = values[k].argument
+            // The upper half of the DFT represents negative frequencies.
+            val signedIndex = if (k > n / 2) k - n else k
             FrequencyBin(
                 index = k,
-                frequency = k.toDouble() / interval,
+                frequency = signedIndex.toDouble() / interval,
                 magnitude = magnitude / n,
                 phase = phase,
             )

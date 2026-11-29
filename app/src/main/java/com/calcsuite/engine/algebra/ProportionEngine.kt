@@ -5,6 +5,8 @@ import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
 import com.calcsuite.core.ok
 import java.math.BigDecimal
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 /** Direct: a / b = c / d. Inverse: a × b = c × d. */
 enum class ProportionMode { Direct, Inverse }
@@ -51,9 +53,11 @@ object ProportionEngine {
         )
         val knownCount = values.count { it.key != unknown && it.value != null }
         if (knownCount < 3) {
-            return err(
+            return errLocalized(
                 ErrorKind.Insufficient,
                 "Three of the four values are needed; only $knownCount given",
+                EngineErrorKeysAlgebra.PROPORTION_THREE_VALUES_NEEDED,
+                knownCount,
             )
         }
         val va = values[ProportionSlot.A]
@@ -83,9 +87,11 @@ object ProportionEngine {
         val divisor: BigDecimal = known(divisorSlot)
         val numerator: BigDecimal = factor1.multiply(factor2)
         if (divisor.signum() == 0) {
-            return err(
+            return errLocalized(
                 ErrorKind.DivisionByZero,
                 "${divisorSlot.label} is zero, so ${unknown.label} cannot be found by division",
+                EngineErrorKeysAlgebra.PROPORTION_DIVISOR_ZERO,
+                divisorSlot.label, unknown.label,
             )
         }
         val value = numerator.divide(divisor, ALG_CTX)

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    不等式分步解释文本的简体中文（zh）版本。公式记号、符号、区间、根、变量名和数值
+    均作为显式位置参数（%1$s、%2$d 等）传入，保持原文不变。不可翻译的条目不在此列出。
+-->
+<resources>
+    <!-- 一元步骤：开头与收尾 -->
+    <string name="explain_inequality_step_absolute_opening">表达式中含有绝对值，因此按绝对值产生的各种情况分别求解，答案是它们的公共部分。</string>
+    <string name="explain_inequality_step_empty_solution">没有任何值满足全部条件，因此解集为空集。</string>
+    <string name="explain_inequality_step_solution_set">解集为 %1$s。</string>
+    <string name="explain_inequality_step_union">与前一个集合取并集：只要满足其中任一部分，该值就符合条件。</string>
+    <string name="explain_inequality_step_intersect">与前一个集合取交集：只有每一部分都满足，该值才符合条件。</string>
+
+    <!-- 一元步骤：七种不等式的类型说明 -->
+    <string name="explain_inequality_step_kind_rational">这是关于 %1$s 的有理不等式。</string>
+    <string name="explain_inequality_step_kind_constant">这是关于 %1$s 的常数不等式。</string>
+    <string name="explain_inequality_step_kind_linear">这是关于 %1$s 的一次不等式。</string>
+    <string name="explain_inequality_step_kind_quadratic">这是关于 %1$s 的二次不等式。</string>
+    <string name="explain_inequality_step_kind_cubic">这是关于 %1$s 的三次不等式。</string>
+    <string name="explain_inequality_step_kind_quartic">这是关于 %1$s 的四次不等式。</string>
+    <string name="explain_inequality_step_kind_polynomial">这是关于 %2$s 的 %1$d 次多项式不等式。</string>
+
+    <!-- 一元步骤：移项与判别式 -->
+    <string name="explain_inequality_step_move_to_one_side">把所有项移到一边：%1$s。</string>
+    <string name="explain_inequality_step_already_f_zero">不等式已经具有 %1$s 的形式。</string>
+    <string name="explain_inequality_step_quadratic_coefficients">f(%1$s) 是二次式 %2$s，因此 a = %3$s，b = %4$s，c = %5$s。</string>
+    <string name="explain_inequality_step_discriminant">它的判别式为 %1$s。</string>
+    <string name="explain_inequality_step_delta_zero">Δ = 0，因此二次式在一点与横轴相切：它有一个重根 %1$s。</string>
+    <string name="explain_inequality_step_repeated_root_sign">在重根处符号不改变：二次式在该点两侧都保持首项系数的符号。</string>
+    <string name="explain_inequality_step_delta_positive">Δ &gt; 0，因此二次式两次穿过横轴：它有两个不同的实根，x = (−b ± √Δ) ÷ 2a。</string>
+    <string name="explain_inequality_step_sign_pattern_positive">在每个根处符号都会改变，且由于首项系数为 %1$s，二次式在两个根之外为正，在两根之间为负。</string>
+    <string name="explain_inequality_step_sign_pattern_negative">在每个根处符号都会改变，且由于首项系数为 %1$s，二次式在两个根之外为负，在两根之间为正。</string>
+    <string name="explain_inequality_step_delta_negative">Δ &lt; 0，因此二次式从不穿过横轴：它没有实根。</string>
+    <string name="explain_inequality_step_everywhere_positive">符号处处与首项系数的符号相同，因此二次式对 %1$s 的每个值都为正。</string>
+    <string name="explain_inequality_step_everywhere_negative">符号处处与首项系数的符号相同，因此二次式对 %1$s 的每个值都为负。</string>
+    <string name="explain_inequality_step_no_zeros_no_poles">f(%1$s) 既没有零点也没有极点，因此其符号处处相同。</string>
+    <string name="explain_inequality_step_test_zero_satisfies">代入 %1$s = 0 得 f = %2$s，满足该不等式。</string>
+    <string name="explain_inequality_step_test_zero_not_satisfies">代入 %1$s = 0 得 f = %2$s，不满足该不等式。</string>
+    <string name="explain_inequality_step_every_value_solution">因此 %1$s 的每个值都是解。</string>
+    <string name="explain_inequality_step_no_value_solution">因此 %1$s 没有任何值是解。</string>
+
+    <!-- 一元步骤：零点、极点与符号表 -->
+    <string name="explain_inequality_step_find_zeros">求 %1$s 的解。</string>
+    <string name="explain_inequality_step_no_real_zeros">没有实零点，因此 f 永不经过零。</string>
+    <string name="explain_inequality_step_zeros_are">零点为 %1$s。</string>
+    <string name="explain_inequality_step_zeros_are_numeric">零点为 %1$s（其中 %2$d 个通过数值方法求得）。</string>
+    <string name="explain_inequality_step_denominator_vanishes">分母在 %1$s 处为零，因此这些点不在定义域内，始终排除。</string>
+    <string name="explain_inequality_step_sign_each_interval">%1$s 在每个区间上的符号决定答案。</string>
+    <string name="explain_inequality_step_interval_satisfies_positive">在 %1$s 上，f = %2$s → 正，满足该不等式。</string>
+    <string name="explain_inequality_step_interval_satisfies_negative">在 %1$s 上，f = %2$s → 负，满足该不等式。</string>
+    <string name="explain_inequality_step_interval_satisfies_zero">在 %1$s 上，f = %2$s → 零，满足该不等式。</string>
+    <string name="explain_inequality_step_interval_not_satisfies_positive">在 %1$s 上，f = %2$s → 正，不满足该不等式。</string>
+    <string name="explain_inequality_step_interval_not_satisfies_negative">在 %1$s 上，f = %2$s → 负，不满足该不等式。</string>
+    <string name="explain_inequality_step_interval_not_satisfies_zero">在 %1$s 上，f = %2$s → 零，不满足该不等式。</string>
+    <string name="explain_inequality_step_at_root_undefined">在 %1$s = %2$s 处表达式无定义，因此排除该点。</string>
+    <string name="explain_inequality_step_at_root_included">在 %1$s = %2$s 处 f = 0，因此包含该点。</string>
+    <string name="explain_inequality_step_at_root_excluded_strict">在 %1$s = %2$s 处 f = 0，但严格不等号要求排除该点。</string>
+
+    <!-- 一元步骤：数值扫描的兜底方案 -->
+    <string name="explain_inequality_step_non_polynomial_intro">该不等式含有无法化为多项式的函数，因此通过在数轴上扫描求解。</string>
+    <string name="explain_inequality_step_scan_found_no_zeros">扫描 f 的变号位置，未发现零点。</string>
+    <string name="explain_inequality_step_scan_found_zeros">扫描 f 的变号位置，发现 %1$d 个零点。</string>
+    <string name="explain_inequality_step_scan_found_no_zeros_with_poles">扫描 f 的变号位置，未发现零点，但有 %1$d 个点处 f 无定义。</string>
+    <string name="explain_inequality_step_scan_found_zeros_with_poles">扫描 f 的变号位置，发现 %1$d 个零点和 %2$d 个 f 无定义的点。</string>
+    <string name="explain_inequality_step_scan_approximate">扫描会漏掉落在两个取样点之间的零点，因此下面的临界点是近似值。</string>
+    <string name="explain_inequality_step_scan_results_approximate">这些结果来自数值扫描，因此临界点是近似值。</string>
+
+    <!-- 定义域与符号表说明 -->
+    <string name="explain_inequality_domain_excludes">定义域排除 %1$s，此处分母为零。</string>
+    <string name="explain_inequality_domain_scan_approximate">定义域通过扫描求得，因此是近似的。</string>
+    <string name="explain_inequality_chart_note_denominator_zero">此处分母为零，因此排除该点</string>
+    <string name="explain_inequality_chart_note_undefined">此处表达式无定义，因此排除该点</string>
+
+    <!-- “原理”说明 -->
+    <string name="explain_inequality_principle_rational">有理式只有在分子为零或分母为零时才改变符号。这些点把数轴分成若干区间，每个区间内符号固定。因此每个区间测试一个点就能确定整个不等式。</string>
+    <string name="explain_inequality_principle_linear">一次式只在其唯一的零点处改变一次符号。该零点把数轴分成符号相反的两个区间，因此只需在两侧各测一点。</string>
+    <string name="explain_inequality_principle_polynomial">多项式只在其实零点处改变符号。这些零点把数轴分成若干区间；由于符号连续，区间内部不可能变号，因此每个区间测试一个点就能确定整个不等式。只有当不等号允许取等时才包含零点。</string>
+    <string name="explain_inequality_principle_constant">表达式不依赖变量，因此要么所有值都满足该不等式，要么没有一个满足。</string>
+    <string name="explain_inequality_principle_non_polynomial">表达式不是多项式，因此通过扫描数轴找出其为零或无定义的点，再测试它们之间的符号。结果是近似的。</string>
+    <string name="explain_inequality_principle_plane">每个一次不等式表示直线的一侧，方程组的解就是这些侧的重叠部分。在直线两侧各测一点即可确定该给哪一侧涂色；重叠区域就是同时满足所有不等式的点集。</string>
+
+    <!-- 二元 / 平面步骤 -->
+    <string name="explain_inequality_plane_step_system_one">这是关于 %1$s 和 %2$s 的含 1 个一次不等式的方程组。</string>
+    <string name="explain_inequality_plane_step_system_many">这是关于 %2$s 和 %3$s 的含 %1$d 个一次不等式的方程组。</string>
+    <string name="explain_inequality_plane_step_rewrite">把“%1$s”改写为 %2$s。</string>
+    <string name="explain_inequality_plane_step_boundary">它的边界是直线 %1$s。</string>
+    <string name="explain_inequality_plane_step_test_point_on_side">测试点 (0, 0)：左边为 %1$s，位于所需的一侧，因此给该侧涂色。</string>
+    <string name="explain_inequality_plane_step_test_point_off_side">测试点 (0, 0)：左边为 %1$s，不在所需的一侧。</string>
+    <string name="explain_inequality_plane_step_shade">给每个边界所需的一侧涂色，并保留它们共同重叠的区域。</string>
+    <string name="explain_inequality_plane_step_no_overlap">涂色的一侧没有任何重叠，因此该方程组无解。</string>
+    <string name="explain_inequality_plane_step_vertices">可行域的顶点为 %1$s。</string>
+
+    <!-- 符号表中使用的符号词 -->
+    <string name="explain_inequality_sign_positive">正</string>
+    <string name="explain_inequality_sign_negative">负</string>
+    <string name="explain_inequality_sign_zero">零</string>
+
+    <!-- 模式切换与提示 -->
+    <string name="explain_inequality_mode_single_label">单个</string>
+    <string name="explain_inequality_mode_single_hint">一元不等式，例如 2x + 3 &lt; 11</string>
+    <string name="explain_inequality_mode_compound_label">复合</string>
+    <string name="explain_inequality_mode_compound_hint">链式不等式，例如 -2 &lt; 3x + 1 &lt;= 10</string>
+    <string name="explain_inequality_mode_system_label">方程组</string>
+    <string name="explain_inequality_mode_system_hint">多个不等式，每个输入框一个，必须同时成立</string>
+    <string name="explain_inequality_mode_two_vars_label">双变量</string>
+    <string name="explain_inequality_mode_two_vars_hint">关于 x 和 y 的一次不等式，例如 y &gt; 2x - 1</string>
+</resources>

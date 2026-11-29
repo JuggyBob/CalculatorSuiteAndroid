@@ -2,6 +2,8 @@ package com.calcsuite.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,14 +39,33 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.data.ToolCategory
 import com.calcsuite.data.ToolDef
 import com.calcsuite.data.ToolRegistry
 import com.calcsuite.ui.components.Pill
 import com.calcsuite.ui.components.ToolIcon
 import com.calcsuite.ui.components.clickableRow
+import com.calcsuite.ui.i18n.LocalizedSearch
+import com.calcsuite.ui.i18n.categoryLabel
+import com.calcsuite.ui.i18n.localizedSearchLabels
+import com.calcsuite.ui.i18n.toolDescription
+import com.calcsuite.ui.i18n.toolTitle
+
+/**
+ * One row of the search results. Headers are built together with the tools so
+ * LazyColumn sees stable, unique keys instead of a `lastCategory` variable
+ * mutated from inside the item content.
+ */
+private sealed interface SearchListRow {
+    data class Header(val category: ToolCategory) : SearchListRow
+    data class Tool(val tool: ToolDef) : SearchListRow
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,19 +79,51 @@ fun SearchScreen(
 
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
-    val results: List<ToolDef> = remember(query) {
-        if (query.isBlank()) ToolRegistry.all
-        else ToolRegistry.search(query)
+    // ToolRegistry.search stays canonical (ids, routes and tests must not
+    // depend on the locale). Its results are merged with matches against the
+    // current locale's title/description/category labels, so a French query
+    // such as "pourcentage" finds the same tool as English "percent".
+    val locale = LocalConfiguration.current.locales[0]
+    val labels = localizedSearchLabels()
+    val results: List<ToolDef> = remember(query, locale) {
+        if (query.isBlank()) {
+            ToolRegistry.all
+        } else {
+            LocalizedSearch.search(
+                query = query,
+                canonicalIds = ToolRegistry.search(query).map { it.id },
+                allIds = ToolRegistry.all.map { it.id },
+                labels = labels,
+            ).mapNotNull(ToolRegistry::byId)
+        }
+    }
+    // Build the (optional) category headers up front, deterministically. The
+    // old code wrote `lastCategory` while composing items, which LazyColumn can
+    // recompose out of order, duplicating or dropping headers.
+    val rows: List<SearchListRow> = remember(results, query.isBlank()) {
+        buildList {
+            var lastCategory: ToolCategory? = null
+            for (tool in results) {
+                if (query.isBlank() && tool.category != lastCategory) {
+                    lastCategory = tool.category
+                    add(SearchListRow.Header(tool.category))
+                }
+                add(SearchListRow.Tool(tool))
+            }
+        }
     }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text("Search") },
+                title = { Text(stringResource(R.string.screen_search_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.screen_search_back_cd),
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -94,12 +147,23 @@ fun SearchScreen(
                     .focusRequester(focusRequester),
                 // The count comes from the registry, so it is always the number
                 // of tools the user can actually find.
-                placeholder = { Text("Search ${ToolRegistry.all.size} tools") },
+                placeholder = {
+                    Text(
+                        pluralStringResource(
+                            R.plurals.screen_search_placeholder,
+                            ToolRegistry.all.size,
+                            ToolRegistry.all.size,
+                        ),
+                    )
+                },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
                         IconButton(onClick = { query = "" }) {
-                            Icon(Icons.Filled.Close, contentDescription = "Clear")
+                            Icon(
+                                Icons.Filled.Close,
+                                contentDescription = stringResource(R.string.screen_search_clear_cd),
+                            )
                         }
                     }
                 },
@@ -113,9 +177,15 @@ fun SearchScreen(
                         .padding(32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Text("No tools match “$query”", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Try “percent”, “hex”, “mpg”, “bmi”, “ohm” …",
+                        stringResource(R.string.screen_search_no_results, query),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        stringResource(
+                            R.string.screen_search_no_results_hint,
+                            stringResource(R.string.screen_search_examples_terms),
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -127,22 +197,25 @@ fun SearchScreen(
                         .padding(top = 8.dp),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 24.dp),
                 ) {
-                    var lastCategory: ToolCategory? = null
-                    items(results, key = { it.id }) { tool ->
-                        if (query.isBlank() && tool.category != lastCategory) {
-                            lastCategory = tool.category
-                            Text(
-                                tool.category.label.uppercase(),
+                    items(rows, key = { row ->
+                        when (row) {
+                            is SearchListRow.Header -> "header:${row.category.id}"
+                            is SearchListRow.Tool -> "tool:${row.tool.id}"
+                        }
+                    }) { row ->
+                        when (row) {
+                            is SearchListRow.Header -> Text(
+                                categoryLabel(row.category).uppercase(),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 2.dp),
                             )
+                            is SearchListRow.Tool -> ToolResultRow(
+                                tool = row.tool,
+                                isFavorite = row.tool.id in favorites,
+                                onClick = { onOpenTool(row.tool.id) },
+                            )
                         }
-                        ToolResultRow(
-                            tool = tool,
-                            isFavorite = tool.id in favorites,
-                            onClick = { onOpenTool(tool.id) },
-                        )
                     }
                 }
             }
@@ -173,11 +246,11 @@ fun ToolResultRow(tool: ToolDef, isFavorite: Boolean, onClick: () -> Unit) {
         }
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tool.title, style = MaterialTheme.typography.titleSmall)
+                Text(toolTitle(tool), style = MaterialTheme.typography.titleSmall)
                 if (isFavorite) {
                     Icon(
                         Icons.Filled.Star,
-                        contentDescription = "Favourite",
+                        contentDescription = stringResource(R.string.screen_search_favourite_cd),
                         tint = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier
                             .padding(start = 6.dp)
@@ -186,17 +259,18 @@ fun ToolResultRow(tool: ToolDef, isFavorite: Boolean, onClick: () -> Unit) {
                 }
             }
             Text(
-                tool.description,
+                toolDescription(tool),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
             )
         }
-        Pill(tool.category.label)
+        Pill(categoryLabel(tool.category))
     }
 }
 
 /** Small helper used by tool screens that want to render a "related" row. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RelatedToolsRow(current: ToolDef, onOpenTool: (String) -> Unit) {
     val related = remember(current) {
@@ -205,13 +279,15 @@ fun RelatedToolsRow(current: ToolDef, onOpenTool: (String) -> Unit) {
     if (related.isEmpty()) return
     Column {
         Text(
-            "Also in ${current.category.label}",
+            stringResource(R.string.screen_search_related_title, categoryLabel(current.category)),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(
+        // Long localized tool names must not push the last chip out of view.
+        FlowRow(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             related.take(3).forEach { tool ->
                 ToolChip(tool, onClick = { onOpenTool(tool.id) })

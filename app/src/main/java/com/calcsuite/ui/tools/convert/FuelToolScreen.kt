@@ -10,15 +10,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.convert.FuelEngine
 import com.calcsuite.engine.convert.FuelFamily
 import com.calcsuite.ui.components.ExpandablePanel
 import com.calcsuite.ui.components.Fmt
-import com.calcsuite.ui.components.FormulaCard
-import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.Option
 import com.calcsuite.ui.components.ResultCard
@@ -28,12 +28,17 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.ConvertExplanationProse
+import com.calcsuite.ui.i18n.ConvertExplanations
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineString
 import java.math.BigDecimal
 
 @Composable
 fun FuelToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val resultLabel = stringResource(R.string.tools_convert_result)
 
     var fromId by rememberSaveable { mutableStateOf("l_100km") }
     var toId by rememberSaveable { mutableStateOf("mpg_us") }
@@ -47,8 +52,8 @@ fun FuelToolScreen(args: ToolArgs) {
     val resultValue = (conversion as? CalcResult.Ok)?.value
     val error = when {
         input.isBlank() -> null
-        parsed == null -> "Enter a valid number"
-        conversion is CalcResult.Err -> conversion.error.message
+        parsed == null -> stringResource(R.string.tools_convert_error_valid_number)
+        conversion is CalcResult.Err -> localizedEngineError(conversion.error)
         else -> null
     }
 
@@ -64,14 +69,14 @@ fun FuelToolScreen(args: ToolArgs) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             SelectField(
-                label = "From",
+                label = stringResource(R.string.tools_convert_from),
                 options = options,
                 selected = fromId,
                 onSelect = { fromId = it },
                 modifier = Modifier.weight(1f),
             )
             SelectField(
-                label = "To",
+                label = stringResource(R.string.tools_convert_to),
                 options = options,
                 selected = toId,
                 onSelect = { toId = it },
@@ -80,7 +85,7 @@ fun FuelToolScreen(args: ToolArgs) {
         }
 
         NumberField(
-            label = "Consumption",
+            label = stringResource(R.string.tools_convert_fuel_consumption),
             value = input,
             onValueChange = { input = it },
             unit = FuelFamily.symbol(fromId),
@@ -88,14 +93,14 @@ fun FuelToolScreen(args: ToolArgs) {
         )
 
         ResultCard(
-            label = "Result",
+            label = resultLabel,
             value = resultValue?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
             unit = FuelFamily.symbol(toId),
             error = when {
                 resultValue == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Result") },
+            onCopy = { copy(it, resultLabel) },
             copyValue = resultValue?.let { Num.formatForCopy(it) },
             onSave = resultValue?.let {
                 {
@@ -122,10 +127,13 @@ fun FuelToolScreen(args: ToolArgs) {
             )
         }
 
-        FormulaCard(
-            formula = "L/100 km = 100 ÷ (km/L) = 235.21 ÷ (mpg US) = 282.48 ÷ (mpg Imp)",
-            explanation = "Fuel consumption is reciprocal: litres per 100 km is the canonical form and every " +
-                "other unit is converted through it. Constants are computed from exact gallon and mile definitions.",
+        // The trip calculator is an interactive panel; its formula caption and
+        // engine note stay there rather than moving into the explainer.
+        ConvertExplanationCards(
+            explanation = ConvertExplanations.build(
+                formula = "L/100 km = 100 ÷ (km/L) = 235.21 ÷ (mpg US) = 282.48 ÷ (mpg Imp)",
+                method = stringResource(R.string.explain_convert_fuel_explanation),
+            ),
         )
 
         FuelTripPanel(args, fmt)
@@ -135,7 +143,9 @@ fun FuelToolScreen(args: ToolArgs) {
 @Composable
 private fun FuelTripPanel(args: ToolArgs, fmt: Fmt) {
     val copy = rememberCopyAction()
-    ExpandablePanel(title = "Trip fuel and cost") {
+    val fuelNeededLabel = stringResource(R.string.tools_convert_fuel_needed)
+    val fuelCostLabel = stringResource(R.string.tools_convert_fuel_cost)
+    ExpandablePanel(title = stringResource(R.string.tools_convert_fuel_trip_panel_title)) {
         var distanceText by rememberSaveable { mutableStateOf("450") }
         var consumptionText by rememberSaveable { mutableStateOf("7.84") }
         var consumptionUnit by rememberSaveable { mutableStateOf("l_100km") }
@@ -155,77 +165,92 @@ private fun FuelTripPanel(args: ToolArgs, fmt: Fmt) {
         val tripValue = (trip as? CalcResult.Ok)?.value
         val error = when {
             distanceText.isBlank() || consumptionText.isBlank() || priceText.isBlank() -> null
-            distance == null -> "Enter a valid distance"
-            consumption == null -> "Enter a valid consumption"
-            price == null -> "Enter a valid price"
-            trip is CalcResult.Err -> trip.error.message
+            distance == null -> stringResource(R.string.tools_convert_fuel_error_valid_distance)
+            consumption == null -> stringResource(R.string.tools_convert_fuel_error_valid_consumption)
+            price == null -> stringResource(R.string.tools_convert_fuel_error_valid_price)
+            trip is CalcResult.Err -> localizedEngineError(trip.error)
             else -> null
         }
 
         NumberField(
-            label = "Trip distance",
+            label = stringResource(R.string.tools_convert_fuel_trip_distance),
             value = distanceText,
             onValueChange = { distanceText = it },
             unit = "km",
-            error = if (distance == null && distanceText.isNotBlank()) "Enter a valid number" else null,
+            error = if (distance == null && distanceText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
         SelectField(
-            label = "Consumption unit",
+            label = stringResource(R.string.tools_convert_fuel_consumption_unit),
             options = options,
             selected = consumptionUnit,
             onSelect = { consumptionUnit = it },
         )
         NumberField(
-            label = "Consumption",
+            label = stringResource(R.string.tools_convert_fuel_consumption),
             value = consumptionText,
             onValueChange = { consumptionText = it },
             unit = FuelFamily.symbol(consumptionUnit),
-            error = if (consumption == null && consumptionText.isNotBlank()) "Enter a valid number" else null,
+            error = if (consumption == null && consumptionText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
         NumberField(
-            label = "Price per litre",
+            label = stringResource(R.string.tools_convert_fuel_price_per_litre),
             value = priceText,
             onValueChange = { priceText = it },
             unit = "per L",
-            error = if (price == null && priceText.isNotBlank()) "Enter a valid number" else null,
+            error = if (price == null && priceText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
 
+        val tripRecord = stringResource(R.string.tools_convert_fuel_record_trip)
+        val tripValueRecord = stringResource(R.string.tools_convert_fuel_record_trip_value)
         ResultCard(
-            label = "Fuel needed",
+            label = fuelNeededLabel,
             value = tripValue?.let { fmt.num(it.fuelLitres, precision = maxOf(fmt.precision, 10)) },
             unit = "L",
             error = when {
                 tripValue == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Fuel needed") },
+            onCopy = { copy(it, fuelNeededLabel) },
             copyValue = tripValue?.let { Num.formatForCopy(it.fuelLitres) },
             onSave = tripValue?.let {
                 {
                     args.onRecord(
-                        "${Num.formatForCopy(distance!!)} km at ${Num.formatForCopy(consumption!!)} " +
-                            "${FuelFamily.symbol(consumptionUnit)}",
-                        "${Num.formatForCopy(it.fuelLitres)} L, cost ${Num.formatForCopy(Num.roundTo(it.cost, 2))}",
+                        tripRecord.format(
+                            Num.formatForCopy(distance!!), Num.formatForCopy(consumption!!),
+                            FuelFamily.symbol(consumptionUnit),
+                        ),
+                        tripValueRecord.format(
+                            Num.formatForCopy(it.fuelLitres),
+                            Num.formatForCopy(Num.roundTo(it.cost, 2)),
+                        ),
                     )
                 }
             },
         )
         if (tripValue != null) {
             ResultCard(
-                label = "Fuel cost",
+                label = fuelCostLabel,
                 value = fmt.num(Num.roundTo(tripValue.cost, 2), precision = 10),
                 caption = "cost = litres × price per litre",
-                onCopy = { copy(it, "Fuel cost") },
+                onCopy = { copy(it, fuelCostLabel) },
                 copyValue = Num.formatForCopy(Num.roundTo(tripValue.cost, 2)),
             )
             if (consumptionUnit != "l_100km") {
                 ResultRow(
-                    label = "Consumption in L/100 km",
+                    label = stringResource(R.string.tools_convert_fuel_consumption_l100km),
                     value = fmt.num(tripValue.litresPer100km, precision = maxOf(fmt.precision, 10)),
                     unit = "L/100km",
                 )
             }
-            tripValue.note?.let { InfoNote(it) }
+            tripValue.note?.let { note ->
+                PanelNote(localizedEngineString(ConvertExplanationProse.text(note), note))
+            }
         }
     }
 }

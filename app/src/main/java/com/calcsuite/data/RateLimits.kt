@@ -30,11 +30,16 @@ object RateLimits {
      * Reads at most [maxChars] characters from [reader], looping because a
      * stream may return fewer characters than requested on each call.
      */
-    fun readTextCapped(reader: Reader, maxChars: Int): String {
+    fun readTextCapped(
+        reader: Reader,
+        maxChars: Int,
+        isCancelled: () -> Boolean = { false },
+    ): String {
         if (maxChars <= 0) return ""
         val buffer = CharArray(minOf(maxChars, 8_192))
         val out = StringBuilder()
         while (out.length < maxChars) {
+            if (isCancelled()) break
             val n = reader.read(buffer, 0, minOf(buffer.size, maxChars - out.length))
             if (n == -1) break
             out.append(buffer, 0, n)

@@ -5,12 +5,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.Num
 import com.calcsuite.core.err
 import com.calcsuite.engine.convert.ShoeSizeEngine
-import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.ResultCard
 import com.calcsuite.ui.components.ResultRow
@@ -19,13 +20,25 @@ import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.ConvertExplanationProse
+import com.calcsuite.ui.i18n.ConvertExplanations
+import com.calcsuite.ui.i18n.localizedEngineErrorWithTokens
+import com.calcsuite.ui.i18n.localizedEngineStringWithTokens
 
 private const val MODE_SIZE = "size"
 private const val MODE_LENGTH = "length"
 
 @Composable
+private fun audienceLabel(audience: ShoeSizeEngine.Audience): String = when (audience) {
+    ShoeSizeEngine.Audience.MEN -> stringResource(R.string.tools_convert_shoe_audience_men)
+    ShoeSizeEngine.Audience.WOMEN -> stringResource(R.string.tools_convert_shoe_audience_women)
+    ShoeSizeEngine.Audience.CHILDREN -> stringResource(R.string.tools_convert_shoe_audience_children)
+}
+
+@Composable
 fun ShoeSizeToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
+    val shoeSizeLabel = stringResource(R.string.tools_convert_shoe_shoe_size)
 
     var audience by rememberSaveable { mutableStateOf(ShoeSizeEngine.Audience.MEN) }
     var mode by rememberSaveable { mutableStateOf(MODE_SIZE) }
@@ -38,10 +51,13 @@ fun ShoeSizeToolScreen(args: ToolArgs) {
         mode == MODE_LENGTH && lengthText.isBlank() -> null
         mode == MODE_SIZE -> ShoeSizeEngine.convert(audience, system, sizeText)
         else -> Num.parseOrNull(lengthText)?.let { ShoeSizeEngine.byFootLength(audience, it) }
-            ?: err(ErrorKind.InvalidInput, "Enter a foot length in millimetres")
+            ?: err(
+                ErrorKind.InvalidInput,
+                stringResource(R.string.tools_convert_shoe_error_foot_length),
+            )
     }
     val match = (attempt as? CalcResult.Ok)?.value
-    val error = (attempt as? CalcResult.Err)?.error?.message
+    val error = (attempt as? CalcResult.Err)?.error?.let { localizedEngineErrorWithTokens(it) }
 
     ToolScaffold(
         title = args.tool.title,
@@ -52,19 +68,22 @@ fun ShoeSizeToolScreen(args: ToolArgs) {
     ) {
         SegmentedChoice(
             options = listOf(
-                ShoeSizeEngine.Audience.MEN to "Men",
-                ShoeSizeEngine.Audience.WOMEN to "Women",
-                ShoeSizeEngine.Audience.CHILDREN to "Children",
+                ShoeSizeEngine.Audience.MEN to stringResource(R.string.tools_convert_shoe_audience_men),
+                ShoeSizeEngine.Audience.WOMEN to stringResource(R.string.tools_convert_shoe_audience_women),
+                ShoeSizeEngine.Audience.CHILDREN to stringResource(R.string.tools_convert_shoe_audience_children),
             ),
             selected = audience,
             onSelect = { audience = it },
-            label = "Audience",
+            label = stringResource(R.string.tools_convert_shoe_audience),
         )
         SegmentedChoice(
-            options = listOf(MODE_SIZE to "Known size", MODE_LENGTH to "Foot length"),
+            options = listOf(
+                MODE_SIZE to stringResource(R.string.tools_convert_shoe_known_size),
+                MODE_LENGTH to stringResource(R.string.tools_convert_shoe_foot_length),
+            ),
             selected = mode,
             onSelect = { mode = it },
-            label = "Find by",
+            label = stringResource(R.string.tools_convert_shoe_find_by),
         )
 
         if (mode == MODE_SIZE) {
@@ -72,10 +91,13 @@ fun ShoeSizeToolScreen(args: ToolArgs) {
                 options = ShoeSizeEngine.systems.map { it.first to it.second },
                 selected = system,
                 onSelect = { system = it },
-                label = "Size system",
+                label = stringResource(R.string.tools_convert_shoe_size_system),
             )
             NumberField(
-                label = "${audience.label} shoe size",
+                label = stringResource(
+                    R.string.tools_convert_shoe_size_label,
+                    audienceLabel(audience),
+                ),
                 value = sizeText,
                 onValueChange = { sizeText = it },
                 unit = ShoeSizeEngine.systems.first { it.first == system }.second,
@@ -83,7 +105,7 @@ fun ShoeSizeToolScreen(args: ToolArgs) {
             )
         } else {
             NumberField(
-                label = "Foot length",
+                label = stringResource(R.string.tools_convert_shoe_foot_length),
                 value = lengthText,
                 onValueChange = { lengthText = it },
                 unit = "mm",
@@ -93,20 +115,38 @@ fun ShoeSizeToolScreen(args: ToolArgs) {
 
         if (match != null) {
             val row = match.row
-            SectionCard(title = "${audience.label} ${if (mode == MODE_SIZE) "size" else "foot length"} conversion") {
+            SectionCard(
+                title = if (mode == MODE_SIZE) {
+                    stringResource(
+                        R.string.tools_convert_shoe_size_conversion_title,
+                        audienceLabel(audience),
+                    )
+                } else {
+                    stringResource(
+                        R.string.tools_convert_shoe_length_conversion_title,
+                        audienceLabel(audience),
+                    )
+                },
+            ) {
                 ResultRow(label = "EU", value = row.eu, emphasis = true)
                 ResultRow(label = "US", value = row.us, emphasis = true)
                 ResultRow(label = "UK", value = row.uk, emphasis = true)
                 ResultRow(label = "JP", value = row.jp, unit = "cm", emphasis = true)
-                ResultRow(label = "Foot length", value = row.footLengthMm.toString(), unit = "mm")
+                ResultRow(
+                    label = stringResource(R.string.tools_convert_shoe_foot_length),
+                    value = row.footLengthMm.toString(),
+                    unit = "mm",
+                )
             }
-            match.note?.let { InfoNote(it) }
-
             ResultCard(
-                label = "Shoe size",
+                label = shoeSizeLabel,
                 value = "EU ${row.eu} · US ${row.us} · UK ${row.uk}",
-                caption = "foot length ${row.footLengthMm} mm · JP ${row.jp} cm",
-                onCopy = { copy(it, "Shoe size") },
+                caption = stringResource(
+                    R.string.tools_convert_shoe_caption,
+                    row.footLengthMm,
+                    row.jp,
+                ),
+                onCopy = { copy(it, shoeSizeLabel) },
                 copyValue = "EU ${row.eu}, US ${row.us}, UK ${row.uk}, JP ${row.jp}",
                 onSave = {
                     args.onRecord(
@@ -123,21 +163,34 @@ fun ShoeSizeToolScreen(args: ToolArgs) {
 
         val table = ShoeSizeEngine.rowsFor(audience)
         ResultRow(
-            label = "Listed range (${audience.label.lowercase()})",
+            label = stringResource(
+                R.string.tools_convert_shoe_listed_range,
+                audienceLabel(audience).lowercase(),
+            ),
             value = "EU ${table.first().eu}–${table.last().eu}",
         )
         ResultRow(
-            label = "Foot lengths",
+            label = stringResource(R.string.tools_convert_shoe_foot_lengths),
             value = "${table.first().footLengthMm}–${table.last().footLengthMm} mm",
         )
 
-        InfoNote(
-            "Shoe lasts differ between brands and models and published tables disagree by half a size at " +
-                "several rows, so treat these equivalents as approximations.",
-        )
-        InfoNote(
-            "Measure a foot in the evening while standing, heel against a wall, and add 5–10 mm of toe room; " +
-                "for children re-measure every few months.",
+        // The listed-range rows above are result data; the prose moves into
+        // the one shared explainer card with the localized engine note first.
+        ConvertExplanationCards(
+            explanation = ConvertExplanations.build(
+                notes = buildList {
+                    match?.note?.let { note ->
+                        add(
+                            localizedEngineStringWithTokens(
+                                ConvertExplanationProse.text(note),
+                                note,
+                            ),
+                        )
+                    }
+                    add(stringResource(R.string.tools_convert_shoe_last_info))
+                    add(stringResource(R.string.tools_convert_shoe_measure_info))
+                },
+            ),
         )
     }
 }

@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared finance strings -->
+    <string name="tools_finance_error_valid_number">请输入有效数字</string>
+    <string name="tools_finance_error_valid_amount">请输入有效金额</string>
+    <string name="tools_finance_error_valid_rate">请输入有效的比率</string>
+    <string name="tools_finance_error_valid_percentage">请输入有效的百分比</string>
+    <string name="tools_finance_error_whole_number">请输入整数</string>
+    <string name="tools_finance_error_amount_negative">金额不能为负数</string>
+    <string name="tools_finance_error_rate_negative">比率不能为负数</string>
+    <string name="tools_finance_principal">本金</string>
+    <string name="tools_finance_interest_label">利息</string>
+    <string name="tools_finance_annual_interest_rate">年利率</string>
+    <string name="tools_finance_total">总计</string>
+    <string name="tools_finance_breakdown">明细</string>
+    <string name="tools_finance_all">全部</string>
+    <string name="tools_finance_unit_years">年</string>
+    <string name="tools_finance_unit_months">个月</string>
+    <string name="tools_finance_duration_years">年</string>
+    <string name="tools_finance_duration_months">月</string>
+
+    <!-- Currency converter -->
+    <string name="tools_finance_currency_error_rates_unavailable">汇率尚不可用 — 点击“刷新”以下载</string>
+    <string name="tools_finance_currency_from">从</string>
+    <string name="tools_finance_currency_to">到</string>
+    <string name="tools_finance_currency_search_placeholder">搜索代码、名称或符号</string>
+    <string name="tools_finance_currency_swap_cd">交换货币</string>
+    <string name="tools_finance_currency_amount">金额</string>
+    <string name="tools_finance_currency_converted_amount">换算后的金额</string>
+    <plurals name="tools_finance_currency_settled_to">
+        <item quantity="other">已为 %2$s 保留 %1$d 位小数</item>
+    </plurals>
+    <string name="tools_finance_currency_rate_label">1 %1$s =</string>
+    <string name="tools_finance_currency_rate">汇率</string>
+    <string name="tools_finance_currency_full_precision_rate">完整精度汇率</string>
+    <string name="tools_finance_currency_rate_data">汇率数据</string>
+    <string name="tools_finance_currency_last_updated">最后更新</string>
+    <string name="tools_finance_currency_fetched">获取时间</string>
+    <string name="tools_finance_currency_provider_update">提供方更新</string>
+    <string name="tools_finance_currency_source">来源</string>
+    <string name="tools_finance_currency_rates_stale">汇率来自 %1$s — 点击“刷新”获取最新汇率</string>
+    <string name="tools_finance_currency_cached_rates">显示的是 %1$s 获取的缓存汇率。</string>
+    <string name="tools_finance_currency_no_cached_rates">暂无缓存汇率。点击“刷新”下载参考汇率（需要联网）。</string>
+    <string name="tools_finance_currency_refreshing">正在刷新…</string>
+    <string name="tools_finance_currency_refresh">刷新</string>
+    <string name="tools_finance_currency_keeping_rates">下载期间继续显示当前汇率…</string>
+    <string name="tools_finance_currency_reference_rates_note">这些是每日发布的参考汇率，仅供参考。银行、银行卡和汇款服务会加收点差与手续费，因此您实际获得的汇率会有所不同。</string>
+
+    <!-- Interest -->
+    <string name="tools_finance_error_principal_required">请输入本金</string>
+    <string name="tools_finance_error_principal_negative">本金不能为负数</string>
+    <string name="tools_finance_error_rate_required">请输入利率</string>
+    <string name="tools_finance_error_duration_required">请输入期限</string>
+    <string name="tools_finance_error_duration_negative">期限不能为负数</string>
+    <string name="tools_finance_error_contribution_negative">存入金额不能为负数</string>
+    <string name="tools_finance_interest_type">计息方式</string>
+    <string name="tools_finance_interest_duration">期限</string>
+    <string name="tools_finance_interest_duration_unit">期限单位</string>
+    <string name="tools_finance_interest_compounding">复利频率</string>
+    <string name="tools_finance_interest_regular_contributions">定期存入</string>
+    <string name="tools_finance_interest_contribution_amount">每次存入金额</string>
+    <string name="tools_finance_interest_contribution_frequency">存入频率</string>
+    <string name="tools_finance_interest_timing_end">期末</string>
+    <string name="tools_finance_interest_timing_beginning">期初</string>
+    <string name="tools_finance_interest_contribution_timing">存入时点</string>
+    <string name="tools_finance_interest_timing_note">期初存入可多获得一个计息期的利息（即付年金）。</string>
+    <string name="tools_finance_interest_final_amount">最终金额</string>
+    <string name="tools_finance_interest_caption_simple">单利：线性增长，不计复利</string>
+    <string name="tools_finance_interest_caption_compound">%1$s，按 %2$s 复利计算</string>
+    <string name="tools_finance_interest_caption_compound_contrib">%1$s，按 %2$s 复利计算，外加定期存入</string>
+    <string name="tools_finance_interest_summary">汇总</string>
+    <string name="tools_finance_interest_earned">所得利息</string>
+    <string name="tools_finance_interest_total_contributed">累计存入</string>
+    <string name="tools_finance_interest_ear">实际年利率 / 年化收益率</string>
+    <string name="tools_finance_interest_compounding_periods">计息期数</string>
+    <string name="tools_finance_interest_approx_note">≈ 连续复利或非整数计息期没有精确的十进制值；最后一步使用双精度计算。整数计息期保持精确。</string>
+    <string name="tools_finance_interest_comparison_title">单利与复利对比（不含定期存入）</string>
+    <string name="tools_finance_interest_simple_interest">单利</string>
+    <string name="tools_finance_interest_compound_interest">复利</string>
+    <string name="tools_finance_interest_difference">差额</string>
+    <string name="tools_finance_interest_growth_title">随时间增长</string>
+    <string name="tools_finance_interest_growth_with_contrib_title">随时间增长（含定期存入）</string>
+    <plurals name="tools_finance_interest_after_years">
+        <item quantity="other">%1$d 年后</item>
+    </plurals>
+    <string name="tools_finance_interest_note">利息采用 20 位十进制运算计算复利；银行的计息和税务规则可能不同，且未考虑通货膨胀。</string>
+    <string name="tools_finance_interest_saved_simple">%1$s，利率 %2$s%%，期限 %3$s %4$s，单利</string>
+    <string name="tools_finance_interest_saved_compound">%1$s，利率 %2$s%%，期限 %3$s %4$s，%5$s</string>
+
+    <!-- Loan -->
+    <string name="tools_finance_loan_monthly">每月</string>
+    <string name="tools_finance_loan_semi_monthly">每月两次</string>
+    <string name="tools_finance_loan_bi_weekly">每两周</string>
+    <string name="tools_finance_loan_weekly">每周</string>
+    <string name="tools_finance_loan_quarterly">每季度</string>
+    <string name="tools_finance_loan_semi_annual">每半年</string>
+    <string name="tools_finance_loan_annual">每年</string>
+    <string name="tools_finance_loan_custom">自定义…</string>
+    <string name="tools_finance_unit_per_month">每月</string>
+    <string name="tools_finance_unit_twice_a_month">每月两次</string>
+    <string name="tools_finance_unit_every_2_weeks">每 2 周</string>
+    <string name="tools_finance_unit_per_week">每周</string>
+    <string name="tools_finance_unit_per_quarter">每季度</string>
+    <string name="tools_finance_unit_per_half_year">每半年</string>
+    <string name="tools_finance_unit_per_year">每年</string>
+    <string name="tools_finance_unit_per_period">每期</string>
+    <string name="tools_finance_loan_error_amount_required">请输入贷款金额</string>
+    <string name="tools_finance_loan_error_principal_positive">本金必须大于零</string>
+    <string name="tools_finance_loan_error_rate_required">请输入年利率</string>
+    <string name="tools_finance_loan_error_rate_negative">利率不能为负数</string>
+    <string name="tools_finance_loan_error_term_required">请输入贷款期限</string>
+    <string name="tools_finance_loan_error_valid_years">请输入有效的年数</string>
+    <string name="tools_finance_loan_error_term_positive">期限必须大于零</string>
+    <string name="tools_finance_loan_error_payments_required">请输入还款次数</string>
+    <string name="tools_finance_loan_error_at_least_one_payment">贷款至少要有一次还款</string>
+    <string name="tools_finance_loan_error_ppy_required">请输入每年还款次数</string>
+    <string name="tools_finance_loan_error_ppy_range">介于 1 和 366 之间</string>
+    <string name="tools_finance_loan_error_extra_negative">额外还款不能为负数</string>
+    <string name="tools_finance_loan_error_oneoff_negative">单次额外还款不能为负数</string>
+    <string name="tools_finance_loan_error_min_one">必须至少为 1</string>
+    <string name="tools_finance_loan_amount">贷款金额</string>
+    <string name="tools_finance_loan_payment_frequency">还款频率</string>
+    <string name="tools_finance_loan_payments_per_year">每年还款次数</string>
+    <string name="tools_finance_loan_term_years">期限（年）</string>
+    <string name="tools_finance_loan_no_of_payments">还款次数</string>
+    <string name="tools_finance_loan_term">贷款期限</string>
+    <string name="tools_finance_loan_term_field">期限</string>
+    <string name="tools_finance_loan_number_of_payments">还款期数</string>
+    <string name="tools_finance_loan_extra_payments">额外还款</string>
+    <string name="tools_finance_loan_extra_per_payment">每次额外还款</string>
+    <string name="tools_finance_loan_oneoff_extra">单次额外还款</string>
+    <string name="tools_finance_loan_oneoff_period">额外还款所在期数</string>
+    <string name="tools_finance_loan_scheduled_payment">计划还款额</string>
+    <string name="tools_finance_loan_payment_clipboard_label">还款额</string>
+    <string name="tools_finance_loan_payoff_caption">需 %1$s 还清（共 %2$d 次还款）；最后一期会吸收分位取整差额</string>
+    <string name="tools_finance_loan_totals">贷款汇总</string>
+    <string name="tools_finance_loan_total_paid">累计还款</string>
+    <string name="tools_finance_loan_total_interest">利息总额</string>
+    <string name="tools_finance_loan_payoff_time">还清所需时间</string>
+    <string name="tools_finance_loan_contractual_payments">合同约定的还款</string>
+    <string name="tools_finance_loan_zero_interest_value" formatted="false">无 — 利率 0%</string>
+    <string name="tools_finance_loan_final_payment">最后一期还款</string>
+    <string name="tools_finance_loan_extra_effect_title">额外还款的效果</string>
+    <string name="tools_finance_loan_interest_saved">节省的利息</string>
+    <string name="tools_finance_loan_payoff_shortened">提前还清时长</string>
+    <string name="tools_finance_loan_shortened_value">%1$s（%2$d 次还款）</string>
+    <string name="tools_finance_loan_without_extras">不含额外还款</string>
+    <string name="tools_finance_loan_total_interest_unit">利息总额</string>
+    <string name="tools_finance_loan_step_rate">i = %1$s%% ÷ 100 ÷ %2$d = %3$s 每期</string>
+    <string name="tools_finance_loan_step_payments">n = %1$d 次还款</string>
+    <string name="tools_finance_loan_step_payment">payment = P × i ÷ (1 − (1 + i)^−n) = %1$s %2$s</string>
+    <plurals name="tools_finance_loan_schedule_title">
+        <item quantity="other">摊销表（显示 %1$d 行）</item>
+    </plurals>
+    <string name="tools_finance_loan_show_periods">显示期数</string>
+    <string name="tools_finance_loan_period">第 %1$d 期</string>
+    <string name="tools_finance_loan_schedule_detail">利息 %1$s · 余额 %2$s</string>
+    <string name="tools_finance_loan_saved_base">%1$s，利率 %2$s%% · %3$s · %4$d 次还款</string>
+    <string name="tools_finance_loan_saved_extras">%1$s，利率 %2$s%% · %3$s · %4$d 次还款（含额外还款）</string>
+
+    <!-- Sales tax -->
+    <string name="tools_finance_tax_error_amount_required">请输入金额</string>
+    <string name="tools_finance_tax_error_rate_required">请输入税率</string>
+    <string name="tools_finance_tax_error_rate_blank">请输入税率</string>
+    <string name="tools_finance_tax_default_state">州</string>
+    <string name="tools_finance_tax_net_amount">净额（税前）</string>
+    <string name="tools_finance_tax_gross_amount">总额（含税）</string>
+    <string name="tools_finance_tax_gross_short">总额（含税）</string>
+    <string name="tools_finance_tax_net_short">净额（不含税）</string>
+    <string name="tools_finance_tax_add">加税</string>
+    <string name="tools_finance_tax_extract">提取税额</string>
+    <string name="tools_finance_tax_question">您想做什么？</string>
+    <string name="tools_finance_tax_split_rate">将税率拆分为多个组成部分</string>
+    <string name="tools_finance_tax_split_description">州税 + 市税 + 区税，各自作用于相同的净额基数</string>
+    <string name="tools_finance_tax_rate">税率</string>
+    <string name="tools_finance_tax_components">税率分项</string>
+    <string name="tools_finance_tax_component_name">名称</string>
+    <string name="tools_finance_tax_component_rate">税率</string>
+    <string name="tools_finance_tax_remove_component_cd">移除第 %1$d 个分项</string>
+    <string name="tools_finance_tax_add_component">添加分项</string>
+    <string name="tools_finance_tax_exact_caption">精确值 — 下方小票各行按整分取整</string>
+    <string name="tools_finance_tax_exact_caption_components">精确值 — 下方分项各行按整分取整</string>
+    <string name="tools_finance_tax_receipt">小票</string>
+    <string name="tools_finance_tax_net">净额</string>
+    <string name="tools_finance_tax_tax">税额</string>
+    <string name="tools_finance_tax_rate_applied">适用税率</string>
+    <string name="tools_finance_tax_tax_exact">税额（精确值）</string>
+    <string name="tools_finance_tax_component_row_label">%1$s（%2$s%%）</string>
+    <string name="tools_finance_tax_total_tax">税额合计</string>
+    <string name="tools_finance_tax_combined_rate">合并税率</string>
+    <string name="tools_finance_tax_extract_note">提取税额将输入金额视为含税金额，并反推 net = gross ÷ (1 + rate)：税额已包含在价格中。</string>
+    <string name="tools_finance_tax_disclaimer_note">各国和商店的税务规则、免税政策与取整方式各不相同；本工具仅进行算术计算，不构成税务建议。</string>
+    <string name="tools_finance_tax_saved_single">%1$s，税率 %2$s%% %3$s</string>
+    <string name="tools_finance_tax_saved_added">已加税</string>
+    <string name="tools_finance_tax_saved_extracted">已提取税额</string>
+    <string name="tools_finance_tax_saved_multiple">%1$s，含 %2$d 个税率分项 %3$s</string>
+    <string name="tools_finance_tax_saved_multiple_added">已加</string>
+    <string name="tools_finance_tax_saved_multiple_extracted">已提取</string>
+
+    <!-- Tip -->
+    <string name="tools_finance_tip_error_bill_required">请输入账单金额</string>
+    <string name="tools_finance_tip_error_bill_negative">账单金额不能为负数</string>
+    <string name="tools_finance_tip_error_tax_negative">税额不能为负数</string>
+    <string name="tools_finance_tip_error_tip_negative">小费比例不能为负数</string>
+    <string name="tools_finance_tip_error_people_required">请输入人数</string>
+    <string name="tools_finance_tip_error_min_people">至少需要 1 人</string>
+    <plurals name="tools_finance_tip_error_max_people">
+        <item quantity="other">最多 %1$d 人</item>
+    </plurals>
+    <string name="tools_finance_tip_bill">账单（税前）</string>
+    <string name="tools_finance_tip_tax">税额（可选）</string>
+    <string name="tools_finance_tip_tip">小费</string>
+    <string name="tools_finance_tip_preset">%1$s%%</string>
+    <string name="tools_finance_tip_split_between">分摊人数</string>
+    <string name="tools_finance_tip_on_pre_tax">按税前金额计算小费</string>
+    <string name="tools_finance_tip_pre_tax_description">关闭：小费比例作用于账单 + 税额</string>
+    <string name="tools_finance_tip_round_total">总额取整</string>
+    <string name="tools_finance_tip_total_to_pay">应付总额</string>
+    <string name="tools_finance_tip_rounded_caption">未取整 %1$s → 取整为 %2$s；差额由小费吸收</string>
+    <string name="tools_finance_tip_caption">分位取整差额由小费吸收；下方各人份额之和精确相等</string>
+    <string name="tools_finance_tip_bill_row">账单</string>
+    <string name="tools_finance_tip_tip_row">小费（%1$s%%）</string>
+    <string name="tools_finance_tip_applied_to">小费计算基数</string>
+    <string name="tools_finance_tip_unit_pre_tax">（税前）</string>
+    <string name="tools_finance_tip_unit_bill_tax">（账单 + 税额）</string>
+    <string name="tools_finance_tip_rounding_adjustment">取整调整</string>
+    <string name="tools_finance_tip_even_split">平均分摊</string>
+    <string name="tools_finance_tip_uneven_pill">%2$d 人中有 %1$d 人多付 1 分</string>
+    <string name="tools_finance_tip_split_title">由 %1$d 人分摊</string>
+    <string name="tools_finance_tip_per_person">每人</string>
+    <string name="tools_finance_tip_tip_per_person">每人小费</string>
+    <string name="tools_finance_tip_person_row">第 %1$d 人 — 小费 %2$s</string>
+    <string name="tools_finance_tip_person_clipboard_label">第 %1$d 人</string>
+    <string name="tools_finance_tip_note">小费习惯因国家和场所而异；百分比由您自行选择，计算器只负责算术计算。</string>
+    <string name="tools_finance_tip_saved">%1$s 账单，小费 %2$s%%，%3$d 人分摊</string>
+
+    <!-- Unit price -->
+    <string name="tools_finance_unit_price_error_price">请输入有效的价格</string>
+    <string name="tools_finance_unit_price_error_quantity">请输入有效的数量</string>
+    <string name="tools_finance_unit_price_product">商品 %1$d</string>
+    <string name="tools_finance_unit_price_compare_by">比较依据</string>
+    <string name="tools_finance_unit_price_dimension_note">仅对同一维度的商品排序：质量（每 kg）、体积（每 L）、数量（每件）或长度（每 m）。</string>
+    <string name="tools_finance_unit_price_name">名称（可选）</string>
+    <string name="tools_finance_unit_price_name_placeholder">例如：面粉</string>
+    <string name="tools_finance_unit_price_remove_cd">移除商品 %1$d</string>
+    <string name="tools_finance_unit_price_price">价格</string>
+    <string name="tools_finance_unit_price_quantity">数量</string>
+    <string name="tools_finance_unit_price_unit">单位</string>
+    <string name="tools_finance_unit_price_discount">折扣（可选）</string>
+    <string name="tools_finance_unit_price_add_product">添加商品</string>
+    <string name="tools_finance_unit_price_empty">请至少为一件商品输入价格和数量。</string>
+    <string name="tools_finance_unit_price_best_value">最划算</string>
+    <string name="tools_finance_unit_price_clipboard_label">单价</string>
+    <string name="tools_finance_unit_price_per_base">每 %1$s</string>
+    <string name="tools_finance_unit_price_best_caption">%1$s：%2$s 可买 %3$s %4$s = %5$s %6$s</string>
+    <plurals name="tools_finance_unit_price_saved_title">
+        <item quantity="other">按 %2$s 比较的 %1$d 件商品</item>
+    </plurals>
+    <string name="tools_finance_unit_price_saved_best">最优：%1$s，%2$s 每 %3$s</string>
+    <string name="tools_finance_unit_price_cheapest">最低价：%1$s</string>
+    <plurals name="tools_finance_unit_price_comparable_count">
+        <item quantity="other">%1$d 件可比商品</item>
+    </plurals>
+    <string name="tools_finance_unit_price_row_label">#%1$d %2$s — %3$s 可买 %4$s %5$s</string>
+    <string name="tools_finance_unit_price_row_label_discount">#%1$d %2$s — %3$s 可买 %4$s %5$s（折扣 %6$s%% 后）</string>
+    <string name="tools_finance_unit_price_discount_note">折扣在换算前先作用于价格，排序始终使用换算后的单价 — 更大的包装不一定更便宜。</string>
+
+    <!-- 设备限定 D：计息方式与复利频率词元 -->
+    <string name="tools_finance_interest_mode_simple">单利</string>
+    <string name="tools_finance_interest_mode_compound">复利</string>
+    <string name="tools_finance_frequency_annual">每年</string>
+    <string name="tools_finance_frequency_semiannual">每半年</string>
+    <string name="tools_finance_frequency_quarterly">每季度</string>
+    <string name="tools_finance_frequency_monthly">每月</string>
+    <string name="tools_finance_frequency_weekly">每周</string>
+    <string name="tools_finance_frequency_daily">每天</string>
+    <string name="tools_finance_frequency_continuous">连续</string>
+    <!-- 补充：单价量纲/单位、公式词元、来源说明与取整选项 -->
+    <string name="tools_finance_dimension_mass">质量</string>
+    <string name="tools_finance_dimension_volume">体积</string>
+    <string name="tools_finance_dimension_count">数量</string>
+    <string name="tools_finance_dimension_length">长度</string>
+    <string name="tools_finance_unit_grams">克</string>
+    <string name="tools_finance_unit_kilograms">千克</string>
+    <string name="tools_finance_unit_ounces">盎司</string>
+    <string name="tools_finance_unit_pounds">磅</string>
+    <string name="tools_finance_unit_millilitres">毫升</string>
+    <string name="tools_finance_unit_litres">升</string>
+    <string name="tools_finance_unit_fluid_ounces_us">美制液体盎司</string>
+    <string name="tools_finance_unit_cups_metric">公制杯（250 mL）</string>
+    <string name="tools_finance_unit_items">件</string>
+    <string name="tools_finance_unit_packs">包</string>
+    <string name="tools_finance_unit_millimetres">毫米</string>
+    <string name="tools_finance_unit_centimetres">厘米</string>
+    <string name="tools_finance_unit_metres">米</string>
+    <string name="tools_finance_unit_inches">英寸</string>
+    <string name="tools_finance_unit_feet">英尺</string>
+    <string name="tools_finance_token_payment">还款额</string>
+    <string name="tools_finance_token_net">净额</string>
+    <string name="tools_finance_token_gross">总额</string>
+    <string name="tools_finance_token_rate">税率</string>
+    <string name="tools_finance_currency_source_label">open.er-api.com（%1$s）</string>
+    <string name="tools_finance_currency_provider_reference_rates">参考汇率</string>
+    <string name="tools_finance_loan_step_payment_localized">%1$s = P × i ÷ (1 − (1 + i)^−n) = %2$s %3$s</string>
+    <string name="tools_finance_tax_extract_note_localized">提取税额将输入金额视为含税金额，并反推 %1$s = %2$s ÷ (1 + %3$s)：税额已包含在价格中。</string>
+    <string name="tools_finance_tip_rounding_none">不取整</string>
+    <string name="tools_finance_tip_rounding_nearest_005">取整到 0.05</string>
+    <string name="tools_finance_tip_rounding_nearest_100">取整到 1.00</string>
+    <string name="tools_finance_tax_default_city">城市</string>
+</resources>

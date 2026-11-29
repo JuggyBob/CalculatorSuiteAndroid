@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Messaggi di errore del motore finanziario (italiano).
+    Le chiavi corrispondono a quelle del file inglese; solo i valori sono tradotti.
+    Convenzione delle chiavi: error_finance_<strumento>_<codice>.
+-->
+<resources>
+    <!-- CurrencyEngine -->
+    <string name="error_finance_currency_unknown_currency">Valuta sconosciuta: %1$s</string>
+    <string name="error_finance_currency_amount_negative">L\'importo non può essere negativo</string>
+    <string name="error_finance_currency_no_rate">Nessun tasso di cambio disponibile per %1$s</string>
+    <string name="error_finance_currency_rate_not_positive">Il tasso per %1$s non è positivo</string>
+    <string name="error_finance_currency_starting_rate_zero">Il tasso iniziale è zero</string>
+
+    <!-- CurrencyRepository / RateParser -->
+    <string name="error_finance_rates_provider_error">Il fornitore dei tassi ha segnalato un errore</string>
+    <string name="error_finance_rates_data_missing">I dati sui tassi mancavano nella risposta del fornitore</string>
+    <string name="error_finance_rates_no_usable_rates">Il fornitore non ha restituito tassi utilizzabili</string>
+    <string name="error_finance_rates_unreadable">Non è stato possibile leggere i dati dei tassi di cambio</string>
+    <string name="error_finance_rates_no_rate">Nessun tasso disponibile per %1$s</string>
+    <string name="error_finance_rates_rate_zero">Il tasso per %1$s è zero</string>
+    <string name="error_finance_rates_invalid_code">Scegli un codice valuta di tre lettere</string>
+    <string name="error_finance_rates_http_error">Il servizio dei tassi di cambio ha restituito HTTP %1$s</string>
+    <string name="error_finance_rates_no_internet">Nessuna connessione internet</string>
+    <string name="error_finance_rates_timeout">Il servizio dei tassi di cambio non ha risposto in tempo</string>
+    <string name="error_finance_rates_unreachable">Impossibile raggiungere il servizio dei tassi di cambio</string>
+
+    <!-- InterestEngine -->
+    <string name="error_finance_interest_contribution_negative">L\'importo del versamento non può essere negativo</string>
+    <string name="error_finance_interest_contribution_continuous">I versamenti regolari richiedono una frequenza periodica, non la capitalizzazione continua</string>
+    <string name="error_finance_interest_result_overflow">Il risultato è troppo grande per essere rappresentato</string>
+    <string name="error_finance_interest_contribution_rate_overflow">Il tasso dei versamenti non è rappresentabile</string>
+    <string name="error_finance_interest_effective_rate_overflow">Il tasso effettivo non è rappresentabile</string>
+    <string name="error_finance_interest_rate_negative">Il tasso non può essere negativo</string>
+    <string name="error_finance_interest_principal_negative">Il capitale non può essere negativo</string>
+    <string name="error_finance_interest_duration_negative">La durata non può essere negativa</string>
+
+    <!-- LoanEngine -->
+    <string name="error_finance_loan_principal_positive">Il capitale deve essere maggiore di zero</string>
+    <string name="error_finance_loan_rate_negative">Il tasso di interesse non può essere negativo</string>
+    <string name="error_finance_loan_ppy_range">Le rate all\'anno devono essere comprese tra 1 e 366</string>
+    <string name="error_finance_loan_extra_negative">La rata aggiuntiva non può essere negativa</string>
+    <string name="error_finance_loan_oneoff_negative">La rata aggiuntiva una tantum non può essere negativa</string>
+    <string name="error_finance_loan_term_or_payments">Inserisci una durata o un numero di rate</string>
+    <string name="error_finance_loan_term_negative">La durata non può essere negativa</string>
+    <string name="error_finance_loan_at_least_one_payment">Il prestito deve avere almeno una rata</string>
+    <string name="error_finance_loan_term_too_long">La durata è troppo lunga (al massimo %1$s rate)</string>
+    <string name="error_finance_loan_oneoff_period_range">Il periodo della rata una tantum deve essere compreso tra 1 e %1$s</string>
+    <string name="error_finance_loan_principal_min">Il capitale deve essere almeno 0.01</string>
+    <string name="error_finance_loan_payment_rounds_to_zero">La rata si arrotonda a zero; aumenta il capitale o accorcia la durata</string>
+    <string name="error_finance_loan_payment_below_interest">La rata periodica non copre gli interessi; controlla il tasso e la durata</string>
+    <string name="error_finance_loan_not_amortising">Il prestito non si ammortizza con queste rate; controlla i dati inseriti</string>
+
+    <!-- TaxEngine -->
+    <string name="error_finance_tax_components_required">Aggiungi almeno una componente dell\'imposta</string>
+    <string name="error_finance_tax_amount_negative">L\'importo non può essere negativo</string>
+    <string name="error_finance_tax_rate_negative">Il tasso non può essere negativo</string>
+
+    <!-- TipEngine -->
+    <string name="error_finance_tip_bill_negative">Il conto non può essere negativo</string>
+    <string name="error_finance_tip_tax_negative">L\'imposta non può essere negativa</string>
+    <string name="error_finance_tip_percentage_negative">La percentuale della mancia non può essere negativa</string>
+    <string name="error_finance_tip_at_least_one_person">È richiesta almeno una persona</string>
+    <string name="error_finance_tip_max_people">Al massimo %1$s persone possono dividere un conto</string>
+    <string name="error_finance_tip_total_overflow">Il totale del conto è troppo grande per essere diviso</string>
+
+    <!-- UnitPriceEngine -->
+    <string name="error_finance_unit_price_quantity_positive">La quantità deve essere maggiore di zero</string>
+    <string name="error_finance_unit_price_price_negative">Il prezzo non può essere negativo</string>
+    <string name="error_finance_unit_price_discount_range">Lo sconto deve essere compreso tra 0 e 100</string>
+    <string name="error_finance_unit_price_products_required">Aggiungi almeno un prodotto da confrontare</string>
+    <string name="error_finance_unit_price_cross_dimension">%1$s è misurato in %2$s (%3$s); non si può confrontare con %4$s (%5$s)</string>
+    <string name="error_finance_unit_price_rejected">%1$s: %2$s</string>
+    <string name="error_finance_unit_price_none_comparable">Nessun prodotto è confrontabile</string>
+</resources>

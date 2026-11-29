@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Screen-level UI text for the catalogue, category, search and tool-host
+     screens. English (en-GB) baseline only; translation agents add the same
+     keys under values-<locale>. Tool titles, descriptions and category labels
+     live in strings_catalog.xml and are resolved by ToolText.kt.
+-->
+<resources>
+    <!-- Tools catalogue -->
+    <string name="screen_tools_title">Outils</string>
+    <string name="screen_tools_search_placeholder">Rechercher des outils</string>
+    <string name="screen_tools_clear_search_cd">Effacer la recherche</string>
+    <string name="screen_tools_favourites_title">Favoris</string>
+    <string name="screen_tools_recent_title">Récents</string>
+    <string name="screen_tools_scientific_title">Calculatrice scientifique</string>
+    <string name="screen_tools_scientific_description">Le clavier scientifique complet avec trigonométrie, puissances, logarithmes et constantes</string>
+    <string name="screen_tools_categories_title">Catégories</string>
+    <string name="screen_tools_ai_title">Résolveur de problèmes par IA</string>
+    <!-- The arrow is notation, not prose: keep it out of translation jobs. -->
+    <string name="screen_tools_ai_description">Photo %1$s outil approprié</string>
+    <string name="screen_tools_no_results">Aucun outil ne correspond à « %1$s »</string>
+    <string name="screen_tools_no_results_hint">Essayez un nom d\'outil, un synonyme ou une catégorie</string>
+    <plurals name="screen_tools_tool_count">
+        <item quantity="one">%1$d outil</item>
+        <item quantity="other">%1$d outils</item>
+        <item quantity="many">%1$d outils</item>
+    </plurals>
+
+    <!-- Category screen -->
+    <string name="screen_category_back_cd">Retour</string>
+    <string name="screen_category_favourite_cd">Favori</string>
+    <plurals name="screen_category_tool_count">
+        <item quantity="one">%1$d outil</item>
+        <item quantity="other">%1$d outils</item>
+        <item quantity="many">%1$d outils</item>
+    </plurals>
+
+    <!-- Search screen -->
+    <string name="screen_search_title">Recherche</string>
+    <string name="screen_search_back_cd">Retour</string>
+    <string name="screen_search_clear_cd">Effacer</string>
+    <!-- Example search terms. Translated alongside the app; each locale should
+         list terms that match its own tool titles/categories as well as the
+         canonical English synonyms. -->
+    <string name="screen_search_examples_terms">“pourcentage”, “hexadécimal”, “mpg”, “IMC”, “circuit” …</string>
+    <string name="screen_search_no_results">Aucun outil ne correspond à « %1$s »</string>
+    <string name="screen_search_no_results_hint">Essayez %1$s</string>
+    <string name="screen_search_related_title">Également dans %1$s</string>
+    <string name="screen_search_favourite_cd">Favori</string>
+    <plurals name="screen_search_placeholder">
+        <item quantity="one">Rechercher %1$d outil</item>
+        <item quantity="other">Rechercher %1$d outils</item>
+        <item quantity="many">Rechercher %1$d outils</item>
+    </plurals>
+
+    <!-- Tool host: defensive "tool unavailable" fallbacks -->
+    <string name="screen_tools_unavailable_title">Outil indisponible</string>
+    <string name="screen_tools_unavailable_subtitle">Ce calcul a été effectué avec un outil qui n\'est pas présent dans cette version</string>
+    <string name="screen_tools_unavailable_body">Aucun outil nommé \"%1$s\" n\'existe dans cette version de l\'application.</string>
+    <string name="screen_tools_unavailable_history_note">Le calcul lui-même est toujours dans votre historique.</string>
+    <string name="screen_tools_unavailable_dispatch_body">Aucun écran n\'est enregistré pour \"%1$s\" dans cette version.</string>
+</resources>

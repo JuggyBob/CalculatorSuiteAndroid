@@ -64,6 +64,10 @@ data class AiToolOutcome(
     val approximate: Boolean = false,
     val method: String = "",
     val input: AiToolInput? = null,
+    /** Resource key for a fixed English headline; the English value stays the fallback. */
+    val headlineKey: String? = null,
+    /** Resource key for a fixed English method label; the English value stays the fallback. */
+    val methodKey: String? = null,
 )
 
 /**
@@ -189,6 +193,7 @@ object AiToolExecutor {
                         steps = value.steps,
                         expression = value.expression,
                         method = "Symbolic differentiation",
+                        methodKey = "ai_method_symbolic_differentiation",
                     ),
                 )
             }
@@ -332,17 +337,20 @@ object AiToolExecutor {
             is CalcResult.Err -> result
             is CalcResult.Ok -> {
                 val value = result.value
+                val noRoots = value.roots.isEmpty()
                 ok(
                     AiToolOutcome(
-                        headline = if (value.roots.isEmpty()) {
+                        headline = if (noRoots) {
                             "No roots were found in that interval."
                         } else {
                             value.roots.joinToString(", ") { root -> formatNumber(root) }
                         },
+                        headlineKey = if (noRoots) "ai_fallback_no_roots_in_interval" else null,
                         steps = value.steps,
                         expression = value.expression,
                         approximate = true,
                         method = "Found by sampling the interval",
+                        methodKey = "ai_method_found_by_sampling",
                     ),
                 )
             }
@@ -361,19 +369,22 @@ object AiToolExecutor {
             is CalcResult.Err -> result
             is CalcResult.Ok -> {
                 val value = result.value
+                val noPoints = value.points.isEmpty()
                 ok(
                     AiToolOutcome(
-                        headline = if (value.points.isEmpty()) {
+                        headline = if (noPoints) {
                             "No stationary points were found in that interval."
                         } else {
                             value.points.joinToString("\n") { (x, y, kind) ->
                                 "x = ${formatNumber(x)}, y = ${formatNumber(y)} ($kind)"
                             }
                         },
+                        headlineKey = if (noPoints) "ai_fallback_no_stationary_points" else null,
                         steps = value.steps,
                         expression = value.expression,
                         approximate = true,
                         method = "Found by sampling the interval",
+                        methodKey = "ai_method_found_by_sampling",
                     ),
                 )
             }
@@ -406,18 +417,26 @@ object AiToolExecutor {
             is OdeResult.Solved -> {
                 val value = result.solution
                 val last = value.numerical?.points?.lastOrNull()
+                val particular = value.particularSolution
+                val general = value.generalSolution
                 val headline = if (last != null) {
                     "The solution ends at y = ${formatNumber(last.y)}"
                 } else {
-                    value.particularSolution ?: value.generalSolution ?: "The equation was solved."
+                    particular ?: general ?: "The equation was solved."
                 }
                 ok(
                     AiToolOutcome(
                         headline = headline,
+                        headlineKey = if (last == null && particular == null && general == null) {
+                            "ai_fallback_equation_solved"
+                        } else {
+                            null
+                        },
                         steps = value.steps,
                         expression = value.equation,
                         approximate = true,
                         method = "Solved numerically",
+                        methodKey = "ai_method_solved_numerically",
                     ),
                 )
             }
@@ -495,6 +514,7 @@ object AiToolExecutor {
             is CalcResult.Err -> result
             is CalcResult.Ok -> {
                 val value = result.value
+                val noRoots = value.realRoots.isEmpty() && value.complexRoots.isEmpty()
                 ok(
                     AiToolOutcome(
                         headline = buildString {
@@ -504,10 +524,11 @@ object AiToolExecutor {
                             value.complexRoots.forEach { root ->
                                 append("x = ${root.text}\n")
                             }
-                            if (value.realRoots.isEmpty() && value.complexRoots.isEmpty()) {
+                            if (noRoots) {
                                 append("There are no roots.")
                             }
                         }.trim(),
+                        headlineKey = if (noRoots) "ai_fallback_no_roots" else null,
                         steps = value.steps,
                         expression = value.standardForm,
                     ),
@@ -563,6 +584,7 @@ object AiToolExecutor {
                         steps = value.steps,
                         expression = value.message,
                         method = "Solved by Cramer's rule",
+                        methodKey = "ai_method_cramers_rule",
                     ),
                 )
             }
@@ -579,6 +601,11 @@ object AiToolExecutor {
                 ok(
                     AiToolOutcome(
                         headline = describeSolution(value.solution),
+                        headlineKey = if (value.solution.intervals.isEmpty()) {
+                            "ai_fallback_no_solution"
+                        } else {
+                            null
+                        },
                         steps = value.steps,
                         expression = text,
                     ),
@@ -691,6 +718,7 @@ object AiToolExecutor {
                         "${formatNumber(angle)}\u00B0",
                         approximate = true,
                         method = "The angle between the two vectors",
+                        methodKey = "ai_method_angle_between_vectors",
                     ),
                 )
             }
@@ -831,6 +859,7 @@ object AiToolExecutor {
                 expression = NodePrinter.print(node),
                 approximate = true,
                 method = "The Fourier coefficients are worked out numerically",
+                methodKey = "ai_method_fourier_numerical",
             ),
         )
     }
@@ -853,7 +882,7 @@ object AiToolExecutor {
             PdeKind.HEAT, PdeKind.WAVE -> {
                 val initial = CalculusParser.parse(initialText)
                 if (initial is CalcResult.Err) return initial
-                val answer = PdeEngine.solve1D(
+                val answer = PdeEngine.solve1DResult(
                     kind = kindValue,
                     initial = (initial as CalcResult.Ok).value,
                     variable = "x",
@@ -865,14 +894,19 @@ object AiToolExecutor {
                     right = 0.0,
                     alpha = 0.1,
                     speed = 1.0,
-                ) ?: return err(ErrorKind.InvalidInput, "The numbers were not acceptable.")
+                )
+                if (answer is CalcResult.Err) return answer
+                val solution = (answer as CalcResult.Ok).value
+                val headlineStep = solution.steps.lastOrNull()
                 ok(
                     AiToolOutcome(
-                        headline = answer.steps.lastOrNull() ?: "The field was computed.",
-                        steps = answer.steps,
+                        headline = headlineStep ?: "The field was computed.",
+                        headlineKey = if (headlineStep == null) "ai_fallback_field_computed" else null,
+                        steps = solution.steps,
                         expression = initialText,
                         approximate = true,
                         method = "The field is worked out numerically",
+                        methodKey = "ai_method_field_numerical",
                     ),
                 )
             }
@@ -887,7 +921,7 @@ object AiToolExecutor {
                 } else {
                     null
                 }
-                val answer = PdeEngine.solve2D(
+                val answer = PdeEngine.solve2DResult(
                     kind = kindValue,
                     boundary = (boundary as CalcResult.Ok).value,
                     source = source,
@@ -896,14 +930,19 @@ object AiToolExecutor {
                     size = length,
                     gridPoints = 30,
                     iterations = 500,
-                ) ?: return err(ErrorKind.InvalidInput, "The numbers were not acceptable.")
+                )
+                if (answer is CalcResult.Err) return answer
+                val solution = (answer as CalcResult.Ok).value
+                val headlineStep = solution.steps.lastOrNull()
                 ok(
                     AiToolOutcome(
-                        headline = answer.steps.lastOrNull() ?: "The field was computed.",
-                        steps = answer.steps,
+                        headline = headlineStep ?: "The field was computed.",
+                        headlineKey = if (headlineStep == null) "ai_fallback_field_computed" else null,
+                        steps = solution.steps,
                         expression = "u_xx + u_yy = f(x, y)",
                         approximate = true,
                         method = "The field is worked out numerically",
+                        methodKey = "ai_method_field_numerical",
                     ),
                 )
             }

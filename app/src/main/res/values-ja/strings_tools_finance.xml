@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    金融ツール画面の日本語テキスト。キーは英語版と同一です。
+    通貨コード・記号、単位記号、数式、ツール ID、エンジンが生成する文字列は翻訳しません。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate,MissingTranslation">
+    <!-- 金融ツール共通 -->
+    <string name="tools_finance_error_valid_number">有効な数値を入力してください</string>
+    <string name="tools_finance_error_valid_amount">有効な金額を入力してください</string>
+    <string name="tools_finance_error_valid_rate">有効なレートを入力してください</string>
+    <string name="tools_finance_error_valid_percentage">有効なパーセントを入力してください</string>
+    <string name="tools_finance_error_whole_number">整数を入力してください</string>
+    <string name="tools_finance_error_amount_negative">金額は負の値にできません</string>
+    <string name="tools_finance_error_rate_negative">レートは負の値にできません</string>
+    <string name="tools_finance_principal">元本</string>
+    <string name="tools_finance_interest_label">利息</string>
+    <string name="tools_finance_annual_interest_rate">年利率</string>
+    <string name="tools_finance_total">合計</string>
+    <string name="tools_finance_breakdown">内訳</string>
+    <string name="tools_finance_all">すべて</string>
+    <string name="tools_finance_unit_years">年</string>
+    <string name="tools_finance_unit_months">か月</string>
+    <string name="tools_finance_duration_years">年</string>
+    <string name="tools_finance_duration_months">か月</string>
+
+    <!-- 通貨換算 -->
+    <string name="tools_finance_currency_error_rates_unavailable">レートがまだありません。「更新」をタップしてダウンロードしてください</string>
+    <string name="tools_finance_currency_from">変換元</string>
+    <string name="tools_finance_currency_to">変換先</string>
+    <string name="tools_finance_currency_search_placeholder">コード、名前、記号で検索</string>
+    <string name="tools_finance_currency_swap_cd">通貨を入れ替える</string>
+    <string name="tools_finance_currency_amount">金額</string>
+    <string name="tools_finance_currency_converted_amount">換算後の金額</string>
+    <plurals name="tools_finance_currency_settled_to">
+        <item quantity="other">%2$s は小数 %1$d 桁に丸められました</item>
+    </plurals>
+    <string name="tools_finance_currency_rate_label">1 %1$s =</string>
+    <string name="tools_finance_currency_rate">レート</string>
+    <string name="tools_finance_currency_full_precision_rate">全精度のレート</string>
+    <string name="tools_finance_currency_rate_data">レートデータ</string>
+    <string name="tools_finance_currency_last_updated">最終更新</string>
+    <string name="tools_finance_currency_fetched">取得</string>
+    <string name="tools_finance_currency_provider_update">提供元の更新</string>
+    <string name="tools_finance_currency_source">出典</string>
+    <string name="tools_finance_currency_rates_stale">レートは %1$s のものです。現在のレートは「更新」をタップしてください</string>
+    <string name="tools_finance_currency_cached_rates">%1$s に取得したキャッシュ済みレートを表示しています。</string>
+    <string name="tools_finance_currency_no_cached_rates">キャッシュ済みのレートはまだありません。「更新」をタップして基準レートをダウンロードしてください（インターネット接続が必要です）。</string>
+    <string name="tools_finance_currency_refreshing">更新中…</string>
+    <string name="tools_finance_currency_refresh">更新</string>
+    <string name="tools_finance_currency_keeping_rates">ダウンロード中は現在のレートを表示したままにしています…</string>
+    <string name="tools_finance_currency_reference_rates_note">これらは参考用として毎日公開されるレートです。銀行、カード会社、送金サービスは独自の差額と手数料を上乗せするため、実際に適用されるレートは異なります。</string>
+
+    <!-- 利息 -->
+    <string name="tools_finance_error_principal_required">元本を入力してください</string>
+    <string name="tools_finance_error_principal_negative">元本は負の値にできません</string>
+    <string name="tools_finance_error_rate_required">利率を入力してください</string>
+    <string name="tools_finance_error_duration_required">期間を入力してください</string>
+    <string name="tools_finance_error_duration_negative">期間は負の値にできません</string>
+    <string name="tools_finance_error_contribution_negative">積立額は負の値にできません</string>
+    <string name="tools_finance_interest_type">利息の種類</string>
+    <string name="tools_finance_interest_duration">期間</string>
+    <string name="tools_finance_interest_duration_unit">期間の単位</string>
+    <string name="tools_finance_interest_compounding">複利計算の頻度</string>
+    <string name="tools_finance_interest_regular_contributions">定期的な積立</string>
+    <string name="tools_finance_interest_contribution_amount">積立額</string>
+    <string name="tools_finance_interest_contribution_frequency">積立の頻度</string>
+    <string name="tools_finance_interest_timing_end">期末</string>
+    <string name="tools_finance_interest_timing_beginning">期初</string>
+    <string name="tools_finance_interest_contribution_timing">積立のタイミング</string>
+    <string name="tools_finance_interest_timing_note">期初の積立は追加で 1 期分の利息がつきます（期初年金）。</string>
+    <string name="tools_finance_interest_final_amount">最終金額</string>
+    <string name="tools_finance_interest_caption_simple">単利：線形に増加し、複利はありません</string>
+    <string name="tools_finance_interest_caption_compound">%1$s、複利計算の頻度は %2$s</string>
+    <string name="tools_finance_interest_caption_compound_contrib">%1$s、複利計算の頻度は %2$s、定期的な積立あり</string>
+    <string name="tools_finance_interest_summary">概要</string>
+    <string name="tools_finance_interest_earned">得られた利息</string>
+    <string name="tools_finance_interest_total_contributed">積立額の合計</string>
+    <string name="tools_finance_interest_ear">EAR / APY</string>
+    <string name="tools_finance_interest_compounding_periods">複利の期数</string>
+    <string name="tools_finance_interest_approx_note">≈ 連続複利や期数が小数の場合は厳密な十進数値がありません。最後の計算は倍精度で行われます。整数の期数では厳密な値になります。</string>
+    <string name="tools_finance_interest_comparison_title">単利と複利の比較（積立なし）</string>
+    <string name="tools_finance_interest_simple_interest">単利</string>
+    <string name="tools_finance_interest_compound_interest">複利</string>
+    <string name="tools_finance_interest_difference">差</string>
+    <string name="tools_finance_interest_growth_title">経過による増加</string>
+    <string name="tools_finance_interest_growth_with_contrib_title">経過による増加（積立あり）</string>
+    <plurals name="tools_finance_interest_after_years">
+        <item quantity="other">%1$d 年後</item>
+    </plurals>
+    <string name="tools_finance_interest_note">利息は 20 桁の十進演算で計算されます。銀行の利息や税の規則は異なる場合があり、インフレは考慮されていません。</string>
+    <string name="tools_finance_interest_saved_simple">%1$s、年率 %2$s%%、期間 %3$s %4$s、単利</string>
+    <string name="tools_finance_interest_saved_compound">%1$s、年率 %2$s%%、期間 %3$s %4$s、%5$s</string>
+
+    <!-- ローン -->
+    <string name="tools_finance_loan_monthly">毎月</string>
+    <string name="tools_finance_loan_semi_monthly">月 2 回</string>
+    <string name="tools_finance_loan_bi_weekly">2 週間ごと</string>
+    <string name="tools_finance_loan_weekly">毎週</string>
+    <string name="tools_finance_loan_quarterly">四半期ごと</string>
+    <string name="tools_finance_loan_semi_annual">半年ごと</string>
+    <string name="tools_finance_loan_annual">毎年</string>
+    <string name="tools_finance_loan_custom">カスタム…</string>
+    <string name="tools_finance_unit_per_month">1 か月あたり</string>
+    <string name="tools_finance_unit_twice_a_month">月 2 回</string>
+    <string name="tools_finance_unit_every_2_weeks">2 週間ごと</string>
+    <string name="tools_finance_unit_per_week">1 週間あたり</string>
+    <string name="tools_finance_unit_per_quarter">四半期あたり</string>
+    <string name="tools_finance_unit_per_half_year">半年あたり</string>
+    <string name="tools_finance_unit_per_year">1 年あたり</string>
+    <string name="tools_finance_unit_per_period">1 期あたり</string>
+    <string name="tools_finance_loan_error_amount_required">ローン金額を入力してください</string>
+    <string name="tools_finance_loan_error_principal_positive">元本は 0 より大きくしてください</string>
+    <string name="tools_finance_loan_error_rate_required">年利率を入力してください</string>
+    <string name="tools_finance_loan_error_rate_negative">利率は負の値にできません</string>
+    <string name="tools_finance_loan_error_term_required">期間を入力してください</string>
+    <string name="tools_finance_loan_error_valid_years">有効な年数を入力してください</string>
+    <string name="tools_finance_loan_error_term_positive">期間は 0 より大きくしてください</string>
+    <string name="tools_finance_loan_error_payments_required">返済回数を入力してください</string>
+    <string name="tools_finance_loan_error_at_least_one_payment">返済は 1 回以上必要です</string>
+    <string name="tools_finance_loan_error_ppy_required">年あたりの返済回数を入力してください</string>
+    <string name="tools_finance_loan_error_ppy_range">1～366 の間で入力してください</string>
+    <string name="tools_finance_loan_error_extra_negative">追加返済額は負の値にできません</string>
+    <string name="tools_finance_loan_error_oneoff_negative">一時的な追加返済額は負の値にできません</string>
+    <string name="tools_finance_loan_error_min_one">1 以上で入力してください</string>
+    <string name="tools_finance_loan_amount">ローン金額</string>
+    <string name="tools_finance_loan_payment_frequency">返済頻度</string>
+    <string name="tools_finance_loan_payments_per_year">年あたりの返済回数</string>
+    <string name="tools_finance_loan_term_years">期間（年）</string>
+    <string name="tools_finance_loan_no_of_payments">返済回数</string>
+    <string name="tools_finance_loan_term">ローン期間</string>
+    <string name="tools_finance_loan_term_field">期間</string>
+    <string name="tools_finance_loan_number_of_payments">返済回数</string>
+    <string name="tools_finance_loan_extra_payments">追加返済</string>
+    <string name="tools_finance_loan_extra_per_payment">毎回の追加返済額</string>
+    <string name="tools_finance_loan_oneoff_extra">一時的な追加返済</string>
+    <string name="tools_finance_loan_oneoff_period">追加返済を行う期</string>
+    <string name="tools_finance_loan_scheduled_payment">予定返済額</string>
+    <string name="tools_finance_loan_payment_clipboard_label">返済額</string>
+    <string name="tools_finance_loan_payoff_caption">%1$s で完済します（返済 %2$d 回）。最後の返済でセント未満の丸めを吸収します。</string>
+    <string name="tools_finance_loan_totals">ローンの合計</string>
+    <string name="tools_finance_loan_total_paid">支払総額</string>
+    <string name="tools_finance_loan_total_interest">利息の合計</string>
+    <string name="tools_finance_loan_payoff_time">完済までの期間</string>
+    <string name="tools_finance_loan_contractual_payments">契約上の返済額</string>
+    <string name="tools_finance_loan_zero_interest_value" formatted="false">なし — 金利 0%</string>
+    <string name="tools_finance_loan_final_payment">最終返済額</string>
+    <string name="tools_finance_loan_extra_effect_title">追加返済の効果</string>
+    <string name="tools_finance_loan_interest_saved">節約した利息</string>
+    <string name="tools_finance_loan_payoff_shortened">完済の短縮</string>
+    <string name="tools_finance_loan_shortened_value">%1$s（返済 %2$d 回分）</string>
+    <string name="tools_finance_loan_without_extras">追加返済なし</string>
+    <string name="tools_finance_loan_total_interest_unit">利息の合計</string>
+    <string name="tools_finance_loan_step_rate">i = %1$s%% ÷ 100 ÷ %2$d = %3$s（1 期あたり）</string>
+    <string name="tools_finance_loan_step_payments">n = %1$d 回の返済</string>
+    <string name="tools_finance_loan_step_payment">payment = P × i ÷ (1 − (1 + i)^−n) = %1$s %2$s</string>
+    <plurals name="tools_finance_loan_schedule_title">
+        <item quantity="other">償却表（%1$d 行を表示）</item>
+    </plurals>
+    <string name="tools_finance_loan_show_periods">期を表示</string>
+    <string name="tools_finance_loan_period">第 %1$d 期</string>
+    <string name="tools_finance_loan_schedule_detail">利息 %1$s · 残高 %2$s</string>
+    <string name="tools_finance_loan_saved_base">%1$s、年率 %2$s%%、期間 %3$s、返済 %4$d 回</string>
+    <string name="tools_finance_loan_saved_extras">%1$s、年率 %2$s%%、期間 %3$s、返済 %4$d 回（追加返済あり）</string>
+
+    <!--  sales tax  -->
+    <string name="tools_finance_tax_error_amount_required">金額を入力してください</string>
+    <string name="tools_finance_tax_error_rate_required">税率を入力してください</string>
+    <string name="tools_finance_tax_error_rate_blank">レートを入力してください</string>
+    <string name="tools_finance_tax_default_state">州</string>
+    <string name="tools_finance_tax_net_amount">税抜金額</string>
+    <string name="tools_finance_tax_gross_amount">税込金額</string>
+    <string name="tools_finance_tax_gross_short">税込</string>
+    <string name="tools_finance_tax_net_short">税抜</string>
+    <string name="tools_finance_tax_add">税を加える</string>
+    <string name="tools_finance_tax_extract">税を抽出</string>
+    <string name="tools_finance_tax_question">何を計算しますか？</string>
+    <string name="tools_finance_tax_split_rate">税率を複数の要素に分ける</string>
+    <string name="tools_finance_tax_split_description">州 + 市 + 地区の税率を、それぞれ同じ税抜金額に適用します</string>
+    <string name="tools_finance_tax_rate">税率</string>
+    <string name="tools_finance_tax_components">税の要素</string>
+    <string name="tools_finance_tax_component_name">名前</string>
+    <string name="tools_finance_tax_component_rate">税率</string>
+    <string name="tools_finance_tax_remove_component_cd">要素 %1$d を削除</string>
+    <string name="tools_finance_tax_add_component">要素を追加</string>
+    <string name="tools_finance_tax_exact_caption">厳密な値です。下の明細行はセント単位に丸められています</string>
+    <string name="tools_finance_tax_exact_caption_components">厳密な値です。下の要素ごとの行はセント単位に丸められています</string>
+    <string name="tools_finance_tax_receipt">領収書</string>
+    <string name="tools_finance_tax_net">税抜</string>
+    <string name="tools_finance_tax_tax">税</string>
+    <string name="tools_finance_tax_rate_applied">適用した税率</string>
+    <string name="tools_finance_tax_tax_exact">税（厳密値）</string>
+    <string name="tools_finance_tax_component_row_label">%1$s（%2$s%%）</string>
+    <string name="tools_finance_tax_total_tax">税の合計</string>
+    <string name="tools_finance_tax_combined_rate">合計税率</string>
+    <string name="tools_finance_tax_extract_note">入力金額を税込として扱い、net = gross ÷ (1 + rate) で税抜を求めます。税は価格にすでに含まれています。</string>
+    <string name="tools_finance_tax_disclaimer_note">税の規則、免除、丸め方は国や店によって異なります。このツールは計算のみを行い、税務上の助言ではありません。</string>
+    <string name="tools_finance_tax_saved_single">%1$s、税率 %2$s%% %3$s</string>
+    <string name="tools_finance_tax_saved_added">税を加算</string>
+    <string name="tools_finance_tax_saved_extracted">税を抽出</string>
+    <string name="tools_finance_tax_saved_multiple">%1$s、%2$d 件の税の要素 %3$s</string>
+    <string name="tools_finance_tax_saved_multiple_added">加算</string>
+    <string name="tools_finance_tax_saved_multiple_extracted">抽出</string>
+
+    <!-- チップ -->
+    <string name="tools_finance_tip_error_bill_required">請求金額を入力してください</string>
+    <string name="tools_finance_tip_error_bill_negative">請求金額は負の値にできません</string>
+    <string name="tools_finance_tip_error_tax_negative">税は負の値にできません</string>
+    <string name="tools_finance_tip_error_tip_negative">チップの割合は負の値にできません</string>
+    <string name="tools_finance_tip_error_people_required">人数を入力してください</string>
+    <string name="tools_finance_tip_error_min_people">1 人以上が必要です</string>
+    <plurals name="tools_finance_tip_error_max_people">
+        <item quantity="other">最大 %1$d 人</item>
+    </plurals>
+    <string name="tools_finance_tip_bill">請求金額（税抜）</string>
+    <string name="tools_finance_tip_tax">税（任意）</string>
+    <string name="tools_finance_tip_tip">チップ</string>
+    <string name="tools_finance_tip_preset">%1$s%%</string>
+    <string name="tools_finance_tip_split_between">割り勘の人数</string>
+    <string name="tools_finance_tip_on_pre_tax">税抜金額に対するチップ</string>
+    <string name="tools_finance_tip_pre_tax_description">オフの場合、チップの割合は請求金額 + 税に適用されます</string>
+    <string name="tools_finance_tip_round_total">合計を丸める</string>
+    <string name="tools_finance_tip_total_to_pay">支払う合計</string>
+    <string name="tools_finance_tip_rounded_caption">丸め前 %1$s → 丸め後 %2$s。差額はチップで吸収されます</string>
+    <string name="tools_finance_tip_caption">チップがセントの丸めを吸収するため、下の分担額の合計はぴったりになります</string>
+    <string name="tools_finance_tip_bill_row">請求金額</string>
+    <string name="tools_finance_tip_tip_row">チップ（%1$s%%）</string>
+    <string name="tools_finance_tip_applied_to">チップの計算対象</string>
+    <string name="tools_finance_tip_unit_pre_tax">（税抜）</string>
+    <string name="tools_finance_tip_unit_bill_tax">（請求金額 + 税）</string>
+    <string name="tools_finance_tip_rounding_adjustment">丸めの調整</string>
+    <string name="tools_finance_tip_even_split">均等に割り勘</string>
+    <string name="tools_finance_tip_uneven_pill">%2$d 人のうち %1$d 人が 1 セント多く支払います</string>
+    <string name="tools_finance_tip_split_title">%1$d 人で割り勘</string>
+    <string name="tools_finance_tip_per_person">1 人あたり</string>
+    <string name="tools_finance_tip_tip_per_person">1 人あたりのチップ</string>
+    <string name="tools_finance_tip_person_row">%1$d 人目：チップ %2$s</string>
+    <string name="tools_finance_tip_person_clipboard_label">%1$d 人目</string>
+    <string name="tools_finance_tip_note">チップの習慣は国や店によって異なります。割合は任意で、この電卓は計算のみを行います。</string>
+    <string name="tools_finance_tip_saved">請求金額 %1$s、チップ %2$s%%、%3$d 人で割り勘</string>
+
+    <!-- 単価 -->
+    <string name="tools_finance_unit_price_error_price">有効な価格を入力してください</string>
+    <string name="tools_finance_unit_price_error_quantity">有効な数量を入力してください</string>
+    <string name="tools_finance_unit_price_product">商品 %1$d</string>
+    <string name="tools_finance_unit_price_compare_by">比較の基準</string>
+    <string name="tools_finance_unit_price_dimension_note">同じ種類の商品だけを比較してください：質量（kg あたり）、体積（L あたり）、個数（1 個あたり）、長さ（m あたり）。</string>
+    <string name="tools_finance_unit_price_name">名前（任意）</string>
+    <string name="tools_finance_unit_price_name_placeholder">例：小麦粉</string>
+    <string name="tools_finance_unit_price_remove_cd">商品 %1$d を削除</string>
+    <string name="tools_finance_unit_price_price">価格</string>
+    <string name="tools_finance_unit_price_quantity">数量</string>
+    <string name="tools_finance_unit_price_unit">単位</string>
+    <string name="tools_finance_unit_price_discount">割引（任意）</string>
+    <string name="tools_finance_unit_price_add_product">商品を追加</string>
+    <string name="tools_finance_unit_price_empty">少なくとも 1 つの商品に価格と数量を入力してください。</string>
+    <string name="tools_finance_unit_price_best_value">最もお得</string>
+    <string name="tools_finance_unit_price_clipboard_label">単価</string>
+    <string name="tools_finance_unit_price_per_base">%1$s あたり</string>
+    <string name="tools_finance_unit_price_best_caption">%1$s：%2$s（%3$s %4$s）= %5$s %6$s</string>
+    <plurals name="tools_finance_unit_price_saved_title">
+        <item quantity="other">%2$s で %1$d 件の商品を比較</item>
+    </plurals>
+    <string name="tools_finance_unit_price_saved_best">最安：%1$s、%3$s あたり %2$s</string>
+    <string name="tools_finance_unit_price_cheapest">最安：%1$s</string>
+    <plurals name="tools_finance_unit_price_comparable_count">
+        <item quantity="other">比較可能な商品 %1$d 件</item>
+    </plurals>
+    <string name="tools_finance_unit_price_row_label">#%1$d %2$s：%3$s（%4$s %5$s）</string>
+    <string name="tools_finance_unit_price_row_label_discount">#%1$d %2$s：%3$s（%4$s %5$s、%6$s%% 割引後）</string>
+    <string name="tools_finance_unit_price_discount_note">割引は正規化前の価格に適用され、順位付けは常に正規化後の単価で行われます。大きなパックが自動的に安くなるとは限りません。</string>
+
+    <!-- デバイス固有 D：利子の種類と複利計算の頻度のトークン -->
+    <string name="tools_finance_interest_mode_simple">単利</string>
+    <string name="tools_finance_interest_mode_compound">複利</string>
+    <string name="tools_finance_frequency_annual">毎年</string>
+    <string name="tools_finance_frequency_semiannual">半年ごと</string>
+    <string name="tools_finance_frequency_quarterly">四半期ごと</string>
+    <string name="tools_finance_frequency_monthly">毎月</string>
+    <string name="tools_finance_frequency_weekly">毎週</string>
+    <string name="tools_finance_frequency_daily">毎日</string>
+    <string name="tools_finance_frequency_continuous">連続</string>
+
+    <!-- 単価の次元と販売単位 -->
+    <string name="tools_finance_dimension_mass">質量</string>
+    <string name="tools_finance_dimension_volume">体積</string>
+    <string name="tools_finance_dimension_count">個数</string>
+    <string name="tools_finance_dimension_length">長さ</string>
+    <string name="tools_finance_unit_grams">グラム</string>
+    <string name="tools_finance_unit_kilograms">キログラム</string>
+    <string name="tools_finance_unit_ounces">オンス</string>
+    <string name="tools_finance_unit_pounds">ポンド</string>
+    <string name="tools_finance_unit_millilitres">ミリリットル</string>
+    <string name="tools_finance_unit_litres">リットル</string>
+    <string name="tools_finance_unit_fluid_ounces_us">US 液量オンス</string>
+    <string name="tools_finance_unit_cups_metric">計量カップ (250 mL)</string>
+    <string name="tools_finance_unit_items">個</string>
+    <string name="tools_finance_unit_packs">パック</string>
+    <string name="tools_finance_unit_millimetres">ミリメートル</string>
+    <string name="tools_finance_unit_centimetres">センチメートル</string>
+    <string name="tools_finance_unit_metres">メートル</string>
+    <string name="tools_finance_unit_inches">インチ</string>
+    <string name="tools_finance_unit_feet">フィート</string>
+
+    <!-- 数式に渡す語（ローカライズ済みの式で使用） -->
+    <string name="tools_finance_token_payment">返済額</string>
+    <string name="tools_finance_token_net">税抜金額</string>
+    <string name="tools_finance_token_gross">税込金額</string>
+    <string name="tools_finance_token_rate">税率</string>
+
+    <!-- 通貨・計算手順・丸めの選択肢 -->
+    <string name="tools_finance_currency_source_label">open.er-api.com (%1$s)</string>
+    <string name="tools_finance_currency_provider_reference_rates">参考レート</string>
+    <string name="tools_finance_loan_step_payment_localized">%1$s = P × i ÷ (1 − (1 + i)^−n) = %2$s %3$s</string>
+    <string name="tools_finance_tax_extract_note_localized">入力金額を税込として扱い、%1$s = %2$s ÷ (1 + %3$s) で税抜を求めます。税は価格にすでに含まれています。</string>
+    <string name="tools_finance_tip_rounding_none">丸めなし</string>
+    <string name="tools_finance_tip_rounding_nearest_005">0.05 単位に丸める</string>
+    <string name="tools_finance_tip_rounding_nearest_100">1.00 単位に丸める</string>
+    <string name="tools_finance_tax_default_city">市</string>
+</resources>

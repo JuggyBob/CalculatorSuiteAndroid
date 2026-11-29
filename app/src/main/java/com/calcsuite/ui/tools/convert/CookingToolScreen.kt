@@ -11,14 +11,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.convert.CookingEngine
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.components.ExpandablePanel
 import com.calcsuite.ui.components.Fmt
-import com.calcsuite.ui.components.FormulaCard
-import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.Option
 import com.calcsuite.ui.components.ResultCard
@@ -28,12 +29,14 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.ConvertExplanations
 import java.math.BigDecimal
 
 @Composable
 fun CookingToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val resultLabel = stringResource(R.string.tools_convert_result)
 
     var fromId by rememberSaveable { mutableStateOf("cup_us") }
     var toId by rememberSaveable { mutableStateOf("mL") }
@@ -51,9 +54,9 @@ fun CookingToolScreen(args: ToolArgs) {
     val resultValue = (conversion as? CalcResult.Ok)?.value
     val error = when {
         input.isBlank() -> null
-        parsed == null -> "Enter a valid number"
-        !sameDimension -> "Volume ↔ mass needs a density — open the panel below"
-        conversion is CalcResult.Err -> conversion.error.message
+        parsed == null -> stringResource(R.string.tools_convert_error_valid_number)
+        !sameDimension -> stringResource(R.string.tools_convert_cooking_need_density)
+        conversion is CalcResult.Err -> localizedEngineError(conversion.error)
         else -> null
     }
 
@@ -69,14 +72,14 @@ fun CookingToolScreen(args: ToolArgs) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             SelectField(
-                label = "From",
+                label = stringResource(R.string.tools_convert_from),
                 options = options,
                 selected = fromId,
                 onSelect = { fromId = it },
                 modifier = Modifier.weight(1f),
             )
             SelectField(
-                label = "To",
+                label = stringResource(R.string.tools_convert_to),
                 options = options,
                 selected = toId,
                 onSelect = { toId = it },
@@ -85,7 +88,7 @@ fun CookingToolScreen(args: ToolArgs) {
         }
 
         NumberField(
-            label = "Amount",
+            label = stringResource(R.string.tools_convert_cooking_amount),
             value = input,
             onValueChange = { input = it },
             unit = from?.symbol ?: "",
@@ -93,14 +96,14 @@ fun CookingToolScreen(args: ToolArgs) {
         )
 
         ResultCard(
-            label = "Result",
+            label = resultLabel,
             value = resultValue?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
             unit = to?.symbol,
             error = when {
                 resultValue == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Result") },
+            onCopy = { copy(it, resultLabel) },
             copyValue = resultValue?.let { Num.formatForCopy(it) },
             onSave = resultValue?.let {
                 {
@@ -123,14 +126,20 @@ fun CookingToolScreen(args: ToolArgs) {
             )
         }
 
-        FormulaCard(
-            formula = "mass = volume × density        volume = mass ÷ density",
-            explanation = "Spoons, cups and millilitres are volumes; grams, ounces and pounds are masses. " +
-                "Within one dimension the conversion is a fixed factor; across dimensions a density is required.",
-            variables = listOf(
-                "density" to "ingredient density in g/mL",
-                "cup (US)" to "236.5882365 mL",
-                "cup (Imp)" to "284.130625 mL",
+        // The density panel below is an interactive input control; it stays
+        // outside the explainer together with its own InfoNote and ResultCard.
+        ConvertExplanationCards(
+            explanation = ConvertExplanations.build(
+                formula = stringResource(R.string.explain_convert_cooking_formula),
+                symbols = listOf(
+                    stringResource(R.string.explain_convert_cooking_var_density_symbol) to
+                        stringResource(R.string.explain_convert_cooking_var_density, "g/mL"),
+                    stringResource(R.string.tools_convert_cooking_cup_us_label) to
+                        stringResource(R.string.explain_convert_cooking_var_cup_us),
+                    stringResource(R.string.tools_convert_cooking_cup_imp_label) to
+                        stringResource(R.string.explain_convert_cooking_var_cup_imp),
+                ),
+                method = stringResource(R.string.explain_convert_cooking_explanation),
             ),
         )
 
@@ -148,7 +157,8 @@ private fun DensityPanel(
     parsed: BigDecimal?,
 ) {
     val copy = rememberCopyAction()
-    ExpandablePanel(title = "Convert between mass and volume (density)") {
+    val resultLabel = stringResource(R.string.tools_convert_result)
+    ExpandablePanel(title = stringResource(R.string.tools_convert_cooking_density_panel_title)) {
         var ingredientName by rememberSaveable { mutableStateOf(CookingEngine.ingredients.first().name) }
         var densityText by rememberSaveable { mutableStateOf("1.0") }
 
@@ -167,14 +177,14 @@ private fun DensityPanel(
         val resultValue = (conversion as? CalcResult.Ok)?.value
         val error = when {
             input.isBlank() || densityText.isBlank() -> null
-            parsed == null -> "Enter a valid amount"
-            density == null -> "Enter a valid density"
-            conversion is CalcResult.Err -> conversion.error.message
+            parsed == null -> stringResource(R.string.tools_convert_cooking_error_valid_amount)
+            density == null -> stringResource(R.string.tools_convert_cooking_error_valid_density)
+            conversion is CalcResult.Err -> localizedEngineError(conversion.error)
             else -> null
         }
 
         SelectField(
-            label = "Ingredient",
+            label = stringResource(R.string.tools_convert_cooking_ingredient),
             options = ingredientOptions,
             selected = ingredientName,
             onSelect = { name ->
@@ -183,50 +193,61 @@ private fun DensityPanel(
             },
         )
         NumberField(
-            label = "Density",
+            label = stringResource(R.string.tools_convert_cooking_density),
             value = densityText,
             onValueChange = { densityText = it },
             unit = "g/mL",
-            error = if (density == null && densityText.isNotBlank()) "Enter a valid number" else null,
+            error = if (density == null && densityText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Column(Modifier.weight(1f)) {
-                ResultRow(label = "From", value = from?.label ?: fromId, unit = from?.symbol)
+                ResultRow(
+                    label = stringResource(R.string.tools_convert_from),
+                    value = from?.label ?: fromId,
+                    unit = from?.symbol,
+                )
             }
             Column(Modifier.weight(1f)) {
-                ResultRow(label = "To", value = to?.label ?: toId, unit = to?.symbol)
+                ResultRow(
+                    label = stringResource(R.string.tools_convert_to),
+                    value = to?.label ?: toId,
+                    unit = to?.symbol,
+                )
             }
         }
+        val densityRecord = stringResource(R.string.tools_convert_cooking_record_density, densityText)
         ResultCard(
-            label = "Result (with density)",
+            label = stringResource(R.string.tools_convert_cooking_result_with_density),
             value = resultValue?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
             unit = to?.symbol,
-            caption = "using ${ingredientName.lowercase()} at ${densityText.ifBlank { "?" }} g/mL",
+            caption = stringResource(
+                R.string.tools_convert_cooking_caption,
+                ingredientName.lowercase(),
+                densityText.ifBlank { "?" },
+            ),
             error = when {
                 resultValue == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Result") },
+            onCopy = { copy(it, resultLabel) },
             copyValue = resultValue?.let { Num.formatForCopy(it) },
             onSave = resultValue?.let {
                 {
                     args.onRecord(
-                        "${Num.formatForCopy(parsed!!)} ${from?.symbol} ${fromId} → ${to?.symbol} " +
-                            "at ${densityText} g/mL",
+                        "${Num.formatForCopy(parsed!!)} ${from?.symbol} ${fromId} → ${to?.symbol} $densityRecord",
                         "${Num.formatForCopy(it)} ${to?.symbol}",
                     )
                 }
             },
         )
-        InfoNote(
-            "Densities follow USDA / King Arthur Baking ingredient weight charts and vary with packing: " +
-                "a cup of sifted flour weighs noticeably less than a packed cup.",
-        )
+        PanelNote(stringResource(R.string.tools_convert_cooking_density_info))
         ResultRow(
-            label = "Typical water reference",
+            label = stringResource(R.string.tools_convert_cooking_water_reference),
             value = "${fmt.num(BigDecimal.ONE, precision = 4)} g/mL",
         )
     }

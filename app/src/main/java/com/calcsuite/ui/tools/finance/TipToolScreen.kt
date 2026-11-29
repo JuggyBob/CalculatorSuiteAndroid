@@ -12,11 +12,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.finance.TipEngine
-import com.calcsuite.ui.components.FormulaCard
+import com.calcsuite.ui.components.ExplanationCards
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.Pill
@@ -28,6 +31,8 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedRounding
 import com.calcsuite.ui.tools.ToolArgs
 import java.math.BigDecimal
 
@@ -40,6 +45,10 @@ import java.math.BigDecimal
 fun TipToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val copyTotalLabel = stringResource(R.string.tools_finance_total)
+    val copyBillLabel = stringResource(R.string.tools_finance_tip_bill_row)
+    val copyTaxLabel = stringResource(R.string.tools_finance_tax_tax)
+    val copyTipLabel = stringResource(R.string.tools_finance_tip_tip)
 
     var bill by rememberSaveable { mutableStateOf("100") }
     var tax by rememberSaveable { mutableStateOf("") }
@@ -58,28 +67,32 @@ fun TipToolScreen(args: ToolArgs) {
     val rounding = TipEngine.RoundingOption.byId(roundingId) ?: TipEngine.RoundingOption.NONE
 
     val billError = when {
-        bill.isBlank() -> "Enter the bill amount"
-        billValue == null -> "Enter a valid amount"
-        billValue.signum() < 0 -> "Bill must not be negative"
+        bill.isBlank() -> stringResource(R.string.tools_finance_tip_error_bill_required)
+        billValue == null -> stringResource(R.string.tools_finance_error_valid_amount)
+        billValue.signum() < 0 -> stringResource(R.string.tools_finance_tip_error_bill_negative)
         else -> null
     }
     val taxError = when {
         tax.isBlank() -> null
-        taxValue == null -> "Enter a valid amount"
-        taxValue.signum() < 0 -> "Tax must not be negative"
+        taxValue == null -> stringResource(R.string.tools_finance_error_valid_amount)
+        taxValue.signum() < 0 -> stringResource(R.string.tools_finance_tip_error_tax_negative)
         else -> null
     }
     val tipError = when {
         tipPct.isBlank() -> null
-        tipValue == null -> "Enter a valid percentage"
-        tipValue.signum() < 0 -> "Tip percentage must not be negative"
+        tipValue == null -> stringResource(R.string.tools_finance_error_valid_percentage)
+        tipValue.signum() < 0 -> stringResource(R.string.tools_finance_tip_error_tip_negative)
         else -> null
     }
     val peopleError = when {
-        people.isBlank() -> "Enter the number of people"
-        peopleValue == null -> "Enter a whole number"
-        peopleValue < 1 -> "At least one person is required"
-        peopleValue > TipEngine.MAX_PEOPLE -> "At most ${TipEngine.MAX_PEOPLE} people"
+        people.isBlank() -> stringResource(R.string.tools_finance_tip_error_people_required)
+        peopleValue == null -> stringResource(R.string.tools_finance_error_whole_number)
+        peopleValue < 1 -> stringResource(R.string.tools_finance_tip_error_min_people)
+        peopleValue > TipEngine.MAX_PEOPLE -> pluralStringResource(
+            R.plurals.tools_finance_tip_error_max_people,
+            TipEngine.MAX_PEOPLE,
+            TipEngine.MAX_PEOPLE,
+        )
         else -> null
     }
 
@@ -101,7 +114,25 @@ fun TipToolScreen(args: ToolArgs) {
         null
     }
     val value = (result as? CalcResult.Ok<TipEngine.TipResult>)?.value
-    val resultError = (result as? CalcResult.Err)?.error?.message
+    val resultError = (result as? CalcResult.Err)?.error
+
+    // Explainer fields resolved at this seam; the breakdown tables stay outside.
+    val tipFormula = stringResource(R.string.explain_finance_tip_formula)
+    val tipMethod = stringResource(R.string.explain_finance_tip_explanation)
+    val tipCaption = if (value != null && rounding != TipEngine.RoundingOption.NONE) {
+        stringResource(
+            R.string.tools_finance_tip_rounded_caption,
+            fmt.num(value.unroundedTotal, precision = 10),
+            localizedRounding(rounding).lowercase(),
+        )
+    } else {
+        stringResource(R.string.tools_finance_tip_caption)
+    }
+    val tipVariables = listOf(
+        "base" to stringResource(R.string.explain_finance_tip_var_base),
+        "shares" to stringResource(R.string.explain_finance_tip_var_shares),
+    )
+    val tipLimitations = stringResource(R.string.tools_finance_tip_note)
 
     ToolScaffold(
         title = args.tool.title,
@@ -111,21 +142,21 @@ fun TipToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         NumberField(
-            label = "Bill (before tax)",
+            label = stringResource(R.string.tools_finance_tip_bill),
             value = bill,
             onValueChange = { bill = it },
             error = billError,
             placeholder = "100",
         )
         NumberField(
-            label = "Tax (optional)",
+            label = stringResource(R.string.tools_finance_tip_tax),
             value = tax,
             onValueChange = { tax = it },
             error = taxError,
             placeholder = "0",
         )
         NumberField(
-            label = "Tip",
+            label = stringResource(R.string.tools_finance_tip_tip),
             value = tipPct,
             onValueChange = { tipPct = it },
             unit = "%",
@@ -138,11 +169,13 @@ fun TipToolScreen(args: ToolArgs) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             listOf("10", "15", "18", "20").forEach { preset ->
-                TextButton(onClick = { tipPct = preset }) { Text("$preset%") }
+                TextButton(onClick = { tipPct = preset }) {
+                    Text(stringResource(R.string.tools_finance_tip_preset, preset))
+                }
             }
         }
         NumberField(
-            label = "Split between",
+            label = stringResource(R.string.tools_finance_tip_split_between),
             value = people,
             onValueChange = { people = it },
             integerOnly = true,
@@ -150,37 +183,36 @@ fun TipToolScreen(args: ToolArgs) {
             placeholder = "1",
         )
         ToggleRow(
-            label = "Tip on the pre-tax amount",
+            label = stringResource(R.string.tools_finance_tip_on_pre_tax),
             checked = tipOnPreTax,
             onCheckedChange = { tipOnPreTax = it },
-            description = "Off: the tip percentage is applied to bill + tax",
+            description = stringResource(R.string.tools_finance_tip_pre_tax_description),
         )
         SegmentedChoice(
-            options = TipEngine.RoundingOption.entries.map { it.id to it.label },
+            options = TipEngine.RoundingOption.entries.map { it.id to localizedRounding(it) },
             selected = roundingId,
             onSelect = { roundingId = it },
-            label = "Round the total",
+            label = stringResource(R.string.tools_finance_tip_round_total),
         )
 
+        val savedTitle = stringResource(
+            R.string.tools_finance_tip_saved,
+            Num.formatForCopy(billValue ?: BigDecimal.ZERO),
+            Num.formatForCopy(tipValue ?: BigDecimal.ZERO),
+            peopleValue ?: 1,
+        )
         ResultCard(
-            label = "Total to pay",
+            label = stringResource(R.string.tools_finance_tip_total_to_pay),
             value = value?.let { fmt.num(it.total, precision = maxOf(fmt.precision, 10)) },
             approx = false,
-            caption = if (value != null && rounding != TipEngine.RoundingOption.NONE) {
-                "Unrounded ${fmt.num(value.unroundedTotal, precision = 10)} → " +
-                    "rounded to ${rounding.label.lowercase()}; the tip absorbs the difference"
-            } else {
-                "The tip absorbs any cent rounding; the shares below add up exactly"
-            },
-            error = resultError,
-            onCopy = { copy(it, "Total") },
+            caption = tipCaption,
+            error = resultError?.let { localizedEngineError(it) },
+            onCopy = { copy(it, copyTotalLabel) },
             copyValue = value?.let { Num.formatForCopy(it.total) },
             onSave = value?.let { saved ->
                 {
                     args.onRecord(
-                        "${Num.formatForCopy(billValue ?: BigDecimal.ZERO)} bill, " +
-                            "${Num.formatForCopy(tipValue ?: BigDecimal.ZERO)}% tip, " +
-                            "${peopleValue ?: 1} way split",
+                        savedTitle,
                         fmt.num(saved.total, precision = maxOf(fmt.precision, 10)),
                     )
                 }
@@ -188,38 +220,44 @@ fun TipToolScreen(args: ToolArgs) {
         )
 
         if (value != null) {
-            SectionCard(title = "Breakdown") {
+            SectionCard(title = stringResource(R.string.tools_finance_breakdown)) {
                 ResultRow(
-                    label = "Bill",
+                    label = stringResource(R.string.tools_finance_tip_bill_row),
                     value = fmt.num(billValue ?: BigDecimal.ZERO, precision = 10),
-                    onCopy = { copy(Num.formatForCopy(billValue ?: BigDecimal.ZERO), "Bill") },
+                    onCopy = { copy(Num.formatForCopy(billValue ?: BigDecimal.ZERO), copyBillLabel) },
                 )
                 if ((taxValue ?: BigDecimal.ZERO).signum() > 0) {
                     ResultRow(
-                        label = "Tax",
+                        label = stringResource(R.string.tools_finance_tax_tax),
                         value = fmt.num(taxValue ?: BigDecimal.ZERO, precision = 10),
-                        onCopy = { copy(Num.formatForCopy(taxValue ?: BigDecimal.ZERO), "Tax") },
+                        onCopy = { copy(Num.formatForCopy(taxValue ?: BigDecimal.ZERO), copyTaxLabel) },
                     )
                 }
                 ResultRow(
-                    label = "Tip (${fmt.num(tipValue ?: BigDecimal.ZERO, precision = 4)}%)",
+                    label = stringResource(
+                        R.string.tools_finance_tip_tip_row,
+                        fmt.num(tipValue ?: BigDecimal.ZERO, precision = 4),
+                    ),
                     value = fmt.num(value.tip, precision = 10),
                     emphasis = true,
-                    onCopy = { copy(Num.formatForCopy(value.tip), "Tip") },
+                    onCopy = { copy(Num.formatForCopy(value.tip), copyTipLabel) },
                 )
                 ResultRow(
-                    label = "Tip applied to",
+                    label = stringResource(R.string.tools_finance_tip_applied_to),
                     value = fmt.num(value.tipBase, precision = 10),
-                    unit = if (tipOnPreTax) "(pre-tax)" else "(bill + tax)",
+                    unit = stringResource(
+                        if (tipOnPreTax) R.string.tools_finance_tip_unit_pre_tax
+                        else R.string.tools_finance_tip_unit_bill_tax,
+                    ),
                 )
                 if (rounding != TipEngine.RoundingOption.NONE) {
                     ResultRow(
-                        label = "Rounding adjustment",
+                        label = stringResource(R.string.tools_finance_tip_rounding_adjustment),
                         value = fmt.num(value.roundingAdjustment, precision = 10),
                     )
                 }
                 ResultRow(
-                    label = "Total",
+                    label = stringResource(R.string.tools_finance_total),
                     value = fmt.num(value.total, precision = 10),
                     emphasis = true,
                 )
@@ -233,14 +271,22 @@ fun TipToolScreen(args: ToolArgs) {
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     if (value.evenSplit) {
-                        Pill("Even split")
+                        Pill(stringResource(R.string.tools_finance_tip_even_split))
                     } else {
-                        Pill("$extraPayers of ${value.shares.size} pay one cent more")
+                        Pill(
+                            stringResource(
+                                R.string.tools_finance_tip_uneven_pill,
+                                extraPayers,
+                                value.shares.size,
+                            ),
+                        )
                     }
                 }
-                SectionCard(title = "Split between ${value.shares.size}") {
+                SectionCard(
+                    title = stringResource(R.string.tools_finance_tip_split_title, value.shares.size),
+                ) {
                     ResultRow(
-                        label = "Per person",
+                        label = stringResource(R.string.tools_finance_tip_per_person),
                         value = if (value.evenSplit) {
                             fmt.num(value.shares.first(), precision = 10)
                         } else {
@@ -249,7 +295,7 @@ fun TipToolScreen(args: ToolArgs) {
                         emphasis = true,
                     )
                     ResultRow(
-                        label = "Tip per person",
+                        label = stringResource(R.string.tools_finance_tip_tip_per_person),
                         value = if (value.evenSplit) {
                             fmt.num(value.tipShares.first(), precision = 10)
                         } else {
@@ -257,30 +303,36 @@ fun TipToolScreen(args: ToolArgs) {
                         },
                     )
                     value.shares.forEachIndexed { index, share ->
+                        val personCopyLabel = stringResource(
+                            R.string.tools_finance_tip_person_clipboard_label,
+                            index + 1,
+                        )
                         ResultRow(
-                            label = "Person ${index + 1} — tip ${fmt.num(value.tipShares[index], precision = 10)}",
+                            label = stringResource(
+                                R.string.tools_finance_tip_person_row,
+                                index + 1,
+                                fmt.num(value.tipShares[index], precision = 10),
+                            ),
                             value = fmt.num(share, precision = 10),
-                            onCopy = { copy(Num.formatForCopy(share), "Person ${index + 1}") },
+                            onCopy = { copy(Num.formatForCopy(share), personCopyLabel) },
                         )
                     }
                 }
             }
         }
 
-        InfoNote(
-            "Tipping practice varies by country and venue; percentages are a choice and the " +
-                "calculator only does the arithmetic.",
-        )
+        InfoNote(stringResource(R.string.tools_finance_tip_note))
 
-        FormulaCard(
-            formula = "tip = base × tip% ÷ 100 · overall = bill + tax + tip",
-            explanation = "The base is the pre-tax bill or bill + tax, depending on the " +
-                "toggle. Rounding applies to the grand total only, and the split uses " +
-                "whole cents with the largest-remainder method so every share sums to " +
-                "the total exactly.",
-            variables = listOf(
-                "base" to "amount the tip percentage applies to",
-                "shares" to "whole-cent split of the total",
+        ExplanationCards(
+            explanation = FinanceExplanations.build(
+                FinanceExplanations.Content(
+                    definition = args.tool.description,
+                    formula = tipFormula,
+                    symbols = tipVariables,
+                    method = tipMethod,
+                    interpretation = tipCaption,
+                    limitations = tipLimitations,
+                ),
             ),
         )
     }

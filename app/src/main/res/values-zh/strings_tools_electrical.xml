@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared across electrical calculators -->
+    <string name="tools_electrical_fill_values">填入数值以查看计算过程。</string>
+    <string name="tools_electrical_si_prefix">SI 词头</string>
+    <string name="tools_electrical_enter_valid_number">请输入有效数字</string>
+    <string name="tools_electrical_take_away_cd">移除 %1$s</string>
+    <string name="tools_electrical_resistor_label">%1$s (Ω)</string>
+    <string name="tools_electrical_resistance_label">电阻 (Ω)</string>
+    <string name="tools_electrical_yes">是</string>
+    <string name="tools_electrical_no">否</string>
+    <string name="tools_electrical_capacitor_title">电容器</string>
+    <string name="tools_electrical_convert_title">用其他词头表示数值</string>
+    <string name="tools_electrical_circuit">电路</string>
+    <string name="tools_electrical_clear">清除</string>
+    <string name="tools_electrical_series_title">串联电阻</string>
+    <string name="tools_electrical_parallel_title">并联电阻</string>
+    <string name="tools_electrical_ac_title">交流电路</string>
+    <string name="tools_electrical_inductance_label">电感 (H)</string>
+    <string name="tools_electrical_capacitance_f_label">电容 (F)</string>
+    <string name="tools_electrical_add_resistor">添加电阻</string>
+
+    <!-- Circuit builder screen -->
+    <string name="tools_electrical_tab_builder">电路搭建</string>
+    <string name="tools_electrical_tab_calculators">计算器</string>
+    <string name="tools_electrical_what_to_do_label">操作说明</string>
+    <string name="tools_electrical_undo_cd">撤销</string>
+    <string name="tools_electrical_redo_cd">重做</string>
+    <string name="tools_electrical_examples">示例</string>
+    <string name="tools_electrical_canvas_empty">电路为空。请选择“编辑电路”添加元件。</string>
+    <string name="tools_electrical_circuit_incomplete">电路尚未连接完成。</string>
+    <string name="tools_electrical_circuit_invalid">当前电路无法计算。</string>
+    <string name="tools_electrical_circuit_caption">根据电路自身的方程计算</string>
+    <string name="tools_electrical_calculate_circuit">计算电路</string>
+    <string name="tools_electrical_stale_notice">电路自上次计算后已更改。请重新计算以查看新的数值。</string>
+    <string name="tools_electrical_parts_title">元件</string>
+    <string name="tools_electrical_palette_instructions">选择一个元件，然后点击画布将其放置。点击接线端开始连线，再点击目标接线端完成连接。</string>
+    <string name="tools_electrical_every_part_title">所有元件</string>
+    <string name="tools_electrical_hide_values">隐藏数值</string>
+    <string name="tools_electrical_show_values">显示数值</string>
+    <string name="tools_electrical_press_calculate">点击“计算电路”查看计算结果。</string>
+    <string name="tools_electrical_examples_title">示例电路</string>
+    <string name="tools_electrical_close">关闭</string>
+    <string name="tools_electrical_clear_dialog_title">清除电路？</string>
+    <string name="tools_electrical_clear_dialog_text">画布上的所有内容都将被移除，此操作可以撤销。</string>
+    <string name="tools_electrical_keep_it">保留</string>
+
+    <!-- Calculators picker -->
+    <string name="tools_electrical_calculation_label">计算项目</string>
+    <string name="tools_electrical_calc_ohms">欧姆定律与功率</string>
+    <string name="tools_electrical_calc_mixed">串联部分与并联部分</string>
+    <string name="tools_electrical_voltage_divider_option">分压器</string>
+    <string name="tools_electrical_current_divider_option">分流器</string>
+    <string name="tools_electrical_colour_option">电阻色码</string>
+    <string name="tools_electrical_calc_timeconstant_option">电路达到稳定所需的时间</string>
+    <string name="tools_electrical_group_basics">基础</string>
+    <string name="tools_electrical_group_around">电路分析</string>
+
+    <!-- Ohm's law panel -->
+    <string name="tools_electrical_ohms_error_same">请选择两个不同的物理量</string>
+    <string name="tools_electrical_ohms_error_first">第一个值不是有效数字</string>
+    <string name="tools_electrical_ohms_error_second">第二个值不是有效数字</string>
+    <string name="tools_electrical_ohms_known_title">已知量（恰好两个）</string>
+    <string name="tools_electrical_ohms_first_known">第一个已知量</string>
+    <string name="tools_electrical_ohms_second_known">第二个已知量</string>
+    <string name="tools_electrical_ohms_derived_label">推导结果</string>
+    <string name="tools_electrical_ohms_record_label">欧姆定律：%1$s %2$s %3$s，%4$s %5$s %6$s</string>
+    <string name="tools_electrical_ohms_row_voltage">电压 V</string>
+    <string name="tools_electrical_ohms_row_current">电流 I</string>
+    <string name="tools_electrical_ohms_row_resistance">电阻 R</string>
+    <string name="tools_electrical_ohms_row_power">功率 P</string>
+    <string name="tools_electrical_ohms_assumptions_title">假设条件</string>
+    <string name="tools_electrical_ohms_var_voltage">电压（伏特）</string>
+    <string name="tools_electrical_ohms_var_current">电流（安培）</string>
+    <string name="tools_electrical_ohms_var_resistance">电阻（欧姆）</string>
+    <string name="tools_electrical_ohms_var_power">功率（瓦特）</string>
+    <string name="tools_electrical_ohms_enter_two">输入两个已知量（例如 12 V 和 6 Ω）以查看解答。</string>
+    <string name="tools_electrical_ohms_value_label">数值 (%1$s)</string>
+
+    <!-- Divider panels -->
+    <string name="tools_electrical_values_title">数值</string>
+    <string name="tools_electrical_check_title">检查答案</string>
+    <string name="tools_electrical_voltage_divider_title">分压电路</string>
+    <string name="tools_electrical_divider_input_voltage">输入电压 (V)</string>
+    <string name="tools_electrical_divider_top_resistor">输出端上方的电阻 (Ω)</string>
+    <string name="tools_electrical_divider_bottom_resistor">输出端下方的电阻 (Ω)</string>
+    <string name="tools_electrical_current_divider_title">分流电路</string>
+    <string name="tools_electrical_current_divider_total">总电流 (A)</string>
+    <string name="tools_electrical_current_divider_first">第一条支路的电阻 (Ω)</string>
+    <string name="tools_electrical_current_divider_second">第二条支路的电阻 (Ω)</string>
+
+    <!-- Resistor network panels -->
+    <string name="tools_electrical_source_voltage_label">电源电压 (V)</string>
+    <string name="tools_electrical_mixed_network_title">串并联网络</string>
+    <string name="tools_electrical_mixed_network_note">添加电阻，并指定其连接方式。一个组可以包含其他组。</string>
+    <string name="tools_electrical_add_series_group">添加串联组</string>
+    <string name="tools_electrical_add_parallel_group">添加并联组</string>
+    <string name="tools_electrical_group_in_series">串联</string>
+    <string name="tools_electrical_group_series">串联</string>
+    <string name="tools_electrical_group_in_parallel">并联</string>
+    <string name="tools_electrical_group_parallel">并联</string>
+    <string name="tools_electrical_group_header">%1$s：一个%2$s组</string>
+
+    <!-- Unit conversion and colour code -->
+    <string name="tools_electrical_convert_value_label">数值</string>
+    <string name="tools_electrical_convert_quantity_label">物理量</string>
+    <string name="tools_electrical_group_electrical">电学</string>
+    <string name="tools_electrical_convert_from_prefix_label">当前使用的词头</string>
+    <string name="tools_electrical_convert_to_prefix_label">要转换成的词头</string>
+    <string name="tools_electrical_group_prefixes">词头</string>
+    <string name="tools_electrical_convert_enter_value">输入数值以查看用其他词头表示的结果。</string>
+    <string name="tools_electrical_colour_read_title">根据色环读取电阻值</string>
+    <string name="tools_electrical_colour_first_band">第一条色环</string>
+    <string name="tools_electrical_colour_second_band">第二条色环</string>
+    <string name="tools_electrical_colour_multiplier_band">倍率色环</string>
+    <string name="tools_electrical_colour_tolerance_band">容差色环</string>
+    <string name="tools_electrical_group_digits">数字位</string>
+    <string name="tools_electrical_group_multipliers">倍率</string>
+    <string name="tools_electrical_group_tolerance">容差</string>
+    <string name="tools_electrical_colour_choose_bands">请按色环的排列顺序选择。</string>
+    <string name="tools_electrical_colour_write_title">用色环表示电阻值</string>
+    <string name="tools_electrical_colour_enter_resistance">输入电阻值以查看色环。</string>
+
+    <!-- Capacitor, time constant and AC panels -->
+    <string name="tools_electrical_capacitance_label">电容</string>
+    <string name="tools_electrical_capacitor_voltage_label">两端电压 (V)</string>
+    <string name="tools_electrical_capacitor_charging_label">通过电阻充电</string>
+    <string name="tools_electrical_capacitor_series_resistance">串联电阻 (Ω)</string>
+    <string name="tools_electrical_timeconstant_title">电路达到稳定所需的时间</string>
+    <string name="tools_electrical_timeconstant_kind_label">电路类型</string>
+    <string name="tools_electrical_ac_frequency_label">频率 (Hz)</string>
+    <string name="tools_electrical_ac_voltage_label">电压有效值 (V)</string>
+    <string name="tools_electrical_ac_with_inductor">含电感</string>
+    <string name="tools_electrical_ac_with_capacitor">含电容</string>
+
+    <!-- Component editor sheet -->
+    <string name="tools_electrical_error_resistance_positive">电阻值必须大于零</string>
+    <string name="tools_electrical_name_label">名称</string>
+    <string name="tools_electrical_switch_label">开关</string>
+    <string name="tools_electrical_switch_closed">闭合</string>
+    <string name="tools_electrical_switch_open">断开</string>
+    <string name="tools_electrical_value_label">数值 (%1$s)</string>
+    <string name="tools_electrical_power_rating_label">额定功率 (W)</string>
+    <string name="tools_electrical_now_values">当前：%1$s V、%2$s A、%3$s W</string>
+    <string name="tools_electrical_apply">应用</string>
+    <string name="tools_electrical_turn">旋转</string>
+    <string name="tools_electrical_delete">删除</string>
+    <string name="tools_electrical_cancel">取消</string>
+
+    <!-- 设备限定 A/D：未本地化的引擎错误与色环词元 -->
+    <string name="tools_electrical_error_third_band_multiplier">第三条色环是倍率环。</string>
+    <string name="tools_electrical_band_black">黑</string>
+    <string name="tools_electrical_band_brown">棕</string>
+    <string name="tools_electrical_band_red">红</string>
+    <string name="tools_electrical_band_orange">橙</string>
+    <string name="tools_electrical_band_yellow">黄</string>
+    <string name="tools_electrical_band_green">绿</string>
+    <string name="tools_electrical_band_blue">蓝</string>
+    <string name="tools_electrical_band_violet">紫</string>
+    <string name="tools_electrical_band_grey">灰</string>
+    <string name="tools_electrical_band_white">白</string>
+    <string name="tools_electrical_band_silver">银</string>
+    <string name="tools_electrical_band_gold">金</string>
+    <string name="tools_electrical_token_branch">支路</string>
+    <string name="tools_electrical_token_total">总</string>
+    <!-- 补充：物理量选择项与电路中默认元件名称 -->
+    <string name="tools_electrical_ohms_quantity_voltage">电压</string>
+    <string name="tools_electrical_ohms_quantity_current">电流</string>
+    <string name="tools_electrical_ohms_quantity_resistance">电阻</string>
+    <string name="tools_electrical_ohms_quantity_power">功率</string>
+    <string name="tools_electrical_part_resistor">电阻器</string>
+    <string name="tools_electrical_part_voltage_source">电压源</string>
+    <string name="tools_electrical_part_current_source">电流源</string>
+    <string name="tools_electrical_part_switch">开关</string>
+    <string name="tools_electrical_part_ground">接地点</string>
+    <string name="tools_electrical_part_any">某个元件</string>
+
+    <!-- Phase 4 文档页、编辑器、元件架与导线布线 -->
+    <string name="tools_electrical_edit_circuit">编辑电路</string>
+    <string name="tools_electrical_circuit_preview_cd">只读电路预览</string>
+    <string name="tools_electrical_static_dc_scope">静态直流稳态——不模拟瞬态或交流波形；不模拟发热和亮度。</string>
+    <string name="tools_electrical_editor_title">电路编辑器</string>
+    <string name="tools_electrical_fit_cd">缩放电路以适应视图</string>
+    <string name="tools_electrical_done">完成</string>
+    <string name="tools_electrical_component_info_cd">%1$s 的信息</string>
+    <string name="tools_electrical_action_info">信息</string>
+    <string name="tools_electrical_action_edit">编辑</string>
+    <string name="tools_electrical_rotate_45">旋转 +45°</string>
+    <string name="tools_electrical_circuit_canvas_cd">交互式电路编辑画布</string>
+    <string name="tools_electrical_wire_editor_title">编辑导线 %1$s</string>
+    <string name="tools_electrical_route_mode">布线模式</string>
+    <string name="tools_electrical_route_automatic">自动</string>
+    <string name="tools_electrical_route_manual">手动</string>
+    <string name="tools_electrical_route_auto_help">自动布线会避开元件边界，并保持接线端锚点精确。</string>
+    <string name="tools_electrical_route_manual_help">折点会吸附到 10 单位网格并进行正交化。接线端锚点保持精确。</string>
+    <string name="tools_electrical_waypoint_x">折点 %1$d 的 X 坐标</string>
+    <string name="tools_electrical_waypoint_y">折点 %1$d 的 Y 坐标</string>
+    <string name="tools_electrical_add_bend">添加折点</string>
+    <string name="tools_electrical_remove_bend">移除折点</string>
+    <string name="tools_electrical_manual_route_warning">此手动布线穿过元件。自动布线会避开元件边界。</string>
+    <string name="tools_electrical_reroute">重新布线</string>
+    <string name="tools_electrical_route_invalid">手动布线无效。请检查折点坐标。</string>
+    <string name="tools_electrical_route_failed">未找到安全的自动布线路径。</string>
+    <string name="tools_electrical_wire_info_title">导线 %1$s</string>
+    <string name="tools_electrical_wire_endpoints">端点：%1$s → %2$s</string>
+    <string name="tools_electrical_wire_route_mode">布线模式：%1$s</string>
+    <string name="tools_electrical_wire_point_count">布线点数：%1$d</string>
+    <string name="tools_electrical_save_error_title">电路未保存</string>
+    <string name="tools_electrical_save_size_error">编码后的电路过大，无法保存。它仍保留在内存中；请移除元件或折点后重试。</string>
+    <string name="tools_electrical_save_io_error">无法将电路写入存储空间。它仍保留在内存中；请重试。</string>
+    <!-- 已保存的电路预设 -->
+    <string name="tools_electrical_presets">预设</string>
+    <string name="tools_electrical_presets_cd">已保存的电路</string>
+    <string name="tools_electrical_preset_save_current">保存当前电路</string>
+    <string name="tools_electrical_preset_name_label">预设名称</string>
+    <string name="tools_electrical_preset_name_hint">为此电路命名</string>
+    <string name="tools_electrical_preset_save">保存</string>
+    <string name="tools_electrical_preset_overwrite">覆盖</string>
+    <string name="tools_electrical_preset_empty">暂无已保存的电路</string>
+    <string name="tools_electrical_preset_empty_body">保存当前电路后，它会显示在这里。</string>
+    <string name="tools_electrical_preset_empty_circuit">空电路</string>
+    <string name="tools_electrical_preset_rename_cd">重命名 %1$s</string>
+    <string name="tools_electrical_preset_delete_cd">删除 %1$s</string>
+    <string name="tools_electrical_preset_rename_title">重命名预设</string>
+    <string name="tools_electrical_preset_rename">重命名</string>
+    <string name="tools_electrical_preset_delete_title">删除预设？</string>
+    <string name="tools_electrical_preset_delete_text">删除 %1$s？此操作无法撤销。</string>
+    <string name="tools_electrical_preset_delete">删除</string>
+    <string name="tools_electrical_preset_replace_title">替换当前电路？</string>
+    <string name="tools_electrical_preset_replace_text">打开 %1$s 将替换当前屏幕上的电路。退出本工具前，编辑器的“撤销”可将其恢复。</string>
+    <string name="tools_electrical_preset_replace_confirm">替换</string>
+    <string name="tools_electrical_preset_name_blank">请输入名称</string>
+    <string name="tools_electrical_preset_name_too_long">最多使用 %1$d 个字符</string>
+    <string name="tools_electrical_preset_name_control">名称不能包含换行符</string>
+    <string name="tools_electrical_preset_name_duplicate">已存在同名预设</string>
+    <string name="tools_electrical_preset_size_error">此电路过大，无法保存为预设。</string>
+    <string name="tools_electrical_preset_count_error">预设列表已满（%1$d）。请先删除一个，再保存新的预设。</string>
+    <string name="tools_electrical_preset_decode_error">无法读取此预设。它已被保留在原处，你可以将其删除。</string>
+    <string name="tools_electrical_preset_corrupt_notice">无法读取已保存的预设。替换前已保留一份可读副本；再次保存将新建列表。</string>
+    <string name="tools_electrical_preset_io_error">无法将预设写入存储空间。请重试。</string>
+    <string name="tools_electrical_preset_discard_backup">放弃备份</string>
+</resources>

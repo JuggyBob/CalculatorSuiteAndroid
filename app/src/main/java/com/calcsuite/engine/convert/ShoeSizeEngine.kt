@@ -3,8 +3,9 @@ package com.calcsuite.engine.convert
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.Num
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigDecimal
 
 /**
@@ -128,11 +129,26 @@ object ShoeSizeEngine {
     /** Converts a size to the other systems of the same audience. */
     fun convert(audience: Audience, system: String, sizeText: String): CalcResult<ShoeMatch> {
         if (systems.none { it.first == system }) {
-            return err(ErrorKind.InvalidInput, "Unknown shoe size system")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown shoe size system",
+                EngineErrorKeysConvert.CONVERT_SHOE_UNKNOWN_SYSTEM,
+            )
         }
         val wanted = Num.parseOrNull(sizeText)
-            ?: return err(ErrorKind.InvalidInput, "Enter a ${audience.label.lowercase()} shoe size")
-        if (wanted.signum() < 0) return err(ErrorKind.Domain, "Size must not be negative")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Enter a ${audience.label.lowercase()} shoe size",
+                EngineErrorKeysConvert.CONVERT_SHOE_SIZE_REQUIRED,
+                audience.label.lowercase(),
+            )
+        if (wanted.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Size must not be negative",
+                EngineErrorKeysConvert.CONVERT_SHOE_SIZE_NEGATIVE,
+            )
+        }
         val table = rowsFor(audience)
         val exact = table.firstOrNull { row ->
             val value = sizeOf(row, system)
@@ -145,31 +161,56 @@ object ShoeSizeEngine {
             Triple(row, value, (value - wanted).abs())
         }.sortedBy { it.third }
         if (withDistance.isEmpty()) {
-            return err(ErrorKind.InvalidInput, "No sizes are listed for ${audience.label.lowercase()}")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "No sizes are listed for ${audience.label.lowercase()}",
+                EngineErrorKeysConvert.CONVERT_SHOE_NO_SIZES,
+                audience.label.lowercase(),
+            )
         }
         val systemLabel = systems.first { it.first == system }.second
         val nearest = withDistance.take(2).joinToString(" and ") {
             "$systemLabel ${sizeOf(it.first, system)} (${it.first.footLengthMm} mm)"
         }
-        return err(
+        return errLocalized(
             ErrorKind.InvalidInput,
             "$systemLabel ${sizeText.trim()} is not a listed ${audience.label.lowercase()} size; nearest sizes: $nearest",
+            EngineErrorKeysConvert.CONVERT_SHOE_SIZE_NOT_LISTED,
+            systemLabel,
+            sizeText.trim(),
+            audience.label.lowercase(),
+            nearest,
         )
     }
 
     /** Estimates the best row for a measured foot length in millimetres. */
     fun byFootLength(audience: Audience, mm: BigDecimal): CalcResult<ShoeMatch> {
-        if (mm.signum() <= 0) return err(ErrorKind.Domain, "Foot length must be greater than zero")
+        if (mm.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Foot length must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_SHOE_FOOT_LENGTH_NOT_POSITIVE,
+            )
+        }
         val table = rowsFor(audience)
         val pick = table.minByOrNull { (BigDecimal(it.footLengthMm) - mm).abs() }
-            ?: return err(ErrorKind.InvalidInput, "No sizes are listed for ${audience.label.lowercase()}")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "No sizes are listed for ${audience.label.lowercase()}",
+                EngineErrorKeysConvert.CONVERT_SHOE_NO_SIZES,
+                audience.label.lowercase(),
+            )
         val delta = mm.subtract(BigDecimal(pick.footLengthMm))
         val range = "${table.first().footLengthMm}–${table.last().footLengthMm} mm"
         if (delta.abs() > BigDecimal("25")) {
-            return err(
+            return errLocalized(
                 ErrorKind.Domain,
                 "${Num.formatForCopy(mm)} mm is far outside the ${audience.label.lowercase()} range ($range); " +
                     "check the audience or the measurement",
+                EngineErrorKeysConvert.CONVERT_SHOE_FOOT_LENGTH_OUTSIDE_RANGE,
+                Num.formatForCopy(mm),
+                audience.label.lowercase(),
+                range,
             )
         }
         val exact = delta.abs() <= LENGTH_TOLERANCE

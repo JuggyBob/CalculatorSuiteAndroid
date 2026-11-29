@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    几何引擎错误提示（简体中文）。
+    键名与 values/ 中保持一致，仅翻译显示文本；占位符、格式符号与公式保持不变。
+    键名格式：error_geometry_<tool>_<code>。
+-->
+<resources>
+    <string name="error_geometry_shape_included_angle_range">夹角必须大于 0° 且小于 180°</string>
+    <string name="error_geometry_shape_triangle_inequality">边 %1$s、%2$s 和 %3$s 无法构成三角形：%4$s + %5$s = %6$s 不大于 %7$s</string>
+    <string name="error_geometry_triangle_included_angle_too_close">对于这些边，夹角过于接近 180°</string>
+    <string name="error_geometry_parallelogram_slanted_shorter_than_height">斜边（%1$s）不能短于高（%2$s）</string>
+    <string name="error_geometry_rhombus_angle_theta_range">角 θ 必须大于 0° 且小于 180°</string>
+    <string name="error_geometry_trapezoid_leg_one_shorter_than_height">腰 1（%1$s）不能短于高（%2$s）</string>
+    <string name="error_geometry_trapezoid_leg_two_shorter_than_height">腰 2（%1$s）不能短于高（%2$s）</string>
+    <string name="error_geometry_polygon_undefined_cotangent">该多边形的内角导致余切无定义</string>
+    <string name="error_geometry_polygon_degenerate">该多边形的几何形状退化</string>
+    <string name="error_geometry_polygon_min_sides">正多边形至少需要 3 条边</string>
+    <string name="error_geometry_shape_must_be_positive">%1$s 必须大于零</string>
+    <string name="error_geometry_body_triangle_inequality">底边 %1$s、%2$s 和 %3$s 无法构成三角形：%4$s + %5$s = %6$s 不大于 %7$s</string>
+    <string name="error_geometry_body_must_be_positive">%1$s 必须大于零</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    其他类 FormulaCard 解释文本的简体中文（zh）版本。单位等式以位置参数 %1$s 传入，
+    保持原文不变。本类别的变量含义已由字符串资源提供。
+-->
+<resources>
+    <string name="explain_other_mileage_explanation">燃油经济性与燃油消耗互为倒数；美制加仑与英制加仑的数值相差约 20%%，因为两种加仑不同（%1$s）。行程费用等于燃油单价乘以燃油体积。</string>
+
+    <!-- 引擎生成的说明文本，在 Compose 层按条目回退到英文 -->
+    <string name="explain_other_mileage_note_definitions" formatted="false">精确定义：1 mile = 1.609 344 km，1 US gallon = 3.785 411 784 L，1 imperial gallon = 4.546 09 L。</string>
+    <string name="explain_other_mileage_note_distinct" formatted="false">行程距离、燃油经济性（L/100 km、mpg）、燃油消耗（km/L）和行程费用是彼此不同的量，分别显示。</string>
+    <string name="explain_other_mileage_note_gallons" formatted="false">美制加仑与英制加仑相差约 20%：请确认加油机和车辆数据使用的是哪一种加仑。</string>
+    <string name="explain_other_mileage_note_price_unit">单价按 %1$s 解释，即输入燃油时所用的单位。</string>
+</resources>

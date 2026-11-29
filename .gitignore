@@ -26,6 +26,8 @@ com_crashlytics_export_strings.xml
 local.properties
 
 # Keystores and signing material — must never be committed
+ReleaseKey
+Password.txt
 *.jks
 *.keystore
 *.p12
@@ -59,3 +61,6 @@ $RECYCLE.BIN/
 
 # Kotlin
 .kotlin/
+
+# Generated code-analysis reports (regenerate locally, never commit)
+scc-report.html

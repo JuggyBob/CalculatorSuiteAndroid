@@ -7,12 +7,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.convert.UnitFamily
 import com.calcsuite.engine.convert.families.FlowFamily
 import com.calcsuite.engine.convert.families.FlowTimeEngine
 import com.calcsuite.engine.convert.families.VolumeFamily
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.components.ExpandablePanel
 import com.calcsuite.ui.components.FormulaCard
 import com.calcsuite.ui.components.InfoNote
@@ -51,11 +54,13 @@ fun FlowToolScreen(args: ToolArgs) {
 private fun FlowTimePanels(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val volumeLabel = stringResource(R.string.tools_convert_flow_volume)
+    val timeLabel = stringResource(R.string.tools_convert_time)
     val flowOptions = remember {
         FlowFamily.units.map { Option(it.id, it.label, it.group, it.symbol) }
     }
 
-    ExpandablePanel(title = "Volume from flow rate and time") {
+    ExpandablePanel(title = stringResource(R.string.tools_convert_flow_volume_panel_title)) {
         var rateText by rememberSaveable { mutableStateOf("10") }
         var flowUnitId by rememberSaveable { mutableStateOf("L_min") }
         var secondsText by rememberSaveable { mutableStateOf("60") }
@@ -72,59 +77,63 @@ private fun FlowTimePanels(args: ToolArgs) {
         val volume = (conversion as? CalcResult.Ok)?.value
         val error = when {
             rateText.isBlank() || secondsText.isBlank() -> null
-            rate == null -> "Enter a valid flow rate"
-            seconds == null -> "Enter a valid duration"
-            conversion is CalcResult.Err -> conversion.error.message
+            rate == null -> stringResource(R.string.tools_convert_flow_error_valid_rate)
+            seconds == null -> stringResource(R.string.tools_convert_error_valid_duration)
+            conversion is CalcResult.Err -> localizedEngineError(conversion.error)
             else -> null
         }
 
         SelectField(
-            label = "Flow rate unit",
+            label = stringResource(R.string.tools_convert_flow_rate_unit),
             options = flowOptions,
             selected = flowUnitId,
             onSelect = { flowUnitId = it },
         )
         NumberField(
-            label = "Flow rate",
+            label = stringResource(R.string.tools_convert_flow_rate),
             value = rateText,
             onValueChange = { rateText = it },
             unit = FlowFamily.requireUnit(flowUnitId).symbol,
-            error = if (rate == null && rateText.isNotBlank()) "Enter a valid number" else null,
+            error = if (rate == null && rateText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
         NumberField(
-            label = "Duration",
+            label = stringResource(R.string.tools_convert_duration),
             value = secondsText,
             onValueChange = { secondsText = it },
             unit = "s",
-            error = if (seconds == null && secondsText.isNotBlank()) "Enter a valid number" else null,
+            error = if (seconds == null && secondsText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
+        val volumeRecord = stringResource(R.string.tools_convert_flow_record_volume)
         ResultCard(
-            label = "Volume",
+            label = volumeLabel,
             value = volume?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
             unit = volumeUnitSymbol,
             error = when {
                 volume == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Volume") },
+            onCopy = { copy(it, volumeLabel) },
             copyValue = volume?.let { Num.formatForCopy(it) },
             onSave = volume?.let {
                 {
                     args.onRecord(
-                        "${Num.formatForCopy(rate!!)} ${FlowFamily.requireUnit(flowUnitId).symbol} for " +
-                            "${Num.formatForCopy(seconds!!)} s",
+                        volumeRecord.format(
+                            Num.formatForCopy(rate!!), FlowFamily.requireUnit(flowUnitId).symbol,
+                            Num.formatForCopy(seconds!!),
+                        ),
                         "${Num.formatForCopy(it)} $volumeUnitSymbol",
                     )
                 }
             },
         )
-        InfoNote(
-            "Volume = flow rate × time. The result appears in the volume unit that pairs with the " +
-                "chosen flow unit (m³/s → m³, L/min → L, gpm → US gallons).",
-        )
+        InfoNote(stringResource(R.string.tools_convert_flow_volume_info))
     }
 
-    ExpandablePanel(title = "Time to deliver a volume") {
+    ExpandablePanel(title = stringResource(R.string.tools_convert_flow_time_panel_title)) {
         var volumeText by rememberSaveable { mutableStateOf("100") }
         var volumeUnitId by rememberSaveable { mutableStateOf("L") }
         var rateText by rememberSaveable { mutableStateOf("10") }
@@ -143,53 +152,60 @@ private fun FlowTimePanels(args: ToolArgs) {
         val seconds = (conversion as? CalcResult.Ok)?.value
         val error = when {
             volumeText.isBlank() || rateText.isBlank() -> null
-            volume == null -> "Enter a valid volume"
-            rate == null -> "Enter a valid flow rate"
-            conversion is CalcResult.Err -> conversion.error.message
+            volume == null -> stringResource(R.string.tools_convert_flow_error_valid_volume)
+            rate == null -> stringResource(R.string.tools_convert_flow_error_valid_rate)
+            conversion is CalcResult.Err -> localizedEngineError(conversion.error)
             else -> null
         }
 
         SelectField(
-            label = "Volume unit",
+            label = stringResource(R.string.tools_convert_flow_volume_unit),
             options = volumeOptions,
             selected = volumeUnitId,
             onSelect = { volumeUnitId = it },
         )
         NumberField(
-            label = "Volume",
+            label = volumeLabel,
             value = volumeText,
             onValueChange = { volumeText = it },
             unit = VolumeFamily.requireUnit(volumeUnitId).symbol,
-            error = if (volume == null && volumeText.isNotBlank()) "Enter a valid number" else null,
+            error = if (volume == null && volumeText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
         SelectField(
-            label = "Flow rate unit",
+            label = stringResource(R.string.tools_convert_flow_rate_unit),
             options = flowOptions,
             selected = flowUnitId,
             onSelect = { flowUnitId = it },
         )
         NumberField(
-            label = "Flow rate",
+            label = stringResource(R.string.tools_convert_flow_rate),
             value = rateText,
             onValueChange = { rateText = it },
             unit = FlowFamily.requireUnit(flowUnitId).symbol,
-            error = if (rate == null && rateText.isNotBlank()) "Enter a valid number" else null,
+            error = if (rate == null && rateText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
+        val timeRecord = stringResource(R.string.tools_convert_flow_record_time)
         ResultCard(
-            label = "Time",
+            label = timeLabel,
             value = seconds?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
             unit = "s",
             error = when {
                 seconds == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Time") },
+            onCopy = { copy(it, timeLabel) },
             copyValue = seconds?.let { Num.formatForCopy(it) },
             onSave = seconds?.let {
                 {
                     args.onRecord(
-                        "${Num.formatForCopy(volume!!)} ${VolumeFamily.requireUnit(volumeUnitId).symbol} at " +
-                            "${Num.formatForCopy(rate!!)} ${FlowFamily.requireUnit(flowUnitId).symbol}",
+                        timeRecord.format(
+                            Num.formatForCopy(volume!!), VolumeFamily.requireUnit(volumeUnitId).symbol,
+                            Num.formatForCopy(rate!!), FlowFamily.requireUnit(flowUnitId).symbol,
+                        ),
                         "${Num.formatForCopy(it)} s",
                     )
                 }
@@ -198,12 +214,12 @@ private fun FlowTimePanels(args: ToolArgs) {
         if (seconds != null) {
             Column {
                 ResultRow(
-                    label = "Minutes",
+                    label = stringResource(R.string.tools_convert_flow_minutes),
                     value = fmt.num(seconds.divide(BigDecimal("60"), UnitFamily.CTX)),
                     unit = "min",
                 )
                 ResultRow(
-                    label = "Hours",
+                    label = stringResource(R.string.tools_convert_flow_hours),
                     value = fmt.num(
                         seconds.divide(BigDecimal("3600"), UnitFamily.CTX),
                     ),
@@ -213,8 +229,11 @@ private fun FlowTimePanels(args: ToolArgs) {
         }
         FormulaCard(
             formula = "time = volume ÷ flow rate",
-            explanation = "The volume is converted to m³ and the rate to m³/s before dividing, so any " +
-                "combination of flow and volume units is valid.",
+            explanation = stringResource(
+                R.string.explain_convert_flow_explanation,
+                "m³",
+                "m³/s",
+            ),
         )
     }
 }

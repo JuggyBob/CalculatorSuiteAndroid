@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AI problem solver -->
+    <string name="ai_solve_title">Решатель задач с ИИ</string>
+    <string name="ai_solve_subtitle">Распознать задачу по фотографии</string>
+    <string name="ai_settings_title">Настройки ИИ</string>
+    <string name="ai_setup_title">Функция ИИ ещё не настроена</string>
+    <string name="ai_setup_description">Выберите провайдера, укажите нужную модель и вставьте ключ — тогда приложение сможет прочитать фотографию математической задачи и решить её собственными движками Calculator Suite.</string>
+    <string name="ai_setup_action">Настроить функцию ИИ</string>
+    <string name="ai_problem_title">Задача</string>
+    <string name="ai_problem_description">Сфотографируйте задачу или выберите её изображение. Приложение прочитает условие и передаст его нужному инструменту Calculator Suite, который выполнит вычисления.</string>
+    <string name="ai_take_photo">Сделать фото</string>
+    <string name="ai_pick_picture">Выбрать изображение</string>
+    <string name="ai_picture_title">Изображение</string>
+    <string name="ai_choose_another">Выбрать другое</string>
+    <string name="ai_read_problem">Распознать задачу</string>
+    <string name="ai_reading_title">Распознавание задачи</string>
+    <string name="ai_reading_description">Модель читает изображение. Ответ вычисляет сам Calculator Suite.</string>
+    <string name="ai_interpretation_title">Что распознала модель</string>
+    <string name="ai_tool_label">Инструмент</string>
+    <string name="ai_ambiguous_fallback">Изображение недостаточно чёткое, чтобы точно определить задачу. Сделайте фото ближе или введите задачу прямо в инструменте.</string>
+    <string name="ai_unsupported_fallback">Ни один инструмент Calculator Suite не может решить эту задачу. Её можно решить вручную в подходящем инструменте.</string>
+    <string name="ai_correct_inputs">Исправить вводимые данные</string>
+    <string name="ai_solution_title">Решение</string>
+    <string name="ai_step_by_step">Пошагово</string>
+    <string name="ai_answer_label">Ответ</string>
+    <string name="ai_engine_form">Собственный формат движка</string>
+    <string name="ai_copy_answer">Копировать ответ</string>
+    <string name="ai_solve_again">Решить снова</string>
+    <string name="ai_open_in_calculator">Открыть в калькуляторе</string>
+    <string name="ai_no_tool_for_answer">В этой версии нет инструмента, который мог бы открыть этот ответ.</string>
+    <string name="ai_problem_submitted_title">Задача отправлена</string>
+    <string name="ai_picture_unavailable">Не удалось показать изображение, но оно всё равно будет отправлено.</string>
+    <string name="ai_picture_cd">Изображение математической задачи</string>
+
+    <!-- AI settings -->
+    <string name="ai_settings_subtitle">Провайдер, модель и ключ</string>
+    <string name="ai_provider_title">Провайдер</string>
+    <string name="ai_provider_label">Кто отвечает</string>
+    <string name="ai_provider_search">Поиск провайдеров</string>
+    <string name="ai_model_title">Модель</string>
+    <string name="ai_model_name_label">Название модели</string>
+    <string name="ai_model_name_placeholder">например, %1$s</string>
+    <string name="ai_model_name_help">Название используется в точности так, как вы его ввели, поэтому можно использовать любую модель провайдера, включая новую.</string>
+    <string name="ai_save_model">Сохранить модель</string>
+    <string name="ai_key_title">Ключ</string>
+    <string name="ai_api_key_label">Ключ API</string>
+    <string name="ai_hide_key_cd">Скрыть ключ</string>
+    <string name="ai_show_key_cd">Показать ключ</string>
+    <string name="ai_key_saved">Для %1$s сохранён ключ. Введите новый, чтобы заменить его.</string>
+    <string name="ai_key_not_saved">Ключ хранится в хранилище ключей телефона, а не в настройках приложения.</string>
+    <string name="ai_save_key">Сохранить ключ</string>
+    <string name="ai_key_save_failed">Не удалось сохранить ключ. Проверьте свободное место и попробуйте снова.</string>
+    <string name="ai_remove_key">Удалить ключ</string>
+    <string name="ai_connection_title">Соединение</string>
+    <string name="ai_connection_description">Провайдеру отправляется короткое сообщение для проверки ключа и модели. Это почти ничего не стоит и сразу показывает, работает ли эта пара.</string>
+    <string name="ai_test_connection">Проверить соединение</string>
+    <string name="ai_testing">Проверка…</string>
+    <string name="ai_about_sends_title">Что отправляет приложение</string>
+    <string name="ai_sends_description">Изображение и условие отправляются только %1$s — выбранному вами провайдеру. Никакой другой сервис их не видит, и ничего не отправляется, пока вы не нажмёте кнопку.</string>
+    <string name="ai_sends_model_note">Модель просят прочитать задачу и выбрать инструмент. Вычисления затем выполняют собственные движки Calculator Suite, поэтому ответ — это ответ приложения, а не модели.</string>
+    <string name="ai_vision_requirement">Модель должна поддерживать чтение изображений. %1$s</string>
+
+    <!-- Correct-inputs dialog -->
+    <string name="ai_inputs_title_fallback">Вводимые данные</string>
+    <string name="ai_inputs_instructions">Проверьте, что распознано с изображения. Инструмент запустится снова с тем, что написано здесь.</string>
+    <string name="ai_run_inputs">Запустить</string>
+    <string name="ai_cancel">Отмена</string>
+
+    <!-- Постоянные подписи методов и заголовки, показываемые вместе с ответом. -->
+    <string name="ai_method_symbolic_differentiation">Символическое дифференцирование</string>
+    <string name="ai_method_found_by_sampling">Найдено выборкой точек на интервале</string>
+    <string name="ai_method_solved_numerically">Решено численно</string>
+    <string name="ai_method_cramers_rule">Решено по правилу Крамера</string>
+    <string name="ai_method_angle_between_vectors">Угол между двумя векторами</string>
+    <string name="ai_method_fourier_numerical">Коэффициенты Фурье вычислены численно</string>
+    <string name="ai_method_field_numerical">Поле вычислено численно</string>
+    <string name="ai_fallback_no_roots_in_interval">На этом интервале корней не найдено.</string>
+    <string name="ai_fallback_no_stationary_points">На этом интервале стационарных точек не найдено.</string>
+    <string name="ai_fallback_equation_solved">Уравнение решено.</string>
+    <string name="ai_fallback_no_roots">Корней нет.</string>
+    <string name="ai_fallback_field_computed">Поле вычислено.</string>
+    <string name="ai_fallback_no_solution">Решений нет.</string>
+
+    <!-- Названия инструментов ИИ в результате и в диалоге исправления ввода. -->
+    <string name="ai_tool_title_derivative">Производная</string>
+    <string name="ai_tool_title_integral">Интеграл</string>
+    <string name="ai_tool_title_limit">Предел</string>
+    <string name="ai_tool_title_summation">Суммирование</string>
+    <string name="ai_tool_title_taylor_series">Ряд Тейлора</string>
+    <string name="ai_tool_title_series_convergence">Сходимость ряда</string>
+    <string name="ai_tool_title_roots">Корни</string>
+    <string name="ai_tool_title_extrema">Экстремумы</string>
+    <string name="ai_tool_title_differential_equation">Дифференциальное уравнение</string>
+    <string name="ai_tool_title_partial_derivative">Частная производная</string>
+    <string name="ai_tool_title_linear_equation">Линейное уравнение</string>
+    <string name="ai_tool_title_quadratic_equation">Квадратное уравнение</string>
+    <string name="ai_tool_title_two_equations_two_unknowns">Два уравнения с двумя неизвестными</string>
+    <string name="ai_tool_title_inequality">Неравенство</string>
+    <string name="ai_tool_title_highest_common_factor">Наибольший общий делитель</string>
+    <string name="ai_tool_title_lowest_common_multiple">Наименьшее общее кратное</string>
+    <string name="ai_tool_title_prime_factorisation">Разложение на простые множители</string>
+    <string name="ai_tool_title_combinations_and_permutations">Сочетания и перестановки</string>
+    <string name="ai_tool_title_vectors_and_matrices">Векторы и матрицы</string>
+    <string name="ai_tool_title_measure_of_a_set">Мера множества</string>
+    <string name="ai_tool_title_complex_numbers">Комплексные числа</string>
+    <string name="ai_tool_title_fourier_series">Ряд Фурье</string>
+    <string name="ai_tool_title_partial_differential_equation">Дифференциальное уравнение в частных производных</string>
+
+    <!-- Подписи аргументов рядом с отправленными данными; ключи остаются именами модели. -->
+    <string name="ai_arg_expression">выражение</string>
+    <string name="ai_arg_variable">переменная</string>
+    <string name="ai_arg_lower_bound">нижняя граница</string>
+    <string name="ai_arg_upper_bound">верхняя граница</string>
+    <string name="ai_arg_point">точка</string>
+    <string name="ai_arg_from">от</string>
+    <string name="ai_arg_to">до</string>
+    <string name="ai_arg_first_term">первый член</string>
+    <string name="ai_arg_last_term">последний член</string>
+    <string name="ai_arg_centre">центр</string>
+    <string name="ai_arg_order">порядок</string>
+    <string name="ai_arg_equation">уравнение</string>
+    <string name="ai_arg_initial_point">начальная точка</string>
+    <string name="ai_arg_initial_value">начальное значение</string>
+    <string name="ai_arg_second_variable">вторая переменная</string>
+    <string name="ai_arg_a1">a1</string>
+    <string name="ai_arg_b1">b1</string>
+    <string name="ai_arg_c1">c1</string>
+    <string name="ai_arg_a2">a2</string>
+    <string name="ai_arg_b2">b2</string>
+    <string name="ai_arg_c2">c2</string>
+    <string name="ai_arg_inequality">неравенство</string>
+    <string name="ai_arg_first">первое</string>
+    <string name="ai_arg_second">второе</string>
+    <string name="ai_arg_number">число</string>
+    <string name="ai_arg_n">n</string>
+    <string name="ai_arg_r">r</string>
+    <string name="ai_arg_operation">операция</string>
+    <string name="ai_arg_first_vector">первый вектор</string>
+    <string name="ai_arg_second_vector">второй вектор</string>
+    <string name="ai_arg_first_set">первое множество</string>
+    <string name="ai_arg_second_set">второе множество</string>
+    <string name="ai_arg_initial">начальное</string>
+    <string name="ai_arg_boundary">граница</string>
+    <string name="ai_arg_length">длина</string>
+
+    <!-- Заметки о распознавании изображений в настройках ИИ; названия провайдеров не переводятся. -->
+    <string name="ai_vision_note_openai">Для распознавания изображений нужна модель вроде gpt-4o или новее.</string>
+    <string name="ai_vision_note_anthropic">Все актуальные модели Claude читают изображения.</string>
+    <string name="ai_vision_note_gemini">Модели Gemini Pro и Flash читают изображения.</string>
+    <string name="ai_vision_note_hosted_many">Распознавание изображений зависит от выбранной модели; многие облачные модели читают изображения.</string>
+    <string name="ai_vision_note_deepseek">Изображения читают только модели Flash; модель Pro работает только с текстом.</string>
+    <string name="ai_vision_note_groq">Распознавание изображений зависит от выбранной модели; некоторые облачные модели читают изображения.</string>
+    <string name="ai_vision_note_mistral">Для распознавания нужна модель Pixtral; остальные модели Mistral работают только с текстом.</string>
+    <string name="ai_vision_note_xai">Распознавание изображений зависит от выбранной модели; изображения читают модели Grok с поддержкой зрения.</string>
+
+    <!-- Ошибки во время работы и результаты проверки соединения. -->
+    <string name="ai_runtime_picture_open_failed">Не удалось открыть это изображение.</string>
+    <string name="ai_runtime_picture_type_unsupported">Формат этого изображения не JPEG, PNG или WebP, поэтому прочитать его нельзя.</string>
+    <string name="ai_runtime_picture_too_large">Это изображение слишком велико для отправки.</string>
+    <string name="ai_runtime_picture_decode_failed">Не удалось декодировать это изображение.</string>
+
+    <string name="ai_runtime_api_key_missing">Для %1$s не введён ключ API.</string>
+    <string name="ai_runtime_model_missing">Для %1$s не введена модель.</string>
+    <string name="ai_runtime_problem_ambiguous">Задача сформулирована недостаточно ясно, чтобы её решить.</string>
+    <string name="ai_runtime_problem_unsupported">Ни один инструмент Calculator Suite не может решить эту задачу.</string>
+    <string name="ai_runtime_problem_unread">Не удалось прочитать задачу.</string>
+    <string name="ai_runtime_tool_not_chosen">Модель не выбрала инструмент.</string>
+    <string name="ai_runtime_configure_first">Сначала настройте функцию ИИ: выберите провайдера, модель и ключ.</string>
+    <string name="ai_runtime_model_reply_unreadable">Не удалось прочитать ответ модели.</string>
+    <string name="ai_runtime_model_reply_no_action">В ответе модели не указано, что делать.</string>
+    <string name="ai_runtime_model_tool_unknown">Модель выбрала несуществующий инструмент: &quot;%1$s&quot;.</string>
+
+    <string name="ai_runtime_provider_reply_unreadable">Не удалось прочитать ответ от %1$s.</string>
+    <string name="ai_runtime_provider_reply_truncated">Ответ от %1$s оказался обрезан. Попробуйте сократить текст задачи.</string>
+    <string name="ai_runtime_provider_reply_empty">Ответ от %1$s оказался пустым.</string>
+    <string name="ai_runtime_provider_error">Провайдер сообщил об ошибке.</string>
+    <string name="ai_runtime_api_key_refused">Ключ API отклонён. Проверьте ключ и повторите попытку.</string>
+    <string name="ai_runtime_model_unavailable">У провайдера нет такой модели. Проверьте название модели.</string>
+    <string name="ai_runtime_quota_exhausted">Квота исчерпана или запросы отправляются слишком быстро. Повторите попытку позже.</string>
+    <string name="ai_runtime_image_too_large">Изображение слишком велико для этого провайдера.</string>
+    <string name="ai_runtime_provider_trouble">У провайдера возникли проблемы.</string>
+    <string name="ai_runtime_model_no_vision">Эта модель не умеет распознавать изображения. Выберите модель с поддержкой изображений.</string>
+    <string name="ai_runtime_request_rejected">Провайдер отклонил запрос.</string>
+    <string name="ai_runtime_no_connection">Соединение с %1$s отсутствует.</string>
+    <string name="ai_runtime_provider_timeout">Провайдер не ответил вовремя.</string>
+    <string name="ai_runtime_provider_unreachable">Не удалось связаться с провайдером.</string>
+
+    <string name="ai_runtime_connection_model_required">Сначала введите название модели.</string>
+    <string name="ai_runtime_connection_key_required">Сначала введите ключ API.</string>
+    <string name="ai_runtime_connection_works">Соединение с %1$s работает, модель %2$s ответила.</string>
+    <string name="ai_runtime_connection_empty">Провайдер принял запрос, но ничего не ответил.</string>
+    <string name="ai_runtime_connection_works_generic">Провайдер ответил, поэтому ключ и модель работают.</string>
+
+    <string name="ai_runtime_tool_unknown">Математического инструмента с именем &quot;%1$s&quot; нет.</string>
+    <string name="ai_runtime_tool_run_failed">Не удалось запустить инструмент.</string>
+    <string name="ai_runtime_argument_required">Для %1$s требуется %2$s.</string>
+    <string name="ai_runtime_argument_too_long">Параметр %1$s слишком длинный.</string>
+    <string name="ai_runtime_tool_not_ready">Инструмент %1$s ещё не готов.</string>
+    <string name="ai_runtime_first_index_integer">Первый индекс должен быть целым числом.</string>
+    <string name="ai_runtime_last_index_integer">Последний индекс должен быть целым числом.</string>
+    <string name="ai_runtime_equation_unsupported">Это уравнение здесь решить нельзя.</string>
+    <string name="ai_runtime_coefficient_number">Параметр %1$s должен быть числом.</string>
+    <string name="ai_runtime_system_verification_failed">Ответ не удовлетворяет двум уравнениям. Проверьте коэффициенты.</string>
+    <string name="ai_runtime_inequality_system_unsupported">Это система неравенств; для её решения используйте изображение на плоскости.</string>
+    <string name="ai_runtime_first_number_integer">Первое число должно быть целым.</string>
+    <string name="ai_runtime_second_number_integer">Второе число должно быть целым.</string>
+    <string name="ai_runtime_number_integer">Число должно быть целым.</string>
+    <string name="ai_runtime_n_integer">n должно быть целым числом.</string>
+    <string name="ai_runtime_r_integer">r должно быть целым числом.</string>
+    <string name="ai_runtime_distance_second_vector">Для расстояния нужен второй вектор.</string>
+    <string name="ai_runtime_angle_second_vector">Для угла нужен второй вектор.</string>
+    <string name="ai_runtime_vectors_no_angle">Между этими векторами нет угла.</string>
+    <string name="ai_runtime_inner_product_second_vector">Для скалярного произведения нужен второй вектор.</string>
+    <string name="ai_runtime_projection_second_vector">Для проекции нужен второй вектор.</string>
+    <string name="ai_runtime_vector_not_projectable">На этот вектор нельзя делать проекцию.</string>
+    <string name="ai_runtime_least_squares_pairs">Метод наименьших квадратов требует задавать точки парами x,y.</string>
+    <string name="ai_runtime_fit_failed">Не удалось выполнить аппроксимацию.</string>
+    <string name="ai_runtime_vector_operation_invalid">Операция с векторами должна быть norm, distance, angle, inner_product, projection, gram_schmidt или least_squares.</string>
+    <string name="ai_runtime_complex_point_format">Точка задаётся действительной и мнимой частями, разделёнными запятой.</string>
+    <string name="ai_runtime_complex_real_number">Действительная часть должна быть числом.</string>
+    <string name="ai_runtime_complex_imaginary_number">Мнимая часть должна быть числом.</string>
+    <string name="ai_runtime_function_evaluation_failed">Не удалось вычислить функцию в этой точке.</string>
+    <string name="ai_runtime_interval_positive">Интервал должен иметь положительную длительность.</string>
+    <string name="ai_runtime_fourier_series_failed">Не удалось построить ряд.</string>
+    <string name="ai_runtime_pde_equation_invalid">Уравнение должно быть heat, wave, laplace или poisson.</string>
+    <string name="ai_runtime_numbers_invalid">Введённые числа недопустимы.</string>
+    <string name="ai_runtime_set_format">Множество записывается как две границы, разделённые запятой.</string>
+    <string name="ai_runtime_value_not_number">&quot;%1$s&quot; не является числом.</string>
+    <string name="ai_runtime_bound_order">Верхняя граница не должна быть меньше нижней.</string>
+    <string name="ai_runtime_vector_minimum">Вектору нужны как минимум два числа.</string>
+</resources>

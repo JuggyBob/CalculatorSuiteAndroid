@@ -59,7 +59,7 @@ app/src/main/java/com/calcsuite/
 ├── data/            # tool registry, settings/history repositories, icons
 ├── ui/
 │   ├── components/  # shared Compose widgets (forms, result cards, scaffolding)
-│   ├── screens/     # main menu, search, settings (a hub plus four pages), history, scientific, onboarding
+│   ├── screens/     # three-page shell (Calculator, Tools, Settings), dock, search, history, onboarding, font/language pickers
 │   ├── theme/       # colour, type, shape, the four theme modes and AppNightMode
 │   ├── tools/       # one screen per tool, grouped by category
 │   └── update/      # startup update gate, prompt policy and update UI
@@ -114,9 +114,10 @@ Tool screens live in `ui/tools/<domain>/` and take a single `ToolArgs`. Route th
 - Recompute live where sensible (`remember(inputs) { … }`); otherwise use a primary **Calculate** button.
 - Record to history exactly once per user action via `args.onRecord(inputSummary, resultText)`.
 - Validation errors go next to the field or in the result card — never a crash, never a bare "Error".
-- Explain formulas with `FormulaCard` and intermediate steps with `StepsCard`; keep advanced controls inside `ExpandablePanel`.
+- Explain formulas with `FormulaCard` and intermediate steps with `StepsCard`; use the shared `ExplainerCard` / `ExplanationCards` accordion for multi-section explanations (one open section at a time, hairline dividers); keep advanced controls inside `ExpandablePanel`.
 - Units belong in labels; distinct quantities get their own `ResultRow`.
 - Every icon button needs a `contentDescription`.
+- New user-facing strings go in `values/` **and** all six locale folders (`values-de`, `values-fr`, `values-it`, `values-ja`, `values-ru`, `values-zh`), with the same placeholders and plurals; lint must stay at 0 MissingTranslation / 0 ExtraTranslation.
 - Make sure long labels degrade gracefully — put the label above the value rather than letting a `ResultRow` wrap one character per line.
 
 ### Tests

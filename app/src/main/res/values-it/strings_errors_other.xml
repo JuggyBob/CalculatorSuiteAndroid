@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Messaggi di errore degli altri motori (italiano).
+    Le chiavi corrispondono a quelle del file inglese; solo i valori sono tradotti.
+    Convenzione delle chiavi: error_other_<strumento>_<codice>.
+-->
+<resources>
+    <string name="error_other_mileage_trip_distance_not_positive">La distanza del viaggio deve essere maggiore di zero</string>
+    <string name="error_other_mileage_fuel_used_not_positive">Il carburante consumato deve essere maggiore di zero</string>
+    <string name="error_other_mileage_price_negative">Il prezzo non può essere negativo</string>
+    <string name="error_other_mileage_odometer_negative">Le letture del contachilometri non possono essere negative</string>
+    <string name="error_other_mileage_end_odometer_less_than_start">Il contachilometri finale non può essere inferiore a quello iniziale</string>
+
+    <string name="error_other_ohms_quantity_negative">%1$s non può essere negativo</string>
+    <string name="error_other_ohms_provide_two_quantities">Fornisci esattamente due tra tensione, corrente, resistenza e potenza</string>
+    <string name="error_other_ohms_values_not_combinable">I valori forniti non possono essere combinati</string>
+    <string name="error_other_ohms_provided_value_mismatch">%1$s fornito (%2$s %3$s) non corrisponde al valore implicato da %4$s e %5$s (%6$s %7$s)</string>
+    <string name="error_other_ohms_zero_voltage_zero_current_undetermined">Tensione zero con corrente zero lascia resistenza e potenza indeterminate</string>
+    <string name="error_other_ohms_zero_current_nonzero_voltage_infinite_resistance">Corrente zero con tensione non nulla implica resistenza infinita, che è fuori da questo modello ideale</string>
+    <string name="error_other_ohms_zero_voltage_zero_resistance_undetermined">Tensione zero con resistenza zero lascia corrente e potenza indeterminate</string>
+    <string name="error_other_ohms_zero_resistance_nonzero_voltage_not_physical">Resistenza zero con tensione non nulla non è una soluzione fisica di un circuito ideale</string>
+    <string name="error_other_ohms_zero_voltage_zero_power_undetermined">Tensione zero con potenza zero lascia corrente e resistenza indeterminate</string>
+    <string name="error_other_ohms_nonzero_power_zero_voltage_not_physical">Potenza non nulla con tensione zero non è una soluzione fisica di un circuito ideale</string>
+    <string name="error_other_ohms_zero_power_nonzero_voltage_infinite_resistance">Potenza zero con tensione non nulla implica resistenza infinita, che è fuori da questo modello ideale</string>
+    <string name="error_other_ohms_zero_current_zero_power_undetermined">Corrente zero con potenza zero lascia tensione e resistenza indeterminate</string>
+    <string name="error_other_ohms_nonzero_power_zero_current_not_physical">Potenza non nulla con corrente zero non è una soluzione fisica di un circuito ideale</string>
+    <string name="error_other_ohms_zero_power_zero_resistance_undetermined">Potenza zero con resistenza zero lascia tensione e corrente indeterminate</string>
+    <string name="error_other_ohms_nonzero_power_zero_resistance_not_physical">Potenza non nulla con resistenza zero non è una soluzione fisica di un circuito ideale</string>
+</resources>

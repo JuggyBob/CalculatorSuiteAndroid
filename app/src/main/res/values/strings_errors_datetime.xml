@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Datetime engine error messages (English / en-GB canonical values).
+    Datetime agents append strings here only; never change an existing value,
+    it is the byte-exact fallback for JVM assertions. Add the matching entry to
+    EngineErrorResDatetime.IDS in the same change.
+    Key naming: error_datetime_<tool>_<code>.
+-->
+<resources>
+    <string name="error_datetime_age_birth_after_reference">Birth date must be on or before the reference date</string>
+    <string name="error_datetime_age_invalid_calendar_date">%1$s-%2$s-%3$s is not a valid calendar date</string>
+    <string name="error_datetime_age_invalid_time_of_day">%1$s:%2$s:%3$s is not a valid time of day</string>
+    <string name="error_datetime_datemath_time_units_need_start">Hour, minute and second units need a start time</string>
+    <string name="error_datetime_datemath_shift_out_of_range">The requested shift is out of range</string>
+</resources>

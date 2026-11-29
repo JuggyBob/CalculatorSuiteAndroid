@@ -330,6 +330,42 @@ class AiClient(
     }
 
     companion object {
+        /** The largest provider reply this app is willing to hold in memory. */
+        const val MAX_RESPONSE_BYTES = 2 * 1024 * 1024
+
+        /**
+         * Reads a reply, refusing a body larger than [limit] bytes.
+         *
+         * The read stops at limit+1 bytes, so an oversized provider answer is
+         * rejected before it can grow the buffer without bound. Kept pure so
+         * the cap can be tested without a network connection.
+         */
+        internal fun readBounded(stream: InputStream, limit: Int): String {
+            val buffer = ByteArrayOutputStream()
+            val chunk = ByteArray(8 * 1024)
+            var total = 0
+            while (true) {
+                val room = limit + 1 - total
+                if (room <= 0) {
+                    throw AiTransportException(
+                        ErrorKind.Unavailable,
+                        "The provider's answer was too large.",
+                    )
+                }
+                val read = stream.read(chunk, 0, minOf(chunk.size, room))
+                if (read <= 0) break
+                total += read
+                if (total > limit) {
+                    throw AiTransportException(
+                        ErrorKind.Unavailable,
+                        "The provider's answer was too large.",
+                    )
+                }
+                buffer.write(chunk, 0, read)
+            }
+            return buffer.toString(Charsets.UTF_8.name())
+        }
+
         /**
          * The provider's own words, with anything that looks like a key taken
          * out.
@@ -429,9 +465,13 @@ class HttpTransport : AiTransport {
         try {
             connection.outputStream.use { it.write(request.body.toByteArray()) }
             val status = connection.responseCode
+            // Refuse a declared oversized answer before reading any of it.
+            if (connection.getHeaderFieldLong("Content-Length", -1L) > AiClient.MAX_RESPONSE_BYTES) {
+                throw AiTransportException(ErrorKind.Unavailable, "The provider's answer was too large.")
+            }
             val stream: InputStream? =
                 if (status in 200..299) connection.inputStream else connection.errorStream
-            val text = stream?.let { readAll(it) } ?: ""
+            val text = stream?.let { AiClient.readBounded(it, AiClient.MAX_RESPONSE_BYTES) } ?: ""
             if (status !in 200..299) {
                 // Redact before classification: for 5xx the provider's own
                 // words are echoed to the UI, and they can contain the key.
@@ -455,17 +495,6 @@ class HttpTransport : AiTransport {
             handle?.dispose()
             connection.disconnect()
         }
-    }
-
-    private fun readAll(stream: InputStream): String {
-        val buffer = ByteArrayOutputStream()
-        val chunk = ByteArray(8 * 1024)
-        while (true) {
-            val read = stream.read(chunk)
-            if (read <= 0) break
-            buffer.write(chunk, 0, read)
-        }
-        return buffer.toString(Charsets.UTF_8.name())
     }
 
     /** The message inside an error body, when there is one. */

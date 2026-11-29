@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    電気回路ツール画面の日本語テキスト。キーは英語版と同一です。
+    単位記号、抵抗の色キー、数式、ツール ID は翻訳しません。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- 電気計算ツール共通 -->
+    <string name="tools_electrical_fill_values">値を入力すると計算過程が表示されます。</string>
+    <string name="tools_electrical_si_prefix">SI 接頭辞</string>
+    <string name="tools_electrical_enter_valid_number">有効な数値を入力してください</string>
+    <string name="tools_electrical_take_away_cd">%1$s を取り除く</string>
+    <string name="tools_electrical_resistor_label">%1$s (Ω)</string>
+    <string name="tools_electrical_resistance_label">抵抗 (Ω)</string>
+    <string name="tools_electrical_yes">はい</string>
+    <string name="tools_electrical_no">いいえ</string>
+    <string name="tools_electrical_capacitor_title">コンデンサ</string>
+    <string name="tools_electrical_convert_title">別の接頭辞で値を表す</string>
+    <string name="tools_electrical_circuit">回路</string>
+    <string name="tools_electrical_clear">クリア</string>
+    <string name="tools_electrical_series_title">直列の抵抗</string>
+    <string name="tools_electrical_parallel_title">並列の抵抗</string>
+    <string name="tools_electrical_ac_title">交流回路</string>
+    <string name="tools_electrical_inductance_label">インダクタンス (H)</string>
+    <string name="tools_electrical_capacitance_f_label">静電容量 (F)</string>
+    <string name="tools_electrical_add_resistor">抵抗を追加</string>
+
+    <!-- 回路作成画面 -->
+    <string name="tools_electrical_tab_builder">回路の作成</string>
+    <string name="tools_electrical_tab_calculators">電卓</string>
+    <string name="tools_electrical_what_to_do_label">操作内容</string>
+    <string name="tools_electrical_undo_cd">元に戻す</string>
+    <string name="tools_electrical_redo_cd">やり直す</string>
+    <string name="tools_electrical_examples">例</string>
+    <string name="tools_electrical_canvas_empty">回路が空です。「回路を編集」を選んで部品を追加してください。</string>
+    <string name="tools_electrical_circuit_incomplete">回路がまだ完成していません。</string>
+    <string name="tools_electrical_circuit_invalid">この回路は計算できません。</string>
+    <string name="tools_electrical_circuit_caption">回路自身の式で計算しました</string>
+    <string name="tools_electrical_calculate_circuit">回路を計算する</string>
+    <string name="tools_electrical_stale_notice">計算後に回路が変更されました。新しい結果を見るには再計算してください。</string>
+    <string name="tools_electrical_parts_title">部品</string>
+    <string name="tools_electrical_palette_instructions">部品を選び、キャンバスをタップして配置します。端子をタップすると配線が始まるので、接続先の端子をタップしてください。</string>
+    <string name="tools_electrical_every_part_title">すべての部品</string>
+    <string name="tools_electrical_hide_values">値を隠す</string>
+    <string name="tools_electrical_show_values">値を表示</string>
+    <string name="tools_electrical_press_calculate">「回路を計算する」を押すと計算結果が表示されます。</string>
+    <string name="tools_electrical_examples_title">回路の例</string>
+    <string name="tools_electrical_close">閉じる</string>
+    <string name="tools_electrical_clear_dialog_title">回路をクリアしますか？</string>
+    <string name="tools_electrical_clear_dialog_text">キャンバス上のすべてが削除されます。元に戻すことができます。</string>
+    <string name="tools_electrical_keep_it">保持する</string>
+
+    <!-- 電卓の選択 -->
+    <string name="tools_electrical_calculation_label">計算</string>
+    <string name="tools_electrical_calc_ohms">オームの法則と電力</string>
+    <string name="tools_electrical_calc_mixed">直列部分と並列部分</string>
+    <string name="tools_electrical_voltage_divider_option">分圧器</string>
+    <string name="tools_electrical_current_divider_option">分流器</string>
+    <string name="tools_electrical_colour_option">抵抗の色コード</string>
+    <string name="tools_electrical_calc_timeconstant_option">回路が落ち着くまでの時間</string>
+    <string name="tools_electrical_group_basics">基本</string>
+    <string name="tools_electrical_group_around">回路全体</string>
+
+    <!-- オームの法則パネル -->
+    <string name="tools_electrical_ohms_error_same">異なる 2 つの量を選んでください</string>
+    <string name="tools_electrical_ohms_error_first">1 番目の値が有効な数値ではありません</string>
+    <string name="tools_electrical_ohms_error_second">2 番目の値が有効な数値ではありません</string>
+    <string name="tools_electrical_ohms_known_title">既知の量（正確に 2 つ）</string>
+    <string name="tools_electrical_ohms_first_known">1 番目の既知の量</string>
+    <string name="tools_electrical_ohms_second_known">2 番目の既知の量</string>
+    <string name="tools_electrical_ohms_derived_label">導出された値</string>
+    <string name="tools_electrical_ohms_record_label">オームの法則：%1$s %2$s %3$s、%4$s %5$s %6$s</string>
+    <string name="tools_electrical_ohms_row_voltage">電圧 V</string>
+    <string name="tools_electrical_ohms_row_current">電流 I</string>
+    <string name="tools_electrical_ohms_row_resistance">抵抗 R</string>
+    <string name="tools_electrical_ohms_row_power">電力 P</string>
+    <string name="tools_electrical_ohms_assumptions_title">前提</string>
+    <string name="tools_electrical_ohms_var_voltage">電圧（ボルト）</string>
+    <string name="tools_electrical_ohms_var_current">電流（アンペア）</string>
+    <string name="tools_electrical_ohms_var_resistance">抵抗（オーム）</string>
+    <string name="tools_electrical_ohms_var_power">電力（ワット）</string>
+    <string name="tools_electrical_ohms_enter_two">既知の 2 つの値（例：12 V と 6 Ω）を入力すると解が表示されます。</string>
+    <string name="tools_electrical_ohms_value_label">値 (%1$s)</string>
+
+    <!-- 分圧・分流パネル -->
+    <string name="tools_electrical_values_title">値</string>
+    <string name="tools_electrical_check_title">答えを確認する</string>
+    <string name="tools_electrical_voltage_divider_title">分圧回路</string>
+    <string name="tools_electrical_divider_input_voltage">入力電圧 (V)</string>
+    <string name="tools_electrical_divider_top_resistor">出力より上の抵抗 (Ω)</string>
+    <string name="tools_electrical_divider_bottom_resistor">出力より下の抵抗 (Ω)</string>
+    <string name="tools_electrical_current_divider_title">分流回路</string>
+    <string name="tools_electrical_current_divider_total">総電流 (A)</string>
+    <string name="tools_electrical_current_divider_first">1 番目の分岐の抵抗 (Ω)</string>
+    <string name="tools_electrical_current_divider_second">2 番目の分岐の抵抗 (Ω)</string>
+
+    <!-- 抵抗回路網パネル -->
+    <string name="tools_electrical_source_voltage_label">電源電圧 (V)</string>
+    <string name="tools_electrical_mixed_network_title">直列と並列の回路網</string>
+    <string name="tools_electrical_mixed_network_note">抵抗を追加し、接続方法を指定します。グループの中に別のグループを含めることもできます。</string>
+    <string name="tools_electrical_add_series_group">直列グループを追加</string>
+    <string name="tools_electrical_add_parallel_group">並列グループを追加</string>
+    <string name="tools_electrical_group_in_series">直列</string>
+    <string name="tools_electrical_group_series">直列</string>
+    <string name="tools_electrical_group_in_parallel">並列</string>
+    <string name="tools_electrical_group_parallel">並列</string>
+    <string name="tools_electrical_group_header">%1$s：%2$s のグループ</string>
+
+    <!-- 単位換算と色コード -->
+    <string name="tools_electrical_convert_value_label">値</string>
+    <string name="tools_electrical_convert_quantity_label">量</string>
+    <string name="tools_electrical_group_electrical">電気</string>
+    <string name="tools_electrical_convert_from_prefix_label">現在の接頭辞</string>
+    <string name="tools_electrical_convert_to_prefix_label">変換先の接頭辞</string>
+    <string name="tools_electrical_group_prefixes">接頭辞</string>
+    <string name="tools_electrical_convert_enter_value">値を入力すると別の接頭辞で表示されます。</string>
+    <string name="tools_electrical_colour_read_title">色から抵抗値を読み取る</string>
+    <string name="tools_electrical_colour_first_band">1 番目のバンド</string>
+    <string name="tools_electrical_colour_second_band">2 番目のバンド</string>
+    <string name="tools_electrical_colour_multiplier_band">倍率バンド</string>
+    <string name="tools_electrical_colour_tolerance_band">許容差バンド</string>
+    <string name="tools_electrical_group_digits">数字</string>
+    <string name="tools_electrical_group_multipliers">倍率</string>
+    <string name="tools_electrical_group_tolerance">許容差</string>
+    <string name="tools_electrical_colour_choose_bands">印刷されている順にバンドを選んでください。</string>
+    <string name="tools_electrical_colour_write_title">抵抗値を色で表す</string>
+    <string name="tools_electrical_colour_enter_resistance">抵抗値を入力するとバンドが表示されます。</string>
+
+    <!-- コンデンサ、時定数、交流パネル -->
+    <string name="tools_electrical_capacitance_label">静電容量</string>
+    <string name="tools_electrical_capacitor_voltage_label">両端の電圧 (V)</string>
+    <string name="tools_electrical_capacitor_charging_label">抵抗を介した充電</string>
+    <string name="tools_electrical_capacitor_series_resistance">直列の抵抗 (Ω)</string>
+    <string name="tools_electrical_timeconstant_title">回路が落ち着くまでの時間</string>
+    <string name="tools_electrical_timeconstant_kind_label">回路の種類</string>
+    <string name="tools_electrical_ac_frequency_label">周波数 (Hz)</string>
+    <string name="tools_electrical_ac_voltage_label">実効電圧 (V)</string>
+    <string name="tools_electrical_ac_with_inductor">インダクタあり</string>
+    <string name="tools_electrical_ac_with_capacitor">コンデンサあり</string>
+
+    <!-- 部品編集シート -->
+    <string name="tools_electrical_error_resistance_positive">抵抗は 0 より大きくしてください</string>
+    <string name="tools_electrical_name_label">名前</string>
+    <string name="tools_electrical_switch_label">スイッチ</string>
+    <string name="tools_electrical_switch_closed">閉</string>
+    <string name="tools_electrical_switch_open">開</string>
+    <string name="tools_electrical_value_label">値 (%1$s)</string>
+    <string name="tools_electrical_power_rating_label">定格電力 (W)</string>
+    <string name="tools_electrical_now_values">現在：%1$s V、%2$s A、%3$s W</string>
+    <string name="tools_electrical_apply">適用</string>
+    <string name="tools_electrical_turn">回転</string>
+    <string name="tools_electrical_delete">削除</string>
+    <string name="tools_electrical_cancel">キャンセル</string>
+
+    <!-- デバイス固有 A/D：エンジンエラーと抵抗の色バンドのトークン -->
+    <string name="tools_electrical_error_third_band_multiplier">3 番目のバンドは倍率です。</string>
+    <string name="tools_electrical_band_black">黒</string>
+    <string name="tools_electrical_band_brown">茶</string>
+    <string name="tools_electrical_band_red">赤</string>
+    <string name="tools_electrical_band_orange">橙</string>
+    <string name="tools_electrical_band_yellow">黄</string>
+    <string name="tools_electrical_band_green">緑</string>
+    <string name="tools_electrical_band_blue">青</string>
+    <string name="tools_electrical_band_violet">紫</string>
+    <string name="tools_electrical_band_grey">灰</string>
+    <string name="tools_electrical_band_white">白</string>
+    <string name="tools_electrical_band_silver">銀</string>
+    <string name="tools_electrical_band_gold">金</string>
+    <string name="tools_electrical_token_branch">分岐</string>
+    <string name="tools_electrical_token_total">合計</string>
+
+    <!-- オームの法則の量の選択肢と部品の既定名 -->
+    <string name="tools_electrical_ohms_quantity_voltage">電圧</string>
+    <string name="tools_electrical_ohms_quantity_current">電流</string>
+    <string name="tools_electrical_ohms_quantity_resistance">抵抗</string>
+    <string name="tools_electrical_ohms_quantity_power">電力</string>
+    <string name="tools_electrical_part_resistor">抵抗</string>
+    <string name="tools_electrical_part_voltage_source">電圧源</string>
+    <string name="tools_electrical_part_current_source">電流源</string>
+    <string name="tools_electrical_part_switch">スイッチ</string>
+    <string name="tools_electrical_part_ground">接地</string>
+    <string name="tools_electrical_part_any">部品</string>
+
+    <!-- 位相 4：ドキュメントページ、エディター、棚、選択、経路 -->
+    <string name="tools_electrical_edit_circuit">回路を編集</string>
+    <string name="tools_electrical_circuit_preview_cd">読み取り専用の回路プレビュー</string>
+    <string name="tools_electrical_static_dc_scope">静的な直流定常状態のみです。過渡現象や交流波形のシミュレーションはなく、発熱や明るさもシミュレーションされません。</string>
+    <string name="tools_electrical_editor_title">回路エディター</string>
+    <string name="tools_electrical_fit_cd">回路を画面に合わせる</string>
+    <string name="tools_electrical_done">完了</string>
+    <string name="tools_electrical_component_info_cd">%1$s の情報</string>
+    <string name="tools_electrical_action_info">情報</string>
+    <string name="tools_electrical_action_edit">編集</string>
+    <string name="tools_electrical_rotate_45">+45° 回転</string>
+    <string name="tools_electrical_circuit_canvas_cd">対話式の回路編集キャンバス</string>
+    <string name="tools_electrical_wire_editor_title">配線 %1$s を編集</string>
+    <string name="tools_electrical_route_mode">経路モード</string>
+    <string name="tools_electrical_route_automatic">自動</string>
+    <string name="tools_electrical_route_manual">手動</string>
+    <string name="tools_electrical_route_auto_help">自動経路は部品の境界を避け、端子の正確な接続点を保持します。</string>
+    <string name="tools_electrical_route_manual_help">屈曲点は 10 単位のグリッドにスナップされ、直交するように調整されます。端子の接続点は正確に保たれます。</string>
+    <string name="tools_electrical_waypoint_x">屈曲点 %1$d の X 座標</string>
+    <string name="tools_electrical_waypoint_y">屈曲点 %1$d の Y 座標</string>
+    <string name="tools_electrical_add_bend">屈曲点を追加</string>
+    <string name="tools_electrical_remove_bend">屈曲点を削除</string>
+    <string name="tools_electrical_manual_route_warning">この手動経路は部品を横切っています。自動経路は部品の境界を避けます。</string>
+    <string name="tools_electrical_reroute">経路を再設定</string>
+    <string name="tools_electrical_route_invalid">手動の経路が無効です。屈曲点の座標を確認してください。</string>
+    <string name="tools_electrical_route_failed">安全な自動経路が見つかりませんでした。</string>
+    <string name="tools_electrical_wire_info_title">配線 %1$s</string>
+    <string name="tools_electrical_wire_endpoints">両端：%1$s → %2$s</string>
+    <string name="tools_electrical_wire_route_mode">経路モード：%1$s</string>
+    <string name="tools_electrical_wire_point_count">経路上の点：%1$d</string>
+    <string name="tools_electrical_save_error_title">回路が保存されませんでした</string>
+    <string name="tools_electrical_save_size_error">エンコードされた回路が大きすぎて保存できません。回路はメモリに残っています。部品や屈曲点を削除してもう一度お試しください。</string>
+    <string name="tools_electrical_save_io_error">回路をストレージに書き込めませんでした。回路はメモリに残っています。もう一度お試しください。</string>
+    <!-- 保存済み回路のプリセット -->
+    <string name="tools_electrical_presets">プリセット</string>
+    <string name="tools_electrical_presets_cd">保存済みの回路</string>
+    <string name="tools_electrical_preset_save_current">現在の回路を保存</string>
+    <string name="tools_electrical_preset_name_label">プリセット名</string>
+    <string name="tools_electrical_preset_name_hint">この回路に名前を付けてください</string>
+    <string name="tools_electrical_preset_save">保存</string>
+    <string name="tools_electrical_preset_overwrite">上書き</string>
+    <string name="tools_electrical_preset_empty">保存済みの回路はまだありません</string>
+    <string name="tools_electrical_preset_empty_body">現在の回路を保存するとここに表示されます。</string>
+    <string name="tools_electrical_preset_empty_circuit">空の回路</string>
+    <string name="tools_electrical_preset_rename_cd">%1$s の名前を変更</string>
+    <string name="tools_electrical_preset_delete_cd">%1$s を削除</string>
+    <string name="tools_electrical_preset_rename_title">プリセットの名前を変更</string>
+    <string name="tools_electrical_preset_rename">名前を変更</string>
+    <string name="tools_electrical_preset_delete_title">プリセットを削除しますか？</string>
+    <string name="tools_electrical_preset_delete_text">%1$s を削除しますか？この操作は元に戻せません。</string>
+    <string name="tools_electrical_preset_delete">削除</string>
+    <string name="tools_electrical_preset_replace_title">現在の回路を置き換えますか？</string>
+    <string name="tools_electrical_preset_replace_text">%1$s を開くと、この画面の回路が置き換えられます。このツールを閉じるまで、エディターの「元に戻す」で回路を復元できます。</string>
+    <string name="tools_electrical_preset_replace_confirm">置き換える</string>
+    <string name="tools_electrical_preset_name_blank">名前を入力してください</string>
+    <string name="tools_electrical_preset_name_too_long">%1$d 文字以内で入力してください</string>
+    <string name="tools_electrical_preset_name_control">名前に改行を含めることはできません</string>
+    <string name="tools_electrical_preset_name_duplicate">同じ名前のプリセットがすでに存在します</string>
+    <string name="tools_electrical_preset_size_error">この回路は大きすぎてプリセットとして保存できません。</string>
+    <string name="tools_electrical_preset_count_error">プリセット一覧がいっぱいです（%1$d）。別の回路を保存する前に 1 つ削除してください。</string>
+    <string name="tools_electrical_preset_decode_error">このプリセットは読み込めません。削除できるようそのまま残してあります。</string>
+    <string name="tools_electrical_preset_corrupt_notice">保存済みのプリセットを読み込めませんでした。置き換える前に読み取り可能なコピーをバックアップとして保存しました。再度保存すると新しいプリセット一覧が作成されます。</string>
+    <string name="tools_electrical_preset_io_error">プリセットをストレージに書き込めませんでした。もう一度お試しください。</string>
+    <string name="tools_electrical_preset_discard_backup">バックアップを破棄</string>
+</resources>

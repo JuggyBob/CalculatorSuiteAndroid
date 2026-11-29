@@ -2,8 +2,10 @@ package com.calcsuite.expr
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.core.err
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculator
 
 /**
  * Facade for the expression engine used by the standard and scientific
@@ -28,11 +30,19 @@ object ExpressionEngine {
         val expr = try {
             ExpressionParser(input).parse()
         } catch (e: ExprParseException) {
-            return err(ErrorKind.Syntax, e.message ?: "Invalid expression")
+            return err(
+                ErrorKind.Syntax,
+                e.message ?: "Invalid expression",
+                e.l10n ?: EngineErrorMessage(EngineErrorKeysCalculator.ENGINE_INVALID_EXPRESSION),
+            )
         } catch (_: StackOverflowError) {
             // Depth limits normally catch this first; keep a final net so a
             // pathological input can never take down the app.
-            return err(ErrorKind.Overflow, "Expression is too deeply nested")
+            return err(
+                ErrorKind.Overflow,
+                "Expression is too deeply nested",
+                EngineErrorMessage(EngineErrorKeysCalculator.ENGINE_TOO_DEEP),
+            )
         }
         return evaluate(expr, angleMode)
     }
@@ -48,11 +58,23 @@ object ExpressionEngine {
     ): CalcResult<EvalValue> = try {
         ok(Evaluator(angleMode, maxDepth).eval(expr))
     } catch (e: EvalException) {
-        err(e.kind, e.message ?: "Cannot evaluate expression")
+        err(
+            e.kind,
+            e.message ?: "Cannot evaluate expression",
+            e.l10n ?: EngineErrorMessage(EngineErrorKeysCalculator.ENGINE_CANNOT_EVALUATE),
+        )
     } catch (_: ArithmeticException) {
-        err(ErrorKind.Overflow, "The result is too large to compute")
+        err(
+            ErrorKind.Overflow,
+            "The result is too large to compute",
+            EngineErrorMessage(EngineErrorKeysCalculator.EVAL_RESULT_TOO_LARGE),
+        )
     } catch (_: StackOverflowError) {
-        err(ErrorKind.Overflow, "Expression is too deeply nested")
+        err(
+            ErrorKind.Overflow,
+            "Expression is too deeply nested",
+            EngineErrorMessage(EngineErrorKeysCalculator.ENGINE_TOO_DEEP),
+        )
     }
 
     /** Expression source for display of a stored history entry. */

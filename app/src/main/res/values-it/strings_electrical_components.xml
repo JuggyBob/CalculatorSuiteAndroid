@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Campi del catalogo dei componenti -->
+    <string name="electrical_field_label">Etichetta di riferimento</string>
+    <string name="electrical_field_resistance">Resistenza</string>
+    <string name="electrical_field_voltage">Tensione della sorgente</string>
+    <string name="electrical_field_current">Corrente della sorgente</string>
+    <string name="electrical_field_switch">Stato dell\'interruttore</string>
+    <string name="electrical_field_capacitance">Capacità</string>
+    <string name="electrical_field_inductance">Induttanza</string>
+    <string name="electrical_field_power_rating">Potenza nominale</string>
+    <string name="electrical_error_label_blank">L\'etichetta di riferimento non può essere vuota.</string>
+    <string name="electrical_error_label_duplicate">Usa un\'etichetta di riferimento univoca per i componenti dello stesso tipo.</string>
+    <string name="electrical_error_number">Inserisci un numero finito.</string>
+    <string name="electrical_error_positive">Inserisci un valore maggiore di zero.</string>
+    <string name="electrical_error_nonnegative">Inserisci un valore maggiore o uguale a zero.</string>
+
+    <!-- Etichette delle sezioni della scheda informativa -->
+    <string name="electrical_info_definition">Definizione</string>
+    <string name="electrical_info_use">Uso comune</string>
+    <string name="electrical_info_terminals">Terminali e polarità</string>
+    <string name="electrical_info_properties">Proprietà modificabili</string>
+    <string name="electrical_info_no_editable_value">Nessun valore elettrico modificabile.</string>
+    <string name="electrical_info_dc_behavior">Comportamento in regime stazionario in corrente continua</string>
+    <string name="electrical_info_formulas">Formule pertinenti</string>
+    <string name="electrical_info_tip">Consiglio pratico per il cablaggio</string>
+    <string name="electrical_info_limitation">Limitazione</string>
+    <string name="electrical_info_current_values">Valori calcolati attuali</string>
+
+    <!-- Resistore -->
+    <string name="electrical_component_resistor_title">Resistore</string>
+    <string name="electrical_component_resistor_short">Resistore</string>
+    <string name="electrical_component_resistor_definition">Un resistore limita la corrente e produce una caduta di tensione proporzionale alla corrente che lo attraversa.</string>
+    <string name="electrical_component_resistor_use">I resistori impostano la corrente, dividono la tensione, polarizzano i circuiti e dissipano potenza.</string>
+    <string name="electrical_component_resistor_terminals">Due terminali non polarizzati. La corrente è definita dal terminale 1 al terminale 2.</string>
+    <string name="electrical_component_resistor_dc">Comportamento resistivo in regime stazionario in corrente continua: V = I R.</string>
+    <string name="electrical_component_resistor_tip">Collega il resistore nel ramo di cui vuoi controllare la corrente o la caduta di tensione.</string>
+    <string name="electrical_component_resistor_limitation">Resistenza costante ideale. Temperatura, tolleranza e calore non vengono simulati.</string>
+    <string name="electrical_component_resistor_example">Mini-esempio: una sorgente da 12 V e un resistore da 100 Ω.</string>
+
+    <!-- Sorgente di tensione -->
+    <string name="electrical_component_voltage_source_title">Sorgente di tensione</string>
+    <string name="electrical_component_voltage_source_short">Sorgente V</string>
+    <string name="electrical_component_voltage_source_definition">Una sorgente ideale che mantiene una tensione specificata tra i suoi due terminali.</string>
+    <string name="electrical_component_voltage_source_use">Le sorgenti di tensione rappresentano batterie, alimentatori e tensioni di prova applicate.</string>
+    <string name="electrical_component_voltage_source_terminals">Il terminale 1 è positivo e il terminale 2 è negativo per un valore positivo della sorgente.</string>
+    <string name="electrical_component_voltage_source_dc">Vincolo di tensione: la tensione ai terminali è uguale al valore della sorgente.</string>
+    <string name="electrical_component_voltage_source_tip">Collega una massa di riferimento sul lato negativo quando vuoi tensioni di nodo positive.</string>
+    <string name="electrical_component_voltage_source_limitation">Sorgente di tensione ideale. Resistenza interna, calo di tensione e esaurimento dell\'energia non vengono simulati.</string>
+    <string name="electrical_component_voltage_source_example">Mini-esempio: una sorgente da 12 V che alimenta un resistore da 100 Ω.</string>
+
+    <!-- Sorgente di corrente -->
+    <string name="electrical_component_current_source_title">Sorgente di corrente</string>
+    <string name="electrical_component_current_source_short">Sorgente I</string>
+    <string name="electrical_component_current_source_definition">Una sorgente ideale che eroga una corrente specificata dal primo terminale al secondo.</string>
+    <string name="electrical_component_current_source_use">Le sorgenti di corrente modellano iniezioni controllate, polarizzazione ed eccitazioni di prova.</string>
+    <string name="electrical_component_current_source_terminals">La corrente positiva scorre internamente dal terminale 1 al terminale 2.</string>
+    <string name="electrical_component_current_source_dc">Iniezione di corrente: la corrente del ramo è uguale alla corrente specificata dalla sorgente.</string>
+    <string name="electrical_component_current_source_tip">Prevedi un percorso di ritorno e un riferimento a massa, così la corrente iniettata ha dove scorrere.</string>
+    <string name="electrical_component_current_source_limitation">Sorgente di corrente ideale. I limiti di conformanza e la resistenza della sorgente non vengono simulati.</string>
+    <string name="electrical_component_current_source_example">Mini-esempio: una sorgente da 0.1 A che pilota un resistore da 100 Ω.</string>
+
+    <!-- Interruttore -->
+    <string name="electrical_component_switch_title">Interruttore</string>
+    <string name="electrical_component_switch_short">Interruttore</string>
+    <string name="electrical_component_switch_definition">Un componente di controllo a due stati che unisce i suoi terminali con un cortocircuito ideale oppure li separa.</string>
+    <string name="electrical_component_switch_use">Gli interruttori attivano e disattivano i rami nei circuiti didattici e negli esempi di controllo.</string>
+    <string name="electrical_component_switch_terminals">Due terminali non polarizzati.</string>
+    <string name="electrical_component_switch_dc">Chiuso è un cortocircuito ideale. Aperto è un circuito aperto.</string>
+    <string name="electrical_component_switch_tip">Collega l\'interruttore in serie con il ramo che controlla.</string>
+    <string name="electrical_component_switch_limitation">Commutazione istantanea ideale. Resistenza di contatto, rimbalzo e archi elettrici non vengono simulati.</string>
+    <string name="electrical_component_switch_example">Mini-esempio: un interruttore in serie con una sorgente e un resistore.</string>
+
+    <!-- Massa -->
+    <string name="electrical_component_ground_title">Massa</string>
+    <string name="electrical_component_ground_short">Massa</string>
+    <string name="electrical_component_ground_definition">Il riferimento a zero volt rispetto al quale si misurano le tensioni degli altri nodi.</string>
+    <string name="electrical_component_ground_use">Una massa completa il riferimento di tensione di un circuito.</string>
+    <string name="electrical_component_ground_terminals">Un terminale di riferimento.</string>
+    <string name="electrical_component_ground_dc">Nodo di riferimento a 0 V.</string>
+    <string name="electrical_component_ground_tip">Collega la massa al ritorno della sorgente o a un altro punto scelto come riferimento di tensione.</string>
+    <string name="electrical_component_ground_limitation">Riferimento ideale. Resistenza di massa, rumore e guasti verso terra non vengono simulati.</string>
+    <string name="electrical_component_ground_example">Mini-esempio: il ritorno della sorgente è collegato a massa.</string>
+
+    <!-- Condensatore -->
+    <string name="electrical_component_capacitor_title">Condensatore</string>
+    <string name="electrical_component_capacitor_short">Condensatore</string>
+    <string name="electrical_component_capacitor_definition">Un componente che immagazzina carica ed energia in un campo elettrico.</string>
+    <string name="electrical_component_capacitor_use">I condensatori immagazzinano energia, accoppiano segnali e impostano costanti di tempo in calcolatori statici separati.</string>
+    <string name="electrical_component_capacitor_terminals">Due terminali non polarizzati in questo modello didattico ideale.</string>
+    <string name="electrical_component_capacitor_dc">Circuito aperto in regime stazionario in corrente continua, quindi la corrente a regime è zero.</string>
+    <string name="electrical_component_capacitor_tip">Collega entrambi i terminali. Un condensatore in parallelo a un resistore ha la stessa tensione del resistore, ma non porta corrente continua.</string>
+    <string name="electrical_component_capacitor_limitation">Nessuna simulazione di transitori o di corrente alternata. Perdita di carica, perdite dielettriche e polarità non sono modellate.</string>
+    <string name="electrical_component_capacitor_example">Mini-esempio: un condensatore collegato in parallelo a un resistore.</string>
+
+    <!-- Induttore -->
+    <string name="electrical_component_inductor_title">Induttore</string>
+    <string name="electrical_component_inductor_short">Induttore</string>
+    <string name="electrical_component_inductor_definition">Un componente che immagazzina energia in un campo magnetico e si oppone alle variazioni di corrente.</string>
+    <string name="electrical_component_inductor_use">Gli induttori compaiono in filtri, bobine di arresto e circuiti RL; le costanti di tempo RL restano nei calcolatori.</string>
+    <string name="electrical_component_inductor_terminals">Due terminali non polarizzati.</string>
+    <string name="electrical_component_inductor_dc">Cortocircuito ideale in regime stazionario in corrente continua, quindi la sua tensione a regime è zero.</string>
+    <string name="electrical_component_inductor_tip">Metti l\'induttore in serie con il ramo in cui vuoi far passare la corrente continua.</string>
+    <string name="electrical_component_inductor_limitation">Nessuna simulazione di transitori o di corrente alternata. Resistenza dell\'avvolgimento, saturazione e perdite non sono modellate.</string>
+    <string name="electrical_component_inductor_example">Mini-esempio: un induttore ideale in serie con un resistore.</string>
+
+    <!-- Amperometro -->
+    <string name="electrical_component_ammeter_title">Amperometro</string>
+    <string name="electrical_component_ammeter_short">Amperometro</string>
+    <string name="electrical_component_ammeter_definition">Uno strumento che indica la corrente che attraversa un ramo.</string>
+    <string name="electrical_component_ammeter_use">Usa un amperometro per controllare la corrente di un ramo in serie.</string>
+    <string name="electrical_component_ammeter_terminals">Due terminali non polarizzati; la corrente visualizzata usa la direzione dal terminale 1 al terminale 2.</string>
+    <string name="electrical_component_ammeter_dc">Cortocircuito ideale con caduta di tensione zero; indica la corrente calcolata del ramo.</string>
+    <string name="electrical_component_ammeter_tip">Collega l\'amperometro in serie, mai direttamente ai capi di una sorgente di tensione.</string>
+    <string name="electrical_component_ammeter_limitation">Misuratore ideale senza resistenza di inserzione, limiti di portata o errori di carico.</string>
+    <string name="electrical_component_ammeter_example">Mini-esempio: un amperometro in serie con un resistore.</string>
+
+    <!-- Voltmetro -->
+    <string name="electrical_component_voltmeter_title">Voltmetro</string>
+    <string name="electrical_component_voltmeter_short">Voltmetro</string>
+    <string name="electrical_component_voltmeter_definition">Uno strumento che indica la tensione tra due nodi.</string>
+    <string name="electrical_component_voltmeter_use">Usa un voltmetro per controllare la differenza di potenziale ai capi di un ramo.</string>
+    <string name="electrical_component_voltmeter_terminals">Due terminali non polarizzati; la tensione si misura dal terminale 1 al terminale 2.</string>
+    <string name="electrical_component_voltmeter_dc">Circuito aperto ideale con corrente zero; indica la tensione calcolata ai terminali.</string>
+    <string name="electrical_component_voltmeter_tip">Collega il voltmetro in parallelo con il componente o i nodi da misurare.</string>
+    <string name="electrical_component_voltmeter_limitation">Misuratore ideale con resistenza d\'ingresso infinita. Portata e carico non vengono simulati.</string>
+    <string name="electrical_component_voltmeter_example">Mini-esempio: un voltmetro collegato in parallelo a un resistore.</string>
+
+    <!-- Lampada -->
+    <string name="electrical_component_lamp_title">Lampada</string>
+    <string name="electrical_component_lamp_short">Lampada</string>
+    <string name="electrical_component_lamp_definition">Un carico resistivo rappresentato da una resistenza fissa e da una potenza nominale opzionale.</string>
+    <string name="electrical_component_lamp_use">Le lampade offrono un esempio familiare di resistenza, corrente e potenza elettrica.</string>
+    <string name="electrical_component_lamp_terminals">Due terminali non polarizzati.</string>
+    <string name="electrical_component_lamp_dc">Comportamento resistivo in regime stazionario in corrente continua: V = I R e P = V I.</string>
+    <string name="electrical_component_lamp_tip">Usa la resistenza per impostare la corrente didattica, poi confronta la potenza dissipata con la potenza nominale.</string>
+    <string name="electrical_component_lamp_limitation">Approssimazione a resistenza costante. Luce emessa, temperatura del filamento e luminosità non vengono simulati.</string>
+    <string name="electrical_component_lamp_example">Mini-esempio: una lampada da 120 Ω alimentata a 12 V.</string>
+</resources>

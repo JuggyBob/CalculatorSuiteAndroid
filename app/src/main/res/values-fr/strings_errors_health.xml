@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Messages d\'erreur du moteur santé (valeurs canoniques anglaises / en-GB).
+     Les agents santé n\'ajoutent que des chaînes ici ; ne modifiez jamais une
+     valeur existante, elle sert de repli exact pour les assertions JVM.
+     Nomenclature des clés : error_health_<outil>_<code>.
+-->
+<resources>
+    <!-- IMC -->
+    <string name="error_health_bmi_height_not_positive">La taille doit être supérieure à zéro</string>
+    <string name="error_health_bmi_height_out_of_range">La taille doit être comprise entre 50 cm et 250 cm</string>
+    <string name="error_health_bmi_body_mass_not_positive">La masse corporelle doit être supérieure à zéro</string>
+    <string name="error_health_bmi_body_mass_out_of_range">La masse corporelle doit être comprise entre 1 kg et 500 kg</string>
+
+    <!-- Graisse corporelle -->
+    <string name="error_health_bodyfat_height_not_positive">La taille doit être supérieure à zéro</string>
+    <string name="error_health_bodyfat_neck_not_positive">La circonférence du cou doit être supérieure à zéro</string>
+    <string name="error_health_bodyfat_male_abdomen_missing">La formule masculine nécessite une circonférence abdominale</string>
+    <string name="error_health_bodyfat_abdomen_not_positive">La circonférence abdominale doit être supérieure à zéro</string>
+    <string name="error_health_bodyfat_abdomen_not_greater_than_neck">La circonférence abdominale doit être supérieure à la circonférence du cou</string>
+    <string name="error_health_bodyfat_female_waist_missing">La formule féminine nécessite une circonférence de taille</string>
+    <string name="error_health_bodyfat_female_hip_missing">La formule féminine nécessite une circonférence de hanche</string>
+    <string name="error_health_bodyfat_waist_not_positive">La circonférence de taille doit être supérieure à zéro</string>
+    <string name="error_health_bodyfat_hip_not_positive">La circonférence de hanche doit être supérieure à zéro</string>
+    <string name="error_health_bodyfat_waist_plus_hip_not_greater_than_neck">La somme des circonférences de taille et de hanche doit dépasser la circonférence du cou</string>
+    <string name="error_health_bodyfat_measurements_out_of_range">Les mesures sont en dehors de la plage prise en charge</string>
+    <string name="error_health_bodyfat_body_mass_not_positive">La masse corporelle doit être supérieure à zéro</string>
+
+    <!-- Calories -->
+    <string name="error_health_calorie_unknown_activity">Activité inconnue</string>
+    <string name="error_health_calorie_body_mass_not_positive">La masse corporelle doit être supérieure à zéro</string>
+    <string name="error_health_calorie_body_mass_out_of_range">La masse corporelle doit être comprise entre 20 kg et 400 kg</string>
+    <string name="error_health_calorie_duration_not_positive">La durée doit être supérieure à zéro</string>
+    <string name="error_health_calorie_met_not_positive">La valeur MET doit être supérieure à zéro</string>
+</resources>

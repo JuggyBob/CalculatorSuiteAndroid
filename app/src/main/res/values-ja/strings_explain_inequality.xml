@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    不等式の段階的な解説用日本語テキスト。キー、数式、記号は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$d、...）で渡されるため、記号や数値は変更せずにそのまま使用しています。
+    翻訳不可（translatable="false"）の項目は含みません。
+-->
+<resources>
+    <!-- 1 変数：最初と最後のステップ -->
+    <string name="explain_inequality_step_absolute_opening">式に絶対値が含まれるため、絶対値が生じる場合分けを行い、その共通部分が答えになります。</string>
+    <string name="explain_inequality_step_empty_solution">すべての条件を満たす値がないため、解集合は空です。</string>
+    <string name="explain_inequality_step_solution_set">解集合は %1$s です。</string>
+    <string name="explain_inequality_step_union">前の集合との和集合を取ります。どちらかの部分を満たせば、その値は解になります。</string>
+    <string name="explain_inequality_step_intersect">前の集合との共通部分を取ります。すべての部分を満たす値だけが解になります。</string>
+
+    <!-- 1 変数：7 種類の不等式は導入文の一部です -->
+    <string name="explain_inequality_step_kind_rational">%1$s についての有理不等式です。</string>
+    <string name="explain_inequality_step_kind_constant">%1$s についての定数不等式です。</string>
+    <string name="explain_inequality_step_kind_linear">%1$s についての一次不等式です。</string>
+    <string name="explain_inequality_step_kind_quadratic">%1$s についての二次不等式です。</string>
+    <string name="explain_inequality_step_kind_cubic">%1$s についての三次不等式です。</string>
+    <string name="explain_inequality_step_kind_quartic">%1$s についての四次不等式です。</string>
+    <string name="explain_inequality_step_kind_polynomial">%2$s についての次数 %1$d の多項式不等式です。</string>
+
+    <!-- 1 変数：変形と判別式 -->
+    <string name="explain_inequality_step_move_to_one_side">すべてを片側に移項します：%1$s。</string>
+    <string name="explain_inequality_step_already_f_zero">不等式はすでに %1$s の形をしています。</string>
+    <string name="explain_inequality_step_quadratic_coefficients">f(%1$s) は二次式 %2$s なので、a = %3$s、b = %4$s、c = %5$s です。</string>
+    <string name="explain_inequality_step_discriminant">判別式は %1$s です。</string>
+    <string name="explain_inequality_step_delta_zero">Δ = 0 なので、二次関数は軸に 1 点で接します。重根が 1 つあり、%1$s です。</string>
+    <string name="explain_inequality_step_repeated_root_sign">重根では符号が変わりません。二次式はその前後で最高次の係数の符号を保ちます。</string>
+    <string name="explain_inequality_step_delta_positive">Δ &gt; 0 なので、二次関数は軸と 2 回交わります。異なる 2 つの実根があり、x = (−b ± √Δ) ÷ 2a です。</string>
+    <string name="explain_inequality_step_sign_pattern_positive">それぞれの根で符号が変わります。最高次の係数が %1$s なので、2 つの根の外側では二次式は正、内側では負になります。</string>
+    <string name="explain_inequality_step_sign_pattern_negative">それぞれの根で符号が変わります。最高次の係数が %1$s なので、2 つの根の外側では二次式は負、内側では正になります。</string>
+    <string name="explain_inequality_step_delta_negative">Δ &lt; 0 なので、二次関数は軸と交わらず、実根を持ちません。</string>
+    <string name="explain_inequality_step_everywhere_positive">至る所で符号は最高次の係数の符号と同じです。したがって、%1$s のすべての値について二次式は正です。</string>
+    <string name="explain_inequality_step_everywhere_negative">至る所で符号は最高次の係数の符号と同じです。したがって、%1$s のすべての値について二次式は負です。</string>
+    <string name="explain_inequality_step_no_zeros_no_poles">f(%1$s) には零点も極もないため、符号は至る所で同じです。</string>
+    <string name="explain_inequality_step_test_zero_satisfies">%1$s = 0 を試すと f = %2$s となり、不等式を満たします。</string>
+    <string name="explain_inequality_step_test_zero_not_satisfies">%1$s = 0 を試すと f = %2$s となり、不等式を満たしません。</string>
+    <string name="explain_inequality_step_every_value_solution">したがって、%1$s のすべての値が解です。</string>
+    <string name="explain_inequality_step_no_value_solution">したがって、%1$s のどの値も解ではありません。</string>
+
+    <!-- 1 変数：零点、極、符号表 -->
+    <string name="explain_inequality_step_find_zeros">%1$s となる場所を求めます。</string>
+    <string name="explain_inequality_step_no_real_zeros">実零点がないため、f が 0 になることはありません。</string>
+    <string name="explain_inequality_step_zeros_are">零点は %1$s です。</string>
+    <string name="explain_inequality_step_zeros_are_numeric">零点は %1$s です（うち %2$d 個を数値的に求めました）。</string>
+    <string name="explain_inequality_step_denominator_vanishes">分母が %1$s で 0 になるため、これらの点は定義域に含まれず、常に除外されます。</string>
+    <string name="explain_inequality_step_sign_each_interval">各区間における %1$s の符号によって答えが決まります。</string>
+    <string name="explain_inequality_step_interval_satisfies_positive">%1$s では f = %2$s → 正であり、不等式を満たします。</string>
+    <string name="explain_inequality_step_interval_satisfies_negative">%1$s では f = %2$s → 負であり、不等式を満たします。</string>
+    <string name="explain_inequality_step_interval_satisfies_zero">%1$s では f = %2$s → 0 であり、不等式を満たします。</string>
+    <string name="explain_inequality_step_interval_not_satisfies_positive">%1$s では f = %2$s → 正であり、不等式を満たしません。</string>
+    <string name="explain_inequality_step_interval_not_satisfies_negative">%1$s では f = %2$s → 負であり、不等式を満たしません。</string>
+    <string name="explain_inequality_step_interval_not_satisfies_zero">%1$s では f = %2$s → 0 であり、不等式を満たしません。</string>
+    <string name="explain_inequality_step_at_root_undefined">%1$s = %2$s では式が定義されないため、この点は除外されます。</string>
+    <string name="explain_inequality_step_at_root_included">%1$s = %2$s では f = 0 なので、この点は含まれます。</string>
+    <string name="explain_inequality_step_at_root_excluded_strict">%1$s = %2$s では f = 0 ですが、等号を含まない比較なのでこの点は除外されます。</string>
+
+    <!-- 1 変数：数値走査による代替手段 -->
+    <string name="explain_inequality_step_non_polynomial_intro">この不等式には多項式に変形できない関数が含まれるため、数直線を走査して解きます。</string>
+    <string name="explain_inequality_step_scan_found_no_zeros">f の符号が変わる場所を走査しましたが、零点は見つかりませんでした。</string>
+    <string name="explain_inequality_step_scan_found_zeros">f の符号が変わる場所を走査し、零点を %1$d 個見つけました。</string>
+    <string name="explain_inequality_step_scan_found_no_zeros_with_poles">f の符号が変わる場所を走査しましたが、零点は見つからず、f が定義されない点が %1$d 個見つかりました。</string>
+    <string name="explain_inequality_step_scan_found_zeros_with_poles">f の符号が変わる場所を走査し、零点を %1$d 個、f が定義されない点を %2$d 個見つけました。</string>
+    <string name="explain_inequality_step_scan_approximate">走査では 2 つの標本点の間にある零点を見逃すことがあるため、以下の臨界点は近似値です。</string>
+    <string name="explain_inequality_step_scan_results_approximate">これらの結果は数値走査によるものなので、臨界点は近似値です。</string>
+
+    <!-- 定義域と符号表の注記 -->
+    <string name="explain_inequality_domain_excludes">定義域から %1$s が除外されます。ここでは分母が 0 になります。</string>
+    <string name="explain_inequality_domain_scan_approximate">定義域は走査によって求めたため、近似値です。</string>
+    <string name="explain_inequality_chart_note_denominator_zero">ここでは分母が 0 なので、この点は除外されます</string>
+    <string name="explain_inequality_chart_note_undefined">ここでは式が定義されないので、この点は除外されます</string>
+
+    <!-- 「なぜ成り立つのか」の原理 -->
+    <string name="explain_inequality_principle_rational">有理式の符号が変わるのは、分子が 0 になるか分母が 0 になる場所だけです。これらの点が数直線を区間に分け、各区間では符号が一定です。したがって、各区間で 1 点を調べれば不等式全体が決まります。</string>
+    <string name="explain_inequality_principle_linear">一次式はただ 1 つの零点で、ちょうど 1 回だけ符号が変わります。その零点が数直線を符号が反対の 2 つの区間に分けるため、両側で 1 点ずつ調べれば決まります。</string>
+    <string name="explain_inequality_principle_polynomial">多項式の符号が変わるのは実零点だけです。その零点が数直線を区間に分け、符号は連続なので区間の内側では変わりません。したがって、各区間で 1 点を調べれば不等式全体が決まります。零点が解に含まれるのは、比較に等号が許されるときだけです。</string>
+    <string name="explain_inequality_principle_constant">式は変数に依存しないため、すべての値が不等式を満たすか、どの値も満たさないかのどちらかです。</string>
+    <string name="explain_inequality_principle_non_polynomial">式は多項式ではないため、数直線を走査して 0 になる点や定義されない点を探し、その間の符号を調べて解きます。結果は近似値です。</string>
+    <string name="explain_inequality_principle_plane">各一次不等式は直線の片側を表し、連立不等式の解はそれらの側がすべて重なる領域です。直線の両側で 1 点ずつ調べれば、どちらを塗りつぶすべきか分かります。重なった領域が、すべての不等式を同時に満たす点の集合です。</string>
+
+    <!-- 2 変数（平面）のステップ -->
+    <string name="explain_inequality_plane_step_system_one">%1$s と %2$s についての一次不等式が 1 つの連立系です。</string>
+    <string name="explain_inequality_plane_step_system_many">%2$s と %3$s についての一次不等式が %1$d 個の連立系です。</string>
+    <string name="explain_inequality_plane_step_rewrite">“%1$s” を %2$s に書き換えます。</string>
+    <string name="explain_inequality_plane_step_boundary">境界は直線 %1$s です。</string>
+    <string name="explain_inequality_plane_step_test_point_on_side">点 (0, 0) を試すと、左辺は %1$s で、必要な側にあるため、その側を塗りつぶします。</string>
+    <string name="explain_inequality_plane_step_test_point_off_side">点 (0, 0) を試すと、左辺は %1$s で、必要な側にはありません。</string>
+    <string name="explain_inequality_plane_step_shade">すべての境界について必要な側を塗りつぶし、それらが重なる領域を残します。</string>
+    <string name="explain_inequality_plane_step_no_overlap">塗りつぶした側どうしがどこでも重ならないため、連立系には解がありません。</string>
+    <string name="explain_inequality_plane_step_vertices">実行可能領域の頂点は %1$s です。</string>
+
+    <!-- 符号表に使う語 -->
+    <string name="explain_inequality_sign_positive">正</string>
+    <string name="explain_inequality_sign_negative">負</string>
+    <string name="explain_inequality_sign_zero">ゼロ</string>
+
+    <!-- モードのチップとヒント -->
+    <string name="explain_inequality_mode_single_label">単一</string>
+    <string name="explain_inequality_mode_single_hint">1 変数の不等式（例：2x + 3 &lt; 11）</string>
+    <string name="explain_inequality_mode_compound_label">複合</string>
+    <string name="explain_inequality_mode_compound_hint">1 つの連鎖（例：-2 &lt; 3x + 1 &lt;= 10）</string>
+    <string name="explain_inequality_mode_system_label">連立</string>
+    <string name="explain_inequality_mode_system_hint">複数の不等式。各入力欄に 1 つずつ入力し、すべてを満たす必要があります</string>
+    <string name="explain_inequality_mode_two_vars_label">2 変数</string>
+    <string name="explain_inequality_mode_two_vars_hint">x と y の一次不等式（例：y &gt; 2x - 1）</string>
+</resources>

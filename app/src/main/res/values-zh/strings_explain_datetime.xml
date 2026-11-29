@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    日期与时间类 FormulaCard 解释文本的简体中文（zh）版本。须保持语言无关的日期记号
+    以位置参数 %1$s 传入。
+-->
+<resources>
+    <string name="explain_datetime_age_explanation">年和月采用日历运算（一个月的天数并不固定）。总数是自出生日期至参考日期的精确经过量；当日须经过完整的一天才计为完整。</string>
+    <string name="explain_datetime_datemath_explanation">月和年采用日历运算，因此 1 月 31 日加 1 个月，在闰年为 2 月 29 日，平年为 2 月 28 日（日期被钳制到月末）。周、天和时间随后精确相加。给出起始时间时，固定时长结果在时间轴上精确加上秒数：只有区间内跨越夏令时切换时，两者才会不同。</string>
+    <string name="explain_datetime_interval_explanation">两行结果回答不同的问题：日历间隔符合人们数日期的方式（%1$s 为 2 个月），而总经过量统计两个时刻之间的精确时间。工作日从起始日（含）到结束日（不含）按周一至周五计数；不设节假日日历，因此不扣除法定节假日。</string>
+
+    <!-- 引擎生成的说明文本，在 Compose 层按条目回退到英文 -->
+    <string name="explain_datetime_age_note_calendar" formatted="false">年、月、日为日历时段（已完成的时间单位），并非固定长度月份的累加。</string>
+    <string name="explain_datetime_age_note_totals" formatted="false">总天数、总周数、总月数为精确的经过量；日历月为 28 至 31 天不等。</string>
+    <string name="explain_datetime_age_note_leap_day" formatted="false">出生于 2 月 29 日者：在平年，下一个生日按 3 月 1 日计算（本引擎既定约定）。</string>
+    <string name="explain_datetime_age_note_next_year">下一个生日在 %1$s。</string>
+    <string name="explain_datetime_datemath_clamp_note" formatted="false">按年、月运算会落在目标月份中不存在的日期，因此结果被钳制到该月最后一天。</string>
+    <string name="explain_datetime_datemath_note_calendar" formatted="false">日历模式保持本地墙上时间：增加天数后仍为同一时刻，因此跨越夏令时切换的日历日可能为 23 或 25 小时。</string>
+    <string name="explain_datetime_datemath_note_fixed" formatted="false">固定时长模式在时间轴上精确加上秒数（一周为 7 × 24 h，一天为 24 h）；除非区间内跨越夏令时切换，两种模式结果相同。</string>
+    <string name="explain_datetime_datemath_note_no_fixed" formatted="false">固定时长模式不适用于年、月偏移，因为日历月长度不固定；此时只能使用日历模式。</string>
+    <string name="explain_datetime_datemath_note_dst">在 %1$s 中，日历结果为实际时间的 %2$s，而固定时长结果为起始之后 %3$s（区间内发生夏令时切换）。</string>
+    <string name="explain_datetime_datemath_note_coincide">在 %1$s 中，日历结果与固定时长结果一致（区间内无夏令时切换）。</string>
+    <string name="explain_datetime_datemath_note_zero" formatted="false">偏移量为零，因此结果等于起始时刻。</string>
+    <string name="explain_datetime_interval_note_calendar" formatted="false">日历间隔（年/月/日）按完整日历单位计数；总经过天数/小时/分钟/秒统计两个时刻之间的精确时间。</string>
+    <string name="explain_datetime_interval_note_weeks" formatted="false">周和天由总经过天数拆分（周 = 天 / 7，余数 = 天 % 7）。</string>
+    <string name="explain_datetime_interval_note_business" formatted="false">工作日按周一至周五从起始日（含）到结束日（不含）计数，不设节假日日历；不扣除法定节假日。</string>
+    <string name="explain_datetime_interval_note_same" formatted="false">两个时刻相同，因此所有差值均为零。</string>
+    <string name="explain_datetime_interval_note_times" formatted="false">此处日历间隔与总经过天数不同，因为两个时刻的时分并非都是午夜零点。</string>
+    <string name="explain_datetime_interval_note_months" formatted="false">月份为日历月（28–31 天），因此日历间隔中的年、月部分无法折算为整数个固定长度的月份。</string>
+
+    <!-- 设备限定 C：FormulaCard 正文，记号保持原样 -->
+    <string name="explain_datetime_age_formula">精确年龄 = 两个日期之间已满的年、月、日\n总数 = 精确经过天数 / 周数 / 月数</string>
+    <string name="explain_datetime_interval_formula">日历间隔 = 两个日期之间完整的年 / 月 / 日\n总经过量 = 精确天数 / 小时数 / 分钟数 / 秒数</string>
+    <string name="explain_datetime_datemath_formula">日历：先加年/月，再加周/天/时间\n日/月钳制：min(日, 目标月份的最后一天)</string>
+</resources>

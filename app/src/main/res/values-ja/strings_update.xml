@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 更新カード -->
+    <string name="update_card_title">更新</string>
+    <string name="update_check_for_updates">更新を確認</string>
+    <string name="update_check">確認</string>
+    <string name="update_checking">確認中…</string>
+    <string name="update_check_on_start">起動時に確認</string>
+    <string name="update_check_on_start_description">CalcSuite の起動時に更新を自動的に確認します。</string>
+    <string name="update_startup_title">更新があります</string>
+    <string name="update_startup_update">更新</string>
+    <string name="update_startup_dont_show_again">このバージョンは今後表示しない</string>
+    <string name="update_download_progress">%1$s / %2$s をダウンロード中</string>
+    <string name="update_download_progress_unknown_total">%1$s をダウンロード中</string>
+    <string name="update_cancel_download">ダウンロードを中止</string>
+    <string name="update_download_update">更新をダウンロード</string>
+    <string name="update_open_release_page">リリースページを開く</string>
+    <string name="update_install_update">更新をインストール</string>
+    <string name="update_install_permission_note">インストールの確認は Android が求めます。アプリ自身でインストールすることはできません。</string>
+    <string name="update_no_package_note">リリースは公開されていますが、どのファイルか判断できず、インストールできるパッケージがありません。リリースページにファイルがあります。</string>
+
+    <!-- アプリについてダイアログ -->
+    <string name="update_about_title">Calc Suite について</string>
+    <string name="update_installed_version">インストール済みのバージョン：%1$s</string>
+    <string name="update_latest_release">最新リリース：%1$s · 公開日 %2$s</string>
+    <string name="update_latest_release_no_date">最新リリース：%1$s</string>
+    <string name="update_latest_release_unreadable">最新リリースを読み取れませんでした。</string>
+    <string name="update_cached_notes_note">これは、この端末で最後に読み取ったリリースのノートです。</string>
+    <string name="update_up_to_date">最新バージョンです。</string>
+    <string name="update_available">バージョン %1$s をダウンロードできます。</string>
+    <string name="update_available_unknown">新しいバージョンをダウンロードできます。</string>
+    <string name="update_downloading">更新をダウンロード中…</string>
+    <string name="update_ready_to_install">更新をインストールできます。</string>
+    <string name="update_no_package_about">最新リリースには、ここからインストールできるパッケージがありません。</string>
+    <string name="update_whats_new">新機能</string>
+    <string name="update_no_notes">このリリースにはノートがありません。</string>
+    <string name="update_release_page">リリースページ</string>
+    <string name="update_download">ダウンロード</string>
+    <string name="update_download_install_now">今すぐダウンロードしてインストール</string>
+    <string name="update_cancel">キャンセル</string>
+    <string name="update_install">インストール</string>
+    <string name="update_never_show_again">今後表示しない</string>
+    <string name="update_close">閉じる</string>
+
+    <!-- 1 行ステータス -->
+    <string name="update_status_idle">GitHub で新しいバージョンが公開されているか確認します。</string>
+    <string name="update_status_checking">新しいリリースを確認中…</string>
+    <string name="update_status_up_to_date">最新バージョン（%1$s）を使用中です。</string>
+    <string name="update_status_available">バージョン %1$s が利用できます。</string>
+    <string name="update_status_available_unknown">新しいバージョンが利用できます。</string>
+    <string name="update_status_no_package">バージョン %1$s は公開されていますが、ここからインストールできるパッケージがありません。</string>
+    <string name="update_status_no_package_unknown">新しいバージョンは公開されていますが、ここからインストールできるパッケージがありません。</string>
+
+    <!-- アップデーターから報告される問題 -->
+    <string name="update_installer_unavailable">この端末ではインストーラーを開けませんでした。</string>
+    <string name="update_settings_unavailable">端末の設定画面を開けませんでした。</string>
+    <string name="update_version_unreadable">インストール済みアプリのバージョンを読み取れませんでした。</string>
+    <string name="update_download_failed">ダウンロードに失敗しました。</string>
+    <string name="update_wrong_package">ダウンロードしたファイルは別のアプリ用のため、開きませんでした。</string>
+    <string name="update_not_newer">ダウンロードしたファイルはインストール済みのアプリより新しくないため、開きませんでした。</string>
+    <string name="update_wrong_signature">ダウンロードしたファイルは別の証明書で署名されているため、Android が拒否します。開きませんでした。</string>
+
+    <!-- アップデーターから報告される詳細な問題 -->
+    <string name="update_error_release_address">リリースが予期しないアドレスから届きました。</string>
+    <string name="update_error_no_release">公開されているリリースはまだありません。</string>
+    <string name="update_error_rate_limited">GitHub から、しばらくリクエストを減らすよう求められています。少し待ってからもう一度お試しください。</string>
+    <string name="update_error_github_status">GitHub に接続できませんでした（応答は %1$s でした）。</string>
+    <string name="update_error_release_unreadable">最新リリースの情報を読み取れませんでした。</string>
+    <string name="update_error_no_connection">インターネットに接続されていません。</string>
+    <string name="update_error_github_timeout">GitHub が時間内に応答しませんでした。</string>
+    <string name="update_error_newest_unreadable">最新のリリースを読み取れませんでした。</string>
+    <string name="update_error_release_too_large">最新リリースの情報が大きすぎます。</string>
+    <string name="update_error_release_version_unreadable">最新リリースのバージョンを読み取れませんでした。リリースページを開いてご確認ください。</string>
+    <string name="update_error_download_host">ダウンロード元が GitHub ではありません。</string>
+    <string name="update_error_download_redirect">ダウンロードが GitHub 以外の場所にリダイレクトされました。</string>
+    <string name="update_error_download_status">ダウンロードを開始できませんでした（サーバーの応答は %1$s でした）。</string>
+    <string name="update_error_download_too_large">ダウンロードが大きすぎて、この端末には保存できません。</string>
+    <string name="update_error_download_cancelled">ダウンロードが中止されました。</string>
+    <string name="update_error_download_empty">ダウンロードされたファイルが空でした。</string>
+    <string name="update_error_download_cut_short">ダウンロードが途中で終了しました。もう一度お試しください。</string>
+    <string name="update_error_digest_unreadable">リリースのダイジェストを読み取れませんでした。</string>
+    <string name="update_error_digest_unsupported">リリースのダイジェストには対応していないアルゴリズムが使われています。</string>
+    <string name="update_error_download_unverifiable">ダウンロードを検証できませんでした。</string>
+    <string name="update_error_digest_mismatch">ダウンロードがリリースのダイジェストと一致しませんでした。保存していません。</string>
+    <string name="update_error_replace_failed">以前のダウンロードを置き換えられませんでした。</string>
+    <string name="update_error_save_failed">ダウンロードを保存できませんでした。</string>
+    <string name="update_error_download_failed_retry">ダウンロードに失敗しました。もう一度お試しください。</string>
+    <string name="update_error_download_timeout">ダウンロードがタイムアウトしました。</string>
+    <string name="update_error_package_unreadable">ダウンロードしたパッケージを読み取れませんでした。</string>
+    <string name="update_error_signature_unreadable">ダウンロードしたパッケージの署名を読み取れませんでした。</string>
+</resources>

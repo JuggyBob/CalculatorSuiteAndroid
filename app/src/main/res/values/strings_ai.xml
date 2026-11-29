@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- AI problem solver -->
+    <string name="ai_solve_title">AI problem solver</string>
+    <string name="ai_solve_subtitle">Read a problem from a picture</string>
+    <string name="ai_settings_title">AI settings</string>
+    <string name="ai_setup_title">The AI feature is not set up yet</string>
+    <string name="ai_setup_description">Choose a provider, enter the model you want and paste the key, and the app can read a photograph of a mathematical problem and work it out with Calculator Suite\'s own engines.</string>
+    <string name="ai_setup_action">Set up the AI feature</string>
+    <string name="ai_problem_title">The problem</string>
+    <string name="ai_problem_description">Photograph the problem, or pick a picture of it. The app reads the question and passes it to the right Calculator Suite tool, which does the mathematics itself.</string>
+    <string name="ai_take_photo">Take a photo</string>
+    <string name="ai_pick_picture">Pick a picture</string>
+    <string name="ai_picture_title">The picture</string>
+    <string name="ai_choose_another">Choose another</string>
+    <string name="ai_read_problem">Read the problem</string>
+    <string name="ai_reading_title">Reading the problem</string>
+    <string name="ai_reading_description">The model is reading the picture. The answer is worked out by Calculator Suite itself.</string>
+    <string name="ai_interpretation_title">What the model read</string>
+    <string name="ai_tool_label">The tool</string>
+    <string name="ai_ambiguous_fallback">The picture is not clear enough to be sure of the problem. Try a closer picture, or type the problem into the tool itself.</string>
+    <string name="ai_unsupported_fallback">No Calculator Suite tool can work this problem out. It can be done by hand in the tool that suits it.</string>
+    <string name="ai_correct_inputs">Correct the inputs</string>
+    <string name="ai_solution_title">The solution</string>
+    <string name="ai_step_by_step">Step by step</string>
+    <string name="ai_answer_label">The answer</string>
+    <string name="ai_engine_form">The engine\'s own form</string>
+    <string name="ai_copy_answer">Copy the answer</string>
+    <string name="ai_solve_again">Solve again</string>
+    <string name="ai_open_in_calculator">Open in the calculator</string>
+    <string name="ai_no_tool_for_answer">There is no tool in this version that can open this answer.</string>
+    <string name="ai_problem_submitted_title">The problem submitted</string>
+    <string name="ai_picture_unavailable">The picture could not be shown, but it will still be sent.</string>
+    <string name="ai_picture_cd">The picture of the mathematical problem</string>
+
+    <!-- AI settings -->
+    <string name="ai_settings_subtitle">The provider, the model and the key</string>
+    <string name="ai_provider_title">The provider</string>
+    <string name="ai_provider_label">Who answers</string>
+    <string name="ai_provider_search">Search the providers</string>
+    <string name="ai_model_title">The model</string>
+    <string name="ai_model_name_label">Model name</string>
+    <string name="ai_model_name_placeholder">for example %1$s</string>
+    <string name="ai_model_example_gpt4o" translatable="false">gpt-4o</string>
+    <string name="ai_model_name_help">The name is used exactly as it is typed, so any model the provider offers can be used, including one that is new.</string>
+    <string name="ai_save_model">Save the model</string>
+    <string name="ai_key_title">The key</string>
+    <string name="ai_api_key_label">API key</string>
+    <string name="ai_hide_key_cd">Hide the key</string>
+    <string name="ai_show_key_cd">Show the key</string>
+    <string name="ai_key_saved">A key is saved for %1$s. Type a new one to replace it.</string>
+    <string name="ai_key_not_saved">The key is kept by the phone\'s keystore, not in the app\'s settings.</string>
+    <string name="ai_save_key">Save the key</string>
+    <string name="ai_key_save_failed">The key could not be saved. Check that the device has free space and try again.</string>
+    <string name="ai_remove_key">Remove the key</string>
+    <string name="ai_connection_title">The connection</string>
+    <string name="ai_connection_description">A short message is sent to the provider to check the key and the model. It costs almost nothing, and it tells you straight away whether the pair works.</string>
+    <string name="ai_test_connection">Test the connection</string>
+    <string name="ai_testing">Testing…</string>
+    <string name="ai_about_sends_title">What the app sends</string>
+    <string name="ai_sends_description">The picture and the question are sent only to %1$s, the provider you chose. No other service sees them, and nothing is sent until you press the button.</string>
+    <string name="ai_sends_model_note">The model is asked to read the problem and to choose a tool. Calculator Suite\'s own engines then do the mathematics, so the answer is the app\'s answer and not the model\'s.</string>
+    <string name="ai_vision_requirement">The model must be one that reads pictures. %1$s</string>
+
+    <!-- Correct-inputs dialog -->
+    <string name="ai_inputs_title_fallback">The inputs</string>
+    <string name="ai_inputs_instructions">Check what was read from the picture. The tool runs again with what is written here.</string>
+    <string name="ai_run_inputs">Run it</string>
+    <string name="ai_cancel">Cancel</string>
+
+    <!-- Fixed engine-produced method and headline labels shown with the answer. -->
+    <string name="ai_method_symbolic_differentiation">Symbolic differentiation</string>
+    <string name="ai_method_found_by_sampling">Found by sampling the interval</string>
+    <string name="ai_method_solved_numerically">Solved numerically</string>
+    <string name="ai_method_cramers_rule">Solved by Cramer\'s rule</string>
+    <string name="ai_method_angle_between_vectors">The angle between the two vectors</string>
+    <string name="ai_method_fourier_numerical">The Fourier coefficients are worked out numerically</string>
+    <string name="ai_method_field_numerical">The field is worked out numerically</string>
+    <string name="ai_fallback_no_roots_in_interval">No roots were found in that interval.</string>
+    <string name="ai_fallback_no_stationary_points">No stationary points were found in that interval.</string>
+    <string name="ai_fallback_equation_solved">The equation was solved.</string>
+    <string name="ai_fallback_no_roots">There are no roots.</string>
+    <string name="ai_fallback_field_computed">The field was computed.</string>
+    <string name="ai_fallback_no_solution">There is no solution.</string>
+
+    <!-- AI tool titles shown in the result and in the correct-inputs dialog.
+         Tool ids, descriptions, grammars and model prompts stay English. -->
+    <string name="ai_tool_title_derivative">Derivative</string>
+    <string name="ai_tool_title_integral">Integral</string>
+    <string name="ai_tool_title_limit">Limit</string>
+    <string name="ai_tool_title_summation">Summation</string>
+    <string name="ai_tool_title_taylor_series">Taylor series</string>
+    <string name="ai_tool_title_series_convergence">Series convergence</string>
+    <string name="ai_tool_title_roots">Roots</string>
+    <string name="ai_tool_title_extrema">Extrema</string>
+    <string name="ai_tool_title_differential_equation">Differential equation</string>
+    <string name="ai_tool_title_partial_derivative">Partial derivative</string>
+    <string name="ai_tool_title_linear_equation">Linear equation</string>
+    <string name="ai_tool_title_quadratic_equation">Quadratic equation</string>
+    <string name="ai_tool_title_two_equations_two_unknowns">Two equations, two unknowns</string>
+    <string name="ai_tool_title_inequality">Inequality</string>
+    <string name="ai_tool_title_highest_common_factor">Highest common factor</string>
+    <string name="ai_tool_title_lowest_common_multiple">Lowest common multiple</string>
+    <string name="ai_tool_title_prime_factorisation">Prime factorisation</string>
+    <string name="ai_tool_title_combinations_and_permutations">Combinations and permutations</string>
+    <string name="ai_tool_title_vectors_and_matrices">Vectors and matrices</string>
+    <string name="ai_tool_title_measure_of_a_set">Measure of a set</string>
+    <string name="ai_tool_title_complex_numbers">Complex numbers</string>
+    <string name="ai_tool_title_fourier_series">Fourier series</string>
+    <string name="ai_tool_title_partial_differential_equation">Partial differential equation</string>
+
+    <!-- Argument labels shown beside the submitted inputs. The key of each
+         entry is the name the model uses and is never changed. -->
+    <string name="ai_arg_expression">expression</string>
+    <string name="ai_arg_variable">variable</string>
+    <string name="ai_arg_lower_bound">lowerBound</string>
+    <string name="ai_arg_upper_bound">upperBound</string>
+    <string name="ai_arg_point">point</string>
+    <string name="ai_arg_from">from</string>
+    <string name="ai_arg_to">to</string>
+    <string name="ai_arg_first_term">firstTerm</string>
+    <string name="ai_arg_last_term">lastTerm</string>
+    <string name="ai_arg_centre">centre</string>
+    <string name="ai_arg_order">order</string>
+    <string name="ai_arg_equation">equation</string>
+    <string name="ai_arg_initial_point">initialPoint</string>
+    <string name="ai_arg_initial_value">initialValue</string>
+    <string name="ai_arg_second_variable">secondVariable</string>
+    <string name="ai_arg_a1">a1</string>
+    <string name="ai_arg_b1">b1</string>
+    <string name="ai_arg_c1">c1</string>
+    <string name="ai_arg_a2">a2</string>
+    <string name="ai_arg_b2">b2</string>
+    <string name="ai_arg_c2">c2</string>
+    <string name="ai_arg_inequality">inequality</string>
+    <string name="ai_arg_first">first</string>
+    <string name="ai_arg_second">second</string>
+    <string name="ai_arg_number">number</string>
+    <string name="ai_arg_n">n</string>
+    <string name="ai_arg_r">r</string>
+    <string name="ai_arg_operation">operation</string>
+    <string name="ai_arg_first_vector">firstVector</string>
+    <string name="ai_arg_second_vector">secondVector</string>
+    <string name="ai_arg_first_set">firstSet</string>
+    <string name="ai_arg_second_set">secondSet</string>
+    <string name="ai_arg_initial">initial</string>
+    <string name="ai_arg_boundary">boundary</string>
+    <string name="ai_arg_length">length</string>
+
+    <!-- Vision notes shown in AI settings. Provider brand labels stay as names. -->
+    <string name="ai_vision_note_openai">Vision needs a model such as gpt-4o or newer.</string>
+    <string name="ai_vision_note_anthropic">All current Claude models read images.</string>
+    <string name="ai_vision_note_gemini">The Gemini Pro and Flash models read images.</string>
+    <string name="ai_vision_note_hosted_many">Vision depends on the model chosen; many hosted models read images.</string>
+    <string name="ai_vision_note_deepseek">Only the Flash models read images; the Pro model is text only.</string>
+    <string name="ai_vision_note_groq">Vision depends on the model chosen; some hosted models read images.</string>
+    <string name="ai_vision_note_mistral">Vision needs a Pixtral model; the other Mistral models are text only.</string>
+    <string name="ai_vision_note_xai">Vision depends on the model chosen; the Grok vision models read images.</string>
+
+    <!-- Runtime failures and connection-test results. The pure Kotlin AI layer
+         keeps these canonical English messages; AiRuntimeText resolves them at
+         the UI seam and falls back to the original text for unknown messages.
+         These new keys are English-only for this pass; the file-level lint
+         suppression keeps them translatable without requiring locale edits. -->
+    <string name="ai_runtime_picture_open_failed">That picture could not be opened.</string>
+    <string name="ai_runtime_picture_type_unsupported">That picture is not a JPEG, PNG or WebP file, so it cannot be read.</string>
+    <string name="ai_runtime_picture_too_large">That picture is too large to send.</string>
+    <string name="ai_runtime_picture_decode_failed">That picture could not be decoded.</string>
+
+    <string name="ai_runtime_api_key_missing">No API key has been entered for %1$s.</string>
+    <string name="ai_runtime_model_missing">No model has been entered for %1$s.</string>
+    <string name="ai_runtime_problem_ambiguous">The problem is not clear enough to be worked out.</string>
+    <string name="ai_runtime_problem_unsupported">No Calculator Suite tool can work this problem out.</string>
+    <string name="ai_runtime_problem_unread">The problem was not read.</string>
+    <string name="ai_runtime_tool_not_chosen">The model did not choose a tool.</string>
+    <string name="ai_runtime_configure_first">Tell the AI feature which provider, model and key to use first.</string>
+    <string name="ai_runtime_model_reply_unreadable">The reply from the model could not be read.</string>
+    <string name="ai_runtime_model_reply_no_action">The reply from the model did not say what to do.</string>
+    <string name="ai_runtime_model_tool_unknown">The model chose a tool that does not exist: &quot;%1$s&quot;.</string>
+
+    <string name="ai_runtime_provider_reply_unreadable">The reply from %1$s could not be read.</string>
+    <string name="ai_runtime_provider_reply_truncated">The reply from %1$s was cut short. Try a shorter problem.</string>
+    <string name="ai_runtime_provider_reply_empty">The reply from %1$s was empty.</string>
+    <string name="ai_runtime_provider_error">The provider reported an error.</string>
+    <string name="ai_runtime_api_key_refused">The API key was refused. Check the key and try again.</string>
+    <string name="ai_runtime_model_unavailable">The provider does not have that model. Check the model name.</string>
+    <string name="ai_runtime_quota_exhausted">The quota is spent or the request was made too quickly. Try again later.</string>
+    <string name="ai_runtime_image_too_large">The image is too large for this provider.</string>
+    <string name="ai_runtime_provider_trouble">The provider is having trouble.</string>
+    <string name="ai_runtime_model_no_vision">This model cannot read images. Choose a model that supports pictures.</string>
+    <string name="ai_runtime_request_rejected">The provider rejected the request.</string>
+    <string name="ai_runtime_no_connection">There is no connection to %1$s.</string>
+    <string name="ai_runtime_provider_timeout">The provider did not answer in time.</string>
+    <string name="ai_runtime_provider_unreachable">The provider could not be reached.</string>
+
+    <string name="ai_runtime_connection_model_required">Enter the name of the model first.</string>
+    <string name="ai_runtime_connection_key_required">Enter the API key first.</string>
+    <string name="ai_runtime_connection_works">The connection to %1$s works, and the model %2$s answered.</string>
+    <string name="ai_runtime_connection_empty">The provider accepted the request but sent nothing back.</string>
+    <string name="ai_runtime_connection_works_generic">The provider answered, so the key and the model both work.</string>
+
+    <string name="ai_runtime_tool_unknown">There is no mathematical tool called &quot;%1$s&quot;.</string>
+    <string name="ai_runtime_tool_run_failed">The tool could not be run.</string>
+    <string name="ai_runtime_argument_required">The %1$s needs a %2$s.</string>
+    <string name="ai_runtime_argument_too_long">The %1$s is too long.</string>
+    <string name="ai_runtime_tool_not_ready">The %1$s is not ready yet.</string>
+    <string name="ai_runtime_first_index_integer">The first index must be a whole number.</string>
+    <string name="ai_runtime_last_index_integer">The last index must be a whole number.</string>
+    <string name="ai_runtime_equation_unsupported">That equation cannot be solved here.</string>
+    <string name="ai_runtime_coefficient_number">The %1$s must be a number.</string>
+    <string name="ai_runtime_system_verification_failed">The answer does not satisfy the two equations. Check the coefficients.</string>
+    <string name="ai_runtime_inequality_system_unsupported">That is a system of inequalities; use the plane picture for it.</string>
+    <string name="ai_runtime_first_number_integer">The first number must be a whole number.</string>
+    <string name="ai_runtime_second_number_integer">The second number must be a whole number.</string>
+    <string name="ai_runtime_number_integer">The number must be a whole number.</string>
+    <string name="ai_runtime_n_integer">n must be a whole number.</string>
+    <string name="ai_runtime_r_integer">r must be a whole number.</string>
+    <string name="ai_runtime_distance_second_vector">The distance needs a second vector.</string>
+    <string name="ai_runtime_angle_second_vector">The angle needs a second vector.</string>
+    <string name="ai_runtime_vectors_no_angle">Those vectors have no angle between them.</string>
+    <string name="ai_runtime_inner_product_second_vector">The inner product needs a second vector.</string>
+    <string name="ai_runtime_projection_second_vector">The projection needs a second vector.</string>
+    <string name="ai_runtime_vector_not_projectable">That vector cannot be projected on.</string>
+    <string name="ai_runtime_least_squares_pairs">The least-squares fit needs the points as x,y pairs.</string>
+    <string name="ai_runtime_fit_failed">The fit could not be made.</string>
+    <string name="ai_runtime_vector_operation_invalid">The vector operation must be norm, distance, angle, inner_product, projection, gram_schmidt or least_squares.</string>
+    <string name="ai_runtime_complex_point_format">The point is its real and imaginary parts, separated by a comma.</string>
+    <string name="ai_runtime_complex_real_number">The real part must be a number.</string>
+    <string name="ai_runtime_complex_imaginary_number">The imaginary part must be a number.</string>
+    <string name="ai_runtime_function_evaluation_failed">The function could not be evaluated there.</string>
+    <string name="ai_runtime_interval_positive">The interval must be longer than nothing.</string>
+    <string name="ai_runtime_fourier_series_failed">The series could not be built.</string>
+    <string name="ai_runtime_pde_equation_invalid">The equation must be heat, wave, laplace or poisson.</string>
+    <string name="ai_runtime_numbers_invalid">The numbers were not acceptable.</string>
+    <string name="ai_runtime_set_format">A set is written as its two bounds separated by a comma.</string>
+    <string name="ai_runtime_value_not_number">&quot;%1$s&quot; is not a number.</string>
+    <string name="ai_runtime_bound_order">The upper bound must not be below the lower one.</string>
+    <string name="ai_runtime_vector_minimum">A vector needs at least two numbers.</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Gemeinsame UI-Texte für die Compose-Komponenten. Formelnotation,
+    Einheitensymbole, Animationsbezeichnungen und Test-Tags gehören
+    nicht in diese Datei.
+-->
+<resources>
+    <!-- ToolScaffold / PageTopBar / ExpandablePanel -->
+    <string name="common_back_cd">Zurück</string>
+    <string name="common_favourite_add_cd">Zu Favoriten hinzufügen</string>
+    <string name="common_favourite_remove_cd">Aus Favoriten entfernen</string>
+    <string name="common_collapse_cd">Einklappen</string>
+    <string name="common_expand_cd">Ausklappen</string>
+
+    <!-- Eingaben: Auswahlblatt und Suche -->
+    <string name="common_search">Suche</string>
+    <string name="common_select">Auswählen</string>
+    <string name="common_selected_cd">Ausgewählt</string>
+    <string name="common_close">Schließen</string>
+    <string name="common_invalid_number">Geben Sie eine gültige Zahl ein</string>
+    <string name="common_number_out_of_range">Die Zahl liegt außerhalb des unterstützten Bereichs</string>
+    <string name="common_storage_error">Einstellungen konnten nicht gespeichert oder gelesen werden. Prüfen Sie den freien Speicher; möglicherweise werden Standardwerte verwendet.</string>
+    <string name="common_history_corrupt">Der gespeicherte Verlauf konnte nicht gelesen werden. Eine lesbare Kopie wurde vor dem Ersetzen als Sicherung aufbewahrt; eine neue Berechnung beginnt einen leeren Verlauf.</string>
+
+    <!-- Ergebnisse: Zwischenablage, Kopieraktionen und Schritte -->
+    <string name="common_clipboard_label">Ergebnis</string>
+    <string name="common_copied">Kopiert</string>
+    <string name="common_copy_result_cd">Ergebnis kopieren</string>
+    <string name="common_copy_labelled">%1$s kopieren</string>
+    <string name="common_save_to_history_cd">Im Verlauf speichern</string>
+    <plurals name="common_more_count">
+        <item quantity="one">… (%1$d weitere)</item>
+        <item quantity="other">… (%1$d weitere)</item>
+    </plurals>
+
+    <!-- Titel der Erklärungsabschnitte -->
+    <string name="explain_definition_title">Definition</string>
+    <string name="explain_formula_title">Formel</string>
+    <string name="explain_conditions_title">Bedingungen</string>
+    <string name="explain_method_title">Methode</string>
+    <string name="explain_steps_title">Schritte</string>
+    <string name="explain_step_by_step_work_title">Schritt-für-Schritt-Rechenweg</string>
+    <string name="explain_working_title">Rechenweg</string>
+    <string name="explain_interpretation_title">Interpretation</string>
+    <string name="explain_verification_title">Überprüfung</string>
+    <string name="explain_limitations_title">Einschränkungen</string>
+    <string name="explain_result_and_meaning_title">Ergebnis und Bedeutung</string>
+    <string name="explain_formula_and_variables_title">Formel und Variablen</string>
+    <string name="explain_where_title">Wobei</string>
+    <string name="explain_step_by_step_calculation_title">Schritt-für-Schritt-Berechnung</string>
+    <string name="explain_why_formula_applies_title">Warum diese Formel gilt</string>
+    <string name="explain_variable_symbol_meaning">%1$s – %2$s</string>
+    <string name="explain_used_value">Verwendet: %1$s %2$s</string>
+</resources>

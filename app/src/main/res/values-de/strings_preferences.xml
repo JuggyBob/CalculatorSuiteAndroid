@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche Übersetzung der Einstellungsbildschirme und ihrer Auswahlmenüs.
+    Native Sprachnamen, Flaggen, Schriftmarken, Mathebeispiele und
+    Formatplatzhalter bleiben unverändert und stehen im Code.
+-->
+<resources>
+    <!-- Einstellungs-Hub und Seitentitel -->
+    <string name="settings_page_settings">Einstellungen</string>
+    <string name="settings_page_preferences">Voreinstellungen</string>
+    <string name="settings_page_calculation">Berechnung</string>
+    <string name="settings_page_history_and_data">Verlauf und Daten</string>
+    <string name="settings_page_about">Über CalcSuite</string>
+    <string name="settings_page_support">Support</string>
+
+    <string name="settings_preferences_description">Sprache, Schriftart, Design und Farben</string>
+    <string name="settings_calculation_description">Winkel, Genauigkeit, Trennzeichen und haptisches Feedback</string>
+    <string name="settings_about_description">Version %1$s und die Änderungen</string>
+    <string name="settings_support_description">Abonnieren Sie die Kanäle, die dieses Projekt unterstützen</string>
+
+    <!-- Bestätigung zum Löschen des Verlaufs -->
+    <string name="settings_clear_history_title">Verlauf vollständig löschen?</string>
+    <plurals name="settings_clear_history_message">
+        <item quantity="one">Damit wird %1$d gespeicherte Berechnung dauerhaft gelöscht.</item>
+        <item quantity="other">Damit werden %1$d gespeicherte Berechnungen dauerhaft gelöscht.</item>
+    </plurals>
+    <string name="settings_clear_all">Alle löschen</string>
+
+    <!-- Verlauf und Daten -->
+    <string name="settings_history_section">Verlauf</string>
+    <string name="settings_saved_calculations">Gespeicherte Berechnungen</string>
+    <string name="settings_history_private">Der Verlauf verlässt Ihr Gerät nie</string>
+    <plurals name="settings_history_count">
+        <item quantity="one">%1$d gespeicherte Berechnung</item>
+        <item quantity="other">%1$d gespeicherte Berechnungen</item>
+    </plurals>
+    <string name="settings_clear_all_history">Verlauf löschen</string>
+    <string name="settings_data_sources">Datenquellen</string>
+    <string name="settings_currency_sources_note">Für die Währungsumrechnung werden tägliche Referenzkurse von open.er-api.com verwendet, die zur Offline-Nutzung auf diesem Gerät zwischengespeichert werden. Die Referenzkurse können von den Kursen, Gebühren und Margen abweichen, die Banken, Kartenaussteller oder Wechseldienste anwenden.</string>
+    <string name="settings_local_only_note">Alle anderen Berechnungen laufen vollständig auf Ihrem Gerät.</string>
+
+    <!-- Info und Versionsfußzeile -->
+    <string name="settings_about_row_label">Über Calc Suite</string>
+    <string name="settings_about_row_description">Die installierte Version, die neueste Veröffentlichung und die Änderungen darin</string>
+    <string name="settings_open">Öffnen</string>
+    <string name="settings_version_footer">Calc Suite %1$s · %2$s in %3$s</string>
+    <plurals name="settings_tool_count">
+        <item quantity="one">%1$d Werkzeug</item>
+        <item quantity="other">%1$d Werkzeuge</item>
+    </plurals>
+    <plurals name="settings_category_count">
+        <item quantity="one">%1$d Kategorie</item>
+        <item quantity="other">%1$d Kategorien</item>
+    </plurals>
+
+    <!-- Probleme beim Installieren, angezeigt auf der Info-Seite -->
+    <string name="settings_install_open_failed">Der Installer konnte auf diesem Telefon nicht geöffnet werden.</string>
+    <string name="settings_install_settings_failed">Die Einstellungen des Telefons konnten nicht geöffnet werden.</string>
+
+    <!-- Voreinstellungen: Sprache und Schrift -->
+    <string name="pref_language">Sprache</string>
+    <string name="pref_font">Schriftart</string>
+    <string name="pref_font_search_placeholder">Schriftarten suchen</string>
+    <string name="pref_search_clear_cd">Suche löschen</string>
+    <string name="pref_font_no_results">Keine Schriftarten gefunden</string>
+    <string name="pref_selected_cd">Ausgewählt</string>
+
+    <!-- Voreinstellungen: Design, Systemfarben und Akzent -->
+    <string name="pref_theme">Design</string>
+    <string name="pref_theme_system">System</string>
+    <string name="pref_theme_light">Hell</string>
+    <string name="pref_theme_dark">Dunkel</string>
+    <string name="pref_theme_amoled">AMOLED</string>
+    <string name="pref_system_colours">Systemfarben verwenden</string>
+    <string name="pref_system_colours_description">Folgt der Farbpalette des Android-Hintergrundbilds (Android 12+)</string>
+    <string name="pref_accent_colour">Akzentfarbe</string>
+    <string name="pref_accent_colour_description">Die Farbe für Schaltflächen, Hervorhebungen und die Kurven in den Graphen.</string>
+    <string name="pref_accent_custom">Benutzerdefinierte Farbe</string>
+    <string name="pref_accent_default">Zurück zum Standardgrün</string>
+    <string name="pref_accent_in_use_cd">%1$s, in Verwendung</string>
+    <string name="pref_cancel">Abbrechen</string>
+
+    <!-- Voreinstellungen: Berechnung -->
+    <string name="pref_angle">Standard-Winkeleinheit</string>
+    <string name="pref_angle_degrees">Grad</string>
+    <string name="pref_angle_radians">Radiant</string>
+    <string name="pref_angle_gradians">Gon</string>
+    <string name="pref_precision">Ergebnisgenauigkeit</string>
+    <plurals name="pref_precision_value">
+        <item quantity="one">%1$d signifikante Stelle</item>
+        <item quantity="other">%1$d signifikante Stellen</item>
+    </plurals>
+    <string name="pref_thousands_separators">Tausendertrennzeichen</string>
+    <string name="pref_thousands_separators_description">Ziffern in großen Zahlen zur leichteren Lesbarkeit gruppieren</string>
+    <string name="pref_separator_style">Trennzeichenstil</string>
+    <string name="pref_large_numbers">Große Zahlen werden nun als %1$s dargestellt</string>
+    <string name="pref_separator_note">Betrifft nur die Anzeige der Ergebnisse. Sie können weiterhin mit 1,234.56 oder 1 234,56 eingeben, einfügen und rechnen – ganz wie Sie möchten. Das Dezimalzeichen richtet sich immer nach der Region Ihres Geräts.</string>
+    <string name="pref_separator_conflict">Ihre Region verwendet &quot;%1$s&quot; als Dezimalzeichen, das ist zugleich das von Ihnen gewählte Trennzeichen. Eine gegliederte Dezimalzahl wie 1%1$s234%1$s56 lässt sich nicht eindeutig wieder eingeben – wählen Sie ein anderes Trennzeichen, wenn Sie Ergebnisse häufig erneut eingeben.</string>
+    <string name="pref_haptics">Haptisches Feedback</string>
+    <string name="pref_haptics_description">Bei der Betätigung der Rechnertasten leicht vibrieren</string>
+
+    <!-- Namen der Tausendertrennzeichen (die Zeichen selbst bleiben im Code) -->
+    <string name="sep_auto">Automatisch</string>
+    <string name="sep_comma">Komma</string>
+    <string name="sep_period">Punkt</string>
+    <string name="sep_space">Leerzeichen</string>
+    <string name="sep_apostrophe">Apostroph</string>
+
+    <!-- Akzent-Vorgaben und Blatt für benutzerdefinierte Farben -->
+    <string name="accent_green">Grün</string>
+    <string name="accent_blue">Blau</string>
+    <string name="accent_teal">Türkis</string>
+    <string name="accent_purple">Violett</string>
+    <string name="accent_rose">Rosé</string>
+    <string name="accent_orange">Orange</string>
+    <string name="accent_slate">Schiefergrau</string>
+    <string name="accent_picker_title">Benutzerdefinierte Akzentfarbe</string>
+    <string name="accent_chosen_cd">Die gewählte Farbe</string>
+    <string name="accent_hue">Farbton</string>
+    <string name="accent_invalid_hex">Das ist keine Farbe. Verwenden Sie #RRGGBB.</string>
+    <string name="accent_hexadecimal">Hexadezimal</string>
+    <string name="accent_use_this_colour">Diese Farbe verwenden</string>
+    <string name="accent_picker_cd">Die Farbauswahl</string>
+
+    <!-- Allgemeine System-Schriftkategorien. Markennamen bleiben im Code. -->
+    <string name="font_system_sans">Systemschrift ohne Serifen</string>
+    <string name="font_system_serif">Systemschrift mit Serifen</string>
+    <string name="font_system_monospace">Systemschrift mit fester Breite</string>
+    <string name="font_system_cursive">Systemschrift (Handschrift)</string>
+</resources>

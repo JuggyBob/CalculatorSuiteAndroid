@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English canonical prose for the electrical explanation UI.
+     Formulas, units, signal names, component ids and notation stay English
+     and are passed as positional arguments where a sentence needs them. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="explain_electrical_common_meaning">%1$s: %2$s</string>
+    <string name="explain_electrical_common_check_title">Check your answer</string>
+    <string name="explain_electrical_common_check_difference">the difference is %1$s</string>
+    <string name="explain_electrical_common_check_powers">The powers add up to the power of the source</string>
+    <string name="explain_electrical_common_step_source_current">The current the source delivers</string>
+    <string name="explain_electrical_common_step_used_next">This is used in the next step.</string>
+    <string name="explain_electrical_common_step_power_heat_voltage">The power it turns into heat is P = V² ÷ R = %1$s W.</string>
+    <string name="explain_electrical_common_step_power_heat_current">The power it turns into heat is P = I² × R = %1$s W.</string>
+    <string name="explain_electrical_common_step_current_branch">The current through %1$s</string>
+    <string name="explain_electrical_common_step_final_voltage_63" formatted="false">= 63 % of the final voltage</string>
+    <string name="explain_electrical_common_step_final_voltage_99" formatted="false">= 99 % of the final voltage</string>
+    <string name="explain_electrical_ohms_explanation">Ohm\'s law relates voltage, current and resistance; the power law combines them. Enter any two quantities and the other two are solved from these relationships. SI prefixes (µ, m, k, M) are applied before the engine runs, so 5 kΩ is passed as 5000 Ω.</string>
+    <string name="explain_electrical_ohms_assumption_0">Ideal DC circuit: Ohm\'s law (V = I·R) and the power law (P = V·I) describe the whole circuit.</string>
+    <string name="explain_electrical_ohms_assumption_1">No AC impedance, no temperature-dependent resistance and no non-linear devices (diodes, transistors).</string>
+    <string name="explain_electrical_ohms_assumption_2">All quantities are positive magnitudes; where a square root is needed, the principal (positive) root is used.</string>
+    <string name="explain_electrical_ohms_note_match">The supplied %1$s matched the value implied by %2$s and %3$s within the relative tolerance of 1e-6.</string>
+    <string name="explain_electrical_ohms_note_base">All four quantities are returned in SI base units: volts, amperes, ohms and watts.</string>
+    <string name="explain_electrical_series_title">Resistors in series</string>
+    <string name="explain_electrical_series_row_total_resistance">Total resistance</string>
+    <string name="explain_electrical_series_row_current">Current</string>
+    <string name="explain_electrical_series_row_drop">Drop across %1$s</string>
+    <string name="explain_electrical_series_row_power">Power in %1$s</string>
+    <string name="explain_electrical_series_row_total_power">Total power</string>
+    <string name="explain_electrical_series_var_0">the voltage of the source</string>
+    <string name="explain_electrical_series_var_1">the current through the circuit</string>
+    <string name="explain_electrical_series_var_2">the total resistance</string>
+    <string name="explain_electrical_series_step_resistances_add">The resistances add</string>
+    <string name="explain_electrical_series_step_resistances_add_note">The same current flows through every part, because there is nowhere for it to go.</string>
+    <string name="explain_electrical_series_step_current">The current through the circuit</string>
+    <string name="explain_electrical_series_step_power">The power the whole circuit takes</string>
+    <string name="explain_electrical_series_why">The parts are in series because the same current flows through every one of them, so their resistances add and the voltage drops add up to the source.</string>
+    <string name="explain_electrical_series_check_drops">The drops add up to the source</string>
+    <string name="explain_electrical_parallel_title">Resistors in parallel</string>
+    <string name="explain_electrical_parallel_row_combined">Combined resistance</string>
+    <string name="explain_electrical_parallel_row_current">Total current</string>
+    <string name="explain_electrical_parallel_row_branch_current">Current in %1$s</string>
+    <string name="explain_electrical_parallel_row_power">Power in %1$s</string>
+    <string name="explain_electrical_parallel_row_total_power">Total power</string>
+    <string name="explain_electrical_parallel_var_0">the voltage of the source</string>
+    <string name="explain_electrical_parallel_var_1">the total current</string>
+    <string name="explain_electrical_parallel_var_2">the combined resistance</string>
+    <string name="explain_electrical_parallel_step_conductances">The conductances add</string>
+    <string name="explain_electrical_parallel_step_conductances_note">The resistance of the combination is the reciprocal of that.</string>
+    <string name="explain_electrical_parallel_step_combined">The resistance of the combination</string>
+    <string name="explain_electrical_parallel_why">The parts are in parallel because each branch is joined to the same two points, so each has the whole of the source voltage across it and the branch currents add up.</string>
+    <string name="explain_electrical_parallel_check_branches">The branch currents add up to the total</string>
+    <string name="explain_electrical_mixed_title">A series part and a parallel part</string>
+    <string name="explain_electrical_mixed_row_parallel">Parallel part</string>
+    <string name="explain_electrical_mixed_row_total_resistance">Total resistance</string>
+    <string name="explain_electrical_mixed_row_total_current">Total current</string>
+    <string name="explain_electrical_mixed_row_drop">Drop across %1$s</string>
+    <string name="explain_electrical_mixed_row_parallel_voltage">Voltage across the parallel part</string>
+    <string name="explain_electrical_mixed_row_branch_current">Current in %1$s</string>
+    <string name="explain_electrical_mixed_row_total_power">Total power</string>
+    <string name="explain_electrical_mixed_var_0">the voltage of the source</string>
+    <string name="explain_electrical_mixed_var_1">the total current</string>
+    <string name="explain_electrical_mixed_var_2">the total resistance</string>
+    <string name="explain_electrical_mixed_step_parallel_first">The parallel part is reduced first</string>
+    <string name="explain_electrical_mixed_step_parallel_first_note">The parts that are in parallel share the same voltage.</string>
+    <string name="explain_electrical_mixed_step_series_added">The series part is then added to it</string>
+    <string name="explain_electrical_mixed_step_series_added_note">The current through the series part is the current of the whole circuit, and it then splits between the branches.</string>
+    <string name="explain_electrical_mixed_step_series_current">The current through the series part</string>
+    <string name="explain_electrical_mixed_step_series_drop">The drop across the series part</string>
+    <string name="explain_electrical_mixed_step_series_drop_note">What is left of the source voltage is across the parallel part.</string>
+    <string name="explain_electrical_mixed_step_parallel_voltage">The voltage across the parallel part</string>
+    <string name="explain_electrical_mixed_why">The current goes through %1$s and then splits between the branches, so the series part is added to the reduced parallel part.</string>
+    <string name="explain_electrical_mixed_check_branches">The branch currents add up to the current in the series part</string>
+    <string name="explain_electrical_mixed_check_drops">The drops add up to the source</string>
+    <string name="explain_electrical_divider_title">Voltage divider</string>
+    <string name="explain_electrical_divider_row_current">Current</string>
+    <string name="explain_electrical_divider_row_first_drop">Drop across the first resistor</string>
+    <string name="explain_electrical_divider_row_total_resistance">Total resistance</string>
+    <string name="explain_electrical_divider_var_0">the input voltage</string>
+    <string name="explain_electrical_divider_var_1">the output voltage</string>
+    <string name="explain_electrical_divider_var_2">the resistor above the output</string>
+    <string name="explain_electrical_divider_var_3">the resistor below the output</string>
+    <string name="explain_electrical_divider_step_current">The current through the divider</string>
+    <string name="explain_electrical_divider_step_output">The output voltage, across the second resistor</string>
+    <string name="explain_electrical_divider_why">The two resistors are in series, so the same current flows through both of them and the output is the part of the input voltage across the second one. The formula assumes nothing is drawn from the output; a load on the output changes the answer.</string>
+    <string name="explain_electrical_divider_check_drops">The two drops add up to the input</string>
+    <string name="explain_electrical_current_title">Current divider</string>
+    <string name="explain_electrical_current_row_first">Current in the first branch</string>
+    <string name="explain_electrical_current_row_second">Current in the second branch</string>
+    <string name="explain_electrical_current_row_combined">Combined resistance</string>
+    <string name="explain_electrical_current_var_0">the total current</string>
+    <string name="explain_electrical_current_var_1">the current in the first branch</string>
+    <string name="explain_electrical_current_var_2">the resistance of the first branch</string>
+    <string name="explain_electrical_current_var_3">the resistance of the second branch</string>
+    <string name="explain_electrical_current_step_combined">The combined resistance of the two branches</string>
+    <string name="explain_electrical_current_step_first">The current through the first branch</string>
+    <string name="explain_electrical_current_step_first_note">The branch with the smaller resistance takes the larger share of the current.</string>
+    <string name="explain_electrical_current_step_second">The current through the second branch</string>
+    <string name="explain_electrical_current_why">The two branches are in parallel, so the same voltage is across both of them, and the smaller resistance takes the larger share of the current.</string>
+    <string name="explain_electrical_current_check_branches">The branch currents add up to the total</string>
+    <string name="explain_electrical_network_title">A series and parallel network</string>
+    <string name="explain_electrical_network_row_total_resistance">Total resistance</string>
+    <string name="explain_electrical_network_row_current">Current</string>
+    <string name="explain_electrical_network_row_total_power">Total power</string>
+    <string name="explain_electrical_network_row_parts">Parts</string>
+    <string name="explain_electrical_network_var_0">the resistance of the whole network</string>
+    <string name="explain_electrical_network_var_1">the voltage of the source</string>
+    <string name="explain_electrical_network_step_built">The network as it is built</string>
+    <string name="explain_electrical_network_step_final">This is the resistance of the whole network.</string>
+    <string name="explain_electrical_network_step_reduction_series">%1$s are in series</string>
+    <string name="explain_electrical_network_step_reduction_parallel">%1$s are in parallel</string>
+    <string name="explain_electrical_network_check_reductions">The reductions lead to the answer</string>
+    <string name="explain_electrical_network_check_parts">the network has %1$s resistors</string>
+    <string name="explain_electrical_network_why">The network is reduced from the inside out: the smallest group is combined first and is replaced by the resistance it makes, and so on until one resistance is left.</string>
+    <string name="explain_electrical_convert_title">Unit conversion</string>
+    <string name="explain_electrical_convert_row_given">As given</string>
+    <string name="explain_electrical_convert_row_base">In the base unit</string>
+    <string name="explain_electrical_convert_row_prefix">In the new prefix</string>
+    <string name="explain_electrical_convert_var_0">the number as it was given</string>
+    <string name="explain_electrical_convert_var_1">the power of ten the prefix stands for</string>
+    <string name="explain_electrical_convert_step_base">The value in its base unit</string>
+    <string name="explain_electrical_convert_step_new_prefix">The same value in the new prefix</string>
+    <string name="explain_electrical_convert_why">Every prefix is a power of ten, so the value itself never changes - only the way it is written. The solver always keeps the value in its base unit, so this is only ever a change of writing, never of the number.</string>
+    <string name="explain_electrical_convert_check_back">Going back gives the original value</string>
+    <string name="explain_electrical_colour_title">Resistor colour code</string>
+    <string name="explain_electrical_colour_row_bands">Bands</string>
+    <string name="explain_electrical_colour_row_value">Value</string>
+    <string name="explain_electrical_colour_row_tolerance">Tolerance</string>
+    <string name="explain_electrical_colour_row_range">Range</string>
+    <string name="explain_electrical_colour_var_0">the resistance</string>
+    <string name="explain_electrical_colour_var_1">the power of ten of the multiplier band</string>
+    <string name="explain_electrical_colour_step_digits">The first two bands give the digits</string>
+    <string name="explain_electrical_colour_step_multiplier">The third band is the multiplier</string>
+    <string name="explain_electrical_colour_step_multiplier_note">The multiplier band is %1$s.</string>
+    <string name="explain_electrical_colour_step_tolerance">The tolerance band</string>
+    <string name="explain_electrical_colour_step_range">= %1$s Ω to %2$s Ω</string>
+    <string name="explain_electrical_colour_why">The bands are read from left to right. The first two give the digits, the third gives the power of ten they are multiplied by, and the last, if there is one, says how much the real resistor may differ from the value on the band.</string>
+    <string name="explain_electrical_colour_check_tolerance">The value sits inside the tolerance</string>
+    <string name="explain_electrical_colour_write_title">Resistor colour code</string>
+    <string name="explain_electrical_colour_write_var_0">the resistance</string>
+    <string name="explain_electrical_colour_write_row_closest">Closest standard value</string>
+    <string name="explain_electrical_colour_write_step_digits">The digits are written out</string>
+    <string name="explain_electrical_colour_write_step_multiplier">The multiplier is written out</string>
+    <string name="explain_electrical_colour_write_step_multiplier_note">The multiplier band is %1$s.</string>
+    <string name="explain_electrical_colour_write_why">A resistor is marked with the two digits of its value and the power of ten they are multiplied by, so that the value can be read without having to write a number with many zeros.</string>
+    <string name="explain_electrical_colour_write_check_back">Reading the bands back gives the same value</string>
+    <string name="explain_electrical_capacitor_title">A capacitor</string>
+    <string name="explain_electrical_capacitor_row_charge">Charge</string>
+    <string name="explain_electrical_capacitor_row_energy">Energy</string>
+    <string name="explain_electrical_capacitor_row_time_constant">Time constant</string>
+    <string name="explain_electrical_capacitor_row_one_tau">One time constant</string>
+    <string name="explain_electrical_capacitor_row_five_tau">Five time constants</string>
+    <string name="explain_electrical_capacitor_var_0">the capacitance</string>
+    <string name="explain_electrical_capacitor_var_1">the voltage across it</string>
+    <string name="explain_electrical_capacitor_var_2">the charge it holds</string>
+    <string name="explain_electrical_capacitor_step_charge">The charge the capacitor holds</string>
+    <string name="explain_electrical_capacitor_step_energy">The energy stored in it</string>
+    <string name="explain_electrical_capacitor_step_energy_note">The energy is in the electric field between the plates. It is released when the capacitor is discharged.</string>
+    <string name="explain_electrical_capacitor_step_charging">The time it takes to charge</string>
+    <string name="explain_electrical_capacitor_step_charging_note" formatted="false">After one time constant the capacitor has reached 63 % of the supply voltage, and after five it is there to within 1 %.</string>
+    <string name="explain_electrical_capacitor_why">A capacitor stores charge on two plates with an insulator between them. The charge it takes is the capacitance times the voltage, and the energy in the field grows with the square of the voltage, which is why doubling the voltage stores four times the energy.</string>
+    <string name="explain_electrical_capacitor_check_voltage">The voltage after one time constant</string>
+    <string name="explain_electrical_timeconstant_rc_title">An RC circuit</string>
+    <string name="explain_electrical_timeconstant_rc_row_tau">Time constant</string>
+    <string name="explain_electrical_timeconstant_rc_row_one">After 1 τ</string>
+    <string name="explain_electrical_timeconstant_rc_row_five">After 5 τ</string>
+    <string name="explain_electrical_timeconstant_rc_var_0">the time constant</string>
+    <string name="explain_electrical_timeconstant_rc_var_1">the resistance</string>
+    <string name="explain_electrical_timeconstant_rc_var_2">the capacitance</string>
+    <string name="explain_electrical_timeconstant_rc_step_tau">The time constant</string>
+    <string name="explain_electrical_timeconstant_rc_step_one">After one time constant</string>
+    <string name="explain_electrical_timeconstant_rc_step_five">After five time constants</string>
+    <string name="explain_electrical_timeconstant_rc_check_curve" formatted="false">The curve is 63 % there after one time constant</string>
+    <string name="explain_electrical_timeconstant_rl_title">An RL circuit</string>
+    <string name="explain_electrical_timeconstant_rl_row_tau">Time constant</string>
+    <string name="explain_electrical_timeconstant_rl_row_one">After 1 τ</string>
+    <string name="explain_electrical_timeconstant_rl_row_five">After 5 τ</string>
+    <string name="explain_electrical_timeconstant_rl_var_0">the time constant</string>
+    <string name="explain_electrical_timeconstant_rl_var_1">the resistance</string>
+    <string name="explain_electrical_timeconstant_rl_var_2">the inductance</string>
+    <string name="explain_electrical_timeconstant_rl_step_tau">The time constant</string>
+    <string name="explain_electrical_timeconstant_rl_step_one">After one time constant</string>
+    <string name="explain_electrical_timeconstant_rl_step_five">After five time constants</string>
+    <string name="explain_electrical_timeconstant_rl_check_curve" formatted="false">The curve is 63 % there after one time constant</string>
+    <string name="explain_electrical_timeconstant_rc_why">The time constant says how quickly a capacitor fills through a resistance. The bigger the resistance or the capacitance, the longer it takes.</string>
+    <string name="explain_electrical_timeconstant_rl_why">The time constant says how quickly the current in an inductor builds up. The bigger the inductance, the longer it takes; the bigger the resistance, the quicker it settles.</string>
+    <string name="explain_electrical_ac_title">An alternating circuit</string>
+    <string name="explain_electrical_ac_row_angular">Angular frequency</string>
+    <string name="explain_electrical_ac_row_inductive">Inductive reactance</string>
+    <string name="explain_electrical_ac_row_capacitive">Capacitive reactance</string>
+    <string name="explain_electrical_ac_row_impedance">Impedance</string>
+    <string name="explain_electrical_ac_row_current">Current</string>
+    <string name="explain_electrical_ac_row_phase">Phase</string>
+    <string name="explain_electrical_ac_row_power_factor">Power factor</string>
+    <string name="explain_electrical_ac_row_real_power">Real power</string>
+    <string name="explain_electrical_ac_row_reactive_power">Reactive power</string>
+    <string name="explain_electrical_ac_row_peak_voltage">Peak voltage</string>
+    <string name="explain_electrical_ac_var_0">the frequency</string>
+    <string name="explain_electrical_ac_var_1">the RMS voltage</string>
+    <string name="explain_electrical_ac_var_2">the resistance</string>
+    <string name="explain_electrical_ac_var_3">the impedance</string>
+    <string name="explain_electrical_ac_var_4">the phase between the voltage and the current</string>
+    <string name="explain_electrical_ac_step_angular">The angular frequency</string>
+    <string name="explain_electrical_ac_step_inductive">The inductive reactance</string>
+    <string name="explain_electrical_ac_step_inductive_note">An inductor opposes a change of current, so it behaves like a resistance of this size.</string>
+    <string name="explain_electrical_ac_step_capacitive">The capacitive reactance</string>
+    <string name="explain_electrical_ac_step_capacitive_note">A capacitor opposes a change of voltage, so it behaves like a resistance of this size.</string>
+    <string name="explain_electrical_ac_step_impedance">The impedance of the circuit</string>
+    <string name="explain_electrical_ac_step_current">The current the circuit takes</string>
+    <string name="explain_electrical_ac_step_phase">The phase of the current</string>
+    <string name="explain_electrical_ac_step_phase_lags">The current lags the voltage, because the circuit is more inductive than capacitive.</string>
+    <string name="explain_electrical_ac_step_phase_leads">The current leads the voltage, because the circuit is more capacitive than inductive.</string>
+    <string name="explain_electrical_ac_why">An alternating voltage is given as its RMS value, which is the value a plain meter reads. The resistance and the reactances do not add up directly, but their squares do, and that gives the impedance, which behaves like a resistance for the size of the current.</string>
+    <string name="explain_electrical_ac_check_impedance">The impedance follows from the resistance and the reactance</string>
+    <string name="explain_electrical_ac_check_real_power">The real power cannot be more than the total</string>
+    <string name="explain_electrical_circuit_meaning">The source sees %1$s Ω, so it delivers %2$s A and %3$s W.</string>
+    <string name="explain_electrical_circuit_meaning_multi">The source delivers %1$s A and %2$s W. The circuit has more than one source, so a single equivalent resistance is not defined.</string>
+    <string name="explain_electrical_circuit_var_0">the voltage of the source</string>
+    <string name="explain_electrical_circuit_var_1">the current the source delivers</string>
+    <string name="explain_electrical_circuit_var_2">the resistance the source sees</string>
+    <string name="explain_electrical_circuit_step_reduction_series">%1$s are in series</string>
+    <string name="explain_electrical_circuit_step_reduction_parallel">%1$s are in parallel</string>
+    <string name="explain_electrical_circuit_step_reduction_note">This is used in the next step.</string>
+    <string name="explain_electrical_circuit_step_current_series_note">This current flows through every part of the series path.</string>
+    <string name="explain_electrical_circuit_step_nodal">The voltages are found by nodal analysis</string>
+    <string name="explain_electrical_circuit_step_nodal_result">the voltage of every point against the ground</string>
+    <string name="explain_electrical_circuit_step_nodal_note">The current of every part then follows from its voltage and its resistance.</string>
+    <string name="explain_electrical_circuit_step_current_branches_note">This is the current that is shared between the branches.</string>
+    <string name="explain_electrical_circuit_why_reduced">The parts of this circuit can be reduced one pair at a time: parts in series carry the same current, so their resistances add, and parts in parallel have the same voltage across them, so their conductances add.</string>
+    <string name="explain_electrical_circuit_why_nodal">This circuit has branches that cannot be reduced by the series and parallel rules, because reducing them would change the way the branches share the current. The voltages are found instead by nodal analysis: one equation for the current balance at every point that is not the ground, together with the voltage of each source.</string>
+    <string name="explain_electrical_circuit_check_current">The current balances at every point</string>
+    <string name="explain_electrical_circuit_check_current_note">This is Kirchhoff\'s current law, checked on the circuit itself.</string>
+    <string name="explain_electrical_circuit_check_power">The power the source supplies is the power the parts take in</string>
+    <string name="explain_electrical_circuit_check_drops">The voltage drops add up to the source</string>
+    <string name="explain_electrical_circuit_check_drops_note">This is Kirchhoff\'s voltage law around the loop.</string>
+    <string name="explain_electrical_validator_parts_limit">This circuit has more than %1$d parts. Break it into smaller circuits.</string>
+    <string name="explain_electrical_validator_wires_limit">This circuit has more than %1$d wires. Break it into smaller circuits.</string>
+    <string name="explain_electrical_validator_wire_broken">A wire does not end on a terminal.</string>
+    <string name="explain_electrical_validator_dangling">%1$s is not joined to anything on one side.</string>
+    <string name="explain_electrical_validator_no_ground">The circuit has no ground.</string>
+    <string name="explain_electrical_validator_no_resistance">%1$s has no resistance yet.</string>
+    <string name="explain_electrical_validator_no_voltage">%1$s has no voltage yet.</string>
+    <string name="explain_electrical_validator_no_current">%1$s has no current yet.</string>
+    <string name="explain_electrical_validator_resistance_positive">The resistance of %1$s must be greater than zero.</string>
+    <string name="explain_electrical_validator_needs_ground">The circuit needs a ground. Add one so that the voltages have a reference.</string>
+    <string name="explain_electrical_validator_resistance_number">The resistance of %1$s must be a positive number.</string>
+    <string name="explain_electrical_validator_voltage_number">The voltage of %1$s must be a number.</string>
+    <string name="explain_electrical_validator_current_number">The current of %1$s must be a number.</string>
+    <string name="explain_electrical_validator_short_circuited">%1$s is short-circuited: its two ends are joined by a wire, so it cannot hold %2$s V.</string>
+    <string name="explain_electrical_validator_nothing_to_solve">The circuit has nothing to solve. Add a source and a part to work out.</string>
+    <string name="explain_electrical_validator_unsolvable">The circuit cannot be solved as it stands. The most usual reasons are that part of it is not joined to the ground, or that two sources fight each other.</string>
+    <string name="explain_electrical_example_battery_title">A battery and a resistor</string>
+    <string name="explain_electrical_example_battery_teaching">The simplest circuit there is. The whole of the source voltage is across the resistor, so Ohm\'s law gives the current.</string>
+    <string name="explain_electrical_example_series_title">Two resistors in series</string>
+    <string name="explain_electrical_example_series_teaching">The same current flows through both resistors, so their resistances add and the voltage drops add up to the source.</string>
+    <string name="explain_electrical_example_parallel_title">Two resistors in parallel</string>
+    <string name="explain_electrical_example_parallel_teaching">Each branch has the whole of the source voltage across it, and the branch currents add up to the current the source delivers.</string>
+    <string name="explain_electrical_example_mixed_title">A resistor and a parallel pair</string>
+    <string name="explain_electrical_example_mixed_teaching">The current goes through the first resistor and then splits between the two branches, so the parallel pair is reduced first and the series resistor is added to it.</string>
+    <string name="explain_electrical_example_switch_title">A switch in the circuit</string>
+    <string name="explain_electrical_example_switch_teaching">Open the switch and the branch is broken, so no current flows and the whole of the source voltage appears across the switch. Close it and the current is the same as without the switch.</string>
+    <string name="explain_electrical_example_branches_title">Three branches in parallel</string>
+    <string name="explain_electrical_example_branches_teaching">Every branch has the source voltage across it, so each one takes its own current and the three add up.</string>
+    <string name="explain_electrical_example_divider_title">A voltage divider</string>
+    <string name="explain_electrical_example_divider_teaching">Two resistors in series across the source. The output is the part of the source voltage that falls across the second one.</string>
+
+    <!-- Device-scoped B/C/D: check formulas, colour-code formula, RC value rows -->
+    <string name="explain_electrical_series_check_drops_formula">Σ V drops = V of the source</string>
+    <string name="explain_electrical_common_check_powers_formula">Σ P = P of the source</string>
+    <string name="explain_electrical_colour_resistance_formula">R = (first digit × 10 + second digit) × 10ⁿ</string>
+    <string name="explain_electrical_common_rc_value_row">%1$s %% of %2$s V</string>
+    <string name="explain_electrical_common_and_substitution">%1$s %2$s %3$s</string>
+    <string name="explain_electrical_parallel_check_branches_formula">Σ I %1$s = I %2$s</string>
+    <string name="explain_electrical_error_third_band_multiplier">The third band is the multiplier.</string>
+    <string name="explain_electrical_colour_write_step_digits_formula">digits = first two digits of R</string>
+    <string name="explain_electrical_colour_write_step_digits_result">= %1$s – %2$s</string>
+
+    <!-- Calculator result rows: the connective and the final-value prose are translatable. -->
+    <string name="explain_electrical_colour_row_range_value">%1$s Ω to %2$s Ω</string>
+    <string name="explain_electrical_timeconstant_row_final_63" formatted="false">63 % of the final value</string>
+    <string name="explain_electrical_timeconstant_row_final_99" formatted="false">99 % of the final value</string>
+    <!-- Count-bearing network check; the count is a positional %1$d argument. -->
+    <plurals name="explain_electrical_network_check_parts_count">
+        <item quantity="one">the network has %1$d resistor</item>
+        <item quantity="other">the network has %1$d resistors</item>
+    </plurals>
+</resources>

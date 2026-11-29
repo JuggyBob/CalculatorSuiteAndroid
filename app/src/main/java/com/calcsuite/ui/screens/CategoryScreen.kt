@@ -26,11 +26,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.data.ToolCategory
 import com.calcsuite.data.ToolRegistry
 import com.calcsuite.ui.components.ToolIcon
 import com.calcsuite.ui.components.clickableRow
+import com.calcsuite.ui.i18n.categoryLabel
+import com.calcsuite.ui.i18n.toolDescription
+import com.calcsuite.ui.i18n.toolTitle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,10 +57,13 @@ fun CategoryScreen(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(category.label) },
+                title = { Text(categoryLabel(category)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.screen_category_back_cd),
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -70,16 +82,23 @@ fun CategoryScreen(
         ) {
             item {
                 Text(
-                    "${tools.size} ${if (tools.size == 1) "tool" else "tools"}",
+                    pluralStringResource(R.plurals.screen_category_tool_count, tools.size, tools.size),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             items(tools, key = { it.id }) { tool ->
+                val title = toolTitle(tool)
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickableRow { onOpenTool(tool.id) },
+                        .clickableRow { onOpenTool(tool.id) }
+                        // Do not let the row's clickable semantics merge the
+                        // favourite IconButton into the row: TalkBack must be able
+                        // to reach the star as its own action.
+                        .semantics(mergeDescendants = false) {
+                            contentDescription = title
+                        },
                     shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                 ) {
@@ -93,9 +112,14 @@ fun CategoryScreen(
                             modifier = Modifier.size(22.dp),
                         )
                         Column(Modifier.weight(1f)) {
-                            Text(tool.title, style = MaterialTheme.typography.titleSmall)
                             Text(
-                                tool.description,
+                                title,
+                                style = MaterialTheme.typography.titleSmall,
+                                // Already the row's accessible name.
+                                modifier = Modifier.clearAndSetSemantics { },
+                            )
+                            Text(
+                                toolDescription(tool),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
@@ -104,7 +128,7 @@ fun CategoryScreen(
                         IconButton(onClick = { onToggleFavorite(tool.id) }) {
                             Icon(
                                 if (tool.id in favorites) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                                contentDescription = "Favourite",
+                                contentDescription = stringResource(R.string.screen_category_favourite_cd),
                                 tint = if (tool.id in favorites) MaterialTheme.colorScheme.tertiary
                                 else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(20.dp),

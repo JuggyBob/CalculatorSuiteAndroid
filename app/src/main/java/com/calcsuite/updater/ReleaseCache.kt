@@ -37,13 +37,21 @@ class ReleaseCache(context: Context) {
     /** When the stored release was read, in milliseconds since the epoch. */
     suspend fun savedAt(): Long? = store.data.first()[KEY_SAVED_AT]
 
-    /** The release tags the person asked never to be shown again. */
+    /** The raw release tags and normalized versions suppressed by the person. */
     suspend fun suppressedTags(): Set<String> =
         store.data.first()[KEY_SUPPRESSED_TAGS] ?: emptySet()
 
     /** Remembers one release tag as suppressed, without touching the others. */
-    suspend fun suppress(tag: String) {
-        val clean = tag.trim()
+    suspend fun suppress(tag: String) = suppressKeys(setOf(tag))
+
+    /**
+     * Remembers release identities as suppressed, without touching the others.
+     *
+     * The existing set is intentionally not capped: "Don't show again" is a
+     * durable choice for each specific version, not a short-lived history.
+     */
+    suspend fun suppressKeys(keys: Set<String>) {
+        val clean = keys.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
         if (clean.isEmpty()) return
         store.edit { prefs ->
             prefs[KEY_SUPPRESSED_TAGS] = (prefs[KEY_SUPPRESSED_TAGS] ?: emptySet()) + clean

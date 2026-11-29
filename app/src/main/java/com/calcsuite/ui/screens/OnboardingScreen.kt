@@ -46,14 +46,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.data.CalculusIcon
 import com.calcsuite.data.ToolCategory
 import com.calcsuite.data.ToolRegistry
+import com.calcsuite.ui.i18n.categoryLabel
 import kotlinx.coroutines.launch
 
 /**
@@ -128,7 +132,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                 modifier = Modifier.weight(1f),
             )
             AnimatedVisibility(visible = !lastPage, enter = fadeIn(), exit = fadeOut()) {
-                TextButton(onClick = ::finish) { Text("Skip") }
+                TextButton(onClick = ::finish) { Text(stringResource(R.string.onboarding_skip)) }
             }
         }
 
@@ -173,7 +177,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Previous")
+                    Text(stringResource(R.string.onboarding_previous))
                 }
             }
             Button(
@@ -182,7 +186,11 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                     .weight(1f)
                     .heightIn(min = 48.dp),
             ) {
-                Text(if (lastPage) "Get started" else "Next")
+                Text(
+                    stringResource(
+                        if (lastPage) R.string.onboarding_get_started else R.string.onboarding_next,
+                    ),
+                )
                 Spacer(Modifier.width(8.dp))
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowForward,
@@ -307,7 +315,7 @@ private fun BulletLine(text: String) {
 /** "Page 2 of 4" told both visually (dots) and in words for screen readers. */
 @Composable
 private fun PageIndicator(pageCount: Int, current: Int, modifier: Modifier = Modifier) {
-    val label = "Page ${current + 1} of $pageCount"
+    val label = stringResource(R.string.onboarding_page_indicator, current + 1, pageCount)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -339,62 +347,73 @@ private fun PageIndicator(pageCount: Int, current: Int, modifier: Modifier = Mod
     }
 }
 
+@Composable
 private fun rememberWelcomePages(): List<WelcomePage> {
     val toolCount = ToolRegistry.all.size
+    val categoryCount = ToolCategory.entries.size
+    // Symbols stay verbatim; search examples are translated with the app.
+    val searchExamples = stringResource(R.string.onboarding_search_examples_terms)
+    val sigma = stringResource(R.string.onboarding_symbol_sigma)
+    val pi = stringResource(R.string.onboarding_symbol_pi)
+    val fPrime = stringResource(R.string.onboarding_symbol_f_prime)
     return listOf(
         WelcomePage(
-            eyebrow = "Welcome",
-            title = "Every calculator, one app",
-            body = "Quick arithmetic when you need it, and $toolCount purpose-built tools " +
-                "for the jobs a phone keypad cannot do.",
+            eyebrow = stringResource(R.string.onboarding_page1_eyebrow),
+            title = stringResource(R.string.onboarding_page1_title),
+            body = stringResource(R.string.onboarding_page1_body, toolCount),
             illustration = null,
-            illustrationCaption = "=",
+            illustrationCaption = stringResource(R.string.onboarding_hero_caption_equals),
             bullets = listOf(
-                "A fast everyday calculator with a live preview",
-                "$toolCount specialist tools you can search by name or keyword",
-                "Saved history so you can find yesterday's work",
+                stringResource(R.string.onboarding_page1_bullet_preview),
+                stringResource(R.string.onboarding_page1_bullet_tools, toolCount),
+                stringResource(R.string.onboarding_page1_bullet_history),
             ),
         ),
         WelcomePage(
-            eyebrow = "Organised",
-            title = "${ToolCategory.entries.size} categories",
-            body = "Everything sits in a category, and search finds it by what you " +
-                "remember — \"mortgage\", \"kcal\", \"octal\", \"tip\".",
+            eyebrow = stringResource(R.string.onboarding_page2_eyebrow),
+            title = pluralStringResource(
+                R.plurals.onboarding_page2_title,
+                categoryCount,
+                categoryCount,
+            ),
+            body = stringResource(R.string.onboarding_page2_body, searchExamples),
             illustration = Icons.Filled.GridView,
             illustrationCaption = null,
             bullets = ToolCategory.entries.map { category ->
                 val count = ToolRegistry.all.count { it.category == category }
-                "${category.label} — ${if (count == 1) "1 tool" else "$count tools"}"
+                stringResource(
+                    R.string.onboarding_page2_category_bullet,
+                    categoryLabel(category),
+                    pluralStringResource(R.plurals.onboarding_category_tool_count, count, count),
+                )
             },
         ),
         WelcomePage(
-            eyebrow = "Mathematics",
-            title = "A full calculus workbench",
-            body = "Symbolic derivatives, antiderivatives, limits, series and Taylor " +
-                "expansions — each one showing its working, not just an answer.",
+            eyebrow = stringResource(R.string.onboarding_page3_eyebrow),
+            title = stringResource(R.string.onboarding_page3_title),
+            body = stringResource(R.string.onboarding_page3_body),
             illustration = CalculusIcon,
             illustrationCaption = null,
             bullets = listOf(
-                "Symbolic and numerical differentiation, partials included",
-                "Indefinite and definite integration, with exact results",
-                "Limits, infinite series and convergence, Σ and Π notation",
-                "Taylor and Maclaurin expansions, roots and extrema",
-                "An interactive graph you can zoom and pan, with f′ and areas",
+                stringResource(R.string.onboarding_page3_bullet_differentiation),
+                stringResource(R.string.onboarding_page3_bullet_integration),
+                stringResource(R.string.onboarding_page3_bullet_series, sigma, pi),
+                stringResource(R.string.onboarding_page3_bullet_taylor),
+                stringResource(R.string.onboarding_page3_bullet_graph, fPrime),
             ),
         ),
         WelcomePage(
-            eyebrow = "Your way",
-            title = "Make it yours",
-            body = "Choose how numbers are written, how much precision you see and " +
-                "whether the app follows your system theme.",
+            eyebrow = stringResource(R.string.onboarding_page4_eyebrow),
+            title = stringResource(R.string.onboarding_page4_title),
+            body = stringResource(R.string.onboarding_page4_body),
             illustration = Icons.Filled.Tune,
             illustrationCaption = null,
             bullets = listOf(
-                "Thousands separator: automatic, comma, period, space or apostrophe",
-                "Result precision from 3 to 15 significant digits",
-                "Degrees, radians or gradians as your default",
-                "Light, dark or your wallpaper's colours",
-                "Calculations stay on your device",
+                stringResource(R.string.onboarding_page4_bullet_separator),
+                stringResource(R.string.onboarding_page4_bullet_precision),
+                stringResource(R.string.onboarding_page4_bullet_angle),
+                stringResource(R.string.onboarding_page4_bullet_theme),
+                stringResource(R.string.onboarding_page4_bullet_privacy),
             ),
         ),
     )

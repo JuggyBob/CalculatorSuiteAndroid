@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fehlermeldungen der Datums-/Uhrzeit-Engine (kanonische Werte Englisch / en-GB).
+    Die Datetime-Agenten ergänzen hier nur weitere Strings; ändern Sie niemals
+    einen bestehenden Wert, da er der byte-genaue Fallback für JVM-Assertions
+    ist. Ergänzen Sie in derselben Änderung den passenden Eintrag in
+    EngineErrorResDatetime.IDS.
+    Schlüsselbenennung: error_datetime_<tool>_<code>.
+-->
+<resources>
+    <string name="error_datetime_age_birth_after_reference">Das Geburtsdatum muss am oder vor dem Referenzdatum liegen</string>
+    <string name="error_datetime_age_invalid_calendar_date">%1$s-%2$s-%3$s ist kein gültiges Kalenderdatum</string>
+    <string name="error_datetime_age_invalid_time_of_day">%1$s:%2$s:%3$s ist keine gültige Tageszeit</string>
+    <string name="error_datetime_datemath_time_units_need_start">Für Stunden, Minuten und Sekunden ist eine Startzeit erforderlich</string>
+    <string name="error_datetime_datemath_shift_out_of_range">Die gewünschte Verschiebung liegt außerhalb des zulässigen Bereichs</string>
+</resources>

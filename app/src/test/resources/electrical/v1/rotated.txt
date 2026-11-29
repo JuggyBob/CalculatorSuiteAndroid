@@ -1,0 +1,9 @@
+v1
+c|V1|VOLTAGE_SOURCE|V1|-120|-40|3||12||true|
+c|R1|RESISTOR|R1|-30|5|1|100|||true||
+c|R2|RESISTOR|R2|70|5|2|200|||true||
+c|GND|GROUND|Ground|-120|-140|0||||true|
+w|w1|V1|0|R1|0
+w|w2|R1|1|R2|0
+w|w3|R2|1|V1|1
+w|w4|V1|1|GND|0

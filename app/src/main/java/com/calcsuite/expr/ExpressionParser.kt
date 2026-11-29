@@ -1,5 +1,7 @@
 package com.calcsuite.expr
 
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculator
 import java.math.BigDecimal
 
 internal sealed interface Token {
@@ -39,7 +41,7 @@ internal object Lexer {
                     // a well-formed mantissa here.
                     val mantissa = input.substring(start, i)
                     if (mantissa.count { it == '.' } > 1) {
-                        throw ExprParseException("Malformed number \"$mantissa\"")
+                        throw parseError(EngineErrorKeysCalculator.PARSE_MALFORMED_NUMBER, "Malformed number \"$mantissa\"", mantissa)
                     }
                     // Scientific notation: e / E followed by digits or a sign+digits.
                     if (i < n && (input[i] == 'e' || input[i] == 'E')) {
@@ -55,7 +57,7 @@ internal object Lexer {
                             while (j < n && input[j].isDigit()) {
                                 magnitude = magnitude * 10L + (input[j] - '0')
                                 if (magnitude > MAX_EXPONENT) {
-                                    throw ExprParseException("Exponent is too large (limit ±$MAX_EXPONENT)")
+                                    throw parseError(EngineErrorKeysCalculator.PARSE_EXPONENT_TOO_LARGE, "Exponent is too large (limit ±$MAX_EXPONENT)", MAX_EXPONENT)
                                 }
                                 j++
                             }
@@ -92,7 +94,8 @@ internal object Lexer {
                 c == '%' -> { tokens.add(Token.Percent); i++ }
                 c == ',' -> { tokens.add(Token.Comma); i++ }
                 c == '√' -> { tokens.add(Token.Ident("sqrt")); i++ }
-                else -> throw ExprParseException("Unexpected character '$c'")
+                c == '∛' -> { tokens.add(Token.Ident("cbrt")); i++ }
+                else -> throw parseError(EngineErrorKeysCalculator.PARSE_UNEXPECTED_CHARACTER, "Unexpected character '$c'", c.toString())
             }
         }
         tokens.add(Token.End)
@@ -100,7 +103,13 @@ internal object Lexer {
     }
 }
 
-class ExprParseException(message: String) : Exception(message)
+class ExprParseException(
+    message: String,
+    val l10n: EngineErrorMessage? = null,
+) : Exception(message)
+
+private fun parseError(key: String, message: String, vararg args: Any): ExprParseException =
+    ExprParseException(message, EngineErrorMessage(key, args.toList()))
 
 /** Maximum nesting accepted by the recursive-descent parser. */
 internal const val MAX_PARSE_DEPTH = 256
@@ -118,7 +127,7 @@ internal class ExpressionParser(input: String) {
     private var depth = 0
 
     private inline fun <T> withinDepth(block: () -> T): T {
-        if (depth >= MAX_PARSE_DEPTH) throw ExprParseException("Expression nesting is too deep")
+        if (depth >= MAX_PARSE_DEPTH) throw parseError(EngineErrorKeysCalculator.PARSE_NESTING_TOO_DEEP, "Expression nesting is too deep")
         depth++
         return try {
             block()
@@ -130,14 +139,14 @@ internal class ExpressionParser(input: String) {
     private fun peek(): Token = tokens[pos]
     private fun next(): Token = tokens[pos++]
     private fun expect(token: Token) {
-        if (peek() != token) throw ExprParseException("Expected \"$token\"")
+        if (peek() != token) throw parseError(EngineErrorKeysCalculator.PARSE_EXPECTED, "Expected \"$token\"", token.toString())
         pos++
     }
 
     fun parse(): Expr {
-        if (peek() == Token.End) throw ExprParseException("Empty expression")
+        if (peek() == Token.End) throw parseError(EngineErrorKeysCalculator.PARSE_EMPTY, "Empty expression")
         val expr = parseAdditive()
-        if (peek() != Token.End) throw ExprParseException("Unexpected \"${describe(peek())}\"")
+        if (peek() != Token.End) throw parseError(EngineErrorKeysCalculator.PARSE_UNEXPECTED, "Unexpected \"${describe(peek())}\"", describe(peek()))
         return expr
     }
 
@@ -226,7 +235,7 @@ internal class ExpressionParser(input: String) {
                 val value = try {
                     BigDecimal(token.text)
                 } catch (_: NumberFormatException) {
-                    throw ExprParseException("Malformed number \"${token.text}\"")
+                    throw parseError(EngineErrorKeysCalculator.PARSE_MALFORMED_NUMBER, "Malformed number \"${token.text}\"", token.text)
                 }
                 Expr.Num(value)
             }
@@ -239,7 +248,7 @@ internal class ExpressionParser(input: String) {
                 inner
             }
 
-            else -> throw ExprParseException("Unexpected \"${describe(token)}\"")
+            else -> throw parseError(EngineErrorKeysCalculator.PARSE_UNEXPECTED, "Unexpected \"${describe(token)}\"", describe(token))
         }
     }
 
@@ -289,9 +298,9 @@ internal class ExpressionParser(input: String) {
                     }
                 }
                 expect(Token.RParen)
-                if (fn == null) throw ExprParseException("Unknown function \"$name\"")
+                if (fn == null) throw parseError(EngineErrorKeysCalculator.PARSE_UNKNOWN_FUNCTION, "Unknown function \"$name\"", name)
                 if (args.size < fn.minArgs || args.size > fn.maxArgs) {
-                    throw ExprParseException("\"$name\" expects ${fn.signature.substringAfter('(')}")
+                    throw parseError(EngineErrorKeysCalculator.PARSE_WRONG_ARITY, "\"$name\" expects ${fn.signature.substringAfter('(')}", name, fn.signature.substringAfter('('))
                 }
                 Expr.Call(fn.name, args)
             }
@@ -299,12 +308,12 @@ internal class ExpressionParser(input: String) {
             fn != null -> {
                 // Bare function application: sin 30, sin30, …
                 if (fn.minArgs > 1) {
-                    throw ExprParseException("\"$name\" requires parentheses: ${fn.signature}")
+                    throw parseError(EngineErrorKeysCalculator.PARSE_REQUIRES_PARENTHESES, "\"$name\" requires parentheses: ${fn.signature}", name, fn.signature)
                 }
                 val arg: Expr = when {
                     trailingNumber != null -> Expr.Num(trailingNumber)
                     peek() == Token.End || peek() == Token.RParen || peek() == Token.Comma ->
-                        throw ExprParseException("Missing argument for \"$name\"")
+                        throw parseError(EngineErrorKeysCalculator.PARSE_MISSING_ARGUMENT, "Missing argument for \"$name\"", name)
                     else -> parseUnary()
                 }
                 Expr.Call(fn.name, listOf(arg))
@@ -316,7 +325,7 @@ internal class ExpressionParser(input: String) {
                 Expr.Const(const.name, const.value)
             }
 
-            else -> throw ExprParseException("Unknown name \"$name\"")
+            else -> throw parseError(EngineErrorKeysCalculator.PARSE_UNKNOWN_NAME, "Unknown name \"$name\"", name)
         }
     }
 }

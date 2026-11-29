@@ -1,4 +1,6 @@
 package com.calcsuite.ui.tools.health
+import android.content.Context
+import androidx.annotation.StringRes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -6,11 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.health.CalorieEngine
@@ -27,6 +31,11 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.HealthExplanationProse
+import com.calcsuite.ui.i18n.localizedCalorieActivity
+import com.calcsuite.ui.i18n.localizedCalorieGroup
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineNotesWithTokens
 import java.math.BigDecimal
 
 /**
@@ -38,6 +47,7 @@ import java.math.BigDecimal
 @Composable
 fun CalorieToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
+    val context = LocalContext.current
 
     var useKg by rememberSaveable { mutableStateOf(true) }
     var mass by rememberSaveable { mutableStateOf("") }
@@ -47,6 +57,8 @@ fun CalorieToolScreen(args: ToolArgs) {
     var customMet by rememberSaveable { mutableStateOf("") }
 
     val activity = CalorieEngine.activity(activityId)
+    // Resolved in composition so picker, group headings and saved records follow locale changes.
+    val localizedActivityLabel = activity?.let { localizedCalorieActivity(it.label) }
     val massValue = Num.parseOrNull(mass)
     val minutesValue = Num.parseOrNull(minutes)
     val customMetValue = Num.parseOrNull(customMet)
@@ -64,12 +76,15 @@ fun CalorieToolScreen(args: ToolArgs) {
         else -> CalorieEngine.computeForActivity(activityId, massKg, minutesValue)
     }
     val result = (computed as? CalcResult.Ok)?.value
-    val error = (computed as? CalcResult.Err)?.error?.message
+    val calcError = (computed as? CalcResult.Err)?.error
 
-    val options = remember(fmt) {
-        CalorieEngine.activities.map {
-            Option(it.id, it.label, it.group, "${fmt.num(it.met)} MET")
-        }
+    val options = CalorieEngine.activities.map {
+        Option(
+            it.id,
+            localizedCalorieActivity(it.label),
+            localizedCalorieGroup(it.group),
+            "${fmt.num(it.met)} MET",
+        )
     }
 
     ToolScaffold(
@@ -84,11 +99,17 @@ fun CalorieToolScreen(args: ToolArgs) {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             NumberField(
-                label = "Body mass",
+                label = stringResource(R.string.tools_misc_body_mass),
                 value = mass,
                 onValueChange = { mass = it },
                 unit = if (useKg) "kg" else "lb",
-                placeholder = if (useKg) "70" else "154",
+                placeholder = stringResource(
+                    if (useKg) {
+                        R.string.tools_misc_placeholder_mass_kg
+                    } else {
+                        R.string.tools_misc_placeholder_mass_lb
+                    },
+                ),
                 error = parseErrorCal(mass),
                 modifier = Modifier.weight(1f),
             )
@@ -96,37 +117,37 @@ fun CalorieToolScreen(args: ToolArgs) {
                 options = listOf(true to "kg", false to "lb"),
                 selected = useKg,
                 onSelect = { useKg = it },
-                label = "Unit",
+                label = stringResource(R.string.tools_misc_unit),
                 modifier = Modifier.weight(1f),
             )
         }
 
         SelectField(
-            label = "Activity",
+            label = stringResource(R.string.tools_misc_activity),
             options = options,
             selected = activityId,
             onSelect = { activityId = it },
-            searchPlaceholder = "Search activities",
+            searchPlaceholder = stringResource(R.string.tools_misc_search_activities),
         )
 
         NumberField(
-            label = "Duration",
+            label = stringResource(R.string.tools_misc_duration),
             value = minutes,
             onValueChange = { minutes = it },
             unit = "min",
-            placeholder = "30",
+            placeholder = stringResource(R.string.tools_misc_placeholder_duration),
             error = parseErrorCal(minutes),
         )
 
-        ExpandablePanel(title = "Custom MET value") {
+        ExpandablePanel(title = stringResource(R.string.tools_misc_custom_met_panel)) {
             ToggleRow(
-                label = "Use a custom MET value",
+                label = stringResource(R.string.tools_misc_use_custom_met),
                 checked = useCustomMet,
                 onCheckedChange = { useCustomMet = it },
-                description = "Overrides the selected activity (1 MET ≈ resting metabolism)",
+                description = stringResource(R.string.tools_misc_custom_met_description),
             )
             NumberField(
-                label = "MET value",
+                label = stringResource(R.string.tools_misc_met_value),
                 value = customMet,
                 onValueChange = { customMet = it },
                 unit = "MET",
@@ -136,24 +157,39 @@ fun CalorieToolScreen(args: ToolArgs) {
         }
 
         ResultCard(
-            label = "Gross energy expenditure",
+            label = stringResource(R.string.tools_misc_gross_energy),
             value = result?.let { fmt.num(it.grossKcal, precision = maxOf(fmt.precision, 10)) },
             unit = "kcal",
             approx = true,
             caption = result?.let {
-                "Includes the energy you would have used at rest · " +
-                    "${fmt.num(it.met)} MET for ${fmt.num(it.minutes)} min"
+                stringResource(
+                    R.string.tools_misc_caption_gross,
+                    fmt.num(it.met),
+                    fmt.num(it.minutes),
+                )
             },
-            error = error,
+            error = calcError?.let { localizedEngineError(it) },
             onSave = result?.let { r ->
                 {
-                    val what = if (useCustomMet) "custom ${fmt.num(r.met)} MET" else activity?.label ?: "activity"
-                    val summary = "Calories: $mass ${if (useKg) "kg" else "lb"}, " +
-                        "${fmt.num(r.minutes)} min, $what"
+                    val what = if (useCustomMet) {
+                        str(context, R.string.tools_misc_custom_met_prefix, fmt.num(r.met))
+                    } else {
+                        localizedActivityLabel ?: str(context, R.string.tools_misc_activity_fallback)
+                    }
+                    val summary = str(context, 
+                        R.string.tools_misc_record_calories,
+                        mass,
+                        if (useKg) "kg" else "lb",
+                        fmt.num(r.minutes),
+                        what,
+                    )
                     args.onRecord(
                         summary,
-                        "${fmt.num(r.grossKcal, precision = maxOf(fmt.precision, 10))} kcal gross / " +
-                            "${fmt.num(r.netKcal, precision = maxOf(fmt.precision, 10))} kcal net",
+                        str(context, 
+                            R.string.tools_misc_record_calorie_value,
+                            fmt.num(r.grossKcal, precision = maxOf(fmt.precision, 10)),
+                            fmt.num(r.netKcal, precision = maxOf(fmt.precision, 10)),
+                        ),
                     )
                 }
             },
@@ -161,19 +197,19 @@ fun CalorieToolScreen(args: ToolArgs) {
 
         if (result != null) {
             ResultRow(
-                label = "Net activity expenditure",
+                label = stringResource(R.string.tools_misc_net_activity),
                 value = fmt.num(result.netKcal, precision = maxOf(fmt.precision, 10)),
                 unit = "kcal",
                 emphasis = true,
             )
             ResultRow(
-                label = "Rate",
+                label = stringResource(R.string.tools_misc_rate),
                 value = fmt.num(result.kcalPerMinute, precision = maxOf(fmt.precision, 10)),
                 unit = "kcal/min",
             )
-            ResultRow(label = "MET value used", value = fmt.num(result.met))
+            ResultRow(label = stringResource(R.string.tools_misc_met_value_used), value = fmt.num(result.met))
             ResultRow(
-                label = "Body mass used",
+                label = stringResource(R.string.tools_misc_body_mass_used),
                 value = fmt.num(result.massKg, precision = maxOf(fmt.precision, 10)),
                 unit = "kg",
             )
@@ -181,21 +217,33 @@ fun CalorieToolScreen(args: ToolArgs) {
 
         FormulaCard(
             formula = "gross kcal = MET × 3.5 × kg ÷ 200 × minutes\nnet kcal = (MET − 1) × 3.5 × kg ÷ 200 × minutes",
-            explanation = "1 MET is resting metabolism (3.5 mL O₂ per kg per minute, ≈ 1 kcal per kg " +
-                "per hour). Gross includes that resting share, net is the activity's own cost.",
+            explanation = stringResource(
+                R.string.explain_health_calorie_explanation,
+                "3.5 mL O₂ per kg per minute, ≈ 1 kcal per kg per hour",
+            ),
             variables = listOf(
-                "MET" to "activity intensity from the compendium table",
-                "kg" to "body mass in kilograms",
-                "minutes" to "duration of the activity",
+                "MET" to stringResource(R.string.tools_misc_var_activity_intensity),
+                "kg" to stringResource(R.string.tools_misc_var_body_mass_kg),
+                "minutes" to stringResource(R.string.tools_misc_var_duration_activity),
             ),
         )
 
-        result?.notes?.forEach { InfoNote(it) }
+        localizedEngineNotesWithTokens(result?.notes.orEmpty(), HealthExplanationProse::text)
+            .forEach { InfoNote(it) }
         if (result == null) {
-            InfoNote("Enter a body mass and a duration to estimate the energy expenditure.")
+            InfoNote(stringResource(R.string.tools_misc_info_calorie_empty))
         }
     }
 }
 
+@Composable
 private fun parseErrorCal(raw: String): String? =
-    if (raw.isBlank() || Num.parseOrNull(raw) != null) null else "Enter a valid number"
+    if (raw.isBlank() || Num.parseOrNull(raw) != null) {
+        null
+    } else {
+        stringResource(R.string.tools_misc_error_enter_valid_number)
+    }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

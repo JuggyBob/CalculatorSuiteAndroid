@@ -1,6 +1,7 @@
 package com.calcsuite.ui.tools.calculus
 
 import com.calcsuite.engine.advanced.Explanation
+import com.calcsuite.engine.advanced.ExplanationL10n
 import com.calcsuite.engine.calculus.DerivativeResult
 import com.calcsuite.engine.calculus.ExtremaResult
 import com.calcsuite.engine.calculus.IntegrationResult
@@ -32,6 +33,7 @@ private fun calculusExplanation(
     interpretation: String,
     verification: String,
     limitations: String,
+    l10n: ExplanationL10n,
 ): Explanation = Explanation(
     definition = definition,
     formula = formula,
@@ -42,6 +44,7 @@ private fun calculusExplanation(
     interpretation = interpretation,
     verification = verification,
     limitations = limitations,
+    l10n = l10n,
 )
 
 /** Short label for an expression the user may have left blank. */
@@ -83,6 +86,9 @@ fun derivativeExplanation(
     limitations = "Differentiation is symbolic for the functions the parser knows; an unknown " +
         "function cannot be differentiated here. The numeric check tests one point only, " +
         "and repeated differentiation belongs to the Taylor tool.",
+    l10n = CalculusExplanationL10n.derivative(
+        input, variable, result != null, result?.steps?.firstOrNull(),
+    ),
 )
 
 /** The explanation of an indefinite or definite integral. */
@@ -131,6 +137,11 @@ fun integralExplanation(
         "and constant multiples of those; other inputs are reported as having no elementary " +
         "antiderivative. Definite values are numerical even where an elementary antiderivative " +
         "exists. The shaded band on the graph is a drawing, not this computed value.",
+    l10n = CalculusExplanationL10n.integral(
+        input, lowerLimit, upperLimit, result != null,
+        result?.exact == true && result.method.startsWith("Definite"),
+        result?.steps,
+    ),
 )
 
 /** The explanation of a finite, one-sided or infinite limit. */
@@ -171,6 +182,7 @@ fun limitExplanation(
     limitations = "The numeric limit is an estimate from a small offset, so a fast-changing " +
         "or oscillating function can mislead it. The tool does not cancel algebra by hand. " +
         "One-sided answers depend on the side selected.",
+    l10n = CalculusExplanationL10n.limit(input, variable, point, result != null, result?.steps),
 )
 
 /** The explanation of convergence, or of a finite partial sum. */
@@ -212,6 +224,9 @@ fun seriesExplanation(
     limitations = "Only geometric terms have a closed form here. Other verdicts come from a " +
         "finite check of term size, not a general convergence proof, and ranges over 5000 " +
         "terms are refused.",
+    l10n = CalculusExplanationL10n.series(
+        input, variable, start, end, result != null, result?.steps,
+    ),
 )
 
 /** The explanation of a Taylor or Maclaurin expansion. */
@@ -253,6 +268,9 @@ fun taylorExplanation(
     limitations = "Coefficients are evaluated in double precision, not exactly. The order is " +
         "capped at 12, the series is reliable only near the centre, and the tool does not " +
         "estimate the remainder.",
+    l10n = CalculusExplanationL10n.taylor(
+        input, variable, centre, result != null, result?.steps,
+    ),
 )
 
 /** The explanation of a finite sum and product in sigma and pi notation. */
@@ -293,6 +311,7 @@ fun sumProductExplanation(
     limitations = "The results are double-precision accumulations, not exact sums or " +
         "products. Only one index is supported. Ranges over 100000 terms for a sum or 5000 " +
         "factors for a product are refused.",
+    l10n = CalculusExplanationL10n.sumProduct(input, variable, sum?.steps, product?.steps),
 )
 
 /** The explanation of real roots found by scanning and bisection. */
@@ -332,6 +351,7 @@ fun rootsExplanation(
     limitations = "A root that only touches the axis without changing sign is not found. " +
         "Very close roots can be merged, and complex roots are outside this tool. Only the " +
         "chosen interval is searched.",
+    l10n = CalculusExplanationL10n.roots(input, result != null, result?.steps),
 )
 
 /** The explanation of stationary points and their classification. */
@@ -372,6 +392,7 @@ fun extremaExplanation(
     limitations = "Endpoints and non-stationary corners are not considered. The scan can miss " +
         "a stationary point where f′ touches zero without changing sign, and f″ = 0 is " +
         "reported as a stationary point rather than a definite maximum or minimum.",
+    l10n = CalculusExplanationL10n.extrema(input, result != null, result?.steps),
 )
 
 /** The explanation of the plotted curve, its derivative and its shaded area. */
@@ -422,4 +443,5 @@ fun graphExplanation(
         "between points, so the picture is an illustration rather than a proof. The shaded " +
         "band is drawn from samples and is not the adaptive Simpson value from the " +
         "Integrals tool.",
+    l10n = CalculusExplanationL10n.graph(input, node, derivative),
 )

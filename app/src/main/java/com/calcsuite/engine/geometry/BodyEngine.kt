@@ -2,8 +2,9 @@ package com.calcsuite.engine.geometry
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysGeometry
 import java.math.BigDecimal
 import java.math.MathContext
 
@@ -403,10 +404,12 @@ object BodyEngine {
         }
         if (failure != null) {
             val (x, y, z) = failure
-            return err(
+            return errLocalized(
                 ErrorKind.Domain,
                 "Base sides ${n(sideA)}, ${n(sideB)} and ${n(sideC)} do not form a triangle: " +
                     "${n(x)} + ${n(y)} = ${n(x.add(y, CTX))} is not greater than ${n(z)}",
+                EngineErrorKeysGeometry.BODY_TRIANGLE_INEQUALITY,
+                n(sideA), n(sideB), n(sideC), n(x), n(y), n(x.add(y, CTX)), n(z),
             )
         }
         val perimeter = sumAB.add(sideC, CTX)
@@ -444,7 +447,12 @@ object BodyEngine {
     // ----------------------------------------------------------------- shared
 
     private fun requirePositive(value: BigDecimal, name: String): CalcResult<BodyResult>? =
-        if (value.signum() <= 0) err(ErrorKind.InvalidInput, "$name must be greater than zero") else null
+        if (value.signum() <= 0) errLocalized<BodyResult>(
+            ErrorKind.InvalidInput,
+            "$name must be greater than zero",
+            EngineErrorKeysGeometry.BODY_MUST_BE_POSITIVE,
+            name,
+        ) else null
 
     private fun n(value: BigDecimal): String = GeometryMath.n(value)
 }

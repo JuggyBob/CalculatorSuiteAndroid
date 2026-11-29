@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Prose française (fr-FR) pour les cartes d\'explication de géométrie et la seule
+    légende codée en dur. Les notations de formules, les symboles et les valeurs
+    numériques sont transmis comme arguments positionnels explicites (%1$s, %2$s, ...)
+    afin de rester inchangés. Les agents de traduction ajoutent les clés traduisibles
+    sous values-<locale>.
+-->
+<resources>
+    <!-- Figures planes -->
+    <string name="explain_geometry_shape_square_explanation">Un carré de côté %1$s : aire, périmètre et diagonale.</string>
+    <string name="explain_geometry_shape_rectangle_explanation">Un rectangle de largeur %1$s et de hauteur %2$s.</string>
+    <string name="explain_geometry_shape_triangle_base_height_explanation">Une base et la hauteur correspondante ne fixent que l\'aire : ni le périmètre ni les angles ne sont déterminés par ces seules données.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_explanation">Formule de Héron. Les trois côtés déterminent entièrement le triangle ; les angles s\'en déduisent par la loi des cosinus.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_angle_explanation">Deux côtés et l\'angle compris entre eux ; le troisième côté s\'en déduit par la loi des cosinus.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_explanation">Un triangle équilatéral de côté %1$s. Le rayon du cercle circonscrit est exactement le double du rayon du cercle inscrit.</string>
+    <string name="explain_geometry_shape_parallelogram_explanation">La base et la hauteur perpendiculaire donnent l\'aire ; le côté oblique est nécessaire pour le périmètre et les angles.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_explanation">Un losange de diagonales %1$s et %2$s ; les diagonales se coupent en leur milieu et à angle droit.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_explanation">Un losange de côté %1$s et d\'angle intérieur %2$s ; les deux diagonales valent respectivement %3$s et %4$s.</string>
+    <string name="explain_geometry_shape_trapezoid_explanation">Les côtés parallèles %1$s et %2$s avec la hauteur %3$s ; les côtés latéraux %4$s et %5$s sont nécessaires pour le périmètre.</string>
+    <string name="explain_geometry_shape_circle_explanation">Un cercle de rayon %1$s ; indiquez l\'un et un seul parmi le rayon, le diamètre ou la circonférence.</string>
+    <string name="explain_geometry_shape_semicircle_explanation">La moitié d\'un disque : le périmètre comprend le bord rectiligne le long du diamètre.</string>
+    <string name="explain_geometry_shape_ellipse_explanation">Les demi-axes %1$s et %2$s. Le périmètre n\'a pas de forme élémentaire exacte : on utilise la deuxième approximation de Ramanujan.</string>
+    <string name="explain_geometry_shape_polygon_side_explanation">Un polygone régulier à %1$s côtés, de côté %2$s.</string>
+    <string name="explain_geometry_shape_polygon_circumradius_explanation">Un polygone régulier à %1$s côtés inscrit dans un cercle de rayon %2$s.</string>
+
+    <!-- Solides -->
+    <string name="explain_geometry_body_cube_explanation">Un cube d\'arête %1$s : volume, aires totale et latérale, diagonales.</string>
+    <string name="explain_geometry_body_rectangular_prism_explanation">Un pavé droit d\'arêtes %1$s, %2$s et %3$s.</string>
+    <string name="explain_geometry_body_sphere_explanation">Une sphère de rayon %1$s ; %2$s est la circonférence du grand cercle.</string>
+    <string name="explain_geometry_body_hemisphere_explanation">Une demi-sphère dont la base circulaire plane est incluse dans l\'aire totale.</string>
+    <string name="explain_geometry_body_cylinder_explanation">Un cylindre circulaire droit de rayon %1$s et de hauteur %2$s.</string>
+    <string name="explain_geometry_body_cone_explanation">Un cône circulaire droit ; %1$s est la génératrice le long de la surface latérale.</string>
+    <string name="explain_geometry_body_square_pyramid_explanation">Une pyramide carrée droite régulière : le sommet se trouve au-dessus du centre de la base.</string>
+    <string name="explain_geometry_body_triangular_prism_explanation">Un prisme droit ayant pour base un triangle équilatéral de côté %1$s.</string>
+    <string name="explain_geometry_body_tetrahedron_explanation">Un tétraèdre régulier : ses quatre faces sont des triangles équilatéraux de côté %1$s.</string>
+    <string name="explain_geometry_body_general_pyramid_explanation">Une base triangulaire quelconque avec la hauteur perpendiculaire %1$s ; les faces latérales exigent également la position horizontale du sommet.</string>
+
+    <!-- Prose générée par le moteur, résolue à l\'interface Compose avec un repli anglais par élément -->
+    <string name="explain_geometry_shape_square_validation_0" formatted="false">La diagonale s√2 est irrationnelle ; la valeur affichée est arrondie.</string>
+    <string name="explain_geometry_shape_rectangle_validation_0" formatted="false">La diagonale √(w² + h²) n\'est rationnelle que pour certaines largeurs et hauteurs particulières ; la valeur affichée est arrondie.</string>
+    <string name="explain_geometry_shape_triangle_base_height_validation_0" formatted="false">Une base et une hauteur ne fixent que l\'aire : une infinité de triangles partagent ces données, si bien que les longueurs des côtés, le périmètre et les angles ne sont pas déterminés.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_validation_0" formatted="false">La loi des cosinus est évaluée par trigonométrie inverse ; les angles sont donc approximatifs à environ 15 chiffres significatifs.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_angle">C = %1$s° est l\'angle compris entre les côtés a et b.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_precision" formatted="false">Le troisième côté s\'en déduit par la loi des cosinus ; les angles sont approximatifs à environ 15 chiffres significatifs.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_validation_0" formatted="false">Toutes les valeurs sauf le périmètre font intervenir √3 et sont arrondies ; le rayon du cercle circonscrit est exactement le double du rayon du cercle inscrit (√3/3 = 2 × √3/6).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_angle">L\'angle se déduit de sin θ = hauteur / côté oblique = %1$s/%2$s ≈ %3$s° (l\'affichage est arrondi).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_side" formatted="false">Le côté oblique n\'est nécessaire que pour le périmètre et les angles ; l\'aire ne dépend que de la base et de la hauteur.</string>
+    <string name="explain_geometry_shape_parallelogram_validation_diagonals" formatted="false">Les diagonales dépendent du sens dans lequel le côté oblique est incliné, ce que les données saisies ne déterminent pas.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_0" formatted="false">Un losange de diagonales p et q a pour côté √((p/2)² + (q/2)²) ; les diagonales se coupent en leur milieu et à angle droit.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_1" formatted="false">Les angles sont approximatifs à environ 15 chiffres significatifs.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_0" formatted="false">Les deux diagonales vérifient p² + q² = 4a² pour le côté a donné.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_1" formatted="false">Les valeurs faisant intervenir sin θ, cos θ et des racines carrées sont arrondies.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_both_legs" formatted="false">Les bases et la hauteur fixent l\'aire ; fournissez les deux côtés latéraux pour obtenir le périmètre.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_one_leg" formatted="false">Les deux côtés latéraux sont nécessaires pour le périmètre ; un seul a été fourni.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_area" formatted="false">Les côtés latéraux n\'influent pas sur l\'aire, et la hauteur ne se déduit pas des seuls côtés latéraux.</string>
+    <string name="explain_geometry_common_validation_pi" formatted="false">π est utilisé avec une précision de 34 chiffres ; les valeurs affichées sont arrondies.</string>
+    <string name="explain_geometry_shape_semicircle_validation_0" formatted="false">Le périmètre d\'un demi-cercle comprend le bord rectiligne du diamètre (arc + 2r = r(π + 2)).</string>
+    <string name="explain_geometry_shape_ellipse_validation_axes" formatted="false">Le demi-axe a était plus petit que b ; les axes ont été utilisés exactement tels qu\'ils ont été saisis (l\'ellipse conserve la même forme, à rotation près).</string>
+    <string name="explain_geometry_shape_polygon_validation_0" formatted="false">Le polygone est supposé régulier (tous les côtés et tous les angles égaux) ; les valeurs trigonométriques sont calculées avec une précision de 34 chiffres et affichées après arrondi.</string>
+    <string name="explain_geometry_body_cube_validation_0" formatted="false">Les diagonales font intervenir √2 et √3 ; les valeurs affichées sont arrondies.</string>
+    <string name="explain_geometry_body_rectangular_prism_validation_0" formatted="false">La diagonale spatiale √(a² + b² + c²) est affichée après arrondi.</string>
+    <string name="explain_geometry_body_hemisphere_validation_0" formatted="false">L\'aire totale comprend la base circulaire plane (3πr²).</string>
+    <string name="explain_geometry_body_cylinder_validation_0" formatted="false">Un cylindre circulaire droit est supposé : l\'axe est perpendiculaire aux bases circulaires.</string>
+    <string name="explain_geometry_body_cone_validation_0" formatted="false">Un cône circulaire droit est supposé ; l\'angle au sommet est l\'angle d\'ouverture complet à la pointe et est approximatif à environ 15 chiffres significatifs.</string>
+    <string name="explain_geometry_body_square_pyramid_validation_0" formatted="false">Une pyramide carrée droite régulière est supposée : le sommet se trouve à la verticale du centre de la base carrée et les quatre faces triangulaires sont congrues.</string>
+    <string name="explain_geometry_body_triangular_prism_validation_0" formatted="false">Un prisme droit est supposé : les trois faces latérales rectangulaires s\'élèvent perpendiculairement à une base équilatérale de côté a.</string>
+    <string name="explain_geometry_body_tetrahedron_validation_0" formatted="false">Un tétraèdre régulier est supposé : ses quatre faces sont des triangles équilatéraux de côté a et le sommet se trouve au-dessus du barycentre de la base.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_height" formatted="false">La hauteur est la distance perpendiculaire du sommet au plan de la base ; le volume ne dépend pas de la position du sommet au-dessus de la base.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_faces" formatted="false">Les faces latérales ne sont pas déterminées par les seuls côtés de la base et la hauteur — la position horizontale du sommet est également nécessaire.</string>
+
+    <!-- Modèles de prose générés par le moteur. Toutes les autres étapes sont
+         purement notationnelles et restent en anglais ; formules, symboles et
+         valeurs sont transmis comme arguments %n$s. -->
+    <string name="explain_geometry_shape_triangle_two_sides_step_perimeter">Périmètre = a + b + c ≈ %1$s, donc s ≈ %2$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_p">Angle aux sommets de la diagonale p = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_q">Angle aux sommets de la diagonale q = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_long_diagonal">Diagonale reliant les sommets θ = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_short_diagonal">Diagonale reliant les autres sommets = %1$s</string>
+</resources>

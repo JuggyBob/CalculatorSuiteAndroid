@@ -2,7 +2,8 @@ package com.calcsuite.engine.calculus
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.core.ok
 import kotlin.math.abs
 
@@ -34,7 +35,7 @@ object CalculusEngine {
         val node = parseOrErr(expr)
         if (node is CalcResult.Err) return node
         val point = pointText.trim().toDoubleOrNull()
-            ?: return err(ErrorKind.InvalidInput, "The limit point must be a number")
+            ?: return errLocalized(ErrorKind.InvalidInput, "The limit point must be a number", EngineErrorKeysCalculus.LIMIT_POINT_NOT_NUMBER)
         val n = (node as CalcResult.Ok).value
         val v = varName.lowercase()
 
@@ -56,15 +57,18 @@ object CalculusEngine {
             fromRight -> "from the right"
             else -> "from the left"
         }
+        val sidePhrase = if (fromRight && fromLeft) "from both sides" else side
         val value = numericLimit(n, v, point, fromRight, fromLeft)
-            ?: return err(ErrorKind.Domain, "The limit could not be determined (discontinuous or undefined near the point)")
+            ?: return errLocalized(ErrorKind.Domain, "The limit could not be determined (discontinuous or undefined near the point)",
+            EngineErrorKeysCalculus.LIMIT_UNDETERMINED)
         return ok(
             LimitResult(
                 NodePrinter.print(n),
                 if (value.isNaN()) "does not exist" else NodePrinter.format(value),
                 "Numerical ($side)",
                 listOf(
-                    "Direct substitution gives 0/0 or an undefined value, so the limit is taken numerically from the $side.",
+                    "Direct substitution is undefined, so the limit is taken from multiple " +
+                        "nearby scales $sidePhrase.",
                     "lim($v → ${NodePrinter.format(point)}) = " + if (value.isNaN()) "does not exist" else NodePrinter.format(value),
                 ),
             ),
@@ -75,45 +79,110 @@ object CalculusEngine {
         magnitudes.map { x -> Evaluator.eval(node, mapOf(v to sign * x)).valueOrNull() ?: Double.NaN }
 
     private fun infiniteLimit(node: Node, v: String, point: Double): LimitResult {
-        // x → +∞  and  x → −∞ : evaluate at a large magnitude and report the trend.
+        // Use two separated scales. Large samples distinguish asymptotes from
+        // growth; moderate samples still show exponential growth after the
+        // large evaluations overflow.
         val sign = if (point > 0) 1.0 else -1.0
-        var values = sampleAtInfinity(node, v, sign, listOf(1e6, 1e7, 1e8, 1e9))
-        if (values.all { it.isNaN() }) {
-            // Every large sample overflowed (e^x, for instance). Smaller
-            // magnitudes still show which way the function is heading.
-            values = sampleAtInfinity(node, v, sign, listOf(10.0, 100.0, 1e3, 1e4))
-        }
-        val finite = values.filter { !it.isNaN() }
-        val last = finite.lastOrNull() ?: Double.NaN
-        val overflowedAtEnd = finite.size in 1 until values.size &&
-            values.takeLast(values.size - finite.size).all { it.isNaN() } && abs(last) > 1e6
+        val large = sampleAtInfinity(node, v, sign, listOf(1e4, 1e6, 1e8, 1e10, 1e12))
+        val moderate = sampleAtInfinity(node, v, sign, listOf(1.0, 2.0, 4.0, 8.0, 16.0))
+        val estimate = classifyInfinitySamples(large) ?: classifyInfinitySamples(moderate)
         val verdict = when {
-            last.isNaN() -> "does not exist"
-            abs(last) < 1e-8 -> "0"
-            abs(last) > 1e12 || overflowedAtEnd -> if (last > 0) "∞" else "−∞"
-            else -> NodePrinter.format(last)
+            estimate == null -> "does not exist"
+            estimate.isNaN() -> "does not exist"
+            else -> NodePrinter.format(estimate)
         }
         return LimitResult(
             NodePrinter.print(node), verdict, "Numerical (large x)",
             listOf(
-                "Evaluated at x = ±10⁶, ±10⁷, … to observe the behaviour at infinity.",
+                "Evaluated at several separated magnitudes of x to test convergence, " +
+                    "growth and oscillation.",
                 "lim($v → ${if (point > 0) "+∞" else "−∞"}) = $verdict",
             ),
         )
     }
 
+    /**
+     * Classifies a sequence sampled at growing magnitudes. A stable sequence
+     * has a finite asymptote; a monotone sequence whose increments do not die
+     * away is unbounded; a non-converging bounded sequence oscillates.
+     */
+    private fun classifyInfinitySamples(samples: List<Double>): Double? {
+        val values = samples.filter { it.isFinite() }
+        if (values.size < 2) return null
+        val first = values.first()
+        val last = values.last()
+        val scale = maxOf(1.0, values.maxOf { abs(it) })
+        if (values.maxOf { it } - values.minOf { it } <= 1e-9 * scale) return last
+
+        val increments = values.zipWithNext { a, b -> b - a }
+        val increasing = increments.all { it > 0.0 }
+        val decreasing = increments.all { it < 0.0 }
+        val incrementThreshold = 1e-10 * maxOf(1.0, abs(last))
+
+        // A shrinking envelope approaching zero is convergence to zero, not
+        // negative divergence (important for e^(-x) and 1/x).
+        val magnitudes = values.map { abs(it) }
+        val shrinkingToZero = magnitudes.zipWithNext { a, b -> b <= a }.all { it } &&
+            abs(last) <= 1e-6 * maxOf(1.0, abs(first))
+        if (shrinkingToZero) return 0.0
+
+        if (increasing && increments.last() > incrementThreshold) return Double.POSITIVE_INFINITY
+        if (decreasing && abs(increments.last()) > incrementThreshold) return Double.NEGATIVE_INFINITY
+        // Monotone with vanishing increments is approaching a finite asymptote.
+        if (increasing || decreasing) return last
+        return Double.NaN
+    }
+
     private fun numericLimit(node: Node, v: String, point: Double, right: Boolean, left: Boolean): Double? {
-        val f = { x: Double -> Evaluator.eval(node, mapOf(v to x)).valueOrNull() }
-        val h = 1e-4
-        val rightVal = if (right) f(point + h) else null
-        val leftVal = if (left) f(point - h) else null
-        // Both sides requested: the two limits must agree, otherwise no limit.
+        val rightEstimate = if (right) oneSidedLimit(node, v, point, 1.0) else null
+        val leftEstimate = if (left) oneSidedLimit(node, v, point, -1.0) else null
         if (right && left) {
-            if (rightVal == null || leftVal == null) return null
-            if (abs(rightVal - leftVal) > 1e-2 * maxOf(1.0, abs(rightVal))) return Double.NaN
-            return (rightVal + leftVal) / 2
+            if (rightEstimate == null || leftEstimate == null) return null
+            if (rightEstimate.isNaN() || leftEstimate.isNaN()) return Double.NaN
+            if (rightEstimate.isInfinite() || leftEstimate.isInfinite()) {
+                return if (rightEstimate == leftEstimate) rightEstimate else Double.NaN
+            }
+            if (abs(rightEstimate - leftEstimate) > 1e-5 * maxOf(1.0, abs(rightEstimate))) {
+                return Double.NaN
+            }
+            return (rightEstimate + leftEstimate) / 2
         }
-        return rightVal ?: leftVal
+        return rightEstimate ?: leftEstimate
+    }
+
+    /** Estimate a finite-point limit from one side using four decreasing offsets. */
+    private fun oneSidedLimit(node: Node, v: String, point: Double, direction: Double): Double? {
+        val scale = maxOf(1.0, abs(point))
+        val offsets = listOf(1e-2, 1e-4, 1e-6, 1e-8).map { it * scale }
+        val values = offsets.map { h ->
+            Evaluator.eval(node, mapOf(v to point + direction * h)).valueOrNull() ?: Double.NaN
+        }.filter { it.isFinite() }
+        if (values.size < 2) return null
+
+        val magnitudes = values.map { abs(it) }
+        val growing = magnitudes.zipWithNext { a, b -> b >= a * 0.95 }.all { it } &&
+            magnitudes.last() > magnitudes.first() * 4.0
+        if (growing) {
+            return if (values.last() > 0) Double.POSITIVE_INFINITY else Double.NEGATIVE_INFINITY
+        }
+
+        val last = values.last()
+        // The offsets shrink by 100 each step, so a removable singularity
+        // approaches its limit at the same rate: (x²−1)/(x−1) at 1 gives
+        // 2.01, 2.0001, … The *increments* shrink even though the early
+        // values differ by more than any fixed absolute tolerance.
+        val increments = values.zipWithNext { a, b -> abs(b - a) }
+        if (increments.size >= 2 && increments.last() <= 1e-6 * maxOf(1.0, abs(last)) &&
+            increments.last() <= increments.first() * 0.01
+        ) return last
+
+        val shrinking = magnitudes.zipWithNext { a, b -> b <= a }.all { it } &&
+            magnitudes.last() <= 1e-7 * maxOf(1.0, magnitudes.first())
+        if (shrinking) return 0.0
+
+        // Defined samples that neither converge nor diverge monotonically are
+        // oscillatory (for example sin(1/x)); do not publish the last sample.
+        return Double.NaN
     }
 
     // -------------------------------------------------------- infinite series
@@ -124,7 +193,8 @@ object CalculusEngine {
         val n = (node as CalcResult.Ok).value
         val v = indexVariable(n, varName)
         if (lastTerm < firstTerm) {
-            return err(ErrorKind.InvalidInput, "The last index must not be below the first index")
+            return errLocalized(ErrorKind.InvalidInput, "The last index must not be below the first index",
+                EngineErrorKeysCalculus.SERIES_LAST_INDEX_BELOW_FIRST)
         }
         // Work in Long: `lastTerm - firstTerm` in Int/Long can wrap when the
         // caller passes extreme indices.
@@ -208,14 +278,16 @@ object CalculusEngine {
         }
         // `last + 1` would wrap to Long.MIN_VALUE at Long.MAX_VALUE.
         if (last == Long.MAX_VALUE) {
-            return err(ErrorKind.Overflow, "The last index is too large for a geometric sum")
+            return errLocalized(ErrorKind.Overflow, "The last index is too large for a geometric sum",
+                EngineErrorKeysCalculus.SERIES_GEOMETRIC_LAST_INDEX_TOO_LARGE)
         }
         val lastPlusOne = last + 1
         // ∑ from k=a to b of r^k = (r^a − r^(b+1)) ÷ (1 − r)
         val num = Math.pow(r, first.toDouble()) - Math.pow(r, lastPlusOne.toDouble())
         val sum = num / (1 - r)
         if (!sum.isFinite()) {
-            return err(ErrorKind.Overflow, "The geometric sum is not representable")
+            return errLocalized(ErrorKind.Overflow, "The geometric sum is not representable",
+                EngineErrorKeysCalculus.SERIES_GEOMETRIC_NOT_REPRESENTABLE)
         }
         val value = NodePrinter.format(sum)
         steps.add("Exact sum = (r^$first − r^$lastPlusOne) ÷ (1 − r) = $value")
@@ -248,10 +320,10 @@ object CalculusEngine {
         if (node is CalcResult.Err) return node
         val n = (node as CalcResult.Ok).value
         val a = centreText.trim().toDoubleOrNull()
-            ?: return err(ErrorKind.InvalidInput, "The centre must be a number")
+            ?: return errLocalized(ErrorKind.InvalidInput, "The centre must be a number", EngineErrorKeysCalculus.TAYLOR_CENTRE_NOT_NUMBER)
         val order = orderText.trim().toIntOrNull()
-            ?: return err(ErrorKind.InvalidInput, "The order must be a whole number")
-        if (order < 0 || order > 12) return err(ErrorKind.InvalidInput, "Choose an order between 0 and 12")
+            ?: return errLocalized(ErrorKind.InvalidInput, "The order must be a whole number", EngineErrorKeysCalculus.TAYLOR_ORDER_NOT_WHOLE)
+        if (order < 0 || order > 12) return errLocalized(ErrorKind.InvalidInput, "Choose an order between 0 and 12", EngineErrorKeysCalculus.TAYLOR_ORDER_OUT_OF_RANGE)
         val v = indexVariable(n, varName)
 
         val steps = mutableListOf("Maclaurin/Taylor expansion of ${NodePrinter.print(n)} about $v = ${NodePrinter.format(a)}")
@@ -259,11 +331,13 @@ object CalculusEngine {
         var factorial = 1.0
         val terms = mutableListOf<String>()
         val f0 = Evaluator.eval(current, mapOf(v to a)).valueOrNull()
-            ?: return err(ErrorKind.Domain, "The function is not defined at $v = ${NodePrinter.format(a)}")
+            ?: return errLocalized(ErrorKind.Domain, "The function is not defined at $v = ${NodePrinter.format(a)}",
+                EngineErrorKeysCalculus.TAYLOR_NOT_DEFINED_AT, v, NodePrinter.format(a))
         terms.add("f(a) = ${NodePrinter.format(f0)}")
         for (k in 1..order) {
             val d = DifferentiationEngine.differentiate(current, v).valueOrNull()
-                ?: return err(ErrorKind.Domain, "The function cannot be differentiated that many times symbolically")
+                ?: return errLocalized(ErrorKind.Domain, "The function cannot be differentiated that many times symbolically",
+                EngineErrorKeysCalculus.TAYLOR_DIFFERENTIATION_FAILED)
             // Each derivative is simplified before the next one is taken. Without
             // this the tree grows without bound — differentiating a constant
             // such as (5/2^1)/10 through the quotient rule leaves a removable
@@ -287,25 +361,32 @@ object CalculusEngine {
         if (node is CalcResult.Err) return node
         val n = (node as CalcResult.Ok).value
         val index = indexVariable(n, varName)
-        val a = fromText.trim().toIntOrNull() ?: return err(ErrorKind.InvalidInput, "The lower limit must be a whole number")
-        val b = toText.trim().toIntOrNull() ?: return err(ErrorKind.InvalidInput, "The upper limit must be a whole number")
-        if (b < a) return err(ErrorKind.InvalidInput, "The upper limit must not be below the lower limit")
+        val a = fromText.trim().toIntOrNull() ?: return errLocalized(ErrorKind.InvalidInput, "The lower limit must be a whole number",
+            EngineErrorKeysCalculus.SERIES_LOWER_LIMIT_NOT_WHOLE)
+        val b = toText.trim().toIntOrNull() ?: return errLocalized(ErrorKind.InvalidInput, "The upper limit must be a whole number",
+            EngineErrorKeysCalculus.SERIES_UPPER_LIMIT_NOT_WHOLE)
+        if (b < a) return errLocalized(ErrorKind.InvalidInput, "The upper limit must not be below the lower limit",
+            EngineErrorKeysCalculus.SERIES_UPPER_BELOW_LOWER)
         // Int subtraction wraps for Int.MIN..Int.MAX, so compare as Long.
         if (b.toLong() - a.toLong() > MAX_SUM_TERMS) {
-            return err(ErrorKind.InvalidInput, "The range is too large (max 100000 terms)")
+            return errLocalized(ErrorKind.InvalidInput, "The range is too large (max 100000 terms)",
+            EngineErrorKeysCalculus.SUMMATION_RANGE_TOO_LARGE)
         }
         if (abs(a.toLong()) > MAX_INDEX_MAGNITUDE || abs(b.toLong()) > MAX_INDEX_MAGNITUDE) {
-            return err(ErrorKind.InvalidInput, "The summation limits are too large")
+            return errLocalized(ErrorKind.InvalidInput, "The summation limits are too large",
+            EngineErrorKeysCalculus.SUMMATION_LIMITS_TOO_LARGE)
         }
         var sum = 0.0
         for (k in a..b) {
             val term = Evaluator.eval(n, mapOf(index to k.toDouble())).valueOrNull()
-                ?: return err(ErrorKind.Domain, "The term at $index = $k is undefined")
+                ?: return errLocalized(ErrorKind.Domain, "The term at $index = $k is undefined",
+                    EngineErrorKeysCalculus.SUMMATION_TERM_UNDEFINED, index, k.toString())
             if (!term.isFinite()) {
-                return err(ErrorKind.Overflow, "The term at $index = $k is not representable")
+                return errLocalized(ErrorKind.Overflow, "The term at $index = $k is not representable",
+                    EngineErrorKeysCalculus.SUMMATION_TERM_NOT_REPRESENTABLE, index, k.toString())
             }
             sum += term
-            if (!sum.isFinite()) return err(ErrorKind.Overflow, "The sum is not representable")
+            if (!sum.isFinite()) return errLocalized(ErrorKind.Overflow, "The sum is not representable", EngineErrorKeysCalculus.SUMMATION_SUM_NOT_REPRESENTABLE)
         }
         val exact = n is Node.Num
         return ok(
@@ -325,24 +406,31 @@ object CalculusEngine {
         if (node is CalcResult.Err) return node
         val n = (node as CalcResult.Ok).value
         val index = indexVariable(n, varName)
-        val a = fromText.trim().toIntOrNull() ?: return err(ErrorKind.InvalidInput, "The lower limit must be a whole number")
-        val b = toText.trim().toIntOrNull() ?: return err(ErrorKind.InvalidInput, "The upper limit must be a whole number")
-        if (b < a) return err(ErrorKind.InvalidInput, "The upper limit must not be below the lower limit")
+        val a = fromText.trim().toIntOrNull() ?: return errLocalized(ErrorKind.InvalidInput, "The lower limit must be a whole number",
+            EngineErrorKeysCalculus.SERIES_LOWER_LIMIT_NOT_WHOLE)
+        val b = toText.trim().toIntOrNull() ?: return errLocalized(ErrorKind.InvalidInput, "The upper limit must be a whole number",
+            EngineErrorKeysCalculus.SERIES_UPPER_LIMIT_NOT_WHOLE)
+        if (b < a) return errLocalized(ErrorKind.InvalidInput, "The upper limit must not be below the lower limit",
+            EngineErrorKeysCalculus.SERIES_UPPER_BELOW_LOWER)
         if (b.toLong() - a.toLong() > MAX_PRODUCT_TERMS) {
-            return err(ErrorKind.InvalidInput, "The range is too large (max 5000 terms)")
+            return errLocalized(ErrorKind.InvalidInput, "The range is too large (max 5000 terms)",
+            EngineErrorKeysCalculus.PRODUCT_RANGE_TOO_LARGE)
         }
         if (abs(a.toLong()) > MAX_INDEX_MAGNITUDE || abs(b.toLong()) > MAX_INDEX_MAGNITUDE) {
-            return err(ErrorKind.InvalidInput, "The product limits are too large")
+            return errLocalized(ErrorKind.InvalidInput, "The product limits are too large",
+            EngineErrorKeysCalculus.PRODUCT_LIMITS_TOO_LARGE)
         }
         var p = 1.0
         for (k in a..b) {
             val factor = Evaluator.eval(n, mapOf(index to k.toDouble())).valueOrNull()
-                ?: return err(ErrorKind.Domain, "The factor at $index = $k is undefined")
+                ?: return errLocalized(ErrorKind.Domain, "The factor at $index = $k is undefined",
+                    EngineErrorKeysCalculus.PRODUCT_FACTOR_UNDEFINED, index, k.toString())
             if (!factor.isFinite()) {
-                return err(ErrorKind.Overflow, "The factor at $index = $k is not representable")
+                return errLocalized(ErrorKind.Overflow, "The factor at $index = $k is not representable",
+                    EngineErrorKeysCalculus.PRODUCT_FACTOR_NOT_REPRESENTABLE, index, k.toString())
             }
             p *= factor
-            if (!p.isFinite()) return err(ErrorKind.Overflow, "The product is not representable")
+            if (!p.isFinite()) return errLocalized(ErrorKind.Overflow, "The product is not representable", EngineErrorKeysCalculus.PRODUCT_NOT_REPRESENTABLE)
         }
         return ok(
             SeriesResult(

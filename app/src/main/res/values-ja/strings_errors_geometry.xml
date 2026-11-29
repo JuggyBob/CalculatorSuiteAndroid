@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    幾何エンジンのエラーメッセージ（日本語）。キー、数式、記号は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$s、...）で渡されます。
+-->
+<resources>
+    <string name="error_geometry_shape_included_angle_range">挟まれる角は 0° より大きく 180° より小さくなければなりません。</string>
+    <string name="error_geometry_shape_triangle_inequality">辺 %1$s、%2$s、%3$s は三角形を形成しません：%4$s + %5$s = %6$s は %7$s より大きくありません。</string>
+    <string name="error_geometry_triangle_included_angle_too_close">これらの辺では、挟まれる角が 180° に近すぎます。</string>
+    <string name="error_geometry_parallelogram_slanted_shorter_than_height">斜めの辺（%1$s）は高さ（%2$s）より短くできません。</string>
+    <string name="error_geometry_rhombus_angle_theta_range">角 θ は 0° より大きく 180° より小さくなければなりません。</string>
+    <string name="error_geometry_trapezoid_leg_one_shorter_than_height">脚 1（%1$s）は高さ（%2$s）より短くできません。</string>
+    <string name="error_geometry_trapezoid_leg_two_shorter_than_height">脚 2（%1$s）は高さ（%2$s）より短くできません。</string>
+    <string name="error_geometry_polygon_undefined_cotangent">多角形の角により、余接（cot）が定義されません。</string>
+    <string name="error_geometry_polygon_degenerate">多角形が退化しています。</string>
+    <string name="error_geometry_polygon_min_sides">正多角形は 3 辺以上必要です。</string>
+    <string name="error_geometry_shape_must_be_positive">%1$s は 0 より大きくなければなりません。</string>
+    <string name="error_geometry_body_triangle_inequality">底面の辺 %1$s、%2$s、%3$s は三角形を形成しません：%4$s + %5$s = %6$s は %7$s より大きくありません。</string>
+    <string name="error_geometry_body_must_be_positive">%1$s は 0 より大きくなければなりません。</string>
+</resources>

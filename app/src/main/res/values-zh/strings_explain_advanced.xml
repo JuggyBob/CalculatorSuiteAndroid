@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    高等数学解释文本的简体中文（zh）版本，键名与 AdvancedExplanationL10n 中使用的
+    稳定名称一致。公式记号、符号、变量名和数值字面量一律不翻译。
+    动态值以显式位置参数（%1$s、%2$d 等）传入，可按需调整顺序。
+-->
+<resources>
+    <!-- 泛函分析：范数与内积 -->
+    <string name="explain_advanced_functional_norms_definition">内积是一种把两个向量相乘、同时给出它们夹角的方式。范数由内积导出，两点间的距离又由范数导出。</string>
+    <string name="explain_advanced_functional_norms_condition_0">两个向量的分量个数必须相同。</string>
+    <string name="explain_advanced_functional_norms_condition_1">只有两个向量都不是零向量时，夹角才有定义。</string>
+    <string name="explain_advanced_functional_norms_method">内积是各分量乘积之和，其余量都由它导出。</string>
+    <string name="explain_advanced_functional_norms_step_vectors">u = (%1$s)，v = (%2$s)。</string>
+    <string name="explain_advanced_functional_norms_step_inner">它们的内积为 %1$s。</string>
+    <string name="explain_advanced_functional_norms_step_norms">它们的范数为 %1$s 和 %2$s。</string>
+    <string name="explain_advanced_functional_norms_interpretation">内积为零表示两个向量正交，这正是标准正交基如此有用的原因。</string>
+    <string name="explain_advanced_functional_norms_limitations">这里是有限维空间上的实内积。函数空间上的内积是积分而非求和，下文会进一步说明。</string>
+
+    <!-- 泛函分析：投影与最小二乘 -->
+    <string name="explain_advanced_functional_projection_definition">向量在子空间上的正交投影，是该子空间中距离它最近的点。最近点满足这样的条件：它与该向量之差垂直于子空间。</string>
+    <string name="explain_advanced_functional_projection_condition_0">基必须张成该子空间，Gram–Schmidt 正交化会把它化为标准正交基。</string>
+    <string name="explain_advanced_functional_projection_method">Gram–Schmidt 把基正交标准化，投影就是 u 沿每个标准正交向量的分量之和。</string>
+    <string name="explain_advanced_functional_projection_step_orthonormal">该基已通过 Gram–Schmidt 正交标准化。</string>
+    <string name="explain_advanced_functional_projection_step_projection">投影为 (%1$s)。</string>
+    <string name="explain_advanced_functional_projection_step_residual">残差为 (%1$s)，它垂直于该子空间。</string>
+    <string name="explain_advanced_functional_projection_interpretation">投影是 u 落在子空间中的部分，残差则是不在其中的部分。同样的思路可得到一组点的最小二乘直线拟合。</string>
+    <string name="explain_advanced_functional_projection_verification">已检验残差与基垂直，这一性质使投影成为最近的点。</string>
+    <string name="explain_advanced_functional_projection_limitations">这里全都限于有限维。同样的思路也适用于无限维，但投影到无限维子空间要求该子空间是闭的，这一点本工具无法检验。</string>
+
+    <!-- 泛函分析：算子与特征值 -->
+    <string name="explain_advanced_functional_operator_definition">特征向量是算子不改变其方向的向量：算子只对其进行伸缩。伸缩因子就是特征值。</string>
+    <string name="explain_advanced_functional_operator_condition_0">矩阵必须是方阵才有特征值。</string>
+    <string name="explain_advanced_functional_operator_condition_1">对称矩阵的特征值为实数，并有一组标准正交的特征向量；这是本工具计算最精确的情形。</string>
+    <string name="explain_advanced_functional_operator_method">对称矩阵用雅可比旋转法处理，该方法既稳定又准确。其他矩阵则构造特征多项式并求其根。</string>
+    <string name="explain_advanced_functional_operator_step_characteristic">已构造特征多项式并求出其根。</string>
+    <string name="explain_advanced_functional_operator_step_eigenvalues">特征值为 %1$s。</string>
+    <string name="explain_advanced_functional_operator_interpretation">特征向量给出算子不发生转动的方向，特征值说明它在每个方向上拉伸了多少。</string>
+    <string name="explain_advanced_functional_operator_limitations">对非对称矩阵，特征值通过数值方法求得，可能为复数。特征向量是 A − λI 的零空间，同样由数值计算得到，因此其精度取决于所求出的根。</string>
+
+    <!-- 泛函分析：无限维概念 -->
+    <string name="explain_advanced_functional_concepts_definition">巴拿赫空间是完备的赋范空间：其中任何柯西列都收敛到该空间中的一点。希尔伯特空间是由内积导出范数的巴拿赫空间，因此既有大小的概念，也有夹角的概念。</string>
+    <string name="explain_advanced_functional_concepts_condition_0">完备性是整个空间的性质，不是单个元素的性质，无法通过有限计算来检验。</string>
+    <string name="explain_advanced_functional_concepts_method">这些概念只是陈述，并不进行计算。上面的有限例子是同一思想在运算可精确进行的情形下的体现。</string>
+    <string name="explain_advanced_functional_concepts_step_finite">有限维例子把 ⟨u, v⟩ 计算为一个求和。</string>
+    <string name="explain_advanced_functional_concepts_step_function_space">函数空间版本把它计算为一个积分，这要求函数平方可积。</string>
+    <string name="explain_advanced_functional_concepts_interpretation">傅里叶级数正是如此：三角函数在 L² 中构成标准正交系，系数就是函数与其中每一个的内积。</string>
+    <string name="explain_advanced_functional_concepts_limitations">这里没有任何计算真正涉及无限维空间。有限矩阵只是算子的一个模型，并不是函数空间上的算子；关于其中一者的定理不会不经论证就适用于另一者。</string>
+
+    <!-- 泛函分析：公式卡片正文 -->
+    <string name="explain_advanced_functional_formula_body">泛函分析通过赋予函数空间一种几何来研究它们：范数衡量大小，内积衡量夹角。本工具对有限例子完成运算，其结果都是精确的。</string>
+
+    <!-- 测度论：集合与测度 -->
+    <string name="explain_advanced_measure_sets_definition">测度给集合赋予一个数，表示它有多大。这里的测度是长度，因此测度为 3 的集合长 3 个单位。</string>
+    <string name="explain_advanced_measure_sets_condition_0">这里实现的测度是有限个区间之并的长度，并不是对所有集合都适用的一般测度。</string>
+    <string name="explain_advanced_measure_sets_condition_1">无界区间的测度为无穷大。</string>
+    <string name="explain_advanced_measure_sets_method">集合以排序且互不相交的区间存储，测度就是这些区间长度之和。</string>
+    <string name="explain_advanced_measure_sets_step_first">第一个集合是 %1$s，测度为 %2$s。</string>
+    <string name="explain_advanced_measure_sets_step_second">第二个集合是 %1$s，测度为 %2$s。</string>
+    <string name="explain_advanced_measure_sets_step_overlap">它们的交集测度为 %1$s。</string>
+    <string name="explain_advanced_measure_sets_step_union">因此并集的测度为 %1$s。</string>
+    <string name="explain_advanced_measure_sets_interpretation">并集的测度比两个测度之和恰好少了交集的测度。这正是容斥公式所作的修正。</string>
+    <string name="explain_advanced_measure_sets_verification">并集的测度由合并后的区间算出，与两个测度之和减去交集测度一致。</string>
+    <string name="explain_advanced_measure_sets_limitations">只处理有限个区间之并。不是由区间构成的集合，其测度在此不计算，工具会如实说明而不作猜测。</string>
+
+    <!-- 测度论：可数可加性 -->
+    <string name="explain_advanced_measure_additivity_definition">当互不相交的集合之并的测度等于各集合测度之和时，称测度具有可数可加性——这个和可以是无穷和。</string>
+    <string name="explain_advanced_measure_additivity_condition_0">各集合必须互不相交，否则重叠部分会被重复计算。</string>
+    <string name="explain_advanced_measure_additivity_condition_1">级数必须收敛，其和才是一个数。</string>
+    <string name="explain_advanced_measure_additivity_method">把长度为 ½、¼、⅛、… 的区间依次首尾相接放入 [0, 1]，再把它们的长度之和与级数的和比较。</string>
+    <string name="explain_advanced_measure_additivity_step_partial_sums">该级数的部分和为 %1$s …</string>
+    <string name="explain_advanced_measure_additivity_step_limit">它们趋近 %1$s。</string>
+    <string name="explain_advanced_measure_additivity_step_intervals">依次相接的十二个区间总长度为 %1$s。</string>
+    <string name="explain_advanced_measure_additivity_interpretation">这些区间互不重叠，因此测度可以相加，总和就是部分和的极限。这正是可数可加性的体现。</string>
+    <string name="explain_advanced_measure_additivity_verification">区间的总长度与部分和的极限在所显示的位数上一致。</string>
+    <string name="explain_advanced_measure_additivity_limitations">这只是一个具体例子。一般结论需要在整整一类集合上定义测度，这里并未构建这种测度。</string>
+
+    <!-- 测度论：下和与上和 -->
+    <string name="explain_advanced_measure_integrals_definition">黎曼积分是函数在分割上所得和式的极限。下和与上和是两个极端，二者趋于一致时积分才存在。</string>
+    <string name="explain_advanced_measure_integrals_condition_0">函数在区间上必须有界。</string>
+    <string name="explain_advanced_measure_integrals_condition_1">随着分割加细，下和与上和必须趋近同一个数。</string>
+    <string name="explain_advanced_measure_integrals_method">对每个子区间取样，取其最小值与最大值，构成下和与上和。</string>
+    <string name="explain_advanced_measure_integrals_step_sums">在 %1$d 个子区间下，下和为 %2$s，上和为 %3$s。</string>
+    <string name="explain_advanced_measure_integrals_step_gap">两者之差为 %1$s。</string>
+    <string name="explain_advanced_measure_integrals_interpretation">标尺函数是标准例子：它在每个有理点都不连续，但下和与上和仍然一致，积分为 0。</string>
+    <string name="explain_advanced_measure_integrals_verification">两个和分别独立计算，并报告它们的差。</string>
+    <string name="explain_advanced_measure_integrals_limitations">这些和用有限个取样点计算，因此是数值检验。下和与上和永不趋于一致的函数（例如有理数集的特征函数）没有黎曼积分，工具会报告两者之差，而不给出积分值。</string>
+
+    <!-- 测度论：零测集 -->
+    <string name="explain_advanced_measure_null_sets_definition">两个函数只在测度为零的集合上取值不同时，称它们几乎处处相等。这样的集合称为零测集。</string>
+    <string name="explain_advanced_measure_null_sets_condition_0">两者取值不同的集合必须测度为零。</string>
+    <string name="explain_advanced_measure_null_sets_condition_1">可数集合的测度总是零。</string>
+    <string name="explain_advanced_measure_null_sets_method">对只在少数点上出现尖峰的函数用黎曼和积分，并把结果与零函数的积分比较。</string>
+    <string name="explain_advanced_measure_null_sets_step_spikes">该函数在 %1$d 个点上为 1，其余各处为 0。</string>
+    <string name="explain_advanced_measure_null_sets_step_upper">其上和为 %1$s。</string>
+    <string name="explain_advanced_measure_null_sets_step_zero">零函数的积分为 0，因此两者几乎处处相等。</string>
+    <string name="explain_advanced_measure_null_sets_interpretation">有限个点无法改变积分值，因此尖峰对结果没有影响。这就是几乎处处相等的含义。</string>
+    <string name="explain_advanced_measure_null_sets_verification">上和是函数取值为 1 的集合的测度，而该集合有限，所以测度为零。</string>
+    <string name="explain_advanced_measure_null_sets_limitations">这个例子只涉及有限点集。可数但无限的点集测度同样为零，推理也相同，但本工具在此不对这样的集合进行计算。</string>
+
+    <!-- 测度论：公式卡片正文 -->
+    <string name="explain_advanced_measure_formula_body">测度说明一个集合有多少。这里使用的测度是长度，对有限个区间之并是精确的。可数可加性与两种积分都通过具体例子来探究。</string>
+
+    <!-- 拓扑：实数中的开集 -->
+    <string name="explain_advanced_topology_open_sets_definition">集合上的拓扑是一族开集，它包含空集与全集，并且对并集和有限交集封闭。在带通常拓扑的实线上，开集是指其中每个点周围都含有一个小区间的集合。</string>
+    <string name="explain_advanced_topology_open_sets_condition_0">这里每个性质都是相对于空间的拓扑而言。换一个空间，同一个集合可能有不同的性质。</string>
+    <string name="explain_advanced_topology_open_sets_condition_1">由海涅–博雷尔定理，ℝ 中的集合紧致当且仅当它是闭且有界的。</string>
+    <string name="explain_advanced_topology_open_sets_method">集合以区间之并的形式存储，内部、闭包和边界都从这些区间的端点读出。</string>
+    <string name="explain_advanced_topology_open_sets_step_set">该集合为 %1$s。</string>
+    <string name="explain_advanced_topology_open_sets_step_interior">其内部为 %1$s，闭包为 %2$s。</string>
+    <string name="explain_advanced_topology_open_sets_step_boundary">因此其边界为 %1$s。</string>
+    <string name="explain_advanced_topology_open_sets_interpretation">内部是确实位于里面的部分，闭包是集合聚集到的部分，边界则是两者相接之处。</string>
+    <string name="explain_advanced_topology_open_sets_verification">边界按闭包减去内部计算，并画在直线上以便核对。</string>
+    <string name="explain_advanced_topology_open_sets_limitations">只处理区间之并形式的集合。像有理数集这样的集合，其内部和闭包截然不同，本工具不作处理。</string>
+
+    <!-- 拓扑：有限空间 -->
+    <string name="explain_advanced_topology_finite_definition">有限拓扑空间通过给出每个点所处的最小开集来描述。每个开集都是这些最小开集的并。</string>
+    <string name="explain_advanced_topology_finite_condition_0">邻域必须彼此一致：若某点位于另一点的邻域中，则该点的最小邻域包含于那个邻域。</string>
+    <string name="explain_advanced_topology_finite_method">把最小邻域的所有并集都构造出来并去掉重复者，所得这一族就是该拓扑。</string>
+    <string name="explain_advanced_topology_finite_step_points">该空间有 %1$d 个点。</string>
+    <string name="explain_advanced_topology_finite_step_open_sets">共有 %1$d 个开集，已在上方列出。</string>
+    <string name="explain_advanced_topology_finite_interpretation">空间不能分成两个非空开部分时称为连通。只有一个点的有限空间总是连通的。</string>
+    <string name="explain_advanced_topology_finite_verification">开集由取并集构造，并已检查所得列表包含空集与整个空间。</string>
+    <string name="explain_advanced_topology_finite_limitations">这是一个真正的有限拓扑，但例子都很小。这里没有涉及无限空间的任何结论。</string>
+
+    <!-- 拓扑：平面中的区域 -->
+    <string name="explain_advanced_topology_plane_definition">在带通常拓扑的平面中，开集在每一点周围都含有一个小圆盘。闭集包含它所有的极限点。</string>
+    <string name="explain_advanced_topology_plane_condition_0">这些性质都是相对于平面上的通常拓扑而言。</string>
+    <string name="explain_advanced_topology_plane_method">区域以中心、半径和形状存储，性质由这一描述得出。</string>
+    <string name="explain_advanced_topology_plane_step_region">该区域为 %1$s。</string>
+    <string name="explain_advanced_topology_plane_step_area">其面积为 %1$s。</string>
+    <string name="explain_advanced_topology_plane_interpretation">整个平面既开又闭；圆盘是开集但不是闭集，因为其边缘是它的一个极限点。</string>
+    <string name="explain_advanced_topology_plane_verification">边界画在区域周围，它是闭包中不属于内部的部分。</string>
+    <string name="explain_advanced_topology_plane_limitations">只处理圆盘、正方形、半平面和整个平面。任意区域都需要单独的描述。</string>
+
+    <!-- 拓扑：同胚 -->
+    <string name="explain_advanced_topology_shapes_definition">同胚是带有连续逆映射的连续映射。两个空间之间存在这样的映射时称为同胚，此时它们在形状意义上是同一个空间。</string>
+    <string name="explain_advanced_topology_shapes_condition_0">同胚保持拓扑性质：连通性、紧致性、孔的个数。</string>
+    <string name="explain_advanced_topology_shapes_condition_1">它不保持度量性质：距离与角度。</string>
+    <string name="explain_advanced_topology_shapes_method">例子都给出其映射与逆映射，并注明所保持的性质。</string>
+    <string name="explain_advanced_topology_shapes_step_line_interval">实数线与开区间由一个可连续撤销的映射连接。</string>
+    <string name="explain_advanced_topology_shapes_step_square_disc">正方形与圆盘通过拉伸正方形而连接。</string>
+    <string name="explain_advanced_topology_shapes_interpretation">圆与正方形看起来毫无相似之处，但可以在不撕裂的情况下把其中一个拉伸成另一个，因此从拓扑角度看它们是同一个空间。</string>
+    <string name="explain_advanced_topology_shapes_limitations">这些映射是直接给出的，并非搜索得到。判断两个任意空间是否同胚是一个深刻的问题，本工具不作尝试。</string>
+
+    <!-- 拓扑：公式卡片正文 -->
+    <string name="explain_advanced_topology_formula_body">拓扑关注哪些集合是开的，以及这说明了空间的形状。本工具计算例子的性质，并在直线或平面上画出相应集合。</string>
+    <string name="explain_advanced_topology_formula_open_condition">A 是开集，当 %1$s 的每个点都有一个邻域包含于 %1$s</string>
+    <string name="explain_advanced_topology_formula_var_interior">内部：在 %1$s 中有一个完整邻域的点集</string>
+    <string name="explain_advanced_topology_formula_var_closure">闭包：%1$s 连同其所有极限点</string>
+    <string name="explain_advanced_topology_formula_var_boundary">边界：闭包减去内部</string>
+
+    <!-- 设备限定 A/C：同胚示例与 FormulaCard 变量释义 -->
+    <string name="explain_advanced_topology_example_0_name">实数线与开区间</string>
+    <string name="explain_advanced_topology_example_1_name">实数线与开区间（用另一个公式）</string>
+    <string name="explain_advanced_topology_example_0_note">这两个空间看起来不同，但映射连续且逆映射也连续，因此它们在形状意义上是同一个空间。</string>
+    <string name="explain_advanced_topology_example_1_note">这样的映射有很多。关键在于它们能否被连续地撤销，而不是公式看上去如何。</string>
+    <string name="explain_advanced_topology_example_2_name">圆与正方形</string>
+    <string name="explain_advanced_topology_example_2_from">单位圆</string>
+    <string name="explain_advanced_topology_example_2_to">正方形 [−1, 1]²</string>
+    <string name="explain_advanced_topology_example_2_note">正方形和圆盘在形状意义上是同一个空间：可以将其中一个连续拉伸成另一个，再拉回来。</string>
+    <string name="explain_advanced_measure_var_m">测度，即集合的长度</string>
+    <string name="explain_advanced_measure_var_e">测度可相加的一列集合</string>
+    <string name="explain_advanced_measure_var_ul">函数的上黎曼和与下黎曼和</string>
+    <string name="explain_advanced_functional_var_inner">内积，衡量两个向量之间的夹角</string>
+    <string name="explain_advanced_functional_var_norm">范数，即向量的长度</string>
+    <string name="explain_advanced_functional_var_op">算子，即作用在向量上的矩阵</string>
+
+    <!-- 补充：公式记号与区域描述（公式与数值字面量保持原样） -->
+    <string name="explain_advanced_functional_projection_formula">proj = Σ ⟨u, eᵢ⟩·eᵢ，其中 eᵢ 正交归一</string>
+    <string name="explain_advanced_functional_operator_formula">Av = λv，其中 v ≠ 0</string>
+    <string name="explain_advanced_functional_concepts_formula">‖f‖² = ∫ |f|²，且 ⟨f, g⟩ = ∫ f·ḡ</string>
+    <string name="explain_advanced_measure_additivity_formula">m(⋃ₙ₌₁^∞ Eₙ) = Σₙ₌₁^∞ m(Eₙ)，当 Eₙ 互不相交</string>
+    <string name="explain_advanced_measure_integrals_formula">L(P) ≤ ∫ f ≤ U(P)，对任意分割 P</string>
+    <string name="explain_advanced_measure_null_sets_formula">f = g 几乎处处，当 m({x : f(x) ≠ g(x)}) = 0</string>
+    <string name="explain_advanced_topology_finite_formula">A 是开集 ⇔ 它是最小邻域的并</string>
+    <string name="explain_advanced_topology_plane_formula">U 是开集 ⇔ U 中每点都在 U 内有一个圆盘</string>
+    <string name="explain_advanced_topology_shapes_formula">f 是同胚 ⇔ f 与 f⁻¹ 都连续</string>
+    <string name="explain_advanced_topology_shape_rectangle">矩形</string>
+    <string name="explain_advanced_topology_shape_disc">圆盘</string>
+    <string name="explain_advanced_topology_shape_half_plane">半平面</string>
+    <string name="explain_advanced_topology_shape_whole_plane">整个平面</string>
+    <string name="explain_advanced_topology_region_square">正方形 [%1$s, %2$s] × [%3$s, %4$s]</string>
+    <string name="explain_advanced_topology_region_disc">以 (%2$s, %3$s) 为圆心、半径为 %1$s 的圆盘</string>
+    <string name="explain_advanced_topology_region_half_plane">半平面 %1$s</string>
+    <string name="explain_advanced_topology_region_whole_plane">整个平面</string>
+</resources>

@@ -30,7 +30,7 @@ object NumericalOdeSolver {
     /** Outcome of one attempted step: a value, an undefined slope, or overflow. */
     private sealed interface StepResult {
         data class Value(val x: Double, val y: Double) : StepResult
-        object Undefined : StepResult
+        data class Undefined(val x: Double, val y: Double) : StepResult
         object Overflow : StepResult
     }
 
@@ -94,30 +94,56 @@ object NumericalOdeSolver {
                     "the tool will run (max $MAX_STEPS). No steps were taken.",
             )
         }
-        val steps = needed.toInt()
+        val fullSteps = needed.toInt()
+        val remainder = needed - fullSteps
+        val hasShortFinalStep = remainder > 1e-12 * maxOf(1.0, needed)
+        val firstStep = minOf(step, to - x0)
         val points = mutableListOf(NumericalPoint(x0, y0, 0))
         var currentX = x0
         var currentY = y0
         var largestChange = 0.0
 
-        for (i in 1..steps) {
+        for (i in 1..fullSteps) {
             when (val attempted = advance(f, x, y, method, currentX, currentY, step)) {
-                StepResult.Undefined -> break
+                is StepResult.Undefined -> return failed(method, x0, y0, to, step, points, undefinedMessage(attempted))
                 StepResult.Overflow -> return failed(method, x0, y0, to, step, points)
                 is StepResult.Value -> {
                     // Only finite values are ever stored or reported.
                     val change = abs(attempted.y - currentY)
                     if (change > largestChange) largestChange = change
-                    currentX = attempted.x
+                    currentX = if (i == fullSteps && !hasShortFinalStep) to else attempted.x
                     currentY = attempted.y
                     if (points.size < MAX_POINTS) {
                         points.add(NumericalPoint(currentX, currentY, i))
+                    } else {
+                        points[points.lastIndex] = NumericalPoint(currentX, currentY, i)
                     }
                 }
             }
         }
 
-        val stepsText = buildSteps(method, f, x, y, x0, y0, step)
+        if (hasShortFinalStep) {
+            // Finish exactly at the requested endpoint instead of silently
+            // stopping at floor((to-x0)/h) steps.
+            val finalStep = to - currentX
+            if (finalStep > 0.0) {
+                when (val attempted = advance(f, x, y, method, currentX, currentY, finalStep)) {
+                    is StepResult.Undefined -> return failed(method, x0, y0, to, step, points, undefinedMessage(attempted))
+                    StepResult.Overflow -> return failed(method, x0, y0, to, step, points)
+                    is StepResult.Value -> {
+                        currentX = attempted.x
+                        currentY = attempted.y
+                        if (points.size < MAX_POINTS) {
+                            points.add(NumericalPoint(currentX, currentY, fullSteps + 1))
+                        } else {
+                            points[points.lastIndex] = NumericalPoint(currentX, currentY, fullSteps + 1)
+                        }
+                    }
+                }
+            }
+        }
+
+        val stepsText = buildSteps(method, f, x, y, x0, y0, firstStep)
         val errorIndicator = buildErrorIndicator(points)
         val comparison = buildComparison(knownSolution, x, points)
         return NumericalResult(
@@ -154,7 +180,7 @@ object NumericalOdeSolver {
         failure = failure,
     )
 
-    /** Stops at the last finite point when a step overflows. */
+    /** Stops at the last finite point when a step fails. */
     private fun failed(
         method: NumericalMethod,
         x0: Double,
@@ -162,24 +188,30 @@ object NumericalOdeSolver {
         to: Double,
         step: Double,
         points: List<NumericalPoint>,
+        failure: String = OVERFLOW_MESSAGE,
     ): NumericalResult = NumericalResult(
         method = method,
         from = x0,
         to = to,
         step = step,
         points = points,
-        steps = listOf(OVERFLOW_MESSAGE),
+        steps = listOf(failure),
         errorIndicator = null,
         comparison = null,
-        failure = OVERFLOW_MESSAGE,
+        failure = failure,
     )
+
+    private fun undefinedMessage(failure: StepResult.Undefined): String =
+        "The right-hand side is undefined at x = ${formatNumber(failure.x)}, " +
+            "y = ${formatNumber(failure.y)}; the numerical solution cannot continue."
 
     /**
      * One step of the chosen method.
      *
      * [StepResult.Undefined] means the right-hand side is not defined at the
-     * sampled point. [StepResult.Overflow] means a computed x or y was not
-     * finite: it must stop the run rather than become a displayed point.
+     * sampled point, whose coordinates are carried with the failure.
+     * [StepResult.Overflow] means a computed x or y was not finite: it must
+     * stop the run rather than become a displayed point.
      */
     private fun advance(
         f: Node,
@@ -190,7 +222,7 @@ object NumericalOdeSolver {
         currentY: Double,
         h: Double,
     ): StepResult {
-        val k1 = slope(f, x, y, currentX, currentY) ?: return StepResult.Undefined
+        val k1 = slope(f, x, y, currentX, currentY) ?: return StepResult.Undefined(currentX, currentY)
         val advancedX = currentX + h
         if (!advancedX.isFinite()) return StepResult.Overflow
         return when (method) {
@@ -198,7 +230,7 @@ object NumericalOdeSolver {
             NumericalMethod.HEUN -> {
                 val predictedY = currentY + h * k1
                 if (!predictedY.isFinite()) return StepResult.Overflow
-                val k2 = slope(f, x, y, advancedX, predictedY) ?: return StepResult.Undefined
+                val k2 = slope(f, x, y, advancedX, predictedY) ?: return StepResult.Undefined(advancedX, predictedY)
                 value(advancedX, currentY + h * (k1 + k2) / 2)
             }
             NumericalMethod.RK4 -> {
@@ -206,13 +238,13 @@ object NumericalOdeSolver {
                 if (!midX.isFinite()) return StepResult.Overflow
                 val midY1 = currentY + h / 2 * k1
                 if (!midY1.isFinite()) return StepResult.Overflow
-                val k2 = slope(f, x, y, midX, midY1) ?: return StepResult.Undefined
+                val k2 = slope(f, x, y, midX, midY1) ?: return StepResult.Undefined(midX, midY1)
                 val midY2 = currentY + h / 2 * k2
                 if (!midY2.isFinite()) return StepResult.Overflow
-                val k3 = slope(f, x, y, midX, midY2) ?: return StepResult.Undefined
+                val k3 = slope(f, x, y, midX, midY2) ?: return StepResult.Undefined(midX, midY2)
                 val endY = currentY + h * k3
                 if (!endY.isFinite()) return StepResult.Overflow
-                val k4 = slope(f, x, y, advancedX, endY) ?: return StepResult.Undefined
+                val k4 = slope(f, x, y, advancedX, endY) ?: return StepResult.Undefined(advancedX, endY)
                 val nextY = currentY + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
                 value(advancedX, nextY)
             }

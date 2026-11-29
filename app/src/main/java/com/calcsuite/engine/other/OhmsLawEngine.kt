@@ -2,7 +2,7 @@ package com.calcsuite.engine.other
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.MathContext
@@ -75,20 +75,27 @@ object OhmsLawEngine {
     fun solve(known: Map<Quantity, BigDecimal>): CalcResult<OhmsResult> {
         for ((quantity, value) in known) {
             if (value.signum() < 0) {
-                return err(ErrorKind.InvalidInput, "${quantity.label} cannot be negative")
+                return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "${quantity.label} cannot be negative",
+                    EngineErrorKeysOther.OHMS_QUANTITY_NEGATIVE,
+                    quantity.label,
+                )
             }
         }
         if (known.size < 2) {
-            return err(
+            return errLocalized(
                 ErrorKind.Insufficient,
                 "Provide exactly two of voltage, current, resistance or power",
+                EngineErrorKeysOther.OHMS_PROVIDE_TWO_QUANTITIES,
             )
         }
 
         val pair = PAIRS.firstOrNull { known.containsKey(it.first) && known.containsKey(it.second) }
-            ?: return err(
+            ?: return errLocalized(
                 ErrorKind.Insufficient,
                 "Provide exactly two of voltage, current, resistance or power",
+                EngineErrorKeysOther.OHMS_PROVIDE_TWO_QUANTITIES,
             )
         val (a, b) = pair
         val va = known.getValue(a)
@@ -97,7 +104,11 @@ object OhmsLawEngine {
         val solved: CalcResult<Map<Quantity, BigDecimal>> = try {
             solvePair(a, va, b, vb)
         } catch (_: ArithmeticException) {
-            err(ErrorKind.InvalidInput, "The supplied values cannot be combined")
+            errLocalized(
+                ErrorKind.InvalidInput,
+                "The supplied values cannot be combined",
+                EngineErrorKeysOther.OHMS_VALUES_NOT_COMBINABLE,
+            )
         }
         val values = when (solved) {
             is CalcResult.Ok -> solved.value
@@ -110,11 +121,19 @@ object OhmsLawEngine {
             if (quantity == a || quantity == b) continue
             val computed = values.getValue(quantity)
             if (differs(provided, computed)) {
-                return err(
+                return errLocalized(
                     ErrorKind.Inconsistent,
                     "Provided ${quantity.label.lowercase()} (${plain(provided)} ${quantity.symbol}) does not " +
                         "match the value implied by ${a.label.lowercase()} and ${b.label.lowercase()} " +
                         "(${plain(computed)} ${quantity.symbol})",
+                    EngineErrorKeysOther.OHMS_PROVIDED_VALUE_MISMATCH,
+                    quantity.label.lowercase(),
+                    plain(provided),
+                    quantity.symbol,
+                    a.label.lowercase(),
+                    b.label.lowercase(),
+                    plain(computed),
+                    quantity.symbol,
                 )
             }
             notes.add(
@@ -155,15 +174,17 @@ object OhmsLawEngine {
                 i = valueOf(a, Quantity.CURRENT, va, b, vb)
                 if (i.signum() == 0) {
                     return if (v.signum() == 0) {
-                        err(
+                        errLocalized(
                             ErrorKind.Insufficient,
                             "Zero voltage with zero current leaves resistance and power undetermined",
+                            EngineErrorKeysOther.OHMS_ZERO_VOLTAGE_ZERO_CURRENT_UNDETERMINED,
                         )
                     } else {
-                        err(
+                        errLocalized(
                             ErrorKind.Domain,
                             "Zero current with a non-zero voltage implies infinite resistance, " +
                                 "which is outside this ideal model",
+                            EngineErrorKeysOther.OHMS_ZERO_CURRENT_NONZERO_VOLTAGE_INFINITE_RESISTANCE,
                         )
                     }
                 }
@@ -175,15 +196,17 @@ object OhmsLawEngine {
                 r = valueOf(a, Quantity.RESISTANCE, va, b, vb)
                 if (r.signum() == 0) {
                     return if (v.signum() == 0) {
-                        err(
+                        errLocalized(
                             ErrorKind.Insufficient,
                             "Zero voltage with zero resistance leaves current and power undetermined",
+                            EngineErrorKeysOther.OHMS_ZERO_VOLTAGE_ZERO_RESISTANCE_UNDETERMINED,
                         )
                     } else {
-                        err(
+                        errLocalized(
                             ErrorKind.Domain,
                             "Zero resistance with a non-zero voltage is not a physical " +
                                 "ideal-circuit solution",
+                            EngineErrorKeysOther.OHMS_ZERO_RESISTANCE_NONZERO_VOLTAGE_NOT_PHYSICAL,
                         )
                     }
                 }
@@ -195,22 +218,25 @@ object OhmsLawEngine {
                 p = valueOf(a, Quantity.POWER, va, b, vb)
                 if (v.signum() == 0) {
                     return if (p.signum() == 0) {
-                        err(
+                        errLocalized(
                             ErrorKind.Insufficient,
                             "Zero voltage with zero power leaves current and resistance undetermined",
+                            EngineErrorKeysOther.OHMS_ZERO_VOLTAGE_ZERO_POWER_UNDETERMINED,
                         )
                     } else {
-                        err(
+                        errLocalized(
                             ErrorKind.Domain,
                             "Non-zero power with zero voltage is not a physical ideal-circuit solution",
+                            EngineErrorKeysOther.OHMS_NONZERO_POWER_ZERO_VOLTAGE_NOT_PHYSICAL,
                         )
                     }
                 }
                 if (p.signum() == 0) {
-                    return err(
+                    return errLocalized(
                         ErrorKind.Domain,
                         "Zero power with a non-zero voltage implies infinite resistance, " +
                             "which is outside this ideal model",
+                        EngineErrorKeysOther.OHMS_ZERO_POWER_NONZERO_VOLTAGE_INFINITE_RESISTANCE,
                     )
                 }
                 i = p.divide(v, CTX)
@@ -227,14 +253,16 @@ object OhmsLawEngine {
                 p = valueOf(a, Quantity.POWER, va, b, vb)
                 if (i.signum() == 0) {
                     return if (p.signum() == 0) {
-                        err(
+                        errLocalized(
                             ErrorKind.Insufficient,
                             "Zero current with zero power leaves voltage and resistance undetermined",
+                            EngineErrorKeysOther.OHMS_ZERO_CURRENT_ZERO_POWER_UNDETERMINED,
                         )
                     } else {
-                        err(
+                        errLocalized(
                             ErrorKind.Domain,
                             "Non-zero power with zero current is not a physical ideal-circuit solution",
+                            EngineErrorKeysOther.OHMS_NONZERO_POWER_ZERO_CURRENT_NOT_PHYSICAL,
                         )
                     }
                 }
@@ -246,14 +274,16 @@ object OhmsLawEngine {
                 p = valueOf(a, Quantity.POWER, va, b, vb)
                 if (r.signum() == 0) {
                     return if (p.signum() == 0) {
-                        err(
+                        errLocalized(
                             ErrorKind.Insufficient,
                             "Zero power with zero resistance leaves voltage and current undetermined",
+                            EngineErrorKeysOther.OHMS_ZERO_POWER_ZERO_RESISTANCE_UNDETERMINED,
                         )
                     } else {
-                        err(
+                        errLocalized(
                             ErrorKind.Domain,
                             "Non-zero power with zero resistance is not a physical ideal-circuit solution",
+                            EngineErrorKeysOther.OHMS_NONZERO_POWER_ZERO_RESISTANCE_NOT_PHYSICAL,
                         )
                     }
                 }

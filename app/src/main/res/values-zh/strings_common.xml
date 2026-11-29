@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    通用 Compose 组件的中文文本。
+    公式记号、单位符号、动画标签和测试标签不属于本文件。
+-->
+<resources>
+    <!-- ToolScaffold / PageTopBar / ExpandablePanel -->
+    <string name="common_back_cd">返回</string>
+    <string name="common_favourite_add_cd">添加到收藏</string>
+    <string name="common_favourite_remove_cd">从收藏中移除</string>
+    <string name="common_collapse_cd">收起</string>
+    <string name="common_expand_cd">展开</string>
+
+    <!-- 输入：选择面板与搜索 -->
+    <string name="common_search">搜索</string>
+    <string name="common_select">选择</string>
+    <string name="common_selected_cd">已选中</string>
+    <string name="common_close">关闭</string>
+    <string name="common_invalid_number">请输入有效数字</string>
+    <string name="common_number_out_of_range">数字超出支持范围</string>
+    <string name="common_storage_error">无法保存或读取设置。请检查可用空间；可能正在使用默认值。</string>
+    <string name="common_history_corrupt">无法读取已保存的历史记录。替换前已保留可读副本作为备份；新计算将重新开始记录。</string>
+
+    <!-- 结果：剪贴板、复制操作与步骤溢出菜单 -->
+    <string name="common_clipboard_label">结果</string>
+    <string name="common_copied">已复制</string>
+    <string name="common_copy_result_cd">复制结果</string>
+    <string name="common_copy_labelled">复制 %1$s</string>
+    <string name="common_save_to_history_cd">保存到历史记录</string>
+    <plurals name="common_more_count">
+        <item quantity="other">…（另有 %1$d 项）</item>
+    </plurals>
+
+    <!-- 解说栏目标题 -->
+    <string name="explain_definition_title">定义</string>
+    <string name="explain_formula_title">公式</string>
+    <string name="explain_conditions_title">条件</string>
+    <string name="explain_method_title">方法</string>
+    <string name="explain_steps_title">步骤</string>
+    <string name="explain_step_by_step_work_title">分步计算</string>
+    <string name="explain_working_title">计算过程</string>
+    <string name="explain_interpretation_title">解读</string>
+    <string name="explain_verification_title">验证</string>
+    <string name="explain_limitations_title">局限性</string>
+    <string name="explain_result_and_meaning_title">结果及其含义</string>
+    <string name="explain_formula_and_variables_title">公式与变量</string>
+    <string name="explain_where_title">其中</string>
+    <string name="explain_step_by_step_calculation_title">分步计算过程</string>
+    <string name="explain_why_formula_applies_title">为何适用此公式</string>
+    <string name="explain_variable_symbol_meaning">%1$s —— %2$s</string>
+    <string name="explain_used_value">使用：%1$s %2$s</string>
+</resources>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) - testi delle schede di spiegazione e significati delle
+    variabili per le formule di finanza. Notazione, simboli, costanti e valori
+    numerici arrivano come argomenti posizionali (%1$s, %2$s, ...) e vanno
+    mantenuti tali. Le voci non traducibili non vengono ripetute qui.
+-->
+<resources>
+    <!-- Prestito -->
+    <string name="explain_finance_loan_explanation">Saldi, interessi e pagamenti vengono registrati in centesimi interi (%1$s). La rata costante viene arrotondata al centesimo più vicino e l\'ultima rata azzera il piccolo residuo, così la somma Σ dei pagamenti del capitale è esattamente uguale al capitale.</string>
+    <string name="explain_finance_loan_var_p">capitale del prestito</string>
+    <string name="explain_finance_loan_var_i">tasso di interesse per periodo di pagamento</string>
+    <string name="explain_finance_loan_var_n">numero di rate</string>
+
+    <!-- Interesse -->
+    <string name="explain_finance_interest_explanation_simple">Gli interessi sono calcolati solo sul capitale iniziale, quindi la crescita segue una retta.</string>
+    <string name="explain_finance_interest_explanation_compound">Gli interessi generano altri interessi. %1$s è il numero di periodi di capitalizzazione all\'anno; %2$s è il tasso per periodo di versamento e %3$s il numero di versamenti.</string>
+    <string name="explain_finance_interest_var_p">capitale</string>
+    <string name="explain_finance_interest_var_r">tasso annuo in percentuale</string>
+    <string name="explain_finance_interest_var_t">durata in anni</string>
+    <string name="explain_finance_interest_var_n">periodi di capitalizzazione all\'anno</string>
+
+    <!-- Imposta -->
+    <string name="explain_finance_tax_explanation_multi">Ogni tasso componente viene applicato alla stessa base netta e i risultati si sommano, quindi %1$s si comporta come un unico tasso %2$s.</string>
+    <string name="explain_finance_tax_explanation_single">Il tasso è una percentuale: %1$s significa %2$s. I calcoli intermedi conservano 20 cifre significative; solo le righe della ricevuta vengono arrotondate ai centesimi (%3$s).</string>
+    <string name="explain_finance_tax_var_r">tasso dell\'imposta in percentuale</string>
+    <string name="explain_finance_tax_var_net">importo prima dell\'imposta</string>
+    <string name="explain_finance_tax_var_gross">importo dopo l\'imposta</string>
+
+    <!-- Mancia -->
+    <string name="explain_finance_tip_explanation">La base è il conto prima dell\'imposta o conto + imposta, a seconda dell\'opzione scelta. L\'arrotondamento si applica solo al totale finale, e la divisione usa centesimi interi con il metodo del resto più grande, così le quote sommano esattamente al totale.</string>
+    <string name="explain_finance_tip_var_base">importo su cui si applica la percentuale della mancia</string>
+    <string name="explain_finance_tip_var_shares">divisione del totale in centesimi interi</string>
+
+    <!-- Valuta -->
+    <string name="explain_finance_currency_explanation">I tassi incrociati derivano da un unico snapshot basato su USD; l\'importo mostrato viene arrotondato all\'unità secondaria della valuta di destinazione, e il valore con precisione completa resta disponibile per la copia.</string>
+    <string name="explain_finance_currency_var_rate">tasso del fornitore per la valuta %1$s rispetto alla base dello snapshot</string>
+
+    <!-- Testi generati dal motore, risolti nel layer Compose con fallback inglese per singola voce -->
+    <string name="explain_finance_loan_disclaimer" formatted="false">Solo una stima. Spese, assicurazione, imposte sulla proprietà e variazioni dei tassi non sono incluse, e il risultato non costituisce un\'offerta di prestito.</string>
+    <string name="explain_finance_tax_multi_note" formatted="false">Ogni tasso componente viene applicato alla stessa base prima dell\'imposta e i risultati si sommano; nessuna componente viene applicata all\'imposta di un\'altra componente (nessuna capitalizzazione imposta su imposta).</string>
+    <string name="explain_finance_unit_price_cross_dimension_note" formatted="false">I prodotti misurati nella stessa dimensione si possono confrontare (massa per kg, volume per L, numero per pezzo o lunghezza per m). I prodotti in dimensioni diverse non sono confrontabili.</string>
+    <string name="explain_finance_loan_schedule_note">Mostro i primi %1$s di %2$s periodi.</string>
+    <string name="explain_finance_unit_price_rejected">%1$s è misurato in %2$s (%3$s); non si può confrontare con %4$s (%5$s)</string>
+    <string name="explain_finance_loan_payoff_unavailable" formatted="false">Non disponibile</string>
+    <string name="explain_finance_loan_payoff_months">%1$s mesi</string>
+    <string name="explain_finance_loan_payoff_month">%1$s mese</string>
+    <string name="explain_finance_loan_payoff_years">%1$s anni</string>
+    <string name="explain_finance_loan_payoff_year">%1$s anno</string>
+    <string name="explain_finance_loan_payoff_years_months">%1$s anni %2$s mesi</string>
+    <string name="explain_finance_loan_payoff_years_month">%1$s anni %2$s mese</string>
+    <string name="explain_finance_loan_payoff_year_months">%1$s anno %2$s mesi</string>
+    <string name="explain_finance_loan_payoff_year_month">%1$s anno %2$s mese</string>
+    <string name="explain_finance_currency_age_just_now" formatted="false">proprio ora</string>
+    <string name="explain_finance_currency_age_minutes_ago">%1$s minuti fa</string>
+    <string name="explain_finance_currency_age_minute_ago">%1$s minuto fa</string>
+    <string name="explain_finance_currency_age_hours_ago">%1$s ore fa</string>
+    <string name="explain_finance_currency_age_hour_ago">%1$s ora fa</string>
+    <string name="explain_finance_currency_age_days_ago">%1$s giorni fa</string>
+    <string name="explain_finance_currency_age_day_ago">%1$s giorno fa</string>
+    <string name="explain_finance_currency_age_months_ago">%1$s mesi fa</string>
+    <string name="explain_finance_currency_age_month_ago">%1$s mese fa</string>
+
+    <!-- Passaggi del calcolo dell\'imposta e formula con aliquota unica -->
+    <string name="explain_finance_tax_step_tax">imposta = %1$s × %2$s%% = %3$s</string>
+    <string name="explain_finance_tax_step_gross">lordo = %1$s + %2$s = %3$s</string>
+    <string name="explain_finance_tax_formula_single">lordo = netto × (1 + r ÷ 100)</string>
+
+    <!-- Passaggi dell\'estrazione e parole delle formule; la notazione resta letterale. -->
+    <string name="explain_finance_tax_step_net">netto = %1$s ÷ (1 + %2$s%%) = %3$s</string>
+    <string name="explain_finance_tax_step_tax_extract">imposta = %1$s − %2$s = %3$s</string>
+    <string name="explain_finance_loan_formula_payment">%1$s = P · i ÷ (1 − (1 + i)^−n)</string>
+    <string name="explain_finance_tax_formula_multi_add">%1$s = %2$s + Σ %2$s · rᵢ</string>
+    <string name="explain_finance_tax_formula_extract">%1$s = %2$s ÷ (1 + r ÷ 100)</string>
+    <string name="explain_finance_tax_formula_multi_extract">%1$s = %2$s ÷ (1 + Σrᵢ)</string>
+
+    <!-- Etichette delle nuove schede di spiegazione passo passo -->
+    <string name="explain_finance_unit_price_formula">prezzo unitario = prezzo effettivo ÷ quantità nell\'unità di confronto</string>
+    <string name="explain_finance_unit_price_explanation">Ogni prodotto viene convertito in un\'unità comune (per kg, per L, per pezzo o per m) prima del confronto. Gli sconti vengono applicati per primi e l\'indicazione del più economico segue il prezzo unitario normalizzato, non il prezzo della confezione.</string>
+    <string name="explain_finance_tip_formula" formatted="false">mancia = base × mancia% ÷ 100 · totale = conto + imposta + mancia</string>
+    <string name="explain_finance_currency_formula">importo convertito = importo × tasso(a) ÷ tasso(da)</string>
+</resources>

@@ -1,9 +1,12 @@
 package com.calcsuite.engine.geometry
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKey
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysGeometry
 import java.math.BigDecimal
 import java.math.MathContext
 
@@ -184,10 +187,12 @@ object ShapeEngine {
         }
         if (failure != null) {
             val (x, y, z) = failure
-            return err(
+            return errLocalized(
                 ErrorKind.Domain,
                 "Sides ${n(a)}, ${n(b)} and ${n(c)} do not form a triangle: " +
                     "${n(x)} + ${n(y)} = ${n(x.add(y, CTX))} is not greater than ${n(z)}",
+                EngineErrorKey.GEOMETRY_SHAPE_TRIANGLE_INEQUALITY,
+                n(a), n(b), n(c), n(x), n(y), n(x.add(y, CTX)), n(z),
             )
         }
         val perimeter = sumAB.add(c, CTX)
@@ -234,7 +239,11 @@ object ShapeEngine {
         requirePositive(a, "Side a")?.let { return it }
         requirePositive(b, "Side b")?.let { return it }
         if (angleDeg.signum() <= 0 || angleDeg.compareTo(ONE_EIGHTY) >= 0) {
-            return err(ErrorKind.Domain, "Included angle must be greater than 0° and less than 180°")
+            return errLocalized(
+                ErrorKind.Domain,
+                "Included angle must be greater than 0° and less than 180°",
+                EngineErrorKey.GEOMETRY_SHAPE_INCLUDED_ANGLE_RANGE,
+            )
         }
         val sinC = GeometryMath.sinDegrees(angleDeg)
         val cosC = GeometryMath.cosDegrees(angleDeg)
@@ -243,7 +252,11 @@ object ShapeEngine {
         val cSquared = a.subtract(b, CTX).multiply(a.subtract(b, CTX), CTX)
             .add(a.multiply(b, CTX).multiply(TWO, CTX).multiply(BigDecimal.ONE.subtract(cosC, CTX), CTX), CTX)
         if (cSquared.signum() < 0) {
-            return err(ErrorKind.Domain, "The included angle is too close to 180° for these sides")
+            return errLocalized(
+                ErrorKind.Domain,
+                "The included angle is too close to 180° for these sides",
+                EngineErrorKeysGeometry.TRIANGLE_INCLUDED_ANGLE_TOO_CLOSE,
+            )
         }
         val c = GeometryMath.sqrt(cSquared)
         val perimeter = a.add(b, CTX).add(c, CTX)
@@ -329,9 +342,11 @@ object ShapeEngine {
         val notes = mutableListOf<String>()
         if (side != null) {
             if (side.compareTo(height) < 0) {
-                return err(
+                return errLocalized(
                     ErrorKind.Inconsistent,
                     "The slanted side (${n(side)}) cannot be shorter than the height (${n(height)})",
+                    EngineErrorKeysGeometry.PARALLELOGRAM_SLANTED_SHORTER_THAN_HEIGHT,
+                    n(side), n(height),
                 )
             }
             val perimeter = base.add(side, CTX).multiply(TWO, CTX)
@@ -407,23 +422,33 @@ object ShapeEngine {
     fun rhombusFromSideAngle(side: BigDecimal, angleDeg: BigDecimal): CalcResult<ShapeResult> {
         requirePositive(side, "Side")?.let { return it }
         if (angleDeg.signum() <= 0 || angleDeg.compareTo(ONE_EIGHTY) >= 0) {
-            return err(ErrorKind.Domain, "Angle θ must be greater than 0° and less than 180°")
+            return errLocalized(
+                ErrorKind.Domain,
+                "Angle θ must be greater than 0° and less than 180°",
+                EngineErrorKeysGeometry.RHOMBUS_ANGLE_THETA_RANGE,
+            )
         }
         val sin = GeometryMath.sinDegrees(angleDeg)
         val cos = GeometryMath.cosDegrees(angleDeg)
         val area = side.multiply(side, CTX).multiply(sin, CTX)
         val perimeter = side.multiply(FOUR, CTX)
         val height = side.multiply(sin, CTX)
-        val longDiagonal = side.multiply(GeometryMath.sqrt(TWO.add(TWO.multiply(cos, CTX), CTX)), CTX)
-        val shortDiagonal = side.multiply(GeometryMath.sqrt(TWO.subtract(TWO.multiply(cos, CTX), CTX)), CTX)
+        val diagonalAcrossTheta = side.multiply(
+            GeometryMath.sqrt(TWO.subtract(TWO.multiply(cos, CTX), CTX)),
+            CTX,
+        )
+        val diagonalAcrossOther = side.multiply(
+            GeometryMath.sqrt(TWO.add(TWO.multiply(cos, CTX), CTX)),
+            CTX,
+        )
         return ok(
             ShapeResult(
                 primary = area,
                 quantities = listOf(
                     "Perimeter (unit)" to perimeter,
                     "Height (unit)" to height,
-                    "Diagonal across θ vertices (unit)" to longDiagonal,
-                    "Diagonal across other vertices (unit)" to shortDiagonal,
+                    "Diagonal across θ vertices (unit)" to diagonalAcrossTheta,
+                    "Diagonal across other vertices (unit)" to diagonalAcrossOther,
                     "Obtuse angle (180° − θ) (°)" to ONE_EIGHTY.subtract(angleDeg, CTX),
                 ),
                 unavailable = emptyList(),
@@ -431,8 +456,8 @@ object ShapeEngine {
                     "Area = a²·sin θ = ${n(side)}² × sin ${n(angleDeg)}° = ${n(area)}",
                     "Perimeter = 4a = 4 × ${n(side)} = ${n(perimeter)}",
                     "Height = a·sin θ = ${n(side)} × sin ${n(angleDeg)}° ≈ ${n(height)}",
-                    "Diagonal across the θ vertices = a√(2 + 2cos θ) ≈ ${n(longDiagonal)}",
-                    "Diagonal across the other vertices = a√(2 − 2cos θ) ≈ ${n(shortDiagonal)}",
+                    "Diagonal across the θ vertices = a√(2 − 2cos θ) ≈ ${n(diagonalAcrossTheta)}",
+                    "Diagonal across the other vertices = a√(2 + 2cos θ) ≈ ${n(diagonalAcrossOther)}",
                 ),
                 validation = listOf(
                     "The two diagonals satisfy p² + q² = 4a² for the given side a.",
@@ -459,16 +484,30 @@ object ShapeEngine {
         // A leg spans the full height between the parallel bases, so it can
         // never be shorter than the height itself.
         if (leg1 != null && leg1.compareTo(height) < 0) {
-            return err(
+            return errLocalized(
                 ErrorKind.Inconsistent,
                 "Leg 1 (${n(leg1)}) cannot be shorter than the height (${n(height)})",
+                EngineErrorKeysGeometry.TRAPEZOID_LEG_ONE_SHORTER_THAN_HEIGHT,
+                n(leg1), n(height),
             )
         }
         if (leg2 != null && leg2.compareTo(height) < 0) {
-            return err(
+            return errLocalized(
                 ErrorKind.Inconsistent,
                 "Leg 2 (${n(leg2)}) cannot be shorter than the height (${n(height)})",
+                EngineErrorKeysGeometry.TRAPEZOID_LEG_TWO_SHORTER_THAN_HEIGHT,
+                n(leg2), n(height),
             )
+        }
+        if (leg1 != null && leg2 != null) {
+            val baseDifference = baseA.subtract(baseB, CTX).abs()
+            val maximumReach = horizontalReach(leg1, height).add(horizontalReach(leg2, height), CTX)
+            if (baseDifference > maximumReach) {
+                return err(
+                    ErrorKind.Inconsistent,
+                    "The legs cannot span the difference between the bases at the given height",
+                )
+            }
         }
         val area = baseA.add(baseB, CTX).divide(TWO, CTX).multiply(height, CTX)
         val midline = baseA.add(baseB, CTX).divide(TWO, CTX)
@@ -617,8 +656,9 @@ object ShapeEngine {
             notes += "Semi-axis a was smaller than b; the axes were used exactly as entered " +
                 "(the ellipse is the same shape, rotated)."
         }
-        notes += "An ellipse has no exact elementary perimeter formula; the value shown is " +
-            "Ramanujan's second approximation π[3(a + b) − √((3a + b)(a + 3b))]."
+        // The Ramanujan approximation is already stated by the localized
+        // FormulaCard body (explain_geometry_shape_ellipse_explanation), so no
+        // duplicate engine note is produced here.
         return ok(
             ShapeResult(
                 primary = area,
@@ -644,10 +684,17 @@ object ShapeEngine {
         checkSideCount(sides)?.let { return it }
         requirePositive(side, "Side")?.let { return it }
         val step = GeometryMath.PI.divide(BigDecimal(sides), CTX)
-        val cot = GeometryMath.cotRadians(step)
-            ?: return err(ErrorKind.Domain, "The polygon angle produces an undefined cotangent")
+        val cot = GeometryMath.cotRadians(step) ?: return errLocalized(
+            ErrorKind.Domain,
+            "The polygon angle produces an undefined cotangent",
+            EngineErrorKeysGeometry.POLYGON_UNDEFINED_COTANGENT,
+        )
         val sin = GeometryMath.sinRadians(step)
-        if (sin.signum() == 0) return err(ErrorKind.Domain, "The polygon geometry is degenerate")
+        if (sin.signum() == 0) return errLocalized(
+            ErrorKind.Domain,
+            "The polygon geometry is degenerate",
+            EngineErrorKeysGeometry.POLYGON_DEGENERATE,
+        )
         val perimeter = BigDecimal(sides).multiply(side, CTX)
         val apothem = side.multiply(cot, CTX).divide(TWO, CTX)
         val area = BigDecimal(sides).divide(FOUR, CTX).multiply(side.multiply(side, CTX), CTX).multiply(cot, CTX)
@@ -745,10 +792,27 @@ object ShapeEngine {
     }
 
     private fun checkSideCount(sides: Int): CalcResult<ShapeResult>? =
-        if (sides < 3) err(ErrorKind.Domain, "A regular polygon needs at least 3 sides") else null
+        if (sides < 3) errLocalized<ShapeResult>(
+            ErrorKind.Domain,
+            "A regular polygon needs at least 3 sides",
+            EngineErrorKeysGeometry.POLYGON_MIN_SIDES,
+        ) else null
 
     private fun requirePositive(value: BigDecimal, name: String): CalcResult<ShapeResult>? =
-        if (value.signum() <= 0) err(ErrorKind.InvalidInput, "$name must be greater than zero") else null
+        if (value.signum() <= 0) errLocalized<ShapeResult>(
+            ErrorKind.InvalidInput,
+            "$name must be greater than zero",
+            EngineErrorKeysGeometry.SHAPE_MUST_BE_POSITIVE,
+            name,
+        ) else null
 
     private fun n(value: BigDecimal): String = GeometryMath.n(value)
+
+    /** The greatest horizontal distance a leg can span at the given height. */
+    private fun horizontalReach(leg: BigDecimal, height: BigDecimal): BigDecimal {
+        val squared = leg.multiply(leg, CTX)
+            .subtract(height.multiply(height, CTX), CTX)
+            .coerceAtLeast(BigDecimal.ZERO)
+        return GeometryMath.sqrt(squared, CTX)
+    }
 }

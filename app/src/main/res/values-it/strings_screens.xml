@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Testi italiani delle schermate catalogo, categoria, ricerca e host degli
+    strumenti. Stessi tasti del file inglese.
+-->
+<resources>
+    <!-- Catalogo strumenti -->
+    <string name="screen_tools_title">Strumenti</string>
+    <string name="screen_tools_search_placeholder">Cerca strumenti</string>
+    <string name="screen_tools_clear_search_cd">Cancella la ricerca</string>
+    <string name="screen_tools_favourites_title">Preferiti</string>
+    <string name="screen_tools_recent_title">Recenti</string>
+    <string name="screen_tools_scientific_title">Calcolatrice scientifica</string>
+    <string name="screen_tools_scientific_description">La tastiera scientifica completa con trigonometria, potenze, logaritmi e costanti</string>
+    <string name="screen_tools_categories_title">Categorie</string>
+    <string name="screen_tools_ai_title">Risolutore di problemi con l\'IA</string>
+    <!-- La freccia è notazione, non testo: non viene tradotta. -->
+    <string name="screen_tools_ai_description">Foto %1$s strumento giusto</string>
+    <string name="screen_tools_no_results">Nessuno strumento corrisponde a “%1$s”</string>
+    <string name="screen_tools_no_results_hint">Prova con un nome, un sinonimo o una categoria</string>
+    <plurals name="screen_tools_tool_count">
+        <item quantity="one">%1$d strumento</item>
+        <item quantity="many">%1$d strumenti</item>
+        <item quantity="other">%1$d strumenti</item>
+    </plurals>
+
+    <!-- Schermata categoria -->
+    <string name="screen_category_back_cd">Indietro</string>
+    <string name="screen_category_favourite_cd">Preferito</string>
+    <plurals name="screen_category_tool_count">
+        <item quantity="one">%1$d strumento</item>
+        <item quantity="many">%1$d strumenti</item>
+        <item quantity="other">%1$d strumenti</item>
+    </plurals>
+
+    <!-- Schermata ricerca -->
+    <string name="screen_search_title">Cerca</string>
+    <string name="screen_search_back_cd">Indietro</string>
+    <string name="screen_search_clear_cd">Cancella</string>
+    <!-- Esempi di ricerca: termini presenti nei titoli e nelle descrizioni localizzati. -->
+    <string name="screen_search_examples_terms">“percentuale”, “esadecimale”, “mpg”, “IMC”, “ohm” …</string>
+    <string name="screen_search_no_results">Nessuno strumento corrisponde a “%1$s”</string>
+    <string name="screen_search_no_results_hint">Prova %1$s</string>
+    <string name="screen_search_related_title">Anche in %1$s</string>
+    <string name="screen_search_favourite_cd">Preferito</string>
+    <plurals name="screen_search_placeholder">
+        <item quantity="one">Cerca %1$d strumento</item>
+        <item quantity="many">Cerca %1$d strumenti</item>
+        <item quantity="other">Cerca %1$d strumenti</item>
+    </plurals>
+
+    <!-- Host strumento: messaggi di riserva "strumento non disponibile" -->
+    <string name="screen_tools_unavailable_title">Strumento non disponibile</string>
+    <string name="screen_tools_unavailable_subtitle">Questo calcolo è stato fatto con uno strumento che non è in questa versione</string>
+    <string name="screen_tools_unavailable_body">In questa versione dell\'app non esiste uno strumento chiamato \"%1$s\".</string>
+    <string name="screen_tools_unavailable_history_note">Il calcolo è ancora nella tua cronologia.</string>
+    <string name="screen_tools_unavailable_dispatch_body">In questa build non è registrata alcuna schermata per \"%1$s\".</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Messages d\'erreur du moteur de conversion (valeurs canoniques fr-FR).
+     Les clés et les arguments positionnels sont identiques à ceux du fichier
+     values/strings_errors_convert.xml ; seules les valeurs sont traduites.
+-->
+<resources>
+    <!-- Recherche d\'unités partagée. -->
+    <string name="error_convert_unit_unknown_source">Unité de source inconnue</string>
+    <string name="error_convert_unit_unknown_target">Unité cible inconnue</string>
+
+    <!-- Cuisine. -->
+    <string name="error_convert_cooking_cross_dimension">Convertir entre volume et masse nécessite la densité de l\'ingrédient</string>
+    <string name="error_convert_cooking_density_not_positive">La densité doit être supérieure à zéro</string>
+
+    <!-- Consommation de carburant. -->
+    <string name="error_convert_fuel_zero_l_per_100km">Une consommation nulle ne peut pas être convertie ; 0 L/100 km signifierait qu\'aucun carburant n\'est jamais nécessaire</string>
+    <string name="error_convert_fuel_zero_infinite_distance">Une consommation nulle ne peut pas être convertie ; elle impliquerait une distance infinie par unité de carburant</string>
+    <string name="error_convert_fuel_consumption_not_positive">La consommation doit être supérieure à zéro</string>
+    <string name="error_convert_fuel_unknown_consumption_unit">Unité de consommation inconnue</string>
+    <string name="error_convert_fuel_distance_not_positive">La distance doit être supérieure à zéro</string>
+    <string name="error_convert_fuel_price_negative">Le prix ne doit pas être négatif</string>
+
+    <!-- Bases numériques / complément à deux. -->
+    <string name="error_convert_base_out_of_range">La base doit être comprise entre %1$s et %2$s</string>
+    <string name="error_convert_base_input_too_long">La saisie est trop longue (au plus %1$s caractères)</string>
+    <string name="error_convert_base_empty">Saisissez une valeur en base %1$s</string>
+    <string name="error_convert_base_invalid_digit">Le caractère \'%1$s\' n\'est pas un chiffre valide en base %2$s (chiffres valides : %3$s)</string>
+    <string name="error_convert_base_fixed_width">La largeur fixe doit être de 8, 16, 32 ou 64 bits</string>
+    <string name="error_convert_base_signed_overflow">%1$s ne tient pas dans une valeur signée sur %2$s bits (plage : %3$s)</string>
+    <string name="error_convert_base_unsigned_negative">%1$s est négatif et ne peut pas être une valeur non signée sur %2$s bits (plage : %3$s)</string>
+    <string name="error_convert_base_unsigned_overflow">%1$s ne tient pas dans une valeur non signée sur %2$s bits (plage : %3$s)</string>
+    <string name="error_convert_base_twos_negative">L\'entrée en complément à deux est un motif de bits ; supprimez le signe moins</string>
+    <string name="error_convert_base_twos_overflow">%1$s ne tient pas sur %2$s bits (maximum : %3$s)</string>
+
+    <!-- Chiffres romains. -->
+    <string name="error_convert_roman_negative">Les chiffres romains ne peuvent pas représenter de nombres négatifs</string>
+    <string name="error_convert_roman_zero">Les chiffres romains n\'ont pas de symbole pour zéro</string>
+    <string name="error_convert_roman_too_large">Les chiffres romains sont limités à %1$s (MMMCMXCIX)</string>
+    <string name="error_convert_roman_outside_range">La valeur est hors de la plage des chiffres romains</string>
+    <string name="error_convert_roman_empty">Saisissez un chiffre romain</string>
+    <string name="error_convert_roman_input_too_long">Un chiffre romain compte au plus %1$s caractères</string>
+    <string name="error_convert_roman_invalid_symbol">\'%1$s\' n\'est pas un symbole de chiffre romain (I, V, X, L, C, D, M)</string>
+    <string name="error_convert_roman_nonstandard_above_max">%1$s n\'est pas une notation romaine standard et %2$s dépasse le maximum %3$s (plus grand chiffre standard : MMMCMXCIX)</string>
+    <string name="error_convert_roman_nonstandard_canonical">%1$s n\'est pas une notation romaine standard ; %2$s s\'écrit %3$s</string>
+    <string name="error_convert_roman_invalid">%1$s n\'est pas un chiffre romain valide</string>
+
+    <!-- Tailles de bague. -->
+    <string name="error_convert_ring_measurement_required">Saisissez une mesure en millimètres</string>
+    <string name="error_convert_ring_measurement_not_positive">La mesure doit être supérieure à zéro</string>
+    <string name="error_convert_ring_table_empty">Le tableau des tailles de bague est vide</string>
+    <string name="error_convert_ring_size_required">Saisissez une taille %1$s</string>
+    <string name="error_convert_ring_size_not_positive">La taille doit être supérieure à zéro</string>
+    <string name="error_convert_ring_uk_not_listed">\'%1$s\' n\'est pas une taille de bague britannique dans ce tableau (F à Z+1)</string>
+    <string name="error_convert_ring_unknown_system">Système de tailles de bague inconnu</string>
+
+    <!-- Pointures. -->
+    <string name="error_convert_shoe_unknown_system">Système de pointures inconnu</string>
+    <string name="error_convert_shoe_size_required">Saisissez une pointure %1$s</string>
+    <string name="error_convert_shoe_size_negative">La pointure ne doit pas être négative</string>
+    <string name="error_convert_shoe_no_sizes">Aucune pointure n\'est répertoriée pour %1$s</string>
+    <string name="error_convert_shoe_size_not_listed">%1$s %2$s n\'est pas une pointure %3$s répertoriée ; pointures les plus proches : %4$s</string>
+    <string name="error_convert_shoe_foot_length_not_positive">La longueur de pied doit être supérieure à zéro</string>
+    <string name="error_convert_shoe_foot_length_outside_range">%1$s mm est très largement hors de la plage %2$s (%3$s) ; vérifiez le public cible ou la mesure</string>
+
+    <!-- Transfert de données / taille de fichier. -->
+    <string name="error_convert_transfer_rate_negative">Le débit ne doit pas être négatif</string>
+    <string name="error_convert_transfer_file_size_negative">La taille de fichier ne doit pas être négative</string>
+    <string name="error_convert_transfer_unknown_file_size_unit">Unité de taille de fichier inconnue</string>
+    <string name="error_convert_transfer_rate_not_positive">Le débit doit être supérieur à zéro</string>
+    <string name="error_convert_transfer_unknown_rate_unit">Unité de débit inconnue</string>
+    <string name="error_convert_transfer_duration_not_positive">La durée doit être supérieure à zéro</string>
+    <string name="error_convert_transfer_duration_negative">La durée ne doit pas être négative</string>
+
+    <!-- Infrastructure linéaire/affine. -->
+    <string name="error_convert_unit_zero_factor">L\'unité cible a un facteur nul</string>
+    <string name="error_convert_temperature_below_absolute_zero">La température ne peut pas être inférieure au zéro absolu (-273.15 °C / 0 K)</string>
+
+    <!-- Débit volumique. -->
+    <string name="error_convert_flow_unknown_flow_unit">Unité de débit inconnue</string>
+    <string name="error_convert_flow_time_negative">Le temps ne doit pas être négatif</string>
+    <string name="error_convert_flow_rate_negative">Le débit ne doit pas être négatif</string>
+    <string name="error_convert_flow_unknown_volume_unit">Unité de volume inconnue</string>
+    <string name="error_convert_flow_volume_negative">Le volume ne doit pas être négatif</string>
+    <string name="error_convert_flow_rate_not_positive">Le débit doit être supérieur à zéro</string>
+</resources>

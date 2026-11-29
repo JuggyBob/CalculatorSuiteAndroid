@@ -1,10 +1,16 @@
 package com.calcsuite.ui.tools.datetime
+import android.content.Context
+import androidx.annotation.StringRes
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.err
 import com.calcsuite.engine.datetime.IntervalEngine
@@ -16,6 +22,9 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.DateTimeExplanationProse
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineNotes
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.LocalTime
@@ -32,6 +41,7 @@ import java.time.LocalTime
 @Composable
 fun IntervalToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
+    val context = LocalContext.current
 
     var startDay by rememberSaveable { mutableStateOf("") }
     var startMonth by rememberSaveable { mutableStateOf("") }
@@ -45,18 +55,28 @@ fun IntervalToolScreen(args: ToolArgs) {
     var endHour by rememberSaveable { mutableStateOf("0") }
     var endMinute by rememberSaveable { mutableStateOf("0") }
 
-    val startDate = parseDateFields(startDay, startMonth, startYear, "Start date")
-    val endDate = parseDateFields(endDay, endMonth, endYear, "End date")
-    val startTime = if (includeTime) parseTimeFields(startHour, startMinute, "Start time") else null
-    val endTime = if (includeTime) parseTimeFields(endHour, endMinute, "End time") else null
+    val startDate = parseDateFields(startDay, startMonth, startYear, stringResource(R.string.tools_misc_start_date))
+    val endDate = parseDateFields(endDay, endMonth, endYear, stringResource(R.string.tools_misc_end_date))
+    val startTime = if (includeTime) {
+        parseTimeFields(startHour, startMinute, stringResource(R.string.tools_misc_start_time))
+    } else {
+        null
+    }
+    val endTime = if (includeTime) {
+        parseTimeFields(endHour, endMinute, stringResource(R.string.tools_misc_end_time))
+    } else {
+        null
+    }
 
     val computed: CalcResult<IntervalEngine.Result>? = when {
         startDate == null || endDate == null -> null
         includeTime && (startTime == null || endTime == null) -> null
-        startDate is CalcResult.Err -> err(startDate.error.kind, startDate.error.message)
-        endDate is CalcResult.Err -> err(endDate.error.kind, endDate.error.message)
-        includeTime && startTime is CalcResult.Err -> err(startTime.error.kind, startTime.error.message)
-        includeTime && endTime is CalcResult.Err -> err(endTime.error.kind, endTime.error.message)
+        startDate is CalcResult.Err -> err(startDate.error.kind, startDate.error.message, startDate.error.l10n)
+        endDate is CalcResult.Err -> err(endDate.error.kind, endDate.error.message, endDate.error.l10n)
+        includeTime && startTime is CalcResult.Err ->
+            err(startTime.error.kind, startTime.error.message, startTime.error.l10n)
+        includeTime && endTime is CalcResult.Err ->
+            err(endTime.error.kind, endTime.error.message, endTime.error.l10n)
         else -> {
             val start = (startDate as CalcResult.Ok<LocalDate>).value
             val end = (endDate as CalcResult.Ok<LocalDate>).value
@@ -70,7 +90,14 @@ fun IntervalToolScreen(args: ToolArgs) {
         }
     }
     val result = (computed as? CalcResult.Ok)?.value
-    val error = (computed as? CalcResult.Err)?.error?.message
+    val computedError = computed as? CalcResult.Err
+    // Resolve at the existing error seam with the English message as fallback.
+    val error = if (computedError != null) localizedEngineError(computedError.error) else null
+    val totalDaysText = result?.let {
+        // Same `%1$d` contract as the Age screen: pass the integer count.
+        val days = DaysCountFormatting.argument(it.totalDays)
+        pluralStringResource(R.plurals.tools_misc_days_count, days, days)
+    }
 
     ToolScaffold(
         title = args.tool.title,
@@ -80,67 +107,74 @@ fun IntervalToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         DateTripleField(
-            label = "Start",
+            label = stringResource(R.string.tools_misc_start),
             day = startDay,
             month = startMonth,
             year = startYear,
             onDay = { startDay = it },
             onMonth = { startMonth = it },
             onYear = { startYear = it },
-            dayError = intFieldError(startDay, "Day", 1, 31),
-            monthError = intFieldError(startMonth, "Month", 1, 12),
-            yearError = intFieldError(startYear, "Year", 1, 9999),
+            dayError = intFieldError(startDay, stringResource(R.string.tools_misc_day), 1, 31),
+            monthError = intFieldError(startMonth, stringResource(R.string.tools_misc_month), 1, 12),
+            yearError = intFieldError(startYear, stringResource(R.string.tools_misc_year), 1, 9999),
         )
         DateTripleField(
-            label = "End",
+            label = stringResource(R.string.tools_misc_end),
             day = endDay,
             month = endMonth,
             year = endYear,
             onDay = { endDay = it },
             onMonth = { endMonth = it },
             onYear = { endYear = it },
-            dayError = intFieldError(endDay, "Day", 1, 31),
-            monthError = intFieldError(endMonth, "Month", 1, 12),
-            yearError = intFieldError(endYear, "Year", 1, 9999),
+            dayError = intFieldError(endDay, stringResource(R.string.tools_misc_day), 1, 31),
+            monthError = intFieldError(endMonth, stringResource(R.string.tools_misc_month), 1, 12),
+            yearError = intFieldError(endYear, stringResource(R.string.tools_misc_year), 1, 9999),
         )
 
         ToggleRow(
-            label = "Include time of day",
+            label = stringResource(R.string.tools_misc_include_time_of_day),
             checked = includeTime,
             onCheckedChange = { includeTime = it },
-            description = "When off, both moments are treated as midnight",
+            description = stringResource(R.string.tools_misc_include_time_desc_short),
         )
         if (includeTime) {
             TimePairField(
-                label = "Start time",
+                label = stringResource(R.string.tools_misc_start_time),
                 hour = startHour,
                 minute = startMinute,
                 onHour = { startHour = it },
                 onMinute = { startMinute = it },
-                hourError = intFieldError(startHour, "Hour", 0, 23),
-                minuteError = intFieldError(startMinute, "Minute", 0, 59),
+                hourError = intFieldError(startHour, stringResource(R.string.tools_misc_hour), 0, 23),
+                minuteError = intFieldError(startMinute, stringResource(R.string.tools_misc_minute), 0, 59),
             )
             TimePairField(
-                label = "End time",
+                label = stringResource(R.string.tools_misc_end_time),
                 hour = endHour,
                 minute = endMinute,
                 onHour = { endHour = it },
                 onMinute = { endMinute = it },
-                hourError = intFieldError(endHour, "Hour", 0, 23),
-                minuteError = intFieldError(endMinute, "Minute", 0, 59),
+                hourError = intFieldError(endHour, stringResource(R.string.tools_misc_hour), 0, 23),
+                minuteError = intFieldError(endMinute, stringResource(R.string.tools_misc_minute), 0, 59),
             )
         }
 
         ResultCard(
-            label = "Signed difference (calendar interval)",
+            label = stringResource(R.string.tools_misc_signed_difference),
             value = result?.let { r ->
-                (if (r.negative) "−" else "") + "${r.years} y · ${r.months} m · ${r.days} d"
+                str(
+                    context,
+                    R.string.tools_misc_calendar_interval_value,
+                    if (r.negative) "−" else "",
+                    r.years,
+                    r.months,
+                    r.days,
+                )
             },
             caption = result?.let { r ->
                 when {
-                    r.sameInstant -> "The two moments are identical"
-                    r.negative -> "Negative: the end is before the start"
-                    else -> "Positive: the end is after the start"
+                    r.sameInstant -> stringResource(R.string.tools_misc_caption_same_instant)
+                    r.negative -> stringResource(R.string.tools_misc_caption_negative)
+                    else -> stringResource(R.string.tools_misc_caption_positive)
                 }
             },
             error = error,
@@ -149,43 +183,56 @@ fun IntervalToolScreen(args: ToolArgs) {
                     val start = "$startYear-$startMonth-$startDay" + if (includeTime) " $startHour:$startMinute" else ""
                     val end = "$endYear-$endMonth-$endDay" + if (includeTime) " $endHour:$endMinute" else ""
                     args.onRecord(
-                        "Interval: $start → $end",
-                        "${if (r.negative) "−" else ""}${r.years} y ${r.months} m ${r.days} d " +
-                            "(${fmt.num(BigDecimal.valueOf(r.totalDays))} days)",
+                        str(context, R.string.tools_misc_record_interval, start, end),
+                        str(context, 
+                            R.string.tools_misc_record_interval_value,
+                            if (r.negative) "−" else "",
+                            r.years,
+                            r.months,
+                            r.days,
+                            totalDaysText.orEmpty(),
+                        ),
                     )
                 }
             },
         )
 
         if (result != null) {
-            ResultRow(label = "Total elapsed days", value = fmt.num(BigDecimal.valueOf(result.totalDays), precision = maxOf(fmt.precision, 10)))
-            ResultRow(label = "Total elapsed hours", value = fmt.num(BigDecimal.valueOf(result.totalHours), precision = maxOf(fmt.precision, 10)))
-            ResultRow(label = "Total elapsed minutes", value = fmt.num(BigDecimal.valueOf(result.totalMinutes), precision = maxOf(fmt.precision, 10)))
-            ResultRow(label = "Total elapsed seconds", value = fmt.num(BigDecimal.valueOf(result.totalSeconds), precision = maxOf(fmt.precision, 10)))
+            ResultRow(label = stringResource(R.string.tools_misc_total_elapsed_days), value = fmt.num(BigDecimal.valueOf(result.totalDays), precision = maxOf(fmt.precision, 10)))
+            ResultRow(label = stringResource(R.string.tools_misc_total_elapsed_hours), value = fmt.num(BigDecimal.valueOf(result.totalHours), precision = maxOf(fmt.precision, 10)))
+            ResultRow(label = stringResource(R.string.tools_misc_total_elapsed_minutes), value = fmt.num(BigDecimal.valueOf(result.totalMinutes), precision = maxOf(fmt.precision, 10)))
+            ResultRow(label = stringResource(R.string.tools_misc_total_elapsed_seconds), value = fmt.num(BigDecimal.valueOf(result.totalSeconds), precision = maxOf(fmt.precision, 10)))
             ResultRow(
-                label = "Weeks + days (elapsed)",
-                value = "${result.weeks} weeks ${result.remainingDays} days",
+                label = stringResource(R.string.tools_misc_weeks_days_elapsed),
+                value = stringResource(
+                    R.string.tools_misc_weeks_days_value,
+                    pluralStringResource(R.plurals.tools_misc_weeks_count, result.weeks.toInt(), result.weeks),
+                    pluralStringResource(R.plurals.tools_misc_days_count, result.remainingDays.toInt(), result.remainingDays),
+                ),
             )
             ResultRow(
-                label = "Business days (Mon–Fri)",
+                label = stringResource(R.string.tools_misc_business_days),
                 value = fmt.num(BigDecimal.valueOf(result.businessDays), precision = maxOf(fmt.precision, 10)),
                 emphasis = true,
             )
         }
 
         FormulaCard(
-            formula = "calendar interval = whole years / months / days between the dates\n" +
-                "total elapsed = exact days / hours / minutes / seconds",
-            explanation = "The two lines answer different questions: the calendar interval matches " +
-                "how people count dates (2024-01-01 → 2024-03-01 is 2 months), while the total " +
-                "elapsed figures count the exact time between the two moments. Business days " +
-                "count Monday–Friday dates from the start (inclusive) to the end (exclusive); " +
-                "there is no holiday calendar, so public holidays are not subtracted.",
+            formula = stringResource(R.string.explain_datetime_interval_formula),
+            explanation = stringResource(
+                R.string.explain_datetime_interval_explanation,
+                "2024-01-01 → 2024-03-01",
+            ),
         )
 
-        result?.notes?.forEach { InfoNote(it) }
+        localizedEngineNotes(result?.notes.orEmpty(), DateTimeExplanationProse::text)
+            .forEach { InfoNote(it) }
         if (result == null) {
-            InfoNote("Enter a start and an end date to see the difference.")
+            InfoNote(stringResource(R.string.tools_misc_info_interval_empty))
         }
     }
 }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

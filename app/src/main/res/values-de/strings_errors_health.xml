@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fehlermeldungen der Gesundheits-Engine (deutsche Übersetzung).
+    Schlüsselnamen, Platzhalter, Formatzeichen und Einheiten entsprechen
+    values/strings_errors_health.xml. Schlüsselformat:
+    error_health_<tool>_<code>.
+-->
+<resources>
+    <!-- BMI -->
+    <string name="error_health_bmi_height_not_positive">Die Körpergröße muss größer als null sein</string>
+    <string name="error_health_bmi_height_out_of_range">Die Körpergröße muss zwischen 50 cm und 250 cm liegen</string>
+    <string name="error_health_bmi_body_mass_not_positive">Die Körpermasse muss größer als null sein</string>
+    <string name="error_health_bmi_body_mass_out_of_range">Die Körpermasse muss zwischen 1 kg und 500 kg liegen</string>
+
+    <!-- Körperfett -->
+    <string name="error_health_bodyfat_height_not_positive">Die Körpergröße muss größer als null sein</string>
+    <string name="error_health_bodyfat_neck_not_positive">Der Halsumfang muss größer als null sein</string>
+    <string name="error_health_bodyfat_male_abdomen_missing">Die männliche Formel benötigt einen Bauchumfang</string>
+    <string name="error_health_bodyfat_abdomen_not_positive">Der Bauchumfang muss größer als null sein</string>
+    <string name="error_health_bodyfat_abdomen_not_greater_than_neck">Der Bauchumfang muss größer als der Halsumfang sein</string>
+    <string name="error_health_bodyfat_female_waist_missing">Die weibliche Formel benötigt einen Taillenumfang</string>
+    <string name="error_health_bodyfat_female_hip_missing">Die weibliche Formel benötigt einen Hüftumfang</string>
+    <string name="error_health_bodyfat_waist_not_positive">Der Taillenumfang muss größer als null sein</string>
+    <string name="error_health_bodyfat_hip_not_positive">Der Hüftumfang muss größer als null sein</string>
+    <string name="error_health_bodyfat_waist_plus_hip_not_greater_than_neck">Taillenumfang und Hüftumfang zusammen müssen größer als der Halsumfang sein</string>
+    <string name="error_health_bodyfat_measurements_out_of_range">Die Maße liegen außerhalb des unterstützten Bereichs</string>
+    <string name="error_health_bodyfat_body_mass_not_positive">Die Körpermasse muss größer als null sein</string>
+
+    <!-- Kalorien -->
+    <string name="error_health_calorie_unknown_activity">Unbekannte Aktivität</string>
+    <string name="error_health_calorie_body_mass_not_positive">Die Körpermasse muss größer als null sein</string>
+    <string name="error_health_calorie_body_mass_out_of_range">Die Körpermasse muss zwischen 20 kg und 400 kg liegen</string>
+    <string name="error_health_calorie_duration_not_positive">Die Dauer muss größer als null sein</string>
+    <string name="error_health_calorie_met_not_positive">Der MET-Wert muss größer als null sein</string>
+</resources>

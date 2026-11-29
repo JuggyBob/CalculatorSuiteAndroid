@@ -11,35 +11,37 @@ import com.calcsuite.core.Rat
  * cancelling**. That is deliberate: in `(x^2 - 4) / (x - 2)` the factor `x - 2`
  * appears in both, and cancelling it would silently put `2` back into the
  * domain even though the original expression is undefined there. Keeping both
- * polynomials means the zeros of the denominator stay excluded.
+ * polynomials means the zeros of the denominator stay excluded. [domain]
+ * carries any additional excluded points introduced by operations such as a
+ * negative power, without changing the represented value.
  */
-class RatFun(val num: Poly, val den: Poly) {
+class RatFun(val num: Poly, val den: Poly, val domain: Poly = Poly.ONE) {
 
     companion object {
         val ONE = RatFun(Poly.ONE, Poly.ONE)
     }
 
-    /** The product of two rational functions. */
-    operator fun times(other: RatFun): RatFun = RatFun(num * other.num, den * other.den)
+    /** The product of two rational functions, including both original domains. */
+    operator fun times(other: RatFun): RatFun =
+        RatFun(num * other.num, den * other.den, domain * other.domain)
 
-    /** The value at [x], or null when the denominator vanishes there. */
+    /** The value at [x], or null when the expression is undefined there. */
     fun evaluate(x: Rat): Rat? {
-        val d = den.evaluate(x)
-        if (d.isZero()) return null
-        return num.evaluate(x) / d
+        if (den.evaluate(x).isZero() || domain.evaluate(x).isZero()) return null
+        return num.evaluate(x) / den.evaluate(x)
     }
 
     /** The sign of the function at [x]; 0 when it is zero, null when undefined. */
     fun signAt(x: Rat): Int? {
         val d = den.evaluate(x)
-        if (d.isZero()) return null
+        if (d.isZero() || domain.evaluate(x).isZero()) return null
         // The sign of a quotient is the sign of its numerator times the sign of
         // its denominator.
         return num.evaluate(x).signum() * d.signum()
     }
 
-    /** True when the function has a pole at [x]. */
-    fun isPoleAt(x: Rat): Boolean = den.evaluate(x).isZero()
+    /** True when the function has a pole or another excluded point at [x]. */
+    fun isPoleAt(x: Rat): Boolean = den.evaluate(x).isZero() || domain.evaluate(x).isZero()
 
     override fun toString(): String = "$num / $den"
 }
@@ -58,27 +60,27 @@ fun IExpr.toRationalFunction(variable: String): RatFun? {
         is IExpr.Num -> constant(value)
         is IExpr.Var ->
             if (name == variable) RatFun(Poly.monomial(1), Poly.ONE) else null
-        is IExpr.Neg -> a.toRationalFunction(variable)?.let { RatFun(it.num * Rat.of(-1L), it.den) }
+        is IExpr.Neg -> a.toRationalFunction(variable)?.let { RatFun(it.num * Rat.of(-1L), it.den, it.domain) }
         is IExpr.Add -> {
             val a = a.toRationalFunction(variable) ?: return null
             val b = b.toRationalFunction(variable) ?: return null
-            RatFun(a.num * b.den + b.num * a.den, a.den * b.den)
+            RatFun(a.num * b.den + b.num * a.den, a.den * b.den, a.domain * b.domain)
         }
         is IExpr.Sub -> {
             val a = a.toRationalFunction(variable) ?: return null
             val b = b.toRationalFunction(variable) ?: return null
-            RatFun(a.num * b.den - b.num * a.den, a.den * b.den)
+            RatFun(a.num * b.den - b.num * a.den, a.den * b.den, a.domain * b.domain)
         }
         is IExpr.Mul -> {
             val a = a.toRationalFunction(variable) ?: return null
             val b = b.toRationalFunction(variable) ?: return null
-            RatFun(a.num * b.num, a.den * b.den)
+            RatFun(a.num * b.num, a.den * b.den, a.domain * b.domain)
         }
         is IExpr.Div -> {
             val a = a.toRationalFunction(variable) ?: return null
             val b = b.toRationalFunction(variable) ?: return null
             if (b.num.isZero()) return null   // division by zero
-            RatFun(a.num * b.den, a.den * b.num)
+            RatFun(a.num * b.den, a.den * b.num, a.domain * b.domain)
         }
         is IExpr.Pow -> {
             val exponent = (b as? IExpr.Num)?.value?.toBigIntegerOrNull() ?: return null
@@ -95,7 +97,10 @@ fun IExpr.toRationalFunction(variable: String): RatFun? {
                 var acc = constant(Rat.ONE)
                 repeat(positive) { acc = acc * (base.toRationalFunction(variable) ?: return null) }
                 if (acc.num.isZero()) return null
-                RatFun(acc.den, acc.num)
+                // The reciprocal has the positive power's denominator as its
+                // numerator, but the base's excluded points must remain excluded.
+                // Those points lived in acc.den, which is no longer the divisor.
+                RatFun(acc.den, acc.num, acc.den * acc.domain)
             }
         }
         is IExpr.Call -> null

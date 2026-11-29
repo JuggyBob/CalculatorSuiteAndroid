@@ -1,8 +1,9 @@
 package com.calcsuite.engine.finance
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysFinance
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.map
 import com.calcsuite.core.ok
 import com.calcsuite.data.RatesSnapshot
@@ -59,21 +60,55 @@ object CurrencyEngine {
         snapshot: RatesSnapshot,
     ): CalcResult<Conversion> {
         val from = CurrencyCatalog.byCode(fromCode)
-            ?: return err(ErrorKind.InvalidInput, "Unknown currency $fromCode")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown currency $fromCode",
+                EngineErrorKeysFinance.CURRENCY_UNKNOWN_CURRENCY,
+                fromCode,
+            )
         val to = CurrencyCatalog.byCode(toCode)
-            ?: return err(ErrorKind.InvalidInput, "Unknown currency $toCode")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown currency $toCode",
+                EngineErrorKeysFinance.CURRENCY_UNKNOWN_CURRENCY,
+                toCode,
+            )
         if (amount.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Amount must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Amount must not be negative",
+                EngineErrorKeysFinance.CURRENCY_AMOUNT_NEGATIVE,
+            )
         }
         val fromRate = snapshot.rateFor(from.code)
-            ?: return err(ErrorKind.InvalidInput, "No exchange rate available for ${from.code}")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "No exchange rate available for ${from.code}",
+                EngineErrorKeysFinance.CURRENCY_NO_RATE,
+                from.code,
+            )
         val toRate = snapshot.rateFor(to.code)
-            ?: return err(ErrorKind.InvalidInput, "No exchange rate available for ${to.code}")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "No exchange rate available for ${to.code}",
+                EngineErrorKeysFinance.CURRENCY_NO_RATE,
+                to.code,
+            )
         if (fromRate.signum() <= 0) {
-            return err(ErrorKind.DivisionByZero, "The rate for ${from.code} is not positive")
+            return errLocalized(
+                ErrorKind.DivisionByZero,
+                "The rate for ${from.code} is not positive",
+                EngineErrorKeysFinance.CURRENCY_RATE_NOT_POSITIVE,
+                from.code,
+            )
         }
         if (toRate.signum() <= 0) {
-            return err(ErrorKind.DivisionByZero, "The rate for ${to.code} is not positive")
+            return errLocalized(
+                ErrorKind.DivisionByZero,
+                "The rate for ${to.code} is not positive",
+                EngineErrorKeysFinance.CURRENCY_RATE_NOT_POSITIVE,
+                to.code,
+            )
         }
         val exact = amount.multiply(toRate, MC).divide(fromRate, MC)
         val pair = toRate.divide(fromRate, MC)
@@ -100,7 +135,12 @@ object CurrencyEngine {
     /** Same as [displayRound] but resolves the currency from its code. */
     fun roundToMinorUnits(value: BigDecimal, code: String): CalcResult<BigDecimal> {
         val currency = CurrencyCatalog.byCode(code)
-            ?: return err(ErrorKind.InvalidInput, "Unknown currency $code")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown currency $code",
+                EngineErrorKeysFinance.CURRENCY_UNKNOWN_CURRENCY,
+                code,
+            )
         return ok(displayRound(value, currency))
     }
 
@@ -147,7 +187,13 @@ object CurrencyEngine {
 
     /** Converts a percentage change of a base rate (used by the UI hint row). */
     fun percentChange(from: BigDecimal, to: BigDecimal): CalcResult<BigDecimal> {
-        if (from.signum() == 0) return err(ErrorKind.DivisionByZero, "The starting rate is zero")
+        if (from.signum() == 0) {
+            return errLocalized(
+                ErrorKind.DivisionByZero,
+                "The starting rate is zero",
+                EngineErrorKeysFinance.CURRENCY_STARTING_RATE_ZERO,
+            )
+        }
         return ok(to.subtract(from, MC).divide(from, MC).multiply(HUNDRED, MC))
     }
 }

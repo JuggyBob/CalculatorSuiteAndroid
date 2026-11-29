@@ -10,6 +10,7 @@ import com.calcsuite.engine.calculus.DifferentiationEngine
 import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.engine.calculus.NodePrinter
+import com.calcsuite.engine.calculus.Simplifier
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -140,7 +141,20 @@ object ConstantCoefficientSolver {
      * found the same way here as anywhere else in the app.
      */
     fun characteristicRoots(polynomial: Poly): List<CharacteristicRoot> {
-        val roots = PolyRoots.complexRoots(polynomial)
+        // Snap before grouping: a repeated root returned as ±(1 ± 4e-9)i
+        // must be recognised as the same root twice, not as four roots.
+        val roots = PolyRoots.complexRoots(polynomial).map { root ->
+            // A genuinely tiny *real* root (2⁻⁶⁴, for example) must survive;
+            // only the real part of a complex root is snapped to zero.
+            val complex = abs(root.im) >= 1e-8
+            val real = if (complex && abs(root.re) < 1e-8) 0.0 else root.re
+            val imag = when {
+                abs(root.im) < 1e-8 -> 0.0
+                abs(abs(root.im) - 1.0) < 1e-8 -> if (root.im < 0) -1.0 else 1.0
+                else -> root.im
+            }
+            ComplexNum(real, imag)
+        }
         // A repeated root is one entry with a multiplicity, rather than
         // several entries, because the homogeneous solution needs a different
         // factor for each one. A conjugate pair stays as two entries here and
@@ -156,9 +170,7 @@ object ConstantCoefficientSolver {
                 grouped.add(root to 1)
             }
         }
-        return grouped.map { (root, count) ->
-            CharacteristicRoot(root.re, root.im, count)
-        }
+        return grouped.map { (root, count) -> CharacteristicRoot(root.re, root.im, count) }
     }
 
     fun pairConjugates(roots: List<CharacteristicRoot>): List<CharacteristicRoot> {
@@ -187,7 +199,14 @@ object ConstantCoefficientSolver {
             used[i] = true
             if (partner >= 0) {
                 used[partner] = true
-                paired.add(root.copy(multiplicity = maxOf(root.multiplicity, roots[partner].multiplicity)))
+                // Keep the positive angle: cos(x) and sin(x) read the same
+                // as cos(−x) and −sin(x), without a minus in the basis.
+                paired.add(
+                    root.copy(
+                        imaginary = abs(root.imaginary),
+                        multiplicity = maxOf(root.multiplicity, roots[partner].multiplicity),
+                    ),
+                )
             } else {
                 paired.add(root)
             }
@@ -199,7 +218,8 @@ object ConstantCoefficientSolver {
      * The basis functions of the homogeneous solution.
      *
      * A real root r of multiplicity m gives `x^k·e^(r·x)` for k = 0..m−1, and
-     * a complex pair a ± bi gives `e^(a·x)·cos(b·x)` and `e^(a·x)·sin(b·x)`.
+     * a complex pair a ± bi of multiplicity m gives
+     * `x^k·e^(a·x)·cos(b·x)` and `x^k·e^(a·x)·sin(b·x)` for k = 0..m−1.
      */
     fun homogeneousBasis(roots: List<CharacteristicRoot>, x: String): List<Node> {
         val basis = mutableListOf<Node>()
@@ -215,14 +235,26 @@ object ConstantCoefficientSolver {
             } else {
                 val exponential = Node.Fun("exp", listOf(Node.Mul(Node.Num(root.real), Node.Var(x))))
                 val angle = Node.Mul(Node.Num(root.imaginary), Node.Var(x))
-                basis.add(Node.Mul(exponential, Node.Fun("cos", listOf(angle))))
-                basis.add(Node.Mul(exponential, Node.Fun("sin", listOf(angle))))
+                for (k in 0 until root.multiplicity) {
+                    val cosine = Node.Mul(exponential, Node.Fun("cos", listOf(angle)))
+                    val sine = Node.Mul(exponential, Node.Fun("sin", listOf(angle)))
+                    if (k == 0) {
+                        basis.add(cosine)
+                        basis.add(sine)
+                    } else {
+                        val power = Node.Pow(Node.Var(x), Node.Num(k.toDouble()))
+                        basis.add(Node.Mul(power, cosine))
+                        basis.add(Node.Mul(power, sine))
+                    }
+                }
             }
         }
-        return basis
+        // exp(0·x)·cos(1·x) is mathematically cos(x) but reads as machine
+        // output. Simplify each basis function once, for the steps, the
+        // condition solving and the final answer alike.
+        return basis.map { Simplifier.simplify(it) }
     }
 
-    /** The homogeneous solution, rendered. */
     /** The homogeneous solution, rendered. */
     fun renderHomogeneous(roots: List<CharacteristicRoot>): String {
         val terms = mutableListOf<String>()
@@ -236,8 +268,11 @@ object ConstantCoefficientSolver {
                 val exponential = exponentialText(root.real)
                 val angle = angleText(root.imaginary)
                 val prefix = if (root.real == 0.0) "" else "$exponential\u00B7"
-                terms.add("${prefix}cos($angle)")
-                terms.add("${prefix}sin($angle)")
+                for (k in 0 until root.multiplicity) {
+                    val powerPrefix = if (k == 0) "" else "${powerText(k)}\u00B7"
+                    terms.add("$powerPrefix${prefix}cos($angle)")
+                    terms.add("$powerPrefix${prefix}sin($angle)")
+                }
             }
         }
         return terms.joinToString(" + ")

@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к инструментам математического анализа. Ключи совпадают
+    с исходным файлом values/strings_explain_calculus.xml. Формулы, обозначения,
+    имена переменных, числа и аргументы (%1$s, %2$d, ...) не переводятся.
+-->
+<resources>
+    <!-- Производная -->
+    <string name="explain_calculus_derivative_definition">Производная показывает, как быстро меняется функция. Это наклон касательной к кривой в точке, найденный как предел наклона хорды при сближении двух точек.</string>
+    <string name="explain_calculus_derivative_symbol_0">производная f по x</string>
+    <string name="explain_calculus_derivative_symbol_1">продифференцировать следующее выражение по x</string>
+    <string name="explain_calculus_derivative_symbol_2">малое изменение x, используемое в проверке центральной разностью</string>
+    <string name="explain_calculus_derivative_symbol_3">точка, в которой измеряется наклон</string>
+    <string name="explain_calculus_derivative_condition_0">Выражение должно разбираться как функция выбранной переменной.</string>
+    <string name="explain_calculus_derivative_condition_1">Чтобы был определён наклон касательной, указанный выше предел должен существовать в этой точке.</string>
+    <string name="explain_calculus_derivative_condition_2">Частная производная фиксирует все остальные переменные.</string>
+    <string name="explain_calculus_derivative_method">Выражение разбирается в дерево и дифференцируется по правилам суммы, произведения, частного, степени и цепочки. Полученная производная упрощается перед выводом, а в решении указано использованное правило.</string>
+    <string name="explain_calculus_derivative_step_no_result">Производная не получена. Проверьте, разбирается ли выражение и содержит ли оно известную дифференциатору функцию.</string>
+    <!-- Метки правил дифференцирования. Математическая запись — позиционный
+         аргумент, не переводится. -->
+    <string name="explain_calculus_derivative_step_rule_sum_difference">Правило суммы/разности: дифференцируйте каждый член отдельно.</string>
+    <string name="explain_calculus_derivative_step_rule_product">Правило произведения: %1$s</string>
+    <string name="explain_calculus_derivative_step_rule_quotient">Правило частного: %1$s</string>
+    <string name="explain_calculus_derivative_step_rule_power_chain">Правило степени/цепное правило: d/d%1$s a^b = a^b · (b\'·ln a + b·a\'/a).</string>
+    <string name="explain_calculus_derivative_step_rule_chain">Цепное правило: d/d%1$s f(g) = f\'(g)·g\'.</string>
+    <string name="explain_calculus_derivative_step_rule_constant">Производная постоянной равна 0.</string>
+    <string name="explain_calculus_derivative_interpretation">Ответ даёт наклон %1$s при любом %2$s, где он определён. Карточка «Проверки в точке» вычисляет и f, и f′ в выбранном значении.</string>
+    <string name="explain_calculus_derivative_verification">Карточка «Проверки в точке» сравнивает выведенное f′ в выбранном %1$s с центральной разностью (f(%1$s+h) − f(%1$s−h)) ÷ 2h при h = 1e-6. Совпадение в пределах 0,1 процента подтверждает символический ответ в этой точке.</string>
+    <string name="explain_calculus_derivative_limitations">Дифференцирование символично для функций, которые знает парсер; неизвестную функцию здесь продифференцировать нельзя. Численная проверка тестирует только одну точку, а повторное дифференцирование относится к инструменту ряда Тейлора.</string>
+
+    <!-- Интеграл -->
+    <string name="explain_calculus_integral_definition">Первообразная обращает дифференцирование: F′(x) = f(x). Определённый интеграл складывает знаковые площади между кривой и горизонтальной осью, поэтому площадь ниже оси считается отрицательной.</string>
+    <string name="explain_calculus_integral_symbol_0">неопределённый интеграл, семейство первообразных</string>
+    <string name="explain_calculus_integral_symbol_1">первообразная, производная которой равна f(x)</string>
+    <string name="explain_calculus_integral_symbol_2">постоянная интегрирования, одинаковая для всех первообразных</string>
+    <string name="explain_calculus_integral_symbol_3">нижний и верхний пределы определённого интеграла</string>
+    <string name="explain_calculus_integral_symbol_4">интегрируемая функция, называемая подынтегральной</string>
+    <string name="explain_calculus_integral_condition_0">На панели неопределённого интеграла указано, если не удалось распознать элементарную первообразную.</string>
+    <string name="explain_calculus_integral_condition_1">Для определённого интеграла функция f должна быть определена на всём интервале; особая точка внутри него выводится как сообщение, а не как значение.</string>
+    <string name="explain_calculus_integral_condition_2">Перестановка пределов меняет знак определённого интеграла.</string>
+    <string name="explain_calculus_integral_method">Неопределённый результат находится подбором известных шаблонов и упрощением первообразной. Определённый результат вычисляется численно с адаптивным уточнением по Симпсону, поэтому вычисление не сводится к подстановке в первообразную.</string>
+    <string name="explain_calculus_integral_step_no_result">Определённый результат не получен. Проверьте выражение и оба предела.</string>
+    <string name="explain_calculus_integral_interpretation">Неопределённое значение — это семейство функций, различающихся на константу. Для %1$s определённое значение — это знаковая площадь от %2$s до %3$s. Отрицательное значение означает, что большая часть кривой лежит ниже оси.</string>
+    <string name="explain_calculus_integral_verification_zero_width">Пределы равны, поэтому интервал имеет нулевую ширину и значение 0 следует без выборки функции.</string>
+    <string name="explain_calculus_integral_verification_simpson">Адаптивный метод Симпсона сравнивает оценку по всему интервалу с суммой двух оценок по половинам интервала. Он делит интервал, пока их относительная разность не станет меньше 1e-13, не более чем до глубины 24, и сообщает об особой точке, если значение в какой-либо точке выборки не определено.</string>
+    <string name="explain_calculus_integral_limitations">На панели неопределённого интеграла распознаются многочлены, 1/x, e^x, sin, cos, а также их суммы и умножение на константу; остальные выражения указываются как не имеющие элементарной первообразной. Определённые значения численные, даже если элементарная первообразная существует. Закрашенная полоса на графике — это изображение, а не вычисленное здесь значение.</string>
+
+    <!-- Предел -->
+    <string name="explain_calculus_limit_definition">Предел — это значение, к которому стремится функция при стремлении её переменной к точке. Для существования предела функция не обязана быть определённой в этой точке.</string>
+    <string name="explain_calculus_limit_symbol_0">оператор предела</string>
+    <string name="explain_calculus_limit_symbol_1">переменная стремится к точке с выбранной одной стороны или с обеих</string>
+    <string name="explain_calculus_limit_symbol_2">функция, поведение которой изучается</string>
+    <string name="explain_calculus_limit_symbol_3">значение, к которому стремится функция</string>
+    <string name="explain_calculus_limit_condition_0">Точка должна быть числом; Infinity и -Infinity задают стремление к бесконечности.</string>
+    <string name="explain_calculus_limit_condition_1">Прямая подстановка даёт предел только там, где функция непрерывна.</string>
+    <string name="explain_calculus_limit_condition_2">Для двустороннего предела значения слева и справа должны совпадать.</string>
+    <string name="explain_calculus_limit_method">Сначала инструмент пробует прямую подстановку. Если она не определена, он берёт выборки с выбранных сторон на малом расстоянии от точки или выборки больших значений переменной для предела в бесконечности.</string>
+    <string name="explain_calculus_limit_step_no_result">Предел не получен. Проверьте выражение и точку, к которой оно стремится.</string>
+    <string name="explain_calculus_limit_interpretation">Значение — это то, к чему стремится %1$s, когда %2$s стремится к %3$s. Слова «не существует» означают, что выбранные стороны дают разные значения или не найдена конечная тенденция.</string>
+    <string name="explain_calculus_limit_verification">Инструмент сообщает, какой метод он использовал. Для двустороннего численного предела он вычисляет f в точках %1$s ± 1e-4 и принимает ответ только если эти два значения отличаются не более чем на 1 процента в относительном выражении. В бесконечности он вычисляет значения при ±10⁶, а затем при величине в десять раз больше.</string>
+    <string name="explain_calculus_limit_limitations">Численный предел — это оценка по малому смещению, поэтому быстро меняющаяся или колеблющаяся функция может ввести в заблуждение. Инструмент не сокращает выражения вручную. Ответы для односторонних пределов зависят от выбранной стороны.</string>
+
+    <!-- Ряд -->
+    <string name="explain_calculus_series_definition">Бесконечный ряд — это сумма членов последовательности. Он сходится, когда его частичные суммы стремятся к конечному значению, и расходится в противном случае.</string>
+    <string name="explain_calculus_series_symbol_0">суммировать члены в заданном диапазоне индекса</string>
+    <string name="explain_calculus_series_symbol_1">постоянное отношение геометрического ряда</string>
+    <string name="explain_calculus_series_symbol_2">индекс, пробегающий от первого члена до последнего</string>
+    <string name="explain_calculus_series_symbol_3">введённые первый и последний индексы</string>
+    <string name="explain_calculus_series_symbol_4">значение члена при индексе %1$s</string>
+    <string name="explain_calculus_series_condition_0">Замкнутая формула применяется только к члену r^%1$s с числовым отношением r.</string>
+    <string name="explain_calculus_series_condition_1">Замкнутая формула для геометрического ряда требует |r| &lt; 1; иначе ряд расходится.</string>
+    <string name="explain_calculus_series_condition_2">Число членов частичной суммы ограничено 5000.</string>
+    <string name="explain_calculus_series_method">Движок распознаёт r^%1$s и применяет формулу геометрической суммы либо проверяет, убывают ли члены. Для любого другого члена он складывает конечное число членов и выводит эту частичную сумму.</string>
+    <string name="explain_calculus_series_step_no_result">Результат для ряда не получен. Проверьте выражение и оба индекса.</string>
+    <string name="explain_calculus_series_interpretation">Для %1$s решение сообщает, имеет ли ряд конечную сумму, и приводит замкнутую формулу, если она известна. Вердикт о частичной сумме — это лишь сумма по введённому диапазону, а не утверждение о бесконечном ряде.</string>
+    <string name="explain_calculus_series_verification">Для геометрического члена в решении указано отношение и сравнено |r| с 1 перед применением r^%1$s ÷ (1 − r). Для остальных членов сравнивается член при первом индексе с членом через 50 индексов, чтобы увидеть, стремятся ли члены к нулю.</string>
+    <string name="explain_calculus_series_limitations">Замкнутая формула есть только у геометрических членов. Остальные вердикты получены из конечной проверки величины членов, а не из общего доказательства сходимости; диапазоны свыше 5000 членов отклоняются.</string>
+
+    <!-- Ряд Тейлора -->
+    <string name="explain_calculus_taylor_definition">Ряд Тейлора представляет функцию в окрестности точки в виде суммы степеней (x − a). Его коэффициенты получаются из производных функции в этой точке. При a = 0 его называют рядом Маклорена.</string>
+    <string name="explain_calculus_taylor_symbol_0">центр разложения, здесь %1$s</string>
+    <string name="explain_calculus_taylor_symbol_1">k-я производная, вычисленная в центре</string>
+    <string name="explain_calculus_taylor_symbol_2">факториал k, на который делится эта производная</string>
+    <string name="explain_calculus_taylor_symbol_3">наибольшая сохраняемая степень, от 0 до 12</string>
+    <string name="explain_calculus_taylor_symbol_4">точка вблизи центра, в которой используется ряд</string>
+    <string name="explain_calculus_taylor_condition_0">Функция должна быть определена в центре.</string>
+    <string name="explain_calculus_taylor_condition_1">Все производные до выбранного порядка должны быть символически дифференцируемыми.</string>
+    <string name="explain_calculus_taylor_condition_2">Порядок должен быть целым числом от 0 до 12.</string>
+    <string name="explain_calculus_taylor_method">Инструмент последовательно дифференцирует выражение, упрощает после каждого шага, вычисляет каждую производную в центре и делит её на k!. Все коэффициенты выведены в карточке «Члены».</string>
+    <string name="explain_calculus_taylor_step_no_result">Разложение не получено. Проверьте выражение, центр и порядок от 0 до 12.</string>
+    <string name="explain_calculus_taylor_interpretation">Для %1$s решение называет порядок, а карточка «Члены» перечисляет постоянный член и каждый коэффициент. Останов на этом порядке оставляет остаточный член, поэтому вдали от центра ряд является приближением.</string>
+    <string name="explain_calculus_taylor_verification">Карточка «Члены» выводит f(%1$s) и каждый коэффициент f⁽ᵏ⁾(%1$s) ÷ k!, так что их можно сравнить с производной введённой функции в центре. Если какая-то производная там не определена, в решении сказано об этом.</string>
+    <string name="explain_calculus_taylor_limitations">Коэффициенты вычисляются с двойной точностью, а не точно. Порядок ограничен 12, ряд надёжен только вблизи центра, и инструмент не оценивает остаточный член.</string>
+
+    <!-- Сумма и произведение -->
+    <string name="explain_calculus_sum_product_definition">Суммирование складывает значения выражения при каждом целом индексе в диапазоне. Знак произведения вместо этого умножает те же значения.</string>
+    <string name="explain_calculus_sum_product_symbol_0">суммировать члены в диапазоне индекса</string>
+    <string name="explain_calculus_sum_product_symbol_1">умножать множители в диапазоне индекса</string>
+    <string name="explain_calculus_sum_product_symbol_2">член или множитель, вычисленный при индексе %1$s</string>
+    <string name="explain_calculus_sum_product_symbol_3">первый и последний целые индексы</string>
+    <string name="explain_calculus_sum_product_symbol_4">индекс, который каждый раз увеличивается на единицу</string>
+    <string name="explain_calculus_sum_product_condition_0">Оба предела должны быть целыми числами, и верхний предел не должен быть меньше нижнего.</string>
+    <string name="explain_calculus_sum_product_condition_1">Каждый член или множитель в диапазоне должен быть определён.</string>
+    <string name="explain_calculus_sum_product_condition_2">Сумма ограничена 100000 членами, произведение — 5000 множителями.</string>
+    <string name="explain_calculus_sum_product_method">Движок вычисляет выражение при каждом целом индексе и накапливает сумму или произведение с двойной точностью. В решении указано, сколько значений использовано.</string>
+    <string name="explain_calculus_sum_product_step_no_sum">Сумма не получена. Проверьте выражение и оба индекса.</string>
+    <string name="explain_calculus_sum_product_interpretation">Ответ складывает или перемножает значения %1$s в точном введённом диапазоне. Изменение любого предела меняет число используемых значений.</string>
+    <string name="explain_calculus_sum_product_verification">В решении указано число вычисленных членов или множителей, поэтому диапазон можно сверить с вводом. Движок останавливается с ошибкой области определения при первом индексе, где выражение не определено.</string>
+    <string name="explain_calculus_sum_product_limitations">Результаты — накопления с двойной точностью, а не точные суммы или произведения. Поддерживается только один индекс. Диапазоны свыше 100000 членов для суммы или 5000 множителей для произведения отклоняются.</string>
+
+    <!-- Корни -->
+    <string name="explain_calculus_roots_definition">Корень функции — это значение x, при котором f(x) = 0. На графике это пересечение с горизонтальной осью или точка касания кривой оси.</string>
+    <string name="explain_calculus_roots_symbol_0">функция, нули которой ищутся</string>
+    <string name="explain_calculus_roots_symbol_1">значение, обращающее функцию в ноль</string>
+    <string name="explain_calculus_roots_symbol_2">концы интервала поиска</string>
+    <string name="explain_calculus_roots_symbol_3">короткий интервал, заведомо содержащий один корень</string>
+    <string name="explain_calculus_roots_condition_0">Концы интервала должны идти в порядке возрастания, и f должна быть определена внутри него.</string>
+    <string name="explain_calculus_roots_condition_1">Для метода бисекции f должна менять знак на интервале.</string>
+    <string name="explain_calculus_roots_condition_2">Функция должна быть непрерывна на интервале; разрыв может выглядеть как пересечение.</string>
+    <string name="explain_calculus_roots_method">Движок просматривает интервал в 2000 точках, делит пополам каждый интервал, где знак меняется, пока его ширина не станет 1e-12, и уточняет корень методом Ньютона. Результаты ближе 1e-8 объединяются.</string>
+    <string name="explain_calculus_roots_step_no_result">Корни не получены. Проверьте выражение и интервал поиска.</string>
+    <string name="explain_calculus_roots_interpretation">Каждое выведенное число обращает %1$s в ноль с точностью просмотра. Пустой результат означает, что в этом интервале не найдена смена знака, а не то, что у функции нет корней где-либо ещё.</string>
+    <string name="explain_calculus_roots_verification">Каждый корень получен из интервала, на котором функция меняет знак, и уточнён, пока ширина интервала не стала не более 1e-12. В решении указано число найденных корней и просмотренный интервал.</string>
+    <string name="explain_calculus_roots_limitations">Корень, который лишь касается оси, не меняя знака, не находится. Близкие корни могут слиться, комплексные корни выходят за рамки инструмента. Ищется только выбранный интервал.</string>
+
+    <!-- Экстремумы -->
+    <string name="explain_calculus_extrema_definition">Экстремум — это локальный максимум или локальный минимум. Во внутренней стационарной точке первая производная равна нулю, а вторая показывает, какой это тип точки.</string>
+    <string name="explain_calculus_extrema_symbol_0">первая производная, равная нулю в стационарной точке</string>
+    <string name="explain_calculus_extrema_symbol_1">вторая производная, знак которой определяет тип точки</string>
+    <string name="explain_calculus_extrema_symbol_2">положение стационарной точки</string>
+    <string name="explain_calculus_extrema_symbol_3">интервал, в котором ищутся стационарные точки</string>
+    <string name="explain_calculus_extrema_condition_0">Функция должна быть символически дифференцируема в рассматриваемых точках.</string>
+    <string name="explain_calculus_extrema_condition_1">Точка должна лежать внутри выбранного интервала; концы не проверяются.</string>
+    <string name="explain_calculus_extrema_condition_2">Ненулевая вторая производная необходима, чтобы отнести точку к максимуму или минимуму.</string>
+    <string name="explain_calculus_extrema_method">Инструмент дифференцирует f, ищет корни f′ внутри интервала и вычисляет f в каждом из них. Он классифицирует каждую точку по f″, если её можно вычислить, а иначе — по центральной разности f′.</string>
+    <string name="explain_calculus_extrema_step_no_result">Стационарные точки не получены. Проверьте выражение и интервал.</string>
+    <string name="explain_calculus_extrema_interpretation">Каждая строка для %1$s содержит x, значение f(x) и классификацию. Результат локальный: соседняя точка или точка вне интервала может быть выше или ниже.</string>
+    <string name="explain_calculus_extrema_verification">Каждая точка — корень выведенной первой производной внутри интервала, а её тип определяется знаком второй производной в этой точке. В решении приведены f′ и число найденных точек.</string>
+    <string name="explain_calculus_extrema_limitations">Концы интервала и нестационарные изломы не рассматриваются. Проверка может пропустить стационарную точку, в которой f′ касается нуля, не меняя знака, а f″ = 0 сообщается как стационарная точка, а не как определённый максимум или минимум.</string>
+
+    <!-- График -->
+    <string name="explain_calculus_graph_definition">График показывает значение функции в зависимости от её переменной. На одном рисунке можно также показать производную пунктирной кривой и закрасить площадь под функцией между двумя пределами.</string>
+    <string name="explain_calculus_graph_symbol_0">сплошная кривая, которая строится</string>
+    <string name="explain_calculus_graph_symbol_1">пунктирная кривая — символическая производная f</string>
+    <string name="explain_calculus_graph_symbol_2">горизонтальная ось; график всегда строится вдоль x</string>
+    <string name="explain_calculus_graph_symbol_3">пределы закрашенной полосы под кривой</string>
+    <string name="explain_calculus_graph_condition_0">Выражение должно разбираться; иначе инструмент сообщает, что строить нечего.</string>
+    <string name="explain_calculus_graph_condition_1">В графике независимой переменной считается x, даже если в выражении есть другие буквы.</string>
+    <string name="explain_calculus_graph_condition_2">Отображаются только конечные значения в точках выборки. Неопределённые, бесконечные и очень большие значения разрывают кривую, а не дают пик.</string>
+    <string name="explain_calculus_graph_method">Функция выбирается по всей видимой ширине в от 120 до 900 точек, и линия разрывается везде, где значение непригодно. Производная находится символически и рисуется пунктиром. Закрашенная полоса использует 240 отсчётов, ограниченных видимым интервалом x.</string>
+    <string name="explain_calculus_graph_step_parse_failure">Выражение не разобрано, поэтому кривая не построена.</string>
+    <string name="explain_calculus_graph_step_plotted">Построен график f = %1$s в видимой области x.</string>
+    <string name="explain_calculus_graph_step_derivative">Нарисована пунктирная производная f′ = %1$s.</string>
+    <string name="explain_calculus_graph_interpretation">Сплошная кривая показывает %1$s в текущем виде. Перетаскивайте, чтобы сдвинуть график, и сводите пальцы, чтобы приблизить точку касания. Кнопка «Сбросить вид» возвращает обе оси к диапазону от −10 до 10.</string>
+    <string name="explain_calculus_graph_verification">При построении функция вычисляется в 120–900 значениях x по всему виду, а неопределённые, бесконечные и превышающие 1e12 значения пропускаются. Закрашивание использует 240 отсчётов внутри видимого окна, а индикатор вычисляет f в нижнем пределе напрямую. Это проверки построения, а не решения.</string>
+    <string name="explain_calculus_graph_limitations">В графике используется только x. Выборка может пропустить узкие пики или быстрые колебания между точками, поэтому рисунок — иллюстрация, а не доказательство. Закрашенная полоса строится по отсчётам и не является значением адаптивного Симпсона из инструмента интегралов.</string>
+
+    <!-- Комплексные числа: арифметика -->
+    <string name="explain_calculus_complex_arithmetic_definition">Арифметика комплексных чисел расширяет вещественные числа добавлением мнимой части, причём i² = −1. Она необходима для плоскости, многочленов и показательной функции.</string>
+    <string name="explain_calculus_complex_arithmetic_symbol_0">мнимая единица, причём i² = −1</string>
+    <string name="explain_calculus_complex_arithmetic_symbol_1">сопряжённое к z число, равное a − bi</string>
+    <string name="explain_calculus_complex_arithmetic_condition_0">Делитель должен быть ненулевым.</string>
+    <string name="explain_calculus_complex_arithmetic_method">Действуют обычные правила арифметики с учётом i² = −1, а знаменатель рационализируется умножением на сопряжённое число.</string>
+    <string name="explain_calculus_complex_arithmetic_step_a">a = %1$s, b = %2$s.</string>
+    <string name="explain_calculus_complex_arithmetic_step_result">Результат: %1$s.</string>
+    <string name="explain_calculus_complex_arithmetic_interpretation">Модуль — это расстояние от начала координат, аргумент — угол, поэтому комплексное число — это точка и длина с направлением.</string>
+    <string name="explain_calculus_complex_arithmetic_limitations">Логарифм, корни и степени берутся на главной ветви, то есть значение с мнимой частью между −π и π. Остальные значения отличаются на кратные 2πi.</string>
+
+    <!-- Комплексные числа: голоморфность -->
+    <string name="explain_calculus_complex_holomorphic_definition">Комплексная функция голоморфна там, где её можно продифференцировать как функцию комплексного переменного. Условием этого являются уравнения Коши — Римана.</string>
+    <string name="explain_calculus_complex_holomorphic_symbol_0">вещественная и мнимая части функции</string>
+    <string name="explain_calculus_complex_holomorphic_condition_0">Функция должна быть определена и дифференцируема в окрестности точки, в стороне от разрезов ветвей.</string>
+    <string name="explain_calculus_complex_holomorphic_method">Четыре частные производные берутся конечными разностями с малым шагом, после чего сравниваются обе части каждого уравнения.</string>
+    <string name="explain_calculus_complex_holomorphic_step_derivatives">Функция вычислена в точке, а частные производные взяты с шагом %1$s.</string>
+    <string name="explain_calculus_complex_holomorphic_step_residual">Невязка |uₓ − v_y| + |u_y + vₓ| равна %1$s.</string>
+    <string name="explain_calculus_complex_holomorphic_interpretation">Когда невязка мала, оба уравнения выполнены с точностью проверки — этого и ожидают от функции, голоморфной в этой точке.</string>
+    <string name="explain_calculus_complex_holomorphic_verification">Невязка — это прямая численная проверка обоих уравнений в этой точке.</string>
+    <string name="explain_calculus_complex_holomorphic_limitations">Это численная проверка в одной точке, а не доказательство. Тот факт, что в одной точке уравнения случайно выполняются, ничего не говорит о функции в других точках, а конечные разности могут дать ошибочный результат для функции, которая не дифференцируема.</string>
+
+    <!-- Комплексные числа: контурный интеграл -->
+    <string name="explain_calculus_complex_contour_definition">Контурный интеграл суммирует значения комплексной функции вдоль кривой в комплексной плоскости.</string>
+    <string name="explain_calculus_complex_contour_symbol_0">контур, заданный как z(t)</string>
+    <string name="explain_calculus_complex_contour_symbol_1">производная кривой, которая несёт направление и длину каждого малого участка</string>
+    <string name="explain_calculus_complex_contour_condition_0">Функция должна быть определена вдоль всего контура.</string>
+    <string name="explain_calculus_complex_contour_condition_1">Результат зависит от направления обхода контура и от выбранного контура.</string>
+    <string name="explain_calculus_complex_contour_method">Функция стягивается на кривую, умножается на производную кривой и интегрируется по адаптивному правилу Симпсона.</string>
+    <string name="explain_calculus_complex_contour_step_curve">Кривая: (x(t), y(t)) = (%1$s, %2$s).</string>
+    <string name="explain_calculus_complex_contour_step_integral">Интеграл равен %1$s.</string>
+    <string name="explain_calculus_complex_contour_interpretation">Если внутри простого замкнутого контура у функции есть полюс, интеграл равен 2πi, умноженному на вычет, и не зависит от точной формы контура.</string>
+    <string name="explain_calculus_complex_contour_limitations">Результат — численное приближение контурного интеграла, а не замкнутая формула.</string>
+
+    <!-- Комплексные числа: вычет -->
+    <string name="explain_calculus_complex_residue_definition">Вычет — это коэффициент при (z − z₀)⁻¹ в разложении функции в окрестности полюса. Именно его учитывает теорема о вычетах.</string>
+    <string name="explain_calculus_complex_residue_symbol_0">рассматриваемая точка</string>
+    <string name="explain_calculus_complex_residue_symbol_1">порядок полюса</string>
+    <string name="explain_calculus_complex_residue_condition_0">Чтобы вычет имел смысл, точка должна быть особой точкой функции.</string>
+    <string name="explain_calculus_complex_residue_method">Предел (z − z₀)ᵏ·f(z) берётся по нескольким направлениям с уменьшающимся шагом, после чего значения усредняются.</string>
+    <string name="explain_calculus_complex_residue_interpretation">Теорема о вычетах утверждает, что интеграл функции по простому замкнутому контуру равен 2πi, умноженному на сумму вычетов полюсов внутри него.</string>
+    <string name="explain_calculus_complex_residue_limitations">Вычет — численная оценка предела, причём предел берётся лишь по нескольким направлениям. Это не символическое вычисление коэффициента.</string>
+
+    <!-- Уравнения в частных производных: одно измерение -->
+    <string name="explain_calculus_pde_1d_definition">Уравнение теплопроводности описывает, как тепло распространяется вдоль стержня, а волновое уравнение — как волна бежит по струне.</string>
+    <string name="explain_calculus_pde_1d_symbol_0">моделируемая величина, например температура</string>
+    <string name="explain_calculus_pde_1d_symbol_1">шаг по пространству</string>
+    <string name="explain_calculus_pde_1d_symbol_2">шаг по времени</string>
+    <string name="explain_calculus_pde_1d_condition_0">Шаг по времени должен удовлетворять условию устойчивости, иначе числа растут вместо того, чтобы стабилизироваться.</string>
+    <string name="explain_calculus_pde_1d_condition_1">Должны быть заданы начальное условие и оба граничных значения.</string>
+    <string name="explain_calculus_pde_1d_interpretation">Каждая строка рисунка — форма стержня в один момент времени; вместе строки показывают, как эта форма меняется.</string>
+    <string name="explain_calculus_pde_1d_verification">Граничные значения накладываются на каждом шаге, поэтому численное решение удовлетворяет им точно.</string>
+    <string name="explain_calculus_pde_1d_limitations">Это численная аппроксимация с погрешностью усечения порядка Δx² по пространству. Это не точное решение уравнения.</string>
+
+    <!-- Уравнения в частных производных: два измерения -->
+    <string name="explain_calculus_pde_2d_definition">Уравнение Лапласа говорит, что значение равно среднему значений в соседних точках, а уравнение Пуассона добавляет источник.</string>
+    <string name="explain_calculus_pde_2d_symbol_0">моделируемая величина</string>
+    <string name="explain_calculus_pde_2d_symbol_1">источник, для уравнения Пуассона</string>
+    <string name="explain_calculus_pde_2d_condition_0">Граничные значения должны быть заданы, иначе задача не имеет единственного решения.</string>
+    <string name="explain_calculus_pde_2d_condition_1">Релаксация останавливается, когда значения перестают меняться, поэтому ответ точен в пределах заданной погрешности.</string>
+    <string name="explain_calculus_pde_2d_interpretation">Рисунок показывает стационарное состояние: форму, которую величина принимает, когда перестаёт меняться.</string>
+    <string name="explain_calculus_pde_2d_verification">Релаксация никогда не меняет граничные значения, поэтому они выполняются точно.</string>
+    <string name="explain_calculus_pde_2d_limitations">Это численная аппроксимация. Область — квадрат, а граница задана одним выражением сразу на всех четырёх сторонах.</string>
+
+    <!-- Ряд Фурье -->
+    <string name="explain_calculus_fourier_series_definition">Ряд Фурье представляет периодическую функцию в виде суммы синусов и косинусов, периоды которых являются целыми долями периода функции.</string>
+    <string name="explain_calculus_fourier_series_symbol_0">период функции</string>
+    <string name="explain_calculus_fourier_series_symbol_1">коэффициенты косинусов и синусов n-й гармоники</string>
+    <string name="explain_calculus_fourier_series_symbol_2">число сохранённых гармоник</string>
+    <string name="explain_calculus_fourier_series_condition_0">Функция должна быть периодической с периодом T, чтобы ряд сходился к ней.</string>
+    <string name="explain_calculus_fourier_series_condition_1">Коэффициенты находятся численным интегрированием, поэтому это оценки, а не точные значения.</string>
+    <string name="explain_calculus_fourier_series_method">Каждый коэффициент — это интеграл функции, умноженный на базисную функцию и делённый на период. Интегралы вычисляются по фиксированному составному правилу Симпсона с числом отрезков, достаточным для сохранённой высшей гармоники.</string>
+    <string name="explain_calculus_fourier_series_step_basis">Функция разлагается по базису cos(2πnx/T) и sin(2πnx/T), который повторяется с периодом T = %1$s.</string>
+    <string name="explain_calculus_fourier_series_step_constant">Постоянный член:</string>
+    <string name="explain_calculus_fourier_series_step_a0">  a₀ = (2/T)·∫ f(x) dx = %1$s</string>
+    <string name="explain_calculus_fourier_series_step_a">  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_b">  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_truncated">Усечённый ряд:</string>
+    <string name="explain_calculus_fourier_series_step_rendered">  %1$s</string>
+    <string name="explain_calculus_fourier_series_step_rms">Среднеквадратичная разность между функцией и усечённым рядом за один период равна %1$s.</string>
+    <string name="explain_calculus_fourier_series_interpretation">Постоянный член — это среднее значение функции за один период, а первая гармоника — наибольший размах формы. Каждая следующая гармоника добавляет более мелкие детали.</string>
+    <string name="explain_calculus_fourier_series_verification">Разность между функцией и усечённым рядом измерена за один период и равна %1$s.</string>
+    <string name="explain_calculus_fourier_series_limitations">Коэффициенты численные, и ряд сходится к функции только там, где функция периодична и достаточно гладка. У разрыва ряд даёт выброс — это эффект Гиббса, и выброс не уменьшается при добавлении членов.</string>
+
+    <!-- Дискретное преобразование Фурье -->
+    <string name="explain_calculus_fourier_transform_definition">Дискретное преобразование Фурье превращает список отсчётов в список амплитуд и фаз — по одной на каждую частоту в списке.</string>
+    <string name="explain_calculus_fourier_transform_symbol_0">число отсчётов</string>
+    <string name="explain_calculus_fourier_transform_symbol_1">значение преобразования в k-м спектральном отсчёте</string>
+    <string name="explain_calculus_fourier_transform_symbol_2">шаг частотных отсчётов, равный 1, делённому на длину интервала выборки</string>
+    <string name="explain_calculus_fourier_transform_condition_0">Отсчёты должны быть равноотстоящими по времени.</string>
+    <string name="explain_calculus_fourier_transform_condition_1">Преобразование описывает отсчёты, а не функцию между ними.</string>
+    <string name="explain_calculus_fourier_transform_condition_2">Для быстрого алгоритма число отсчётов должно быть степенью двойки; иначе используется прямое преобразование, дающее тот же ответ.</string>
+    <string name="explain_calculus_fourier_transform_method">Преобразование вычисляется быстрым алгоритмом, если число отсчётов это позволяет, и прямой суммой в остальных случаях.</string>
+    <string name="explain_calculus_fourier_transform_step_samples">Число отсчётов: %1$d; они рассматриваются как один период длины %2$s.</string>
+    <string name="explain_calculus_fourier_transform_step_formula">Преобразование имеет вид Xₖ = Σⱼ yⱼ·e^(−2πijk/n), что даёт амплитуду и фазу каждой частоты.</string>
+    <string name="explain_calculus_fourier_transform_step_largest">Наибольший спектральный отсчёт — %1$d, на частоте %2$s с величиной %3$s.</string>
+    <string name="explain_calculus_fourier_transform_step_spacing">Шаг частотных отсчётов равен %1$s.</string>
+    <string name="explain_calculus_fourier_transform_interpretation">Большая амплитуда на определённой частоте означает, что у сигнала есть сильная составляющая на этой частоте.</string>
+    <string name="explain_calculus_fourier_transform_limitations">Это дискретное, а не непрерывное преобразование Фурье. Отсчёты не определяют функцию между ними, а разрешение по частоте ограничено длиной записи.</string>
+
+    <!-- Многомерный анализ: частная производная -->
+    <string name="explain_calculus_multi_partial_definition">Частная производная показывает, как меняется функция нескольких переменных при изменении одной из них, когда остальные зафиксированы.</string>
+    <string name="explain_calculus_multi_partial_symbol_0">функция</string>
+    <string name="explain_calculus_multi_partial_symbol_1">переменная, по которой берётся производная</string>
+    <string name="explain_calculus_multi_partial_symbol_2">малое изменение этой переменной</string>
+    <string name="explain_calculus_multi_partial_condition_0">Функция должна быть определена в окрестности точки.</string>
+    <string name="explain_calculus_multi_partial_condition_1">Остальные переменные фиксированы, поэтому ответ — функция только той переменной, по которой берётся производная.</string>
+    <string name="explain_calculus_multi_partial_method">Движок дифференцирует дерево выражения, полагая переменную дифференцирования равной единице, а остальные — нулю; это в точности правило для частной производной.</string>
+    <string name="explain_calculus_multi_partial_step_hold_single">Частная производная по %1$s берётся при фиксированной другой переменной.</string>
+    <string name="explain_calculus_multi_partial_step_hold_plural">Частная производная по %1$s берётся при фиксированных остальных переменных.</string>
+    <string name="explain_calculus_multi_partial_step_value">В точке %1$s значение равно %2$s.</string>
+    <string name="explain_calculus_multi_partial_interpretation">Результат показывает, как быстро меняется f только с %1$s, когда остальные переменные заморожены.</string>
+    <string name="explain_calculus_multi_partial_verification">Производная вычислена в точке %1$s.</string>
+    <string name="explain_calculus_multi_partial_limitations">Результат точен, когда функция — комбинация операций, которые движок умеет дифференцировать. Функцию, которую он не может продифференцировать символически, он сообщает как таковую, а не угадывает.</string>
+
+    <!-- Многомерный анализ: градиент -->
+    <string name="explain_calculus_multi_gradient_definition">Градиент собирает частные производные в один вектор. Его направление — направление наиболее быстрого роста функции, а длина показывает, насколько быстро.</string>
+    <string name="explain_calculus_multi_gradient_symbol_0">вектор градиента f</string>
+    <string name="explain_calculus_multi_gradient_condition_0">Функция должна быть дифференцируема в точке.</string>
+    <string name="explain_calculus_multi_gradient_method">Каждая частная производная берётся при фиксированных остальных переменных, после чего результаты собираются в один вектор.</string>
+    <string name="explain_calculus_multi_gradient_step_intro">Градиент — это вектор первых частных производных.</string>
+    <string name="explain_calculus_multi_gradient_step_vector">Итак, градиент: ∇f = (%1$s).</string>
+    <string name="explain_calculus_multi_gradient_step_at_point">В точке %1$s градиент равен (%2$s).</string>
+    <string name="explain_calculus_multi_gradient_step_no_point">Не удалось вычислить градиент в выбранной точке.</string>
+    <string name="explain_calculus_multi_gradient_interpretation">Градиент указывает прямо вверх по самому крутому склону поверхности, поэтому движение вдоль него — самый быстрый способ увеличить значение функции.</string>
+    <string name="explain_calculus_multi_gradient_verification">Градиент вычислен в точке %1$s.</string>
+    <string name="explain_calculus_multi_gradient_limitations">Градиент определён только там, где функция дифференцируема; в точке, где частная производная не существует, вычисление завершается сообщением об этом.</string>
+
+    <!-- Многомерный анализ: производная по направлению -->
+    <string name="explain_calculus_multi_directional_definition">Производная по направлению — это скорость изменения функции в заданном направлении.</string>
+    <string name="explain_calculus_multi_directional_symbol_0">градиент f в точке</string>
+    <string name="explain_calculus_multi_directional_symbol_1">направление, нормированное, когда это требует соглашение</string>
+    <string name="explain_calculus_multi_directional_condition_0">Направление не должно быть нулевым вектором.</string>
+    <string name="explain_calculus_multi_directional_condition_1">Если направление нормировано, результат — скорость изменения на единицу расстояния; иначе — на единицу вектора направления.</string>
+    <string name="explain_calculus_multi_directional_method">Сначала находится градиент, затем берётся скалярное произведение с направлением.</string>
+    <string name="explain_calculus_multi_directional_step_normalised">Вектор направления нормирован, поэтому результат — скорость изменения на единицу расстояния:</string>
+    <string name="explain_calculus_multi_directional_step_as_given">Вектор направления используется как задан, без нормировки.</string>
+    <string name="explain_calculus_multi_directional_step_dot_product">Производная по направлению — скалярное произведение градиента и направления:</string>
+    <string name="explain_calculus_multi_directional_interpretation">Положительное значение означает, что функция в этом направлении возрастает, отрицательное — убывает, а ноль означает, что направление перпендикулярно градиенту и функция в первом приближении не меняется.</string>
+    <string name="explain_calculus_multi_directional_verification">Скалярное произведение вычислено в точке %1$s.</string>
+    <string name="explain_calculus_multi_directional_limitations">Это скорость изменения первого порядка. Вдоль кривой действительное изменение зависит ещё и от того, как поворачивается направление.</string>
+
+    <!-- Многомерный анализ: матрица Якоби -->
+    <string name="explain_calculus_multi_jacobian_definition">Матрица Якоби собирает частные производные функции со значениями в векторе.</string>
+    <string name="explain_calculus_multi_jacobian_symbol_0">компоненты векторнозначной функции</string>
+    <string name="explain_calculus_multi_jacobian_symbol_1">матрица частных производных</string>
+    <string name="explain_calculus_multi_jacobian_condition_0">Функция должна быть дифференцируема в точке.</string>
+    <string name="explain_calculus_multi_jacobian_method">Каждая компонента дифференцируется по каждой переменной при фиксированных остальных.</string>
+    <string name="explain_calculus_multi_jacobian_step_intro">У матрицы Якоби одна строка на каждую компоненту функции и один столбец на каждую переменную.</string>
+    <string name="explain_calculus_multi_jacobian_interpretation">Матрица Якоби переводит малое изменение переменных в соответствующее изменение компонент в первом приближении. Её определитель показывает, во сколько раз отображение растягивает площади.</string>
+    <string name="explain_calculus_multi_jacobian_limitations">Матрица Якоби — линейная часть отображения; она не описывает поведение вдалеке от точки.</string>
+
+    <!-- Многомерный анализ: матрица Гессе -->
+    <string name="explain_calculus_multi_hessian_definition">Матрица Гессе содержит вторые частные производные. Она описывает кривизну поверхности и определяет классификацию критической точки.</string>
+    <string name="explain_calculus_multi_hessian_symbol_0">матрица Гессе</string>
+    <string name="explain_calculus_multi_hessian_symbol_1">определитель, определяющий знак кривизны</string>
+    <string name="explain_calculus_multi_hessian_condition_0">Вторые частные производные должны существовать в точке.</string>
+    <string name="explain_calculus_multi_hessian_condition_1">Признак вторых производных требует, чтобы матрица Гессе была невырожденной в критической точке.</string>
+    <string name="explain_calculus_multi_hessian_method">Каждая вторая частная производная берётся двукратным дифференцированием — по одной переменной за раз.</string>
+    <string name="explain_calculus_multi_hessian_step_intro">Матрица Гессе содержит вторые частные производные.</string>
+    <string name="explain_calculus_multi_hessian_step_determinant">В точке %1$s определитель матрицы Гессе равен %2$s.</string>
+    <string name="explain_calculus_multi_hessian_step_no_point">Не удалось вычислить матрицу Гессе в выбранной точке.</string>
+    <string name="explain_calculus_multi_hessian_interpretation">Положительно определённая матрица Гессе означает, что поверхность в этой точке изгибается вверх, отрицательно определённая — вниз, а неопределённая — сразу в двух направлениях, то есть это седло.</string>
+    <string name="explain_calculus_multi_hessian_limitations">Когда определитель равен нулю, признак вторых производных ничего не говорит, и инструмент сообщает об этом, а не угадывает.</string>
+
+    <!-- Многомерный анализ: дивергенция -->
+    <string name="explain_calculus_multi_divergence_definition">Дивергенция векторного поля показывает, насколько поле расходится или, наоборот, стекается в точке.</string>
+    <string name="explain_calculus_multi_divergence_symbol_0">векторное поле</string>
+    <string name="explain_calculus_multi_divergence_symbol_1">дивергенция, скаляр</string>
+    <string name="explain_calculus_multi_divergence_condition_0">У поля должно быть по одной компоненте на каждую переменную.</string>
+    <string name="explain_calculus_multi_divergence_method">Берутся диагональные частные производные и складываются.</string>
+    <string name="explain_calculus_multi_divergence_step_sum">Их сумма даёт дивергенцию: %1$s</string>
+    <string name="explain_calculus_multi_divergence_interpretation">Положительная дивергенция означает, что поле расходится от этой точки, отрицательная — что оно сходится к ней, а ноль — что эффекты уравновешены.</string>
+    <string name="explain_calculus_multi_divergence_verification">Дивергенция вычислена в точке %1$s.</string>
+    <string name="explain_calculus_multi_divergence_limitations">Дивергенция — локальная мера; она не говорит, насколько велико поле.</string>
+
+    <!-- Многомерный анализ: ротор -->
+    <string name="explain_calculus_multi_curl_definition">Ротор векторного поля показывает, насколько оно закручивается вокруг точки.</string>
+    <string name="explain_calculus_multi_curl_symbol_0">векторное поле с компонентами F₁, F₂, F₃</string>
+    <string name="explain_calculus_multi_curl_symbol_1">ротор, вектор</string>
+    <string name="explain_calculus_multi_curl_condition_0">У поля должно быть три компоненты и должно быть три переменные.</string>
+    <string name="explain_calculus_multi_curl_method">Берутся шесть смешанных частных производных и объединяются в пары.</string>
+    <string name="explain_calculus_multi_curl_step_intro">Ротор:</string>
+    <string name="explain_calculus_multi_curl_step_at_point">В точке %1$s ротор равен (%2$s).</string>
+    <string name="explain_calculus_multi_curl_interpretation">Ротор направлен вдоль оси, вокруг которой вращается поле, а его длина показывает, насколько сильно оно вращается в этой точке.</string>
+    <string name="explain_calculus_multi_curl_verification">Ротор вычислен в точке %1$s.</string>
+    <string name="explain_calculus_multi_curl_limitations">Ротор определён для трёхмерных полей; в двух измерениях вместо него используется скаляр ∂F₂/∂x − ∂F₁/∂y.</string>
+
+    <!-- Многомерный анализ: лапласиан -->
+    <string name="explain_calculus_multi_laplacian_definition">Лапласиан — это сумма вторых частных производных. Это оператор, стоящий за уравнением теплопроводности и уравнением Лапласа.</string>
+    <string name="explain_calculus_multi_laplacian_symbol_0">лапласиан, скаляр</string>
+    <string name="explain_calculus_multi_laplacian_condition_0">Вторые частные производные должны существовать.</string>
+    <string name="explain_calculus_multi_laplacian_method">Каждая вторая частная производная находится, и все они складываются.</string>
+    <string name="explain_calculus_multi_laplacian_step_sum">Их сумма даёт лапласиан: %1$s</string>
+    <string name="explain_calculus_multi_laplacian_interpretation">Положительный лапласиан означает, что функция в среднем изгибается вверх сразу по всем направлениям, отрицательный — что вниз.</string>
+    <string name="explain_calculus_multi_laplacian_verification">Лапласиан вычислен в точке %1$s.</string>
+    <string name="explain_calculus_multi_laplacian_limitations">Лапласиан — это след матрицы Гессе, поэтому он ничего не говорит о направлении кривизны.</string>
+
+    <!-- Многомерный анализ: критические точки -->
+    <string name="explain_calculus_multi_critical_definition">Критическая точка функции двух переменных — это точка, где обе частные производные обращаются в ноль, то есть поверхность там плоская.</string>
+    <string name="explain_calculus_multi_critical_condition_0">Должна быть задана область поиска; критическая точка вне неё не находится.</string>
+    <string name="explain_calculus_multi_critical_condition_1">Для классификации требуется, чтобы матрица Гессе была невырожденной в точке.</string>
+    <string name="explain_calculus_multi_critical_method">Сетка просматривается на предмет смены знака градиента, и каждый кандидат уточняется методом Ньютона для системы градиента.</string>
+    <string name="explain_calculus_multi_critical_step_intro">Критическая точка — это место, где градиент равен нулю, то есть поверхность плоская в обоих направлениях.</string>
+    <string name="explain_calculus_multi_critical_step_region">Область %1$s просмотрена на смену знака градиента, а кандидаты уточнены методом Ньютона.</string>
+    <string name="explain_calculus_multi_critical_step_empty">В области не найдено ни одной критической точки.</string>
+    <string name="explain_calculus_multi_critical_interpretation">Локальный минимум — это точка, все близкие точки которой лежат выше; локальный максимум — точка, все близкие точки которой лежат ниже; седловая точка — та, у которой близкие точки бывают и выше, и ниже.</string>
+    <string name="explain_calculus_multi_critical_verification_none">Поиск не нашёл критических точек в области — это утверждение относится только к этой области.</string>
+    <string name="explain_calculus_multi_critical_verification_classified">Каждая точка классифицирована по матрице Гессе, вычисленной в этой точке.</string>
+    <string name="explain_calculus_multi_critical_limitations">Просмотр может пропустить критическую точку, рядом с которой сетка не попала, поэтому область следует выбирать внимательно. Когда признак Гессе не даёт ответа, точка сообщается как неопределённая.</string>
+
+    <!-- Многомерный анализ: двойной интеграл -->
+    <string name="explain_calculus_multi_double_integral_definition">Двойной интеграл суммирует значения функции по области, используя площадь каждого малого участка как вес.</string>
+    <string name="explain_calculus_multi_double_integral_symbol_0">интегрируемая функция</string>
+    <string name="explain_calculus_multi_double_integral_symbol_1">область, заданная интервалами по каждой переменной</string>
+    <string name="explain_calculus_multi_double_integral_condition_0">Функция должна быть определена и ограничена на всей области.</string>
+    <string name="explain_calculus_multi_double_integral_condition_1">Область здесь — прямоугольник, поэтому пределы независимы.</string>
+    <string name="explain_calculus_multi_double_integral_method">Внутренний интеграл вычисляется адаптивным правилом Симпсона для каждого значения внешней переменной, а внешний интеграл — так же.</string>
+    <string name="explain_calculus_multi_double_integral_step_region">Интеграл берётся по прямоугольнику [%1$s, %2$s] × [%3$s, %4$s].</string>
+    <string name="explain_calculus_multi_double_integral_step_inner">Сначала внутренний интеграл берётся по %1$s, затем внешний — по %2$s.</string>
+    <string name="explain_calculus_multi_double_integral_step_result">Результат: %1$s.</string>
+    <string name="explain_calculus_multi_double_integral_interpretation">Значение — это сумма значений функции по области. Если функция везде положительна, значение равно объёму под поверхностью над областью.</string>
+    <string name="explain_calculus_multi_double_integral_verification">Значение вычислено дважды: в обоих порядках интегрирования, поэтому результаты совпадают.</string>
+    <string name="explain_calculus_multi_double_integral_limitations">Результат — численное приближение, а не замкнутая формула. Погрешность контролируется адаптивным правилом и намного меньше последнего показанного знака.</string>
+
+    <!-- Многомерный анализ: тройной интеграл -->
+    <string name="explain_calculus_multi_triple_integral_definition">Тройной интеграл суммирует значения функции по объёмной области, используя объём каждого малого участка как вес.</string>
+    <string name="explain_calculus_multi_triple_integral_symbol_0">интегрируемая функция</string>
+    <string name="explain_calculus_multi_triple_integral_symbol_1">элемент объёма</string>
+    <string name="explain_calculus_multi_triple_integral_condition_0">Функция должна быть определена и ограничена на всём параллелепипеде.</string>
+    <string name="explain_calculus_multi_triple_integral_method">Три интеграла берутся один внутри другого, каждый по адаптивному правилу Симпсона.</string>
+    <string name="explain_calculus_multi_triple_integral_step_box">Интеграл берётся по параллелепипеду %1$s.</string>
+    <string name="explain_calculus_multi_triple_integral_step_order">Самый внутренний интеграл берётся по %1$s, затем по %2$s, и наконец по %3$s.</string>
+    <string name="explain_calculus_multi_triple_integral_step_result">Результат: %1$s.</string>
+    <string name="explain_calculus_multi_triple_integral_interpretation">Значение — это сумма значений функции по объёму.</string>
+    <string name="explain_calculus_multi_triple_integral_limitations">Результат — численное приближение. В качестве области поддерживается только параллелепипед; для других форм пределы пришлось бы записать отдельно.</string>
+
+    <!-- Многомерный анализ: криволинейный интеграл -->
+    <string name="explain_calculus_multi_line_integral_definition">Криволинейный интеграл суммирует значения функции вдоль кривой, используя длину каждого малого участка как вес.</string>
+    <string name="explain_calculus_multi_line_integral_symbol_0">кривая</string>
+    <string name="explain_calculus_multi_line_integral_symbol_1">элемент длины дуги</string>
+    <string name="explain_calculus_multi_line_integral_condition_0">Кривая должна быть задана параметрически, чтобы можно было вычислить её длину.</string>
+    <string name="explain_calculus_multi_line_integral_method">Функция стягивается на кривую, умножается на скорость √(x′² + y′²), и полученная функция t интегрируется.</string>
+    <string name="explain_calculus_multi_line_integral_step_curve">Кривая: (x(t), y(t)) = (%1$s, %2$s), при t от %3$s до %4$s.</string>
+    <string name="explain_calculus_multi_line_integral_step_arc">Элемент длины дуги: ds = √(x′(t)² + y′(t)²)·dt, поэтому интеграл принимает вид</string>
+    <string name="explain_calculus_multi_line_integral_step_result">Результат: %1$s.</string>
+    <string name="explain_calculus_multi_line_integral_interpretation">Значение — это сумма значений функции вдоль кривой, при этом учитывается длина кривой, а не какая-либо площадь.</string>
+    <string name="explain_calculus_multi_line_integral_limitations">Результат — численное приближение интеграла вдоль кривой.</string>
+    <!-- Устройство B/A: шаги разделяемого ОДУ и ограничение -->
+    <string name="explain_calculus_ode_separable_step_0">Правая часть разделяется: %1$s.</string>
+    <string name="explain_calculus_ode_separable_step_1">Деление на %1$s и умножение на dx даёт разделённое уравнение dy ÷ %1$s = %2$s·dx.</string>
+    <string name="explain_calculus_ode_separable_step_2">Интегрирование обеих частей: %1$s, значит, %2$s.</string>
+    <string name="explain_calculus_ode_separable_step_3">При делении на %1$s теряются постоянные решения, при которых делитель равен нулю. Это y = %2$s, и они тоже являются решениями исходного уравнения.</string>
+    <string name="explain_calculus_ode_separable_limitation_0">Правая часть — это произведение множителя, зависящего только от %1$s, и множителя, зависящего только от %2$s.</string>
+
+    <!-- Устройство B/A: все остальные пояснения ОДУ, предположения методов,
+          проверки, интерпретации, сообщения о неудаче и численные диагностики.
+          Обозначения и числа подаются позиционными аргументами. -->
+    <string name="explain_calculus_ode_method_assumption_separable">Правая часть распадается на множитель, зависящий только от x, и множитель, зависящий только от y.</string>
+    <string name="explain_calculus_ode_method_assumption_first_order_linear">Уравнение имеет вид y′ + P(x)·y = Q(x), поэтому существует интегрирующий множитель.</string>
+    <string name="explain_calculus_ode_method_assumption_constant_coefficient">Коэффициенты при производных постоянны, поэтому применимо характеристическое уравнение.</string>
+    <string name="explain_calculus_ode_method_assumption_exact">Уравнение M(x,y) + N(x,y)·y′ = 0 имеет интегрирующий множитель 1.</string>
+    <string name="explain_calculus_ode_method_assumption_homogeneous">Правая часть зависит только от отношения y/x, поэтому подходит подстановка y = v·x.</string>
+    <string name="explain_calculus_ode_method_assumption_numerical">Замкнутой формы получить не удалось, поэтому решение продвигается численно, шаг за шагом.</string>
+    <string name="explain_calculus_ode_linear_assumption_quadrature">Частное решение дано только в квадратурах, поскольку оставшийся интеграл не имеет элементарной первообразной.</string>
+    <string name="explain_calculus_ode_assumption_undetermined">Частное решение получено методом неопределённых коэффициентов.</string>
+    <string name="explain_calculus_ode_constant_assumption_homogeneous_only">Частное решение получено не было, поэтому ответ описывает только однородное решение.</string>
+    <string name="explain_calculus_ode_exact_assumption">Уравнение точное, поэтому обе части можно интегрировать напрямую.</string>
+    <string name="explain_calculus_ode_homogeneous_assumption">Правая часть зависит только от y/x.</string>
+    <string name="explain_calculus_ode_numerical_assumption_approximated">Решение приближённое, а не найденное точно.</string>
+    <string name="explain_calculus_ode_linear_step_standard">Приведём уравнение к стандартному виду y′ + P(x)·y = Q(x).</string>
+    <string name="explain_calculus_ode_linear_step_multiplying">Умножение уравнения на μ превращает левую часть в производную μ·y, поскольку (μ·y)′ = μ·y′ + μ′·y = μ·(y′ + P·y).</string>
+    <string name="explain_calculus_ode_linear_step_integrating">Интегрирование даёт μ·y = ∫ μ·Q dx + C, значит, y = (∫ μ·Q dx + C) ÷ μ.</string>
+    <string name="explain_calculus_ode_constant_step_intro">Уравнение имеет постоянные коэффициенты, поэтому однородное решение находится из характеристического уравнения.</string>
+    <string name="explain_calculus_ode_constant_step_zero_rhs">Правая часть равна нулю, значит, уравнение однородное и общим решением является ответ.</string>
+    <string name="explain_calculus_ode_constant_step_no_particular">Для этой правой части не удалось получить частное решение, поэтому приведено только однородное решение.</string>
+    <string name="explain_calculus_ode_constant_step_conditions_failed">Не удалось решить условия относительно постоянных.</string>
+    <string name="explain_calculus_ode_exact_step_intro">Уравнение точное: смешанные частные производные совпадают, поэтому интегрирующий множитель не нужен.</string>
+    <string name="explain_calculus_ode_homogeneous_step_intro">Правая часть зависит только от отношения y/x, значит, уравнение однородное.</string>
+    <string name="explain_calculus_ode_homogeneous_step_constant">Получаем x·dv/dx = 0, значит, v постоянна и y = C·x.</string>
+    <string name="explain_calculus_ode_numerical_step_desc_euler">На каждом шаге берётся наклон в текущей точке и делается шаг по прямой.</string>
+    <string name="explain_calculus_ode_numerical_step_desc_heun">Сначала строится предсказание методом Эйлера, затем оно исправляется с помощью наклона в предсказанной точке.</string>
+    <string name="explain_calculus_ode_numerical_step_desc_rk4">На каждом шаге объединяются четыре оценки наклона, что даёт гораздо более высокую точность при тех же затратах.</string>
+    <string name="explain_calculus_ode_numerical_step_euler">Метод Эйлера использует y₁ = y₀ + h·f(x₀, y₀): берётся наклон в текущей точке и делается один шаг по прямой.</string>
+    <string name="explain_calculus_ode_numerical_step_heun">Метод Хойна сначала предсказывает по Эйлеру, а затем исправляет: y₁ = y₀ + h·(k₁ + k₂)/2, где k₁ — наклон в текущей точке, а k₂ — наклон в предсказанной точке.</string>
+    <string name="explain_calculus_ode_numerical_step_rk4">Метод Рунге — Кутты 4-го порядка объединяет четыре оценки наклона на каждом шаге — в начале, в середине (дважды) и в конце — с весами 1, 2, 2, 1.</string>
+    <string name="explain_calculus_ode_numerical_step_undefined_start">Правая часть не определена в начальной точке, поэтому метод не может начать работу.</string>
+    <string name="explain_calculus_ode_numerical_step_predicted_out">%1$spredсказанная точка выходит за пределы области, в которой определено уравнение</string>
+    <string name="explain_calculus_ode_numerical_step_intermediate_out">%1$spромежуточные точки выходят за пределы области, в которой определено уравнение</string>
+    <string name="explain_calculus_ode_numerical_overflow">Численное решение не представимо</string>
+    <string name="explain_calculus_ode_numerical_step_too_deep">Выражение слишком глубоко вложено. Ни одного шага не сделано.</string>
+    <string name="explain_calculus_ode_constant_interpretation">Однородная часть — это движение, которое было бы у уравнения без правой части; частная часть — отклик на правую часть.</string>
+    <string name="explain_calculus_ode_exact_interpretation">Левая часть — производная потенциальной функции, поэтому решение является линией уровня этого потенциала.</string>
+    <string name="explain_calculus_ode_exact_limitation">Постоянная не определена, если не задано условие, а условие пришлось бы применить к неявной форме.</string>
+    <string name="explain_calculus_ode_homogeneous_interpretation_lines">Любая прямая, проходящая через начало координат, является решением.</string>
+    <string name="explain_calculus_ode_homogeneous_interpretation_family">Кривые решений — прямые семейства, форма которого задаётся отношением в уравнении.</string>
+    <string name="explain_calculus_ode_numerical_interpretation">Это приближение, а не точное решение. Значения — наилучшие, которые может дать выбранный метод при данном размере шага; уменьшение шага вдвое приближает их к истинному решению.</string>
+    <string name="explain_calculus_ode_numerical_limitation">Качество численного решения определяется размером шага и выбранным методом.</string>
+    <string name="explain_calculus_ode_verification_what">Решение продифференцировали и сравнили результат с правой частью уравнения в нескольких точках.</string>
+    <string name="explain_calculus_ode_verification_what_conditions">Решение продифференцировали и проверили его соответствие уравнению и каждому начальному условию.</string>
+    <string name="explain_calculus_ode_failure_none">Ни один из реализованных методов не подходит к этому уравнению.</string>
+    <string name="explain_calculus_ode_failure_first_order">Это уравнение первого порядка не является разделяемым, не линейно относительно y и не имеет вида с постоянными коэффициентами, поэтому ни один реализованный метод к нему не применим.</string>
+    <string name="explain_calculus_ode_failure_suggestion">Численный метод всё равно решит эту задачу с начальными условиями, продвигая решение вперёд от начальной точки.</string>
+    <string name="explain_calculus_ode_separable_step_using">Используя y(%1$s) = %2$s: C = %3$s при %4$s − %5$s при %6$s = %7$s.</string>
+    <string name="explain_calculus_ode_separable_step_using_explicit">Используя y(%1$s) = %2$s: C = %3$s при %4$s − %5$s при %6$s = %7$s, то есть %8$s в приведённом ниже явном виде.</string>
+    <string name="explain_calculus_ode_linear_step_p">%1$sP(x) = %2$s</string>
+    <string name="explain_calculus_ode_linear_step_q">%1$sQ(x) = %2$s</string>
+    <string name="explain_calculus_ode_linear_step_integrating_factor">Интегрирующий множитель: μ(x) = e^(∫P dx) = e^(%1$s).</string>
+    <string name="explain_calculus_ode_linear_step_particular">Частное решение: y_p = %1$s.</string>
+    <string name="explain_calculus_ode_linear_step_using">Используя y(%1$s) = %2$s: C = (%2$s − %3$s) ÷ %4$s = %5$s.</string>
+    <string name="explain_calculus_ode_linear_step_quadrature">Оставшийся интеграл ∫ e^(%1$s)·%2$s dx не имеет элементарной первообразной, поэтому решение приведено в таком виде.</string>
+    <string name="explain_calculus_ode_linear_assumption">Уравнение линейно относительно %1$s, поэтому существует интегрирующий множитель.</string>
+    <string name="explain_calculus_ode_constant_step_char">Характеристическое уравнение: %1$s = 0</string>
+    <string name="explain_calculus_ode_constant_step_roots">Его корни: %1$s.</string>
+    <string name="explain_calculus_ode_constant_step_homogeneous">Это даёт однородное решение y_h = %1$s.</string>
+    <string name="explain_calculus_ode_constant_step_particular">Частное решение методом неопределённых коэффициентов: y_p = %1$s.</string>
+    <string name="explain_calculus_ode_constant_step_conditions">Условия дают %1$s уравнений для %2$s постоянных; после решения получаем %3$s.</string>
+    <string name="explain_calculus_ode_constant_step_conditions_adjusted">После вычитания производных частного решения условия дают %1$s уравнений для %2$s постоянных; после решения получаем %3$s.</string>
+    <string name="explain_calculus_ode_exact_step_write">Записываем его как M dx + N dy = 0, где M = %1$s, N = %2$s,</string>
+    <string name="explain_calculus_ode_exact_step_solution">решение: ∫M dx + ∫N dy = C, то есть %1$s + %2$s = C.</string>
+    <string name="explain_calculus_ode_homogeneous_step_substitute">Подставим y = v·x, тогда y′ = v + x·dv/dx и уравнение принимает вид x·dv/dx = %1$s·v + %2$s − v.</string>
+    <string name="explain_calculus_ode_homogeneous_step_separating">После разделения: dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x.</string>
+    <string name="explain_calculus_ode_homogeneous_step_integrate">Интегрирование и решение относительно y даёт %1$s.</string>
+    <string name="explain_calculus_ode_numerical_step_rhs">Правая часть: f(%1$s, %2$s) = %3$s.</string>
+    <string name="explain_calculus_ode_numerical_step_first">Первый шаг: от x = %1$s при y = %2$s:</string>
+    <string name="explain_calculus_ode_numerical_step_k1">%1$sk₁ = f(%2$s, %3$s) = %4$s</string>
+    <string name="explain_calculus_ode_numerical_step_euler_y1">%1$sy₁ = %2$s + %3$s·%4$s = %5$s</string>
+    <string name="explain_calculus_ode_numerical_step_predicted">  предсказанное y = %1$s даёт k₂ = %2$s</string>
+    <string name="explain_calculus_ode_numerical_step_heun_y1">%1$sy₁ = %2$s + %3$s·(%4$s + %5$s)/2 = %6$s</string>
+    <string name="explain_calculus_ode_numerical_step_rk4_k">%1$sk₁ = %2$s, k₂ = %3$s, k₃ = %4$s, k₄ = %5$s</string>
+    <string name="explain_calculus_ode_numerical_step_rk4_y1">%1$sy₁ = %2$s + %3$s/6·(k₁ + 2k₂ + 2k₃ + k₄) = %4$s</string>
+    <string name="explain_calculus_ode_numerical_refused_steps">Достижение %1$s из %2$s потребовало бы %3$s шагов, что больше допустимого для инструмента (максимум %4$s). Ни одного шага не сделано.</string>
+    <string name="explain_calculus_ode_numerical_step_no_closed_form">Замкнутой формы получить не удалось: %1$s</string>
+    <string name="explain_calculus_ode_numerical_assumption_method">Метод — %1$s, его порядок точности: %2$s.</string>
+    <string name="explain_calculus_ode_numerical_error_indicator">Наибольшее изменение между последовательными шагами: %1$s. Это приблизительная оценка разрешения ответа, а не гарантированная граница погрешности.</string>
+    <string name="explain_calculus_ode_numerical_comparison">По сравнению с известным решением наибольшая погрешность на интервале составляет %1$s.</string>
+    <string name="explain_calculus_ode_verification_detail">Наибольшая невязка в проверенных точках: %1$s</string>
+    <string name="explain_calculus_ode_verification_detail_conditions">Наибольшая невязка ОДУ: %1$s; наибольшая невязка начального условия: %2$s</string>
+    <string name="explain_calculus_ode_separable_interpretation">Решение описывает, как %1$s меняется с %2$s для разделённого уравнения, вместе с постоянными решениями, которые были потеряны при делении обеих частей.</string>
+    <string name="explain_calculus_ode_linear_interpretation">Решение описывает, как %1$s меняется с %2$s для линейного уравнения: однородная часть — затухание или рост, задаваемые уравнением, а частная часть — отклик на правую часть.</string>
+    <string name="explain_calculus_ode_failure_order_nonconstant">Это уравнение %1$s-го порядка, и не все его коэффициенты постоянны, поэтому характеристическое уравнение не применимо и другой реализованный метод его не охватывает.</string>
+    <string name="explain_calculus_ode_failure_order_constant">Это уравнение %1$s-го порядка с постоянными коэффициентами, но частное решение получить не удалось, поэтому замкнутая форма не приведена.</string>
+</resources>

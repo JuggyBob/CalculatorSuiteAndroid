@@ -1,8 +1,10 @@
 package com.calcsuite.engine.health
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysHealth
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.HealthValidationMessage
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.MathContext
@@ -88,15 +90,31 @@ object CalorieEngine {
     /** Looks up [activityId] and delegates to [compute]. */
     fun computeForActivity(activityId: String, massKg: BigDecimal, minutes: BigDecimal): CalcResult<Result> {
         val activity = activity(activityId)
-            ?: return err(ErrorKind.InvalidInput, "Unknown activity")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown activity",
+                EngineErrorKeysHealth.CALORIE_UNKNOWN_ACTIVITY,
+            )
         return compute(massKg, minutes, activity.met)
     }
 
     /** Core MET calculation. [minutes] may be fractional. */
     fun compute(massKg: BigDecimal, minutes: BigDecimal, met: BigDecimal): CalcResult<Result> {
-        validateMass(massKg)?.let { return err(ErrorKind.InvalidInput, it) }
-        if (minutes.signum() <= 0) return err(ErrorKind.InvalidInput, "Duration must be greater than zero")
-        if (met.signum() <= 0) return err(ErrorKind.InvalidInput, "MET value must be greater than zero")
+        validateMass(massKg)?.let { return errLocalized(ErrorKind.InvalidInput, it.message, it.key) }
+        if (minutes.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Duration must be greater than zero",
+                EngineErrorKeysHealth.CALORIE_DURATION_NOT_POSITIVE,
+            )
+        }
+        if (met.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "MET value must be greater than zero",
+                EngineErrorKeysHealth.CALORIE_MET_NOT_POSITIVE,
+            )
+        }
 
         // kcal per minute per MET = 3.5 × kg / 200.
         val kcalPerMinutePerMet = bd("3.5").multiply(massKg, CTX).divide(bd("200"), CTX)
@@ -122,9 +140,15 @@ object CalorieEngine {
         return ok(Result(gross, net, kcalPerMinute, met, massKg, minutes, notes))
     }
 
-    private fun validateMass(massKg: BigDecimal): String? = when {
-        massKg.signum() <= 0 -> "Body mass must be greater than zero"
-        massKg < bd("20") || massKg > bd("400") -> "Body mass must be between 20 kg and 400 kg"
+    private fun validateMass(massKg: BigDecimal): HealthValidationMessage? = when {
+        massKg.signum() <= 0 -> HealthValidationMessage(
+            "Body mass must be greater than zero",
+            EngineErrorKeysHealth.CALORIE_BODY_MASS_NOT_POSITIVE,
+        )
+        massKg < bd("20") || massKg > bd("400") -> HealthValidationMessage(
+            "Body mass must be between 20 kg and 400 kg",
+            EngineErrorKeysHealth.CALORIE_BODY_MASS_OUT_OF_RANGE,
+        )
         else -> null
     }
 }

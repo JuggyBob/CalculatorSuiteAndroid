@@ -11,6 +11,9 @@ import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.RoundingMode
+import com.calcsuite.core.errLocalized
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 /**
  * Ratio arithmetic.
@@ -99,26 +102,46 @@ object RatioEngine {
     /** Parses `a : b : c` into two or more numeric terms. */
     fun parse(text: String): CalcResult<List<BigDecimal>> {
         val raw = text.trim()
-        if (raw.isEmpty()) return err(ErrorKind.InvalidInput, "Enter a ratio, for example 12 : 18")
+        if (raw.isEmpty()) return errLocalized(
+            ErrorKind.InvalidInput, "Enter a ratio, for example 12 : 18", EngineErrorKeysAlgebra.RATIO_ENTER_RATIO,
+        )
         val tokens = raw.split(':').map { it.trim() }
         if (tokens.size < 2) {
-            return err(ErrorKind.InvalidInput, "A ratio needs at least two terms separated by \":\"")
+            return errLocalized(
+            ErrorKind.InvalidInput, "A ratio needs at least two terms separated by \":\"",
+            EngineErrorKeysAlgebra.RATIO_NEEDS_TWO_TERMS_SEPARATED,
+        )
         }
         val values = ArrayList<BigDecimal>(tokens.size)
         for (token in tokens) {
-            if (token.isEmpty()) return err(ErrorKind.InvalidInput, "Every term must contain a number")
+            if (token.isEmpty()) return errLocalized(
+                ErrorKind.InvalidInput, "Every term must contain a number",
+                EngineErrorKeysAlgebra.RATIO_EVERY_TERM_NEEDS_NUMBER,
+            )
             if (token.contains('/')) {
                 val pieces = token.split('/')
                 if (pieces.size != 2) {
-                    return err(ErrorKind.InvalidInput, "Could not read \"$token\" as a number or fraction")
+                    return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "Could not read \"$token\" as a number or fraction",
+                    EngineErrorKeysAlgebra.RATIO_COULD_NOT_READ_TERM, token,
+                )
                 }
                 val denominator = Num.parseOrNull(pieces[1])
                 if (denominator != null && denominator.signum() == 0) {
-                    return err(ErrorKind.DivisionByZero, "The term \"$token\" has a zero denominator")
+                    return errLocalized(
+                    ErrorKind.DivisionByZero,
+                    "The term \"$token\" has a zero denominator",
+                    EngineErrorKeysAlgebra.RATIO_ZERO_DENOMINATOR, token,
+                )
                 }
             }
             val value = parseTerm(token)
-                ?: return err(ErrorKind.InvalidInput, "Could not read \"$token\" as a number or fraction")
+                ?: return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "Could not read \"$token\" as a number or fraction",
+                    EngineErrorKeysAlgebra.RATIO_COULD_NOT_READ_TERM, token,
+                )
             values.add(value)
         }
         return ok(values)
@@ -137,12 +160,24 @@ object RatioEngine {
     }
 
     private fun validate(terms: List<BigDecimal>): CalcError? {
-        if (terms.size < 2) return CalcError(ErrorKind.InvalidInput, "A ratio needs at least two terms")
+        if (terms.size < 2) return CalcError(
+            ErrorKind.InvalidInput,
+            "A ratio needs at least two terms",
+            EngineErrorMessage(EngineErrorKeysAlgebra.RATIO_NEEDS_TWO_TERMS),
+        )
         if (terms.any { it.signum() < 0 }) {
-            return CalcError(ErrorKind.Domain, "Ratio terms must not be negative")
+            return CalcError(
+            ErrorKind.Domain,
+            "Ratio terms must not be negative",
+            EngineErrorMessage(EngineErrorKeysAlgebra.RATIO_TERMS_NOT_NEGATIVE),
+        )
         }
         if (terms.any { it.signum() == 0 }) {
-            return CalcError(ErrorKind.Domain, "Ratio terms must be greater than zero")
+            return CalcError(
+            ErrorKind.Domain,
+            "Ratio terms must be greater than zero",
+            EngineErrorMessage(EngineErrorKeysAlgebra.RATIO_TERMS_POSITIVE),
+        )
         }
         return null
     }
@@ -155,9 +190,10 @@ object RatioEngine {
         validate(terms)?.let { return CalcResult.Err(it) }
         val maxScale = terms.maxOf { it.stripTrailingZeros().scale().coerceAtLeast(0) }
         if (maxScale > 30) {
-            return err(
+            return errLocalized(
                 ErrorKind.InvalidInput,
                 "Terms with more than 30 decimal places cannot be simplified exactly",
+                EngineErrorKeysAlgebra.RATIO_TOO_MANY_DECIMALS,
             )
         }
         val scaleFactor = BigInteger.TEN.pow(maxScale)
@@ -184,7 +220,10 @@ object RatioEngine {
     fun scale(terms: List<BigDecimal>, factor: BigDecimal): CalcResult<ScaledRatio> {
         validate(terms)?.let { return CalcResult.Err(it) }
         if (factor.signum() <= 0) {
-            return err(ErrorKind.Domain, "The scale factor must be greater than zero")
+            return errLocalized(
+            ErrorKind.Domain, "The scale factor must be greater than zero",
+            EngineErrorKeysAlgebra.RATIO_SCALE_FACTOR_POSITIVE,
+        )
         }
         val scaled = terms.map { it.multiply(factor) }
         val steps = buildList {
@@ -209,9 +248,14 @@ object RatioEngine {
      */
     fun splitTotal(total: BigDecimal, terms: List<BigDecimal>, decimalPlaces: Int = 2): CalcResult<SplitResult> {
         validate(terms)?.let { return CalcResult.Err(it) }
-        if (total.signum() < 0) return err(ErrorKind.Domain, "The total must not be negative")
+        if (total.signum() < 0) return errLocalized(
+            ErrorKind.Domain, "The total must not be negative", EngineErrorKeysAlgebra.RATIO_TOTAL_NOT_NEGATIVE,
+        )
         if (decimalPlaces < 0 || decimalPlaces > 12) {
-            return err(ErrorKind.InvalidInput, "Decimal places must be between 0 and 12")
+            return errLocalized(
+            ErrorKind.InvalidInput, "Decimal places must be between 0 and 12",
+            EngineErrorKeysAlgebra.COMMON_DECIMAL_PLACES_OUT_OF_RANGE,
+        )
         }
         val sum = terms.fold(BigDecimal.ZERO) { acc, value -> acc.add(value) }
         val exactShares = terms.map { total.multiply(it).divide(sum, ALG_CTX) }
@@ -271,13 +315,21 @@ object RatioEngine {
     ): CalcResult<UnknownPartResult> {
         validate(terms)?.let { return CalcResult.Err(it) }
         if (knownIndex !in terms.indices || unknownIndex !in terms.indices) {
-            return err(ErrorKind.InvalidInput, "Term numbers must be between 1 and ${terms.size}")
+            return errLocalized(
+            ErrorKind.InvalidInput, "Term numbers must be between 1 and ${terms.size}",
+            EngineErrorKeysAlgebra.RATIO_TERM_NUMBERS_OUT_OF_RANGE, terms.size,
+        )
         }
         if (knownIndex == unknownIndex) {
-            return err(ErrorKind.InvalidInput, "Choose two different terms")
+            return errLocalized(
+            ErrorKind.InvalidInput, "Choose two different terms", EngineErrorKeysAlgebra.RATIO_CHOOSE_TWO_DIFFERENT_TERMS,
+        )
         }
         if (knownValue.signum() <= 0) {
-            return err(ErrorKind.Domain, "The known share must be greater than zero")
+            return errLocalized(
+            ErrorKind.Domain, "The known share must be greater than zero",
+            EngineErrorKeysAlgebra.RATIO_KNOWN_SHARE_POSITIVE,
+        )
         }
         val unit = knownValue.divide(terms[knownIndex], ALG_CTX)
         val value = terms[unknownIndex].multiply(unit, ALG_CTX)
@@ -305,8 +357,14 @@ object RatioEngine {
     fun combine(first: List<BigDecimal>, second: List<BigDecimal>): CalcResult<CombineResult> {
         validate(first)?.let { return CalcResult.Err(it) }
         validate(second)?.let { return CalcResult.Err(it) }
-        val left = simplify(first).valueOrNull() ?: return err(ErrorKind.InvalidInput, "Could not simplify the first ratio")
-        val right = simplify(second).valueOrNull() ?: return err(ErrorKind.InvalidInput, "Could not simplify the second ratio")
+        val left = simplify(first).valueOrNull() ?: return errLocalized(
+            ErrorKind.InvalidInput, "Could not simplify the first ratio",
+            EngineErrorKeysAlgebra.RATIO_COULD_NOT_SIMPLIFY_FIRST,
+        )
+        val right = simplify(second).valueOrNull() ?: return errLocalized(
+            ErrorKind.InvalidInput, "Could not simplify the second ratio",
+            EngineErrorKeysAlgebra.RATIO_COULD_NOT_SIMPLIFY_SECOND,
+        )
         val link = left.terms.last().gcd(right.terms.first()).let { gcd ->
             left.terms.last().divide(gcd).multiply(right.terms.first())
         }
@@ -337,7 +395,11 @@ object RatioEngine {
         validate(first)?.let { return CalcResult.Err(it) }
         validate(second)?.let { return CalcResult.Err(it) }
         if (first.size != 2 || second.size != 2) {
-            return err(ErrorKind.InvalidInput, "Comparison needs two-term ratios, for example 2 : 3 and 4 : 6")
+            return errLocalized(
+            ErrorKind.InvalidInput,
+            "Comparison needs two-term ratios, for example 2 : 3 and 4 : 6",
+            EngineErrorKeysAlgebra.RATIO_COMPARISON_NEEDS_TWO_TERMS,
+        )
         }
         val leftProduct = first[0].multiply(second[1])
         val rightProduct = second[0].multiply(first[1])

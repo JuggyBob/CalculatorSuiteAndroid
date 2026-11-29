@@ -5,10 +5,17 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysFinance
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -58,12 +65,27 @@ object RateParser {
             val root = JSONObject(json)
             val status = root.optString("result", "success")
             if (status != "success") {
-                return err(ErrorKind.Unavailable, root.optString("error-type", "Rate provider reported an error"))
+                // The provider's own reason is external text: keep it verbatim. Only
+                // the locally supplied default is a known, localizable condition.
+                val message = root.optString("error-type", "Rate provider reported an error")
+                return if (message == "Rate provider reported an error") {
+                    errLocalized(
+                        ErrorKind.Unavailable,
+                        message,
+                        EngineErrorKeysFinance.RATES_PROVIDER_ERROR,
+                    )
+                } else {
+                    err(ErrorKind.Unavailable, message)
+                }
             }
             val rawBase = root.optString("base_code", root.optString("base", "USD"))
             val base = if (RateLimits.isValidCurrencyCode(rawBase)) rawBase else "USD"
             val ratesObject = root.optJSONObject("rates")
-                ?: return err(ErrorKind.Unavailable, "Rate data was missing from the provider response")
+                ?: return errLocalized(
+                    ErrorKind.Unavailable,
+                    "Rate data was missing from the provider response",
+                    EngineErrorKeysFinance.RATES_DATA_MISSING,
+                )
             val rates = HashMap<String, BigDecimal>(minOf(ratesObject.length(), RateLimits.MAX_RATES))
             val keys = ratesObject.keys()
             while (keys.hasNext() && rates.size < RateLimits.MAX_RATES) {
@@ -75,7 +97,11 @@ object RateParser {
                 }
             }
             if (rates.isEmpty()) {
-                return err(ErrorKind.Unavailable, "The provider returned no usable rates")
+                return errLocalized(
+                    ErrorKind.Unavailable,
+                    "The provider returned no usable rates",
+                    EngineErrorKeysFinance.RATES_NO_USABLE_RATES,
+                )
             }
             val fetchedSeconds = RateLimits.saneFetchedSeconds(fetchedAtMillis)
             val rawUpdate = root.optLong("time_last_update_unix", fetchedSeconds)
@@ -90,9 +116,17 @@ object RateParser {
                 ),
             )
         } catch (_: StackOverflowError) {
-            err(ErrorKind.Unavailable, "The exchange-rate data could not be read")
+            errLocalized(
+                ErrorKind.Unavailable,
+                "The exchange-rate data could not be read",
+                EngineErrorKeysFinance.RATES_UNREADABLE,
+            )
         } catch (_: Exception) {
-            err(ErrorKind.Unavailable, "The exchange-rate data could not be read")
+            errLocalized(
+                ErrorKind.Unavailable,
+                "The exchange-rate data could not be read",
+                EngineErrorKeysFinance.RATES_UNREADABLE,
+            )
         }
     }
 
@@ -107,11 +141,26 @@ object RateParser {
         snapshot: RatesSnapshot,
     ): CalcResult<BigDecimal> {
         val fromRate = snapshot.rateFor(from)
-            ?: return err(ErrorKind.InvalidInput, "No rate available for $from")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "No rate available for $from",
+                EngineErrorKeysFinance.RATES_NO_RATE,
+                from,
+            )
         val toRate = snapshot.rateFor(to)
-            ?: return err(ErrorKind.InvalidInput, "No rate available for $to")
+            ?: return errLocalized(
+                ErrorKind.InvalidInput,
+                "No rate available for $to",
+                EngineErrorKeysFinance.RATES_NO_RATE,
+                to,
+            )
         if (fromRate.signum() == 0) {
-            return err(ErrorKind.DivisionByZero, "The rate for $from is zero")
+            return errLocalized(
+                ErrorKind.DivisionByZero,
+                "The rate for $from is zero",
+                EngineErrorKeysFinance.RATES_RATE_ZERO,
+                from,
+            )
         }
         val value = amount.multiply(toRate, MathContext(20, RoundingMode.HALF_UP))
             .divide(fromRate, MathContext(20, RoundingMode.HALF_UP))
@@ -143,7 +192,11 @@ class CurrencyRepository(context: Context) {
     /** Fetches fresh rates and stores them on success. */
     suspend fun refresh(base: String = "USD"): CalcResult<RatesSnapshot> = withContext(Dispatchers.IO) {
         if (!RateLimits.isValidCurrencyCode(base)) {
-            err<RatesSnapshot>(ErrorKind.InvalidInput, RateLimits.INVALID_CODE_MESSAGE)
+            errLocalized<RatesSnapshot>(
+                ErrorKind.InvalidInput,
+                RateLimits.INVALID_CODE_MESSAGE,
+                EngineErrorKeysFinance.RATES_INVALID_CODE,
+            )
         } else {
             val result = fetchRates(base)
             if (result is CalcResult.Ok) {
@@ -168,14 +221,20 @@ class CurrencyRepository(context: Context) {
         }.toString()
     }
 
-    private fun fetchRates(base: String): CalcResult<RatesSnapshot> {
+    private suspend fun fetchRates(base: String): CalcResult<RatesSnapshot> {
         // Only a plain three-letter code may reach the URL: anything else is
         // rejected before a request is built.
         if (!RateLimits.isValidCurrencyCode(base)) {
-            return err(ErrorKind.InvalidInput, RateLimits.INVALID_CODE_MESSAGE)
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                RateLimits.INVALID_CODE_MESSAGE,
+                EngineErrorKeysFinance.RATES_INVALID_CODE,
+            )
         }
         val url = URL("https://open.er-api.com/v6/latest/$base")
         var connection: HttpURLConnection? = null
+        var onCompletion: kotlinx.coroutines.DisposableHandle? = null
+        val context = currentCoroutineContext()
         return try {
             connection = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
@@ -184,21 +243,50 @@ class CurrencyRepository(context: Context) {
                 setRequestProperty("Accept", "application/json")
                 setRequestProperty("User-Agent", "CalcSuite/1.0 (Android)")
             }
+            context.ensureActive()
+            // A cancelled screen must not leave the HTTP request waiting for
+            // its socket timeout: disconnect from the job's completion.
+            onCompletion = context[Job]?.invokeOnCompletion {
+                connection?.disconnect()
+            }
             val code = connection.responseCode
             if (code != 200) {
-                return err(ErrorKind.Unavailable, "Exchange-rate service returned HTTP $code")
+                return errLocalized(
+                    ErrorKind.Unavailable,
+                    "Exchange-rate service returned HTTP $code",
+                    EngineErrorKeysFinance.RATES_HTTP_ERROR,
+                    code,
+                )
             }
             val body = connection.inputStream.bufferedReader().use { reader ->
-                RateLimits.readTextCapped(reader, RateLimits.MAX_RESPONSE_CHARS)
+                RateLimits.readTextCapped(reader, RateLimits.MAX_RESPONSE_CHARS) {
+                    !context.isActive
+                }
             }
+            context.ensureActive()
             RateParser.parse(body, System.currentTimeMillis())
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: java.net.UnknownHostException) {
-            err(ErrorKind.Unavailable, "No internet connection")
+            errLocalized(
+                ErrorKind.Unavailable,
+                "No internet connection",
+                EngineErrorKeysFinance.RATES_NO_INTERNET,
+            )
         } catch (e: java.net.SocketTimeoutException) {
-            err(ErrorKind.Unavailable, "The exchange-rate service timed out")
+            errLocalized(
+                ErrorKind.Unavailable,
+                "The exchange-rate service timed out",
+                EngineErrorKeysFinance.RATES_TIMEOUT,
+            )
         } catch (e: Exception) {
-            err(ErrorKind.Unavailable, "Could not reach the exchange-rate service")
+            errLocalized(
+                ErrorKind.Unavailable,
+                "Could not reach the exchange-rate service",
+                EngineErrorKeysFinance.RATES_UNREACHABLE,
+            )
         } finally {
+            onCompletion?.dispose()
             connection?.disconnect()
         }
     }

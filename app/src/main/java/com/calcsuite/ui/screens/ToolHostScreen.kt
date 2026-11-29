@@ -12,9 +12,12 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.data.ToolDef
 import com.calcsuite.ui.components.ToolScaffold
+import com.calcsuite.ui.i18n.localizedTool
 import com.calcsuite.ui.tools.ToolArgs
 import com.calcsuite.ui.tools.advanced.AdvancedTools
 import com.calcsuite.ui.tools.algebra.AlgebraTools
@@ -47,9 +50,14 @@ fun ToolHostScreen(
     onOpenTool: (String) -> Unit,
     prefill: Map<String, String> = emptyMap(),
 ) {
-    val args = remember(tool, favorite, prefill) {
+    // Resolve the display text once here. Every tool screen reads its title and
+    // subtitle from args.tool, so a single localized copy makes them all use
+    // the current locale without touching the individual tool screens.
+    // The id, route and history toolId stay the canonical ones from ToolDef.
+    val resolvedTool = localizedTool(tool)
+    val args = remember(resolvedTool, favorite, prefill) {
         ToolArgs(
-            tool = tool,
+            tool = resolvedTool,
             favorite = favorite,
             onBack = onBack,
             onToggleFavorite = onToggleFavorite,
@@ -90,8 +98,8 @@ private fun ToolScreenDispatch(args: ToolArgs) {
 fun MissingToolRoute(toolId: String, onBack: () -> Unit) {
     SideEffect { Log.e("CalcSuiteApp", "No tool is registered for the id '${sanitisedLogId(toolId)}'") }
     ToolScaffold(
-        title = "Tool unavailable",
-        subtitle = "This calculation was made with a tool that is not in this version",
+        title = stringResource(R.string.screen_tools_unavailable_title),
+        subtitle = stringResource(R.string.screen_tools_unavailable_subtitle),
         onBack = onBack,
     ) {
         Column(
@@ -102,12 +110,12 @@ fun MissingToolRoute(toolId: String, onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                "There is no tool called \"$toolId\" in this version of the app.",
+                stringResource(R.string.screen_tools_unavailable_body, toolId),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                "The calculation itself is still in your history.",
+                stringResource(R.string.screen_tools_unavailable_history_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -138,9 +146,12 @@ private fun MissingToolScreen(args: ToolArgs) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Tool unavailable", style = MaterialTheme.typography.titleMedium)
             Text(
-                "No screen is registered for \"${args.tool.id}\" in this build.",
+                stringResource(R.string.screen_tools_unavailable_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                stringResource(R.string.screen_tools_unavailable_dispatch_body, args.tool.id),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

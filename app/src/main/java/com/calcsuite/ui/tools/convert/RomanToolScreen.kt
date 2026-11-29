@@ -5,14 +5,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.Num
 import com.calcsuite.core.err
 import com.calcsuite.engine.convert.RomanEngine
 import com.calcsuite.ui.components.ExpandablePanel
-import com.calcsuite.ui.components.FormulaCard
-import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.PlainField
 import com.calcsuite.ui.components.ResultCard
@@ -21,6 +22,10 @@ import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.ConvertExplanationProse
+import com.calcsuite.ui.i18n.ConvertExplanations
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineString
 import java.math.BigInteger
 
 private const val MODE_NUMBER_TO_ROMAN = "n2r"
@@ -29,6 +34,8 @@ private const val MODE_ROMAN_TO_NUMBER = "r2n"
 @Composable
 fun RomanToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
+    val numeralLabel = stringResource(R.string.tools_convert_roman_numeral)
+    val numberLabel = stringResource(R.string.tools_convert_roman_number)
 
     var mode by rememberSaveable { mutableStateOf(MODE_NUMBER_TO_ROMAN) }
     var numberText by rememberSaveable { mutableStateOf("1994") }
@@ -43,8 +50,8 @@ fun RomanToolScreen(args: ToolArgs) {
     ) {
         SegmentedChoice(
             options = listOf(
-                MODE_NUMBER_TO_ROMAN to "Number → Roman",
-                MODE_ROMAN_TO_NUMBER to "Roman → Number",
+                MODE_NUMBER_TO_ROMAN to stringResource(R.string.tools_convert_roman_number_to_roman),
+                MODE_ROMAN_TO_NUMBER to stringResource(R.string.tools_convert_roman_roman_to_number),
             ),
             selected = mode,
             onSelect = { mode = it },
@@ -55,21 +62,30 @@ fun RomanToolScreen(args: ToolArgs) {
             val conversion: CalcResult<String>? = when {
                 parsed == null -> null
                 parsed > BigInteger.valueOf(RomanEngine.MAX_VALUE.toLong()) ->
-                    err(ErrorKind.Domain, "Roman numerals are limited to ${RomanEngine.MAX_VALUE} (MMMCMXCIX)")
+                    err(
+                        ErrorKind.Domain,
+                        stringResource(
+                            R.string.tools_convert_roman_error_limit,
+                            RomanEngine.MAX_VALUE,
+                        ),
+                    )
                 parsed < BigInteger.ZERO ->
-                    err(ErrorKind.Domain, "Roman numerals cannot represent negative numbers")
+                    err(
+                        ErrorKind.Domain,
+                        stringResource(R.string.tools_convert_roman_error_negative),
+                    )
                 else -> RomanEngine.toRoman(parsed.toInt())
             }
             val roman = (conversion as? CalcResult.Ok)?.value
             val error = when {
                 numberText.isBlank() -> null
-                parsed == null -> "Enter a whole number"
-                conversion is CalcResult.Err -> conversion.error.message
+                parsed == null -> stringResource(R.string.tools_convert_roman_error_whole_number)
+                conversion is CalcResult.Err -> localizedEngineError(conversion.error)
                 else -> null
             }
 
             NumberField(
-                label = "Number",
+                label = numberLabel,
                 value = numberText,
                 onValueChange = { numberText = it },
                 integerOnly = true,
@@ -77,13 +93,13 @@ fun RomanToolScreen(args: ToolArgs) {
                 error = error,
             )
             ResultCard(
-                label = "Roman numeral",
+                label = numeralLabel,
                 value = roman,
                 error = when {
                     roman == null && error != null -> error
                     else -> null
                 },
-                onCopy = { copy(it, "Roman numeral") },
+                onCopy = { copy(it, numeralLabel) },
                 copyValue = roman,
                 onSave = roman?.let {
                     {
@@ -93,9 +109,13 @@ fun RomanToolScreen(args: ToolArgs) {
             )
             if (roman != null) {
                 ResultRow(
-                    label = "Length",
+                    label = stringResource(R.string.tools_convert_length),
                     value = roman.length.toString(),
-                    unit = if (roman.length == 1) "symbol" else "symbols",
+                    unit = pluralStringResource(
+                        R.plurals.tools_convert_roman_symbols,
+                        roman.length,
+                        roman.length,
+                    ),
                 )
             }
         } else {
@@ -103,26 +123,31 @@ fun RomanToolScreen(args: ToolArgs) {
             val parsed = (conversion as? CalcResult.Ok)?.value
             val error = when {
                 romanText.isBlank() -> null
-                conversion is CalcResult.Err -> conversion.error.message
+                conversion is CalcResult.Err -> localizedEngineError(conversion.error)
                 else -> null
             }
 
             PlainField(
-                label = "Roman numeral",
+                label = numeralLabel,
                 value = romanText,
                 onValueChange = { romanText = it },
                 error = error,
                 placeholder = "MCMXCIV",
             )
             ResultCard(
-                label = "Number",
+                label = numberLabel,
                 value = parsed?.toString(),
                 error = when {
                     parsed == null && error != null -> error
                     else -> null
                 },
-                caption = parsed?.let { "canonical form: ${RomanEngine.canonical(it)}" },
-                onCopy = { copy(it, "Number") },
+                caption = parsed?.let {
+                    stringResource(
+                        R.string.tools_convert_roman_canonical,
+                        RomanEngine.canonical(it).toString(),
+                    )
+                },
+                onCopy = { copy(it, numberLabel) },
                 copyValue = parsed?.toString(),
                 onSave = parsed?.let {
                     {
@@ -132,17 +157,23 @@ fun RomanToolScreen(args: ToolArgs) {
             )
         }
 
-        FormulaCard(
-            formula = "I = 1   V = 5   X = 10   L = 50   C = 100   D = 500   M = 1000",
-            explanation = "Subtractive notation is used for 4, 9, 40, 90, 400 and 900 (IV, IX, XL, XC, CD, CM). " +
-                "Only canonical spellings are accepted: IIII, VX or IC are rejected and the canonical form is given.",
+        // The symbol legend stays in its ExpandablePanel below: it is an
+        // interactive rules lookup, not explanation prose for the result.
+        ConvertExplanationCards(
+            explanation = ConvertExplanations.build(
+                formula = "I = 1   V = 5   X = 10   L = 50   C = 100   D = 500   M = 1000",
+                method = stringResource(R.string.explain_convert_roman_explanation),
+            ),
         )
 
-        ExpandablePanel(title = "Symbols and subtraction rules") {
+        ExpandablePanel(title = stringResource(R.string.tools_convert_roman_symbols_title)) {
             RomanEngine.symbolLegend.forEach { (symbol, value, rule) ->
-                ResultRow(label = "$symbol  =  $value", value = rule)
+                ResultRow(
+                    label = "$symbol  =  $value",
+                    value = localizedEngineString(ConvertExplanationProse.text(rule), rule),
+                )
             }
-            InfoNote("Roman numerals have no zero and the standard range stops at 3999 (MMMCMXCIX).")
+            PanelNote(stringResource(R.string.tools_convert_roman_zero_info))
         }
     }
 }

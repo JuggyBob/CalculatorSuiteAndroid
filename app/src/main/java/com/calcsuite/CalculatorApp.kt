@@ -3,6 +3,7 @@ package com.calcsuite
 import android.app.Application
 import android.content.Context
 import com.calcsuite.ai.AiConfigRepository
+import com.calcsuite.data.CircuitPresetRepository
 import com.calcsuite.data.CircuitRepository
 import com.calcsuite.data.CurrencyRepository
 import com.calcsuite.data.HistoryRepository
@@ -16,6 +17,9 @@ class AppContainer(context: Context) {
 
     /** The circuits that are being worked on, kept between visits. */
     val circuits = CircuitRepository(context)
+
+    /** Named snapshots of circuits, kept in the same DataStore but under their own key. */
+    val circuitPresets = CircuitPresetRepository(context)
 
     /** The AI feature: the provider, the model and the key. */
     val ai = AiConfigRepository(context)

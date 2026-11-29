@@ -1,4 +1,7 @@
 package com.calcsuite.ui.tools.algebra
+import android.content.Context
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,7 +15,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.algebra.AverageEngine
@@ -24,12 +30,13 @@ import com.calcsuite.ui.components.ResultCard
 import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
-import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
 import java.math.BigDecimal
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.localizedEngineError
 
 private enum class AverageMode { Mean, Weighted, Median, Mode, Geometric }
 
@@ -38,6 +45,7 @@ private data class ModeOutcome(
     val value: BigDecimal?,
     val caption: String? = null,
     val error: String? = null,
+    val errorL10n: EngineErrorMessage? = null,
     val steps: List<String> = emptyList(),
     val formula: String,
     val explanation: String,
@@ -48,6 +56,7 @@ private data class ModeOutcome(
 fun AverageToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val context = LocalContext.current
 
     var modeName by rememberSaveable { mutableStateOf(AverageMode.Mean.name) }
     val mode = AverageMode.valueOf(modeName)
@@ -61,74 +70,124 @@ fun AverageToolScreen(args: ToolArgs) {
     val values = (parsed as? CalcResult.Ok)?.value
     val weightValues = (parsedWeights as? CalcResult.Ok)?.value
     val datasetError = (parsed as? CalcResult.Err)?.error?.message
+    val datasetErrorL10n = (parsed as? CalcResult.Err)?.error?.l10n
     val weightError: String? = when {
         mode != AverageMode.Weighted -> null
         parsedWeights is CalcResult.Err -> parsedWeights.error.message
         values != null && weightValues != null && values.size != weightValues.size ->
-            "Provide one weight per value: ${values.size} values but ${weightValues.size} weights"
+            stringResource(
+                R.string.tools_algebra_average_error_weights_count,
+                values.size,
+                weightValues.size,
+            )
+        else -> null
+    }
+    val weightErrorL10n: EngineErrorMessage? = when {
+        mode != AverageMode.Weighted -> null
+        parsedWeights is CalcResult.Err -> parsedWeights.error.l10n
         else -> null
     }
 
     val summary = values?.let { AverageEngine.summarize(it).valueOrNull() }
+    val datasetErrorText = localizedEngineError(datasetErrorL10n, datasetError)
 
-    val outcome: ModeOutcome = remember(fmt, mode, dataset, weights) {
+    val outcome: ModeOutcome = remember(fmt, mode, dataset, weights, context) {
         val baseFormula = "mean = Σxᵢ ÷ n"
         if (values == null) {
             return@remember ModeOutcome(
-                label = "Result",
+                label = str(context, R.string.tools_algebra_result),
                 value = null,
-                error = datasetError ?: "Enter at least one number",
+                error = datasetErrorText
+                    ?: str(context, R.string.tools_algebra_average_error_enter_data),
                 formula = baseFormula,
-                explanation = "Enter the data set as numbers separated by commas, semicolons or new lines.",
+                explanation = str(context, R.string.tools_algebra_average_data_explanation),
             )
         }
         when (mode) {
             AverageMode.Mean -> {
                 val mean = AverageEngine.arithmeticMean(values)
+                val sum = num(values.fold(BigDecimal.ZERO) { a, b -> a.add(b) })
                 ModeOutcome(
-                    label = "Arithmetic mean of ${values.size} value(s)",
+                    label = pluralStr(context, 
+                        R.plurals.tools_algebra_average_arithmetic_label,
+                        values.size,
+                        values.size,
+                    ),
                     value = (mean as? CalcResult.Ok)?.value,
                     error = (mean as? CalcResult.Err)?.error?.message,
+                    errorL10n = (mean as? CalcResult.Err)?.error?.l10n,
                     steps = listOf(
-                        "Add every value: ${values.joinToString(" + ") { num(it) }} = ${num(values.fold(BigDecimal.ZERO) { a, b -> a.add(b) })}",
-                        "Divide by the count: ${num(values.fold(BigDecimal.ZERO) { a, b -> a.add(b) })} ÷ ${values.size}",
+                        str(context, 
+                            R.string.tools_algebra_average_step_add,
+                            values.joinToString(" + ") { num(it) },
+                            sum,
+                        ),
+                        str(context, 
+                            R.string.tools_algebra_average_step_divide_count,
+                            sum,
+                            values.size,
+                        ),
                     ),
                     formula = baseFormula,
-                    explanation = "The arithmetic mean spreads the total evenly across all values.",
-                    variables = listOf("Σxᵢ" to "sum of all values", "n" to "how many values there are"),
+                    explanation = str(context, R.string.tools_algebra_average_explanation_mean),
+                    variables = listOf(
+                        "Σxᵢ" to str(context, R.string.tools_algebra_average_var_sum),
+                        "n" to str(context, R.string.tools_algebra_average_var_count),
+                    ),
                 )
             }
 
             AverageMode.Weighted -> {
                 if (weightValues == null || weightValues.size != values.size) {
                     ModeOutcome(
-                        label = "Weighted mean",
+                        label = str(context, R.string.tools_algebra_average_weighted_mean),
                         value = null,
-                        error = weightError ?: "Provide one non-negative weight per value",
+                        error = weightError
+                            ?: str(context, R.string.tools_algebra_average_error_weights_nonnegative),
                         formula = "weighted mean = Σ(xᵢ·wᵢ) ÷ Σwᵢ",
-                        explanation = "Each value is multiplied by its weight before the average is taken.",
+                        explanation = str(context, R.string.tools_algebra_average_explanation_weighted_short),
                     )
                 } else {
                     val result = AverageEngine.weightedMean(values, weightValues)
                     when (result) {
                         is CalcResult.Ok -> ModeOutcome(
-                            label = "Weighted mean of ${values.size} value(s)",
+                            label = pluralStr(context, 
+                                R.plurals.tools_algebra_average_weighted_label,
+                                values.size,
+                                values.size,
+                            ),
                             value = result.value.mean,
-                            caption = "Total weight: ${num(result.value.weightSum)}",
+                            caption = str(context, 
+                                R.string.tools_algebra_average_caption_total_weight,
+                                num(result.value.weightSum),
+                            ),
                             steps = listOf(
-                                "Multiply each value by its weight: ${values.zip(weightValues).joinToString(", ") { (v, w) -> "${num(v)}×${num(w)}" }}",
-                                "Sum of the products: ${num(result.value.weightedSum)}",
-                                "Divide by the total weight: ${num(result.value.weightedSum)} ÷ ${num(result.value.weightSum)}",
+                                str(context, 
+                                    R.string.tools_algebra_average_step_multiply_weight,
+                                    values.zip(weightValues).joinToString(", ") { (v, w) ->
+                                        "${num(v)}×${num(w)}"
+                                    },
+                                ),
+                                str(context, 
+                                    R.string.tools_algebra_average_step_products_sum,
+                                    num(result.value.weightedSum),
+                                ),
+                                str(context, 
+                                    R.string.tools_algebra_average_step_divide_weight,
+                                    num(result.value.weightedSum),
+                                    num(result.value.weightSum),
+                                ),
                             ),
                             formula = "weighted mean = Σ(xᵢ·wᵢ) ÷ Σwᵢ",
-                            explanation = "Weights state how much each value contributes; the weights must be non-negative and must not all be zero.",
+                            explanation = str(context, R.string.tools_algebra_average_explanation_weighted),
                         )
                         is CalcResult.Err -> ModeOutcome(
-                            label = "Weighted mean",
+                            label = str(context, R.string.tools_algebra_average_weighted_mean),
                             value = null,
                             error = result.error.message,
+                            errorL10n = result.error.l10n,
                             formula = "weighted mean = Σ(xᵢ·wᵢ) ÷ Σwᵢ",
-                            explanation = "Weights state how much each value contributes.",
+                            explanation = str(context, R.string.tools_algebra_average_explanation_weighted_contributes),
                         )
                     }
                 }
@@ -137,20 +196,40 @@ fun AverageToolScreen(args: ToolArgs) {
             AverageMode.Median -> {
                 val median = AverageEngine.median(values)
                 val sorted = values.sorted()
-                val middle = when {
-                    values.size % 2 == 1 -> "the middle value is ${num(sorted[sorted.size / 2])}"
-                    else -> "the two middle values are ${num(sorted[sorted.size / 2 - 1])} and ${num(sorted[sorted.size / 2])}; average them"
+                val middle = if (values.size % 2 == 1) {
+                    str(context, 
+                        R.string.tools_algebra_average_median_middle_odd,
+                        num(sorted[sorted.size / 2]),
+                    )
+                } else {
+                    str(context, 
+                        R.string.tools_algebra_average_median_middle_even,
+                        num(sorted[sorted.size / 2 - 1]),
+                        num(sorted[sorted.size / 2]),
+                    )
                 }
                 ModeOutcome(
-                    label = "Median of ${values.size} value(s)",
+                    label = pluralStr(context, 
+                        R.plurals.tools_algebra_average_median_label,
+                        values.size,
+                        values.size,
+                    ),
                     value = (median as? CalcResult.Ok)?.value,
                     error = (median as? CalcResult.Err)?.error?.message,
+                    errorL10n = (median as? CalcResult.Err)?.error?.l10n,
                     steps = listOf(
-                        "Sort the values: ${sorted.joinToString(", ") { num(it) }}",
-                        "With ${values.size} values, $middle",
+                        str(context, 
+                            R.string.tools_algebra_average_step_sort,
+                            sorted.joinToString(", ") { num(it) },
+                        ),
+                        str(context, 
+                            R.string.tools_algebra_average_step_with_count,
+                            values.size,
+                            middle,
+                        ),
                     ),
                     formula = "median = middle value of the sorted list (mean of the two middles when n is even)",
-                    explanation = "The median splits the data in half and ignores how extreme the values are.",
+                    explanation = str(context, R.string.tools_algebra_average_explanation_median),
                 )
             }
 
@@ -159,32 +238,49 @@ fun AverageToolScreen(args: ToolArgs) {
                 when (modes) {
                     is CalcResult.Ok -> if (modes.value.isEmpty()) {
                         ModeOutcome(
-                            label = "Mode",
+                            label = str(context, R.string.tools_algebra_average_mode),
                             value = null,
-                            caption = "Every value appears exactly once, so there is no mode",
+                            caption = str(context, R.string.tools_algebra_average_caption_no_mode),
                             formula = "mode = value(s) with the highest frequency",
-                            explanation = "A data set has no mode when all values occur equally often.",
+                            explanation = str(context, R.string.tools_algebra_average_explanation_no_mode),
                         )
                     } else {
                         ModeOutcome(
-                            label = if (modes.value.size == 1) "Mode" else "Modes (${modes.value.size})",
+                            label = if (modes.value.size == 1) {
+                                str(context, R.string.tools_algebra_average_mode)
+                            } else {
+                                str(context, 
+                                    R.string.tools_algebra_average_modes_count,
+                                    modes.value.size,
+                                )
+                            },
                             value = null,
                             caption = modes.value.joinToString(", ") { num(it) },
                             steps = listOf(
-                                "Count how often each value appears",
-                                if (modes.value.size == 1) "${num(modes.value[0])} appears most often"
-                                else "Several values share the highest frequency: ${modes.value.joinToString(", ") { num(it) }}",
+                                str(context, R.string.tools_algebra_average_step_count_frequency),
+                                if (modes.value.size == 1) {
+                                    str(context, 
+                                        R.string.tools_algebra_average_step_appears_most,
+                                        num(modes.value[0]),
+                                    )
+                                } else {
+                                    str(context, 
+                                        R.string.tools_algebra_average_step_shared_frequency,
+                                        modes.value.joinToString(", ") { num(it) },
+                                    )
+                                },
                             ),
                             formula = "mode = value(s) with the highest frequency",
-                            explanation = "A data set can have one mode, several modes (multi-modal) or none at all.",
+                            explanation = str(context, R.string.tools_algebra_average_explanation_mode),
                         )
                     }
                     is CalcResult.Err -> ModeOutcome(
-                        label = "Mode",
+                        label = str(context, R.string.tools_algebra_average_mode),
                         value = null,
                         error = modes.error.message,
+                        errorL10n = modes.error.l10n,
                         formula = "mode = value(s) with the highest frequency",
-                        explanation = "A data set can have one mode, several modes (multi-modal) or none at all.",
+                        explanation = str(context, R.string.tools_algebra_average_explanation_mode),
                     )
                 }
             }
@@ -193,22 +289,38 @@ fun AverageToolScreen(args: ToolArgs) {
                 val result = AverageEngine.geometricMean(values)
                 when (result) {
                     is CalcResult.Ok -> ModeOutcome(
-                        label = "Geometric mean of ${values.size} value(s)",
+                        label = pluralStr(context, 
+                            R.plurals.tools_algebra_average_geometric_label,
+                            values.size,
+                            values.size,
+                        ),
                         value = result.value,
-                        caption = if (result.value.precision() >= 15) "Approximate — irrational root" else null,
+                        caption = if (result.value.precision() >= 15) {
+                            str(context, R.string.tools_algebra_average_caption_irrational)
+                        } else {
+                            null
+                        },
                         steps = listOf(
-                            "Multiply all values: ${values.joinToString(" × ") { num(it) }} = ${num(values.fold(BigDecimal.ONE) { a, b -> a.multiply(b) })}",
-                            "Take the ${values.size}-th root of the product",
+                            str(context, 
+                                R.string.tools_algebra_average_step_multiply_values,
+                                values.joinToString(" × ") { num(it) },
+                                num(values.fold(BigDecimal.ONE) { a, b -> a.multiply(b) }),
+                            ),
+                            str(context, 
+                                R.string.tools_algebra_average_step_nth_root,
+                                values.size,
+                            ),
                         ),
                         formula = "geometric mean = (x₁ × x₂ × … × xₙ)^(1/n)",
-                        explanation = "Useful for growth rates and ratios; every value must be strictly positive.",
+                        explanation = str(context, R.string.tools_algebra_average_explanation_geometric),
                     )
                     is CalcResult.Err -> ModeOutcome(
-                        label = "Geometric mean",
+                        label = str(context, R.string.tools_algebra_average_geometric_mean),
                         value = null,
                         error = result.error.message,
+                        errorL10n = result.error.l10n,
                         formula = "geometric mean = (x₁ × x₂ × … × xₙ)^(1/n)",
-                        explanation = "Useful for growth rates and ratios; every value must be strictly positive.",
+                        explanation = str(context, R.string.tools_algebra_average_explanation_geometric),
                     )
                 }
             }
@@ -222,28 +334,30 @@ fun AverageToolScreen(args: ToolArgs) {
         favorite = args.favorite,
         onToggleFavorite = args.onToggleFavorite,
         actions = {
-            TextButton(onClick = { dataset = "2, 4, 6"; weights = "1, 1, 1" }) { Text("Reset") }
+            TextButton(onClick = { dataset = "2, 4, 6"; weights = "1, 1, 1" }) {
+                Text(stringResource(R.string.tools_algebra_reset))
+            }
         },
     ) {
         SegmentedChoice(
             options = listOf(
-                AverageMode.Mean.name to "Mean",
-                AverageMode.Weighted.name to "Weighted",
-                AverageMode.Median.name to "Median",
-                AverageMode.Mode.name to "Mode",
-                AverageMode.Geometric.name to "Geometric",
+                AverageMode.Mean.name to stringResource(R.string.tools_algebra_average_mean),
+                AverageMode.Weighted.name to stringResource(R.string.tools_algebra_average_weighted),
+                AverageMode.Median.name to stringResource(R.string.tools_algebra_average_median),
+                AverageMode.Mode.name to stringResource(R.string.tools_algebra_average_mode),
+                AverageMode.Geometric.name to stringResource(R.string.tools_algebra_average_geometric),
             ),
             selected = modeName,
             onSelect = { modeName = it },
-            label = "Result",
+            label = stringResource(R.string.tools_algebra_result),
         )
 
         PlainField(
-            label = "Data set",
+            label = stringResource(R.string.tools_algebra_data_set),
             value = dataset,
             onValueChange = { dataset = it },
             placeholder = "2, 4, 6",
-            error = datasetError,
+            error = datasetErrorText,
             singleLine = false,
             monospace = true,
             imeAction = androidx.compose.ui.text.input.ImeAction.Next,
@@ -251,11 +365,11 @@ fun AverageToolScreen(args: ToolArgs) {
 
         if (mode == AverageMode.Weighted) {
             PlainField(
-                label = "Weights",
+                label = stringResource(R.string.tools_algebra_weights),
                 value = weights,
                 onValueChange = { weights = it },
                 placeholder = "1, 1, 1",
-                error = weightError,
+                error = localizedEngineError(weightErrorL10n, weightError),
                 singleLine = false,
                 monospace = true,
             )
@@ -265,13 +379,18 @@ fun AverageToolScreen(args: ToolArgs) {
             label = outcome.label,
             value = outcome.value?.let { num(it) },
             caption = outcome.caption,
-            error = outcome.error,
+            error = localizedEngineError(outcome.errorL10n, outcome.error),
             onCopy = { copy(it, outcome.label) },
             copyValue = outcome.value?.let { Num.formatForCopy(it) },
             onSave = outcome.value?.let { value ->
                 {
                     args.onRecord(
-                        "${averageModeLabel(mode)} of ${values?.size ?: 0} value(s)",
+                        pluralStr(context, 
+                            R.plurals.tools_algebra_average_saved,
+                            values?.size ?: 0,
+                            averageModeLabel(context, mode),
+                            values?.size ?: 0,
+                        ),
                         Num.formatForCopy(value),
                     )
                 }
@@ -279,28 +398,31 @@ fun AverageToolScreen(args: ToolArgs) {
         )
 
         if (summary != null) {
-            SectionCard(title = "Data summary") {
-                ResultRow("Count", summary.count.toString())
-                ResultRow("Sum", num(summary.sum))
-                ResultRow("Minimum", num(summary.min))
-                ResultRow("Maximum", num(summary.max))
-                ResultRow("Sorted", summary.sorted.joinToString(", ") { num(it) })
+            SectionCard(title = stringResource(R.string.tools_algebra_data_summary)) {
+                ResultRow(stringResource(R.string.tools_algebra_count), summary.count.toString())
+                ResultRow(stringResource(R.string.tools_algebra_sum), num(summary.sum))
+                ResultRow(stringResource(R.string.tools_algebra_minimum), num(summary.min))
+                ResultRow(stringResource(R.string.tools_algebra_maximum), num(summary.max))
+                ResultRow(stringResource(R.string.tools_algebra_sorted), summary.sorted.joinToString(", ") { num(it) })
                 val modes = AverageEngine.mode(summary.values).valueOrNull()
                 ResultRow(
-                    "Modes",
-                    if (modes.isNullOrEmpty()) "none (all values unique)" else modes.joinToString(", ") { num(it) },
+                    stringResource(R.string.tools_algebra_modes),
+                    if (modes.isNullOrEmpty()) {
+                        stringResource(R.string.tools_algebra_none_unique)
+                    } else {
+                        modes.joinToString(", ") { num(it) }
+                    },
                 )
             }
-        }
-
-        if (outcome.steps.isNotEmpty()) {
-            StepsCard(outcome.steps)
         }
 
         if (mode == AverageMode.Weighted && values != null && weightValues != null && values.size == weightValues.size) {
             Column(Modifier.fillMaxWidth()) {
                 values.zip(weightValues).forEachIndexed { index, (value, weight) ->
-                    ResultRow("Value ${index + 1} × weight", "${num(value)} × ${num(weight)} = ${num(value.multiply(weight))}")
+                    ResultRow(
+                        stringResource(R.string.tools_algebra_value_weight_row, index + 1),
+                        "${num(value)} × ${num(weight)} = ${num(value.multiply(weight))}",
+                    )
                 }
             }
         }
@@ -311,7 +433,7 @@ fun AverageToolScreen(args: ToolArgs) {
             variables = outcome.variables,
         )
 
-        InfoNote("Separate numbers with commas, semicolons or new lines. Spaces inside a number are treated as digit grouping (1 234 = 1234).")
+        InfoNote(stringResource(R.string.tools_algebra_average_note))
 
         ExplanationCards(
             AlgebraExplanationsBasic.averageExplanation(
@@ -322,10 +444,17 @@ fun AverageToolScreen(args: ToolArgs) {
     }
 }
 
-private fun averageModeLabel(mode: AverageMode): String = when (mode) {
-    AverageMode.Mean -> "mean"
-    AverageMode.Weighted -> "weighted mean"
-    AverageMode.Median -> "median"
-    AverageMode.Mode -> "mode"
-    AverageMode.Geometric -> "geometric mean"
+private fun averageModeLabel(context: android.content.Context, mode: AverageMode): String = when (mode) {
+    AverageMode.Mean -> str(context, R.string.tools_algebra_average_saved_mean)
+    AverageMode.Weighted -> str(context, R.string.tools_algebra_average_saved_weighted)
+    AverageMode.Median -> str(context, R.string.tools_algebra_average_saved_median)
+    AverageMode.Mode -> str(context, R.string.tools_algebra_average_saved_mode)
+    AverageMode.Geometric -> str(context, R.string.tools_algebra_average_saved_geometric)
 }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)
+
+
+private fun pluralStr(context: Context, @PluralsRes id: Int, quantity: Int, vararg args: Any): String = context.resources.getQuantityString(id, quantity, *args)

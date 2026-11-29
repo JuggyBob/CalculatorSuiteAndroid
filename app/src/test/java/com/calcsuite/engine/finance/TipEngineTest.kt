@@ -66,6 +66,50 @@ class TipEngineTest {
     }
 
     @Test
+    fun subCentBillIsSettledOnce() {
+        val result = ok(
+            TipEngine.calculate(
+                TipEngine.TipInput(
+                    bill = BigDecimal("0.005"),
+                    tax = BigDecimal.ZERO,
+                    tipPct = BigDecimal.ZERO,
+                    people = 1,
+                    tipOnPreTax = true,
+                    rounding = TipEngine.RoundingOption.NONE,
+                ),
+            ),
+        )
+        assertMoney("0.01", result.tipBase)
+        assertMoney("0.00", result.tip)
+        assertMoney("0.01", result.total)
+        assertMoney(
+            result.total.toPlainString(),
+            result.tipBase.add(result.tip),
+            "total is exactly the settled bill plus tip",
+        )
+        assertEquals(2, result.total.scale())
+    }
+
+    @Test
+    fun subCentTaxIsNormalizedBeforeTipAndTotalMath() {
+        val result = ok(
+            TipEngine.calculate(
+                TipEngine.TipInput(
+                    bill = BigDecimal.ZERO,
+                    tax = BigDecimal("0.005"),
+                    tipPct = BigDecimal.ZERO,
+                    people = 1,
+                    tipOnPreTax = false,
+                    rounding = TipEngine.RoundingOption.NONE,
+                ),
+            ),
+        )
+        assertMoney("0.01", result.tipBase)
+        assertMoney("0.00", result.tip)
+        assertMoney("0.01", result.total)
+    }
+
+    @Test
     fun threeWaySplitOf115AllocatesEveryCent() {
         val result = ok(
             TipEngine.calculate(

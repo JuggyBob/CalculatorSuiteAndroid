@@ -10,7 +10,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.algebra.ProportionEngine
@@ -24,11 +26,14 @@ import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.ResultCard
 import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SegmentedChoice
-import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.AlgebraVerdictL10n
+import com.calcsuite.ui.i18n.localizedDeviceString
+import com.calcsuite.ui.i18n.localizedEngineError
 
 @Composable
 fun ProportionToolScreen(args: ToolArgs) {
@@ -84,15 +89,31 @@ fun ProportionToolScreen(args: ToolArgs) {
     val solved = (solution as? CalcResult.Ok)?.value
     val solveError: String? = when {
         solution is CalcResult.Err -> solution.error.message
-        solution == null -> "Fill in the three known values; only ${unknown.label} is unknown"
+        solution == null -> stringResource(
+            R.string.tools_algebra_proportion_solve_error,
+            unknown.label,
+        )
         else -> null
+    }
+    val solveErrorL10n: EngineErrorMessage? =
+        (solution as? CalcResult.Err)?.error?.l10n
+    val errorEnterValue = stringResource(R.string.tools_algebra_error_enter_value)
+    val errorValidNumber = stringResource(R.string.tools_algebra_error_valid_number)
+    val solutionCopyLabel = stringResource(R.string.tools_algebra_solution)
+    val savedTitle = solved?.let { result ->
+        stringResource(
+            R.string.tools_algebra_proportion_saved,
+            mode.name.lowercase(),
+            unknown.label,
+            result.equation,
+        )
     }
 
     fun fieldError(slot: ProportionSlot): String? {
         if (slot == unknown) return null
         val text = textOf(slot)
-        if (text.isBlank()) return "Enter a value"
-        return if (Num.parseOrNull(text) == null) "Enter a valid number" else null
+        if (text.isBlank()) return errorEnterValue
+        return if (Num.parseOrNull(text) == null) errorValidNumber else null
     }
 
     ToolScaffold(
@@ -104,17 +125,17 @@ fun ProportionToolScreen(args: ToolArgs) {
         actions = {
             TextButton(onClick = {
                 aText = "2"; bText = "3"; cText = "8"; dText = ""; unknownName = ProportionSlot.D.name
-            }) { Text("Reset") }
+            }) { Text(stringResource(R.string.tools_algebra_reset)) }
         },
     ) {
         SegmentedChoice(
             options = listOf(
-                ProportionMode.Direct.name to "Direct a/b = c/d",
-                ProportionMode.Inverse.name to "Inverse a·b = c·d",
+                ProportionMode.Direct.name to stringResource(R.string.tools_algebra_proportion_mode_direct),
+                ProportionMode.Inverse.name to stringResource(R.string.tools_algebra_proportion_mode_inverse),
             ),
             selected = modeName,
             onSelect = { modeName = it },
-            label = "Mode",
+            label = stringResource(R.string.tools_algebra_mode),
         )
 
         SegmentedChoice(
@@ -124,7 +145,7 @@ fun ProportionToolScreen(args: ToolArgs) {
                 unknownName = slotName
                 setText(ProportionSlot.valueOf(slotName), "")
             },
-            label = "Unknown",
+            label = stringResource(R.string.tools_algebra_unknown),
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -133,23 +154,27 @@ fun ProportionToolScreen(args: ToolArgs) {
                 NumberField(
                     label = if (mode == ProportionMode.Direct) {
                         when (slot) {
-                            ProportionSlot.A -> "a (numerator, left)"
-                            ProportionSlot.B -> "b (denominator, left)"
-                            ProportionSlot.C -> "c (numerator, right)"
-                            ProportionSlot.D -> "d (denominator, right)"
+                            ProportionSlot.A -> stringResource(R.string.tools_algebra_proportion_a_direct)
+                            ProportionSlot.B -> stringResource(R.string.tools_algebra_proportion_b_direct)
+                            ProportionSlot.C -> stringResource(R.string.tools_algebra_proportion_c_direct)
+                            ProportionSlot.D -> stringResource(R.string.tools_algebra_proportion_d_direct)
                         }
                     } else {
                         when (slot) {
-                            ProportionSlot.A -> "x₁ (first quantity)"
-                            ProportionSlot.B -> "y₁ (first pairing)"
-                            ProportionSlot.C -> "x₂ (second quantity)"
-                            ProportionSlot.D -> "y₂ (second pairing)"
+                            ProportionSlot.A -> stringResource(R.string.tools_algebra_proportion_a_inverse)
+                            ProportionSlot.B -> stringResource(R.string.tools_algebra_proportion_b_inverse)
+                            ProportionSlot.C -> stringResource(R.string.tools_algebra_proportion_c_inverse)
+                            ProportionSlot.D -> stringResource(R.string.tools_algebra_proportion_d_inverse)
                         }
                     },
                     value = if (isUnknown) solved?.let { num(it.value) } ?: "" else textOf(slot),
                     onValueChange = { setText(slot, it) },
                     enabled = !isUnknown,
-                    placeholder = if (isUnknown) "unknown" else null,
+                    placeholder = if (isUnknown) {
+                        stringResource(R.string.tools_algebra_proportion_unknown_placeholder)
+                    } else {
+                        null
+                    },
                     error = fieldError(slot),
                 )
             }
@@ -157,31 +182,33 @@ fun ProportionToolScreen(args: ToolArgs) {
 
         ResultCard(
             label = when (mode) {
-                ProportionMode.Direct -> "Solve a / b = c / d for ${unknown.label}"
-                ProportionMode.Inverse -> "Solve a × b = c × d for ${unknown.label}"
+                ProportionMode.Direct -> stringResource(
+                    R.string.tools_algebra_proportion_label_direct,
+                    unknown.label,
+                )
+                ProportionMode.Inverse -> stringResource(
+                    R.string.tools_algebra_proportion_label_inverse,
+                    unknown.label,
+                )
             },
             value = solved?.let { num(it.value) },
-            error = solveError,
+            error = localizedEngineError(solveErrorL10n, solveError),
             caption = solved?.equation,
-            onCopy = { copy(it, "Solution") },
+            onCopy = { copy(it, solutionCopyLabel) },
             copyValue = solved?.value?.let { Num.formatForCopy(it) },
-            onSave = solved?.let { result ->
-                {
-                    args.onRecord(
-                        "${mode.name.lowercase()} proportion, solving for ${unknown.label}: ${result.equation}",
-                        Num.formatForCopy(result.value),
-                    )
+            onSave = savedTitle?.let { title ->
+                solved?.let { result ->
+                    { args.onRecord(title, Num.formatForCopy(result.value)) }
                 }
             },
         )
 
         if (solved != null) {
-            ResultRow("Verification", solved.verification)
-            ResultRow("Equation", solved.equation)
-        }
-
-        if (solved != null && solved.steps.isNotEmpty()) {
-            StepsCard(solved.steps)
+            ResultRow(
+                stringResource(R.string.tools_algebra_verification),
+                localizedDeviceString(solved.verification, AlgebraVerdictL10n::proportionVerification),
+            )
+            ResultRow(stringResource(R.string.tools_algebra_equation), solved.equation)
         }
 
         FormulaCard(
@@ -190,20 +217,20 @@ fun ProportionToolScreen(args: ToolArgs) {
                 ProportionMode.Inverse -> "a × b = c × d  (the product stays constant)"
             },
             explanation = when (mode) {
-                ProportionMode.Direct -> "Two ratios are equal: as a grows, c grows in the same proportion. Three values determine the fourth."
-                ProportionMode.Inverse -> "Inverse proportion: when one quantity grows the other shrinks so the product stays the same (e.g. workers × days)."
+                ProportionMode.Direct -> stringResource(R.string.tools_algebra_proportion_explanation_direct)
+                ProportionMode.Inverse -> stringResource(R.string.tools_algebra_proportion_explanation_inverse)
             },
             variables = listOf(
-                "a, b" to "the first pair of the proportion",
-                "c, d" to "the second pair of the proportion",
+                "a, b" to stringResource(R.string.tools_algebra_proportion_var_first),
+                "c, d" to stringResource(R.string.tools_algebra_proportion_var_second),
             ),
         )
 
         InfoNote(
             if (mode == ProportionMode.Direct) {
-                "A zero denominator makes the proportion undefined, so b and d must not be zero."
+                stringResource(R.string.tools_algebra_proportion_note_direct)
             } else {
-                "The value you solve for must not be divided by zero: the partner in its product must not be zero."
+                stringResource(R.string.tools_algebra_proportion_note_inverse)
             },
         )
 

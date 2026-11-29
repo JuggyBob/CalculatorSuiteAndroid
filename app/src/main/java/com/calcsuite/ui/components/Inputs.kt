@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -37,14 +38,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.Num
-import com.calcsuite.ui.theme.NumberTextStyle
+import com.calcsuite.ui.theme.LocalNumberTextStyle
 
 /**
  * Numeric text field with a unit suffix and inline validation message.
@@ -75,9 +77,9 @@ fun NumberField(
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
         suffix = unit?.let { { Text(it, style = MaterialTheme.typography.bodyMedium) } },
-        textStyle = if (monospace) NumberTextStyle.copy(
+        textStyle = if (monospace) LocalNumberTextStyle.current.copy(
             fontSize = MaterialTheme.typography.bodyLarge.fontSize,
-        ) else TextStyle.Default,
+        ) else LocalTextStyle.current,
         keyboardOptions = KeyboardOptions(
             keyboardType = if (integerOnly) KeyboardType.Number else KeyboardType.Decimal,
             imeAction = imeAction,
@@ -107,7 +109,7 @@ fun PlainField(
         singleLine = singleLine,
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
-        textStyle = if (monospace) NumberTextStyle else TextStyle.Default,
+        textStyle = if (monospace) LocalNumberTextStyle.current else LocalTextStyle.current,
         keyboardOptions = KeyboardOptions(imeAction = imeAction),
     )
 }
@@ -182,7 +184,7 @@ fun <T> SelectField(
     selected: T,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
-    searchPlaceholder: String = "Search",
+    searchPlaceholder: String = stringResource(R.string.common_search),
 ) {
     var open by remember { mutableStateOf(false) }
     val current = options.firstOrNull { it.value == selected }
@@ -200,7 +202,7 @@ fun <T> SelectField(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    current?.label ?: "Select",
+                    current?.label ?: stringResource(R.string.common_select),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
@@ -333,7 +335,7 @@ private fun <T> SelectSheet(
                         if (option.value == selected) {
                             Icon(
                                 Icons.Filled.Check,
-                                contentDescription = "Selected",
+                                contentDescription = stringResource(R.string.common_selected_cd),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier
                                     .padding(start = 8.dp)
@@ -351,7 +353,7 @@ private fun <T> SelectSheet(
                 .padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.End,
         ) {
-            TextButton(onClick = { onSelect(selected) }) { Text("Close") }
+            TextButton(onClick = { onSelect(selected) }) { Text(stringResource(R.string.common_close)) }
         }
     }
 }
@@ -436,7 +438,7 @@ fun FormulaText(formula: String, modifier: Modifier = Modifier) {
     Text(
         normalised,
         modifier = modifier.fillMaxWidth(),
-        style = NumberTextStyle.copy(
+        style = LocalNumberTextStyle.current.copy(
             fontSize = MaterialTheme.typography.bodyMedium.fontSize,
             fontWeight = FontWeight.SemiBold,
         ),

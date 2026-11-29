@@ -9,6 +9,8 @@ import java.math.BigInteger
 import java.math.RoundingMode
 import java.security.SecureRandom
 import java.util.Random
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 enum class RandomParity { Any, Even, Odd }
 
@@ -63,9 +65,14 @@ object RandomEngine {
             max = swap
             notes.add("The minimum was larger than the maximum, so the two bounds were swapped")
         }
-        if (config.count < 1) return err(ErrorKind.InvalidInput, "Count must be at least 1")
+        if (config.count < 1) return errLocalized(
+            ErrorKind.InvalidInput, "Count must be at least 1", EngineErrorKeysAlgebra.RANDOM_COUNT_AT_LEAST_ONE,
+        )
         if (config.count > MAX_COUNT) {
-            return err(ErrorKind.InvalidInput, "At most $MAX_COUNT values can be generated at once")
+            return errLocalized(
+                ErrorKind.InvalidInput, "At most $MAX_COUNT values can be generated at once",
+                EngineErrorKeysAlgebra.RANDOM_COUNT_LIMIT, MAX_COUNT,
+            )
         }
         val rng = Rng(config.seed, config.useSecureRandom, notes)
 
@@ -82,7 +89,10 @@ object RandomEngine {
                 domainMin = ceilDiv2(min)
                 domainMax = floorDiv2(max)
                 if (domainMin > domainMax) {
-                    return err(ErrorKind.Domain, "There is no even number in the selected range")
+                    return errLocalized(
+                    ErrorKind.Domain, "There is no even number in the selected range",
+                    EngineErrorKeysAlgebra.RANDOM_NO_EVEN,
+                )
                 }
                 shift = { it.shiftLeft(1) }
             }
@@ -90,7 +100,10 @@ object RandomEngine {
                 domainMin = ceilDiv2(min.subtract(BigInteger.ONE))
                 domainMax = floorDiv2(max.subtract(BigInteger.ONE))
                 if (domainMin > domainMax) {
-                    return err(ErrorKind.Domain, "There is no odd number in the selected range")
+                    return errLocalized(
+                    ErrorKind.Domain, "There is no odd number in the selected range",
+                    EngineErrorKeysAlgebra.RANDOM_NO_ODD,
+                )
                 }
                 shift = { it.shiftLeft(1).add(BigInteger.ONE) }
             }
@@ -102,9 +115,11 @@ object RandomEngine {
             RandomParity.Odd -> "odd value"
         }
         if (config.unique && BigInteger.valueOf(config.count.toLong()) > domainSize) {
-            return err(
+            return errLocalized(
                 ErrorKind.Domain,
                 "Cannot generate ${config.count} unique values from a range of $domainSize",
+                EngineErrorKeysAlgebra.RANDOM_NOT_ENOUGH_UNIQUE,
+                config.count, domainSize,
             )
         }
 
@@ -128,7 +143,11 @@ object RandomEngine {
                 attempts++
             }
             if (seen.size < config.count) {
-                return err(ErrorKind.Unavailable, "Could not draw enough distinct values; try a smaller count")
+                return errLocalized(
+                ErrorKind.Unavailable,
+                "Could not draw enough distinct values; try a smaller count",
+                EngineErrorKeysAlgebra.RANDOM_COULD_NOT_DRAW_DISTINCT,
+            )
             }
             values.addAll(seen)
             notes.add("All ${config.count} values are distinct")
@@ -158,20 +177,30 @@ object RandomEngine {
             max = swap
             notes.add("The minimum was larger than the maximum, so the two bounds were swapped")
         }
-        if (config.count < 1) return err(ErrorKind.InvalidInput, "Count must be at least 1")
+        if (config.count < 1) return errLocalized(
+            ErrorKind.InvalidInput, "Count must be at least 1", EngineErrorKeysAlgebra.RANDOM_COUNT_AT_LEAST_ONE,
+        )
         if (config.count > MAX_COUNT) {
-            return err(ErrorKind.InvalidInput, "At most $MAX_COUNT values can be generated at once")
+            return errLocalized(
+                ErrorKind.InvalidInput, "At most $MAX_COUNT values can be generated at once",
+                EngineErrorKeysAlgebra.RANDOM_COUNT_LIMIT, MAX_COUNT,
+            )
         }
         if (config.decimalPlaces < 0 || config.decimalPlaces > 12) {
-            return err(ErrorKind.InvalidInput, "Decimal places must be between 0 and 12")
+            return errLocalized(
+            ErrorKind.InvalidInput, "Decimal places must be between 0 and 12",
+            EngineErrorKeysAlgebra.COMMON_DECIMAL_PLACES_OUT_OF_RANGE,
+        )
         }
         val scale = config.decimalPlaces
         val low = min.setScale(scale, RoundingMode.CEILING).unscaledValue()
         val high = max.setScale(scale, RoundingMode.FLOOR).unscaledValue()
         if (low > high) {
-            return err(
+            return errLocalized(
                 ErrorKind.Domain,
                 "There is no value with $scale decimal place(s) inside the selected range",
+                EngineErrorKeysAlgebra.RANDOM_NO_VALUE_WITH_DECIMALS,
+                scale,
             )
         }
         val domainSize = high.subtract(low).add(BigInteger.ONE)

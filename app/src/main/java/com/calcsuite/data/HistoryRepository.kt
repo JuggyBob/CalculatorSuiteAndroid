@@ -2,6 +2,8 @@ package com.calcsuite.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.catch
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -30,6 +32,17 @@ data class HistoryEntry(
 )
 
 /**
+ * Reading stored history distinguishes an empty history from a damaged one.
+ * A parse failure must never be reported as "no history": the next write would
+ * then silently overwrite recoverable data.
+ */
+sealed interface HistoryDecode {
+    data class Valid(val entries: List<HistoryEntry>) : HistoryDecode
+    data object Empty : HistoryDecode
+    data object Corrupt : HistoryDecode
+}
+
+/**
  * Persists the calculation history as a JSON array inside DataStore so that it
  * survives restarts. Capped at [MAX_ENTRIES]; oldest entries are dropped first.
  */
@@ -38,11 +51,37 @@ class HistoryRepository(context: Context) {
     private val store = context.appDataStore
 
     val history: Flow<List<HistoryEntry>> = store.data.map { prefs ->
-        decode(prefs[KEY_HISTORY] ?: "")
+        when (val decoded = decodeChecked(prefs[KEY_HISTORY] ?: "")) {
+            is HistoryDecode.Valid -> decoded.entries
+            else -> emptyList()
+        }
+    }.catch { e ->
+        if (e is CancellationException) throw e
+        emit(emptyList())
+    }
+
+    /** True when the stored history document is present but cannot be read. */
+    val corruptHistory: Flow<Boolean> = store.data.map { prefs ->
+        decodeChecked(prefs[KEY_HISTORY] ?: "") is HistoryDecode.Corrupt
+    }.catch { e ->
+        if (e is CancellationException) throw e
+        emit(false)
     }
 
     suspend fun add(entry: HistoryEntry) = store.edit { prefs ->
-        val current = decode(prefs[KEY_HISTORY] ?: "")
+        val raw = prefs[KEY_HISTORY] ?: ""
+        val current = when (val decoded = decodeChecked(raw)) {
+            is HistoryDecode.Valid -> decoded.entries
+            is HistoryDecode.Corrupt -> {
+                // Quarantine the damaged document before replacing it, so the
+                // data is still there if the person wants it recovered.
+                if (raw.length <= HistoryLimits.MAX_STORED_JSON_LENGTH * 4) {
+                    prefs[KEY_HISTORY_BACKUP] = raw
+                }
+                emptyList()
+            }
+            HistoryDecode.Empty -> emptyList()
+        }
         // Bound the new entry before it is written, so nothing oversized can
         // accumulate even if a tool passes a very long summary or result.
         val bounded = entry.copy(
@@ -75,15 +114,32 @@ class HistoryRepository(context: Context) {
     )
 
     suspend fun remove(id: Long) = store.edit { prefs ->
-        val current = decode(prefs[KEY_HISTORY] ?: "")
+        val raw = prefs[KEY_HISTORY] ?: ""
+        val current = when (val decoded = decodeChecked(raw)) {
+            is HistoryDecode.Valid -> decoded.entries
+            is HistoryDecode.Corrupt -> {
+                if (raw.length <= HistoryLimits.MAX_STORED_JSON_LENGTH * 4) {
+                    prefs[KEY_HISTORY_BACKUP] = raw
+                }
+                emptyList()
+            }
+            HistoryDecode.Empty -> emptyList()
+        }
         prefs[KEY_HISTORY] = encodeWithinLimit(current.filterNot { it.id == id })
     }
 
-    suspend fun clear() = store.edit { prefs -> prefs.remove(KEY_HISTORY) }
+    suspend fun clear() = store.edit { prefs ->
+        prefs.remove(KEY_HISTORY)
+        prefs.remove(KEY_HISTORY_BACKUP)
+    }
+
+    /** Discards the quarantined copy after the person has been warned. */
+    suspend fun discardBackup() = store.edit { prefs -> prefs.remove(KEY_HISTORY_BACKUP) }
 
     companion object {
         const val MAX_ENTRIES = HistoryLimits.MAX_ENTRIES
         private val KEY_HISTORY = stringPreferencesKey("history_v1")
+        private val KEY_HISTORY_BACKUP = stringPreferencesKey("history_v1_corrupt_backup")
 
         fun encode(entries: List<HistoryEntry>): String {
             val array = JSONArray()
@@ -146,14 +202,20 @@ class HistoryRepository(context: Context) {
             return out
         }
 
-        fun decode(json: String): List<HistoryEntry> {
-            if (json.isBlank()) return emptyList()
-            if (!HistoryLimits.jsonWithinLimit(json)) return emptyList()
+        /**
+         * Reads stored history, keeping "no history" separate from a document
+         * that could not be decoded. Oversized and deeply nested documents are
+         * corrupt too: treating them as an empty list would erase them on the
+         * next write.
+         */
+        fun decodeChecked(json: String): HistoryDecode {
+            if (json.isBlank()) return HistoryDecode.Empty
+            if (!HistoryLimits.jsonWithinLimit(json)) return HistoryDecode.Corrupt
             return try {
                 val array = JSONArray(json)
                 // A hostile document may contain far more entries than the cap.
                 val count = minOf(array.length(), HistoryLimits.MAX_ENTRIES)
-                (0 until count).mapNotNull { i ->
+                val entries = (0 until count).mapNotNull { i ->
                     val obj = array.optJSONObject(i) ?: return@mapNotNull null
                     HistoryEntry(
                         id = obj.optLong("id"),
@@ -166,13 +228,18 @@ class HistoryRepository(context: Context) {
                         values = readValues(obj.optJSONObject("values")),
                     )
                 }
+                HistoryDecode.Valid(entries)
                 // Deeply nested JSON can recurse until the stack is exhausted;
                 // that is just as unreadable as malformed JSON.
             } catch (_: StackOverflowError) {
-                emptyList()
+                HistoryDecode.Corrupt
             } catch (_: Exception) {
-                emptyList()
+                HistoryDecode.Corrupt
             }
         }
+
+        /** Entries for callers that only need the list; damage is an empty list. */
+        fun decode(json: String): List<HistoryEntry> =
+            (decodeChecked(json) as? HistoryDecode.Valid)?.entries ?: emptyList()
     }
 }

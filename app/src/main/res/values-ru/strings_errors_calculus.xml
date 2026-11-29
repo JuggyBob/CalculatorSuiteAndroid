@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках движка математического анализа (английский канонический
+    текст в values/), включая движки обыкновенных дифференциальных уравнений
+    и функций нескольких переменных. Ключи совпадают с исходным файлом;
+    аргументы (%1$s, %2$s, ...) сохраняются в точности как в исходнике.
+    Именование ключей: error_calculus_<tool>_<code>.
+-->
+<resources>
+    <string name="error_calculus_guard_nested_too_deep">Выражение слишком глубоко вложено</string>
+    <string name="error_calculus_parser_expression_too_long">Выражение слишком длинное</string>
+    <string name="error_calculus_parser_unexpected_text">Неожиданное «%1$s»</string>
+    <string name="error_calculus_parser_enter_expression">Введите выражение</string>
+    <string name="error_calculus_limit_point_not_number">Точка предела должна быть числом</string>
+    <string name="error_calculus_limit_undetermined">Не удалось определить предел (разрыв или неопределённость вблизи точки)</string>
+    <string name="error_calculus_series_last_index_below_first">Последний индекс не должен быть меньше первого индекса</string>
+    <string name="error_calculus_series_geometric_last_index_too_large">Последний индекс слишком велик для геометрической суммы</string>
+    <string name="error_calculus_series_geometric_not_representable">Геометрическая сумма не представима</string>
+    <string name="error_calculus_taylor_centre_not_number">Центр должен быть числом</string>
+    <string name="error_calculus_taylor_order_not_whole">Порядок должен быть целым числом</string>
+    <string name="error_calculus_taylor_order_out_of_range">Выберите порядок от 0 до 12</string>
+    <string name="error_calculus_taylor_not_defined_at">Функция не определена при %1$s = %2$s</string>
+    <string name="error_calculus_taylor_differentiation_failed">Функцию нельзя продифференцировать символически столько раз</string>
+    <string name="error_calculus_series_lower_limit_not_whole">Нижний предел должен быть целым числом</string>
+    <string name="error_calculus_series_upper_limit_not_whole">Верхний предел должен быть целым числом</string>
+    <string name="error_calculus_series_upper_below_lower">Верхний предел не должен быть меньше нижнего предела</string>
+    <string name="error_calculus_summation_range_too_large">Диапазон слишком велик (максимум 100000 членов)</string>
+    <string name="error_calculus_summation_limits_too_large">Пределы суммирования слишком велики</string>
+    <string name="error_calculus_summation_term_undefined">Член при %1$s = %2$s не определён</string>
+    <string name="error_calculus_summation_term_not_representable">Член при %1$s = %2$s не представим</string>
+    <string name="error_calculus_summation_sum_not_representable">Сумма не представима</string>
+    <string name="error_calculus_product_range_too_large">Диапазон слишком велик (максимум 5000 членов)</string>
+    <string name="error_calculus_product_limits_too_large">Пределы произведения слишком велики</string>
+    <string name="error_calculus_product_factor_undefined">Множитель при %1$s = %2$s не определён</string>
+    <string name="error_calculus_product_factor_not_representable">Множитель при %1$s = %2$s не представим</string>
+    <string name="error_calculus_product_not_representable">Произведение не представимо</string>
+    <string name="error_calculus_derivative_needs_argument">Для %1$s необходим аргумент</string>
+    <string name="error_calculus_derivative_no_symbolic">Для %1$s нет символической производной</string>
+    <string name="error_calculus_derivative_not_defined_near">Функция не определена вблизи %1$s = %2$s</string>
+    <string name="error_calculus_derivative_numerical_not_representable">Численная производная не представима</string>
+    <string name="error_calculus_integral_lower_not_number">Нижний предел должен быть числом</string>
+    <string name="error_calculus_integral_upper_not_number">Верхний предел должен быть числом</string>
+    <string name="error_calculus_integral_singularity">Подынтегральная функция имеет особенность внутри интервала или не определена в нём</string>
+    <string name="error_calculus_integral_not_representable">Интеграл не представим</string>
+    <string name="error_calculus_equation_interval_start_not_number">Начало интервала должно быть числом</string>
+    <string name="error_calculus_equation_interval_end_not_number">Конец интервала должен быть числом</string>
+    <string name="error_calculus_equation_interval_not_increasing">Интервал должен быть возрастающим</string>
+    <string name="error_calculus_extrema_scan_failed">Не удалось проверить производную на стационарные точки</string>
+    <string name="error_calculus_ode_initial_x_not_number">Начальное значение x должно быть числом</string>
+    <string name="error_calculus_ode_initial_y_not_number">Начальное значение y должно быть числом</string>
+    <string name="error_calculus_ode_steps_not_whole">Число шагов должно быть целым числом</string>
+    <string name="error_calculus_ode_step_not_number">Размер шага должен быть числом</string>
+    <string name="error_calculus_ode_steps_out_of_range">Выберите от 1 до 10000 шагов</string>
+    <string name="error_calculus_ode_step_not_positive">Размер шага должен быть больше нуля</string>
+    <string name="error_calculus_ode_rhs_undefined">y\' не определена при x = %1$s, y = %2$s</string>
+    <string name="error_calculus_ode_left_region">Решение вышло за область определения</string>
+    <string name="error_calculus_ode_numerical_not_representable">Численное решение не представимо</string>
+    <string name="error_calculus_multi_field_component_mismatch">Векторное поле в %1$s измерениях требует %2$s компонентов, но указано %3$s.</string>
+    <string name="error_calculus_multi_curl_needs_three_dims">Ротор определён для векторного поля в трёх измерениях.</string>
+    <string name="error_calculus_multi_derivative_failed">Не удалось вычислить одну из производных.</string>
+    <string name="error_calculus_multi_direction_size">Вектор направления должен содержать по одному значению для каждой переменной.</string>
+    <string name="error_calculus_multi_direction_zero">Вектор направления не задаёт направление, поскольку он нулевой.</string>
+    <string name="error_calculus_multi_gradient_eval_failed">Не удалось вычислить градиент в этой точке.</string>
+    <string name="error_calculus_multi_critical_needs_two_vars">Поиск критических точек работает для функции двух переменных.</string>
+    <string name="error_calculus_multi_integral_budget">Для интеграла требуется слишком много вычислений; попробуйте более гладкую функцию или меньшие пределы</string>
+    <string name="error_calculus_multi_double_integral_bounds">Двойной интеграл требует двух переменных и двух пар пределов.</string>
+    <string name="error_calculus_multi_double_integral_region">Не удалось вычислить интеграл по всей области; функция может быть не определена где-то внутри неё.</string>
+    <string name="error_calculus_multi_triple_integral_bounds">Тройной интеграл требует трёх переменных и трёх пар пределов.</string>
+    <string name="error_calculus_multi_triple_integral_box">Не удалось вычислить интеграл по всему параллелепипеду.</string>
+    <string name="error_calculus_multi_line_integral_curve">Криволинейный интеграл требует двух переменных и кривой, заданной двумя функциями.</string>
+    <string name="error_calculus_multi_line_curve_diff_failed">Не удалось продифференцировать кривую.</string>
+    <string name="error_calculus_multi_line_integral_curve_eval">Не удалось вычислить интеграл по всей кривой.</string>
+    <string name="error_calculus_multi_name_variable">Укажите хотя бы одну переменную.</string>
+    <string name="error_calculus_multi_give_direction">Задайте вектор направления.</string>
+    <string name="error_calculus_multi_give_components">Задайте компоненты векторнозначной функции, по одной на строку.</string>
+    <string name="error_calculus_multi_give_field_components">Задайте компоненты векторного поля, по одной на строку.</string>
+    <string name="error_calculus_multi_give_region">Задайте область поиска в виде двух пар пределов.</string>
+    <string name="error_calculus_multi_give_two_bounds">Задайте две пары пределов.</string>
+    <string name="error_calculus_multi_give_three_bounds">Задайте три пары пределов.</string>
+    <string name="error_calculus_multi_give_curve">Задайте кривую в виде двух функций параметра t.</string>
+    <string name="error_calculus_ode_enter_equation">Введите дифференциальное уравнение.</string>
+    <string name="error_calculus_ode_equation_too_long">Уравнение слишком длинное</string>
+    <string name="error_calculus_complex_no_value_at_point">Функция не определена в этой точке.</string>
+    <string name="error_calculus_complex_contour_integral_failed">Не удалось вычислить интеграл по всей кривой.</string>
+    <string name="error_calculus_ode_needs_initial_value">Задача с начальными условиями требует стартового значения y(x₀) = …</string>
+    <string name="error_calculus_ode_numerical_step_not_positive">Размер шага должен быть больше нуля.</string>
+    <string name="error_calculus_ode_interval_not_increasing">Конец интервала должен быть больше его начала.</string>
+    <string name="error_calculus_ode_too_many_steps">Это потребовало бы %1$s шагов, что больше допустимого для инструмента. Используйте больший шаг или более короткий интервал.</string>
+
+    <!-- Инструмент УрЧП: ошибки при чтении входных данных и построении сетки. -->
+    <string name="error_calculus_pde_initial_unreadable">Не удалось прочитать начальное условие.</string>
+    <string name="error_calculus_pde_numbers_unacceptable_1d">Числа недопустимы. Проверьте длину, число шагов и время.</string>
+    <string name="error_calculus_pde_boundary_unreadable">Не удалось прочитать граничные значения.</string>
+    <string name="error_calculus_pde_numbers_unacceptable_2d">Числа недопустимы. Проверьте размер квадрата и число точек сетки.</string>
+</resources>

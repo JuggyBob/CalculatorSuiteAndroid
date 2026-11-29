@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 计算器面板：控件与复制标签 -->
+    <string name="calc_history_cd">历史记录</string>
+    <string name="calc_copy_cd">复制</string>
+    <string name="calc_copy_label">计算</string>
+    <string name="calc_backspace_cd">退格</string>
+
+    <!-- 科学计算器页面 -->
+    <string name="sci_title">科学计算器</string>
+    <string name="sci_subtitle">函数、常数、内存和历史记录</string>
+    <string name="sci_expand_cd">展开计算器</string>
+    <string name="sci_collapse_cd">收起计算器</string>
+    <string name="sci_keypad_title">键盘上的功能</string>
+    <string name="sci_second_key_note">2nd 键可将同一行切换到第二功能 (sin ↔ sin⁻¹, x² ↔ x³, ln ↔ eˣ, log ↔ 10ˣ, √ ↔ ∛)。</string>
+    <string name="sci_typed_title">可直接输入的函数</string>
+    <string name="sci_typed_hint">这些函数没有专用按键 —— 在表达式输入框中输入名称即可。</string>
+    <string name="sci_alias_note">可输入的别名：square = sqr(x)、nroot = root(x, n)、factorial = fact(n)、arcsin/arccos/arctan = asin/acos/atan；p 表示 π。</string>
+    <string name="sci_operators_title">运算符与语法</string>
+    <string name="sci_constants_note">常数：π (p)、e、τ、φ —— 例如 2π 或 1e3。</string>
+    <string name="sci_power_note">^ 具有右结合性，且优先级高于一元负号：−2^2 = −4。</string>
+    <string name="sci_precision_note">小数运算是精确的；三角函数和对数使用高精度浮点数（≈ 表示结果不精确）。</string>
+    <string name="sci_exact_note">阶乘、组合和整数幂使用大整数精确计算（阶乘最高支持 10000!）。</string>
+
+    <!-- 补充：表达式错误、科学函数与运算符说明 -->
+    <string name="error_calc_parse_malformed_number">数字格式错误 \"%1$s\"</string>
+    <string name="error_calc_parse_exponent_too_large">指数过大（上限 ±%1$d）</string>
+    <string name="error_calc_parse_unexpected_character">意外字符 \'%1$s\'</string>
+    <string name="error_calc_parse_nesting_too_deep">表达式嵌套过深</string>
+    <string name="error_calc_parse_expected">应为 \"%1$s\"</string>
+    <string name="error_calc_parse_empty">表达式为空</string>
+    <string name="error_calc_parse_unexpected">意外的 \"%1$s\"</string>
+    <string name="error_calc_parse_unknown_function">未知函数 \"%1$s\"</string>
+    <string name="error_calc_parse_wrong_arity">\"%1$s\" 需要 %2$s</string>
+    <string name="error_calc_parse_requires_parentheses">\"%1$s\" 需要括号：%2$s</string>
+    <string name="error_calc_parse_missing_argument">缺少 \"%1$s\" 的参数</string>
+    <string name="error_calc_parse_unknown_name">未知名称 \"%1$s\"</string>
+    <string name="error_calc_eval_remainder_zero">除数不能为零，无法取余</string>
+    <string name="error_calc_eval_division_by_zero">除以零</string>
+    <string name="error_calc_eval_exponent_too_large">指数过大</string>
+    <string name="error_calc_eval_zero_to_zero">0^0 未定义</string>
+    <string name="error_calc_eval_zero_negative_power">0 的负数次幂未定义</string>
+    <string name="error_calc_eval_negative_noninteger_power">负数不能取非整数次幂（无实数结果）</string>
+    <string name="error_calc_eval_power_not_representable">幂结果无法表示</string>
+    <string name="error_calc_eval_factorial_integer">阶乘要求整数</string>
+    <string name="error_calc_eval_factorial_nonnegative">阶乘要求非负整数</string>
+    <string name="error_calc_eval_factorial_too_large">不支持大于 10000! 的阶乘</string>
+    <string name="error_calc_eval_tan_undefined">tan 在 90° + k·180° 处未定义</string>
+    <string name="error_calc_eval_csc_undefined">sin 为零时 csc 未定义</string>
+    <string name="error_calc_eval_sec_undefined">cos 为零时 sec 未定义</string>
+    <string name="error_calc_eval_cot_undefined">tan 为零时 cot 未定义</string>
+    <string name="error_calc_eval_asin_range">asin 要求取值在 −1 与 1 之间</string>
+    <string name="error_calc_eval_acos_range">acos 要求取值在 −1 与 1 之间</string>
+    <string name="error_calc_eval_atanh_range">atanh 要求取值在 −1 与 1 之间</string>
+    <string name="error_calc_eval_acosh_range">acosh 要求取值 ≥ 1</string>
+    <string name="error_calc_eval_ln_positive">ln 要求正数</string>
+    <string name="error_calc_eval_log_positive">log 要求正数</string>
+    <string name="error_calc_eval_log_base">对数的底必须为正且不等于 1</string>
+    <string name="error_calc_eval_log2_positive">log2 要求正数</string>
+    <string name="error_calc_eval_sqrt_nonnegative">sqrt 要求非负数</string>
+    <string name="error_calc_eval_root_degree_zero">开方次数不能为零</string>
+    <string name="error_calc_eval_even_root_nonnegative">偶次根要求非负数</string>
+    <string name="error_calc_eval_round_digits_integer">round 要求整数位数</string>
+    <string name="error_calc_eval_round_digits_range">round 的位数必须在 −1000 与 1000 之间</string>
+    <string name="error_calc_eval_unknown_function">未知函数 \"%1$s\"</string>
+    <string name="error_calc_eval_round_too_large">数值过大，无法舍入</string>
+    <string name="error_calc_eval_requires_integer">%1$s 要求整数参数</string>
+    <string name="error_calc_eval_integer_too_large">整数参数过大</string>
+    <string name="error_calc_eval_ncr_nonnegative">n 和 r 必须为非负整数</string>
+    <string name="error_calc_eval_r_exceeds_n">r 不能大于 n</string>
+    <string name="error_calc_eval_n_too_large">n 过大（上限 1,000,000）</string>
+    <string name="error_calc_eval_terms_limit">项数过多，无法精确计算（上限 10000）</string>
+    <string name="error_calc_eval_result_too_large">结果过大，无法计算</string>
+    <string name="error_calc_eval_root_not_representable">开方结果无法表示</string>
+    <string name="error_calc_eval_function_not_representable">\"%1$s\" 的结果无法表示</string>
+    <string name="error_calc_eval_not_a_number">结果不是数字</string>
+    <string name="error_calc_eval_angle_not_representable">角度结果无法表示</string>
+    <string name="error_calc_engine_invalid_expression">表达式无效</string>
+    <string name="error_calc_engine_too_deep">表达式嵌套过深</string>
+    <string name="error_calc_engine_cannot_evaluate">无法计算表达式</string>
+    <string name="sci_fn_desc_sin">正弦</string>
+    <string name="sci_fn_desc_cos">余弦</string>
+    <string name="sci_fn_desc_tan">正切</string>
+    <string name="sci_fn_desc_csc">余割（1/sin）</string>
+    <string name="sci_fn_desc_sec">正割（1/cos）</string>
+    <string name="sci_fn_desc_cot">余切（1/tan）</string>
+    <string name="sci_fn_desc_asin">反正弦（结果按当前角度单位）</string>
+    <string name="sci_fn_desc_acos">反余弦</string>
+    <string name="sci_fn_desc_atan">反正切</string>
+    <string name="sci_fn_desc_atan2">点 (x, y) 的角度</string>
+    <string name="sci_fn_desc_sinh">双曲正弦</string>
+    <string name="sci_fn_desc_cosh">双曲余弦</string>
+    <string name="sci_fn_desc_tanh">双曲正切</string>
+    <string name="sci_fn_desc_asinh">反双曲正弦</string>
+    <string name="sci_fn_desc_acosh">反双曲余弦</string>
+    <string name="sci_fn_desc_atanh">反双曲正切</string>
+    <string name="sci_fn_desc_ln">自然对数</string>
+    <string name="sci_fn_desc_log">以 10 为底的对数，或 log(x, base)</string>
+    <string name="sci_fn_desc_log2">以 2 为底的对数</string>
+    <string name="sci_fn_desc_exp">e 的 x 次幂</string>
+    <string name="sci_fn_desc_sqrt">平方根</string>
+    <string name="sci_fn_desc_cbrt">立方根</string>
+    <string name="sci_fn_desc_root">x 的 n 次根</string>
+    <string name="sci_fn_desc_abs">绝对值</string>
+    <string name="sci_fn_desc_sign">−1、0 或 1</string>
+    <string name="sci_fn_desc_floor">向下取整</string>
+    <string name="sci_fn_desc_ceil">向上取整</string>
+    <string name="sci_fn_desc_round">四舍五入（半数远离零）</string>
+    <string name="sci_fn_desc_fact">非负整数的阶乘</string>
+    <string name="sci_fn_desc_ncr">组合数（精确整数）</string>
+    <string name="sci_fn_desc_npr">排列数（精确整数）</string>
+    <string name="sci_fn_desc_gcd">最大公约数</string>
+    <string name="sci_fn_desc_lcm">最小公倍数</string>
+    <string name="sci_fn_desc_min">最小值</string>
+    <string name="sci_fn_desc_max">最大值</string>
+    <string name="sci_fn_desc_hypot">√(x² + y²)</string>
+    <string name="sci_fn_desc_deg">弧度转换为角度</string>
+    <string name="sci_fn_desc_rad">角度转换为弧度</string>
+    <string name="sci_op_meaning_arithmetic">算术运算</string>
+    <string name="sci_op_meaning_power">幂，右结合：2^3^2 = 2^9</string>
+    <string name="sci_op_meaning_mod">整数除法的余数（mod 键）</string>
+    <string name="sci_op_meaning_sign">切换光标处数字的符号</string>
+    <string name="sci_op_meaning_factorial">后缀阶乘，整数最高精确到 10000!</string>
+    <string name="sci_op_meaning_percent" formatted="false">左侧项的百分比：200 + 10% = 220</string>
+    <string name="sci_op_meaning_implicit">隐式乘法</string>
+    <string name="sci_op_usage_sign">(±)5 或 5(±)</string>
+    <!-- 新增计算器按键与函数说明 -->
+    <string name="calc_fx_cd">切换科学函数</string>
+    <string name="calc_ans_cd">上次答案</string>
+    <string name="sci_root_cd">n 次根</string>
+    <string name="sci_root_dialog_title">根指数</string>
+    <string name="sci_root_index_label">根指数 (n)</string>
+    <string name="sci_root_insert">插入</string>
+    <string name="sci_root_cancel">取消</string>
+    <string name="sci_root_hint">轻点插入 root(。长按插入 root(, n)，光标位于括号之后——例如 root(27, 3) = 3。</string>
+    <string name="sci_fn_desc_log10">以 10 为底的对数</string>
+    <string name="sci_fn_desc_sqr">x 的平方 (x²)</string>
+    <string name="sci_fn_desc_cube">x 的立方 (x³)</string>
+    <string name="sci_fn_desc_pow">x 的 y 次幂（规则与 ^ 相同）</string>
+    <!-- 计算结果的无障碍标签 -->
+    <string name="calc_answer_cd">计算结果</string>
+</resources>

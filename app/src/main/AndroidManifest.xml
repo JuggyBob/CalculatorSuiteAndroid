@@ -17,7 +17,7 @@
 
     <application
         android:name=".CalculatorApp"
-        android:label="Calc Suite"
+        android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Messaggi di errore del motore di geometria (valori canonici inglesi / en-GB).
+    Gli agenti di geometria aggiungono stringhe solo qui; non modificare mai un
+    valore esistente, è il fallback byte-exact per le asserzioni JVM. Aggiungi
+    la voce corrispondente a EngineErrorResGeometry.IDS nella stessa modifica.
+    Convenzione dei nomi: error_geometry_<strumento>_<codice>.
+-->
+<resources>
+    <string name="error_geometry_shape_included_angle_range">L\'angolo compreso deve essere maggiore di 0° e minore di 180°</string>
+    <string name="error_geometry_shape_triangle_inequality">I lati %1$s, %2$s e %3$s non formano un triangolo: %4$s + %5$s = %6$s non è maggiore di %7$s</string>
+    <string name="error_geometry_triangle_included_angle_too_close">L\'angolo compreso è troppo vicino a 180° per questi lati</string>
+    <string name="error_geometry_parallelogram_slanted_shorter_than_height">Il lato obliquo (%1$s) non può essere più corto dell\'altezza (%2$s)</string>
+    <string name="error_geometry_rhombus_angle_theta_range">L\'angolo θ deve essere maggiore di 0° e minore di 180°</string>
+    <string name="error_geometry_trapezoid_leg_one_shorter_than_height">Il lato obliquo 1 (%1$s) non può essere più corto dell\'altezza (%2$s)</string>
+    <string name="error_geometry_trapezoid_leg_two_shorter_than_height">Il lato obliquo 2 (%1$s) non può essere più corto dell\'altezza (%2$s)</string>
+    <string name="error_geometry_polygon_undefined_cotangent">L\'angolo del poligono produce una cotangente non definita</string>
+    <string name="error_geometry_polygon_degenerate">La geometria del poligono è degenerata</string>
+    <string name="error_geometry_polygon_min_sides">Un poligono regolare richiede almeno 3 lati</string>
+    <string name="error_geometry_shape_must_be_positive">%1$s deve essere maggiore di zero</string>
+    <string name="error_geometry_body_triangle_inequality">I lati di base %1$s, %2$s e %3$s non formano un triangolo: %4$s + %5$s = %6$s non è maggiore di %7$s</string>
+    <string name="error_geometry_body_must_be_positive">%1$s deve essere maggiore di zero</string>
+</resources>

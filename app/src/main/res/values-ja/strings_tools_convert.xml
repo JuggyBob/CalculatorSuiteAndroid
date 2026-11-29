@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    換算ツール画面の日本語テキスト。キーは英語版と同一です。
+    数式、単位記号、入力例、ツール ID、換算エンジンが生成する文字列は翻訳しません。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- 換算ツール共通 -->
+    <string name="tools_convert_from">変換元</string>
+    <string name="tools_convert_to">変換先</string>
+    <string name="tools_convert_value">値</string>
+    <string name="tools_convert_result">結果</string>
+    <string name="tools_convert_input">入力</string>
+    <string name="tools_convert_length">長さ</string>
+    <string name="tools_convert_time">時間</string>
+    <string name="tools_convert_duration">期間</string>
+    <string name="tools_convert_swap_units_cd">単位を入れ替える</string>
+    <string name="tools_convert_error_valid_number">有効な数値を入力してください</string>
+    <string name="tools_convert_error_valid_duration">有効な期間を入力してください</string>
+    <string name="tools_convert_tip_save_history">ヒント：結果のブックマークアイコンをタップすると、この換算を履歴に保存できます。</string>
+
+    <!-- 調理 -->
+    <string name="tools_convert_cooking_amount">量</string>
+    <string name="tools_convert_cooking_need_density">体積 ↔ 質量の換算には密度が必要です。下のパネルを開いてください</string>
+    <string name="tools_convert_cooking_density_panel_title">質量と体積の換算（密度）</string>
+    <string name="tools_convert_cooking_error_valid_amount">有効な量を入力してください</string>
+    <string name="tools_convert_cooking_error_valid_density">有効な密度を入力してください</string>
+    <string name="tools_convert_cooking_ingredient">材料</string>
+    <string name="tools_convert_cooking_density">密度</string>
+    <string name="tools_convert_cooking_result_with_density">結果（密度を使用）</string>
+    <string name="tools_convert_cooking_caption">%1$s を使用（%2$s g/mL）</string>
+    <string name="tools_convert_cooking_water_reference">水の標準的な参考値</string>
+    <string name="tools_convert_cooking_density_info">密度は USDA / King Arthur Baking の材料重量表に基づきます。詰め方によって変わるため、ふるった小麦粉 1 カップは詰めた 1 カップより明らかに軽くなります。</string>
+
+    <!-- データ転送 -->
+    <string name="tools_convert_transfer_time_panel_title">転送時間の計算</string>
+    <string name="tools_convert_transfer_error_valid_file_size">有効なファイルサイズを入力してください</string>
+    <string name="tools_convert_transfer_error_valid_rate">有効な転送速度を入力してください</string>
+    <string name="tools_convert_transfer_file_size">ファイルサイズ</string>
+    <string name="tools_convert_transfer_file_size_unit">ファイルサイズの単位</string>
+    <string name="tools_convert_transfer_binary_label">ファイルサイズを 2 進で扱う（kB = 1024 B）</string>
+    <string name="tools_convert_transfer_binary_description">オフにすると kB/MB/GB/TB を 1000 の累乗として読みます。KiB/MiB/GiB は常に 2 進です</string>
+    <string name="tools_convert_transfer_rate_unit">転送速度の単位</string>
+    <string name="tools_convert_transfer_rate">転送速度</string>
+    <string name="tools_convert_transfer_time">転送時間</string>
+    <string name="tools_convert_transfer_theoretical_info" formatted="false">理論時間です。プロトコルのヘッダー、遅延、輻輳により、実際のスループットは回線速度の約 60–90% になります。</string>
+    <string name="tools_convert_transfer_deadline_panel_title">期限に必要な転送速度</string>
+    <string name="tools_convert_transfer_target_duration">目標期間</string>
+    <string name="tools_convert_transfer_required_rate">必要な転送速度</string>
+    <string name="tools_convert_transfer_megabits_per_second">メガビット毎秒</string>
+    <string name="tools_convert_transfer_megabytes_per_second">メガバイト毎秒</string>
+
+    <!-- 体積流量 -->
+    <string name="tools_convert_flow_volume_panel_title">流量と時間から体積を求める</string>
+    <string name="tools_convert_flow_error_valid_rate">有効な流量を入力してください</string>
+    <string name="tools_convert_flow_error_valid_volume">有効な体積を入力してください</string>
+    <string name="tools_convert_flow_rate_unit">流量の単位</string>
+    <string name="tools_convert_flow_rate">流量</string>
+    <string name="tools_convert_flow_volume">体積</string>
+    <string name="tools_convert_flow_volume_info">体積 = 流量 × 時間。結果は選択した流量の単位に対応する体積の単位で表示されます（m³/s → m³、L/min → L、gpm → US ガロン）。</string>
+    <string name="tools_convert_flow_time_panel_title">体積を送るのにかかる時間</string>
+    <string name="tools_convert_flow_volume_unit">体積の単位</string>
+    <string name="tools_convert_flow_minutes">分</string>
+    <string name="tools_convert_flow_hours">時間</string>
+
+    <!-- 燃料 -->
+    <string name="tools_convert_fuel_consumption">燃費</string>
+    <string name="tools_convert_fuel_trip_panel_title">走行の燃料代</string>
+    <string name="tools_convert_fuel_error_valid_distance">有効な距離を入力してください</string>
+    <string name="tools_convert_fuel_error_valid_consumption">有効な燃費を入力してください</string>
+    <string name="tools_convert_fuel_error_valid_price">有効な価格を入力してください</string>
+    <string name="tools_convert_fuel_trip_distance">走行距離</string>
+    <string name="tools_convert_fuel_consumption_unit">燃費の単位</string>
+    <string name="tools_convert_fuel_price_per_litre">リットルあたりの価格</string>
+    <string name="tools_convert_fuel_needed">必要な燃料</string>
+    <string name="tools_convert_fuel_cost">燃料代</string>
+    <string name="tools_convert_fuel_consumption_l100km">L/100 km での燃費</string>
+
+    <!-- 基数換算 -->
+    <string name="tools_convert_base_binary">2 進法 — バイナリ</string>
+    <string name="tools_convert_base_octal">8 進法 — オクタル</string>
+    <string name="tools_convert_base_decimal">10 進法 — デシマル</string>
+    <string name="tools_convert_base_hexadecimal">16 進法 — ヘキサデシマル</string>
+    <string name="tools_convert_base_36">36 進法</string>
+    <string name="tools_convert_base_generic">%1$d 進法</string>
+    <string name="tools_convert_base_error_enter_value">値を入力してください</string>
+    <string name="tools_convert_base_input_base">入力の基数</string>
+    <string name="tools_convert_base_other_bases_title">他の基数での値</string>
+    <string name="tools_convert_base_binary_label">2 進</string>
+    <string name="tools_convert_base_octal_label">8 進</string>
+    <string name="tools_convert_base_decimal_label">10 進</string>
+    <string name="tools_convert_base_hexadecimal_label">16 進数</string>
+    <string name="tools_convert_base_hex_label">16 進</string>
+    <string name="tools_convert_base_output_options_title">出力基数と表示オプション</string>
+    <string name="tools_convert_base_lowercase">小文字</string>
+    <string name="tools_convert_base_uppercase">大文字</string>
+    <string name="tools_convert_base_letter_digits">文字桁（10 進を超える基数）</string>
+    <string name="tools_convert_base_prefixes_label">0b / 0o / 0x の接頭辞を付ける</string>
+    <string name="tools_convert_base_prefixes_description">2、8、16 進法の場合のみ表示</string>
+    <string name="tools_convert_base_group_binary_label">2 進数を 4 桁ごとに区切る</string>
+    <string name="tools_convert_base_output_base">出力基数</string>
+    <string name="tools_convert_base_result_in">%1$s での結果</string>
+    <string name="tools_convert_base_fixed_width_title">固定幅と 2 の補数</string>
+    <string name="tools_convert_base_width_off">オフ</string>
+    <plurals name="tools_convert_base_width_bits">
+        <item quantity="other">%1$d ビット</item>
+    </plurals>
+    <string name="tools_convert_base_fixed_width">固定幅</string>
+    <string name="tools_convert_base_signed_label">符号付き（2 の補数）</string>
+    <string name="tools_convert_base_signed_description">負の値は 2 の補数のビットパターンで表されます</string>
+    <string name="tools_convert_base_width_binary">%1$d ビットの 2 進数</string>
+    <string name="tools_convert_base_range">範囲：%1$s</string>
+    <string name="tools_convert_base_bit_pattern">ビットパターン</string>
+    <string name="tools_convert_base_interpreted_signed">符号付き %1$d ビットとして解釈</string>
+    <string name="tools_convert_base_signed_info">符号付きモードでは最上位ビットが符号ビットです。−1 はすべて 1 になります（%1$s を幅に合わせて埋めたもの）。範囲外の値は切り捨てずに報告されます。</string>
+
+    <!-- 指輪のサイズ -->
+    <string name="tools_convert_ring_finger_circumference">指の周囲長</string>
+    <string name="tools_convert_ring_inner_diameter">指輪の内径</string>
+    <string name="tools_convert_ring_size">指輪のサイズ</string>
+    <string name="tools_convert_ring_closest_row">最も近い表の行</string>
+    <string name="tools_convert_ring_chart_row">表の行</string>
+    <string name="tools_convert_ring_inner_diameter_row">内径</string>
+    <string name="tools_convert_ring_circumference">円周</string>
+    <string name="tools_convert_ring_caption">直径 %1$s mm · 周囲長 %2$s mm</string>
+    <string name="tools_convert_ring_measure_info">合う指輪の内径を mm で測るか、紙の帯を指に巻いて印をつけ、その長さから周囲長を求めてください。</string>
+    <string name="tools_convert_ring_chart_info">この表は宝石業界で公開されている参考表で、規格間の対応はおおよその値です。指のサイズは温度や時間帯で変わり、幅が 6 mm を超える指輪はきつめに感じます。また、記載された周囲長は丸められているため、π × 直径とは少し異なる場合があります。</string>
+
+    <!-- ローマ数字 -->
+    <string name="tools_convert_roman_number_to_roman">数字 → ローマ数字</string>
+    <string name="tools_convert_roman_roman_to_number">ローマ数字 → 数字</string>
+    <string name="tools_convert_roman_error_limit">ローマ数字は %1$d までです（MMMCMXCIX）</string>
+    <string name="tools_convert_roman_error_negative">ローマ数字では負の数を表せません</string>
+    <string name="tools_convert_roman_error_whole_number">整数を入力してください</string>
+    <string name="tools_convert_roman_number">数</string>
+    <string name="tools_convert_roman_numeral">ローマ数字</string>
+    <plurals name="tools_convert_roman_symbols">
+        <item quantity="other">記号</item>
+    </plurals>
+    <string name="tools_convert_roman_canonical">標準形：%1$s</string>
+    <string name="tools_convert_roman_symbols_title">記号と減算の規則</string>
+    <string name="tools_convert_roman_zero_info">ローマ数字には 0 がなく、標準的な範囲は 3999（MMMCMXCIX）までです。</string>
+
+    <!-- 靴のサイズ -->
+    <string name="tools_convert_shoe_error_foot_length">足の長さを mm で入力してください</string>
+    <string name="tools_convert_shoe_audience_men">男性</string>
+    <string name="tools_convert_shoe_audience_women">女性</string>
+    <string name="tools_convert_shoe_audience_children">子供</string>
+    <string name="tools_convert_shoe_audience">対象</string>
+    <string name="tools_convert_shoe_known_size">既知のサイズ</string>
+    <string name="tools_convert_shoe_foot_length">足の長さ</string>
+    <string name="tools_convert_shoe_find_by">検索方法</string>
+    <string name="tools_convert_shoe_size_system">サイズ規格</string>
+    <string name="tools_convert_shoe_size_label">%1$s の靴のサイズ</string>
+    <string name="tools_convert_shoe_size_conversion_title">%1$s のサイズ換算</string>
+    <string name="tools_convert_shoe_length_conversion_title">%1$s の足の長さの換算</string>
+    <string name="tools_convert_shoe_shoe_size">靴のサイズ</string>
+    <string name="tools_convert_shoe_caption">足の長さ %1$s mm · JP %2$s cm</string>
+    <string name="tools_convert_shoe_listed_range">記載された範囲（%1$s）</string>
+    <string name="tools_convert_shoe_foot_lengths">足の長さ</string>
+    <string name="tools_convert_shoe_last_info">靴の型（ラスト）はブランドやモデルによって異なり、公開表によっては半サイズずれる行もあります。これらの対応はおおよその値として扱ってください。</string>
+    <string name="tools_convert_shoe_measure_info">夕方に立った状態で足を測り、かかとを壁につけて、つま先に 5–10 mm の余裕を加えてください。子供の場合は数か月ごとに測り直してください。</string>
+
+    <!-- 温度 -->
+    <string name="tools_convert_temperature_celsius">摂氏 °C</string>
+    <string name="tools_convert_temperature_fahrenheit">華氏 °F</string>
+    <string name="tools_convert_temperature_kelvin">ケルビン K</string>
+    <string name="tools_convert_temperature_input_scale">入力側の温度目盛り</string>
+    <string name="tools_convert_temperature_label">温度</string>
+
+    <!-- デバイス固有 D：翻訳済みの注記に差し込むトークン -->
+    <string name="tools_convert_common_token_above">上</string>
+    <string name="tools_convert_common_token_below">下</string>
+
+    <string name="tools_convert_family_acceleration">加速度</string>
+    <string name="tools_convert_family_angle">角度</string>
+    <string name="tools_convert_family_area">面積</string>
+    <string name="tools_convert_family_data_storage">データストレージ</string>
+    <string name="tools_convert_family_energy">エネルギー</string>
+    <string name="tools_convert_family_force">力</string>
+    <string name="tools_convert_family_length">長さ</string>
+    <string name="tools_convert_family_power">電力</string>
+    <string name="tools_convert_family_pressure">圧力</string>
+    <string name="tools_convert_family_speed">速度</string>
+    <string name="tools_convert_family_temperature">温度</string>
+    <string name="tools_convert_family_time">時間</string>
+    <string name="tools_convert_family_torque">トルク</string>
+    <string name="tools_convert_family_volume">体積</string>
+    <string name="tools_convert_family_volumetric_flow">体積流量</string>
+    <string name="tools_convert_family_weight_mass">重量と質量</string>
+    <string name="tools_convert_base_unit">基数 %1$d</string>
+    <string name="tools_convert_base_group_binary_description">11110000 ではなく 1111 0000</string>
+    <string name="tools_convert_base_record_conversion">%1$s（基数 %2$d）→ 基数 %3$d</string>
+    <string name="tools_convert_base_record_fixed_width">%1$s（%2$d ビット、%3$s）</string>
+    <string name="tools_convert_base_token_signed">符号付き</string>
+    <string name="tools_convert_base_token_unsigned">符号なし</string>
+    <string name="tools_convert_cooking_cup_us_label">カップ（米国）</string>
+    <string name="tools_convert_cooking_cup_imp_label">カップ（英制）</string>
+    <string name="tools_convert_cooking_record_density">%1$s g/mL で</string>
+    <string name="tools_convert_transfer_token_binary">2 進</string>
+    <string name="tools_convert_transfer_token_decimal">10 進</string>
+    <string name="tools_convert_transfer_record_transfer">%1$s %2$s（%3$s）、%4$s %5$s で</string>
+    <string name="tools_convert_transfer_record_required">%1$s %2$s を %3$s 秒で</string>
+    <string name="tools_convert_flow_record_volume">%1$s %2$s を %3$s 秒間</string>
+    <string name="tools_convert_flow_record_time">%1$s %2$s を %3$s %4$s で</string>
+    <string name="tools_convert_fuel_record_trip">%1$s km、%2$s %3$s で</string>
+    <string name="tools_convert_fuel_record_trip_value">%1$s L、費用 %2$s</string>
+</resources>

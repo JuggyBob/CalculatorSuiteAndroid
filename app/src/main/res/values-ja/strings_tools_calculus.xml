@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 微積分ツールの日本語テキスト。キーと英語版の構成は変更しないでください。 -->
+<resources>
+    <!-- 微積分ツール共通 -->
+
+    <string name="tools_calculus_collapse_tool_cd">ツールを折りたたむ</string>
+    <string name="tools_calculus_expand_tool_cd">ツールを展開</string>
+    <string name="tools_calculus_operation_has_own_tool">この操作には「微積分」カテゴリに専用ツールがあります。</string>
+    <string name="tools_calculus_conventions_help_title">規則とヘルプ</string>
+    <string name="tools_calculus_how_computed_title">計算方法</string>
+    <string name="tools_calculus_worked_examples_title">計算例</string>
+    <string name="tools_calculus_terms_title">項</string>
+    <string name="tools_calculus_function_title">関数</string>
+    <string name="tools_calculus_the_function_title">この関数</string>
+    <string name="tools_calculus_operation_title">操作</string>
+    <string name="tools_calculus_order_label">次数</string>
+    <string name="tools_calculus_method_label">方法</string>
+    <string name="tools_calculus_reset_view">表示をリセット</string>
+    <string name="tools_calculus_working">計算中…</string>
+    <string name="tools_calculus_solving">解法を求めています…</string>
+    <string name="tools_calculus_recalculating">再計算中…</string>
+    <string name="tools_calculus_yes">はい</string>
+    <string name="tools_calculus_no">いいえ</string>
+    <string name="tools_calculus_nothing">なし</string>
+    <string name="tools_calculus_from_t_label">開始点 t</string>
+    <string name="tools_calculus_to_t_label">終了点 t</string>
+    <!-- 微積分電卓の共通項目 -->
+
+    <string name="tools_calculus_function_label">f(%1$s) =</string>
+    <string name="tools_calculus_enter_function_of">%1$s の関数を入力してください。</string>
+    <string name="tools_calculus_checks_at_point_title">特定の点での確認</string>
+    <string name="tools_calculus_variable_equals_label">%1$s =</string>
+    <string name="tools_calculus_function_at_point">f(%1$s)（%2$s での値）</string>
+    <string name="tools_calculus_derivative_at_point">f′(%1$s)（%2$s での値）</string>
+    <string name="tools_calculus_central_difference_check">中心差分による確認</string>
+    <string name="tools_calculus_check_agrees">  — 一致します</string>
+    <string name="tools_calculus_check_differs">  — 不一致。この点で微分可能でない可能性があります</string>
+    <string name="tools_calculus_numeric_check_note">数値確認は元の関数を数値的に微分するため、記号的な答えを繰り返すのではなく、その答えを確かめるものです。</string>
+    <string name="tools_calculus_partial_derivatives_title">偏導関数</string>
+    <string name="tools_calculus_partial_note">偏導関数では、微分する変数以外をすべて定数として扱います。</string>
+    <string name="tools_calculus_second_variable_label">2 番目の変数</string>
+    <string name="tools_calculus_partial_example_note">f(x, y) = x^2·y^3 の偏導関数は ∂f/∂x = 2x·y^3、∂f/∂y = 3x^2·y^2、∂²f/∂y∂x = 6x·y^2 です。</string>
+    <string name="tools_calculus_derivative_formula_explanation">導関数は接線の傾きです。和、積、商、べき、合成の各法則を使って記号的に計算するため、表示される答えは厳密です。</string>
+    <string name="tools_calculus_derivative_symbol_d_dx">x について微分します</string>
+    <string name="tools_calculus_derivative_symbol_partial">偏導関数 — 他の変数は固定します</string>
+    <string name="tools_calculus_differentiate_wrt_label">微分する変数</string>
+    <string name="tools_calculus_integral_formula_explanation">定積分は曲線と軸の間の符号付き面積です。初等関数での不定積分が存在しない場合はその旨を表示し、推測はしません。定積分は数値積分に切り替えます。</string>
+    <string name="tools_calculus_antiderivative_exact">不定積分 — 厳密に求まりました</string>
+    <string name="tools_calculus_definite_integral_title">定積分</string>
+    <string name="tools_calculus_lower_limit_a_label">下限 a</string>
+    <string name="tools_calculus_upper_limit_b_label">上限 b</string>
+    <string name="tools_calculus_limit_formula_explanation">直接代入で値が定義され連続なら、極限はその値です。それ以外では選択した側から数値的に求めます。両側の値が一致しない場合は極限が存在しないと報告します。</string>
+    <string name="tools_calculus_approaches_label">%1$s が近づく値</string>
+    <string name="tools_calculus_limit_placeholder">数値、または Infinity / -Infinity</string>
+    <string name="tools_calculus_approach_label">近づく側</string>
+    <string name="tools_calculus_side_both">両側</string>
+    <string name="tools_calculus_side_right">右から</string>
+    <string name="tools_calculus_side_left">左から</string>
+    <string name="tools_calculus_series_formula_explanation">等比級数は、比の絶対値が 1 未満のときに限り収束します。それ以外の項では、部分和を添えて級数を表示します。</string>
+    <string name="tools_calculus_first_index_label">最初の添字 k =</string>
+    <string name="tools_calculus_last_index_label">最後の添字 k =</string>
+    <string name="tools_calculus_both_indices_whole">両方の添字は整数で入力してください。</string>
+    <string name="tools_calculus_convergence_test_title">収束判定</string>
+    <string name="tools_calculus_known_series_title">既知の収束級数</string>
+    <string name="tools_calculus_diverges_harmonic">発散（調和級数）</string>
+    <string name="tools_calculus_diverges_terms">発散（一般項が 0 に近づかない）</string>
+    <string name="tools_calculus_taylor_formula_explanation">a = 0 まわりのテイラー級数はマクローリン級数です。各係数は中心での n 次導関数を n! で割ったものです。</string>
+    <string name="tools_calculus_centre_a_label">中心 a</string>
+    <string name="tools_calculus_order_placeholder">0 から 12</string>
+    <string name="tools_calculus_sum_product_formula_explanation">総和はすべての項を加算し、総積はすべての項を乗算します。各項は指定された範囲のすべての整数添字で評価されます。</string>
+    <string name="tools_calculus_from_k_label">開始 k =</string>
+    <string name="tools_calculus_to_k_label">終了 k =</string>
+    <string name="tools_calculus_limits_whole_numbers">上限と下限は整数で入力してください。</string>
+    <string name="tools_calculus_factors_evaluated_title">評価された因式</string>
+    <string name="tools_calculus_factorial_example_value">120  (つまり 5!)</string>
+    <string name="tools_calculus_roots_formula_explanation">区間を走査して符号の変化を探し、各区間を二分法で絞り込みます。二分法は必ず収束します。軸に接するだけで符号が変わらない根も見つけます。</string>
+    <string name="tools_calculus_search_from_label">検索開始</string>
+    <string name="tools_calculus_search_to_label">検索終了</string>
+    <string name="tools_calculus_none_in_interval">[%1$s, %2$s] に根はありません</string>
+    <plurals name="tools_calculus_root_count">
+        <item quantity="other">%1$d 個の根が [%2$s, %3$s] にあります</item>
+    </plurals>
+    <string name="tools_calculus_none_in_interval_short">この区間に根はありません</string>
+    <string name="tools_calculus_extrema_formula_explanation">2 次導関数が負なら局所最大、正なら局所最小を示します。</string>
+    <string name="tools_calculus_interval_from_label">区間の開始</string>
+    <string name="tools_calculus_interval_to_label">区間の終了</string>
+    <string name="tools_calculus_stationary_point_row">x = %1$s    f(x) = %2$s    %3$s</string>
+    <plurals name="tools_calculus_point_count">
+        <item quantity="other">%1$d 個の点</item>
+    </plurals>
+    <string name="tools_calculus_view_title">表示</string>
+    <string name="tools_calculus_f_shown">f を表示</string>
+    <string name="tools_calculus_f_hidden">f を非表示</string>
+    <string name="tools_calculus_derivative_shown">f′ を表示</string>
+    <string name="tools_calculus_derivative_hidden">f′ を非表示</string>
+    <string name="tools_calculus_area_shown">面積を表示</string>
+    <string name="tools_calculus_area_hidden">面積を非表示</string>
+    <string name="tools_calculus_hide_derivative">f′ を隠す</string>
+    <string name="tools_calculus_show_derivative">f′ を表示</string>
+    <string name="tools_calculus_hide_area">面積を隠す</string>
+    <string name="tools_calculus_show_area">面積を表示</string>
+    <string name="tools_calculus_area_from_a_label">面積の開始 a</string>
+    <string name="tools_calculus_area_to_b_label">面積の終了 b</string>
+    <string name="tools_calculus_shade_area_from_a_label">a から面積を塗る</string>
+    <string name="tools_calculus_shade_area_to_b_label">b まで面積を塗る</string>
+    <string name="tools_calculus_graph_title">グラフ</string>
+    <string name="tools_calculus_graph_gesture_note">ドラッグで移動、ピンチで触れた点を中心に拡大縮小します。「表示をリセット」で最初に戻ります。</string>
+    <string name="tools_calculus_graph_legend_note">破線の曲線は f′、塗られた帯は a から b までの f の下の面積です。</string>
+    <string name="tools_calculus_enter_function_to_plot">描画する関数を入力してください。</string>
+    <!-- 記号と構文ヘルプ -->
+
+    <string name="tools_calculus_help_symbols_title">記号</string>
+    <string name="tools_calculus_help_syntax_title">入力構文</string>
+    <string name="tools_calculus_help_operations_title">各操作の内容</string>
+    <string name="tools_calculus_help_symbol_derivative">f を x について微分したものです。</string>
+    <string name="tools_calculus_help_symbol_second_derivative">2 次導関数です。</string>
+    <string name="tools_calculus_help_symbol_partial">y についての偏導関数です。</string>
+    <string name="tools_calculus_help_symbol_indefinite_integral">不定積分です。答えに + C が含まれます。</string>
+    <string name="tools_calculus_help_symbol_definite_integral">a から b までの定積分です。符号付き面積を表します。</string>
+    <string name="tools_calculus_help_symbol_limit">x が a に近づくときの極限です。</string>
+    <string name="tools_calculus_help_symbol_summation">総和：k = a から b までのすべての項を足します。</string>
+    <string name="tools_calculus_help_symbol_product">総積：k = a から b までのすべての項を掛けます。</string>
+    <string name="tools_calculus_help_symbol_differential_equation">微分方程式です。右辺のみを入力してください。</string>
+    <string name="tools_calculus_help_symbol_power">べき乗：x^2、e^x。右結合なので 2^3^2 = 2^9 です。</string>
+    <string name="tools_calculus_help_symbol_implicit_multiplication">暗黙の掛け算です。</string>
+    <string name="tools_calculus_help_symbol_adjacent_function">関数の隣にある数は積を表します。</string>
+    <string name="tools_calculus_help_symbol_constants">定数です。π の代わりに p も使えます。</string>
+    <string name="tools_calculus_help_symbol_radians">角度はラジアンです。電卓と同じです。</string>
+    <string name="tools_calculus_help_symbol_inverse_trig">逆三角関数です。</string>
+    <string name="tools_calculus_help_symbol_logarithms">自然対数、常用対数、2 を底とする対数、および e^x です。</string>
+    <string name="tools_calculus_help_symbol_roots">平方根、立方根、n 乗根です。</string>
+    <string name="tools_calculus_help_symbol_power_aliases">累乗の補助関数：sqr(x) と square(x) は 2 乗、cube(x) は 3 乗、pow(x, y) は x を y 乗します。</string>
+    <string name="tools_calculus_help_symbol_root_aliases">根：cbrt(x) は立方根、root(x, n) と nroot(x, n) は n 乗根です。値を先に書きます。</string>
+    <string name="tools_calculus_help_symbol_rounding">符号と丸めの補助関数です。</string>
+    <string name="tools_calculus_help_symbol_factorial">階乗です。5! = 120 となります。</string>
+    <string name="tools_calculus_help_symbol_min_max">2 つの引数を取る最小値と最大値です。</string>
+    <string name="tools_calculus_help_op_derivative">和、積、商、べき、合成の各法則による厳密な記号的微分です。変数を選ぶと偏導関数が求まります。</string>
+    <string name="tools_calculus_help_op_indefinite_integral">多項式、1/x、e^x、sin、cos とそれらの和には厳密に対応します。初等関数で不定積分が存在しない場合は、でっち上げずにその旨を表示します。</string>
+    <string name="tools_calculus_help_op_definite_integral">適応型シンプソン法による計算です。誤差はおおむね 10^12 分の 1 です。</string>
+    <string name="tools_calculus_help_op_limit">関数が連続なら直接代入、それ以外では数値的に求め、両側が一致しない場合は失敗を報告します。</string>
+    <string name="tools_calculus_help_op_series">等比級数には比值検定、それ以外の項には部分和を使います。</string>
+    <string name="tools_calculus_help_op_taylor">繰り返し記号的微分を行います。次数は 0 から 12 です。</string>
+    <string name="tools_calculus_help_op_roots">符号の変化を走査し、各区間を 1e-12 まで二分します。</string>
+    <string name="tools_calculus_help_op_extrema">f′(x) = 0 を解き、f″(x) で各点を分類します。</string>
+    <string name="tools_calculus_help_op_ode">古典的な 4 次ルンゲ＝クッタ法による積分です。</string>
+    <string name="tools_calculus_help_op_graph">f を描画し、指定があれば f′ と曲線下の面積も描画します。</string>
+    <string name="tools_calculus_help_example_power_rule">3x^2 — べき乗の法則です。</string>
+    <string name="tools_calculus_help_example_chain_rule">cos(x^2)·2x — 合成の法則です。</string>
+    <string name="tools_calculus_help_example_product_rule">sin(x) + x·cos(x) — 積の法則です。</string>
+    <string name="tools_calculus_help_example_exact_integral">x^3 ÷ 3 + C — 厳密です。</string>
+    <string name="tools_calculus_help_example_log_integral">ln(x) + C — 厳密です。</string>
+    <string name="tools_calculus_help_example_half_wave">2 — 半波 1 つの下の面積です。</string>
+    <string name="tools_calculus_help_example_indeterminate">1 — 0 ÷ 0 の不定形です。</string>
+    <string name="tools_calculus_help_example_sum_fifty_five">55.</string>
+    <string name="tools_calculus_help_example_product_one_twenty">120、つまり 5!。</string>
+    <string name="tools_calculus_help_example_roots">-2 と 2。</string>
+    <string name="tools_calculus_help_example_extrema">x = 2 に局所最小があり、f(2) = -4 です。</string>
+    <string name="tools_calculus_help_example_ode">y(2) ≈ 7.389。e² の値です。</string>
+    <string name="tools_calculus_help_exact_note">記号的な結果は厳密です。数値的に計算したものには ≈ が付きます。</string>
+    <string name="tools_calculus_help_graph_note">グラフは常に x に沿って描画します。独立変数には x を使用してください。偏導関数では「微分する変数」の欄を変更してください。</string>
+    <!-- グラフの読み上げ用説明 -->
+
+    <string name="tools_calculus_graph_cd_prefix">%1$s のグラフ</string>
+    <string name="tools_calculus_graph_cd_derivative"> とその導関数</string>
+    <string name="tools_calculus_graph_cd_area">、%1$s から %2$s までの塗られた面積</string>
+    <string name="tools_calculus_graph_cd_range">. x は %1$s から %2$s まで</string>
+    <string name="tools_calculus_complex_plane_cd_centre">%1$s と %2$s を中心とする複素平面</string>
+    <string name="tools_calculus_complex_plane_cd_span">、両側に %1$s ずつ広がっています。 </string>
+    <plurals name="tools_calculus_complex_plane_cd_points">
+        <item quantity="other">%1$d 個の点が示されています。</item>
+    </plurals>
+    <string name="tools_calculus_surface_cd_prefix">%1$s の 3 次元プロットです。ドラッグで曲面を回転、下方向へのドラッグで傾け、ピンチで拡大縮小します。</string>
+    <string name="tools_calculus_ode_graph_cd_prefix">微分方程式の傾き場</string>
+    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <plurals name="tools_calculus_ode_graph_cd_curves">
+        <item quantity="other">. %1$d 本の解曲線を表示中</item>
+    </plurals>
+    <string name="tools_calculus_ode_graph_cd_hint">. ドラッグで移動し、ピンチで拡大縮小します。</string>
+    <!-- 複素解析 -->
+
+    <string name="tools_calculus_complex_what_to_do_label">操作内容</string>
+    <string name="tools_calculus_complex_mode_calculator">電卓</string>
+    <string name="tools_calculus_complex_mode_function">関数</string>
+    <string name="tools_calculus_complex_mode_contour">積分路</string>
+    <string name="tools_calculus_complex_mode_residue">留数</string>
+    <string name="tools_calculus_complex_formula_explanation">複素数は平面上の点です。絶対値は原点からの距離、偏角は実軸となす角で、この 2 つから極形式が得られます。</string>
+    <string name="tools_calculus_complex_symbol_parts">実部と虚部</string>
+    <string name="tools_calculus_complex_symbol_modulus">絶対値、原点からの距離</string>
+    <string name="tools_calculus_complex_symbol_argument">偏角、角度。(−π, π] の範囲で取ります</string>
+    <string name="tools_calculus_complex_two_numbers_title">2 つの複素数</string>
+    <string name="tools_calculus_complex_real_a_label">a（実部）</string>
+    <string name="tools_calculus_complex_imag_a_label">a（虚部）</string>
+    <string name="tools_calculus_complex_real_b_label">b（実部）</string>
+    <string name="tools_calculus_complex_imag_b_label">b（虚部）</string>
+    <string name="tools_calculus_complex_operation_label">操作</string>
+    <string name="tools_calculus_complex_exponent_label">指数</string>
+    <string name="tools_calculus_complex_division_undefined">b が 0 のため、割り算は定義されません。</string>
+    <string name="tools_calculus_complex_real_part_label">実部</string>
+    <string name="tools_calculus_complex_imaginary_part_label">虚部</string>
+    <string name="tools_calculus_complex_modulus_label">絶対値</string>
+    <string name="tools_calculus_complex_argument_label">偏角</string>
+    <string name="tools_calculus_complex_polar_form_label">極形式</string>
+    <string name="tools_calculus_complex_conjugate_label">共役</string>
+    <string name="tools_calculus_complex_powers_roots_title">べき乗と根</string>
+    <string name="tools_calculus_complex_principal_square_root_label">主平方根</string>
+    <plurals name="tools_calculus_complex_all_nth_roots">
+        <item quantity="other">すべての %1$d 乗根</item>
+    </plurals>
+    <string name="tools_calculus_complex_principal_log_label">a の主対数</string>
+    <string name="tools_calculus_complex_real_part_of_z_label">z の実部</string>
+    <string name="tools_calculus_complex_imaginary_part_of_z_label">z の虚部</string>
+    <string name="tools_calculus_complex_function_note">複素変数には z を使ってください。例：z^2、1/z、exp(z)。</string>
+    <string name="tools_calculus_complex_cauchy_residual_label">コーシー＝リーマンの残差</string>
+    <string name="tools_calculus_complex_plane_title">複素平面</string>
+    <string name="tools_calculus_complex_plane_note">ミント色の曲線は、関数による単位円の像です。図を動かすと同じ像の別の部分が見えます。関数自体は変わりません。</string>
+    <string name="tools_calculus_complex_function_contour_title">関数と積分路</string>
+    <string name="tools_calculus_complex_contour_note">積分路は媒介変数で与えられます。単位円を反時計回りに一周するのは x(t) = cos t、y(t) = sin t（t は 0 から 2π）です。</string>
+    <string name="tools_calculus_complex_contour_caption">積分路に沿って反時計回り</string>
+    <string name="tools_calculus_complex_contour_title">積分路</string>
+    <string name="tools_calculus_complex_function_point_title">関数と点</string>
+    <string name="tools_calculus_complex_real_part_z0_label">z₀ の実部</string>
+    <string name="tools_calculus_complex_imaginary_part_z0_label">z₀ の虚部</string>
+    <string name="tools_calculus_complex_point_label">点</string>
+    <string name="tools_calculus_complex_residue_caption">留数 = %1$s</string>
+    <string name="tools_calculus_complex_order_of_pole_label">極の次数</string>
+    <!-- フーリエ解析 -->
+
+    <string name="tools_calculus_fourier_input_label">入力</string>
+    <string name="tools_calculus_fourier_mode_series">級数</string>
+    <string name="tools_calculus_fourier_mode_samples">サンプル</string>
+    <string name="tools_calculus_fourier_formula_explanation">フーリエ級数は周期関数を波の和として表します。各係数はその周波数における関数の成分の大きさで、係数を増やすと近似が近づきます。</string>
+    <string name="tools_calculus_fourier_symbol_period">関数の周期</string>
+    <string name="tools_calculus_fourier_symbol_harmonics">保持する高調波の数</string>
+    <string name="tools_calculus_fourier_symbol_coefficients">余弦と正弦の係数</string>
+    <string name="tools_calculus_fourier_variable_label">変数</string>
+    <string name="tools_calculus_fourier_period_label">周期 T</string>
+    <string name="tools_calculus_fourier_harmonics_label">高調波</string>
+    <string name="tools_calculus_fourier_harmonics_limit">高調波は最大 %1$d 個です。%2$d 個では計算に時間がかかりすぎます。</string>
+    <string name="tools_calculus_fourier_periodic_note">級数が関数に収束するには、関数が周期的である必要があります。周期的でない関数でも 1 つの区間で近似できますが、結果はその区間のみの近似となり、その旨が表示されます。</string>
+    <string name="tools_calculus_fourier_samples_title">サンプル</string>
+    <string name="tools_calculus_fourier_sample_values_label">サンプル値（順番どおり）</string>
+    <string name="tools_calculus_fourier_length_of_record_label">記録の長さ</string>
+    <plurals name="tools_calculus_fourier_samples_limit">
+        <item quantity="other">サンプルは %1$d 個です。変換には最大 %2$d 個まで使用してください。</item>
+    </plurals>
+    <string name="tools_calculus_fourier_samples_finite_error">サンプルは有限の数値でなければなりません。</string>
+    <string name="tools_calculus_fourier_samples_note">値は測定した順番に、時間間隔を等しくして入力してください。記録の長さはサンプルが覆う時間です。最大 %1$d 個のサンプルを受け付けます。</string>
+    <string name="tools_calculus_fourier_series_label">フーリエ級数</string>
+    <plurals name="tools_calculus_fourier_harmonics_caption">
+        <item quantity="other">N = %1$d 個の高調波、T = %2$s</item>
+    </plurals>
+    <string name="tools_calculus_fourier_constant_term_label">定数項 a₀/2</string>
+    <string name="tools_calculus_fourier_difference_label">関数との差</string>
+    <string name="tools_calculus_fourier_discrete_transform_label">離散変換</string>
+    <plurals name="tools_calculus_fourier_bins_caption">
+        <item quantity="other">%1$d 個のビン、間隔 %2$s</item>
+    </plurals>
+    <string name="tools_calculus_fourier_strongest_prefix">最も強い高調波は %1$s です</string>
+    <string name="tools_calculus_fourier_bin_at">ビン %1$d、%2$s</string>
+    <string name="tools_calculus_fourier_none">なし</string>
+    <string name="tools_calculus_fourier_bins_title">ビン</string>
+    <string name="tools_calculus_fourier_bin_row_label">ビン %1$d  ·  f = %2$s</string>
+    <string name="tools_calculus_fourier_amplitude_phase">振幅 %1$s   位相 %2$s</string>
+    <plurals name="tools_calculus_fourier_more_bins">
+        <item quantity="other">…あと %1$d 件。</item>
+    </plurals>
+    <string name="tools_calculus_fourier_function_approx_title">関数とその近似</string>
+    <string name="tools_calculus_fourier_fewer_harmonics">高調波を減らす</string>
+    <string name="tools_calculus_fourier_more_harmonics">高調波を増やす</string>
+    <string name="tools_calculus_fourier_function_curve_note">ミント色の曲線が関数、琥珀色の曲線が打ち切った級数です。高調波を増やすと両者は近づきますが、飛びの付近では級数が行き過ぎます。ギブズ現象です。</string>
+    <string name="tools_calculus_fourier_samples_spectrum_title">サンプルとスペクトル</string>
+    <string name="tools_calculus_fourier_samples_graph_note">左の図は測定されたままの信号、右の図は変換における各周波数の振幅です。</string>
+    <!-- 多変数微積分 -->
+
+    <string name="tools_calculus_multivariable_formula_explanation">多変数関数は 3 つの方向から同時に読めます。偏導関数は各変数単独での変化、勾配はそれらをまとめたもの、ヘシアンは曲面の曲率を表します。</string>
+    <string name="tools_calculus_multivariable_symbol_partial">x についての偏導関数（y は固定）</string>
+    <string name="tools_calculus_multivariable_symbol_gradient">勾配、偏導関数のベクトル</string>
+    <string name="tools_calculus_multivariable_symbol_hessian">ヘシアン、2 次偏導関数の行列</string>
+    <string name="tools_calculus_multivariable_examples">例：  x^2 + 3xy + y^2   ·   x^2 + y^2 + z^2   ·   sin(x)·cos(y)   ·   x·exp(y)</string>
+    <string name="tools_calculus_multivariable_variables_label">変数</string>
+    <string name="tools_calculus_multivariable_point_label">点</string>
+    <string name="tools_calculus_multivariable_partial_title">偏導関数</string>
+    <string name="tools_calculus_operation_partial_derivative">偏導関数</string>
+    <string name="tools_calculus_operation_gradient">勾配</string>
+    <string name="tools_calculus_operation_directional_derivative">方向導関数</string>
+    <string name="tools_calculus_operation_jacobian">ヤコビアン</string>
+    <string name="tools_calculus_operation_hessian">ヘシアン</string>
+    <string name="tools_calculus_operation_divergence">発散</string>
+    <string name="tools_calculus_operation_curl">回転</string>
+    <string name="tools_calculus_operation_laplacian">ラプラシアン</string>
+    <string name="tools_calculus_operation_critical_points">臨界点</string>
+    <string name="tools_calculus_operation_double_integral">二重積分</string>
+    <string name="tools_calculus_operation_triple_integral">三重積分</string>
+    <string name="tools_calculus_operation_line_integral">線積分</string>
+    <string name="tools_calculus_multivariable_second_variable_mixed_label">2 番目の変数（混合偏導関数用）</string>
+    <string name="tools_calculus_multivariable_direction_title">方向</string>
+    <string name="tools_calculus_multivariable_direction_vector_label">方向ベクトル</string>
+    <string name="tools_calculus_multivariable_normalised_checked">正規化済み ✓</string>
+    <string name="tools_calculus_multivariable_normalise">正規化</string>
+    <string name="tools_calculus_multivariable_as_given_checked">入力のまま ✓</string>
+    <string name="tools_calculus_multivariable_use_as_given">入力のまま使用</string>
+    <string name="tools_calculus_multivariable_normalise_note">正規化した方向では単位距離あたりの変化率が得られます。入力のまま使用すると、そのベクトル 1 単位あたりの変化率になります。</string>
+    <string name="tools_calculus_multivariable_vector_field_title">ベクトル場</string>
+    <string name="tools_calculus_multivariable_components_label">成分（1 行に 1 つ）</string>
+    <string name="tools_calculus_multivariable_components_note">各成分に 1 つの式を、変数の順番どおりに入力してください。</string>
+    <string name="tools_calculus_multivariable_bounds_title">範囲</string>
+    <string name="tools_calculus_multivariable_bounds_label">範囲（各変数の下限、上限の順）</string>
+    <string name="tools_calculus_multivariable_curve_title">曲線</string>
+    <string name="tools_calculus_multivariable_region_title">探索する領域</string>
+    <string name="tools_calculus_multivariable_region_bounds_label">領域の範囲</string>
+    <string name="tools_calculus_multivariable_region_note">領域外の臨界点は見つかりません。探したい点を含むように領域を選んでください。</string>
+    <string name="tools_calculus_multivariable_surface_title">曲面と勾配</string>
+    <string name="tools_calculus_multivariable_surface_note">ドラッグで曲面を回転し、ピンチで拡大縮小します。色は高さを表します。</string>
+    <string name="tools_calculus_multivariable_gradient_field_note">関数の等高線に、サンプル点での勾配と臨界点を重ねたものです。</string>
+    <!-- 微分方程式 -->
+
+    <string name="tools_calculus_ode_condition_unreadable">条件を読み取れませんでした。y(0) = 3 のように入力してください。</string>
+    <string name="tools_calculus_ode_formula_explanation">微分方程式は、y の変化率を x と y 自身に関係づけます。このツールは式を読み取り、次数と線形・分離可能・定係数形などの形状を判断して、その形に合う既知の方法を選び、計算過程も表示します。</string>
+    <string name="tools_calculus_ode_symbol_dy_dx">dy/dx — y の x に対する変化率</string>
+    <string name="tools_calculus_ode_symbol_second">d²y/dx² — 2 次導関数</string>
+    <string name="tools_calculus_ode_symbol_rhs">右辺。x と y を含んでいてもかまいません</string>
+    <string name="tools_calculus_ode_equation_title">方程式</string>
+    <string name="tools_calculus_ode_equation_label">微分方程式</string>
+    <string name="tools_calculus_ode_notation_note">導関数は dy/dx、y′、y″ と書けます。左辺は y″ − 3y′ + 2y のような導関数の和でもかまいません。右辺に x と y を含められます。</string>
+    <string name="tools_calculus_ode_examples">例：  dy/dx = 2y   ·   y′ + y = x   ·   y″ − 3y′ + 2y = 0   ·   dy/dx = x·y</string>
+    <string name="tools_calculus_ode_how_label">解法</string>
+    <string name="tools_calculus_ode_mode_symbolic">%1$s：次数と方程式の形を判断し、可能な場合は閉形式で解きます。</string>
+    <string name="tools_calculus_ode_mode_initial">%1$s：方程式を解き、指定した条件で定数を確定します。</string>
+    <string name="tools_calculus_ode_mode_numerical">%1$s：開始点から順に積分を進め、閉形式にはしません。</string>
+    <string name="tools_calculus_ode_initial_condition_title">初期条件</string>
+    <string name="tools_calculus_ode_starting_value_title">開始値</string>
+    <string name="tools_calculus_ode_condition_label">条件</string>
+    <string name="tools_calculus_ode_second_condition_label">2 番目の条件（%1$s 方程式用）</string>
+    <!-- 次数を表す語は、翻訳されたラベルや結果行に挿入されます。 -->
+    <string name="tools_calculus_order_first">1階</string>
+    <string name="tools_calculus_order_second">2階</string>
+    <string name="tools_calculus_order_third">3階</string>
+    <string name="tools_calculus_order_fourth">4階</string>
+    <string name="tools_calculus_order_nth">%1$d階</string>
+    <string name="tools_calculus_ode_condition_note_initial">1 次方程式には条件が 1 つ、2 次方程式には y 用と y′ 用の 1 つずつが必要です。条件が欠けたり矛盾したりする場合、特定の解を強制的に選ぶことはしません。</string>
+    <string name="tools_calculus_ode_condition_note_numerical">数値法はこの点から始めて順に進めます。得られる解は厳密な答えではなく近似です。</string>
+    <string name="tools_calculus_ode_numerical_settings_title">数値計算の設定</string>
+    <string name="tools_calculus_ode_from_x_label">x の開始値</string>
+    <string name="tools_calculus_ode_to_x_label">x の終了値</string>
+    <string name="tools_calculus_ode_step_size_label">刻み幅</string>
+    <string name="tools_calculus_ode_no_closed_form_title">閉形式がありません</string>
+    <string name="tools_calculus_ode_method_applies_label">適用される方法</string>
+    <string name="tools_calculus_ode_solution_label">解</string>
+    <string name="tools_calculus_ode_general_solution_label">一般解</string>
+    <string name="tools_calculus_ode_numerical_solution_label">数値解</string>
+    <string name="tools_calculus_ode_section_classification">方程式と分類</string>
+    <string name="tools_calculus_ode_section_why_method">この方法を選んだ理由</string>
+    <string name="tools_calculus_ode_section_derivation">段階的な導出</string>
+    <string name="tools_calculus_ode_section_conditions">条件の適用</string>
+    <string name="tools_calculus_ode_section_verification">検証</string>
+    <string name="tools_calculus_ode_section_interpretation">解釈</string>
+    <string name="tools_calculus_ode_section_assumptions">前提と限界</string>
+    <string name="tools_calculus_ode_linear_in_y_label">y について線形</string>
+    <string name="tools_calculus_ode_forcing_term_label">外力項</string>
+    <string name="tools_calculus_ode_forcing_none">なし。方程式は同次です</string>
+    <string name="tools_calculus_ode_forcing_present">あり</string>
+    <string name="tools_calculus_ode_separable_label">分離可能</string>
+    <string name="tools_calculus_ode_first_order_linear_label">1 次線形</string>
+    <string name="tools_calculus_ode_constant_coefficients_label">定係数</string>
+    <string name="tools_calculus_ode_method_chosen">このツールは %1$s を選びました。</string>
+    <string name="tools_calculus_ode_separated_form_label">分離した形</string>
+    <string name="tools_calculus_residual_label">残差</string>
+    <string name="tools_calculus_ode_verification_unavailable">この答えは方程式に代入できる形ではないため、自動確認ができませんでした。上の導出が、この答えに至る計算過程です。</string>
+    <string name="tools_calculus_ode_verification_holds">答えを方程式に代入すると成り立ちました。</string>
+    <string name="tools_calculus_ode_verification_fails">答えを方程式に代入したところ両辺が一致しませんでした。結果を注意して扱ってください。</string>
+    <string name="tools_calculus_ode_slope_field_title">傾き場と解</string>
+    <string name="tools_calculus_ode_hide_field">傾き場を隠す</string>
+    <string name="tools_calculus_ode_show_field">傾き場を表示</string>
+    <string name="tools_calculus_ode_field_note">傾き場は方程式そのものから描かれるため、入力内容に常に結びついています。解曲線が 1 本に決まると描画されます。条件を与えて定数を固定するか、数値法を実行してください。</string>
+    <string name="tools_calculus_ode_numerical_values_title">数値</string>
+    <string name="tools_calculus_ode_numerical_summary">%1$s：x = %2$s から x = %3$s まで、刻み幅 %4$s で計算しました。</string>
+    <string name="tools_calculus_ode_curve_label">解</string>
+    <string name="tools_calculus_ode_numerical_curve_label">数値解</string>
+    <!-- 微分方程式のモードと解法の表示名。エンジンの列挙値は英語のままですが、ここでは表示用に翻訳します。 -->
+    <string name="tools_calculus_ode_mode_tab_symbolic">記号解</string>
+    <string name="tools_calculus_ode_mode_tab_initial">初期値</string>
+    <string name="tools_calculus_ode_mode_tab_numerical">数値解</string>
+    <string name="tools_calculus_ode_mode_full_symbolic">記号解法</string>
+    <string name="tools_calculus_ode_mode_full_initial">初期値問題</string>
+    <string name="tools_calculus_ode_mode_full_numerical">数値解法</string>
+    <string name="tools_calculus_ode_method_separable">分離可能</string>
+    <string name="tools_calculus_ode_method_first_order_linear">1階線形</string>
+    <string name="tools_calculus_ode_method_constant_coefficient">定数係数</string>
+    <string name="tools_calculus_ode_method_exact">完全</string>
+    <string name="tools_calculus_ode_method_homogeneous">同次</string>
+    <string name="tools_calculus_ode_method_numerical">数値</string>
+    <string name="tools_calculus_ode_numerical_method_euler">オイラー法</string>
+    <string name="tools_calculus_ode_numerical_method_heun">ホイン法</string>
+    <string name="tools_calculus_ode_numerical_method_rk4">ルンゲ–クッタ法 RK4</string>
+    <string name="tools_calculus_ode_numerical_method_desc_euler">各ステップでは現在の点における傾きを取り、直線に沿って進みます。</string>
+    <string name="tools_calculus_ode_numerical_method_desc_heun">オイラー法で予測し、予測点における傾きを使って修正します。</string>
+    <string name="tools_calculus_ode_numerical_method_desc_rk4">各ステップで 4 回の傾きを見積もり、同じ計算量で格段に精度が高くなります。</string>
+    <!-- 偏微分方程式 -->
+
+    <string name="tools_calculus_pde_formula_explanation">偏微分方程式は、複数の変数に対する量の変化を記述します。このツールは対応する方程式を差分法で解き、答えが数値近似であることを明示します。</string>
+    <string name="tools_calculus_pde_symbol_diffusivity">拡散係数。熱が広がる速さ</string>
+    <string name="tools_calculus_pde_symbol_speed">波の速さ</string>
+    <string name="tools_calculus_pde_symbol_quantity">対象とする量。たとえば温度</string>
+    <string name="tools_calculus_pde_equation_label">方程式</string>
+    <string name="tools_calculus_pde_problem_title">問題</string>
+    <string name="tools_calculus_pde_classification_title">分類</string>
+    <string name="tools_calculus_pde_equation_is_label">方程式は</string>
+    <string name="tools_calculus_pde_classification_note">分類には 2 次項の判別式 B² − 4AC を使います。変数が 2 つで、最高次の項が退化していないことを前提とします。</string>
+    <string name="tools_calculus_pde_rod_title">棒</string>
+    <string name="tools_calculus_pde_length_label">長さ</string>
+    <string name="tools_calculus_pde_initial_condition_label">初期条件 u(x, 0)</string>
+    <string name="tools_calculus_pde_initial_velocity_label">初期速度 u_t(x, 0)</string>
+    <string name="tools_calculus_pde_wave_note">波動方程式は時間について 2 次なので、変位に加えて速度が必要です。静止から始まる波では 0 のままにしてください。</string>
+    <string name="tools_calculus_pde_left_end_label">左端の u</string>
+    <string name="tools_calculus_pde_right_end_label">右端の u</string>
+    <string name="tools_calculus_pde_space_points_label">空間方向の点数</string>
+    <string name="tools_calculus_pde_time_steps_label">時間方向のステップ数</string>
+    <string name="tools_calculus_pde_time_to_reach_label">到達する時刻</string>
+    <string name="tools_calculus_pde_diffusivity_label">拡散係数 α</string>
+    <string name="tools_calculus_pde_speed_label">速さ c</string>
+    <string name="tools_calculus_pde_square_title">正方形</string>
+    <string name="tools_calculus_pde_side_size_label">一辺の長さ</string>
+    <string name="tools_calculus_pde_boundary_values_label">境界値</string>
+    <string name="tools_calculus_pde_source_label">ソース項 f(x, y)</string>
+    <string name="tools_calculus_pde_grid_points_label">各辺の点数</string>
+    <string name="tools_calculus_pde_max_sweeps_label">最大反復回数</string>
+    <string name="tools_calculus_pde_solution_label">解</string>
+    <string name="tools_calculus_pde_last_time_value">最後の時刻での u は %1$s です</string>
+    <string name="tools_calculus_pde_stability_number_label">安定係数</string>
+    <string name="tools_calculus_pde_limit_is_label">極限は</string>
+    <string name="tools_calculus_pde_stable_label">安定</string>
+    <string name="tools_calculus_pde_unstable_value">いいえ。数値が発散します</string>
+    <string name="tools_calculus_pde_over_space_time_title">空間と時間</string>
+    <string name="tools_calculus_pde_space_time_caption">横軸は x（0 から %1$s）、縦軸は時間（0 から %2$s）です。色は u の値を表します。</string>
+    <string name="tools_calculus_pde_steady_state_label">定常状態</string>
+    <string name="tools_calculus_pde_steady_state_value">値は %1$s から %2$s までです</string>
+    <string name="tools_calculus_pde_sweeps_used_label">使用した反復回数</string>
+    <string name="tools_calculus_pde_flat_note">場のすべての値がごくわずかな違いしかないため、図は一色になります。境界が一定のとき、ラプラス方程式が与えるのはその一定値が全体に広がった定常状態です。境界に sin(pi*x) や x のように変化する式を入れると、場の変化が見られます。</string>
+    <string name="tools_calculus_pde_field_title">場</string>
+    <string name="tools_calculus_pde_field_caption">色は u の値を表します。横軸が x、縦軸が y で、どちらも 0 から %1$s です。</string>
+    <string name="tools_calculus_series_ratio_example">2  （比 0.5）</string>
+    <!-- 翻訳対象外の入力例 -->
+
+
+    <!-- 監査修正：英語版とのキー差を解消する追加キー -->
+    <string name="tools_calculus_ode_classification_summary">これは %1$s 微分方程式です%2$s%3$s%4$s</string>
+    <string name="tools_calculus_ode_classification_linear">、y について線形です</string>
+    <string name="tools_calculus_ode_classification_no_forcing">、外力項はありません</string>
+    <string name="tools_calculus_ode_classification_not_linear">。y が右辺に現れるため、y について線形ではありません</string>
+    <string name="tools_calculus_ode_classification_period">。</string>
+    <string name="tools_calculus_undefined">未定義</string>
+    <string name="tools_calculus_series_result_label">k = %1$s から始まる級数 ∑ %2$s</string>
+    <string name="tools_calculus_series_history_label">k = %1$s から始まる級数 ∑ %2$s</string>
+    <string name="tools_calculus_taylor_result_label">%1$s の %2$s まわりのテイラー級数 = %3$s</string>
+    <string name="tools_calculus_roots_result_label">%1$s = 0 の根</string>
+    <string name="tools_calculus_stationary_points_result_label">[%2$s, %3$s] における %1$s の停留点</string>
+    <string name="tools_calculus_roots_formula">[a, b] で f(x) = 0 を解く</string>
+</resources>

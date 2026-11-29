@@ -1,6 +1,7 @@
 package com.calcsuite.engine.advanced
 
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.math.sqrt
 
 /**
@@ -326,8 +327,11 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
     /** True when the matrix equals its transpose. */
     fun isSymmetric(): Boolean {
         if (!isSquare) return false
+        // An absolute tolerance makes a tiny, genuinely non-symmetric matrix
+        // (for example a rotation through 1e-11) look symmetric and sends it
+        // through the wrong eigensolver.
         for (r in 0 until rows) for (c in 0 until r) {
-            if (abs(this[r, c] - this[c, r]) > 1e-9) return false
+            if (this[r, c] != this[c, r]) return false
         }
         return true
     }
@@ -338,19 +342,29 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
      */
     private fun jacobiEigen(maxSweeps: Int = 100): EigenResult {
         val n = rows
-        val a = copyData()
+        val scale = data.maxOf { abs(it) }
+        if (scale == 0.0) {
+            return EigenResult(DoubleArray(n), identity(n).copyData(), n, exact = false)
+        }
+        // Normalise before forming off-diagonal energy. Absolute cut-offs lose
+        // every eigenvalue of a tiny matrix and overflow for a huge one.
+        val a = DoubleArray(n * n) { data[it] / scale }
         val vectors = identity(n)
         for (sweep in 0 until maxSweeps) {
             var off = 0.0
             for (r in 0 until n) {
-                for (c in r + 1 until n) off += a[r * n + c] * a[r * n + c]
+                for (c in r + 1 until n) {
+                    val value = a[r * n + c]
+                    off += value * value
+                }
             }
-            if (off < 1e-20) break
+            if (off <= 1e-28) break
             for (p in 0 until n - 1) {
                 for (q in p + 1 until n) {
-                    if (abs(a[p * n + q]) < 1e-18) continue
-                    val theta = (a[q * n + q] - a[p * n + p]) / (2 * a[p * n + q])
-                    val t = if (theta >= 0) {
+                    val apq = a[p * n + q]
+                    if (abs(apq) <= 1e-15) continue
+                    val theta = (a[q * n + q] - a[p * n + p]) / (2 * apq)
+                    val t = if (theta >= 0.0) {
                         1.0 / (theta + sqrt(1 + theta * theta))
                     } else {
                         -1.0 / (-theta + sqrt(1 + theta * theta))
@@ -375,7 +389,7 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
                 }
             }
         }
-        val values = DoubleArray(n) { a[it * n + it] }
+        val values = DoubleArray(n) { a[it * n + it] * scale }
         val order = (0 until n).sortedBy { values[it] }
         val sortedValues = DoubleArray(n) { values[order[it]] }
         val sortedVectors = DoubleArray(n * n)
@@ -390,12 +404,14 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
      * The eigenvalues and eigenvectors of a general matrix.
      *
      * The eigenvalues are the roots of the characteristic polynomial, and the
-     * eigenvectors are the null space of `A − λI`.
+     * eigenvectors are verified vectors in the complex null space of `A − λI`.
      */
     private fun generalEigen(): EigenResult {
         val n = rows
-        val coefficients = characteristicPolynomial()
-        // The roots of λ^n + c₁λ^(n-1) + … + cₙ.
+        val matrixScale = data.maxOf { abs(it) }
+        val normalized = Matrix(n, n, DoubleArray(n * n) { data[it] / matrixScale })
+        val coefficients = normalized.characteristicPolynomial()
+        // The roots of λ^n + c₁λ^(n−1) + … + cₙ for A / matrixScale.
         val poly = com.calcsuite.core.Poly.of(
             coefficients.reversed().map { com.calcsuite.core.Rat.approximate(it) },
         )
@@ -404,74 +420,123 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
         val imaginary = DoubleArray(n)
         for (i in 0 until n) {
             if (i < roots.size) {
-                values[i] = roots[i].re
-                imaginary[i] = roots[i].im
+                values[i] = roots[i].re * matrixScale
+                imaginary[i] = roots[i].im * matrixScale
             }
         }
         val vectors = DoubleArray(n * n)
+        val imaginaryVectors = DoubleArray(n * n)
+        val vectorAvailable = BooleanArray(n)
         for (i in 0 until n) {
-            val nullSpace = nullSpaceOf(A = this, lambda = values[i])
-            for (row in 0 until n) vectors[row * n + i] = nullSpace.getOrElse(row) { 0.0 }
+            val eigenvalue = ComplexNum(values[i], imaginary[i])
+            val eigenvector = complexEigenvector(this, eigenvalue) ?: continue
+            vectorAvailable[i] = true
+            for (row in 0 until n) {
+                vectors[row * n + i] = eigenvector[row].re
+                imaginaryVectors[row * n + i] = eigenvector[row].im
+            }
         }
-        return EigenResult(values, vectors, n, exact = false, imaginary = imaginary)
+        return EigenResult(
+            values = values,
+            vectors = vectors,
+            size = n,
+            exact = false,
+            imaginary = imaginary,
+            imaginaryVectors = imaginaryVectors,
+            vectorAvailable = vectorAvailable,
+        )
     }
 
     /**
-     * A basis of the null space of `A − λI`, found by elimination.
+     * One non-zero vector in the complex null space of `A − λI`, or null when
+     * this numerical eigenvalue does not yield a usable eigenvector (as can
+     * happen at a defective eigenvalue).
      */
-    private fun nullSpaceOf(A: Matrix, lambda: Double): DoubleArray {
+    private fun complexEigenvector(A: Matrix, lambda: ComplexNum): List<ComplexNum>? {
+        if (!lambda.isFinite) return null
         val n = A.rows
-        val work = DoubleArray(n * (n + 1))
-        for (r in 0 until n) {
-            for (c in 0 until n) work[r * (n + 1) + c] = A[r, c] - (if (r == c) lambda else 0.0)
+        val matrixScale = A.data.maxOf { abs(it) }
+        var normalizer = maxOf(matrixScale, maxOf(abs(lambda.re), abs(lambda.im)))
+        if (normalizer == 0.0) normalizer = 1.0
+        val work = Array(n) { row ->
+            Array(n + 1) { column ->
+                if (column == n) {
+                    ComplexNum.ZERO
+                } else {
+                    ComplexNum(A[row, column] / normalizer, 0.0) -
+                        (if (row == column) ComplexNum(lambda.re / normalizer, lambda.im / normalizer)
+                        else ComplexNum.ZERO)
+                }
+            }
         }
-        // Row reduction.
+        var shiftedScale = 0.0
+        for (r in 0 until n) for (c in 0 until n) {
+            shiftedScale = maxOf(shiftedScale, work[r][c].modulus)
+        }
+        val pivotTolerance = 1e-10 * shiftedScale
+
+        // Row reduction over C, with partial pivoting and scale-relative tests.
         val pivotColumns = mutableListOf<Int>()
         var row = 0
         for (column in 0 until n) {
             if (row >= n) break
             var pivot = -1
+            var largest = pivotTolerance
             for (r in row until n) {
-                if (abs(work[r * (n + 1) + column]) > 1e-9) { pivot = r; break }
+                val size = work[r][column].modulus
+                if (size > largest) {
+                    largest = size
+                    pivot = r
+                }
             }
             if (pivot < 0) continue
-            for (c in 0 until n) {
-                val t = work[row * (n + 1) + c]
-                work[row * (n + 1) + c] = work[pivot * (n + 1) + c]
-                work[pivot * (n + 1) + c] = t
-            }
-            val lead = work[row * (n + 1) + column]
-            for (c in column until n) work[row * (n + 1) + c] /= lead
+            val pivotRow = work[row]
+            val replacement = work[pivot]
+            work[pivot] = pivotRow
+            work[row] = replacement
+            val lead = work[row][column]
+            for (c in column..n) work[row][c] = work[row][c] / lead
             for (r in 0 until n) {
                 if (r == row) continue
-                val factor = work[r * (n + 1) + column]
-                if (abs(factor) < 1e-12) continue
-                for (c in column until n) {
-                    work[r * (n + 1) + c] -= factor * work[row * (n + 1) + c]
-                }
+                val factor = work[r][column]
+                if (factor.modulus <= 1e-14) continue
+                for (c in column..n) work[r][c] = work[r][c] - factor * work[row][c]
             }
             pivotColumns.add(column)
             row++
         }
         val free = (0 until n).filter { it !in pivotColumns }
-        if (free.isEmpty()) return DoubleArray(n)
-        // The first free variable is set to one and the others to zero.
-        val x = DoubleArray(n)
-        x[free.first()] = 1.0
+        if (free.isEmpty()) return null
+
+        // The first free variable is one and the others are zero.
+        val x = Array(n) { ComplexNum.ZERO }
+        x[free.first()] = ComplexNum.ONE
         for (i in pivotColumns.indices) {
             val column = pivotColumns[i]
-            var sum = 0.0
+            var sum = ComplexNum.ZERO
             for (c in 0 until n) {
-                if (c != column) sum -= work[i * (n + 1) + c] * x[c]
+                if (c != column) sum -= work[i][c] * x[c]
             }
             x[column] = sum
         }
-        // Normalise, so the eigenvector has a sensible size.
         var length = 0.0
-        for (v in x) length += v * v
-        length = sqrt(length)
-        if (length > 1e-12) for (i in 0 until n) x[i] /= length
-        return x
+        for (value in x) length = hypot(length, value.modulus)
+        if (length == 0.0 || !length.isFinite()) return null
+        for (i in x.indices) x[i] = x[i] / ComplexNum(length, 0.0)
+
+        // A root finder can leave a small residual. Do not publish a vector
+        // unless it really satisfies the eigen-equation to working precision.
+        var residual = 0.0
+        for (r in 0 until n) {
+            var image = ComplexNum.ZERO
+            for (c in 0 until n) {
+                image += ComplexNum(A[r, c] / normalizer, 0.0) * x[c]
+            }
+            image -= ComplexNum(lambda.re / normalizer, lambda.im / normalizer) * x[r]
+            residual = maxOf(residual, image.modulus)
+        }
+        if (!residual.isFinite() || residual > 1e-7) return null
+        return x.toList()
     }
 
     /** A copy of the data. */
@@ -496,7 +561,8 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
  * The eigenvalues and eigenvectors of a matrix.
  *
  * The eigenvectors are stored column by column in [vectors]: the `i`-th
- * eigenvector is the `i`-th column.
+ * eigenvector is the `i`-th column. For complex eigenvectors, [vectors] holds
+ * the real parts and [imaginaryVectors] holds the imaginary parts.
  */
 data class EigenResult(
     val values: DoubleArray,
@@ -506,17 +572,40 @@ data class EigenResult(
     val exact: Boolean,
     /** The imaginary parts of the eigenvalues, for a non-symmetric matrix. */
     val imaginary: DoubleArray = DoubleArray(0),
+    /** Imaginary parts of complex eigenvectors, stored column by column. */
+    val imaginaryVectors: DoubleArray = DoubleArray(0),
+    /** False when no usable eigenvector was found for that column. */
+    val vectorAvailable: BooleanArray = BooleanArray(0),
 ) {
-    /** The `i`-th eigenvector. */
+    /** The `i`-th eigenvector's real part (zero when it is unavailable). */
     fun vector(i: Int): DoubleArray = DoubleArray(size) { vectors[it * size + i] }
+
+    /**
+     * The real and imaginary parts of the `i`-th eigenvector, or null when the
+     * eigensolver could not produce a non-zero vector for that eigenvalue.
+     */
+    fun complexVector(i: Int): Pair<DoubleArray, DoubleArray>? {
+        if (i !in 0 until size) return null
+        if (vectorAvailable.isNotEmpty() && !vectorAvailable[i]) return null
+        val real = vector(i)
+        val imaginaryPart = if (i < imaginaryVectors.size / size) {
+            DoubleArray(size) { imaginaryVectors[it * size + i] }
+        } else {
+            DoubleArray(size)
+        }
+        if (real.all { it == 0.0 } && imaginaryPart.all { it == 0.0 }) return null
+        return real to imaginaryPart
+    }
 
     /** The eigenvalue with the largest modulus. */
     fun dominantIndex(): Int {
         var best = 0
         var bestValue = -1.0
         for (i in 0 until size) {
-            val magnitude = values[i] * values[i] +
-                (if (i < imaginary.size) imaginary[i] * imaginary[i] else 0.0)
+            val magnitude = hypot(
+                values[i],
+                if (i < imaginary.size) imaginary[i] else 0.0,
+            )
             if (magnitude > bestValue) { bestValue = magnitude; best = i }
         }
         return best

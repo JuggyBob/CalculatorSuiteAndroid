@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Testi italiani (it) per le schermate degli strumenti di conversione.
+    Formule, simboli, unità di misura, identificativi degli strumenti, opzioni
+    ed esempi numerici non sono inclusi: l'inglese fa da fallback.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Elementi comuni delle schermate di conversione -->
+    <string name="tools_convert_from">Da</string>
+    <string name="tools_convert_to">A</string>
+    <string name="tools_convert_value">Valore</string>
+    <string name="tools_convert_result">Risultato</string>
+    <string name="tools_convert_input">Input</string>
+    <string name="tools_convert_length">Lunghezza</string>
+    <string name="tools_convert_time">Tempo</string>
+    <string name="tools_convert_duration">Durata</string>
+    <string name="tools_convert_swap_units_cd">Scambia le unità</string>
+    <string name="tools_convert_error_valid_number">Inserisci un numero valido</string>
+    <string name="tools_convert_error_valid_duration">Inserisci una durata valida</string>
+    <string name="tools_convert_tip_save_history">Suggerimento: tocca l\'icona del segnalibro sul risultato per salvare questa conversione nella cronologia.</string>
+
+    <!-- Cucina -->
+    <string name="tools_convert_cooking_amount">Quantità</string>
+    <string name="tools_convert_cooking_need_density">Per convertire volume ↔ massa serve una densità — apri il pannello qui sotto</string>
+    <string name="tools_convert_cooking_density_panel_title">Converti tra massa e volume (densità)</string>
+    <string name="tools_convert_cooking_error_valid_amount">Inserisci una quantità valida</string>
+    <string name="tools_convert_cooking_error_valid_density">Inserisci una densità valida</string>
+    <string name="tools_convert_cooking_ingredient">Ingrediente</string>
+    <string name="tools_convert_cooking_density">Densità</string>
+    <string name="tools_convert_cooking_result_with_density">Risultato (con densità)</string>
+    <string name="tools_convert_cooking_caption">usando %1$s a %2$s g/mL</string>
+    <string name="tools_convert_cooking_water_reference">Riferimento tipico per l\'acqua</string>
+    <string name="tools_convert_cooking_density_info">Le densità seguono le tabelle di peso degli ingredienti USDA / King Arthur Baking e variano con il modo in cui si riempie la misura: una tazza di farina setacciata pesa decisamente meno di una tazza compressa.</string>
+
+    <!-- Trasferimento dati -->
+    <string name="tools_convert_transfer_time_panel_title">Calcolatore del tempo di trasferimento</string>
+    <string name="tools_convert_transfer_error_valid_file_size">Inserisci una dimensione di file valida</string>
+    <string name="tools_convert_transfer_error_valid_rate">Inserisci una velocità di trasferimento valida</string>
+    <string name="tools_convert_transfer_file_size">Dimensione del file</string>
+    <string name="tools_convert_transfer_file_size_unit">Unità di dimensione del file</string>
+    <string name="tools_convert_transfer_binary_label">Il file usa dimensioni binarie (kB = 1024 B)</string>
+    <string name="tools_convert_transfer_binary_description">Disattiva per leggere kB/MB/GB/TB come potenze di 1000; KiB/MiB/GiB sono sempre binari</string>
+    <string name="tools_convert_transfer_rate_unit">Unità di velocità di trasferimento</string>
+    <string name="tools_convert_transfer_rate">Velocità di trasferimento</string>
+    <string name="tools_convert_transfer_time">Tempo di trasferimento</string>
+    <string name="tools_convert_transfer_theoretical_info" formatted="false">Tempo teorico: le intestazioni del protocollo, la latenza e la congestione riducono la velocità reale a circa il 60–90% della velocità del collegamento.</string>
+    <string name="tools_convert_transfer_deadline_panel_title">Velocità richiesta per una scadenza</string>
+    <string name="tools_convert_transfer_target_duration">Durata desiderata</string>
+    <string name="tools_convert_transfer_required_rate">Velocità richiesta</string>
+    <string name="tools_convert_transfer_megabits_per_second">Megabit al secondo</string>
+    <string name="tools_convert_transfer_megabytes_per_second">Megabyte al secondo</string>
+
+    <!-- Portata volumica -->
+    <string name="tools_convert_flow_volume_panel_title">Volume da portata e tempo</string>
+    <string name="tools_convert_flow_error_valid_rate">Inserisci una portata valida</string>
+    <string name="tools_convert_flow_error_valid_volume">Inserisci un volume valido</string>
+    <string name="tools_convert_flow_rate_unit">Unità di portata</string>
+    <string name="tools_convert_flow_rate">Portata</string>
+    <string name="tools_convert_flow_volume">Volume</string>
+    <string name="tools_convert_flow_volume_info">Volume = portata × tempo. Il risultato appare nell\'unità di volume associata all\'unità di portata scelta (m³/s → m³, L/min → L, gpm → galloni USA).</string>
+    <string name="tools_convert_flow_time_panel_title">Tempo per erogare un volume</string>
+    <string name="tools_convert_flow_volume_unit">Unità di volume</string>
+    <string name="tools_convert_flow_minutes">Minuti</string>
+    <string name="tools_convert_flow_hours">Ore</string>
+
+    <!-- Carburante -->
+    <string name="tools_convert_fuel_consumption">Consumo</string>
+    <string name="tools_convert_fuel_trip_panel_title">Carburante e costo del viaggio</string>
+    <string name="tools_convert_fuel_error_valid_distance">Inserisci una distanza valida</string>
+    <string name="tools_convert_fuel_error_valid_consumption">Inserisci un consumo valido</string>
+    <string name="tools_convert_fuel_error_valid_price">Inserisci un prezzo valido</string>
+    <string name="tools_convert_fuel_trip_distance">Distanza del viaggio</string>
+    <string name="tools_convert_fuel_consumption_unit">Unità di consumo</string>
+    <string name="tools_convert_fuel_price_per_litre">Prezzo al litro</string>
+    <string name="tools_convert_fuel_needed">Carburante necessario</string>
+    <string name="tools_convert_fuel_cost">Costo del carburante</string>
+    <string name="tools_convert_fuel_consumption_l100km">Consumo in L/100 km</string>
+
+    <!-- Basi numeriche -->
+    <string name="tools_convert_base_binary">Base 2 — binaria</string>
+    <string name="tools_convert_base_octal">Base 8 — ottale</string>
+    <string name="tools_convert_base_decimal">Base 10 — decimale</string>
+    <string name="tools_convert_base_hexadecimal">Base 16 — esadecimale</string>
+    <string name="tools_convert_base_36">Base 36</string>
+    <string name="tools_convert_base_generic">Base %1$d</string>
+    <string name="tools_convert_base_error_enter_value">Inserisci un valore</string>
+    <string name="tools_convert_base_input_base">Base in ingresso</string>
+    <string name="tools_convert_base_other_bases_title">Valore nelle altre basi</string>
+    <string name="tools_convert_base_binary_label">Binario</string>
+    <string name="tools_convert_base_octal_label">Ottale</string>
+    <string name="tools_convert_base_decimal_label">Decimale</string>
+    <string name="tools_convert_base_hexadecimal_label">Esadecimale</string>
+    <string name="tools_convert_base_hex_label">Hex</string>
+    <string name="tools_convert_base_output_options_title">Base di output e opzioni di visualizzazione</string>
+    <string name="tools_convert_base_lowercase">minuscole</string>
+    <string name="tools_convert_base_uppercase">MAIUSCOLE</string>
+    <string name="tools_convert_base_letter_digits">Cifre letterali (basi superiori a 10)</string>
+    <string name="tools_convert_base_prefixes_label">Aggiungi i prefissi 0b / 0o / 0x</string>
+    <string name="tools_convert_base_prefixes_description">Mostrati solo per le basi 2, 8 e 16</string>
+    <string name="tools_convert_base_group_binary_label">Raggruppa le cifre binarie in gruppi di 4</string>
+    <string name="tools_convert_base_output_base">Base di output</string>
+    <string name="tools_convert_base_result_in">Risultato in %1$s</string>
+    <string name="tools_convert_base_fixed_width_title">Larghezza fissa e complemento a due</string>
+    <string name="tools_convert_base_width_off">Disattivato</string>
+    <plurals name="tools_convert_base_width_bits">
+        <item quantity="one">%1$d bit</item>
+        <item quantity="many">%1$d bit</item>
+        <item quantity="other">%1$d bit</item>
+    </plurals>
+    <string name="tools_convert_base_fixed_width">Larghezza fissa</string>
+    <string name="tools_convert_base_signed_label">Con segno (complemento a due)</string>
+    <string name="tools_convert_base_signed_description">I valori negativi usano il pattern di bit del complemento a due</string>
+    <string name="tools_convert_base_width_binary">Binario a %1$d bit</string>
+    <string name="tools_convert_base_range">intervallo: %1$s</string>
+    <string name="tools_convert_base_bit_pattern">Schema di bit</string>
+    <string name="tools_convert_base_interpreted_signed">Interpretato come %1$d bit con segno</string>
+    <string name="tools_convert_base_signed_info">In modalità con segno il bit più alto è il bit di segno: −1 è tutto uno (%1$s riempito fino alla larghezza). I valori fuori dall\'intervallo vengono segnalati invece di essere troncati.</string>
+
+    <!-- Misura degli anelli -->
+    <string name="tools_convert_ring_finger_circumference">Circonferenza del dito</string>
+    <string name="tools_convert_ring_inner_diameter">Diametro interno dell\'anello</string>
+    <string name="tools_convert_ring_size">Misura dell\'anello</string>
+    <string name="tools_convert_ring_closest_row">Riga della tabella più vicina</string>
+    <string name="tools_convert_ring_chart_row">Riga della tabella</string>
+    <string name="tools_convert_ring_inner_diameter_row">Diametro interno</string>
+    <string name="tools_convert_ring_circumference">Circonferenza</string>
+    <string name="tools_convert_ring_caption">diametro %1$s mm · circonferenza %2$s mm</string>
+    <string name="tools_convert_ring_measure_info">Misura il diametro interno di un anello che ti calza (in mm) oppure avvolgi una striscia di carta attorno al dito, segna il punto e misura la lunghezza per ottenere la circonferenza.</string>
+    <string name="tools_convert_ring_chart_info">La tabella è un riferimento pubblicato dai gioiellieri e le equivalenze tra sistemi sono approssimate: le dita cambiano dimensione con la temperatura e l\'ora del giorno, le fedi più larghe di 6 mm calzano più strette e le circonferenze pubblicate sono arrotondate (π × diametro può differire leggermente).</string>
+
+    <!-- Numeri romani -->
+    <string name="tools_convert_roman_number_to_roman">Numero → Romano</string>
+    <string name="tools_convert_roman_roman_to_number">Romano → Numero</string>
+    <string name="tools_convert_roman_error_limit">I numeri romani arrivano fino a %1$d (MMMCMXCIX)</string>
+    <string name="tools_convert_roman_error_negative">I numeri romani non possono rappresentare numeri negativi</string>
+    <string name="tools_convert_roman_error_whole_number">Inserisci un numero intero</string>
+    <string name="tools_convert_roman_number">Numero</string>
+    <string name="tools_convert_roman_numeral">Numero romano</string>
+    <plurals name="tools_convert_roman_symbols">
+        <item quantity="one">simbolo</item>
+        <item quantity="many">simboli</item>
+        <item quantity="other">simboli</item>
+    </plurals>
+    <string name="tools_convert_roman_canonical">forma canonica: %1$s</string>
+    <string name="tools_convert_roman_symbols_title">Simboli e regole di sottrazione</string>
+    <string name="tools_convert_roman_zero_info">I numeri romani non hanno lo zero e l\'intervallo standard si ferma a 3999 (MMMCMXCIX).</string>
+
+    <!-- Misure delle scarpe -->
+    <string name="tools_convert_shoe_error_foot_length">Inserisci la lunghezza del piede in millimetri</string>
+    <string name="tools_convert_shoe_audience_men">Uomo</string>
+    <string name="tools_convert_shoe_audience_women">Donna</string>
+    <string name="tools_convert_shoe_audience_children">Bambini</string>
+    <string name="tools_convert_shoe_audience">Categoria</string>
+    <string name="tools_convert_shoe_known_size">Misura conosciuta</string>
+    <string name="tools_convert_shoe_foot_length">Lunghezza del piede</string>
+    <string name="tools_convert_shoe_find_by">Cerca per</string>
+    <string name="tools_convert_shoe_size_system">Sistema di misura</string>
+    <string name="tools_convert_shoe_size_label">Misura scarpa %1$s</string>
+    <string name="tools_convert_shoe_size_conversion_title">Conversione misure %1$s</string>
+    <string name="tools_convert_shoe_length_conversion_title">Conversione lunghezza piede %1$s</string>
+    <string name="tools_convert_shoe_shoe_size">Misura della scarpa</string>
+    <string name="tools_convert_shoe_caption">lunghezza del piede %1$s mm · JP %2$s cm</string>
+    <string name="tools_convert_shoe_listed_range">Intervallo indicato (%1$s)</string>
+    <string name="tools_convert_shoe_foot_lengths">Lunghezze del piede</string>
+    <string name="tools_convert_shoe_last_info">Le forme delle scarpe differiscono tra marche e modelli e le tabelle pubblicate discordano di mezza misura in diverse righe: considera queste equivalenze come approssimazioni.</string>
+    <string name="tools_convert_shoe_measure_info">Misura il piede la sera da in piedi, con il tallone contro il muro, e aggiungi 5–10 mm di spazio per le dita; per i bambini rimisura ogni pochi mesi.</string>
+
+    <!-- Temperatura -->
+    <string name="tools_convert_temperature_celsius">Celsius °C</string>
+    <string name="tools_convert_temperature_fahrenheit">Fahrenheit °F</string>
+    <string name="tools_convert_temperature_kelvin">Kelvin K</string>
+    <string name="tools_convert_temperature_input_scale">Scala di partenza</string>
+    <string name="tools_convert_temperature_label">Temperatura</string>
+
+    <!-- Token inseriti come argomenti nelle note localizzate -->
+    <string name="tools_convert_common_token_above">sopra</string>
+    <string name="tools_convert_common_token_below">sotto</string>
+
+    <string name="tools_convert_family_acceleration">accelerazione</string>
+    <string name="tools_convert_family_angle">angolo</string>
+    <string name="tools_convert_family_area">area</string>
+    <string name="tools_convert_family_data_storage">archiviazione dati</string>
+    <string name="tools_convert_family_energy">energia</string>
+    <string name="tools_convert_family_force">forza</string>
+    <string name="tools_convert_family_length">lunghezza</string>
+    <string name="tools_convert_family_power">potenza</string>
+    <string name="tools_convert_family_pressure">pressione</string>
+    <string name="tools_convert_family_speed">velocità</string>
+    <string name="tools_convert_family_temperature">temperatura</string>
+    <string name="tools_convert_family_time">tempo</string>
+    <string name="tools_convert_family_torque">coppia</string>
+    <string name="tools_convert_family_volume">volume</string>
+    <string name="tools_convert_family_volumetric_flow">portata volumetrica</string>
+    <string name="tools_convert_family_weight_mass">peso e massa</string>
+    <string name="tools_convert_base_unit">base %1$d</string>
+    <string name="tools_convert_base_group_binary_description">1111 0000 invece di 11110000</string>
+    <string name="tools_convert_base_record_conversion">%1$s (base %2$d) → base %3$d</string>
+    <string name="tools_convert_base_record_fixed_width">%1$s come %2$d bit (%3$s)</string>
+    <string name="tools_convert_base_token_signed">con segno</string>
+    <string name="tools_convert_base_token_unsigned">senza segno</string>
+    <string name="tools_convert_cooking_cup_us_label">tazza (US)</string>
+    <string name="tools_convert_cooking_cup_imp_label">tazza (Imp)</string>
+    <string name="tools_convert_cooking_record_density">a %1$s g/mL</string>
+    <string name="tools_convert_transfer_token_binary">binario</string>
+    <string name="tools_convert_transfer_token_decimal">decimale</string>
+    <string name="tools_convert_transfer_record_transfer">%1$s %2$s (%3$s) a %4$s %5$s</string>
+    <string name="tools_convert_transfer_record_required">%1$s %2$s in %3$s s</string>
+    <string name="tools_convert_flow_record_volume">%1$s %2$s per %3$s s</string>
+    <string name="tools_convert_flow_record_time">%1$s %2$s a %3$s %4$s</string>
+    <string name="tools_convert_fuel_record_trip">%1$s km a %2$s %3$s</string>
+    <string name="tools_convert_fuel_record_trip_value">%1$s L, costo %2$s</string>
+</resources>

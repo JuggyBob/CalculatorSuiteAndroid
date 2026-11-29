@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für Erklärungen zur höheren Mathematik, mit den stabilen
+    Namen aus AdvancedExplanationL10n versehen. Formelschreibweise, Symbole,
+    Variablennamen und Zahlenwerte werden nicht übersetzt. Übersetzungen
+    fügen dieselben Schlüssel unter values-<locale> hinzu. Dynamische Werte
+    kommen als explizite Positionsargumente (%1$s, %2$d, ...), damit sie
+    neu angeordnet werden können.
+-->
+<resources>
+    <!-- Funktionalanalysis: Normen und Skalarprodukte -->
+    <string name="explain_advanced_functional_norms_definition">Ein Skalarprodukt ist eine Art, zwei Vektoren zu multiplizieren, die zugleich ihren Winkel verrät. Die Norm ergibt sich daraus, und der Abstand zwischen zwei Punkten ergibt sich aus der Norm.</string>
+    <string name="explain_advanced_functional_norms_condition_0">Die Vektoren müssen dieselbe Anzahl von Komponenten haben.</string>
+    <string name="explain_advanced_functional_norms_condition_1">Der Winkel ist nur definiert, wenn keiner der Vektoren der Nullvektor ist.</string>
+    <string name="explain_advanced_functional_norms_method">Das Skalarprodukt ist die Summe der Produkte der Komponenten, und alles Weitere folgt daraus.</string>
+    <string name="explain_advanced_functional_norms_step_vectors">u = (%1$s) und v = (%2$s).</string>
+    <string name="explain_advanced_functional_norms_step_inner">Ihr Skalarprodukt ist %1$s.</string>
+    <string name="explain_advanced_functional_norms_step_norms">Ihre Normen sind %1$s und %2$s.</string>
+    <string name="explain_advanced_functional_norms_interpretation">Ein Skalarprodukt von null bedeutet, dass die beiden Vektoren senkrecht aufeinander stehen, jene Eigenschaft, die eine Orthonormalbasis so nützlich macht.</string>
+    <string name="explain_advanced_functional_norms_limitations">Dies ist das reelle Skalarprodukt auf einem endlich dimensionalen Raum. Das Skalarprodukt auf einem Funktionenraum ist ein Integral statt einer Summe, was weiter unten erläutert wird.</string>
+
+    <!-- Funktionalanalysis: Projektion und Least Squares -->
+    <string name="explain_advanced_functional_projection_definition">Die orthogonale Projektion eines Vektors auf einen Unterraum ist der Punkt dieses Unterraums, der am nächsten bei ihm liegt. Der nächste Punkt ist derjenige, dessen Differenz zum Vektor senkrecht zum Unterraum steht.</string>
+    <string name="explain_advanced_functional_projection_condition_0">Die Basis muss den Unterraum aufspannen, und Gram–Schmidt macht sie orthonormal.</string>
+    <string name="explain_advanced_functional_projection_method">Gram–Schmidt orthonormalisiert die Basis, und die Projektion ist dann die Summe der Komponenten von u entlang jedes orthonormalen Vektors.</string>
+    <string name="explain_advanced_functional_projection_step_orthonormal">Die Basis wurde mit Gram–Schmidt orthonormalisiert.</string>
+    <string name="explain_advanced_functional_projection_step_projection">Die Projektion ist (%1$s).</string>
+    <string name="explain_advanced_functional_projection_step_residual">Das Residuum ist (%1$s), das senkrecht zum Unterraum steht.</string>
+    <string name="explain_advanced_functional_projection_interpretation">Die Projektion ist der Teil von u, der im Unterraum liegt, und das Residuum der Teil, der nicht darin liegt. Die gleiche Idee liefert die Least-Squares-Anpassung einer Geraden an einige Punkte.</string>
+    <string name="explain_advanced_functional_projection_verification">Es wurde geprüft, dass das Residuum senkrecht zur Basis steht, was die Projektion zum nächsten Punkt macht.</string>
+    <string name="explain_advanced_functional_projection_limitations">Alles hier ist endlich dimensional. Die gleichen Ideen gelten in unendlichen Dimensionen, aber eine Projektion auf einen unendlich dimensionalen Unterraum erfordert, dass der Unterraum abgeschlossen ist, und das kann dieses Werkzeug nicht prüfen.</string>
+
+    <!-- Funktionalanalysis: Operatoren und Eigenwerte -->
+    <string name="explain_advanced_functional_operator_definition">Ein Eigenvektor ist eine Richtung, von der ein Operator sich nicht abwendet: Er skaliert sie nur. Der Faktor ist der Eigenwert.</string>
+    <string name="explain_advanced_functional_operator_condition_0">Die Matrix muss quadratisch sein, damit sie Eigenwerte hat.</string>
+    <string name="explain_advanced_functional_operator_condition_1">Eine symmetrische Matrix hat reelle Eigenwerte und eine Orthonormalbasis aus Eigenvektoren; das ist der Fall, den das Werkzeug am genauesten berechnet.</string>
+    <string name="explain_advanced_functional_operator_method">Eine symmetrische Matrix wird mit dem Jacobi-Rotationsverfahren behandelt, das sowohl stabil als auch genau ist. Bei jeder anderen Matrix wird das charakteristische Polynom gebildet und dessen Nullstellen gefunden.</string>
+    <string name="explain_advanced_functional_operator_step_characteristic">Das charakteristische Polynom wurde gebildet und seine Nullstellen gefunden.</string>
+    <string name="explain_advanced_functional_operator_step_eigenvalues">Die Eigenwerte sind %1$s.</string>
+    <string name="explain_advanced_functional_operator_interpretation">Die Eigenvektoren geben die Richtungen an, in denen der Operator keine Drehung bewirkt, und die Eigenwerte sagen, wie stark er jeden davon dehnt.</string>
+    <string name="explain_advanced_functional_operator_limitations">Bei einer nicht symmetrischen Matrix werden die Eigenwerte numerisch gefunden und können komplex sein. Die Eigenvektoren sind der Nullraum von A − λI, numerisch berechnet, daher sind sie nur so gut wie die gefundene Nullstelle.</string>
+
+    <!-- Funktionalanalysis: unendlich dimensionale Begriffe -->
+    <string name="explain_advanced_functional_concepts_definition">Ein Banach-Raum ist ein normierter Raum, der vollständig ist: jede Cauchy-Folge seiner Punkte konvergiert gegen einen Punkt des Raums. Ein Hilbert-Raum ist ein Banach-Raum, dessen Norm aus einem Skalarprodukt stammt, sodass er neben einer Größe auch einen Winkelbegriff hat.</string>
+    <string name="explain_advanced_functional_concepts_condition_0">Vollständigkeit ist eine Eigenschaft des gesamten Raums, nicht eines einzelnen Elements, und sie kann nicht durch eine endliche Rechnung geprüft werden.</string>
+    <string name="explain_advanced_functional_concepts_method">Die Begriffe werden formuliert, nicht berechnet. Die endlichen Beispiele oben sind dieselben Ideen in einem Rahmen, in dem die Rechnung exakt ist.</string>
+    <string name="explain_advanced_functional_concepts_step_finite">Im endlich dimensionalen Beispiel wird ⟨u, v⟩ als Summe berechnet.</string>
+    <string name="explain_advanced_functional_concepts_step_function_space">Die Version im Funktionenraum berechnet sie als Integral, wofür die Funktionen quadratisch integrierbar sein müssen.</string>
+    <string name="explain_advanced_functional_concepts_interpretation">Die Fourierreihe ist genau das: die trigonometrischen Funktionen bilden ein Orthonormalsystem in L², und die Koeffizienten sind die Skalarprodukte der Funktion mit jeder von ihnen.</string>
+    <string name="explain_advanced_functional_concepts_limitations">Hier wird nicht mit einem unendlich dimensionalen Raum gerechnet. Eine endliche Matrix ist ein Modell eines Operators, kein Operator auf einem Funktionenraum, und ein Theorem über den einen überträgt sich nicht ohne Weiteres auf den anderen.</string>
+
+    <!-- Funktionalanalysis: Text der Formelkarte -->
+    <string name="explain_advanced_functional_formula_body">Die Funktionalanalysis untersucht Funktionenräume, indem sie ihnen eine Geometrie gibt: eine Norm misst die Größe und ein Skalarprodukt misst den Winkel. Das Werkzeug führt die Rechnung für endliche Beispiele aus, bei denen die Antworten exakt sind.</string>
+
+    <!-- Maßtheorie: Mengen und Maße -->
+    <string name="explain_advanced_measure_sets_definition">Ein Maß weist einer Menge eine Zahl zu, die angibt, wie groß sie ist. Hier ist das Maß die Länge, daher ist eine Menge mit Maß 3 drei Einheiten lang.</string>
+    <string name="explain_advanced_measure_sets_condition_0">Das hier implementierte Maß ist die Länge einer endlichen Vereinigung von Intervallen. Es ist kein allgemeines Maß für alle Mengen.</string>
+    <string name="explain_advanced_measure_sets_condition_1">Ein unbeschränktes Intervall hat unendliches Maß.</string>
+    <string name="explain_advanced_measure_sets_method">Die Mengen werden als sortierte, disjunkte Intervalle gespeichert, und das Maß ist die Summe ihrer Längen.</string>
+    <string name="explain_advanced_measure_sets_step_first">Die erste Menge ist %1$s mit dem Maß %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_second">Die zweite Menge ist %1$s mit dem Maß %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_overlap">Sie überlappen sich in einer Menge vom Maß %1$s.</string>
+    <string name="explain_advanced_measure_sets_step_union">Also hat die Vereinigung das Maß %1$s.</string>
+    <string name="explain_advanced_measure_sets_interpretation">Die Vereinigung ist um genau das Maß der Überschneidung kleiner als die Summe der beiden Maße. Das ist die Korrektur, die die Inklusions–Exklusions-Formel vornimmt.</string>
+    <string name="explain_advanced_measure_sets_verification">Das Maß der Vereinigung wurde aus den zusammengefassten Intervallen berechnet und stimmt mit der Summe der Maße abzüglich der Überschneidung überein.</string>
+    <string name="explain_advanced_measure_sets_limitations">Es werden nur endliche Vereinigungen von Intervallen behandelt. Das Maß einer Menge, die nicht aus Intervallen besteht, wird hier nicht berechnet, und das Werkzeug sagt dies statt zu raten.</string>
+
+    <!-- Maßtheorie: abzählbare Additivität -->
+    <string name="explain_advanced_measure_additivity_definition">Ein Maß ist abzählbar additiv, wenn das Maß einer Vereinigung disjunkter Mengen die Summe ihrer Maße ist — und die Summe kann unendlich sein.</string>
+    <string name="explain_advanced_measure_additivity_condition_0">Die Mengen müssen disjunkt sein, sonst werden die Überschneidungen doppelt gezählt.</string>
+    <string name="explain_advanced_measure_additivity_condition_1">Die Reihe muss konvergieren, damit die Summe eine Zahl ist.</string>
+    <string name="explain_advanced_measure_additivity_method">Die Intervalle der Längen ½, ¼, ⅛, … werden nebeneinander in [0, 1] gelegt, und die Summe ihrer Längen wird mit der Summe der Reihe verglichen.</string>
+    <string name="explain_advanced_measure_additivity_step_partial_sums">Die Partialsummen der Reihe sind %1$s …</string>
+    <string name="explain_advanced_measure_additivity_step_limit">Sie nähern sich %1$s.</string>
+    <string name="explain_advanced_measure_additivity_step_intervals">Die zwölf nebeneinander gelegten Intervalle haben eine Gesamtlänge von %1$s.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">Die Intervalle überlappen sich nicht, daher addieren sich ihre Maße, und die Gesamtsumme ist der Grenzwert der Partialsummen. Das ist abzählbare Additivität in Wirkung.</string>
+    <string name="explain_advanced_measure_additivity_verification">Die Gesamtlänge der Intervalle und der Grenzwert der Partialsummen stimmen in den angezeigten Ziffern überein.</string>
+    <string name="explain_advanced_measure_additivity_limitations">Dies ist ein besonderes Beispiel. Die allgemeine Aussage erfordert ein Maß auf einer ganzen Klasse von Mengen, was hier nicht konstruiert wird.</string>
+
+    <!-- Maßtheorie: untere und obere Summen -->
+    <string name="explain_advanced_measure_integrals_definition">Das Riemann-Integral ist der Grenzwert der Summen der Funktion über eine Zerlegung. Die untere und obere Summe sind die beiden Extreme, und das Integral existiert genau dann, wenn sie zusammenfallen.</string>
+    <string name="explain_advanced_measure_integrals_condition_0">Die Funktion muss auf dem Intervall beschränkt sein.</string>
+    <string name="explain_advanced_measure_integrals_condition_1">Die untere und obere Summe müssen bei Verfeinerung der Zerlegung gegen dieselbe Zahl streben.</string>
+    <string name="explain_advanced_measure_integrals_method">Jedes Teilintervall wird abgetastet, und sein Minimum und Maximum werden zur Bildung der unteren und oberen Summe verwendet.</string>
+    <string name="explain_advanced_measure_integrals_step_sums">Bei %1$d Teilintervallen ist die untere Summe %2$s und die obere Summe %3$s.</string>
+    <string name="explain_advanced_measure_integrals_step_gap">Die Lücke beträgt %1$s.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">Die Fingerhutfunktion (Thomae-Funktion) ist das Standardbeispiel einer Funktion, deren untere und obere Summe übereinstimmen, obwohl sie an jeder rationalen Stelle unstetig ist. Das Integral ist 0.</string>
+    <string name="explain_advanced_measure_integrals_verification">Die beiden Summen wurden unabhängig berechnet und ihre Lücke wird gemeldet.</string>
+    <string name="explain_advanced_measure_integrals_limitations">Die Summen werden mit endlich vielen Abtastwerten berechnet, daher ist die Prüfung numerisch. Eine Funktion, deren untere und obere Summe nie zusammenfallen — etwa die Indikatorfunktion der rationalen Zahlen —, hat kein Riemann-Integral, und das Werkzeug meldet die Lücke statt eines Integrals.</string>
+
+    <!-- Maßtheorie: Nullmengen -->
+    <string name="explain_advanced_measure_null_sets_definition">Zwei Funktionen sind fast überall gleich, wenn sie sich nur auf einer Menge vom Maß null unterscheiden. Eine solche Menge ist eine Nullmenge.</string>
+    <string name="explain_advanced_measure_null_sets_condition_0">Die Menge, auf der sie sich unterscheiden, muss das Maß null haben.</string>
+    <string name="explain_advanced_measure_null_sets_condition_1">Eine abzählbare Menge hat immer das Maß null.</string>
+    <string name="explain_advanced_measure_null_sets_method">Die Funktion, die an wenigen Punkten Spitzen hat, wird mit Riemann-Summen integriert, und das Ergebnis wird mit dem Integral der Nullfunktion verglichen.</string>
+    <string name="explain_advanced_measure_null_sets_step_spikes">Die Funktion ist an %1$d Stelle(n) gleich 1 und sonst 0.</string>
+    <string name="explain_advanced_measure_null_sets_step_upper">Ihre obere Summe beträgt %1$s.</string>
+    <string name="explain_advanced_measure_null_sets_step_zero">Das Integral der Nullfunktion ist 0, also sind die beiden fast überall gleich.</string>
+    <string name="explain_advanced_measure_null_sets_interpretation">Endlich viele Punkte können ein Integral nicht verändern, daher machen die Spitzen keinen Unterschied zum Wert. Das bedeutet Gleichheit fast überall.</string>
+    <string name="explain_advanced_measure_null_sets_verification">Die obere Summe ist das Maß der Menge, auf der die Funktion 1 ist, das null ist, weil diese Menge endlich ist.</string>
+    <string name="explain_advanced_measure_null_sets_limitations">Das Beispiel betrifft eine endliche Menge von Punkten. Eine abzählbare, aber unendliche Menge hat ebenfalls das Maß null, und dieselbe Begründung gilt, doch das Werkzeug rechnet hier nicht mit einer solchen Menge.</string>
+
+    <!-- Maßtheorie: Text der Formelkarte -->
+    <string name="explain_advanced_measure_formula_body">Ein Maß gibt an, wie viel von einer Menge vorhanden ist. Das hier verwendete Maß ist die Länge, die für eine endliche Vereinigung von Intervallen exakt ist. Abzählbare Additivität und die beiden Integrale werden an durchgerechneten Beispielen untersucht.</string>
+
+    <!-- Topologie: offene Mengen in den reellen Zahlen -->
+    <string name="explain_advanced_topology_open_sets_definition">Eine Topologie auf einer Menge ist eine Familie offener Mengen, die die leere Menge und die gesamte Menge enthält und unter Vereinigungen und endlichen Durchschnitten abgeschlossen ist. Auf der reellen Achse mit der üblichen Topologie ist eine offene Menge eine, die um jeden ihrer Punkte ein kleines Intervall enthält.</string>
+    <string name="explain_advanced_topology_open_sets_condition_0">Jede Eigenschaft hier ist relativ zur Topologie des Raums. Auf einem anderen Raum kann dieselbe Menge andere Eigenschaften haben.</string>
+    <string name="explain_advanced_topology_open_sets_condition_1">Eine Menge ist in ℝ genau dann kompakt, wenn sie abgeschlossen und beschränkt ist, nach dem Satz von Heine–Borel.</string>
+    <string name="explain_advanced_topology_open_sets_method">Die Menge wird als Vereinigung von Intervallen gespeichert, und Inneres, Abschluss und Rand werden aus den Enden dieser Intervalle abgelesen.</string>
+    <string name="explain_advanced_topology_open_sets_step_set">Die Menge ist %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_interior">Ihr Inneres ist %1$s und ihr Abschluss ist %2$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_boundary">Ihr Rand ist daher %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_interpretation">Das Innere ist der Teil, der fest im Inneren liegt, der Abschluss der Teil, an den sich die Menge heransammelt, und der Rand, wo die beiden aufeinandertreffen.</string>
+    <string name="explain_advanced_topology_open_sets_verification">Der Rand wurde als Abschluss minus Inneres berechnet und auf der Achse gezeichnet, um ihn zu prüfen.</string>
+    <string name="explain_advanced_topology_open_sets_limitations">Es werden nur Mengen behandelt, die Vereinigungen von Intervallen sind. Eine Menge wie die rationalen Zahlen hat ein ganz anderes Inneres und einen ganz anderen Abschluss, und das Werkzeug unternimmt hier keinen Versuch dazu.</string>
+
+    <!-- Topologie: endliche Räume -->
+    <string name="explain_advanced_topology_finite_definition">Ein endlicher topologischer Raum wird beschrieben, indem man für jeden Punkt die kleinste offene Menge angibt, die ihn enthält. Jede offene Menge ist eine Vereinigung davon.</string>
+    <string name="explain_advanced_topology_finite_condition_0">Die Umgebungen müssen konsistent sein: Liegt ein Punkt in der Umgebung eines anderen, so ist diese Umgebung in seiner eigenen enthalten.</string>
+    <string name="explain_advanced_topology_finite_method">Jede Vereinigung der kleinsten Umgebungen wird gebildet, und Duplikate werden entfernt. Diese Familie ist die Topologie.</string>
+    <string name="explain_advanced_topology_finite_step_points">Der Raum hat %1$d Punkte.</string>
+    <string name="explain_advanced_topology_finite_step_open_sets">Es gibt %1$d offene Mengen, und sie sind oben aufgelistet.</string>
+    <string name="explain_advanced_topology_finite_interpretation">Ein Raum ist zusammenhängend, wenn er nicht in zwei nichtleere offene Teile zerlegt werden kann. Ein endlicher Raum mit einem einzigen Punkt ist immer zusammenhängend.</string>
+    <string name="explain_advanced_topology_finite_verification">Die offenen Mengen wurden durch Vereinigung gebildet, und es wurde geprüft, dass die Liste die leere Menge und den gesamten Raum enthält.</string>
+    <string name="explain_advanced_topology_finite_limitations">Dies ist eine echte endliche Topologie, aber die Beispiele sind klein. Hier wird nichts über einen unendlichen Raum ausgesagt.</string>
+
+    <!-- Topologie: Gebiete in der Ebene -->
+    <string name="explain_advanced_topology_plane_definition">In der Ebene mit der üblichen Topologie enthält eine offene Menge um jeden ihrer Punkte eine kleine Scheibe. Eine abgeschlossene Menge enthält alle ihre Grenzpunkte.</string>
+    <string name="explain_advanced_topology_plane_condition_0">Die Eigenschaften sind relativ zur üblichen Topologie auf der Ebene.</string>
+    <string name="explain_advanced_topology_plane_method">Das Gebiet wird durch sein Zentrum, seinen Radius und seine Form gespeichert, und die Eigenschaften folgen aus dieser Beschreibung.</string>
+    <string name="explain_advanced_topology_plane_step_region">Das Gebiet ist %1$s.</string>
+    <string name="explain_advanced_topology_plane_step_area">Seine Fläche beträgt %1$s.</string>
+    <string name="explain_advanced_topology_plane_interpretation">Die gesamte Ebene ist sowohl offen als auch abgeschlossen; eine Scheibe ist offen, aber nicht abgeschlossen, weil ihr Rand ein Grenzpunkt von ihr ist.</string>
+    <string name="explain_advanced_topology_plane_verification">Der Rand wird um das Gebiet gezeichnet, und er ist der Teil des Abschlusses, der nicht im Inneren liegt.</string>
+    <string name="explain_advanced_topology_plane_limitations">Es werden nur eine Scheibe, ein Quadrat, eine Halbebene und die gesamte Ebene behandelt. Ein beliebiges Gebiet würde eine eigene Beschreibung erfordern.</string>
+
+    <!-- Topologie: Homöomorphismen -->
+    <string name="explain_advanced_topology_shapes_definition">Ein Homöomorphismus ist eine stetige Abbildung mit einer stetigen Umkehrung. Zwei Räume sind homöomorph, wenn eine solche Abbildung sie verbindet, dann sind sie bis auf die Form derselbe Raum.</string>
+    <string name="explain_advanced_topology_shapes_condition_0">Ein Homöomorphismus erhält die topologischen Eigenschaften: Zusammenhang, Kompaktheit, die Anzahl der Löcher.</string>
+    <string name="explain_advanced_topology_shapes_condition_1">Er erhält nicht die metrischen Eigenschaften: Abstände und Winkel.</string>
+    <string name="explain_advanced_topology_shapes_method">Die Beispiele werden mit ihren Abbildungen und Umkehrungen angegeben, und die erhaltene Eigenschaft wird genannt.</string>
+    <string name="explain_advanced_topology_shapes_step_line_interval">Die reelle Achse und das offene Intervall werden durch eine Abbildung verbunden, die stetig rückgängig gemacht werden kann.</string>
+    <string name="explain_advanced_topology_shapes_step_square_disc">Ein Quadrat und eine Scheibe werden verbunden, indem das Quadrat auseinandergezogen wird.</string>
+    <string name="explain_advanced_topology_shapes_interpretation">Ein Kreis und ein Quadrat sehen völlig unterschiedlich aus, aber man kann das eine in das andere überführen, ohne es zu zerreißen, also sind sie für die Topologie derselbe Raum.</string>
+    <string name="explain_advanced_topology_shapes_limitations">Die Abbildungen sind gegeben, nicht gesucht. Zu entscheiden, ob zwei beliebige Räume homöomorph sind, ist eine tiefgehende Frage, die dieses Werkzeug nicht angeht.</string>
+
+    <!-- Topologie: Text der Formelkarte -->
+    <string name="explain_advanced_topology_formula_body">Die Topologie handelt davon, welche Mengen offen sind und was das über die Form eines Raums aussagt. Das Werkzeug berechnet die Eigenschaften der Beispiele und zeigt die Mengen auf der Achse oder in der Ebene.</string>
+    <!-- Der Prosateil in der Formel der Formelkarte und die Bedeutungen der
+         Variablen. Die Mengenschreibweise ist ein Argument, daher werden nur
+         die Wörter übersetzt. -->
+    <string name="explain_advanced_topology_formula_open_condition">A ist offen, wenn jeder Punkt von %1$s eine Umgebung in %1$s hat</string>
+    <string name="explain_advanced_topology_formula_var_interior">das Innere: die Punkte mit einer vollständigen Umgebung in %1$s</string>
+    <string name="explain_advanced_topology_formula_var_closure">der Abschluss: %1$s zusammen mit seinen Grenzpunkten</string>
+    <string name="explain_advanced_topology_formula_var_boundary">der Rand: Abschluss minus Inneres</string>
+
+    <!-- Gerätebezogen A/C: Beispiele für Homöomorphismen und Variablenbedeutungen der Formelkarten -->
+    <string name="explain_advanced_topology_example_0_name">Die reelle Achse und das offene Intervall</string>
+    <string name="explain_advanced_topology_example_1_name">Die reelle Achse und das offene Intervall, mit einer anderen Formel</string>
+    <string name="explain_advanced_topology_example_0_note">Die beiden Räume sehen unterschiedlich aus, aber die Abbildung ist stetig und hat eine stetige Umkehrung, daher sind sie bis auf die Form derselbe Raum.</string>
+    <string name="explain_advanced_topology_example_1_note">Es gibt viele solche Abbildungen. Entscheidend ist, dass sie stetig rückgängig gemacht werden können, nicht wie die Formel aussieht.</string>
+    <string name="explain_advanced_topology_example_2_name">Ein Kreis und ein Quadrat</string>
+    <string name="explain_advanced_topology_example_2_from">der Einheitskreis</string>
+    <string name="explain_advanced_topology_example_2_to">das Quadrat [−1, 1]²</string>
+    <string name="explain_advanced_topology_example_2_note">Ein Quadrat und eine Scheibe sind bis auf die Form derselbe Raum: Man kann eines stetig in das andere und zurück verformen.</string>
+    <string name="explain_advanced_measure_var_m">das Maß, die Länge einer Menge</string>
+    <string name="explain_advanced_measure_var_e">eine Folge von Mengen, deren Maße sich addieren</string>
+    <string name="explain_advanced_measure_var_ul">die obere und untere Riemann-Summe einer Funktion</string>
+    <string name="explain_advanced_functional_var_inner">das Skalarprodukt, das den Winkel zwischen zwei Vektoren misst</string>
+    <string name="explain_advanced_functional_var_norm">die Norm, die Länge eines Vektors</string>
+    <string name="explain_advanced_functional_var_op">ein Operator, eine Matrix, die auf einen Vektor wirkt</string>
+    <!-- Final audit-fix keys (German) -->
+    <string name="explain_advanced_functional_projection_formula">proj = Σ ⟨u, eᵢ⟩·eᵢ,  wobei die eᵢ orthonormal sind</string>
+    <string name="explain_advanced_functional_operator_formula">Av = λv   mit   v ≠ 0</string>
+    <string name="explain_advanced_functional_concepts_formula">‖f‖² = ∫ |f|²   und   ⟨f, g⟩ = ∫ f·ḡ</string>
+    <string name="explain_advanced_measure_additivity_formula">m(⋃ₙ₌₁^∞ Eₙ) = Σₙ₌₁^∞ m(Eₙ),  wenn die Eₙ disjunkt sind</string>
+    <string name="explain_advanced_measure_integrals_formula">L(P) ≤ ∫ f ≤ U(P)   für jede Zerlegung P</string>
+    <string name="explain_advanced_measure_null_sets_formula">f = g  fast überall   wenn   m({x : f(x) ≠ g(x)}) = 0</string>
+    <string name="explain_advanced_topology_finite_formula">Eine Menge ist offen  ⇔  sie ist eine Vereinigung der kleinsten Umgebungen</string>
+    <string name="explain_advanced_topology_plane_formula">U ist offen  ⇔  jeder Punkt von U hat eine Scheibe innerhalb von U</string>
+    <string name="explain_advanced_topology_shapes_formula">f ist ein Homöomorphismus  ⇔  f und f⁻¹ sind beide stetig</string>
+    <string name="explain_advanced_topology_shape_rectangle">Rechteck</string>
+    <string name="explain_advanced_topology_shape_disc">Scheibe</string>
+    <string name="explain_advanced_topology_shape_half_plane">Halbebene</string>
+    <string name="explain_advanced_topology_shape_whole_plane">Die ganze Ebene</string>
+    <string name="explain_advanced_topology_region_square">das Quadrat [%1$s, %2$s] × [%3$s, %4$s]</string>
+    <string name="explain_advanced_topology_region_disc">die Scheibe mit Radius %1$s um (%2$s, %3$s)</string>
+    <string name="explain_advanced_topology_region_half_plane">die Halbebene %1$s</string>
+    <string name="explain_advanced_topology_region_whole_plane">die ganze Ebene</string>
+</resources>

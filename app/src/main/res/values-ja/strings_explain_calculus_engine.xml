@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     微積分カテゴリの実行時説明用日本語テキスト。
+     キー、数式、記号、変数名は英語版と同じです。
+-->
+<resources>
+    <!-- 結果の手法ラベルと極限の判定 -->
+    <string name="explain_calculus_method_definite">定積分</string>
+    <string name="explain_calculus_method_definite_simpson">定積分（適応型シンプソン法）</string>
+    <string name="explain_calculus_method_definite_simpson_unconverged">定積分（適応型シンプソン法 — 十分に収束していません）</string>
+    <string name="explain_calculus_method_indefinite_not_elementary">不定積分（初等関数ではありません）</string>
+    <string name="explain_calculus_method_limit_direct">直接代入</string>
+    <string name="explain_calculus_method_limit_numeric_both">数値的（両側）</string>
+    <string name="explain_calculus_method_limit_numeric_right">数値的（右側）</string>
+    <string name="explain_calculus_method_limit_numeric_left">数値的（左側）</string>
+    <string name="explain_calculus_method_limit_numeric_infinity">数値的（大きな x）</string>
+    <string name="explain_calculus_limit_value_does_not_exist">存在しません</string>
+
+    <!-- 積分の計算過程 -->
+    <string name="explain_calculus_work_integral_equal_limits">上限と下限が等しいため、曲線の下の面積は 0 です。</string>
+    <string name="explain_calculus_work_integral_definite_range">∫ %1$s から %2$s までの %3$s d%4$s</string>
+    <string name="explain_calculus_work_integral_adaptive_simpson">区間を適応型シンプソン法で精密化しながら数値積分します。</string>
+    <string name="explain_calculus_work_integral_refinement_limit">誤差の目標に達する前に精密化の深さの上限に達しました。この値は推定値にすぎません。</string>
+    <string name="explain_calculus_work_integral_refinement_met">精密化は誤差の目標に達しました。</string>
+    <string name="explain_calculus_work_integral_result_approx">結果 ≈ %1$s</string>
+    <string name="explain_calculus_work_integral_antiderivative_relation">不定積分関数 F は F\'(%1$s) = %2$s を満たします。</string>
+    <string name="explain_calculus_work_integral_differentiate_check">結果を微分すると確認できます。</string>
+    <string name="explain_calculus_work_integral_indefinite_range">∫ %1$s d%2$s = %3$s + C</string>
+    <string name="explain_calculus_work_integral_no_elementary">%1$s には初等的な不定積分関数はありません。</string>
+    <string name="explain_calculus_work_integral_use_definite">区間にわたる数値は、定積分で求められます。</string>
+
+    <!-- 極限の計算過程 -->
+    <string name="explain_calculus_work_limit_continuous">関数はこの点で連続なため、lim = f(%1$s) = %2$s です。</string>
+    <string name="explain_calculus_work_limit_numeric_both">直接代入では 0/0 または未定義の値になるため、極限を両側から数値的に求めます。</string>
+    <string name="explain_calculus_work_limit_numeric_right">直接代入では 0/0 または未定義の値になるため、極限を右側から数値的に求めます。</string>
+    <string name="explain_calculus_work_limit_numeric_left">直接代入では 0/0 または未定義の値になるため、極限を左側から数値的に求めます。</string>
+    <string name="explain_calculus_work_limit_numeric_scales">直接代入では未定義の値になるため、両側から複数の異なるスケールで極限を求めます。</string>
+    <string name="explain_calculus_work_limit_result">lim(%1$s → %2$s) = %3$s</string>
+    <string name="explain_calculus_work_limit_result_does_not_exist">lim(%1$s → %2$s) = 存在しません</string>
+    <string name="explain_calculus_work_limit_infinity_sample">x = ±10⁶、±10⁷、… で評価し、無限大での挙動を観察しました。</string>
+    <string name="explain_calculus_work_limit_infinity_scales">収束、増大、振動を調べるため、x の大きさが異なる複数の点で評価しました。</string>
+
+    <!-- 無限級数の計算過程 -->
+    <string name="explain_calculus_work_series_range">∑ %1$s から %2$s までの %3$s</string>
+    <string name="explain_calculus_work_series_p_rule">p 級数は指数が −1 未満の場合に限り収束します。</string>
+    <string name="explain_calculus_work_series_sampled_terms">項：%1$s、…、%2$s</string>
+    <string name="explain_calculus_work_series_necessary_condition">収束に必要な条件は、項が 0 に近づくことです。</string>
+    <string name="explain_calculus_work_series_partial_sum">部分和 = %1$s</string>
+    <string name="explain_calculus_work_series_terms_unreadable">項を評価できませんでした。</string>
+    <string name="explain_calculus_work_series_geometric_range">∑ %1$s から %2$s までの r^%3$s（r = %4$s）</string>
+    <string name="explain_calculus_work_series_geometric_rule">等比級数は |r| &lt; 1 の場合に収束します。ここでは |r| = %1$s です。</string>
+    <string name="explain_calculus_work_series_ratio_test_diverges">比の判定により項が小さくならないことが分かったため、和は有限値を持ちません。</string>
+    <string name="explain_calculus_work_series_exact_sum">厳密な和 = (r^%1$s − r^%2$s) ÷ (1 − r) = %3$s</string>
+
+    <!-- テイラー展開の計算過程 -->
+    <string name="explain_calculus_work_taylor_expansion">%1$s の %2$s まわりのマクローリン／テイラー展開 = %3$s</string>
+    <string name="explain_calculus_work_taylor_constant">f(a) = %1$s</string>
+    <string name="explain_calculus_work_taylor_coefficient">(f^%1$d / %2$d!) = %3$s  →  %4$s</string>
+    <string name="explain_calculus_work_taylor_derivative_undefined">中心における %1$d 次導関数は未定義です。</string>
+
+    <!-- 総和と総積の計算過程 -->
+    <string name="explain_calculus_work_sum_evaluated">%1$d 個の項を評価しました → %2$s</string>
+    <string name="explain_calculus_work_sum_exact">結果は厳密です（定数項）。</string>
+    <string name="explain_calculus_work_sum_numerical">結果は数値的な蓄積です。</string>
+    <string name="explain_calculus_work_product_range">∏ %1$s から %2$s までの %3$s</string>
+    <string name="explain_calculus_work_product_evaluated">%1$d 個の因数を評価しました → %2$s</string>
+
+    <!-- 根の探索の計算過程 -->
+    <string name="explain_calculus_work_roots_scanned">区間 [%1$s, %2$s] を走査し、%3$s = 0 の符号変化を調べました。</string>
+    <string name="explain_calculus_work_roots_bisection">各区間を二分法で精密化します。</string>
+    <string name="explain_calculus_work_roots_none">この区間に根は見つかりませんでした。より広い範囲で試してください。</string>
+    <string name="explain_calculus_work_roots_found">根を %1$d 個見つけました。</string>
+
+    <!-- 停留点の計算過程 -->
+    <string name="explain_calculus_work_extrema_derivative">微分：f\'(x) = %1$s。</string>
+    <string name="explain_calculus_work_extrema_stationary_condition">停留点は [%1$s, %2$s] 内で f\'(x) = 0 を満たします。</string>
+    <string name="explain_calculus_work_extrema_second_derivative">それぞれを 2 次導関数 f\'\'(x) で分類します。</string>
+    <string name="explain_calculus_work_extrema_classification_detail">それぞれを 2 次導関数 f\'\'(x) で分類します。これが 0 の場合は、より高次の導関数と f\'(x) の符号の変化を調べます。</string>
+    <string name="explain_calculus_work_extrema_none">この区間に停留点は見つかりませんでした。</string>
+    <string name="explain_calculus_work_extrema_found">停留点を %1$d 個見つけました。</string>
+
+    <!-- 複素特異点のラベル -->
+    <string name="explain_calculus_singularity_regular">正則点</string>
+    <string name="explain_calculus_singularity_removable">除去可能特異点</string>
+    <string name="explain_calculus_singularity_simple_pole">1 位の極</string>
+    <string name="explain_calculus_singularity_pole">極</string>
+    <string name="explain_calculus_singularity_essential">真性特異点</string>
+    <string name="explain_calculus_singularity_unknown">未分類</string>
+
+    <!-- 偏微分方程式の種類ラベルと説明 -->
+    <string name="explain_calculus_pde_kind_heat_short">熱</string>
+    <string name="explain_calculus_pde_kind_wave_short">波動</string>
+    <string name="explain_calculus_pde_kind_laplace_short">ラプラス</string>
+    <string name="explain_calculus_pde_kind_poisson_short">ポアソン</string>
+    <string name="explain_calculus_pde_kind_heat_description">熱は棒に沿って広がります。空間方向の 2 次差分と時間方向の 1 次差分によって更新されます。</string>
+    <string name="explain_calculus_pde_kind_wave_description">弦や波は線上を伝わります。更新には現在値、2 つの隣接値、および 1 つ前の時刻の値が使われます。</string>
+    <string name="explain_calculus_pde_kind_laplace_description">ソースのない定常状態です。各内部点の値は 4 つの隣接値の平均になります。</string>
+    <string name="explain_calculus_pde_kind_poisson_description">ソースのある定常状態です。各内部点の値は 4 つの隣接値の平均からソースを引いたものになります。</string>
+
+    <!-- 偏微分方程式の分類ラベルと意味 -->
+    <string name="explain_calculus_pde_class_elliptic_label">楕円型</string>
+    <string name="explain_calculus_pde_class_parabolic_label">放物型</string>
+    <string name="explain_calculus_pde_class_hyperbolic_label">双曲型</string>
+    <string name="explain_calculus_pde_class_unknown_label">分類不能</string>
+    <string name="explain_calculus_pde_class_elliptic_meaning">ある点の値はその隣接値の平均で、問題は一意な定常状態を持ちます。</string>
+    <string name="explain_calculus_pde_class_parabolic_meaning">この方程式は、棒に沿った熱の拡散のような、一方向に広がる過程を表します。</string>
+    <string name="explain_calculus_pde_class_hyperbolic_meaning">この方程式は波を表し、情報は特性曲線に沿って伝わります。</string>
+    <string name="explain_calculus_pde_class_unknown_meaning">係数が 2 階の方程式を表していません。</string>
+
+    <!-- 偏微分方程式の手法ラベル -->
+    <string name="explain_calculus_pde_method_heat">時間方向の前進差分と空間方向の中心差分</string>
+    <string name="explain_calculus_pde_method_wave">標準的な 3 段階の波動スキーム</string>
+    <string name="explain_calculus_pde_method_relaxation">グリッド上で緩和を繰り返します（ガウス＝ザイデル法の走査）</string>
+
+    <!-- 1 次元偏微分方程式の計算過程 -->
+    <string name="explain_calculus_pde_step_space_grid">区間 [0, %1$s] を %2$d 等分するため、Δx = %3$s です。</string>
+    <string name="explain_calculus_pde_step_time_grid">時間 [0, %1$s] を %2$d ステップに分割するため、Δt = %3$s です。</string>
+    <string name="explain_calculus_pde_step_heat_update_intro">熱方程式の更新式は次のとおりです。</string>
+    <string name="explain_calculus_pde_step_heat_update_formula">%1$suᵢ^{n+1} = uᵢⁿ + r·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  ここで r = α·Δt ÷ Δx²。</string>
+    <string name="explain_calculus_pde_step_heat_r">ここで r = %1$s です。</string>
+    <string name="explain_calculus_pde_step_wave_update_intro">波動方程式の更新式は次のとおりです。</string>
+    <string name="explain_calculus_pde_step_wave_update_formula">%1$suᵢ^{n+1} = 2·uᵢⁿ − uᵢ^{n−1} + s²·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  ここで s = c·Δt ÷ Δx。</string>
+    <string name="explain_calculus_pde_step_wave_s">ここで s = %1$s です。</string>
+    <string name="explain_calculus_pde_step_stability_holds">安定性条件を満たしています：%1$s ≤ %2$s。</string>
+    <string name="explain_calculus_pde_step_stability_fails">安定性条件を満たしていません：%1$s は %2$s を超えています。結果は発散するため、時間の刻みを小さくする必要があります。</string>
+    <string name="explain_calculus_pde_step_wave_rest">初期速度が指定されていないため、波は静止状態から始まります。</string>
+    <string name="explain_calculus_pde_step_wave_velocity">最初のステップでは、解の 2 次展開によって初期速度が使われます。</string>
+    <string name="explain_calculus_pde_step_boundary">境界値 %1$s と %2$s は各ステップの両端で固定されるため、境界条件は厳密に満たされます。</string>
+    <string name="explain_calculus_pde_step_approximation">結果は数値近似です。有限差分スキームの打ち切り誤差は、空間方向で Δx² の次数です。</string>
+
+    <!-- 2 次元偏微分方程式の計算過程 -->
+    <string name="explain_calculus_pde_step_square_grid">正方形 [0, %1$s]² を各方向に %2$d 等分するため、h = %3$s です。</string>
+    <string name="explain_calculus_pde_step_average_laplace">方程式は、各内部点の値が 4 つの隣接値の平均になることを示します。</string>
+    <string name="explain_calculus_pde_step_average_poisson">方程式は、各内部点の値が 4 つの隣接値の平均からその点のソースを引いたものになることを示します。</string>
+    <string name="explain_calculus_pde_step_relaxation">連続する走査間の最大変化量が %1$s 未満になるまで緩和を繰り返し、%2$d 回の走査を行いました。</string>
+    <string name="explain_calculus_pde_step_steady_approximation">結果は定常状態の数値近似です。</string>
+</resources>

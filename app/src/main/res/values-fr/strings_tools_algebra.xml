@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) UI strings for the algebra tool screens.
+    Keys use the tools_algebra_ prefix. Tool ids, modes used as keys, test tags,
+    mathematical notation, input examples, engine-produced messages and the
+    Explanation(...) prose providers are deliberately not resource strings.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate,MissingTranslation">
+    <!-- Shared -->
+    <string name="tools_algebra_reset">Réinitialiser</string>
+    <string name="tools_algebra_mode">Mode</string>
+    <string name="tools_algebra_result">Résultat</string>
+    <string name="tools_algebra_results">Résultats</string>
+    <string name="tools_algebra_value">Valeur</string>
+    <string name="tools_algebra_number">Nombre</string>
+    <string name="tools_algebra_count">Nombre</string>
+    <string name="tools_algebra_sum">Somme</string>
+    <string name="tools_algebra_smallest">Plus petit</string>
+    <string name="tools_algebra_largest">Plus grand</string>
+    <string name="tools_algebra_distinct">Distinctes</string>
+    <string name="tools_algebra_values">Valeurs</string>
+    <string name="tools_algebra_equation">Équation</string>
+    <string name="tools_algebra_variable">Variable</string>
+    <string name="tools_algebra_method">Méthode</string>
+    <string name="tools_algebra_solution">Solution</string>
+    <string name="tools_algebra_roots">Racines</string>
+    <string name="tools_algebra_no_solution">Aucune solution</string>
+    <string name="tools_algebra_formula_row">Formule</string>
+    <string name="tools_algebra_generate">Générer</string>
+    <string name="tools_algebra_regenerate">Régénérer</string>
+    <string name="tools_algebra_copy_all">Tout copier</string>
+    <string name="tools_algebra_clear">Effacer</string>
+    <string name="tools_algebra_example">Exemple</string>
+    <string name="tools_algebra_step_by_step">Solution pas à pas</string>
+    <string name="tools_algebra_why_it_works">Pourquoi cela fonctionne-t-il ?</string>
+    <string name="tools_algebra_syntax_help">Aide sur la syntaxe</string>
+    <string name="tools_algebra_number_line">Droite numérique</string>
+    <string name="tools_algebra_sign_chart">Tableau de signes</string>
+    <string name="tools_algebra_feasible_region">Région réalisable</string>
+    <string name="tools_algebra_reset_view">Réinitialiser la vue</string>
+    <string name="tools_algebra_expand_cd">Développer</string>
+    <string name="tools_algebra_collapse_cd">Réduire</string>
+    <string name="tools_algebra_error_enter_value">Saisissez une valeur</string>
+    <string name="tools_algebra_error_valid_number">Saisissez un nombre valide</string>
+    <string name="tools_algebra_error_whole_number">Saisissez un nombre entier</string>
+    <string name="tools_algebra_error_valid_whole_number">Saisissez un nombre entier valide</string>
+    <string name="tools_algebra_error_valid_percentage">Saisissez un pourcentage valide</string>
+
+    <!-- Greatest common factor and least common multiple -->
+    <string name="tools_algebra_gcf_numbers">Nombres</string>
+    <string name="tools_algebra_gcf_note">Séparez les nombres entiers par des virgules, des points-virgules ou des retours à la ligne. Les nombres négatifs sont traités comme leurs valeurs absolues.</string>
+    <plurals name="tools_algebra_gcf_result_label">
+        <item quantity="one">Plus grand commun diviseur de %1$d nombre</item>
+        <item quantity="other">Plus grand commun diviseur de %1$d nombres</item>
+        <item quantity="many">Plus grand commun diviseur de %1$d nombres</item>
+    </plurals>
+    <string name="tools_algebra_gcf_lcm_zero_caption">Le PPCM vaut 0 (un zéro est présent)</string>
+    <string name="tools_algebra_gcf_copy_cd">PGCD</string>
+    <string name="tools_algebra_gcf_saved_title">PGCD et PPCM de %1$s</string>
+    <string name="tools_algebra_gcf_saved_value">PGCD = %1$s, PPCM = %2$s</string>
+    <string name="tools_algebra_gcf_least_common_multiple">Plus petit commun multiple</string>
+    <string name="tools_algebra_gcf_prime_factorizations">Factorisations en nombres premiers</string>
+    <string name="tools_algebra_gcf_formula_explanation">L\'algorithme d\'Euclide remplace le plus grand nombre par le reste jusqu\'à ce que le reste soit nul. Le PPCM d\'un ensemble s\'obtient en appliquant successivement la formule à deux nombres.</string>
+    <string name="tools_algebra_gcf_var_gcd">plus grand facteur commun (diviseur)</string>
+    <string name="tools_algebra_gcf_var_lcm">plus petit commun multiple ; ppcm(x, 0) = 0</string>
+    <string name="tools_algebra_gcf_exact_note">Arithmétique exacte sur les entiers (BigInteger) : les résultats restent exacts, quelle que soit la taille des valeurs.</string>
+
+    <!-- Number line spoken description -->
+    <string name="tools_algebra_number_line_empty">Droite numérique : aucune valeur ne satisfait l\'inégalité.</string>
+    <string name="tools_algebra_number_line_prefix">"Droite numérique montrant l\'ensemble solution : "</string>
+    <string name="tools_algebra_number_line_minus_infinity">moins l\'infini</string>
+    <string name="tools_algebra_number_line_plus_infinity">plus l\'infini</string>
+    <string name="tools_algebra_number_line_interval">de %1$s %2$s à %3$s %4$s</string>
+    <string name="tools_algebra_number_line_including">inclus</string>
+    <string name="tools_algebra_number_line_excluding">exclus</string>
+
+    <!-- Coordinate plane spoken description -->
+    <plurals name="tools_algebra_plane_boundary_count">
+        <item quantity="one">Plan de coordonnées avec %1$d droite frontière.</item>
+        <item quantity="other">Plan de coordonnées avec %1$d droites frontières.</item>
+        <item quantity="many">Plan de coordonnées avec %1$d droites frontières.</item>
+    </plurals>
+    <string name="tools_algebra_plane_no_overlap">Les côtés ombrés ne se recouvrent pas : le système n\'a donc aucune solution.</string>
+    <string name="tools_algebra_plane_region">La région réalisable a %1$d sommets : %2$s.</string>
+
+    <!-- Inequalities -->
+    <string name="tools_algebra_inequality_title">Inégalité</string>
+    <string name="tools_algebra_inequality_expression">Expression</string>
+    <string name="tools_algebra_inequality_expression_numbered">Expression %1$d</string>
+    <string name="tools_algebra_inequality_syntax_functions">Fonctions : sqrt(x), cbrt(x), sqr(x)/square(x), cube(x), root(x, n)/nroot(x, n), pow(x, y), abs(x) ou |x|, ln(x), log(x), log2(x), exp(x), sin/cos/tan et leurs inverses, sign, floor, ceil, round, fact(x) ; p signifie π.</string>
+    <string name="tools_algebra_inequality_add_expression">Ajouter une expression</string>
+    <string name="tools_algebra_inequality_could_not_solve">Impossible de résoudre</string>
+    <string name="tools_algebra_inequality_solution_in">Solution dans %1$s</string>
+    <string name="tools_algebra_inequality_approx_caption">Calcul numérique : les points critiques sont donc approximatifs.</string>
+    <string name="tools_algebra_inequality_set_builder">Notation ensembliste</string>
+    <string name="tools_algebra_inequality_legend">Un cercle plein est inclus, un cercle creux est exclu, et un anneau rouge marque un point où l\'expression n\'est pas définie.</string>
+    <string name="tools_algebra_inequality_included">inclus</string>
+    <string name="tools_algebra_inequality_excluded">exclu</string>
+    <string name="tools_algebra_inequality_sign_row">%1$s → %2$s</string>
+    <string name="tools_algebra_inequality_formula_explanation">Ramener tous les termes d\'un même côté transforme l\'inégalité en comparaison avec zéro, ce qui rend possible un tableau de signes.</string>
+    <string name="tools_algebra_inequality_var_left">le membre gauche de l\'inégalité</string>
+    <string name="tools_algebra_inequality_var_right">le membre droit</string>
+    <string name="tools_algebra_inequality_no_region_caption">Les côtés ombrés ne se recouvrent nulle part.</string>
+    <string name="tools_algebra_inequality_clipped_caption">La région affichée est limitée à la fenêtre visible ; elle peut se poursuivre au-delà.</string>
+    <plurals name="tools_algebra_inequality_corner_points">
+        <item quantity="one">%1$d sommet</item>
+        <item quantity="other">%1$d sommets</item>
+        <item quantity="many">%1$d sommets</item>
+    </plurals>
+    <string name="tools_algebra_inequality_coordinate_plane">Plan de coordonnées</string>
+    <string name="tools_algebra_inequality_plane_legend">Une ligne pleine est une frontière qui peut être incluse, une ligne en pointillés est stricte. La région ombrée est celle où toutes les inégalités sont vérifiées en même temps. Faites glisser le plan pour le déplacer et pincez pour zoomer ; un glissement commencé à côté du plan fait défiler la page.</string>
+    <string name="tools_algebra_inequality_check_point">Vérifier un point</string>
+    <string name="tools_algebra_inequality_satisfies_all">satisfait toutes les inégalités</string>
+    <string name="tools_algebra_inequality_not_satisfy_all">ne les satisfait pas toutes</string>
+    <string name="tools_algebra_inequality_holds">vérifiée</string>
+    <string name="tools_algebra_inequality_fails">non vérifiée</string>
+    <string name="tools_algebra_inequality_enter_coordinates">Saisissez les deux coordonnées pour voir si ce point satisfait le système.</string>
+
+    <!-- Prime checker -->
+    <string name="tools_algebra_verdict">Verdict</string>
+    <string name="tools_algebra_prime_verdict_prime">Premier</string>
+    <string name="tools_algebra_prime_verdict_negative">Les nombres négatifs ne sont pas premiers</string>
+    <string name="tools_algebra_prime_verdict_zero">Non premier (0)</string>
+    <string name="tools_algebra_prime_verdict_neither">Ni premier ni composé</string>
+    <string name="tools_algebra_prime_verdict_composite">Composé</string>
+    <string name="tools_algebra_prime_caption_divisor">Prouvé en trouvant un diviseur ou un témoin de Miller–Rabin</string>
+    <string name="tools_algebra_prime_caption_proven">Nombre premier prouvé</string>
+    <string name="tools_algebra_prime_caption_probable">Nombre probablement premier (40 bases fixes de Miller–Rabin, aucun contre-exemple connu)</string>
+    <string name="tools_algebra_prime_error_digits">Les nombres de plus de %1$d chiffres ne peuvent pas être testés ici</string>
+    <string name="tools_algebra_prime_note">Les nombres entiers jusqu\'à %1$d chiffres sont testés avec Miller–Rabin ; les valeurs plus grandes sont refusées pour garder l\'écran réactif.</string>
+    <string name="tools_algebra_prime_no_smaller">aucun (aucun nombre premier n\'est inférieur à 2)</string>
+    <string name="tools_algebra_digits">Chiffres</string>
+    <string name="tools_algebra_next_prime">Nombre premier suivant</string>
+    <string name="tools_algebra_previous_prime">Nombre premier précédent</string>
+    <string name="tools_algebra_prime_factorization">Factorisation en nombres premiers</string>
+    <string name="tools_algebra_prime_no_factors_text">1 n\'a aucun facteur premier</string>
+    <string name="tools_algebra_factor">Facteur</string>
+    <string name="tools_algebra_prime_no_factors_inline">1 (aucun facteur premier)</string>
+    <string name="tools_algebra_prime_factorization_error">Factorisation : %1$s</string>
+    <string name="tools_algebra_prime_skipped_note">La factorisation est ignorée pour les nombres de plus de %1$d chiffres afin de garder l\'écran réactif</string>
+    <string name="tools_algebra_prime_step_definition">Un nombre premier est un entier supérieur à 1 ayant exactement deux diviseurs</string>
+    <string name="tools_algebra_prime_step_proven">Aucun nombre premier jusqu\'à 1000 ne divise le nombre, et les bases déterministes de Miller–Rabin n\'ont trouvé aucun témoin</string>
+    <string name="tools_algebra_prime_step_probable">40 tours de Miller–Rabin à bases fixes n\'ont trouvé aucun témoin — nombre fortement probablement premier</string>
+    <string name="tools_algebra_prime_step_composite">Trouver un diviseur autre que 1 et le nombre lui-même prouve que le nombre est composé</string>
+    <string name="tools_algebra_prime_step_divisor_found">Diviseur trouvé : %1$s</string>
+    <string name="tools_algebra_prime_select_note">Sélectionnez un long nombre pour le copier ; la zone de résultat comporte aussi un bouton de copie.</string>
+    <string name="tools_algebra_prime_formula_explanation">Les petits facteurs sont trouvés par essais de division ; Miller–Rabin prouve ensuite la primalité en dessous de 3.3 × 10^24 et donne une réponse de nombre fortement probablement premier au-dessus.</string>
+    <string name="tools_algebra_prime_var_miller_rabin">teste les témoins a^d mod n pour écarter les composés</string>
+    <string name="tools_algebra_prime_var_proven">vrai lorsque le test est exact pour la taille donnée</string>
+    <string name="tools_algebra_prime_trial_note">La factorisation utilise la division par les nombres premiers jusqu\'à 1000, puis la méthode rho de Pollard avec des vérifications exactes ; le produit des facteurs annoncés est comparé à l\'entrée.</string>
+
+    <!-- Number generator -->
+    <string name="tools_algebra_random_mode_integer">Entiers</string>
+    <string name="tools_algebra_random_mode_decimal">Décimaux</string>
+    <string name="tools_algebra_random_parity_any">Indifférent</string>
+    <string name="tools_algebra_random_parity_odd">Impairs</string>
+    <string name="tools_algebra_random_parity_even">Pairs</string>
+    <string name="tools_algebra_random_min_inclusive">Minimum (inclus)</string>
+    <string name="tools_algebra_random_max_inclusive">Maximum (inclus)</string>
+    <string name="tools_algebra_random_how_many">Combien</string>
+    <string name="tools_algebra_random_decimal_places">Décimales</string>
+    <string name="tools_algebra_random_parity">Parité</string>
+    <string name="tools_algebra_random_generation_options">Options de génération</string>
+    <string name="tools_algebra_random_unique">Valeurs uniques</string>
+    <string name="tools_algebra_random_unique_description">Chaque valeur apparaît au plus une fois (la plage doit être assez grande)</string>
+    <string name="tools_algebra_random_seed_optional">Graine (facultatif)</string>
+    <string name="tools_algebra_random_secure">Sécurisé cryptographiquement</string>
+    <string name="tools_algebra_random_secure_description">Utilise java.security.SecureRandom au lieu de java.util.Random ; la graine est ignorée</string>
+    <string name="tools_algebra_random_error_count_min">Saisissez un nombre entier d\'au moins 1</string>
+    <string name="tools_algebra_random_error_max_count">Au plus %1$d valeurs peuvent être générées à la fois</string>
+    <string name="tools_algebra_random_error_seed">La graine doit être un nombre entier</string>
+    <string name="tools_algebra_random_error_minmax_whole">Saisissez des nombres entiers pour le minimum et le maximum</string>
+    <string name="tools_algebra_random_error_minmax_valid">Saisissez des nombres valides pour le minimum et le maximum</string>
+    <string name="tools_algebra_random_error_places_range">Le nombre de décimales doit être compris entre 0 et 12</string>
+    <string name="tools_algebra_random_generated_values">Valeurs générées</string>
+    <plurals name="tools_algebra_random_generated_label">
+        <item quantity="one">%1$d valeur générée</item>
+        <item quantity="other">%1$d valeurs générées</item>
+        <item quantity="many">%1$d valeurs générées</item>
+    </plurals>
+    <string name="tools_algebra_random_caption_secure">Aléa sécurisé (java.security.SecureRandom)</string>
+    <string name="tools_algebra_random_caption_seeded">Graine : %1$s — reproductible</string>
+    <string name="tools_algebra_random_caption_insecure">java.util.Random — non sécurisé cryptographiquement</string>
+    <string name="tools_algebra_random_all_values">Toutes les valeurs</string>
+    <string name="tools_algebra_random_formula_explanation">Les entiers sont tirés uniformément dans la plage (éventuellement filtrée par parité) ; les décimaux sont tirés uniformément sur la grille correspondant au nombre de décimales choisi.</string>
+    <string name="tools_algebra_random_var_seed">reproduit la même liste pour java.util.Random</string>
+    <string name="tools_algebra_random_var_secure">java.security.SecureRandom, adapté aux secrets</string>
+
+    <!-- Combinations, permutations and probability -->
+    <string name="tools_algebra_combo_combinations">Combinaisons</string>
+    <string name="tools_algebra_combo_permutations">Permutations</string>
+    <string name="tools_algebra_probability">Probabilité</string>
+    <string name="tools_algebra_combo_error_enter_n">Saisissez n</string>
+    <string name="tools_algebra_combo_error_n_whole">n doit être un nombre entier</string>
+    <string name="tools_algebra_combo_error_enter_r">Saisissez r</string>
+    <string name="tools_algebra_combo_error_r_whole">r doit être un nombre entier</string>
+    <string name="tools_algebra_combo_population">Population N</string>
+    <string name="tools_algebra_combo_special">Éléments particuliers K (par exemple les gagnants tirés)</string>
+    <string name="tools_algebra_combo_drawn">Éléments tirés n</string>
+    <string name="tools_algebra_combo_matches">Correspondances exactes k</string>
+    <string name="tools_algebra_combo_note">Modèle hypergéométrique : N éléments dont K particuliers ; n sont tirés sans remise. Le résultat est la probabilité d\'obtenir exactement k correspondances.</string>
+    <string name="tools_algebra_combo_pool_size">n (taille de l\'ensemble)</string>
+    <string name="tools_algebra_combo_chosen">r (choisis)</string>
+    <string name="tools_algebra_combo_caption_rounded">Arrondi à %1$d chiffres significatifs</string>
+    <string name="tools_algebra_combo_caption_exact">Valeur exacte — faites défiler la zone ci-dessous pour lire ou copier tous les chiffres</string>
+    <string name="tools_algebra_exact_value">Valeur exacte</string>
+    <string name="tools_algebra_combo_digits_note">%1$d chiffres, calculés avec une arithmétique BigInteger exacte</string>
+    <string name="tools_algebra_combo_one_in">Une sur</string>
+    <string name="tools_algebra_combo_probability_explanation">Chaque ensemble de n éléments tirés est également probable : la probabilité est le nombre de tirages favorables divisé par tous les tirages possibles.</string>
+    <string name="tools_algebra_combo_var_pool">taille de l\'ensemble</string>
+    <string name="tools_algebra_combo_var_selected">nombre d\'éléments sélectionnés</string>
+    <string name="tools_algebra_combo_var_population">population, éléments particuliers, éléments tirés, correspondances exactes</string>
+    <string name="tools_algebra_combo_small_note">Petit résultat : %1$s — comparez C et P pour les mêmes n et r afin de voir le facteur r!.</string>
+    <string name="tools_algebra_combo_saved_combination">C(%1$s, %2$s)</string>
+    <string name="tools_algebra_combo_saved_permutation">P(%1$s, %2$s)</string>
+    <string name="tools_algebra_combo_saved_probability">P(exactement %1$s sur %2$s) dans %3$s avec %4$s particuliers</string>
+
+    <!-- Proportion -->
+    <string name="tools_algebra_proportion_mode_direct">Direct a/b = c/d</string>
+    <string name="tools_algebra_proportion_mode_inverse">Inverse a·b = c·d</string>
+    <string name="tools_algebra_unknown">Inconnu</string>
+    <string name="tools_algebra_proportion_a_direct">a (numérateur, gauche)</string>
+    <string name="tools_algebra_proportion_b_direct">b (dénominateur, gauche)</string>
+    <string name="tools_algebra_proportion_c_direct">c (numérateur, droite)</string>
+    <string name="tools_algebra_proportion_d_direct">d (dénominateur, droite)</string>
+    <string name="tools_algebra_proportion_a_inverse">x₁ (première grandeur)</string>
+    <string name="tools_algebra_proportion_b_inverse">y₁ (premier appariement)</string>
+    <string name="tools_algebra_proportion_c_inverse">x₂ (deuxième grandeur)</string>
+    <string name="tools_algebra_proportion_d_inverse">y₂ (deuxième appariement)</string>
+    <string name="tools_algebra_proportion_unknown_placeholder">inconnu</string>
+    <string name="tools_algebra_proportion_solve_error">Renseignez les trois valeurs connues ; seule %1$s est inconnue</string>
+    <string name="tools_algebra_proportion_label_direct">Résoudre a / b = c / d pour %1$s</string>
+    <string name="tools_algebra_proportion_label_inverse">Résoudre a × b = c × d pour %1$s</string>
+    <string name="tools_algebra_proportion_saved">Proportion %1$s, résolution pour %2$s : %3$s</string>
+    <string name="tools_algebra_verification">Vérification</string>
+    <string name="tools_algebra_proportion_explanation_direct">Deux rapports sont égaux : quand a augmente, c augmente dans la même proportion. Trois valeurs déterminent la quatrième.</string>
+    <string name="tools_algebra_proportion_explanation_inverse">Proportion inverse : lorsqu\'une grandeur augmente, l\'autre diminue pour que le produit reste le même (par exemple ouvriers × jours).</string>
+    <string name="tools_algebra_proportion_var_first">le premier couple de la proportion</string>
+    <string name="tools_algebra_proportion_var_second">le deuxième couple de la proportion</string>
+    <string name="tools_algebra_proportion_note_direct">Un dénominateur nul rend la proportion indéfinie : b et d ne doivent donc pas être nuls.</string>
+    <string name="tools_algebra_proportion_note_inverse">La valeur cherchée ne doit pas être divisée par zéro : son partenaire dans le produit ne doit pas être nul.</string>
+
+    <!-- Average -->
+    <string name="tools_algebra_average_mean">Moyenne</string>
+    <string name="tools_algebra_average_weighted">Pondérée</string>
+    <string name="tools_algebra_average_median">Médiane</string>
+    <string name="tools_algebra_average_mode">Mode</string>
+    <string name="tools_algebra_average_geometric">Géométrique</string>
+    <string name="tools_algebra_average_geometric_mean">Moyenne géométrique</string>
+    <string name="tools_algebra_average_error_enter_data">Saisissez au moins un nombre</string>
+    <string name="tools_algebra_average_data_explanation">Saisissez l\'ensemble de données sous forme de nombres séparés par des virgules, des points-virgules ou des retours à la ligne.</string>
+    <plurals name="tools_algebra_average_arithmetic_label">
+        <item quantity="one">Moyenne arithmétique de %1$d valeur</item>
+        <item quantity="other">Moyenne arithmétique de %1$d valeurs</item>
+        <item quantity="many">Moyenne arithmétique de %1$d valeurs</item>
+    </plurals>
+    <string name="tools_algebra_average_step_add">Additionnez toutes les valeurs : %1$s = %2$s</string>
+    <string name="tools_algebra_average_step_divide_count">Divisez par le nombre de valeurs : %1$s ÷ %2$d</string>
+    <string name="tools_algebra_average_explanation_mean">La moyenne arithmétique répartit le total également entre toutes les valeurs.</string>
+    <string name="tools_algebra_average_var_sum">somme de toutes les valeurs</string>
+    <string name="tools_algebra_average_var_count">nombre de valeurs</string>
+    <string name="tools_algebra_average_weighted_mean">Moyenne pondérée</string>
+    <string name="tools_algebra_average_error_weights_count">Fournissez un poids par valeur : %1$d valeurs mais %2$d poids</string>
+    <string name="tools_algebra_average_error_weights_nonnegative">Fournissez un poids non négatif par valeur</string>
+    <plurals name="tools_algebra_average_weighted_label">
+        <item quantity="one">Moyenne pondérée de %1$d valeur</item>
+        <item quantity="other">Moyenne pondérée de %1$d valeurs</item>
+        <item quantity="many">Moyenne pondérée de %1$d valeurs</item>
+    </plurals>
+    <string name="tools_algebra_average_caption_total_weight">Poids total : %1$s</string>
+    <string name="tools_algebra_average_step_multiply_weight">Multipliez chaque valeur par son poids : %1$s</string>
+    <string name="tools_algebra_average_step_products_sum">Somme des produits : %1$s</string>
+    <string name="tools_algebra_average_step_divide_weight">Divisez par le poids total : %1$s ÷ %2$s</string>
+    <string name="tools_algebra_average_explanation_weighted">Les poids indiquent la contribution de chaque valeur ; ils doivent être non négatifs et ne pas être tous nuls.</string>
+    <string name="tools_algebra_average_explanation_weighted_short">Chaque valeur est multipliée par son poids avant le calcul de la moyenne.</string>
+    <string name="tools_algebra_average_explanation_weighted_contributes">Les poids indiquent la contribution de chaque valeur.</string>
+    <plurals name="tools_algebra_average_median_label">
+        <item quantity="one">Médiane de %1$d valeur</item>
+        <item quantity="other">Médiane de %1$d valeurs</item>
+        <item quantity="many">Médiane de %1$d valeurs</item>
+    </plurals>
+    <string name="tools_algebra_average_median_middle_odd">la valeur centrale est %1$s</string>
+    <string name="tools_algebra_average_median_middle_even">les deux valeurs centrales sont %1$s et %2$s ; faites leur moyenne</string>
+    <string name="tools_algebra_average_step_sort">Triez les valeurs : %1$s</string>
+    <string name="tools_algebra_average_step_with_count">Avec %1$d valeurs, %2$s</string>
+    <string name="tools_algebra_average_explanation_median">La médiane partage les données en deux moitiés et ignore le caractère extrême des valeurs.</string>
+    <string name="tools_algebra_average_caption_no_mode">Chaque valeur apparaît exactement une fois : il n\'y a donc pas de mode</string>
+    <string name="tools_algebra_average_explanation_no_mode">Un ensemble de données n\'a pas de mode lorsque toutes les valeurs apparaissent aussi souvent.</string>
+    <string name="tools_algebra_average_modes_count">Modes (%1$d)</string>
+    <string name="tools_algebra_average_step_count_frequency">Comptez la fréquence de chaque valeur</string>
+    <string name="tools_algebra_average_step_appears_most">%1$s apparaît le plus souvent</string>
+    <string name="tools_algebra_average_step_shared_frequency">Plusieurs valeurs partagent la fréquence maximale : %1$s</string>
+    <string name="tools_algebra_average_explanation_mode">Un ensemble de données peut avoir un mode, plusieurs modes (plurimodal) ou aucun.</string>
+    <plurals name="tools_algebra_average_geometric_label">
+        <item quantity="one">Moyenne géométrique de %1$d valeur</item>
+        <item quantity="other">Moyenne géométrique de %1$d valeurs</item>
+        <item quantity="many">Moyenne géométrique de %1$d valeurs</item>
+    </plurals>
+    <string name="tools_algebra_average_caption_irrational">Approximation — racine irrationnelle</string>
+    <string name="tools_algebra_average_step_multiply_values">Multipliez toutes les valeurs : %1$s = %2$s</string>
+    <string name="tools_algebra_average_step_nth_root">Prenez la racine %1$d-ième du produit</string>
+    <string name="tools_algebra_average_explanation_geometric">Utile pour les taux de croissance et les rapports ; chaque valeur doit être strictement positive.</string>
+    <string name="tools_algebra_data_set">Ensemble de données</string>
+    <string name="tools_algebra_weights">Poids</string>
+    <string name="tools_algebra_data_summary">Résumé des données</string>
+    <string name="tools_algebra_minimum">Minimum</string>
+    <string name="tools_algebra_maximum">Maximum</string>
+    <string name="tools_algebra_sorted">Trié</string>
+    <string name="tools_algebra_modes">Modes</string>
+    <string name="tools_algebra_none_unique">aucun (toutes les valeurs sont uniques)</string>
+    <string name="tools_algebra_value_weight_row">Valeur %1$d × poids</string>
+    <string name="tools_algebra_average_note">Séparez les nombres par des virgules, des points-virgules ou des retours à la ligne. Les espaces dans un nombre sont traités comme des regroupements de chiffres (1 234 = 1234).</string>
+    <plurals name="tools_algebra_average_saved">
+        <item quantity="one">%1$s de %2$d valeur</item>
+        <item quantity="other">%1$s de %2$d valeurs</item>
+        <item quantity="many">%1$s de %2$d valeurs</item>
+    </plurals>
+    <string name="tools_algebra_average_saved_mean">moyenne</string>
+    <string name="tools_algebra_average_saved_weighted">moyenne pondérée</string>
+    <string name="tools_algebra_average_saved_median">médiane</string>
+    <string name="tools_algebra_average_saved_mode">mode</string>
+    <string name="tools_algebra_average_saved_geometric">moyenne géométrique</string>
+
+    <!-- Ratio -->
+    <string name="tools_algebra_ratio_label">Rapport</string>
+    <string name="tools_algebra_ratio_simplified">Rapport simplifié</string>
+    <string name="tools_algebra_ratio_scaled">Rapport mis à l\'échelle</string>
+    <string name="tools_algebra_ratio_shares">Parts</string>
+    <string name="tools_algebra_ratio_unknown_share">Part inconnue</string>
+    <string name="tools_algebra_ratio_combined">Rapport combiné</string>
+    <string name="tools_algebra_ratio_comparison">Comparaison</string>
+    <string name="tools_algebra_ratio_chained">Rapport en chaîne</string>
+    <string name="tools_algebra_ratio_error_scale_factor">Saisissez un facteur d\'échelle valide</string>
+    <string name="tools_algebra_ratio_error_total">Saisissez un total valide</string>
+    <string name="tools_algebra_ratio_error_decimal_places">Le nombre de décimales doit être compris entre 0 et 12</string>
+    <string name="tools_algebra_ratio_error_known_share">Saisissez une part connue valide</string>
+    <string name="tools_algebra_ratio_error_terms_whole">Les termes doivent être des nombres entiers</string>
+    <string name="tools_algebra_ratio_caption_divisor">Divisé par le plus grand commun diviseur %1$s</string>
+    <plurals name="tools_algebra_ratio_caption_unallocated">
+        <item quantity="one">Les parts totalisent %1$s ; %2$s ne peut pas être affiché avec %3$d décimale</item>
+        <item quantity="other">Les parts totalisent %1$s ; %2$s ne peut pas être affiché avec %3$d décimales</item>
+        <item quantity="many">Les parts totalisent %1$s ; %2$s ne peut pas être affiché avec %3$d décimales</item>
+    </plurals>
+    <string name="tools_algebra_ratio_caption_remainder">Le reste de %1$s a été réparti une unité à la fois</string>
+    <string name="tools_algebra_ratio_caption_exact_shares">Les parts totalisent exactement %1$s</string>
+    <string name="tools_algebra_ratio_caption_chained">%1$s chaîné avec %2$s par leur terme commun</string>
+    <string name="tools_algebra_ratio_terms">Termes</string>
+    <string name="tools_algebra_ratio_integers_after_decimals">Entiers après suppression des décimales</string>
+    <string name="tools_algebra_ratio_greatest_common_divisor">Plus grand commun diviseur</string>
+    <string name="tools_algebra_ratio_simplified_form">Forme simplifiée</string>
+    <string name="tools_algebra_ratio_one_unit">Une unité de rapport</string>
+    <string name="tools_algebra_ratio_known_term">Terme connu %1$d</string>
+    <string name="tools_algebra_ratio_first_rescaled">Premier rapport remis à l\'échelle</string>
+    <string name="tools_algebra_ratio_second_rescaled">Deuxième rapport remis à l\'échelle</string>
+    <string name="tools_algebra_ratio_first_decimal">Premier rapport en décimal</string>
+    <string name="tools_algebra_ratio_second_decimal">Deuxième rapport en décimal</string>
+    <string name="tools_algebra_ratio_label_multiplied">Rapport multiplié par %1$s</string>
+    <string name="tools_algebra_ratio_label_split">Répartir %1$s selon le rapport %2$s</string>
+    <string name="tools_algebra_ratio_label_term">Terme %1$d du rapport %2$s</string>
+    <string name="tools_algebra_ratio_share">Part %1$d</string>
+    <string name="tools_algebra_ratio_share_term">Part %1$d (terme %2$s)</string>
+    <string name="tools_algebra_ratio_step_verification">Vérification : %1$s</string>
+    <string name="tools_algebra_ratio_relation_less">Le premier rapport est plus petit</string>
+    <string name="tools_algebra_ratio_relation_equal">Les rapports sont égaux</string>
+    <string name="tools_algebra_ratio_relation_greater">Le premier rapport est plus grand</string>
+    <string name="tools_algebra_ratio_explanation_simplify">Diviser chaque terme par leur plus grand commun diviseur donne les plus petits entiers conservant le même rapport.</string>
+    <string name="tools_algebra_ratio_explanation_scale">Mettre à l\'échelle multiplie chaque terme par le même nombre positif : le rapport garde sa valeur.</string>
+    <string name="tools_algebra_ratio_explanation_split">Chaque part est proportionnelle à son terme ; le reste est distribué une unité à la fois, en commençant par la plus grande partie fractionnaire.</string>
+    <string name="tools_algebra_ratio_explanation_unknown">Un rapport fixe le nombre d\'unités représentées par chaque terme : connaître une part révèle la taille de l\'unité.</string>
+    <string name="tools_algebra_ratio_explanation_combine">Le dernier terme du premier rapport et le premier terme du deuxième décrivent la même grandeur : les deux rapports sont donc remis à l\'échelle à cette valeur commune avant d\'être fusionnés.</string>
+    <string name="tools_algebra_ratio_explanation_compare">Le verdict repose sur le produit en croix exact ; les valeurs décimales sont arrondies à 12 chiffres significatifs pour l\'affichage.</string>
+    <string name="tools_algebra_ratio_mode_simplify">Simplifier</string>
+    <string name="tools_algebra_ratio_mode_scale">Mettre à l\'échelle</string>
+    <string name="tools_algebra_ratio_mode_split_total">Répartir le total</string>
+    <string name="tools_algebra_ratio_mode_unknown_part">Part inconnue</string>
+    <string name="tools_algebra_ratio_mode_combine">Combiner</string>
+    <string name="tools_algebra_ratio_mode_compare">Comparer</string>
+    <string name="tools_algebra_ratio_scale_factor">Facteur d\'échelle</string>
+    <string name="tools_algebra_ratio_total_to_split">Total à répartir</string>
+    <string name="tools_algebra_ratio_decimal_places_money">Décimales pour les montants</string>
+    <string name="tools_algebra_ratio_known_term_number">Numéro du terme connu (à partir de 1)</string>
+    <string name="tools_algebra_ratio_known_share">Part connue</string>
+    <string name="tools_algebra_ratio_unknown_term_number">Numéro du terme inconnu (à partir de 1)</string>
+    <string name="tools_algebra_ratio_first_ratio">Premier rapport</string>
+    <string name="tools_algebra_ratio_second_ratio">Deuxième rapport</string>
+    <string name="tools_algebra_ratio_note_combine">La combinaison nécessite une grandeur de liaison : le dernier terme du premier rapport représente la même chose que le premier terme du deuxième.</string>
+    <string name="tools_algebra_ratio_note_compare">Les rapports sont comparés comme des fractions (a ÷ b) ; aucune tolérance n\'est nécessaire, car les produits en croix sont exacts.</string>
+    <string name="tools_algebra_ratio_saved_simplify">simplifier</string>
+    <string name="tools_algebra_ratio_saved_scale">mettre à l\'échelle</string>
+    <string name="tools_algebra_ratio_saved_split">répartir le total</string>
+    <string name="tools_algebra_ratio_saved_unknown">part inconnue</string>
+    <string name="tools_algebra_ratio_saved_combine">combiner</string>
+    <string name="tools_algebra_ratio_saved_compare">comparer</string>
+
+    <!-- Percentage -->
+    <string name="tools_algebra_percentage_whole">Le tout</string>
+    <string name="tools_algebra_percentage">Pourcentage</string>
+    <string name="tools_algebra_percentage_change">Variation</string>
+    <string name="tools_algebra_percentage_original_value">Valeur initiale</string>
+    <string name="tools_algebra_percentage_final_value">Valeur finale</string>
+    <string name="tools_algebra_percentage_difference">Différence</string>
+    <string name="tools_algebra_percentage_relative_difference">Différence relative</string>
+    <string name="tools_algebra_percentage_error_valid_part">Saisissez une partie valide</string>
+    <string name="tools_algebra_percentage_error_valid_whole">Saisissez un tout valide</string>
+    <string name="tools_algebra_percentage_error_zero_part" formatted="false">Une partie ne peut jamais représenter 0 % d\'une valeur : le tout est donc indéfini</string>
+    <string name="tools_algebra_percentage_error_starting">Saisissez une valeur de départ valide</string>
+    <string name="tools_algebra_percentage_error_final">Saisissez une valeur finale valide</string>
+    <string name="tools_algebra_percentage_error_first_percentage">Saisissez un premier pourcentage valide</string>
+    <string name="tools_algebra_percentage_error_second_percentage">Saisissez un deuxième pourcentage valide</string>
+    <string name="tools_algebra_percentage_error_first_value">Saisissez une première valeur valide</string>
+    <string name="tools_algebra_percentage_error_second_value">Saisissez une deuxième valeur valide</string>
+    <string name="tools_algebra_percentage_unit_points">points de pourcentage</string>
+    <string name="tools_algebra_percentage_increase">augmentation</string>
+    <string name="tools_algebra_percentage_decrease">diminution</string>
+    <string name="tools_algebra_percentage_no_change">aucune variation</string>
+    <!-- Formula-card line and legend symbol for "percent of"; keep the maths tokens. -->
+    <string name="tools_algebra_percentage_formula_percent_of">montant = valeur × pourcentage ÷ 100</string>
+    <string name="tools_algebra_percentage_formula_percent_of_incomplete">montant = valeur × p ÷ 100</string>
+    <string name="tools_algebra_percentage_symbol_value">valeur</string>
+    <string name="tools_algebra_percentage_label_percent_of">%1$s%% de %2$s</string>
+    <string name="tools_algebra_percentage_label_is_percent_of">%1$s est %2$s%% de</string>
+    <string name="tools_algebra_percentage_label_as_percentage">%1$s en pourcentage de %2$s</string>
+    <string name="tools_algebra_percentage_label_change">Variation de %1$s à %2$s</string>
+    <string name="tools_algebra_percentage_label_original">Valeur initiale avant une variation de %1$s%% : %2$s</string>
+    <plurals name="tools_algebra_percentage_label_final">
+        <item quantity="one">Valeur finale après %1$d variation</item>
+        <item quantity="other">Valeur finale après %1$d variations</item>
+        <item quantity="many">Valeur finale après %1$d variations</item>
+    </plurals>
+    <string name="tools_algebra_percentage_label_compared">%1$s%% par rapport à %2$s%%</string>
+    <string name="tools_algebra_percentage_label_relative">Différence relative entre %1$s et %2$s</string>
+    <string name="tools_algebra_percentage_caption_change">Une variation de %1$s%% : %2$s</string>
+    <string name="tools_algebra_percentage_caption_effective">Variation effective : %1$s%%</string>
+    <string name="tools_algebra_percentage_row_fraction">Le pourcentage sous forme de fraction</string>
+    <string name="tools_algebra_percentage_row_base">Valeur de base</string>
+    <string name="tools_algebra_percentage_row_fraction_of_whole">Fraction du tout</string>
+    <string name="tools_algebra_percentage_row_absolute_change">Variation absolue</string>
+    <string name="tools_algebra_percentage_row_ratio_end_start">Rapport (fin ÷ début)</string>
+    <string name="tools_algebra_percentage_row_double_change">Au carré : une variation de ×2 donnerait</string>
+    <string name="tools_algebra_percentage_row_multiplier">Multiplicateur</string>
+    <string name="tools_algebra_percentage_row_check">Vérification : initial × multiplicateur</string>
+    <string name="tools_algebra_percentage_row_total_change">Variation totale</string>
+    <string name="tools_algebra_percentage_row_simple_sum">Somme simple des pourcentages</string>
+    <string name="tools_algebra_percentage_row_reversed">Différence inversée</string>
+    <string name="tools_algebra_percentage_row_relative_change">Variation relative depuis %1$s%%</string>
+    <string name="tools_algebra_percentage_row_absolute_difference">Différence absolue</string>
+    <string name="tools_algebra_percentage_row_mean_reference">Moyenne (référence)</string>
+    <string name="tools_algebra_percentage_row_after">Après %1$s%%</string>
+
+    <!-- Percentage: working, explanations and UI controls -->
+    <string name="tools_algebra_percentage_step_write_fraction">Écrivez le pourcentage sous forme de fraction : %1$s%% = %1$s ÷ 100</string>
+    <string name="tools_algebra_percentage_step_multiply_value">Multipliez par la valeur : %1$s × %2$s ÷ 100</string>
+    <string name="tools_algebra_percentage_step_result">Résultat : %1$s</string>
+    <string name="tools_algebra_percentage_step_part_formula">part = whole × p ÷ 100</string>
+    <string name="tools_algebra_percentage_step_rearrange">Réarrangez : whole = part × 100 ÷ p</string>
+    <string name="tools_algebra_percentage_step_whole_calc">whole = %1$s × 100 ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_divide_part">Divisez la partie par le tout : %1$s ÷ %2$s</string>
+    <string name="tools_algebra_percentage_step_multiply_hundred">Multipliez par 100 pour obtenir un pourcentage : × 100</string>
+    <string name="tools_algebra_percentage_step_result_percent">Résultat : %1$s%%</string>
+    <string name="tools_algebra_percentage_step_subtract">Soustrayez la valeur de départ de la valeur finale : %1$s − %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_divide_start">Divisez par la valeur de départ : %1$s ÷ %2$s</string>
+    <string name="tools_algebra_percentage_step_multiply_percent">Multipliez par 100 : %1$s%%</string>
+    <string name="tools_algebra_percentage_step_final_formula">final = original × (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_formula">original = final ÷ (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_calc">original = %1$s ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_start">Partez de %1$s</string>
+    <string name="tools_algebra_percentage_step_apply">Appliquez %1$s%% : multipliez par %2$s</string>
+    <string name="tools_algebra_percentage_step_final">Valeur finale : %1$s</string>
+    <string name="tools_algebra_percentage_step_compound">Les pourcentages se composent : vous ne pouvez pas simplement les additionner (%1$s%% contre %2$s%%)</string>
+    <string name="tools_algebra_percentage_step_subtract_second">Soustrayez le deuxième pourcentage du premier</string>
+    <string name="tools_algebra_percentage_step_points_calc">%1$s − %2$s = %3$s points de pourcentage</string>
+    <string name="tools_algebra_percentage_step_points_meaning">Les points de pourcentage comparent directement deux pourcentages ; la variation relative se divise par le pourcentage de départ</string>
+    <string name="tools_algebra_percentage_step_abs_difference">Différence absolue : |%1$s − %2$s| = %3$s</string>
+    <string name="tools_algebra_percentage_step_mean">Moyenne de référence : (%1$s + %2$s) ÷ 2 = %3$s</string>
+    <string name="tools_algebra_percentage_step_scale_hundred">Divisez et ramenez à 100 : %1$s%%</string>
+    <string name="tools_algebra_percentage_explanation_percent_of" formatted="false">Un pourcentage est une fraction de 100 : p % d\'une valeur vaut valeur × p ÷ 100.</string>
+    <string name="tools_algebra_percentage_explanation_find_whole" formatted="false">Inversez p % = partie ÷ tout × 100 pour trouver le tout à partir d\'une partie et de son pourcentage.</string>
+    <string name="tools_algebra_percentage_explanation_what_percent">Exprime une partie comme une fraction d\'une valeur de référence, ramenée à 100.</string>
+    <string name="tools_algebra_percentage_explanation_change">Les résultats positifs sont des augmentations, les négatifs des diminutions. La valeur de départ ne doit pas être nulle.</string>
+    <string name="tools_algebra_percentage_explanation_original">Annulez une variation en pourcentage en divisant par le multiplicateur qui a produit la valeur finale.</string>
+    <string name="tools_algebra_percentage_explanation_successive">Une variation s\'applique au résultat de la variation précédente : les variations en pourcentage se multiplient plutôt que de s\'additionner.</string>
+    <string name="tools_algebra_percentage_explanation_points" formatted="false">Passer de 5% à 7% est une hausse de 2 points de pourcentage, soit aussi une variation relative de +40%.</string>
+    <string name="tools_algebra_percentage_explanation_relative">La moyenne sert de référence : le résultat est symétrique, échanger les deux valeurs donne la même différence.</string>
+    <string name="tools_algebra_percentage_var_amount">la quantité sur laquelle le pourcentage est appliqué</string>
+    <string name="tools_algebra_percentage_var_p" formatted="false">le pourcentage, par exemple 15 pour 15%</string>
+    <string name="tools_algebra_percentage_var_expressing">la quantité exprimée</string>
+    <string name="tools_algebra_percentage_var_reference">la valeur de référence (qui ne doit pas être nulle)</string>
+    <string name="tools_algebra_percentage_var_starting">valeur de départ</string>
+    <string name="tools_algebra_percentage_var_signed">chaque pourcentage signé (+ vers le haut, − vers le bas)</string>
+    <string name="tools_algebra_percentage_var_later">le pourcentage ultérieur</string>
+    <string name="tools_algebra_percentage_var_earlier">le pourcentage antérieur</string>
+    <string name="tools_algebra_percentage_mode_percent_of">Pourcentage de</string>
+    <string name="tools_algebra_percentage_mode_find_whole" formatted="false">% de</string>
+    <string name="tools_algebra_percentage_mode_what_percent" formatted="false">Quel %</string>
+    <string name="tools_algebra_percentage_mode_original">Initial</string>
+    <string name="tools_algebra_percentage_mode_successive">Successif</string>
+    <string name="tools_algebra_percentage_mode_points">Points</string>
+    <string name="tools_algebra_percentage_mode_relative">Relatif</string>
+    <string name="tools_algebra_percentage_part">Partie</string>
+    <string name="tools_algebra_percentage_whole_reference">Tout (référence)</string>
+    <string name="tools_algebra_percentage_starting_value">Valeur de départ</string>
+    <string name="tools_algebra_percentage_percentage_change">Variation en pourcentage</string>
+    <string name="tools_algebra_percentage_changes">Variations en pourcentage</string>
+    <string name="tools_algebra_percentage_first_percentage">Premier pourcentage</string>
+    <string name="tools_algebra_percentage_second_percentage">Deuxième pourcentage</string>
+    <string name="tools_algebra_percentage_first_value">Première valeur</string>
+    <string name="tools_algebra_percentage_second_value">Deuxième valeur</string>
+    <string name="tools_algebra_percentage_increase_toggle">La variation était une augmentation</string>
+    <string name="tools_algebra_percentage_decrease_hint">Désactivez si la valeur finale provient d\'une diminution</string>
+    <string name="tools_algebra_percentage_changes_note">Les nombres positifs augmentent la valeur, les négatifs la diminuent. Séparez les variations par des virgules ou des retours à la ligne.</string>
+    <string name="tools_algebra_percentage_saved">%1$s · mode %2$s</string>
+    <string name="tools_algebra_percentage_saved_percent_of">pourcentage de</string>
+    <string name="tools_algebra_percentage_saved_find_whole" formatted="false">% de (trouver le tout)</string>
+    <string name="tools_algebra_percentage_saved_what_percent" formatted="false">quel %</string>
+    <string name="tools_algebra_percentage_saved_change">variation</string>
+    <string name="tools_algebra_percentage_saved_original">initial</string>
+    <string name="tools_algebra_percentage_saved_successive">successif</string>
+    <string name="tools_algebra_percentage_saved_points">points</string>
+    <string name="tools_algebra_percentage_saved_relative">relatif</string>
+
+    <!-- Equations -->
+    <string name="tools_algebra_equations_linear">Linéaire</string>
+    <string name="tools_algebra_equations_quadratic">Quadratique</string>
+    <string name="tools_algebra_equations_system_mode">Système 2×2</string>
+    <string name="tools_algebra_equations_linear_equation">Équation linéaire</string>
+    <string name="tools_algebra_equations_quadratic_equation">Équation quadratique</string>
+    <string name="tools_algebra_equations_system">Système 2 × 2</string>
+    <string name="tools_algebra_equations_error_for_coefficient">Saisissez un nombre valide pour %1$s</string>
+    <string name="tools_algebra_equations_every_value">Toute valeur de %1$s</string>
+    <string name="tools_algebra_equations_solved_variable">%1$s = %2$s</string>
+    <string name="tools_algebra_equations_two_roots">%1$s₁ = %2$s, %1$s₂ = %3$s</string>
+    <string name="tools_algebra_equations_complex_roots">Aucune racine réelle ; %1$s = %2$s ou %1$s = %3$s</string>
+    <string name="tools_algebra_equations_no_real_solution">Aucune solution réelle</string>
+    <string name="tools_algebra_equations_caption_identity">0 = 0 — l\'équation est une identité</string>
+    <string name="tools_algebra_equations_caption_contradiction">Les termes en variable s\'annulent, laissant une affirmation fausse</string>
+    <string name="tools_algebra_equations_caption_linear_route">Le coefficient de x² est nul : l\'équation est donc linéaire</string>
+    <string name="tools_algebra_equations_caption_two_roots">Δ > 0 : deux racines réelles distinctes</string>
+    <string name="tools_algebra_equations_caption_double_root">Δ = 0 : une racine double</string>
+    <string name="tools_algebra_equations_caption_complex_roots">Δ &lt; 0 : aucune racine réelle, deux racines complexes conjuguées</string>
+    <string name="tools_algebra_equations_row_standard_form">Forme standard</string>
+    <string name="tools_algebra_equations_row_coefficient">Coefficient de %1$s</string>
+    <string name="tools_algebra_equations_row_constant">Terme constant</string>
+    <string name="tools_algebra_equations_row_discriminant">Discriminant Δ = b² − 4ac</string>
+    <string name="tools_algebra_equations_row_real_root">Racine réelle %1$d</string>
+    <string name="tools_algebra_equations_row_complex_root">Racine complexe %1$d</string>
+    <string name="tools_algebra_equations_row_solution">Solution %1$d</string>
+    <string name="tools_algebra_equations_note_methods">Les méthodes applicables à ce système : %1$s</string>
+    <string name="tools_algebra_equations_explanation_linear_error">Ramenez tous les termes à gauche, puis divisez par le coefficient de la variable.</string>
+    <string name="tools_algebra_equations_explanation_identity">Lorsque le coefficient et la constante s\'annulent tous deux, l\'équation est vraie pour toute valeur.</string>
+    <string name="tools_algebra_equations_explanation_contradiction">Une contradiction n\'a pas de solution : les deux membres sont des droites parallèles qui ne se croisent jamais.</string>
+    <string name="tools_algebra_equations_explanation_linear_solution">La solution est unique lorsque le coefficient de la variable n\'est pas nul.</string>
+    <string name="tools_algebra_equations_explanation_quadratic_error">Le discriminant b² − 4ac détermine le nombre de racines réelles.</string>
+    <string name="tools_algebra_equations_explanation_quadratic">Δ > 0 donne deux racines réelles, Δ = 0 une racine double, Δ &lt; 0 deux complexes conjuguées a ± bi.</string>
+    <string name="tools_algebra_equations_explanation_system">Chaque équation s\'écrit a·x + b·y = c.</string>
+    <string name="tools_algebra_equations_system_hint">"Première équation : a₁x + b₁y = c₁   ·   Deuxième équation : a₂x + b₂y = c₂"</string>
+    <string name="tools_algebra_equations_syntax_numbers">Nombres : décimales avec . ou , (2.5 ou 2,5)</string>
+    <string name="tools_algebra_equations_syntax_variable">Variable : une lettre ou un mot, x par défaut — vous pouvez saisir t, n, price …</string>
+    <string name="tools_algebra_equations_syntax_operators">"Opérateurs : +  −  × ou *  ÷ ou /  ^ (exposant 0, 1 ou 2)"</string>
+    <string name="tools_algebra_equations_syntax_implicit">Multiplication implicite : 2x, 3(x+1), x(x−1) fonctionnent</string>
+    <string name="tools_algebra_equations_syntax_fractions">Fractions : 1/2 x + 3 = 4 utilise une moitié exacte comme coefficient</string>
+    <string name="tools_algebra_equations_syntax_equals">Les équations comportent un seul signe = ; les deux membres peuvent contenir la variable</string>
+    <string name="tools_algebra_equations_syntax_systems">Systèmes : saisissez les six coefficients a₁, b₁, c₁, a₂, b₂, c₂ de a·x + b·y = c</string>
+    <string name="tools_algebra_equations_syntax_functions">Alias de puissance : sqr(x) et square(x) valent x², cube(x) vaut x³, pow(x, n) vaut x^n pour n = 0, 1 ou 2, et p signifie π. cbrt et root(x, n) ne fonctionnent que lorsque la racine d\'une constante est exacte.</string>
+    <string name="tools_algebra_equations_saved_linear">linéaire : %1$s</string>
+    <string name="tools_algebra_equations_saved_quadratic">quadratique : %1$s</string>
+    <string name="tools_algebra_equations_saved_system">système : %1$s x + %2$s y = %3$s ; %4$s x + %5$s y = %6$s</string>
+    <!-- Audit fix : méthodes et statuts du solveur de systèmes -->
+    <string name="tools_algebra_system_method_automatic">Automatique</string>
+    <string name="tools_algebra_system_method_cramer">Règle de Cramer</string>
+    <string name="tools_algebra_system_method_substitution">Substitution</string>
+    <string name="tools_algebra_system_method_elimination">Élimination</string>
+    <string name="tools_algebra_system_method_comparison">Comparaison</string>
+    <string name="tools_algebra_system_method_desc_automatic">La méthode adaptée aux équations, choisie pour vous.</string>
+    <string name="tools_algebra_system_method_desc_cramer">Le déterminant des coefficients donne directement chaque variable.</string>
+    <string name="tools_algebra_system_method_desc_substitution">Une équation est réarrangée puis substituée dans l\'autre.</string>
+    <string name="tools_algebra_system_method_desc_elimination">Les équations sont combinées pour qu\'une variable s\'annule.</string>
+    <string name="tools_algebra_system_method_desc_comparison">Les deux équations sont écrites avec la même variable isolée, puis égalées.</string>
+    <string name="tools_algebra_system_status_infinitely_many">Une infinité de solutions</string>
+    <string name="tools_algebra_system_status_no_solution_conflict">Aucune solution (les équations se contredisent)</string>
+    <string name="tools_algebra_system_status_no_solution_inconsistent">Aucune solution (système incompatible)</string>
+    <string name="tools_algebra_system_status_no_real">Aucune solution réelle</string>
+    <string name="tools_algebra_system_status_not_reached">Ce système ne fait pas partie de ceux que le solveur peut traiter</string>
+    <string name="tools_algebra_system_status_undetermined">Une infinité de solutions (%1$s n\'est pas déterminé)</string>
+    <string name="tools_algebra_system_status_unique">Une solution unique : %1$s = %2$s, %3$s = %4$s</string>
+    <string name="tools_algebra_system_status_one">Une solution : %1$s = %2$s, %3$s = %4$s</string>
+    <string name="tools_algebra_system_status_multiple">%1$d solutions réelles</string>
+    <string name="tools_algebra_random_seed_placeholder">par ex. 42</string>
+</resources>

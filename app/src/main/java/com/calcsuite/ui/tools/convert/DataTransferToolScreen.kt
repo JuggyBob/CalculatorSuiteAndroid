@@ -6,10 +6,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.convert.TransferEngine
 import com.calcsuite.engine.convert.UnitFamily
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.components.ExpandablePanel
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
@@ -50,6 +53,8 @@ fun DataTransferToolScreen(args: ToolArgs) {
 private fun TransferPanels(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val transferTimeLabel = stringResource(R.string.tools_convert_transfer_time)
+    val requiredRateLabel = stringResource(R.string.tools_convert_transfer_required_rate)
 
     val rateOptions = remember {
         TransferEngine.allUnits.map { Option(it.id, it.label, it.group, it.symbol) }
@@ -58,7 +63,7 @@ private fun TransferPanels(args: ToolArgs) {
         TransferEngine.fileSizeUnits.map { (id, label) -> Option(id, label) }
     }
 
-    ExpandablePanel(title = "Transfer time calculator") {
+    ExpandablePanel(title = stringResource(R.string.tools_convert_transfer_time_panel_title)) {
         var sizeText by rememberSaveable { mutableStateOf("1") }
         var sizeUnitId by rememberSaveable { mutableStateOf("GB") }
         var binarySize by rememberSaveable { mutableStateOf(false) }
@@ -75,46 +80,55 @@ private fun TransferPanels(args: ToolArgs) {
         val seconds = (conversion as? CalcResult.Ok)?.value
         val error = when {
             sizeText.isBlank() || rateText.isBlank() -> null
-            size == null -> "Enter a valid file size"
-            rate == null -> "Enter a valid transfer rate"
-            conversion is CalcResult.Err -> conversion.error.message
+            size == null -> stringResource(R.string.tools_convert_transfer_error_valid_file_size)
+            rate == null -> stringResource(R.string.tools_convert_transfer_error_valid_rate)
+            conversion is CalcResult.Err -> localizedEngineError(conversion.error)
             else -> null
         }
 
         NumberField(
-            label = "File size",
+            label = stringResource(R.string.tools_convert_transfer_file_size),
             value = sizeText,
             onValueChange = { sizeText = it },
             unit = sizeUnitId,
-            error = if (size == null && sizeText.isNotBlank()) "Enter a valid number" else null,
+            error = if (size == null && sizeText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
         SelectField(
-            label = "File size unit",
+            label = stringResource(R.string.tools_convert_transfer_file_size_unit),
             options = sizeOptions,
             selected = sizeUnitId,
             onSelect = { sizeUnitId = it },
         )
         ToggleRow(
-            label = "File uses binary size (kB = 1024 B)",
-            description = "Turn off to read kB/MB/GB/TB as powers of 1000; KiB/MiB/GiB are always binary",
+            label = stringResource(R.string.tools_convert_transfer_binary_label),
+            description = stringResource(R.string.tools_convert_transfer_binary_description),
             checked = binarySize,
             onCheckedChange = { binarySize = it },
         )
         SelectField(
-            label = "Transfer rate unit",
+            label = stringResource(R.string.tools_convert_transfer_rate_unit),
             options = rateOptions,
             selected = rateUnitId,
             onSelect = { rateUnitId = it },
         )
         NumberField(
-            label = "Transfer rate",
+            label = stringResource(R.string.tools_convert_transfer_rate),
             value = rateText,
             onValueChange = { rateText = it },
             unit = TransferEngine.unit(rateUnitId)?.symbol ?: "",
-            error = if (rate == null && rateText.isNotBlank()) "Enter a valid number" else null,
+            error = if (rate == null && rateText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
+        val sizeKind = stringResource(
+            if (binarySize) R.string.tools_convert_transfer_token_binary
+            else R.string.tools_convert_transfer_token_decimal,
+        )
+        val transferRecord = stringResource(R.string.tools_convert_transfer_record_transfer)
         ResultCard(
-            label = "Transfer time",
+            label = transferTimeLabel,
             value = seconds?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
             unit = "s",
             caption = seconds?.let { durationText(it) },
@@ -122,25 +136,24 @@ private fun TransferPanels(args: ToolArgs) {
                 seconds == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Transfer time") },
+            onCopy = { copy(it, transferTimeLabel) },
             copyValue = seconds?.let { Num.formatForCopy(it) },
             onSave = seconds?.let {
                 {
                     args.onRecord(
-                        "${Num.formatForCopy(size!!)} $sizeUnitId (${if (binarySize) "binary" else "decimal"}) at " +
-                            "${Num.formatForCopy(rate!!)} ${TransferEngine.unit(rateUnitId)?.symbol}",
+                        transferRecord.format(
+                            Num.formatForCopy(size!!), sizeUnitId, sizeKind,
+                            Num.formatForCopy(rate!!), TransferEngine.unit(rateUnitId)?.symbol,
+                        ),
                         "${Num.formatForCopy(it)} s",
                     )
                 }
             },
         )
-        InfoNote(
-            "Theoretical time: protocol headers, latency and congestion reduce real throughput to roughly " +
-                "60–90% of the link rate.",
-        )
+        InfoNote(stringResource(R.string.tools_convert_transfer_theoretical_info))
     }
 
-    ExpandablePanel(title = "Required rate for a deadline") {
+    ExpandablePanel(title = stringResource(R.string.tools_convert_transfer_deadline_panel_title)) {
         var sizeText by rememberSaveable { mutableStateOf("10") }
         var sizeUnitId by rememberSaveable { mutableStateOf("GB") }
         var binarySize by rememberSaveable { mutableStateOf(false) }
@@ -156,39 +169,44 @@ private fun TransferPanels(args: ToolArgs) {
         val bitsPerSecond = (conversion as? CalcResult.Ok)?.value
         val error = when {
             sizeText.isBlank() || durationText.isBlank() -> null
-            size == null -> "Enter a valid file size"
-            duration == null -> "Enter a valid duration"
-            conversion is CalcResult.Err -> conversion.error.message
+            size == null -> stringResource(R.string.tools_convert_transfer_error_valid_file_size)
+            duration == null -> stringResource(R.string.tools_convert_error_valid_duration)
+            conversion is CalcResult.Err -> localizedEngineError(conversion.error)
             else -> null
         }
 
         NumberField(
-            label = "File size",
+            label = stringResource(R.string.tools_convert_transfer_file_size),
             value = sizeText,
             onValueChange = { sizeText = it },
             unit = sizeUnitId,
-            error = if (size == null && sizeText.isNotBlank()) "Enter a valid number" else null,
+            error = if (size == null && sizeText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
         SelectField(
-            label = "File size unit",
+            label = stringResource(R.string.tools_convert_transfer_file_size_unit),
             options = sizeOptions,
             selected = sizeUnitId,
             onSelect = { sizeUnitId = it },
         )
         ToggleRow(
-            label = "File uses binary size (kB = 1024 B)",
+            label = stringResource(R.string.tools_convert_transfer_binary_label),
             checked = binarySize,
             onCheckedChange = { binarySize = it },
         )
         NumberField(
-            label = "Target duration",
+            label = stringResource(R.string.tools_convert_transfer_target_duration),
             value = durationText,
             onValueChange = { durationText = it },
             unit = "s",
-            error = if (duration == null && durationText.isNotBlank()) "Enter a valid number" else null,
+            error = if (duration == null && durationText.isNotBlank()) {
+                stringResource(R.string.tools_convert_error_valid_number)
+            } else null,
         )
+        val requiredRecord = stringResource(R.string.tools_convert_transfer_record_required)
         ResultCard(
-            label = "Required rate",
+            label = requiredRateLabel,
             value = bitsPerSecond?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
             unit = "bit/s",
             caption = bitsPerSecond?.let {
@@ -199,12 +217,14 @@ private fun TransferPanels(args: ToolArgs) {
                 bitsPerSecond == null && error != null -> error
                 else -> null
             },
-            onCopy = { copy(it, "Required rate") },
+            onCopy = { copy(it, requiredRateLabel) },
             copyValue = bitsPerSecond?.let { Num.formatForCopy(it) },
             onSave = bitsPerSecond?.let {
                 {
                     args.onRecord(
-                        "${Num.formatForCopy(size!!)} $sizeUnitId in ${Num.formatForCopy(duration!!)} s",
+                        requiredRecord.format(
+                            Num.formatForCopy(size!!), sizeUnitId, Num.formatForCopy(duration!!),
+                        ),
                         "${Num.formatForCopy(it)} bit/s",
                     )
                 }
@@ -212,12 +232,12 @@ private fun TransferPanels(args: ToolArgs) {
         )
         if (bitsPerSecond != null) {
             ResultRow(
-                label = "Megabits per second",
+                label = stringResource(R.string.tools_convert_transfer_megabits_per_second),
                 value = fmt.num(bitsPerSecond.divide(BigDecimal("1000000"), UnitFamily.CTX)),
                 unit = "Mbit/s",
             )
             ResultRow(
-                label = "Megabytes per second",
+                label = stringResource(R.string.tools_convert_transfer_megabytes_per_second),
                 value = fmt.num(bitsPerSecond.divide(BigDecimal("8000000"), UnitFamily.CTX)),
                 unit = "MB/s",
             )

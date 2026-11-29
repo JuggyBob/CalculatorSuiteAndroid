@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    共通の設定画面とピッカーの日本語テキスト。
+    言語のネイティブ名、旗、フォント名、数式の例、書式トークンは翻訳しません。
+-->
+<resources>
+    <!-- 設定のハブとページタイトル -->
+    <string name="settings_page_settings">設定</string>
+    <string name="settings_page_preferences">環境設定</string>
+    <string name="settings_page_calculation">計算</string>
+    <string name="settings_page_history_and_data">履歴とデータ</string>
+    <string name="settings_page_about">CalcSuite について</string>
+    <string name="settings_page_support">サポート</string>
+
+    <string name="settings_preferences_description">言語、フォント、テーマ、色</string>
+    <string name="settings_calculation_description">角度、精度、桁区切り、触覚フィードバック</string>
+    <string name="settings_about_description">バージョン %1$s と変更内容</string>
+    <string name="settings_support_description">プロジェクトを支援するチャンネルを購読できます</string>
+
+    <!-- 履歴削除の確認 -->
+    <string name="settings_clear_history_title">履歴をすべて削除しますか？</string>
+    <plurals name="settings_clear_history_message">
+        <item quantity="other">保存済みの計算を %1$d 件完全に削除します。</item>
+    </plurals>
+    <string name="settings_clear_all">すべてクリア</string>
+
+    <!-- 履歴とデータ -->
+    <string name="settings_history_section">履歴</string>
+    <string name="settings_saved_calculations">保存済みの計算</string>
+    <string name="settings_history_private">履歴が端末から外に出ることはありません</string>
+    <plurals name="settings_history_count">
+        <item quantity="other">%1$d 件の保存済み計算</item>
+    </plurals>
+    <string name="settings_clear_all_history">履歴をすべて削除</string>
+    <string name="settings_data_sources">データソース</string>
+    <string name="settings_currency_sources_note">通貨換算には open.er-api.com の日次基準レートを使用し、オフライン用にこの端末にキャッシュします。基準レートは、銀行、カード発行会社、両替サービスが適用するレート、手数料、スプレッドとは異なる場合があります。</string>
+    <string name="settings_local_only_note">その他の計算はすべて端末内で完結します。</string>
+
+    <!-- アプリについてとバージョン表記 -->
+    <string name="settings_about_row_label">Calc Suite について</string>
+    <string name="settings_about_row_description">インストール済みのバージョン、最新のリリース、その変更内容</string>
+    <string name="settings_open">開く</string>
+    <string name="settings_version_footer">Calc Suite %1$s · %2$s（%3$s 対応）</string>
+    <plurals name="settings_tool_count">
+        <item quantity="other">%1$d 個のツール</item>
+    </plurals>
+    <plurals name="settings_category_count">
+        <item quantity="other">%1$d 個のカテゴリ</item>
+    </plurals>
+
+    <!-- アプリについて画面に表示されるインストール関連のエラー -->
+    <string name="settings_install_open_failed">この端末ではインストーラーを開けませんでした。</string>
+    <string name="settings_install_settings_failed">端末の設定画面を開けませんでした。</string>
+
+    <!-- 環境設定：言語とフォント -->
+    <string name="pref_language">言語</string>
+    <string name="pref_font">フォント</string>
+    <string name="pref_font_search_placeholder">フォントを検索</string>
+    <string name="pref_search_clear_cd">検索をクリア</string>
+    <string name="pref_font_no_results">フォントが見つかりません</string>
+    <string name="pref_selected_cd">選択済み</string>
+
+    <!-- 環境設定：テーマ、システムカラー、アクセント -->
+    <string name="pref_theme">テーマ</string>
+    <string name="pref_theme_system">システム</string>
+    <string name="pref_theme_light">ライト</string>
+    <string name="pref_theme_dark">ダーク</string>
+    <string name="pref_theme_amoled">AMOLED</string>
+    <string name="pref_system_colours">システムカラーを使用</string>
+    <string name="pref_system_colours_description">Android の壁紙の配色に合わせます（Android 12+）</string>
+    <string name="pref_accent_colour">アクセントカラー</string>
+    <string name="pref_accent_colour_description">ボタン、ハイライト、グラフの曲線に使用する色です。</string>
+    <string name="pref_accent_custom">カスタムカラー</string>
+    <string name="pref_accent_default">デフォルトの緑に戻す</string>
+    <string name="pref_accent_in_use_cd">使用中の %1$s</string>
+    <string name="pref_cancel">キャンセル</string>
+
+    <!-- 環境設定：計算 -->
+    <string name="pref_angle">デフォルトの角度単位</string>
+    <string name="pref_angle_degrees">度</string>
+    <string name="pref_angle_radians">ラジアン</string>
+    <string name="pref_angle_gradians">グラード</string>
+    <string name="pref_precision">結果の精度</string>
+    <plurals name="pref_precision_value">
+        <item quantity="other">%1$d 桁の有効数字</item>
+    </plurals>
+    <string name="pref_thousands_separators">桁区切り記号</string>
+    <string name="pref_thousands_separators_description">大きな数値の桁をまとめて読みやすくします</string>
+    <string name="pref_separator_style">区切り記号のスタイル</string>
+    <string name="pref_large_numbers">大きな数値は %1$s と表示されます</string>
+    <string name="pref_separator_note">結果の表示のみに影響します。1,234.56 や 1 234,56 は、どちらの形式でも入力・貼り付け・計算できます。小数点は常に端末の地域設定に従います。</string>
+    <string name="pref_separator_conflict">お使いの地域では「%1$s」が小数点として使われていますが、それを区切り記号として選択しています。1%1$s234%1$s56 のような数値は再入力時に曖昧になります。結果を再入力することが多い場合は、別の区切り記号を選んでください。</string>
+    <string name="pref_haptics">触覚フィードバック</string>
+    <string name="pref_haptics_description">電卓のキーを押したときにわずかに振動します</string>
+
+    <!-- 桁区切り記号の選択肢（記号自体はコード側にあります） -->
+    <string name="sep_auto">自動</string>
+    <string name="sep_comma">コンマ</string>
+    <string name="sep_period">ピリオド</string>
+    <string name="sep_space">スペース</string>
+    <string name="sep_apostrophe">アポストロフ</string>
+
+    <!-- アクセントカラーのプリセットとカスタムカラーのシート -->
+    <string name="accent_green">緑</string>
+    <string name="accent_blue">青</string>
+    <string name="accent_teal">ティール</string>
+    <string name="accent_purple">紫</string>
+    <string name="accent_rose">ローズ</string>
+    <string name="accent_orange">オレンジ</string>
+    <string name="accent_slate">スレート</string>
+    <string name="accent_picker_title">カスタムのアクセントカラー</string>
+    <string name="accent_chosen_cd">選択した色</string>
+    <string name="accent_hue">色相</string>
+    <string name="accent_invalid_hex">色ではありません。#RRGGBB 形式で入力してください。</string>
+    <string name="accent_hexadecimal">16 進数</string>
+    <string name="accent_use_this_colour">この色を使用</string>
+    <string name="accent_picker_cd">カラーピッカー</string>
+
+    <!-- システムの一般的な書体の種類 -->
+    <string name="font_system_sans">システムのサンセリフ体</string>
+    <string name="font_system_serif">システムのセリフ体</string>
+    <string name="font_system_monospace">システムの等幅フォント</string>
+    <string name="font_system_cursive">システムの筆記体</string>
+</resources>

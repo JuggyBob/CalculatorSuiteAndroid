@@ -1,19 +1,15 @@
 package com.calcsuite.ui.tools.electrical
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -22,178 +18,126 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.calcsuite.core.Num
+import com.calcsuite.R
 import com.calcsuite.engine.electrical.CircuitComponent
-import com.calcsuite.engine.electrical.ComponentKind
 import com.calcsuite.engine.electrical.ComponentResult
 import com.calcsuite.engine.electrical.ElectricalUnits
-import com.calcsuite.ui.components.ActionButton
-import com.calcsuite.ui.components.ActionRow
-import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.PlainField
 import com.calcsuite.ui.components.SegmentedChoice
-import com.calcsuite.ui.components.SectionCard
-import androidx.compose.material3.Icon
 
-/**
- * The sheet that edits one part.
- *
- * It shows the part's name, the values it can be given, and what the
- * calculation found for it. The values can be left and come back, and
- * nothing is changed until they are applied.
- */
+/** Catalog-driven property editor. Rotation and deletion live in the selection toolbar. */
 @Composable
 fun ComponentEditorSheet(
     component: CircuitComponent,
+    existingSameKindLabels: List<String>,
     result: ComponentResult?,
     onApply: (CircuitComponent) -> Unit,
-    onRotate: () -> Unit,
-    onDelete: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val metadata = remember(component.kind) { ComponentCatalog.metadata(component.kind) }
     var label by remember(component.id) { mutableStateOf(component.label) }
-    var valueText by remember(component.id) {
-        mutableStateOf(
-            when (component.kind) {
-                ComponentKind.RESISTOR -> component.resistance?.toPlainString() ?: ""
-                ComponentKind.VOLTAGE_SOURCE -> component.voltage?.toPlainString() ?: ""
-                ComponentKind.CURRENT_SOURCE -> component.current?.toPlainString() ?: ""
-                else -> ""
-            },
-        )
-    }
-    var prefixId by remember(component.id) {
-        mutableStateOf(
-            when (component.kind) {
-                ComponentKind.RESISTOR -> "none"
-                ComponentKind.VOLTAGE_SOURCE -> "none"
-                ComponentKind.CURRENT_SOURCE -> "none"
-                else -> "none"
-            },
-        )
-    }
-    var closed by remember(component.id) { mutableStateOf(component.switchClosed) }
-    var ratingText by remember(component.id) {
-        mutableStateOf(component.powerRating?.toPlainString() ?: "")
-    }
-
-    val unit = when (component.kind) {
-        ComponentKind.RESISTOR -> ElectricalUnits.Unit.RESISTANCE
-        ComponentKind.VOLTAGE_SOURCE -> ElectricalUnits.Unit.VOLTAGE
-        ComponentKind.CURRENT_SOURCE -> ElectricalUnits.Unit.CURRENT
-        else -> ElectricalUnits.Unit.VOLTAGE
-    }
-    val parsed = Num.parseOrNull(valueText)
-    val error = if (valueText.isNotBlank() && parsed == null) {
-        "Enter a valid number"
-    } else if (component.kind == ComponentKind.RESISTOR &&
-        parsed != null &&
-        parsed.signum() <= 0
-    ) {
-        "A resistor must have a resistance greater than zero"
-    } else {
-        null
-    }
+    var switchClosed by remember(component.id) { mutableStateOf(component.switchClosed) }
+    var values by remember(component.id) { mutableStateOf(ComponentDraft.from(component).values) }
+    val draft = ComponentDraft(label, switchClosed, values)
+    val validation = ComponentCatalog.apply(component, draft, existingSameKindLabels)
+    val invalidField = (validation as? ComponentDraftResult.Invalid)?.field
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(component.label) },
+        title = { Text(stringResource(metadata.info.titleRes)) },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                PlainField(
-                    label = "Name",
-                    value = label,
-                    onValueChange = { label = it },
-                    monospace = true,
-                )
-                if (component.kind == ComponentKind.SWITCH) {
-                    SegmentedChoice(
-                        label = "The switch",
-                        options = listOf(true to "Closed", false to "Open"),
-                        selected = closed,
-                        onSelect = { closed = it },
-                    )
-                } else if (component.kind != ComponentKind.GROUND) {
-                    NumberField(
-                        label = "Value (${unit.symbol})",
-                        value = valueText,
-                        onValueChange = { valueText = it },
-                        error = error,
-                    )
-                    SegmentedChoice(
-                        label = "SI prefix",
-                        options = ElectricalUnits.prefixes.map { it.id to it.shortLabel },
-                        selected = prefixId,
-                        onSelect = { prefixId = it },
-                    )
-                }
-                if (component.kind == ComponentKind.RESISTOR) {
-                    NumberField(
-                        label = "Power rating (W)",
-                        value = ratingText,
-                        onValueChange = { ratingText = it },
-                    )
+                for (field in metadata.fields) {
+                    val errorRes = (validation as? ComponentDraftResult.Invalid)
+                        ?.takeIf { it.field == field.id }
+                        ?.messageRes
+                    val error = errorRes?.let { stringResource(it) }
+                    when (field.id) {
+                        ComponentFieldId.LABEL -> PlainField(
+                            label = stringResource(field.labelRes),
+                            value = label,
+                            onValueChange = { label = it },
+                            error = error,
+                            monospace = true,
+                        )
+                        ComponentFieldId.SWITCH -> SegmentedChoice(
+                            label = stringResource(field.labelRes),
+                            options = listOf(
+                                true to stringResource(R.string.tools_electrical_switch_closed),
+                                false to stringResource(R.string.tools_electrical_switch_open),
+                            ),
+                            selected = switchClosed,
+                            onSelect = { switchClosed = it },
+                        )
+                        else -> {
+                            val fieldDraft = values[field.id] ?: ComponentFieldDraft()
+                            NumberField(
+                                label = stringResource(field.labelRes),
+                                value = fieldDraft.text,
+                                onValueChange = { updated ->
+                                    values = values + (field.id to fieldDraft.copy(text = updated))
+                                },
+                                unit = field.unitSymbol,
+                                error = error,
+                            )
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                for (prefix in ElectricalUnits.prefixes) {
+                                    FilterChip(
+                                        selected = fieldDraft.prefixId == prefix.id,
+                                        onClick = {
+                                            values = values + (field.id to fieldDraft.copy(prefixId = prefix.id))
+                                        },
+                                        label = { Text(prefix.shortLabel) },
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
                 if (result != null) {
                     Text(
-                        "Now: ${result.voltage} V, ${result.current} A, ${result.power} W",
+                        stringResource(
+                            R.string.tools_electrical_now_values,
+                            result.voltage,
+                            result.current,
+                            result.power,
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                Text(
+                    stringResource(R.string.tools_electrical_static_dc_scope),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         },
         confirmButton = {
             TextButton(
                 onClick = {
-                    val base = ElectricalUnits.toBaseOrNull(parsed, prefixId)
-                    onApply(
-                        when (component.kind) {
-                            ComponentKind.RESISTOR -> component.copy(
-                                label = label,
-                                resistance = base,
-                                powerRating = Num.parseOrNull(ratingText),
-                            )
-                            ComponentKind.VOLTAGE_SOURCE -> component.copy(
-                                label = label,
-                                voltage = base,
-                            )
-                            ComponentKind.CURRENT_SOURCE -> component.copy(
-                                label = label,
-                                current = base,
-                            )
-                            ComponentKind.SWITCH -> component.copy(
-                                label = label,
-                                switchClosed = closed,
-                            )
-                            else -> component.copy(label = label)
-                        },
-                    )
+                    val valid = validation as? ComponentDraftResult.Valid ?: return@TextButton
+                    onApply(valid.component)
                 },
-                enabled = error == null,
+                enabled = validation is ComponentDraftResult.Valid && invalidField == null,
             ) {
-                Text("Apply")
+                Text(stringResource(R.string.tools_electrical_apply))
             }
         },
         dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onRotate) {
-                    Icon(Icons.Filled.RotateRight, contentDescription = null)
-                    Text("Turn")
-                }
-                TextButton(onClick = onDelete) {
-                    Icon(Icons.Filled.Delete, contentDescription = null)
-                    Text("Delete")
-                }
-                TextButton(onClick = onDismiss) {
-                    Text("Cancel")
-                }
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.tools_electrical_cancel))
             }
         },
     )

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    外壳与导航文本：底部标签、恢复手柄和支持项目卡片。
+    路由名、测试标签和频道 URL 不写入资源。
+-->
+<resources>
+    <!-- 底部导航目标，同时用作标签和图标内容描述 -->
+    <string name="nav_calculator">计算器</string>
+    <string name="nav_tools">工具</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- 隐藏底栏的恢复手柄 -->
+    <string name="dock_restore_show_bar_cd">显示底部导航栏</string>
+
+    <!-- 支持项目卡片 -->
+    <string name="support_card_title">支持本项目</string>
+    <string name="support_card_body">订阅我的 2 个频道可以帮助项目持续运行，非常感谢你的支持。</string>
+    <!-- 品牌名称在各语言中保持原文。 -->
+    <string name="support_main_channel_cd">订阅 YouTube 上的主频道</string>
+    <string name="support_coding_channel_cd">订阅 YouTube 上的编程频道</string>
+    <!-- 手柄作为参数传入，永不翻译。 -->
+    <string name="support_subscribe_main_channel">订阅主频道（%1$s）</string>
+    <string name="support_subscribe_coding_channel">订阅编程频道（%1$s）</string>
+</resources>

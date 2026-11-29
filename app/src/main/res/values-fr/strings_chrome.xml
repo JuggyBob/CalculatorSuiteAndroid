@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Shell / navigation chrome text: dock destinations, the dock restore handle
+     and the Support the Project card. English (en-GB) baseline only.
+     Route names, test tags and channel URLs stay out of resources.
+-->
+<resources>
+    <!-- Dock destinations. Reused as both labels and icon content descriptions. -->
+    <string name="nav_calculator">Calculatrice</string>
+    <string name="nav_tools">Outils</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <!-- Hidden-dock restore handle -->
+    <string name="dock_restore_show_bar_cd">Afficher la barre inférieure</string>
+
+    <!-- Support the Project card -->
+    <string name="support_card_title">Soutenir le projet</string>
+    <string name="support_card_body">Abonnez-vous à mes 2 chaînes pour contribuer à faire vivre le projet ; votre soutien est très apprécié.</string>
+    <!-- Brand name: kept verbatim in every locale. -->
+    <string name="support_main_channel_cd">S\'abonner à la chaîne principale sur YouTube</string>
+    <string name="support_coding_channel_cd">S\'abonner à la chaîne de programmation sur YouTube</string>
+    <!-- The handle is passed as an argument so it is never translated. -->
+    <string name="support_subscribe_main_channel">S\'abonner à la chaîne principale (%1$s)</string>
+    <string name="support_subscribe_coding_channel">S\'abonner à la chaîne de programmation (%1$s)</string>
+</resources>

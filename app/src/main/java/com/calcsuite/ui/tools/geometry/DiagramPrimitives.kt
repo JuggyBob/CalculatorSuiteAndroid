@@ -62,19 +62,26 @@ internal data class DiagramPalette(
 
 /**
  * Everything a diagram function needs: palette, text measurer, the raw field
- * text and the user's length unit. Labels show the raw input so they update as
- * the user types; an empty field degrades to the bare symbol.
+ * text, the user's length unit and the (fixed) degree unit for angles. Labels
+ * show the raw input so they update as the user types; an empty field degrades
+ * to the bare symbol.
  */
 internal class DiagramCtx(
     val palette: DiagramPalette,
     val measurer: TextMeasurer,
     val unit: String,
     private val values: Map<String, String>,
+    private val angleUnit: String = "°",
 ) {
     fun raw(id: String): String? = values[id]?.trim()?.takeIf { it.isNotEmpty() }
 
     /** "s = 3 cm" while typing, "s" when the field is empty. */
-    fun text(symbol: String, id: String): String {
+    fun text(symbol: String, id: String): String = label(symbol, id, unit)
+
+    /** Angles are degrees, so their labels must not inherit the length unit. */
+    fun angleText(symbol: String, id: String): String = label(symbol, id, angleUnit)
+
+    private fun label(symbol: String, id: String, unit: String): String {
         val raw = raw(id) ?: return symbol
         return if (unit.isBlank()) "$symbol = $raw" else "$symbol = $raw $unit"
     }

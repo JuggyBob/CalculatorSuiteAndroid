@@ -21,11 +21,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.finance.TaxEngine
-import com.calcsuite.ui.components.FormulaCard
+import com.calcsuite.ui.components.ExplanationCards
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.PlainField
@@ -39,6 +41,11 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.FinanceExplanationProse
+import com.calcsuite.ui.i18n.FinanceStepL10n
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineNotes
+import com.calcsuite.ui.i18n.localizedEngineString
 import java.math.BigDecimal
 
 /** One editable tax component, serialised for [rememberSaveable]. */
@@ -74,38 +81,47 @@ private const val MAX_COMPONENTS = 6
 fun TaxToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val copyAmountLabel = stringResource(R.string.tools_finance_currency_amount)
+    val copyTaxLabel = stringResource(R.string.tools_finance_tax_tax)
+    val defaultStateName = stringResource(R.string.tools_finance_tax_default_state)
+    val defaultCityName = stringResource(R.string.tools_finance_tax_default_city)
 
     var opId by rememberSaveable { mutableStateOf("add") }
     var useMultiple by rememberSaveable { mutableStateOf(false) }
     var amount by rememberSaveable { mutableStateOf("100") }
     var rate by rememberSaveable { mutableStateOf("10") }
     var components by rememberSaveable(stateSaver = ComponentListSaver) {
-        mutableStateOf(listOf(ComponentForm("State", "5"), ComponentForm("City", "2")))
+        mutableStateOf(
+            listOf(
+                ComponentForm(defaultStateName, "5"),
+                ComponentForm(defaultCityName, "2"),
+            ),
+        )
     }
     val adding = opId == "add"
 
     val amountValue = Num.parseOrNull(amount)
     val rateValue = Num.parseOrNull(rate)
     val amountError = when {
-        amount.isBlank() -> "Enter an amount"
-        amountValue == null -> "Enter a valid amount"
-        amountValue.signum() < 0 -> "Amount must not be negative"
+        amount.isBlank() -> stringResource(R.string.tools_finance_tax_error_amount_required)
+        amountValue == null -> stringResource(R.string.tools_finance_error_valid_amount)
+        amountValue.signum() < 0 -> stringResource(R.string.tools_finance_error_amount_negative)
         else -> null
     }
     val rateError = when {
         useMultiple -> null
-        rate.isBlank() -> "Enter the tax rate"
-        rateValue == null -> "Enter a valid rate"
-        rateValue.signum() < 0 -> "Rate must not be negative"
+        rate.isBlank() -> stringResource(R.string.tools_finance_tax_error_rate_required)
+        rateValue == null -> stringResource(R.string.tools_finance_error_valid_rate)
+        rateValue.signum() < 0 -> stringResource(R.string.tools_finance_error_rate_negative)
         else -> null
     }
 
     val preparedComponents = components.map { component ->
         val value = Num.parseOrNull(component.rate)
         val error = when {
-            component.rate.isBlank() -> "Enter a rate"
-            value == null -> "Enter a valid rate"
-            value.signum() < 0 -> "Rate must not be negative"
+            component.rate.isBlank() -> stringResource(R.string.tools_finance_tax_error_rate_blank)
+            value == null -> stringResource(R.string.tools_finance_error_valid_rate)
+            value.signum() < 0 -> stringResource(R.string.tools_finance_error_rate_negative)
             else -> null
         }
         PreparedComponent(
@@ -133,8 +149,88 @@ fun TaxToolScreen(args: ToolArgs) {
             null
         }
 
-    val amountLabel = if (adding) "Net amount (before tax)" else "Gross amount (with tax)"
-    val keyLabel = if (adding) "Gross (with tax)" else "Net (without tax)"
+    val amountLabel = stringResource(
+        if (adding) R.string.tools_finance_tax_net_amount else R.string.tools_finance_tax_gross_amount,
+    )
+    val keyLabel = stringResource(
+        if (adding) R.string.tools_finance_tax_gross_short else R.string.tools_finance_tax_net_short,
+    )
+
+    // Resolve the explainer prose once at this seam; formula, symbol legend and
+    // method all go into the one shared accordion below.
+    val netWord = stringResource(R.string.tools_finance_token_net)
+    val grossWord = stringResource(R.string.tools_finance_token_gross)
+    val taxBreakdown = (singleResult as? CalcResult.Ok<TaxEngine.Breakdown>)?.value
+    val taxSteps = if (!useMultiple && taxBreakdown != null) {
+        if (adding) {
+            listOf(
+                "tax = ${fmt.num(taxBreakdown.net, precision = 10)} × " +
+                    "${fmt.num(rateValue ?: BigDecimal.ZERO, precision = 10)}% = " +
+                    fmt.num(taxBreakdown.tax, precision = 10),
+                "gross = ${fmt.num(taxBreakdown.net, precision = 10)} + " +
+                    "${fmt.num(taxBreakdown.tax, precision = 10)} = " +
+                    fmt.num(taxBreakdown.gross, precision = 10),
+            )
+        } else {
+            listOf(
+                "net = ${fmt.num(taxBreakdown.gross, precision = 10)} ÷ " +
+                    "(1 + ${fmt.num(rateValue ?: BigDecimal.ZERO, precision = 10)}%) = " +
+                    fmt.num(taxBreakdown.net, precision = 10),
+                "tax = ${fmt.num(taxBreakdown.gross, precision = 10)} − " +
+                    "${fmt.num(taxBreakdown.net, precision = 10)} = " +
+                    fmt.num(taxBreakdown.tax, precision = 10),
+            )
+        }
+    } else {
+        emptyList()
+    }
+    val localizedTaxSteps = localizedEngineNotes(taxSteps, FinanceStepL10n::taxStep)
+    val taxFormula = if (adding) {
+        if (useMultiple) {
+            stringResource(R.string.explain_finance_tax_formula_multi_add, grossWord, netWord)
+        } else {
+            stringResource(R.string.explain_finance_tax_formula_single)
+        }
+    } else {
+        if (useMultiple) {
+            stringResource(R.string.explain_finance_tax_formula_multi_extract, netWord, grossWord)
+        } else {
+            stringResource(R.string.explain_finance_tax_formula_extract, netWord, grossWord)
+        }
+    }
+    val taxMethod = if (useMultiple) {
+        stringResource(R.string.explain_finance_tax_explanation_multi, "5% + 2%", "7%")
+    } else {
+        stringResource(
+            R.string.explain_finance_tax_explanation_single,
+            "7.25",
+            "7.25%",
+            "HALF_UP",
+        )
+    }
+    val taxVariables = listOf(
+        "r" to stringResource(R.string.explain_finance_tax_var_r),
+        "net" to stringResource(R.string.explain_finance_tax_var_net),
+        "gross" to stringResource(R.string.explain_finance_tax_var_gross),
+    )
+    val taxConditions = buildList {
+        add(localizedEngineString(FinanceExplanationProse.text(TaxEngine.MULTI_NOTE), TaxEngine.MULTI_NOTE))
+        if (!adding) {
+            add(
+                stringResource(
+                    R.string.tools_finance_tax_extract_note_localized,
+                    netWord,
+                    grossWord,
+                    stringResource(R.string.tools_finance_token_rate),
+                ),
+            )
+        }
+    }
+    val taxLimitations = stringResource(R.string.tools_finance_tax_disclaimer_note)
+    val taxCaption = stringResource(
+        if (useMultiple) R.string.tools_finance_tax_exact_caption_components
+        else R.string.tools_finance_tax_exact_caption,
+    )
 
     ToolScaffold(
         title = args.tool.title,
@@ -144,16 +240,19 @@ fun TaxToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         SegmentedChoice(
-            options = listOf("add" to "Add tax", "extract" to "Extract tax"),
+            options = listOf(
+                "add" to stringResource(R.string.tools_finance_tax_add),
+                "extract" to stringResource(R.string.tools_finance_tax_extract),
+            ),
             selected = opId,
             onSelect = { opId = it },
-            label = "What do you want to do?",
+            label = stringResource(R.string.tools_finance_tax_question),
         )
         ToggleRow(
-            label = "Split the rate into components",
+            label = stringResource(R.string.tools_finance_tax_split_rate),
             checked = useMultiple,
             onCheckedChange = { useMultiple = it },
-            description = "State + city + district rates, each applied to the same net base",
+            description = stringResource(R.string.tools_finance_tax_split_description),
         )
 
         NumberField(
@@ -166,7 +265,7 @@ fun TaxToolScreen(args: ToolArgs) {
 
         if (!useMultiple) {
             NumberField(
-                label = "Tax rate",
+                label = stringResource(R.string.tools_finance_tax_rate),
                 value = rate,
                 onValueChange = { rate = it },
                 unit = "%",
@@ -174,7 +273,7 @@ fun TaxToolScreen(args: ToolArgs) {
                 placeholder = "10",
             )
         } else {
-            SectionCard(title = "Tax components") {
+            SectionCard(title = stringResource(R.string.tools_finance_tax_components)) {
                 components.forEachIndexed { index, component ->
                     Row(
                         Modifier.fillMaxWidth(),
@@ -182,17 +281,17 @@ fun TaxToolScreen(args: ToolArgs) {
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         PlainField(
-                            label = "Name",
+                            label = stringResource(R.string.tools_finance_tax_component_name),
                             value = component.name,
                             onValueChange = { value ->
                                 components = components.toMutableList()
                                     .also { it[index] = component.copy(name = value) }
                             },
-                            placeholder = "State",
+                            placeholder = stringResource(R.string.tools_finance_tax_default_state),
                             modifier = Modifier.weight(1f),
                         )
                         NumberField(
-                            label = "Rate",
+                            label = stringResource(R.string.tools_finance_tax_component_rate),
                             value = component.rate,
                             onValueChange = { value ->
                                 components = components.toMutableList()
@@ -206,7 +305,13 @@ fun TaxToolScreen(args: ToolArgs) {
                             onClick = { components = components.filterIndexed { i, _ -> i != index } },
                             enabled = components.size > 1,
                         ) {
-                            Icon(Icons.Filled.Close, contentDescription = "Remove component ${index + 1}")
+                            Icon(
+                                Icons.Filled.Close,
+                                contentDescription = stringResource(
+                                    R.string.tools_finance_tax_remove_component_cd,
+                                    index + 1,
+                                ),
+                            )
                         }
                     }
                 }
@@ -216,29 +321,36 @@ fun TaxToolScreen(args: ToolArgs) {
                 ) {
                     Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Add component")
+                    Text(stringResource(R.string.tools_finance_tax_add_component))
                 }
             }
         }
 
         if (!useMultiple) {
-            val value = (singleResult as? CalcResult.Ok<TaxEngine.Breakdown>)?.value
+            val value = taxBreakdown
             val keyAmount = value?.let { if (adding) it.gross else it.net }
-            val error = (singleResult as? CalcResult.Err)?.error?.message
+            val error = (singleResult as? CalcResult.Err)?.error
+            val savedTitle = stringResource(
+                R.string.tools_finance_tax_saved_single,
+                Num.formatForCopy(amountValue ?: BigDecimal.ZERO),
+                Num.formatForCopy(rateValue ?: BigDecimal.ZERO),
+                stringResource(
+                    if (adding) R.string.tools_finance_tax_saved_added
+                    else R.string.tools_finance_tax_saved_extracted,
+                ),
+            )
             ResultCard(
                 label = keyLabel,
                 value = keyAmount?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
                 approx = false,
-                caption = "Exact value — the receipt rows below are rounded to whole cents",
-                error = error,
-                onCopy = { copy(it, "Amount") },
+                caption = stringResource(R.string.tools_finance_tax_exact_caption),
+                error = error?.let { localizedEngineError(it) },
+                onCopy = { copy(it, copyAmountLabel) },
                 copyValue = keyAmount?.let { Num.formatForCopy(it) },
                 onSave = keyAmount?.let { saved ->
                     {
                         args.onRecord(
-                            "${Num.formatForCopy(amountValue ?: BigDecimal.ZERO)} at " +
-                                "${Num.formatForCopy(rateValue ?: BigDecimal.ZERO)}% " +
-                                (if (adding) "added tax" else "extracted tax"),
+                            savedTitle,
                             fmt.num(saved, precision = maxOf(fmt.precision, 10)),
                         )
                     }
@@ -246,70 +358,58 @@ fun TaxToolScreen(args: ToolArgs) {
             )
 
             if (value != null) {
-                SectionCard(title = "Receipt") {
+                val receipt = TaxEngine.settleReceipt(value)
+                SectionCard(title = stringResource(R.string.tools_finance_tax_receipt)) {
                     ResultRow(
-                        label = "Net",
-                        value = fmt.num(TaxEngine.roundToCents(value.net), precision = maxOf(fmt.precision, 10)),
+                        label = stringResource(R.string.tools_finance_tax_net),
+                        value = fmt.num(receipt.net, precision = maxOf(fmt.precision, 10)),
                     )
                     ResultRow(
-                        label = "Tax",
-                        value = fmt.num(TaxEngine.roundToCents(value.tax), precision = maxOf(fmt.precision, 10)),
+                        label = stringResource(R.string.tools_finance_tax_tax),
+                        value = fmt.num(receipt.tax, precision = maxOf(fmt.precision, 10)),
                     )
                     ResultRow(
-                        label = "Total",
-                        value = fmt.num(TaxEngine.roundToCents(value.gross), precision = maxOf(fmt.precision, 10)),
+                        label = stringResource(R.string.tools_finance_total),
+                        value = fmt.num(receipt.gross, precision = maxOf(fmt.precision, 10)),
                         emphasis = true,
                     )
                     ResultRow(
-                        label = "Rate applied",
+                        label = stringResource(R.string.tools_finance_tax_rate_applied),
                         value = fmt.num(rateValue ?: BigDecimal.ZERO, precision = maxOf(fmt.precision, 4)),
                         unit = "%",
                     )
                     ResultRow(
-                        label = "Tax (exact)",
+                        label = stringResource(R.string.tools_finance_tax_tax_exact),
                         value = fmt.num(value.tax, precision = maxOf(fmt.precision, 10)),
-                        onCopy = { copy(Num.formatForCopy(value.tax), "Tax") },
+                        onCopy = { copy(Num.formatForCopy(value.tax), copyTaxLabel) },
                     )
                 }
-                StepsCard(
-                    steps = if (adding) {
-                        listOf(
-                            "tax = ${fmt.num(value.net, precision = 10)} × " +
-                                "${fmt.num(rateValue ?: BigDecimal.ZERO, precision = 10)}% = " +
-                                fmt.num(value.tax, precision = 10),
-                            "gross = ${fmt.num(value.net, precision = 10)} + " +
-                                "${fmt.num(value.tax, precision = 10)} = " +
-                                fmt.num(value.gross, precision = 10),
-                        )
-                    } else {
-                        listOf(
-                            "net = ${fmt.num(value.gross, precision = 10)} ÷ " +
-                                "(1 + ${fmt.num(rateValue ?: BigDecimal.ZERO, precision = 10)}%) = " +
-                                fmt.num(value.net, precision = 10),
-                            "tax = ${fmt.num(value.gross, precision = 10)} − " +
-                                "${fmt.num(value.net, precision = 10)} = " +
-                                fmt.num(value.tax, precision = 10),
-                        )
-                    },
-                )
+                StepsCard(steps = localizedTaxSteps)
             }
         } else {
             val value = (multipleResult as? CalcResult.Ok<TaxEngine.MultiBreakdown>)?.value
             val keyAmount = value?.let { if (adding) it.gross else it.net }
-            val error = (multipleResult as? CalcResult.Err)?.error?.message
+            val error = (multipleResult as? CalcResult.Err)?.error
+            val savedTitle = stringResource(
+                R.string.tools_finance_tax_saved_multiple,
+                Num.formatForCopy(amountValue ?: BigDecimal.ZERO),
+                components.size,
+                stringResource(
+                    if (adding) R.string.tools_finance_tax_saved_multiple_added
+                    else R.string.tools_finance_tax_saved_multiple_extracted,
+                ),
+            )
             ResultCard(
                 label = keyLabel,
                 value = keyAmount?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) },
-                caption = "Exact value — the component rows below are rounded to whole cents",
-                error = error,
-                onCopy = { copy(it, "Amount") },
+                caption = stringResource(R.string.tools_finance_tax_exact_caption_components),
+                error = error?.let { localizedEngineError(it) },
+                onCopy = { copy(it, copyAmountLabel) },
                 copyValue = keyAmount?.let { Num.formatForCopy(it) },
                 onSave = keyAmount?.let { saved ->
                     {
                         args.onRecord(
-                            "${Num.formatForCopy(amountValue ?: BigDecimal.ZERO)} with " +
-                                "${components.size} tax components " +
-                                (if (adding) "added" else "extracted"),
+                            savedTitle,
                             fmt.num(saved, precision = maxOf(fmt.precision, 10)),
                         )
                     }
@@ -317,28 +417,33 @@ fun TaxToolScreen(args: ToolArgs) {
             )
 
             if (value != null) {
-                SectionCard(title = "Breakdown") {
+                val receipt = TaxEngine.settleReceipt(value)
+                SectionCard(title = stringResource(R.string.tools_finance_breakdown)) {
                     ResultRow(
-                        label = "Net",
-                        value = fmt.num(TaxEngine.roundToCents(value.net), precision = maxOf(fmt.precision, 10)),
+                        label = stringResource(R.string.tools_finance_tax_net),
+                        value = fmt.num(receipt.net, precision = maxOf(fmt.precision, 10)),
                     )
-                    value.components.forEach { component ->
+                    receipt.components.forEach { component ->
                         ResultRow(
-                            label = "${component.name} (${fmt.num(component.ratePct, precision = 4)}%)",
-                            value = fmt.num(TaxEngine.roundToCents(component.tax), precision = maxOf(fmt.precision, 10)),
+                            label = stringResource(
+                                R.string.tools_finance_tax_component_row_label,
+                                component.name,
+                                fmt.num(component.ratePct, precision = 4),
+                            ),
+                            value = fmt.num(component.tax, precision = maxOf(fmt.precision, 10)),
                         )
                     }
                     ResultRow(
-                        label = "Total tax",
-                        value = fmt.num(TaxEngine.roundToCents(value.totalTax), precision = maxOf(fmt.precision, 10)),
+                        label = stringResource(R.string.tools_finance_tax_total_tax),
+                        value = fmt.num(receipt.totalTax, precision = maxOf(fmt.precision, 10)),
                     )
                     ResultRow(
-                        label = "Total",
-                        value = fmt.num(TaxEngine.roundToCents(value.gross), precision = maxOf(fmt.precision, 10)),
+                        label = stringResource(R.string.tools_finance_total),
+                        value = fmt.num(receipt.gross, precision = maxOf(fmt.precision, 10)),
                         emphasis = true,
                     )
                     ResultRow(
-                        label = "Combined rate",
+                        label = stringResource(R.string.tools_finance_tax_combined_rate),
                         value = fmt.num(value.combinedRatePct, precision = maxOf(fmt.precision, 4)),
                         unit = "%",
                     )
@@ -346,35 +451,31 @@ fun TaxToolScreen(args: ToolArgs) {
             }
         }
 
-        InfoNote(TaxEngine.MULTI_NOTE)
+        InfoNote(localizedEngineString(FinanceExplanationProse.text(TaxEngine.MULTI_NOTE), TaxEngine.MULTI_NOTE))
         if (!adding) {
             InfoNote(
-                "Extracting treats the entered amount as tax-inclusive and backs out " +
-                    "net = gross ÷ (1 + rate): the tax was already paid inside the price.",
+                stringResource(
+                    R.string.tools_finance_tax_extract_note_localized,
+                    stringResource(R.string.tools_finance_token_net),
+                    stringResource(R.string.tools_finance_token_gross),
+                    stringResource(R.string.tools_finance_token_rate),
+                ),
             )
         }
-        InfoNote(
-            "Tax rules, exemptions and rounding differ by country and shop; this tool does " +
-                "the arithmetic only and is not tax advice.",
-        )
+        InfoNote(stringResource(R.string.tools_finance_tax_disclaimer_note))
 
-        FormulaCard(
-            formula = if (adding) {
-                if (useMultiple) "gross = net + Σ net · rᵢ" else "gross = net × (1 + r ÷ 100)"
-            } else {
-                if (useMultiple) "net = gross ÷ (1 + Σrᵢ)" else "net = gross ÷ (1 + r ÷ 100)"
-            },
-            explanation = if (useMultiple) {
-                "Each component rate is applied to the same net base and the results are " +
-                    "added, so 5% + 2% behaves like one 7% rate."
-            } else {
-                "The rate is a percentage: 7.25 means 7.25%. Intermediate math keeps 20 " +
-                    "significant digits; only the receipt rows round to cents (HALF_UP)."
-            },
-            variables = listOf(
-                "r" to "tax rate in percent",
-                "net" to "amount before tax",
-                "gross" to "amount after tax",
+        ExplanationCards(
+            explanation = FinanceExplanations.build(
+                FinanceExplanations.Content(
+                    definition = args.tool.description,
+                    formula = taxFormula,
+                    symbols = taxVariables,
+                    conditions = taxConditions,
+                    method = taxMethod,
+                    steps = localizedTaxSteps,
+                    interpretation = taxCaption,
+                    limitations = taxLimitations,
+                ),
             ),
         )
     }

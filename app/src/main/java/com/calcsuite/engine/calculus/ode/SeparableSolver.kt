@@ -204,7 +204,7 @@ object SeparableSolver {
     /**
      * Inverts the y side of the separation, when it can be inverted.
      *
-     * Three shapes are recognised: `c·ln|y|`, which gives `y = C·e^(f(x))`;
+     * Three shapes are recognised: `c·ln|y|`, which gives `y = C·e^(f(x)/c)`;
      * `y^m/m`, which gives `y = (m·f(x) + C)^(1/m)`; and `−cos(y)`. Anything
      * else is left in the implicit form, which is a complete answer on its own.
      */
@@ -216,11 +216,12 @@ object SeparableSolver {
             } else {
                 "(${NodePrinter.print(fIntegral)} ÷ $log)"
             }
-            val exponential = Node.Fun("exp", listOf(fIntegral))
+            val exponentialArgument = if (log == 1.0) fIntegral else Node.Div(fIntegral, Node.Num(log))
+            val exponential = Node.Fun("exp", listOf(exponentialArgument))
             return Inversion(
                 template = "y = {C}·e^($exponent)",
-                // y = ±e^(F − C) means the multiplicative constant is e^(−C).
-                constant = { kotlin.math.exp(-it) },
+                // y = ±e^((F − C)/log) means the multiplicative constant is e^(−C/log).
+                constant = { kotlin.math.exp(-it / log) },
                 node = { c -> Node.Mul(Node.Num(c), exponential) },
             )
         }
@@ -252,12 +253,24 @@ object SeparableSolver {
         return null
     }
 
+    /** True when inversion uses a signed multiplicative constant from ln|y|. */
+    internal fun isLogarithmicInversion(gIntegral: Node, y: String): Boolean =
+        matchLog(gIntegral, y) != null
+
     /** Recognises `c·ln|y|` and returns the constant, or null. */
     private fun matchLog(node: Node, y: String): Double? {
         if (node is Node.Fun && node.name == "ln" && node.args.size == 1) {
             val argument = node.args[0]
             if (argument is Node.Var && argument.name.equals(y, ignoreCase = true)) return 1.0
+            if (argument is Node.Fun && argument.name == "abs" && argument.args.size == 1) {
+                val inner = argument.args[0]
+                if (inner is Node.Var && inner.name.equals(y, ignoreCase = true)) return 1.0
+            }
             return null
+        }
+        if (node is Node.Div && node.b is Node.Num && node.b.value != 0.0) {
+            val numeratorFactor = matchLog(node.a, y) ?: return null
+            return numeratorFactor / node.b.value
         }
         if (node is Node.Mul) {
             val factor = node.a as? Node.Num
@@ -266,6 +279,12 @@ object SeparableSolver {
                 val argument = other.args[0]
                 if (argument is Node.Var && argument.name.equals(y, ignoreCase = true)) {
                     return factor.value
+                }
+                if (argument is Node.Fun && argument.name == "abs" && argument.args.size == 1) {
+                    val inner = argument.args[0]
+                    if (inner is Node.Var && inner.name.equals(y, ignoreCase = true)) {
+                        return factor.value
+                    }
                 }
             }
         }

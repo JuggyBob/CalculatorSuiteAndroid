@@ -120,8 +120,14 @@ object IntervalEngine {
     /** Weekend-aware working days from [start] (inclusive) to [end] (exclusive). */
     fun businessDaysBetween(start: LocalDate, end: LocalDate): Long {
         if (!end.isAfter(start)) return 0L
-        var count = 0L
-        var day = start
+        // Every full week has five working days, so only the at most six days
+        // left over need to be visited. The old day-by-day loop walked the
+        // whole range, which for the widest supported dates is ~3.65 million
+        // iterations on the calling thread.
+        val days = java.time.temporal.ChronoUnit.DAYS.between(start, end)
+        val fullWeeks = days / 7
+        var count = fullWeeks * 5
+        var day = start.plusWeeks(fullWeeks)
         while (day.isBefore(end)) {
             val dow: DayOfWeek = day.dayOfWeek
             if (dow != DayOfWeek.SATURDAY && dow != DayOfWeek.SUNDAY) count++

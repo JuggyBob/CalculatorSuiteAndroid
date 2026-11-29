@@ -1,8 +1,10 @@
 package com.calcsuite.engine.health
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysHealth
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.HealthValidationMessage
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.MathContext
@@ -77,8 +79,8 @@ object BmiEngine {
 
     /** Metric entry point. [heightM] and [massKg] are SI values. */
     fun compute(massKg: BigDecimal, heightM: BigDecimal, isMinor: Boolean = false): CalcResult<BmiResult> {
-        validateMass(massKg)?.let { return err(ErrorKind.InvalidInput, it) }
-        validateHeight(heightM)?.let { return err(ErrorKind.InvalidInput, it) }
+        validateMass(massKg)?.let { return errLocalized(ErrorKind.InvalidInput, it.message, it.key) }
+        validateHeightDetail(heightM)?.let { return errLocalized(ErrorKind.InvalidInput, it.message, it.key) }
 
         val squared = heightM.multiply(heightM, CTX)
         val bmi = massKg.divide(squared, CTX)
@@ -109,9 +111,21 @@ object BmiEngine {
         inches: BigDecimal,
         isMinor: Boolean = false,
     ): CalcResult<BmiResult> {
-        if (feet < 0 || inches.signum() < 0) return err(ErrorKind.InvalidInput, "Height must be greater than zero")
+        if (feet < 0 || inches.signum() < 0) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Height must be greater than zero",
+                EngineErrorKeysHealth.BMI_HEIGHT_NOT_POSITIVE,
+            )
+        }
         val heightIn = BigDecimal(feet).multiply(BigDecimal(12)).add(inches, CTX)
-        if (heightIn.signum() <= 0) return err(ErrorKind.InvalidInput, "Height must be greater than zero")
+        if (heightIn.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Height must be greater than zero",
+                EngineErrorKeysHealth.BMI_HEIGHT_NOT_POSITIVE,
+            )
+        }
         val massKg = pounds.multiply(BigDecimal("0.45359237"), CTX)
         val heightM = heightIn.multiply(BigDecimal("0.0254"), CTX)
         return compute(massKg, heightM, isMinor)
@@ -140,17 +154,33 @@ object BmiEngine {
     }
 
     /** Remaining validation for [healthyRange] callers that skip [compute]. */
-    fun validateHeight(heightM: BigDecimal): String? = when {
-        heightM.signum() <= 0 -> "Height must be greater than zero"
-        heightM < BigDecimal(MIN_HEIGHT_M) || heightM > BigDecimal(MAX_HEIGHT_M) ->
-            "Height must be between 50 cm and 250 cm"
+    fun validateHeight(heightM: BigDecimal): String? = validateHeightDetail(heightM)?.message
+
+    /**
+     * Keyed form of [validateHeight]: keeps the English message byte-identical
+     * while attaching the stable carrier key at the `CalcResult.Err` seam.
+     */
+    private fun validateHeightDetail(heightM: BigDecimal): HealthValidationMessage? = when {
+        heightM.signum() <= 0 -> HealthValidationMessage(
+            "Height must be greater than zero",
+            EngineErrorKeysHealth.BMI_HEIGHT_NOT_POSITIVE,
+        )
+        heightM < BigDecimal(MIN_HEIGHT_M) || heightM > BigDecimal(MAX_HEIGHT_M) -> HealthValidationMessage(
+            "Height must be between 50 cm and 250 cm",
+            EngineErrorKeysHealth.BMI_HEIGHT_OUT_OF_RANGE,
+        )
         else -> null
     }
 
-    private fun validateMass(massKg: BigDecimal): String? = when {
-        massKg.signum() <= 0 -> "Body mass must be greater than zero"
-        massKg < BigDecimal(MIN_MASS_KG) || massKg > BigDecimal(MAX_MASS_KG) ->
-            "Body mass must be between 1 kg and 500 kg"
+    private fun validateMass(massKg: BigDecimal): HealthValidationMessage? = when {
+        massKg.signum() <= 0 -> HealthValidationMessage(
+            "Body mass must be greater than zero",
+            EngineErrorKeysHealth.BMI_BODY_MASS_NOT_POSITIVE,
+        )
+        massKg < BigDecimal(MIN_MASS_KG) || massKg > BigDecimal(MAX_MASS_KG) -> HealthValidationMessage(
+            "Body mass must be between 1 kg and 500 kg",
+            EngineErrorKeysHealth.BMI_BODY_MASS_OUT_OF_RANGE,
+        )
         else -> null
     }
 }

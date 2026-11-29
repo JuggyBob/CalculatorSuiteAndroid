@@ -140,7 +140,7 @@ fun intersectOf(a: List<Interval>, b: List<Interval>): List<Interval> {
     for (x in a) {
         for (y in b) {
             val lo = maxOfEndpoints(x.lo, y.lo)
-            val hi = minOfEndpoints(x.hi, y.hi)
+            val hi = minOfUpperEndpoints(x.hi, y.hi)
             if (lo != null && hi != null && lo.value > hi.value) continue
             if (lo != null && hi != null && lo.value == hi.value &&
                 (!lo.closed || !hi.closed)
@@ -165,6 +165,15 @@ private fun minOfEndpoints(a: Endpoint?, b: Endpoint?): Endpoint? = when {
     a.value < b.value -> a
     a.value > b.value -> b
     else -> if (a.closed) a else b
+}
+
+/** Upper ends intersect only when both inputs include the tied point. */
+private fun minOfUpperEndpoints(a: Endpoint?, b: Endpoint?): Endpoint? = when {
+    a == null -> b
+    b == null -> a
+    a.value < b.value -> a
+    a.value > b.value -> b
+    else -> if (a.closed && b.closed) a else b
 }
 
 /**

@@ -43,10 +43,32 @@ object AiCameraUri {
 }
 
 /**
- * Turns the bytes of a picture into a picture the screen can show.
+ * Decodes a bounded preview of a picture.
+ *
+ * Camera JPEGs are several megapixels; decoding one at full resolution on the
+ * composition thread janks the UI and leaves a large Bitmap in memory. Read the
+ * bounds first and load only the power-of-two sample needed for [maxSide].
+ * The caller must invoke this off the main thread (see PicturePreview).
  */
-internal fun ByteArray.toBitmap(): android.graphics.Bitmap? = try {
-    BitmapFactory.decodeByteArray(this, 0, size)
-} catch (e: Exception) {
-    null
+internal fun ByteArray.decodePreview(maxSide: Int = 1200): android.graphics.Bitmap? {
+    return try {
+        if (isEmpty()) return null
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(this, 0, size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        var sample = 1
+        var longest = maxOf(bounds.outWidth, bounds.outHeight)
+        while (longest / 2 >= maxSide) {
+            longest /= 2
+            sample *= 2
+        }
+        BitmapFactory.decodeByteArray(
+            this,
+            0,
+            size,
+            BitmapFactory.Options().apply { inSampleSize = sample },
+        )
+    } catch (e: Exception) {
+        null
+    }
 }

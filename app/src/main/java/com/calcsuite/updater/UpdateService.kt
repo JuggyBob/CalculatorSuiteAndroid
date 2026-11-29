@@ -183,11 +183,14 @@ class ApkDownloader(private val folder: File) {
                 // can actually verify, so an unreadable or unsupported one
                 // fails instead of silently skipping the check.
                 if (asset.digest != null) {
+                    val context = currentCoroutineContext()
                     val digest = asset.digestParts
                         ?: throw DownloadFailure("The digest of the release could not be read.")
                     val algorithm = supportedDigest(digest.first)
                         ?: throw DownloadFailure("The digest of the release uses an unsupported algorithm.")
-                    val actual = hashOf(partial, algorithm)
+                    val actual = hashOf(partial, algorithm) {
+                        context.isActive
+                    }
                         ?: throw DownloadFailure("The download could not be checked.")
                     if (!actual.equals(digest.second, ignoreCase = true)) {
                         throw DownloadFailure(
@@ -233,7 +236,11 @@ class ApkDownloader(private val folder: File) {
  * supports. Only SHA-256 and SHA-512 are accepted; a name supplied in release
  * metadata must never choose an arbitrary provider algorithm.
  */
-fun hashOf(file: File, algorithm: String): String? {
+fun hashOf(
+    file: File,
+    algorithm: String,
+    isActive: () -> Boolean = { true },
+): String? {
     val canonical = supportedDigest(algorithm) ?: return null
     val digest = try {
         MessageDigest.getInstance(canonical)
@@ -243,6 +250,7 @@ fun hashOf(file: File, algorithm: String): String? {
     file.inputStream().use { input ->
         val chunk = ByteArray(64 * 1024)
         while (true) {
+            if (!isActive()) throw CancellationException("The download check was cancelled.")
             val read = input.read(chunk)
             if (read <= 0) break
             digest.update(chunk, 0, read)

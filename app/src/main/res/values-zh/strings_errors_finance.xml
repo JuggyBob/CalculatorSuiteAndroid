@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    金融引擎错误消息的简体中文（zh）版本。位置参数（%1$s、%2$s 等）与英文源文件
+    逐一对应，数字字面量、单位和公式保持原样。
+-->
+<resources>
+    <!-- CurrencyEngine -->
+    <string name="error_finance_currency_unknown_currency">未知货币 %1$s</string>
+    <string name="error_finance_currency_amount_negative">金额不得为负数</string>
+    <string name="error_finance_currency_no_rate">没有可用的 %1$s 汇率</string>
+    <string name="error_finance_currency_rate_not_positive">%1$s 的汇率不为正数</string>
+    <string name="error_finance_currency_starting_rate_zero">起始汇率为零</string>
+
+    <!-- CurrencyRepository / RateParser -->
+    <string name="error_finance_rates_provider_error">汇率数据提供方报告错误</string>
+    <string name="error_finance_rates_data_missing">数据提供方的响应中缺少汇率数据</string>
+    <string name="error_finance_rates_no_usable_rates">数据提供方未返回可用的汇率</string>
+    <string name="error_finance_rates_unreadable">无法读取汇率数据</string>
+    <string name="error_finance_rates_no_rate">%1$s 没有可用的汇率</string>
+    <string name="error_finance_rates_rate_zero">%1$s 的汇率为零</string>
+    <string name="error_finance_rates_invalid_code">请选择三字母货币代码</string>
+    <string name="error_finance_rates_http_error">汇率服务返回 HTTP %1$s</string>
+    <string name="error_finance_rates_no_internet">没有网络连接</string>
+    <string name="error_finance_rates_timeout">汇率服务请求超时</string>
+    <string name="error_finance_rates_unreachable">无法连接汇率服务</string>
+
+    <!-- InterestEngine -->
+    <string name="error_finance_interest_contribution_negative">存入金额不得为负数</string>
+    <string name="error_finance_interest_contribution_continuous">定期存入需要周期性频率，不能采用连续复利</string>
+    <string name="error_finance_interest_result_overflow">结果过大，无法表示</string>
+    <string name="error_finance_interest_contribution_rate_overflow">存入率无法表示</string>
+    <string name="error_finance_interest_effective_rate_overflow">有效利率无法表示</string>
+    <string name="error_finance_interest_rate_negative">利率不得为负数</string>
+    <string name="error_finance_interest_principal_negative">本金不得为负数</string>
+    <string name="error_finance_interest_duration_negative">期限不得为负数</string>
+
+    <!-- LoanEngine -->
+    <string name="error_finance_loan_principal_positive">本金必须大于零</string>
+    <string name="error_finance_loan_rate_negative">利率不得为负数</string>
+    <string name="error_finance_loan_ppy_range">每年还款次数必须在 1 到 366 之间</string>
+    <string name="error_finance_loan_extra_negative">额外还款额不得为负数</string>
+    <string name="error_finance_loan_oneoff_negative">一次性额外还款额不得为负数</string>
+    <string name="error_finance_loan_term_or_payments">请输入期限或还款期数</string>
+    <string name="error_finance_loan_term_negative">期限不得为负数</string>
+    <string name="error_finance_loan_at_least_one_payment">贷款至少要有一期还款</string>
+    <string name="error_finance_loan_term_too_long">期限过长（最多 %1$s 期还款）</string>
+    <string name="error_finance_loan_oneoff_period_range">一次性还款的期次必须在 1 到 %1$s 之间</string>
+    <string name="error_finance_loan_principal_min">本金至少为 0.01</string>
+    <string name="error_finance_loan_payment_rounds_to_zero">每期还款额四舍五入后为零；请增加本金或缩短期限</string>
+    <string name="error_finance_loan_payment_below_interest">每期还款额不足以支付利息；请检查利率和期限</string>
+    <string name="error_finance_loan_not_amortising">按当前还款额无法摊还贷款；请检查输入</string>
+
+    <!-- TaxEngine -->
+    <string name="error_finance_tax_components_required">请至少添加一个税项</string>
+    <string name="error_finance_tax_amount_negative">金额不得为负数</string>
+    <string name="error_finance_tax_rate_negative">税率不得为负数</string>
+
+    <!-- TipEngine -->
+    <string name="error_finance_tip_bill_negative">账单金额不得为负数</string>
+    <string name="error_finance_tip_tax_negative">税额不得为负数</string>
+    <string name="error_finance_tip_percentage_negative">小费百分比不得为负数</string>
+    <string name="error_finance_tip_at_least_one_person">至少需要一人</string>
+    <string name="error_finance_tip_max_people">最多 %1$s 人可分摊一张账单</string>
+    <string name="error_finance_tip_total_overflow">账单总额过大，无法分摊</string>
+
+    <!-- UnitPriceEngine -->
+    <string name="error_finance_unit_price_quantity_positive">数量必须大于零</string>
+    <string name="error_finance_unit_price_price_negative">价格不得为负数</string>
+    <string name="error_finance_unit_price_discount_range">折扣必须在 0 到 100 之间</string>
+    <string name="error_finance_unit_price_products_required">请至少添加一件商品进行比较</string>
+    <string name="error_finance_unit_price_cross_dimension">%1$s 以 %2$s 计量（%3$s），无法与 %4$s（%5$s）比较</string>
+    <string name="error_finance_unit_price_rejected">%1$s: %2$s</string>
+    <string name="error_finance_unit_price_none_comparable">没有可比较的商品</string>
+</resources>

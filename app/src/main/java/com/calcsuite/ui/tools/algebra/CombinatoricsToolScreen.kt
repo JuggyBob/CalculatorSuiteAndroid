@@ -16,7 +16,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.algebra.CombinatoricsEngine
@@ -30,15 +32,16 @@ import com.calcsuite.ui.components.ResultCard
 import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
-import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
-import com.calcsuite.ui.theme.NumberTextStyle
+import com.calcsuite.ui.theme.LocalNumberTextStyle
 import com.calcsuite.ui.tools.ToolArgs
 import java.math.BigDecimal
 import java.math.BigInteger
 import com.calcsuite.ui.tools.prefill
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.localizedEngineError
 
 private enum class ComboMode { Combination, Permutation, Probability }
 
@@ -80,6 +83,7 @@ fun CombinatoricsToolScreen(args: ToolArgs) {
         }
     val selection = (selectionResult as? CalcResult.Ok)?.value
     val selectionError = (selectionResult as? CalcResult.Err)?.error?.message
+    val selectionErrorL10n = (selectionResult as? CalcResult.Err)?.error?.l10n
 
     val probabilityResult: CalcResult<ProbabilityResult>? =
         if (mode == ComboMode.Probability &&
@@ -91,21 +95,54 @@ fun CombinatoricsToolScreen(args: ToolArgs) {
         }
     val probability = (probabilityResult as? CalcResult.Ok)?.value
     val probabilityError = (probabilityResult as? CalcResult.Err)?.error?.message
+    val probabilityErrorL10n = (probabilityResult as? CalcResult.Err)?.error?.l10n
 
     val resultText: String? = when (mode) {
         ComboMode.Probability -> probability?.let { plainProbability(it.probability) }
         else -> selection?.value?.toString()
     }
     val resultLabel: String = when (mode) {
-        ComboMode.Combination -> "Combinations"
-        ComboMode.Permutation -> "Permutations"
-        ComboMode.Probability -> "Probability"
+        ComboMode.Combination -> stringResource(R.string.tools_algebra_combo_combinations)
+        ComboMode.Permutation -> stringResource(R.string.tools_algebra_combo_permutations)
+        ComboMode.Probability -> stringResource(R.string.tools_algebra_probability)
     }
     val errorText: String? = when {
         mode == ComboMode.Probability -> probabilityError
-        n == null -> if (nText.isBlank()) "Enter n" else "n must be a whole number"
-        r == null -> if (rText.isBlank()) "Enter r" else "r must be a whole number"
+        n == null -> if (nText.isBlank()) {
+            stringResource(R.string.tools_algebra_combo_error_enter_n)
+        } else {
+            stringResource(R.string.tools_algebra_combo_error_n_whole)
+        }
+        r == null -> if (rText.isBlank()) {
+            stringResource(R.string.tools_algebra_combo_error_enter_r)
+        } else {
+            stringResource(R.string.tools_algebra_combo_error_r_whole)
+        }
         else -> selectionError
+    }
+    val errorL10n: EngineErrorMessage? = when {
+        mode == ComboMode.Probability -> probabilityErrorL10n
+        n == null || r == null -> null
+        else -> selectionErrorL10n
+    }
+    val savedTitle = when (mode) {
+        ComboMode.Combination -> stringResource(
+            R.string.tools_algebra_combo_saved_combination,
+            nText,
+            rText,
+        )
+        ComboMode.Permutation -> stringResource(
+            R.string.tools_algebra_combo_saved_permutation,
+            nText,
+            rText,
+        )
+        ComboMode.Probability -> stringResource(
+            R.string.tools_algebra_combo_saved_probability,
+            matchesText,
+            drawsText,
+            populationText,
+            specialText,
+        )
     }
 
     ToolScaffold(
@@ -118,32 +155,68 @@ fun CombinatoricsToolScreen(args: ToolArgs) {
             TextButton(onClick = {
                 nText = "5"; rText = "2"
                 populationText = "49"; specialText = "6"; drawsText = "6"; matchesText = "6"
-            }) { Text("Reset") }
+            }) { Text(stringResource(R.string.tools_algebra_reset)) }
         },
     ) {
         SegmentedChoice(
             options = listOf(
                 ComboMode.Combination.name to "nCr",
                 ComboMode.Permutation.name to "nPr",
-                ComboMode.Probability.name to "Probability",
+                ComboMode.Probability.name to stringResource(R.string.tools_algebra_probability),
             ),
             selected = modeName,
             onSelect = { modeName = it },
-            label = "Mode",
+            label = stringResource(R.string.tools_algebra_mode),
         )
 
         if (mode == ComboMode.Probability) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                NumberField("Population N", populationText, { populationText = it }, integerOnly = true, error = if (Num.parseIntOrNull(populationText) == null) "Enter a whole number" else null)
-                NumberField("Special items K (e.g. drawn winners)", specialText, { specialText = it }, integerOnly = true, error = if (Num.parseIntOrNull(specialText) == null) "Enter a whole number" else null)
-                NumberField("Items drawn n", drawsText, { drawsText = it }, integerOnly = true, error = if (Num.parseIntOrNull(drawsText) == null) "Enter a whole number" else null)
-                NumberField("Exact matches k", matchesText, { matchesText = it }, integerOnly = true, error = if (Num.parseIntOrNull(matchesText) == null) "Enter a whole number" else null)
+                NumberField(
+                    stringResource(R.string.tools_algebra_combo_population),
+                    populationText,
+                    { populationText = it },
+                    integerOnly = true,
+                    error = if (Num.parseIntOrNull(populationText) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
+                )
+                NumberField(
+                    stringResource(R.string.tools_algebra_combo_special),
+                    specialText,
+                    { specialText = it },
+                    integerOnly = true,
+                    error = if (Num.parseIntOrNull(specialText) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
+                )
+                NumberField(
+                    stringResource(R.string.tools_algebra_combo_drawn),
+                    drawsText,
+                    { drawsText = it },
+                    integerOnly = true,
+                    error = if (Num.parseIntOrNull(drawsText) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
+                )
+                NumberField(
+                    stringResource(R.string.tools_algebra_combo_matches),
+                    matchesText,
+                    { matchesText = it },
+                    integerOnly = true,
+                    error = if (Num.parseIntOrNull(matchesText) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
+                )
             }
-            InfoNote("Hypergeometric model: N items contain K special ones; n are drawn without replacement. The result is the chance of exactly k matches.")
+            InfoNote(stringResource(R.string.tools_algebra_combo_note))
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                NumberField("n (pool size)", nText, { nText = it }, integerOnly = true, error = if (Num.parseIntOrNull(nText) == null) "Enter a whole number" else null)
-                NumberField("r (chosen)", rText, { rText = it }, integerOnly = true, error = if (Num.parseIntOrNull(rText) == null) "Enter a whole number" else null)
+                NumberField(
+                    stringResource(R.string.tools_algebra_combo_pool_size),
+                    nText,
+                    { nText = it },
+                    integerOnly = true,
+                    error = if (Num.parseIntOrNull(nText) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
+                )
+                NumberField(
+                    stringResource(R.string.tools_algebra_combo_chosen),
+                    rText,
+                    { rText = it },
+                    integerOnly = true,
+                    error = if (Num.parseIntOrNull(rText) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
+                )
             }
         }
 
@@ -151,37 +224,29 @@ fun CombinatoricsToolScreen(args: ToolArgs) {
             label = resultLabel,
             value = resultText,
             caption = when {
-                mode == ComboMode.Probability && probability != null ->
-                    "Rounded to ${Num.EVAL_CONTEXT.precision} significant digits"
+                mode == ComboMode.Probability && probability != null -> stringResource(
+                    R.string.tools_algebra_combo_caption_rounded,
+                    Num.EVAL_CONTEXT.precision,
+                )
                 selection != null && selection.value.toString().length > 24 ->
-                    "Exact value — scroll the box below to read or copy every digit"
+                    stringResource(R.string.tools_algebra_combo_caption_exact)
                 else -> null
             },
-            error = errorText,
+            error = localizedEngineError(errorL10n, errorText),
             onCopy = { copy(it, resultLabel) },
             copyValue = selection?.value?.toString() ?: probability?.probability?.let { Num.formatForCopy(it) },
             onSave = resultText?.let { text ->
-                {
-                    args.onRecord(
-                        when (mode) {
-                            ComboMode.Combination -> "C($nText, $rText)"
-                            ComboMode.Permutation -> "P($nText, $rText)"
-                            ComboMode.Probability ->
-                                "P(exactly $matchesText of $drawsText) from $populationText with $specialText special"
-                        },
-                        text,
-                    )
-                }
+                { args.onRecord(savedTitle, text) }
             },
         )
 
         if (selection != null) {
             val text = selection.value.toString()
-            SectionCard(title = "Exact value") {
+            SectionCard(title = stringResource(R.string.tools_algebra_exact_value)) {
                 SelectionContainer {
                     Text(
                         text,
-                        style = NumberTextStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
+                        style = LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -189,28 +254,26 @@ fun CombinatoricsToolScreen(args: ToolArgs) {
                     )
                 }
                 Text(
-                    "${text.length} digits, computed with exact BigInteger arithmetic",
+                    stringResource(R.string.tools_algebra_combo_digits_note, text.length),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Column(Modifier.fillMaxWidth()) {
-                ResultRow("Formula", selection.formula)
+                ResultRow(stringResource(R.string.tools_algebra_formula_row), selection.formula)
                 ResultRow("n", selection.n.toString())
                 ResultRow("r", selection.r.toString())
             }
-            StepsCard(selection.steps)
-            InfoNote(selection.note)
         }
 
         if (probability != null) {
             Column(Modifier.fillMaxWidth()) {
-                ResultRow("Probability", num(probability.probability))
-                probability.oneIn?.let { ResultRow("One in", num(it)) }
-                ResultRow("Formula", probability.formula)
+                ResultRow(stringResource(R.string.tools_algebra_probability), num(probability.probability))
+                probability.oneIn?.let {
+                    ResultRow(stringResource(R.string.tools_algebra_combo_one_in), num(it))
+                }
+                ResultRow(stringResource(R.string.tools_algebra_formula_row), probability.formula)
             }
-            StepsCard(probability.steps)
-            InfoNote(probability.note)
         }
 
         FormulaCard(
@@ -222,17 +285,17 @@ fun CombinatoricsToolScreen(args: ToolArgs) {
             explanation = when (mode) {
                 ComboMode.Combination -> CombinatoricsEngine.CONCEPT_NOTE
                 ComboMode.Permutation -> CombinatoricsEngine.CONCEPT_NOTE
-                ComboMode.Probability -> "Every set of n drawn items is equally likely, so the probability is the number of favourable draws divided by all possible draws."
+                ComboMode.Probability -> stringResource(R.string.tools_algebra_combo_probability_explanation)
             },
             variables = listOf(
-                "n" to "size of the pool",
-                "r" to "how many items are selected",
-                "N, K, n, k" to "population, special items, drawn items, exact matches",
+                "n" to stringResource(R.string.tools_algebra_combo_var_pool),
+                "r" to stringResource(R.string.tools_algebra_combo_var_selected),
+                "N, K, n, k" to stringResource(R.string.tools_algebra_combo_var_population),
             ),
         )
 
         if (selection != null && selection.value.bitLength() > 0 && selection.value < BigInteger.valueOf(10_000L)) {
-            InfoNote("Small result: ${selection.value} — compare C and P for the same n and r to see the r! factor.")
+            InfoNote(stringResource(R.string.tools_algebra_combo_small_note, selection.value))
         }
 
         ExplanationCards(

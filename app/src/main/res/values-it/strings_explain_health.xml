@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) - testi delle schede di spiegazione per le formule di salute.
+    Identità delle unità e costanti numeriche arrivano come argomenti
+    posizionali (%1$s, %2$s, ...) così la notazione resta invariata. I
+    significati delle variabili di questa categoria sono già gestiti altrove.
+-->
+<resources>
+    <string name="explain_health_bmi_explanation">La costante imperiale %1$s incorpora le definizioni esatte delle unità (%2$s), così entrambe le forme danno lo stesso IMC per la stessa persona. Le fasce di categoria si applicano all\'IMC arrotondato a una cifra decimale.</string>
+    <string name="explain_health_calorie_explanation">1 MET è il metabolismo a riposo (%1$s). Il valore lordo include quella quota di riposo, quello netto è il costo proprio dell\'attività.</string>
+    <string name="explain_health_bodyfat_explanation">Regressioni delle circonferenze della US Navy (Hodgdon–Beckett). Le costanti pubblicate sono definite con misure in pollici, quindi i valori in centimetri vengono convertiti (%1$s) prima di valutare la formula.</string>
+
+    <!-- Testi generati dal motore, risolti nel layer Compose con fallback inglese per singola voce -->
+    <string name="explain_health_bmi_note_who" formatted="false">Classificazione OMS per gli adulti: sottopeso sotto 18,5, intervallo sano 18,5 – 24,9, sovrappeso 25,0 – 29,9, obesità di classe 1 a 30,0 – 34,9, classe 2 a 35,0 – 39,9, classe 3 a 40,0 e oltre.</string>
+    <string name="explain_health_bmi_note_screening" formatted="false">L\'IMC è una misura di screening basata solo su altezza e massa; non è una diagnosi e non descrive la composizione corporea.</string>
+    <string name="explain_health_bmi_note_minor" formatted="false">La classificazione del peso valida solo per gli adulti non si applica alle persone sotto i 18 anni. L\'IMC di bambini e adolescenti va interpretato con le curve di crescita specifiche per età e sesso, che questo strumento non implementa. Il valore mostrato è lo stesso rapporto altezza/massa, senza una categoria.</string>
+    <string name="explain_health_bmi_note_band">Questo valore rientra nella fascia "%1$s" (%2$s).</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">I limiti delle categorie si applicano all\'IMC arrotondato a una cifra decimale.</string>
+    <string name="explain_health_body_fat_method" formatted="false">Metodo delle circonferenze della US Navy (regressioni Hodgdon–Beckett)</string>
+    <string name="explain_health_body_fat_limitation_0" formatted="false">Le stime basate sulle circonferenze hanno un errore di misura di circa ±3–4 punti percentuali.</string>
+    <string name="explain_health_body_fat_limitation_1" formatted="false">La precisione varia in base a sesso, età ed etnia; le regressioni sono state calibrate su popolazioni specifiche.</string>
+    <string name="explain_health_body_fat_limitation_2" formatted="false">La formula non è statisticamente affidabile agli estremi (grasso corporeo molto basso o molto alto).</string>
+    <string name="explain_health_body_fat_limitation_3" formatted="false">Questa stima ha solo scopo informativo e non è una diagnosi né una valutazione medica.</string>
+    <string name="explain_health_body_fat_note_inches" formatted="false">Le costanti pubblicate sono definite per misure in pollici; i valori in centimetri vengono convertiti (1 in = 2.54 cm) prima di valutare la regressione.</string>
+    <string name="explain_health_body_fat_note_clamped">La stima grezza (%1$s%%) è scesa sotto il limite inferiore di affidabilità della formula e viene riportata come %2$s%%; il valore non è affidabile a questo estremo.</string>
+    <string name="explain_health_body_fat_note_mass" formatted="false">La massa magra e quella grassa si ricavano dalla percentuale stimata e dalla massa corporea indicata.</string>
+    <string name="explain_health_calorie_note_source">I valori MET sono tratti da %1$s (valori rappresentativi per classe di attività).</string>
+    <string name="explain_health_calorie_note_variability" formatted="false">Il consumo energetico varia con la forma fisica, la tecnica, il terreno e la composizione corporea; consideralo una stima indicativa, non una misurazione.</string>
+    <string name="explain_health_calorie_note_gross_net" formatted="false">Il consumo lordo include l\'energia che avresti speso a riposo; quello netto sottrae un MET (3.5 mL O₂/kg/min, ≈ 1 kcal/kg/h).</string>
+    <string name="explain_health_calorie_note_negative" formatted="false">Il consumo netto è negativo perché il valore MET è inferiore a 1 (meno del metabolismo a riposo).</string>
+
+    <!-- Validazione IMC, formula del grasso corporeo e token delle calorie -->
+    <string name="explain_health_bmi_validation_height_range">L\'altezza deve essere tra 50 cm e 250 cm</string>
+    <string name="explain_health_bmi_validation_height_positive">L\'altezza deve essere maggiore di zero</string>
+    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(abdomen − neck) − 70.041·log₁₀(height) + 36.76\n%2$s: %%BF = 163.205·log₁₀(waist + hip − neck) − 97.684·log₁₀(height) − 78.387</string>
+    <string name="explain_health_calorie_var_energy">energia</string>
+</resources>

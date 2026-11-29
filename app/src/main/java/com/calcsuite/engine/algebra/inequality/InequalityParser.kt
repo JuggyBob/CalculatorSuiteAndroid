@@ -1,9 +1,21 @@
 package com.calcsuite.engine.algebra.inequality
 
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.core.Rat
+import com.calcsuite.engine.algebra.AlgebraFunctionAliases
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
-/** Raised when the input cannot be understood. The message is user-facing. */
-class InequalityParseException(message: String) : Exception(message)
+/**
+ * Raised when the input cannot be understood. The message is the canonical
+ * English text; [l10n] only adds a stable resource key and positional args.
+ */
+class InequalityParseException(
+    message: String,
+    val l10n: EngineErrorMessage? = null,
+) : Exception(message)
+
+private fun parseError(key: String, message: String, vararg args: Any): InequalityParseException =
+    InequalityParseException(message, EngineErrorMessage(key, args.toList()))
 
 /**
  * A relation between two expressions.
@@ -56,8 +68,6 @@ object InequalityParser {
 
     private class Token(val type: T, val text: String, val number: Rat? = null)
 
-    private const val FUNCTIONS = "sqrt,cbrt,abs,ln,log,log2,exp,sin,cos,tan,asin,acos,atan,sign,floor,ceil,round,fact"
-
     /** Deepest expression nesting accepted; deeper input would exhaust the stack. */
     private const val MAX_NESTING_DEPTH = 128
 
@@ -89,11 +99,16 @@ object InequalityParser {
                         }
                     }
                     val text = input.substring(start, i)
-                    val value = try {
-                        Rat.ofDecimal(text)
-                    } catch (_: NumberFormatException) {
-                        throw InequalityParseException("\"$text\" is not a number")
-                    }
+                    // ofDecimal maps malformed/out-of-range literals to zero,
+                    // which would solve a different inequality silently. Use
+                    // the null-safe form and reject the token instead; this
+                    // also covers exponents beyond Rat.MAX_DECIMAL_SCALE.
+                    val value = Rat.ofDecimalOrNull(text)
+                        ?: throw parseError(
+                            EngineErrorKeysAlgebra.INEQUALITY_NOT_A_NUMBER,
+                            "\"$text\" is not a number",
+                            text,
+                        )
                     tokens.add(Token(T.NUMBER, text, value))
                 }
                 c.isLetter() || c == '_' -> {
@@ -115,6 +130,10 @@ object InequalityParser {
                         i++
                     }
                 }
+                c == '≤' || c == '≥' -> {
+                    tokens.add(Token(T.COMPARE, c.toString()))
+                    i++
+                }
                 else -> {
                     val type = when (c) {
                         '+' -> T.PLUS
@@ -128,7 +147,7 @@ object InequalityParser {
                         ']' -> T.RBRACKET
                         ',' -> T.COMMA
                         '|' -> T.PIPE
-                        else -> throw InequalityParseException("\"$c\" is not something this tool understands")
+                        else -> throw parseError(EngineErrorKeysAlgebra.INEQUALITY_UNKNOWN_CHARACTER, "\"$c\" is not something this tool understands", c.toString())
                     }
                     tokens.add(Token(type, c.toString()))
                     i++
@@ -154,7 +173,7 @@ object InequalityParser {
         private inline fun <T> deeper(block: () -> T): T {
             nestingDepth++
             if (nestingDepth > MAX_NESTING_DEPTH) {
-                throw InequalityParseException("The inequality is nested too deeply")
+                throw parseError(EngineErrorKeysAlgebra.INEQUALITY_NESTED_TOO_DEEPLY, "The inequality is nested too deeply")
             }
             return try {
                 block()
@@ -171,7 +190,7 @@ object InequalityParser {
 
         private fun expect(type: T, what: String) {
             if (peek().type != type) {
-                throw InequalityParseException("Expected $what")
+                throw parseError(EngineErrorKeysAlgebra.INEQUALITY_EXPECTED, "Expected $what", what)
             }
             advance()
         }
@@ -198,7 +217,7 @@ object InequalityParser {
                     connectors.add(T.AND)
                 } else break
             }
-            if (chains.isEmpty()) throw InequalityParseException("Enter an inequality to solve")
+            if (chains.isEmpty()) throw parseError(EngineErrorKeysAlgebra.INEQUALITY_ENTER_INEQUALITY, "Enter an inequality to solve")
             if (chains.size == 1) {
                 val parts = chains.first()
                 return if (parts.size == 1) parts.first() else Rel.And(parts)
@@ -222,14 +241,14 @@ object InequalityParser {
         private fun parseChain(): List<Rel.Simple> {
             val first = parseExpression()
             if (peek().type != T.COMPARE) {
-                throw InequalityParseException("An inequality needs a comparison, such as <, >, ≤ or ≥")
+                throw parseError(EngineErrorKeysAlgebra.INEQUALITY_NEEDS_COMPARISON, "An inequality needs a comparison, such as <, >, ≤ or ≥")
             }
             val parts = mutableListOf<Rel.Simple>()
             var previous = first
             while (peek().type == T.COMPARE) {
                 val symbol = advance().text
                 val op = CompareOp.fromSymbol(symbol)
-                    ?: throw InequalityParseException("\"$symbol\" is not a comparison this tool understands")
+                    ?: throw parseError(EngineErrorKeysAlgebra.INEQUALITY_UNKNOWN_COMPARISON, "\"$symbol\" is not a comparison this tool understands", symbol)
                 val right = parseExpression()
                 parts.add(Rel.Simple(previous, op, right))
                 previous = right
@@ -293,6 +312,41 @@ object InequalityParser {
             return base
         }
 
+        /**
+         * Resolves a function spelling against the shared algebra catalog and
+         * stores its canonical name. `sqr`/`square`/`cube`, and `pow` with a
+         * whole-number exponent, become powers so that the solver stays on its
+         * exact rational path instead of scanning a function call.
+         */
+        private fun functionCall(name: String, args: List<IExpr>): IExpr {
+            val expected = AlgebraFunctionAliases.arity(name)
+                ?: throw parseError(EngineErrorKeysAlgebra.INEQUALITY_UNKNOWN_FUNCTION, "Unknown function \"$name\"", name)
+            if (args.size != expected) {
+                val wanted = if (expected == 1) "exactly one argument" else "exactly two arguments"
+                throw parseError(
+                    EngineErrorKeysAlgebra.INEQUALITY_EXPECTED,
+                    "\"$name\" expects $wanted",
+                    wanted,
+                )
+            }
+            val canonical = AlgebraFunctionAliases.canonical(name)
+            return when (canonical) {
+                "sqr" -> IExpr.Pow(args[0], IExpr.Num(Rat.of(2L)))
+                "cube" -> IExpr.Pow(args[0], IExpr.Num(Rat.of(3L)))
+                "pow" -> {
+                    val exponent = (args[1] as? IExpr.Num)?.value?.toBigIntegerOrNull()
+                    if (exponent != null && exponent.abs() <= java.math.BigInteger.valueOf(AlgebraFunctionAliases.MAX_EXACT_EXPONENT.toLong())) {
+                        IExpr.Pow(args[0], IExpr.Num(Rat.of(exponent)))
+                    } else {
+                        // A non-integer exponent is a genuine function: the
+                        // numeric evaluator applies the usual power domain.
+                        IExpr.Call("pow", args)
+                    }
+                }
+                else -> IExpr.Call(canonical, args)
+            }
+        }
+
         private fun parsePrimary(): IExpr {
             val token = peek()
             when (token.type) {
@@ -307,7 +361,7 @@ object InequalityParser {
                     val inner = deeper { parseExpression() }
                     absDepth--
                     if (peek().type != T.PIPE) {
-                        throw InequalityParseException("Absolute value needs a closing |")
+                        throw parseError(EngineErrorKeysAlgebra.INEQUALITY_ABS_NEEDS_CLOSING, "Absolute value needs a closing |")
                     }
                     advance()
                     return IExpr.Call("abs", listOf(inner))
@@ -338,19 +392,16 @@ object InequalityParser {
                             }
                         }
                         expect(T.RPAREN, "a closing bracket")
-                        val lower = name.lowercase()
-                        if (lower !in FUNCTIONS.split(",")) {
-                            throw InequalityParseException("Unknown function \"$name\"")
-                        }
-                        return IExpr.Call(lower, args)
+                        return functionCall(name, args)
                     }
                     return when (name.lowercase()) {
-                        "pi", "π" -> IExpr.Num(Rat.ofDecimal("3.141592653589793"))
+                        "pi", "π", AlgebraFunctionAliases.PI_ALIAS ->
+                            IExpr.Num(Rat.ofDecimal(AlgebraFunctionAliases.PI_TEXT))
                         "e" -> IExpr.Num(Rat.ofDecimal("2.718281828459045"))
                         else -> IExpr.Var(name)
                     }
                 }
-                else -> throw InequalityParseException("\"${token.text}\" is not something this tool understands")
+                else -> throw parseError(EngineErrorKeysAlgebra.INEQUALITY_UNKNOWN_CHARACTER, "\"${token.text}\" is not something this tool understands", token.text)
             }
         }
     }
@@ -364,28 +415,30 @@ object InequalityParser {
      */
     fun parse(input: String, expectedVariables: Int = 1): ParsedInequality {
         val text = input.trim()
-        if (text.isEmpty()) throw InequalityParseException("Enter an inequality to solve")
+        if (text.isEmpty()) throw parseError(EngineErrorKeysAlgebra.INEQUALITY_ENTER_INEQUALITY, "Enter an inequality to solve")
         if (text.any { it == '=' && text.contains("==") }) {
-            throw InequalityParseException("An inequality needs a single comparison, such as <, >, ≤ or ≥")
+            throw parseError(EngineErrorKeysAlgebra.INEQUALITY_NEEDS_SINGLE_COMPARISON, "An inequality needs a single comparison, such as <, >, ≤ or ≥")
         }
         return try {
             val parser = Parser(tokenize(text))
             val relation = parser.parseSystem()
             val variables = relationVariables(relation)
             if (variables.size > expectedVariables) {
-                throw InequalityParseException(
+                throw parseError(
+                    EngineErrorKeysAlgebra.INEQUALITY_TOO_MANY_VARIABLES,
                     "This tool solves in one variable, but the input mentions ${variables.joinToString(", ")}",
+                    variables.joinToString(", "),
                 )
             }
             if (variables.isEmpty()) {
-                throw InequalityParseException("The inequality needs a variable, for example x")
+                throw parseError(EngineErrorKeysAlgebra.INEQUALITY_NEEDS_VARIABLE, "The inequality needs a variable, for example x")
             }
             val ordered = variables.sortedBy { VARIABLE_ORDER.indexOf(it).let { if (it < 0) 99 else it } }
             ParsedInequality(relation, ordered.first(), ordered, parser.chainCount, countRelations(relation))
         } catch (_: StackOverflowError) {
             // A last resort if a future grammar change adds recursion the depth
             // counter does not cover. Keep the parser's existing error shape.
-            throw InequalityParseException("The inequality is nested too deeply")
+            throw parseError(EngineErrorKeysAlgebra.INEQUALITY_NESTED_TOO_DEEPLY, "The inequality is nested too deeply")
         }
     }
 

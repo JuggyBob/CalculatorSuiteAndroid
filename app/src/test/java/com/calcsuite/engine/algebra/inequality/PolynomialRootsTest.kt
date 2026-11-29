@@ -84,6 +84,15 @@ class PolynomialRootsTest {
         assertEquals(listOf("−√2", "√2"), roots.map { it.display })
     }
 
+    @Test fun aNegativeLeadingCoefficientKeepsIrrationalRootLabelsInOrder() {
+        // -x² + 2 = 0 still has −√2 and +√2; the signed denominator 2a
+        // must not reverse the radical labels.
+        val roots = PolynomialRoots.realRoots(poly(2, 0, -1))
+        assertEquals(listOf("−√2", "√2"), roots.map { it.display })
+        assertEquals(-Math.sqrt(2.0), roots[0].value, 1e-12)
+        assertEquals(Math.sqrt(2.0), roots[1].value, 1e-12)
+    }
+
     @Test fun aPolynomialWithNoRealRootsHasNone() {
         assertTrue(PolynomialRoots.realRoots(poly(1, 0, 1)).isEmpty())
     }

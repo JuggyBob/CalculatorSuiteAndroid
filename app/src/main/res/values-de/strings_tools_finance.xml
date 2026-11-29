@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche UI-Texte für die Finanzwerkzeuge. Werkzeug-IDs, Währungscodes,
+    Einheitensymbole, Formeln und Engine-Meldungen sind keine
+    Übersetzungsressourcen und bleiben aus dieser Datei ausgenommen.
+-->
+<resources>
+    <!-- Gemeinsame Finanztexte -->
+    <string name="tools_finance_error_valid_number">Geben Sie eine gültige Zahl ein</string>
+    <string name="tools_finance_error_valid_amount">Geben Sie einen gültigen Betrag ein</string>
+    <string name="tools_finance_error_valid_rate">Geben Sie einen gültigen Zinssatz ein</string>
+    <string name="tools_finance_error_valid_percentage">Geben Sie einen gültigen Prozentwert ein</string>
+    <string name="tools_finance_error_whole_number">Geben Sie eine ganze Zahl ein</string>
+    <string name="tools_finance_error_amount_negative">Der Betrag darf nicht negativ sein</string>
+    <string name="tools_finance_error_rate_negative">Der Zinssatz darf nicht negativ sein</string>
+    <string name="tools_finance_principal">Kapital</string>
+    <string name="tools_finance_interest_label">Zinsen</string>
+    <string name="tools_finance_annual_interest_rate">Jährlicher Zinssatz</string>
+    <string name="tools_finance_total">Gesamt</string>
+    <string name="tools_finance_breakdown">Aufschlüsselung</string>
+    <string name="tools_finance_all">Alle</string>
+    <string name="tools_finance_unit_years">Jahre</string>
+    <string name="tools_finance_unit_months">Monate</string>
+    <string name="tools_finance_duration_years">Jahre</string>
+    <string name="tools_finance_duration_months">Monate</string>
+
+    <!-- Dimensions- und Verkaufseinheiten, die in lokalisierte Vorlagen eingesetzt werden. -->
+    <string name="tools_finance_dimension_mass">Masse</string>
+    <string name="tools_finance_dimension_volume">Volumen</string>
+    <string name="tools_finance_dimension_count">Stückzahl</string>
+    <string name="tools_finance_dimension_length">Länge</string>
+    <string name="tools_finance_unit_grams">Gramm</string>
+    <string name="tools_finance_unit_kilograms">Kilogramm</string>
+    <string name="tools_finance_unit_ounces">Unzen</string>
+    <string name="tools_finance_unit_pounds">Pfund</string>
+    <string name="tools_finance_unit_millilitres">Milliliter</string>
+    <string name="tools_finance_unit_litres">Liter</string>
+    <string name="tools_finance_unit_fluid_ounces_us">US-Flüssigunzen</string>
+    <string name="tools_finance_unit_cups_metric">Metrische Tassen (250 mL)</string>
+    <string name="tools_finance_unit_items">Stück</string>
+    <string name="tools_finance_unit_packs">Packungen</string>
+    <string name="tools_finance_unit_millimetres">Millimeter</string>
+    <string name="tools_finance_unit_centimetres">Zentimeter</string>
+    <string name="tools_finance_unit_metres">Meter</string>
+    <string name="tools_finance_unit_inches">Zoll</string>
+    <string name="tools_finance_unit_feet">Fuß</string>
+    <!-- Formelwörter, die als Argumente übergeben werden, damit die Schreibweise unverändert bleibt. -->
+    <string name="tools_finance_token_payment">Rate</string>
+    <string name="tools_finance_token_net">netto</string>
+    <string name="tools_finance_token_gross">brutto</string>
+    <string name="tools_finance_token_rate">Satz</string>
+
+    <!-- Währungsumrechnung -->
+    <string name="tools_finance_currency_error_rates_unavailable">Kurse sind noch nicht verfügbar — tippen Sie auf „Aktualisieren“, um sie herunterzuladen</string>
+    <string name="tools_finance_currency_from">Von</string>
+    <string name="tools_finance_currency_to">Nach</string>
+    <string name="tools_finance_currency_search_placeholder">Code, Name oder Symbol suchen</string>
+    <string name="tools_finance_currency_swap_cd">Währungen tauschen</string>
+    <string name="tools_finance_currency_amount">Betrag</string>
+    <string name="tools_finance_currency_converted_amount">Umgerechneter Betrag</string>
+    <plurals name="tools_finance_currency_settled_to">
+        <item quantity="one">Gerundet auf %1$d Dezimalstelle für %2$s</item>
+        <item quantity="other">Gerundet auf %1$d Dezimalstellen für %2$s</item>
+    </plurals>
+    <string name="tools_finance_currency_rate_label">1 %1$s =</string>
+    <string name="tools_finance_currency_rate">Kurs</string>
+    <string name="tools_finance_currency_full_precision_rate">Kurs mit voller Genauigkeit</string>
+    <string name="tools_finance_currency_rate_data">Kursdaten</string>
+    <string name="tools_finance_currency_last_updated">Zuletzt aktualisiert</string>
+    <string name="tools_finance_currency_fetched">Abgerufen</string>
+    <string name="tools_finance_currency_provider_update">Anbieteraktualisierung</string>
+    <string name="tools_finance_currency_source">Quelle</string>
+    <string name="tools_finance_currency_source_label">open.er-api.com (%1$s)</string>
+    <string name="tools_finance_currency_provider_reference_rates">Referenzkurse</string>
+    <string name="tools_finance_currency_rates_stale">Die Kurse stammen vom %1$s — tippen Sie auf „Aktualisieren“ für aktuelle Kurse</string>
+    <string name="tools_finance_currency_cached_rates">Zwischengespeicherte Kurse werden angezeigt, abgerufen %1$s.</string>
+    <string name="tools_finance_currency_no_cached_rates">Noch keine zwischengespeicherten Kurse. Tippen Sie auf „Aktualisieren“, um Referenzkurse herunterzuladen (Internet erforderlich).</string>
+    <string name="tools_finance_currency_refreshing">Wird aktualisiert…</string>
+    <string name="tools_finance_currency_refresh">Aktualisieren</string>
+    <string name="tools_finance_currency_keeping_rates">Die aktuellen Kurse bleiben während des Downloads sichtbar…</string>
+    <string name="tools_finance_currency_reference_rates_note">Dies sind täglich veröffentlichte Referenzkurse nur zur Information. Banken, Kartenanbieter und Transferdienste fügen eigene Margen und Gebühren hinzu, sodass der tatsächlich erhaltene Kurs abweicht.</string>
+
+    <!-- Zinsen -->
+    <string name="tools_finance_error_principal_required">Geben Sie das Kapital ein</string>
+    <string name="tools_finance_error_principal_negative">Das Kapital darf nicht negativ sein</string>
+    <string name="tools_finance_error_rate_required">Geben Sie den Zinssatz ein</string>
+    <string name="tools_finance_error_duration_required">Geben Sie die Dauer ein</string>
+    <string name="tools_finance_error_duration_negative">Die Dauer darf nicht negativ sein</string>
+    <string name="tools_finance_error_contribution_negative">Die Einzahlung darf nicht negativ sein</string>
+    <string name="tools_finance_interest_type">Art der Verzinsung</string>
+    <string name="tools_finance_interest_duration">Dauer</string>
+    <string name="tools_finance_interest_duration_unit">Dauereinheit</string>
+    <string name="tools_finance_interest_compounding">Zinseszins</string>
+    <string name="tools_finance_interest_regular_contributions">Regelmäßige Einzahlungen</string>
+    <string name="tools_finance_interest_contribution_amount">Betrag der Einzahlung</string>
+    <string name="tools_finance_interest_contribution_frequency">Häufigkeit der Einzahlungen</string>
+    <string name="tools_finance_interest_timing_end">Ende der Periode</string>
+    <string name="tools_finance_interest_timing_beginning">Beginn</string>
+    <string name="tools_finance_interest_contribution_timing">Zeitpunkt der Einzahlung</string>
+    <string name="tools_finance_interest_timing_note">Einzahlungen zu Beginn der Periode erzielen eine zusätzliche Zinsperiode (Annuität im Voraus).</string>
+    <string name="tools_finance_interest_final_amount">Endbetrag</string>
+    <string name="tools_finance_interest_caption_simple">Einfache Zinsen: lineares Wachstum, keine Zinseszinsen</string>
+    <string name="tools_finance_interest_caption_compound">%1$s, %2$s</string>
+    <string name="tools_finance_interest_caption_compound_contrib">%1$s, %2$s, plus regelmäßige Einzahlungen</string>
+    <string name="tools_finance_interest_summary">Zusammenfassung</string>
+    <string name="tools_finance_interest_earned">Erzielte Zinsen</string>
+    <string name="tools_finance_interest_total_contributed">Gesamte Einzahlungen</string>
+    <string name="tools_finance_interest_ear">Effektiver Jahreszins / APY</string>
+    <string name="tools_finance_interest_compounding_periods">Zinsperioden</string>
+    <string name="tools_finance_interest_approx_note">≈ Stetige Verzinsung oder eine gebrochene Anzahl von Perioden hat keinen exakten Dezimalwert; der letzte Schritt verwendet doppelte Genauigkeit. Ganzzahlige Perioden bleiben exakt.</string>
+    <string name="tools_finance_interest_comparison_title">Einfache Zinsen vs. Zinseszins (ohne Einzahlungen)</string>
+    <string name="tools_finance_interest_simple_interest">Einfache Zinsen</string>
+    <string name="tools_finance_interest_compound_interest">Zinseszinsen</string>
+    <string name="tools_finance_interest_difference">Unterschied</string>
+    <string name="tools_finance_interest_growth_title">Wachstum im Zeitverlauf</string>
+    <string name="tools_finance_interest_growth_with_contrib_title">Wachstum im Zeitverlauf (mit Einzahlungen)</string>
+    <plurals name="tools_finance_interest_after_years">
+        <item quantity="one">Nach %1$d Jahr</item>
+        <item quantity="other">Nach %1$d Jahren</item>
+    </plurals>
+    <string name="tools_finance_interest_note">Die Zinsen werden mit 20-stelliger Dezimalarithmetik berechnet; Zins- und Steuerregeln Ihrer Bank können abweichen, und Inflation ist nicht berücksichtigt.</string>
+    <string name="tools_finance_interest_saved_simple">%1$s zu %2$s%% für %3$s %4$s, einfache Zinsen</string>
+    <string name="tools_finance_interest_saved_compound">%1$s zu %2$s%% für %3$s %4$s, %5$s</string>
+
+    <!-- Darlehen -->
+    <string name="tools_finance_loan_monthly">Monatlich</string>
+    <string name="tools_finance_loan_semi_monthly">Zweimal monatlich</string>
+    <string name="tools_finance_loan_bi_weekly">Alle zwei Wochen</string>
+    <string name="tools_finance_loan_weekly">Wöchentlich</string>
+    <string name="tools_finance_loan_quarterly">Vierteljährlich</string>
+    <string name="tools_finance_loan_semi_annual">Halbjährlich</string>
+    <string name="tools_finance_loan_annual">Jährlich</string>
+    <string name="tools_finance_loan_custom">Benutzerdefiniert…</string>
+    <string name="tools_finance_unit_per_month">pro Monat</string>
+    <string name="tools_finance_unit_twice_a_month">zweimal monatlich</string>
+    <string name="tools_finance_unit_every_2_weeks">alle 2 Wochen</string>
+    <string name="tools_finance_unit_per_week">pro Woche</string>
+    <string name="tools_finance_unit_per_quarter">pro Quartal</string>
+    <string name="tools_finance_unit_per_half_year">pro Halbjahr</string>
+    <string name="tools_finance_unit_per_year">pro Jahr</string>
+    <string name="tools_finance_unit_per_period">pro Periode</string>
+    <string name="tools_finance_loan_error_amount_required">Geben Sie den Darlehensbetrag ein</string>
+    <string name="tools_finance_loan_error_principal_positive">Das Kapital muss größer als null sein</string>
+    <string name="tools_finance_loan_error_rate_required">Geben Sie den jährlichen Zinssatz ein</string>
+    <string name="tools_finance_loan_error_rate_negative">Der Zinssatz darf nicht negativ sein</string>
+    <string name="tools_finance_loan_error_term_required">Geben Sie die Laufzeit ein</string>
+    <string name="tools_finance_loan_error_valid_years">Geben Sie eine gültige Anzahl von Jahren ein</string>
+    <string name="tools_finance_loan_error_term_positive">Die Laufzeit muss größer als null sein</string>
+    <string name="tools_finance_loan_error_payments_required">Geben Sie die Anzahl der Raten ein</string>
+    <string name="tools_finance_loan_error_at_least_one_payment">Das Darlehen muss mindestens eine Rate haben</string>
+    <string name="tools_finance_loan_error_ppy_required">Geben Sie die Raten pro Jahr ein</string>
+    <string name="tools_finance_loan_error_ppy_range">Zwischen 1 und 366</string>
+    <string name="tools_finance_loan_error_extra_negative">Die Sondertilgung darf nicht negativ sein</string>
+    <string name="tools_finance_loan_error_oneoff_negative">Die einmalige Sondertilgung darf nicht negativ sein</string>
+    <string name="tools_finance_loan_error_min_one">Mindestens 1</string>
+    <string name="tools_finance_loan_amount">Darlehensbetrag</string>
+    <string name="tools_finance_loan_payment_frequency">Zahlungsintervall</string>
+    <string name="tools_finance_loan_payments_per_year">Raten pro Jahr</string>
+    <string name="tools_finance_loan_term_years">Laufzeit in Jahren</string>
+    <string name="tools_finance_loan_no_of_payments">Anzahl der Raten</string>
+    <string name="tools_finance_loan_term">Darlehenslaufzeit</string>
+    <string name="tools_finance_loan_term_field">Laufzeit</string>
+    <string name="tools_finance_loan_number_of_payments">Anzahl der Raten</string>
+    <string name="tools_finance_loan_extra_payments">Sondertilgungen</string>
+    <string name="tools_finance_loan_extra_per_payment">Zusätzliche Tilgung je Rate</string>
+    <string name="tools_finance_loan_oneoff_extra">Einmalige Sondertilgung</string>
+    <string name="tools_finance_loan_oneoff_period">Sondertilgung in Periode</string>
+    <string name="tools_finance_loan_scheduled_payment">Regelmäßige Rate</string>
+    <string name="tools_finance_loan_payment_clipboard_label">Rate</string>
+    <string name="tools_finance_loan_payoff_caption">Getilgt in %1$s (%2$d Raten); die letzte Rate gleicht Cent-Rundungen aus</string>
+    <string name="tools_finance_loan_totals">Darlehenssummen</string>
+    <string name="tools_finance_loan_total_paid">Insgesamt gezahlt</string>
+    <string name="tools_finance_loan_total_interest">Gesamte Zinsen</string>
+    <string name="tools_finance_loan_payoff_time">Tilgungsdauer</string>
+    <string name="tools_finance_loan_contractual_payments">Vertragliche Raten</string>
+    <string name="tools_finance_loan_zero_interest_value" formatted="false">Keine — 0% Zinssatz</string>
+    <string name="tools_finance_loan_final_payment">Schlussrate</string>
+    <string name="tools_finance_loan_extra_effect_title">Auswirkung der Sondertilgungen</string>
+    <string name="tools_finance_loan_interest_saved">Ersparte Zinsen</string>
+    <string name="tools_finance_loan_payoff_shortened">Verkürzung der Tilgungsdauer um</string>
+    <string name="tools_finance_loan_shortened_value">%1$s (%2$d Raten)</string>
+    <string name="tools_finance_loan_without_extras">Ohne Sondertilgungen</string>
+    <string name="tools_finance_loan_total_interest_unit">gesamte Zinsen</string>
+    <string name="tools_finance_loan_step_rate">i = %1$s%% ÷ 100 ÷ %2$d = %3$s pro Periode</string>
+    <string name="tools_finance_loan_step_payments">n = %1$d Raten</string>
+    <string name="tools_finance_loan_step_payment">payment = P × i ÷ (1 - (1 + i)^-n) = %1$s %2$s</string>
+    <!-- Nur das einleitende Wort ist Prosa; P, i und n bleiben Schreibweise. -->
+    <string name="tools_finance_loan_step_payment_localized">%1$s = P × i ÷ (1 − (1 + i)^−n) = %2$s %3$s</string>
+    <plurals name="tools_finance_loan_schedule_title">
+        <item quantity="one">Tilgungsplan (%1$d Zeile angezeigt)</item>
+        <item quantity="other">Tilgungsplan (%1$d Zeilen angezeigt)</item>
+    </plurals>
+    <string name="tools_finance_loan_show_periods">Perioden anzeigen</string>
+    <string name="tools_finance_loan_period">Periode %1$d</string>
+    <string name="tools_finance_loan_schedule_detail">Zinsen %1$s · Rest %2$s</string>
+    <string name="tools_finance_loan_saved_base">%1$s zu %2$s%% · %3$s · %4$d Raten</string>
+    <string name="tools_finance_loan_saved_extras">%1$s zu %2$s%% · %3$s · %4$d Raten mit Sondertilgungen</string>
+
+    <!-- Umsatzsteuer -->
+    <string name="tools_finance_tax_error_amount_required">Geben Sie einen Betrag ein</string>
+    <string name="tools_finance_tax_error_rate_required">Geben Sie den Steuersatz ein</string>
+    <string name="tools_finance_tax_error_rate_blank">Geben Sie einen Steuersatz ein</string>
+    <string name="tools_finance_tax_default_state">Bundesstaat</string>
+    <string name="tools_finance_tax_net_amount">Nettobetrag (vor Steuer)</string>
+    <string name="tools_finance_tax_gross_amount">Bruttobetrag (mit Steuer)</string>
+    <string name="tools_finance_tax_gross_short">Brutto (mit Steuer)</string>
+    <string name="tools_finance_tax_net_short">Netto (ohne Steuer)</string>
+    <string name="tools_finance_tax_add">Steuer hinzufügen</string>
+    <string name="tools_finance_tax_extract">Steuer herausrechnen</string>
+    <string name="tools_finance_tax_question">Was möchten Sie tun?</string>
+    <string name="tools_finance_tax_split_rate">Steuersatz in Bestandteile aufteilen</string>
+    <string name="tools_finance_tax_split_description">Sätze von Bundesstaat + Stadt + Kreis, jeweils auf dieselbe Nettobasis angewendet</string>
+    <string name="tools_finance_tax_rate">Steuersatz</string>
+    <string name="tools_finance_tax_components">Steuerbestandteile</string>
+    <string name="tools_finance_tax_component_name">Name</string>
+    <string name="tools_finance_tax_component_rate">Satz</string>
+    <string name="tools_finance_tax_remove_component_cd">Bestandteil %1$d entfernen</string>
+    <string name="tools_finance_tax_add_component">Bestandteil hinzufügen</string>
+    <string name="tools_finance_tax_exact_caption">Exakter Wert — die Quittungszeilen unten sind auf ganze Cent gerundet</string>
+    <string name="tools_finance_tax_exact_caption_components">Exakter Wert — die Zeilen der Bestandteile unten sind auf ganze Cent gerundet</string>
+    <string name="tools_finance_tax_receipt">Quittung</string>
+    <string name="tools_finance_tax_net">Netto</string>
+    <string name="tools_finance_tax_tax">Steuer</string>
+    <string name="tools_finance_tax_rate_applied">Angewendeter Satz</string>
+    <string name="tools_finance_tax_tax_exact">Steuer (exakt)</string>
+    <string name="tools_finance_tax_component_row_label">%1$s (%2$s%%)</string>
+    <string name="tools_finance_tax_total_tax">Gesamtsteuer</string>
+    <string name="tools_finance_tax_combined_rate">Gesamtsatz</string>
+    <string name="tools_finance_tax_extract_note">Beim Herausrechnen wird der eingegebene Betrag als steuerinklusiv behandelt und netto = brutto ÷ (1 + Satz) zurückgerechnet: Die Steuer war bereits im Preis enthalten.</string>
+    <!-- Formelwörter sind Argumente; Schreibweise und Symbole bleiben literal. -->
+    <string name="tools_finance_tax_extract_note_localized">Beim Herausrechnen wird der eingegebene Betrag als steuerinklusiv behandelt und %1$s = %2$s ÷ (1 + %3$s) zurückgerechnet: Die Steuer war bereits im Preis enthalten.</string>
+    <string name="tools_finance_tax_disclaimer_note">Steuerregeln, Ausnahmen und Rundungen unterscheiden sich nach Land und Geschäft; dieses Werkzeug führt nur die Berechnung durch und ist keine Steuerberatung.</string>
+    <string name="tools_finance_tax_saved_single">%1$s zu %2$s%% %3$s</string>
+    <string name="tools_finance_tax_saved_added">hinzugefügte Steuer</string>
+    <string name="tools_finance_tax_saved_extracted">herausgerechnete Steuer</string>
+    <string name="tools_finance_tax_saved_multiple">%1$s mit %2$d Steuerbestandteilen %3$s</string>
+    <string name="tools_finance_tax_saved_multiple_added">hinzugefügt</string>
+    <string name="tools_finance_tax_saved_multiple_extracted">herausgerechnet</string>
+
+    <!-- Trinkgeld -->
+    <string name="tools_finance_tip_error_bill_required">Geben Sie den Rechnungsbetrag ein</string>
+    <string name="tools_finance_tip_error_bill_negative">Die Rechnung darf nicht negativ sein</string>
+    <string name="tools_finance_tip_error_tax_negative">Die Steuer darf nicht negativ sein</string>
+    <string name="tools_finance_tip_error_tip_negative">Der Trinkgeld-Prozentsatz darf nicht negativ sein</string>
+    <string name="tools_finance_tip_error_people_required">Geben Sie die Anzahl der Personen ein</string>
+    <string name="tools_finance_tip_error_min_people">Mindestens eine Person ist erforderlich</string>
+    <plurals name="tools_finance_tip_error_max_people">
+        <item quantity="one">Höchstens %1$d Person</item>
+        <item quantity="other">Höchstens %1$d Personen</item>
+    </plurals>
+    <string name="tools_finance_tip_bill">Rechnung (vor Steuer)</string>
+    <string name="tools_finance_tip_tax">Steuer (optional)</string>
+    <string name="tools_finance_tip_tip">Trinkgeld</string>
+    <string name="tools_finance_tip_preset">%1$s%%</string>
+    <string name="tools_finance_tip_split_between">Aufteilen auf</string>
+    <string name="tools_finance_tip_on_pre_tax">Trinkgeld vom Betrag vor Steuer</string>
+    <string name="tools_finance_tip_pre_tax_description">Aus: Der Trinkgeld-Prozentsatz wird auf Rechnung + Steuer angewendet</string>
+    <string name="tools_finance_tip_round_total">Gesamtbetrag runden</string>
+    <string name="tools_finance_tip_rounding_none">Keine Rundung</string>
+    <string name="tools_finance_tip_rounding_nearest_005">Auf 0.05 runden</string>
+    <string name="tools_finance_tip_rounding_nearest_100">Auf 1.00 runden</string>
+    <string name="tools_finance_tip_total_to_pay">Zu zahlender Gesamtbetrag</string>
+    <string name="tools_finance_tip_rounded_caption">Ungerundet %1$s → gerundet auf %2$s; das Trinkgeld gleicht den Unterschied aus</string>
+    <string name="tools_finance_tip_caption">Das Trinkgeld gleicht Cent-Rundungen aus; die Anteile unten ergeben genau den Gesamtbetrag</string>
+    <string name="tools_finance_tip_bill_row">Rechnung</string>
+    <string name="tools_finance_tip_tip_row">Trinkgeld (%1$s%%)</string>
+    <string name="tools_finance_tip_applied_to">Trinkgeld berechnet auf</string>
+    <string name="tools_finance_tip_unit_pre_tax">(vor Steuer)</string>
+    <string name="tools_finance_tip_unit_bill_tax">(Rechnung + Steuer)</string>
+    <string name="tools_finance_tip_rounding_adjustment">Rundungsausgleich</string>
+    <string name="tools_finance_tip_even_split">Gleiche Aufteilung</string>
+    <string name="tools_finance_tip_uneven_pill">%1$d von %2$d zahlen einen Cent mehr</string>
+    <string name="tools_finance_tip_split_title">Aufteilung auf %1$d</string>
+    <string name="tools_finance_tip_per_person">Pro Person</string>
+    <string name="tools_finance_tip_tip_per_person">Trinkgeld pro Person</string>
+    <string name="tools_finance_tip_person_row">Person %1$d — Trinkgeld %2$s</string>
+    <string name="tools_finance_tip_person_clipboard_label">Person %1$d</string>
+    <string name="tools_finance_tip_note">Trinkgeldgewohnheiten unterscheiden sich nach Land und Lokalität; die Prozentsätze sind eine Wahl, und der Rechner führt nur die Berechnung durch.</string>
+    <string name="tools_finance_tip_saved">Rechnung %1$s, Trinkgeld %2$s%%, Aufteilung auf %3$d</string>
+
+    <!-- Stückpreis -->
+    <string name="tools_finance_unit_price_error_price">Geben Sie einen gültigen Preis ein</string>
+    <string name="tools_finance_unit_price_error_quantity">Geben Sie eine gültige Menge ein</string>
+    <string name="tools_finance_unit_price_product">Produkt %1$d</string>
+    <string name="tools_finance_unit_price_compare_by">Preise vergleichen nach</string>
+    <string name="tools_finance_unit_price_dimension_note">Vergleichen Sie nur Produkte derselben Größe: Masse (pro kg), Volumen (pro L), Stückzahl (pro Stück) oder Länge (pro m).</string>
+    <string name="tools_finance_unit_price_name">Name (optional)</string>
+    <string name="tools_finance_unit_price_name_placeholder">z. B. Mehl</string>
+    <string name="tools_finance_unit_price_remove_cd">Produkt %1$d entfernen</string>
+    <string name="tools_finance_unit_price_price">Preis</string>
+    <string name="tools_finance_unit_price_quantity">Menge</string>
+    <string name="tools_finance_unit_price_unit">Einheit</string>
+    <string name="tools_finance_unit_price_discount">Rabatt (optional)</string>
+    <string name="tools_finance_unit_price_add_product">Produkt hinzufügen</string>
+    <string name="tools_finance_unit_price_empty">Geben Sie für mindestens ein Produkt einen Preis und eine Menge ein.</string>
+    <string name="tools_finance_unit_price_best_value">Bester Preis</string>
+    <string name="tools_finance_unit_price_clipboard_label">Stückpreis</string>
+    <string name="tools_finance_unit_price_per_base">pro %1$s</string>
+    <string name="tools_finance_unit_price_best_caption">%1$s: %2$s für %3$s %4$s = %5$s %6$s</string>
+    <plurals name="tools_finance_unit_price_saved_title">
+        <item quantity="one">%1$d Produkt, verglichen nach %2$s</item>
+        <item quantity="other">%1$d Produkte, verglichen nach %2$s</item>
+    </plurals>
+    <string name="tools_finance_unit_price_saved_best">Bester Preis: %1$s zu %2$s pro %3$s</string>
+    <string name="tools_finance_unit_price_cheapest">Günstigster: %1$s</string>
+    <plurals name="tools_finance_unit_price_comparable_count">
+        <item quantity="one">%1$d vergleichbares Produkt</item>
+        <item quantity="other">%1$d vergleichbare Produkte</item>
+    </plurals>
+    <string name="tools_finance_unit_price_row_label">#%1$d %2$s — %3$s für %4$s %5$s</string>
+    <string name="tools_finance_unit_price_row_label_discount">#%1$d %2$s — %3$s für %4$s %5$s (nach %6$s%% Rabatt)</string>
+    <string name="tools_finance_unit_price_discount_note">Rabatte werden vor der Normierung auf den Preis angewendet, und die Rangfolge verwendet stets den normierten Stückpreis — eine größere Packung ist nicht automatisch günstiger.</string>
+
+    <!-- Gerätebezogen: Zinsmoden und Verzinsungshäufigkeiten -->
+    <string name="tools_finance_interest_mode_simple">Einfach</string>
+    <string name="tools_finance_interest_mode_compound">Zinseszins</string>
+    <string name="tools_finance_frequency_annual">Jährlich</string>
+    <string name="tools_finance_frequency_semiannual">Halbjährlich</string>
+    <string name="tools_finance_frequency_quarterly">Vierteljährlich</string>
+    <string name="tools_finance_frequency_monthly">Monatlich</string>
+    <string name="tools_finance_frequency_weekly">Wöchentlich</string>
+    <string name="tools_finance_frequency_daily">Täglich</string>
+    <string name="tools_finance_frequency_continuous">Stetig</string>
+    <string name="tools_finance_tax_default_city">Stadt</string>
+</resources>

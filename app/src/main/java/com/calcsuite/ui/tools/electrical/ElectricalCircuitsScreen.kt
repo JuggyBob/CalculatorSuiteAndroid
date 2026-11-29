@@ -1,17 +1,29 @@
 package com.calcsuite.ui.tools.electrical
 
+import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Redo
-import androidx.compose.material.icons.filled.Undo
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -19,246 +31,556 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
-import com.calcsuite.engine.electrical.ComponentKind
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.data.CircuitPreset
+import com.calcsuite.data.PresetError
+import com.calcsuite.data.PresetLimits
+import com.calcsuite.data.PresetNames
+import com.calcsuite.data.PresetNameResult
 import com.calcsuite.engine.electrical.Circuit
 import com.calcsuite.engine.electrical.CircuitCodec
 import com.calcsuite.engine.electrical.CircuitExamples
 import com.calcsuite.engine.electrical.CircuitExplainer
-import com.calcsuite.engine.electrical.CircuitValidator
+import com.calcsuite.engine.electrical.CircuitEditor as EngineCircuitEditor
+import com.calcsuite.engine.electrical.CircuitEditorState as EngineCircuitEditorState
 import com.calcsuite.engine.electrical.CircuitState
+import com.calcsuite.engine.electrical.CircuitValidator
 import com.calcsuite.engine.electrical.DcSolution
-import com.calcsuite.engine.electrical.ElectricalCalculators
 import com.calcsuite.ui.LocalApp
 import com.calcsuite.ui.components.ActionButton
 import com.calcsuite.ui.components.ActionRow
-import com.calcsuite.ui.components.ExplanationSections
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.Option
+import com.calcsuite.ui.components.PlainField
 import com.calcsuite.ui.components.ResultCard
-import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SelectField
 import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
+import com.calcsuite.ui.components.rememberBackground
+import com.calcsuite.ui.i18n.localizedEngineErrorWithTokens
+import com.calcsuite.ui.i18n.localizedText
 import com.calcsuite.ui.tools.ToolArgs
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-/**
- * The two things the tool offers: the circuit builder and the calculators.
- */
-private enum class ElectricalTab(val label: String) {
-    BUILDER("Circuit builder"),
-    CALCULATORS("Calculators"),
+private enum class ElectricalTab(@StringRes val labelRes: Int) {
+    BUILDER(R.string.tools_electrical_tab_builder),
+    CALCULATORS(R.string.tools_electrical_tab_calculators),
 }
 
-/**
- * The Electrical Circuits tool.
- *
- * The builder is the main part: parts are put on the canvas, they are
- * wired together, and the circuit is worked out. The calculators are for
- * the ordinary questions that do not need a circuit to be drawn.
- */
+/** Read-only document page plus the full-screen editor overlay host. */
 @Composable
 fun ElectricalCircuitsScreen(args: ToolArgs) {
-    var tab by rememberSaveable { mutableStateOf(ElectricalTab.BUILDER.name) }
-    val current = ElectricalTab.entries.firstOrNull { it.name == tab } ?: ElectricalTab.BUILDER
+    var saved by rememberSaveable(stateSaver = CircuitEditorSaver.saver) {
+        mutableStateOf(CircuitEditorSavedState())
+    }
+    val latest by rememberUpdatedState(saved)
+    val current = ElectricalTab.entries.firstOrNull { it.name == saved.selectedTab } ?: ElectricalTab.BUILDER
+    val container = LocalApp.current
+    val scope = rememberCoroutineScope()
+    val controller = remember(args.tool.id) { CircuitDocumentController(container.circuits, args.tool.id) }
+    val saveError by controller.error.collectAsState()
+    var restored by remember(args.tool.id) { mutableStateOf(false) }
+    val handedOver = remember(args.tool.id) {
+        args.prefillValues["circuit"]?.let(CircuitCodec::decode)
+    }
 
-    ToolScaffold(
-        title = args.tool.title,
-        subtitle = args.tool.description,
-        onBack = args.onBack,
-        favorite = args.favorite,
-        onToggleFavorite = args.onToggleFavorite,
-    ) {
-        SegmentedChoice(
-            label = "What to do",
-            options = ElectricalTab.entries.map { it.name to it.label },
-            selected = current.name,
-            onSelect = { tab = it },
+    // Presets live in their own DataStore key. The controller observes it for
+    // the lifetime of this screen and is never a writer of circuit_<toolId>.
+    val presetController = remember(args.tool.id) {
+        CircuitPresetController(container.circuitPresets, args.tool.id)
+    }
+    val presets by presetController.presets.collectAsState()
+    val presetCorrupt by presetController.corrupt.collectAsState()
+    val presetError by presetController.error.collectAsState()
+    var presetSheetOpen by remember(args.tool.id) { mutableStateOf(false) }
+    var presetDialog by remember(args.tool.id) { mutableStateOf<PresetDialog?>(null) }
+    var presetName by remember(args.tool.id) { mutableStateOf("") }
+    var presetOpenToken by remember(args.tool.id) { mutableStateOf(0) }
+
+    DisposableEffect(args.tool.id) {
+        onDispose { presetController.close() }
+    }
+
+    // The sheet is above the page but below the full-screen editor; system
+    // back closes it before leaving the tool.
+    BackHandler(enabled = presetSheetOpen) { presetSheetOpen = false }
+
+    fun applyPreset(circuit: Circuit) {
+        saved = saved.copy(
+            editor = EngineCircuitEditor.replaceCircuit(saved.editor, circuit),
+            editorOpen = false,
+            hasDocument = true,
         )
-        if (current == ElectricalTab.BUILDER) {
-            CircuitBuilder(args)
-        } else {
-            ElectricalCalculatorsPanel(args)
+        presetOpenToken += 1
+        presetSheetOpen = false
+        presetDialog = null
+    }
+
+    fun openPreset(preset: CircuitPreset) {
+        val circuit = presetController.decode(preset) ?: return
+        val currentCircuit = saved.editor.circuit
+        when {
+            currentCircuit.isEmpty -> applyPreset(circuit)
+            currentCircuit == circuit -> presetSheetOpen = false
+            else -> presetDialog = PresetDialog.Replace(preset, circuit)
+        }
+    }
+
+    LaunchedEffect(args.tool.id) {
+        when {
+            handedOver != null -> saved = saved.copy(
+                editor = EngineCircuitEditor.replaceCircuit(saved.editor, handedOver),
+                hasDocument = true,
+            )
+            !saved.hasDocument -> {
+                val raw = container.circuits.circuit(args.tool.id).first()
+                val restoredCircuit = controller.restore(raw)
+                if (restoredCircuit != null) {
+                    saved = saved.copy(editor = saved.editor.copy(circuit = restoredCircuit), hasDocument = true)
+                } else {
+                    saved = saved.copy(hasDocument = true)
+                }
+            }
+        }
+        restored = true
+    }
+
+    // Observe committed document revisions only, never viewport or drag frames.
+    LaunchedEffect(saved.editor.commitRevision, restored) {
+        if (restored) controller.save(saved.editor.circuit, saved.editor.commitRevision)
+    }
+
+    DisposableEffect(args.tool.id) {
+        onDispose {
+            scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                controller.flush(latest.editor.circuit, latest.editor.commitRevision)
+            }
+        }
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        ToolScaffold(
+            title = args.tool.title,
+            subtitle = args.tool.description,
+            // The localized tool name is longer than the header's one-line
+            // budget next to the compact icon actions; wrap it so it is not
+            // reduced to "Electrical…". Other tools keep the one-line default.
+            titleMaxLines = 2,
+            onBack = args.onBack,
+            favorite = args.favorite,
+            onToggleFavorite = args.onToggleFavorite,
+            actions = {
+                if (current == ElectricalTab.BUILDER) {
+                    val savedCircuits = stringResource(R.string.tools_electrical_presets_cd)
+                    IconButton(
+                        onClick = { presetSheetOpen = true },
+                        modifier = Modifier
+                            .testTag("presets_button")
+                            .semantics { contentDescription = savedCircuits },
+                    ) {
+                        Icon(Icons.Filled.Folder, contentDescription = savedCircuits)
+                    }
+                    val editCircuit = stringResource(R.string.tools_electrical_edit_circuit)
+                    IconButton(
+                        onClick = { saved = saved.copy(editorOpen = true) },
+                        modifier = Modifier
+                            .testTag("edit_circuit_button")
+                            .semantics { contentDescription = editCircuit },
+                    ) {
+                        Icon(Icons.Filled.Edit, contentDescription = editCircuit)
+                    }
+                }
+            },
+        ) {
+            SegmentedChoice(
+                label = stringResource(R.string.tools_electrical_what_to_do_label),
+                options = ElectricalTab.entries.map { it.name to stringResource(it.labelRes) },
+                selected = current.name,
+                onSelect = { selected -> saved = saved.copy(selectedTab = selected) },
+            )
+            if (current == ElectricalTab.BUILDER) {
+                CircuitBuilder(
+                    args = args,
+                    saved = saved,
+                    onSaved = { saved = it },
+                    presetOpenToken = presetOpenToken,
+                )
+            } else {
+                ElectricalCalculatorsPanel(args)
+            }
+        }
+
+        AnimatedVisibility(
+            visible = saved.editorOpen,
+            modifier = Modifier.fillMaxSize(),
+            enter = fadeIn(animationSpec = tween(280)) +
+                slideInVertically(animationSpec = tween(280)) { it / 12 },
+            exit = fadeOut(animationSpec = tween(280)) +
+                slideOutVertically(animationSpec = tween(280)) { it / 12 },
+        ) {
+            CircuitEditorScreen(
+                state = saved.editor,
+                onState = { editor -> saved = saved.copy(editor = editor) },
+                onClose = { saved = saved.copy(editorOpen = false) },
+                results = rememberBackground(saved.editor.circuit) {
+                    CircuitValidator.assess(saved.editor.circuit)
+                }?.solution?.components.orEmpty(),
+            )
+        }
+
+        if (presetSheetOpen && current == ElectricalTab.BUILDER && !saved.editorOpen) {
+            CircuitPresetSheet(
+                presets = presets,
+                corrupt = presetCorrupt,
+                onDismiss = { presetSheetOpen = false },
+                onSave = {
+                    presetName = ""
+                    presetDialog = PresetDialog.Save
+                },
+                onOpen = ::openPreset,
+                onRename = { preset ->
+                    presetName = preset.name
+                    presetDialog = PresetDialog.Rename(preset.id)
+                },
+                onDelete = { preset -> presetDialog = PresetDialog.Delete(preset.id) },
+                onDiscardBackup = { scope.launch { presetController.discardBackup() } },
+            )
+        }
+    }
+
+    val activePresetError = presetError
+    if (activePresetError != null) {
+        AlertDialog(
+            onDismissRequest = presetController::clearError,
+            modifier = Modifier.testTag("preset_error_dialog"),
+            title = { Text(stringResource(R.string.tools_electrical_presets)) },
+            text = {
+                Text(
+                    when (activePresetError) {
+                        PresetError.SIZE -> stringResource(R.string.tools_electrical_preset_size_error)
+                        PresetError.COUNT -> stringResource(
+                            R.string.tools_electrical_preset_count_error,
+                            PresetLimits.MAX_PRESETS,
+                        )
+                        PresetError.IO -> stringResource(R.string.tools_electrical_preset_io_error)
+                        PresetError.DECODE -> stringResource(R.string.tools_electrical_preset_decode_error)
+                    },
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = presetController::clearError) {
+                    Text(stringResource(R.string.tools_electrical_close))
+                }
+            },
+        )
+    }
+
+    val activeSaveError = saveError
+    if (activeSaveError != null) {
+        AlertDialog(
+            onDismissRequest = controller::clearError,
+            title = { Text(stringResource(R.string.tools_electrical_save_error_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        when (activeSaveError) {
+                            CircuitSaveError.SIZE -> R.string.tools_electrical_save_size_error
+                            CircuitSaveError.IO -> R.string.tools_electrical_save_io_error
+                        },
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = controller::clearError) {
+                    Text(stringResource(R.string.tools_electrical_close))
+                }
+            },
+        )
+    }
+
+    val dialog = presetDialog
+    if (dialog != null) {
+        val isRename = dialog is PresetDialog.Rename
+        val validation = PresetNames.validate(
+            presetName,
+            presets,
+            args.tool.id,
+            excludingId = (dialog as? PresetDialog.Rename)?.id,
+        )
+        val overwrite = dialog is PresetDialog.Save && validation is PresetNameResult.Duplicate
+        val canConfirm = validation is PresetNameResult.Valid || overwrite
+        val nameError: String? = when (validation) {
+            PresetNameResult.Blank -> stringResource(R.string.tools_electrical_preset_name_blank)
+            PresetNameResult.TooLong -> stringResource(
+                R.string.tools_electrical_preset_name_too_long,
+                PresetLimits.MAX_NAME_LENGTH,
+            )
+            PresetNameResult.HasControlChar -> stringResource(R.string.tools_electrical_preset_name_control)
+            // In the save dialog this is a hint that confirming overwrites.
+            PresetNameResult.Duplicate -> stringResource(R.string.tools_electrical_preset_name_duplicate)
+            is PresetNameResult.Valid -> null
+        }
+
+        when (dialog) {
+            is PresetDialog.Save, is PresetDialog.Rename -> AlertDialog(
+                onDismissRequest = { presetDialog = null },
+                modifier = Modifier.testTag(
+                    if (isRename) "preset_rename_dialog" else "preset_save_dialog",
+                ),
+                title = {
+                    Text(
+                        stringResource(
+                            if (isRename) R.string.tools_electrical_preset_rename_title
+                            else R.string.tools_electrical_preset_name_label,
+                        ),
+                    )
+                },
+                text = {
+                    PlainField(
+                        label = stringResource(R.string.tools_electrical_preset_name_label),
+                        value = presetName,
+                        onValueChange = { presetName = it },
+                        placeholder = stringResource(R.string.tools_electrical_preset_name_hint),
+                        error = nameError,
+                        modifier = Modifier.testTag("preset_name_field"),
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            scope.launch {
+                                val ok = if (dialog is PresetDialog.Rename) {
+                                    presetController.rename(dialog.id, presetName)
+                                } else {
+                                    presetController.save(presetName, saved.editor.circuit)
+                                }
+                                if (ok) presetDialog = null
+                            }
+                        },
+                        enabled = canConfirm,
+                        modifier = Modifier.testTag(
+                            if (isRename) "preset_rename_confirm" else "preset_save_confirm",
+                        ),
+                    ) {
+                        Text(
+                            stringResource(
+                                when {
+                                    isRename -> R.string.tools_electrical_preset_rename
+                                    overwrite -> R.string.tools_electrical_preset_overwrite
+                                    else -> R.string.tools_electrical_preset_save
+                                },
+                            ),
+                        )
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { presetDialog = null }) {
+                        Text(stringResource(R.string.tools_electrical_close))
+                    }
+                },
+            )
+
+            is PresetDialog.Delete -> AlertDialog(
+                onDismissRequest = { presetDialog = null },
+                modifier = Modifier.testTag("preset_delete_dialog"),
+                title = { Text(stringResource(R.string.tools_electrical_preset_delete_title)) },
+                text = {
+                    Text(
+                        stringResource(
+                            R.string.tools_electrical_preset_delete_text,
+                            presets.firstOrNull { it.id == dialog.id }?.name.orEmpty(),
+                        ),
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            scope.launch {
+                                if (presetController.delete(dialog.id)) presetDialog = null
+                            }
+                        },
+                        modifier = Modifier.testTag("preset_delete_confirm"),
+                    ) {
+                        Text(stringResource(R.string.tools_electrical_preset_delete))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { presetDialog = null }) {
+                        Text(stringResource(R.string.tools_electrical_close))
+                    }
+                },
+            )
+
+            is PresetDialog.Replace -> AlertDialog(
+                onDismissRequest = { presetDialog = null },
+                modifier = Modifier.testTag("preset_replace_dialog"),
+                title = { Text(stringResource(R.string.tools_electrical_preset_replace_title)) },
+                text = {
+                    Text(
+                        stringResource(
+                            R.string.tools_electrical_preset_replace_text,
+                            dialog.preset.name,
+                        ),
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = { applyPreset(dialog.circuit) },
+                        modifier = Modifier.testTag("preset_replace_confirm"),
+                    ) {
+                        Text(stringResource(R.string.tools_electrical_preset_replace_confirm))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { presetDialog = null }) {
+                        Text(stringResource(R.string.tools_electrical_close))
+                    }
+                },
+            )
         }
     }
 }
 
-/**
- * What the last calculation found.
- *
- * The circuit it was made from is kept as well, so that it is known whether
- * the circuit has been changed since.
- */
+/** Dialog state stays local: process recreation simply closes an open dialog. */
+private sealed interface PresetDialog {
+    data object Save : PresetDialog
+    data class Rename(val id: String) : PresetDialog
+    data class Delete(val id: String) : PresetDialog
+    data class Replace(val preset: CircuitPreset, val circuit: Circuit) : PresetDialog
+}
+
+@Composable
+private fun localizedAssessmentError(message: String?, carrier: EngineErrorMessage?): String? {
+    if (message == null) return null
+    if (ElectricalExplanationL10n.assessmentMessage(message) != null) return localizedAssessmentMessage(message)
+    return localizedEngineErrorWithTokens(carrier, message)
+}
+
 private data class SolvedCircuit(
     val circuit: Circuit,
     val solution: DcSolution,
     val explanation: com.calcsuite.engine.electrical.CircuitExplanation,
 )
 
-/**
- * The circuit builder.
- */
+/** Document tab: fitted preview, assessment, Calculate, explanations, examples and clear. */
 @Composable
-private fun CircuitBuilder(args: ToolArgs) {
-    val container = LocalApp.current
-    var state by remember { mutableStateOf(CircuitEditorState()) }
-    var showValues by rememberSaveable { mutableStateOf(false) }
+private fun CircuitBuilder(
+    args: ToolArgs,
+    saved: CircuitEditorSavedState,
+    onSaved: (CircuitEditorSavedState) -> Unit,
+    presetOpenToken: Int,
+) {
+    val editor = saved.editor
     var confirmClear by remember { mutableStateOf(false) }
     var showExamples by remember { mutableStateOf(false) }
-    var showSheet by remember { mutableStateOf(false) }
     var solved by remember { mutableStateOf<SolvedCircuit?>(null) }
-
-    // A part that is being dragged out of the palette, and where it is.
-    var draggedKind by remember { mutableStateOf<ComponentKind?>(null) }
-    var draggedAt by remember { mutableStateOf<Offset?>(null) }
-    var canvasBounds by remember { mutableStateOf<Rect?>(null) }
-
-    // The state of the circuit as it is now: the parts are checked and the
-    // numbers are worked out as they are typed.
-    val assessment = remember(state.circuit) { CircuitValidator.assess(state.circuit) }
-    val liveResults = assessment.solution?.components.orEmpty()
-
-    // The circuit is put back when the tool is opened again, or when one is
-    // handed over from the history.
-    val handedOver = remember(args.tool.id) {
-        args.prefillValues["circuit"]?.let { CircuitCodec.decode(it) }
-    }
-    LaunchedEffect(args.tool.id) {
-        val restored = handedOver ?: container.circuits.circuit(args.tool.id).first()
-            ?.let { CircuitCodec.decode(it) }
-        if (restored != null) {
-            state = state.copy(circuit = restored)
-        }
-    }
-
-    // The circuit is kept, so that it is still there next time.
-    LaunchedEffect(state.circuit) {
-        if (state.circuit.components.isNotEmpty()) {
-            container.circuits.save(args.tool.id, CircuitCodec.encode(state.circuit))
-        }
-    }
-
-    // The results on show are from the last calculation. When the circuit has
-    // been changed since, they are marked as out of date.
+    // Opening a preset replaces the circuit; the previous solved result must
+    // not be shown next to the new preview.
+    LaunchedEffect(presetOpenToken) { solved = null }
+    val scope = rememberCoroutineScope()
+    val assessed = rememberBackground(editor.circuit) { CircuitValidator.assess(editor.circuit) }
+    val assessment = assessed ?: CircuitValidator.assess(Circuit())
+    val valueLabels = rememberCircuitValueLabels(editor.circuit)
     val lastSolved = solved
-    val stale = lastSolved != null && lastSolved.circuit != state.circuit
+    val stale = lastSolved != null && lastSolved.circuit != editor.circuit
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        // The bar of actions.
+        CircuitPreview(
+            circuit = editor.circuit,
+            results = assessment.solution?.components.orEmpty(),
+            valueLabels = valueLabels,
+            showValues = editor.showValues,
+        )
+
         Row(
             Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                IconButton(
-                    onClick = { state = CircuitEditor.undo(state) },
-                    enabled = state.undo.isNotEmpty(),
-                ) {
-                    Icon(Icons.Filled.Undo, contentDescription = "Undo")
-                }
-                IconButton(
-                    onClick = { state = CircuitEditor.redo(state) },
-                    enabled = state.redo.isNotEmpty(),
-                ) {
-                    Icon(Icons.Filled.Redo, contentDescription = "Redo")
-                }
+            TextButton(onClick = { onSaved(saved.copy(editor = editor.copy(showValues = !editor.showValues))) }) {
+                Text(
+                    stringResource(
+                        if (editor.showValues) R.string.tools_electrical_hide_values
+                        else R.string.tools_electrical_show_values,
+                    ),
+                )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { showExamples = true }) {
-                    Text("Examples")
-                }
-                TextButton(
-                    onClick = { confirmClear = true },
-                    enabled = state.circuit.components.isNotEmpty(),
-                ) {
-                    Text("Clear")
-                }
+            Box(Modifier.weight(1f))
+            TextButton(onClick = { showExamples = true }) {
+                Text(stringResource(R.string.tools_electrical_examples))
+            }
+            TextButton(
+                onClick = { confirmClear = true },
+                enabled = editor.circuit.components.isNotEmpty(),
+            ) {
+                Text(stringResource(R.string.tools_electrical_clear))
             }
         }
 
-        // The canvas.
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(280.dp)
-                .onGloballyPositioned { canvasBounds = it.boundsInRoot() },
-        ) {
-            CircuitCanvas(
-                state = state,
-                onState = { state = it },
-                results = liveResults,
-                showValues = showValues,
-                dragKind = draggedKind,
-                dragPosition = draggedAt,
-                onSelect = { id ->
-                    if (id == null) {
-                        showSheet = false
-                    } else {
-                        state = state.copy(selected = id)
-                        showSheet = true
-                    }
-                },
-            )
-        }
-
-        // The state of the circuit.
         when (assessment.state) {
-            CircuitState.EMPTY -> InfoNote("The canvas is empty. Choose a part below to begin.")
+            CircuitState.EMPTY -> InfoNote(stringResource(R.string.tools_electrical_canvas_empty))
             CircuitState.INCOMPLETE -> InfoNote(
-                assessment.message ?: "The circuit is not finished yet.",
+                localizedAssessmentError(assessment.message, assessment.messageL10n)
+                    ?: stringResource(R.string.tools_electrical_circuit_incomplete),
             )
             CircuitState.INVALID -> InfoNote(
-                assessment.message ?: "The circuit cannot be worked out as it is.",
+                localizedAssessmentError(assessment.message, assessment.messageL10n)
+                    ?: stringResource(R.string.tools_electrical_circuit_invalid),
             )
             CircuitState.SOLVED -> ResultCard(
-                label = "The circuit",
+                label = stringResource(R.string.tools_electrical_circuit),
                 value = assessment.explanation?.value,
-                caption = "Worked out with the circuit's own equations",
+                caption = stringResource(R.string.tools_electrical_circuit_caption),
             )
         }
 
-        // The button that works the circuit out.
         ActionRow(Modifier.fillMaxWidth()) {
             ActionButton(
-                text = "Calculate the circuit",
+                text = stringResource(R.string.tools_electrical_calculate_circuit),
                 onClick = {
-                    val result = CircuitValidator.assess(state.circuit)
-                    val explanation = result.explanation
-                    val solution = result.solution
-                    if (result.state == CircuitState.SOLVED &&
-                        explanation != null &&
-                        solution != null
-                    ) {
-                        solved = SolvedCircuit(state.circuit, solution, explanation)
-                        args.onRecord.record(
-                            input = CircuitCodec.summary(state.circuit),
-                            result = explanation.value,
-                            values = mapOf("circuit" to CircuitCodec.encode(state.circuit)),
-                        )
-                    } else {
-                        solved = null
+                    val circuit = editor.circuit
+                    scope.launch {
+                        val result = withContext(Dispatchers.Default) { CircuitValidator.assess(circuit) }
+                        val explanation = result.explanation
+                        val solution = result.solution
+                        if (result.state == CircuitState.SOLVED && explanation != null && solution != null) {
+                            solved = SolvedCircuit(circuit, solution, explanation)
+                            args.onRecord.record(
+                                input = CircuitCodec.summary(circuit),
+                                result = explanation.value,
+                                values = mapOf("circuit" to CircuitCodec.encode(circuit)),
+                            )
+                        } else {
+                            solved = null
+                        }
                     }
                 },
                 modifier = Modifier.weight(1f),
@@ -267,56 +589,13 @@ private fun CircuitBuilder(args: ToolArgs) {
             )
         }
 
-        // The note that the results on show are from an older circuit.
-        if (stale) {
-            InfoNote(
-                "The circuit has been changed since it was last worked out. " +
-                    "Calculate it again to see the new numbers.",
-            )
-        }
+        if (stale) InfoNote(stringResource(R.string.tools_electrical_stale_notice))
+        InfoNote(stringResource(R.string.tools_electrical_static_dc_scope))
 
-        // The palette.
-        SectionCard(title = "Parts") {
-            ComponentPalette(
-                onPick = { kind ->
-                    state = state.copy(action = EditorAction.Placing(kind))
-                },
-                onDragStart = { kind, position ->
-                    draggedKind = kind
-                    draggedAt = position
-                },
-                onDrag = { _, position ->
-                    draggedAt = position
-                },
-                onDragEnd = { kind, position ->
-                    val bounds = canvasBounds
-                    val where = draggedAt ?: position
-                    draggedKind = null
-                    draggedAt = null
-                    if (bounds != null && bounds.contains(where)) {
-                        // The part is put down where the finger let go.
-                        val x = state.viewCentreX + (where.x - bounds.left - bounds.width / 2) * state.zoom
-                        val y = state.viewCentreY - (where.y - bounds.top - bounds.height / 2) * state.zoom
-                        state = CircuitEditor.addComponent(state, kind, x, y)
-                            .copy(action = EditorAction.Idle)
-                        showSheet = true
-                    }
-                },
-            )
-            Text(
-                "Choose a part, then tap the canvas to put it down. " +
-                    "Tap a terminal to start a wire, and tap the terminal it goes to.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 6.dp),
-            )
-        }
-
-        // The results of the last calculation.
-        val shown = lastSolved
+        val shown = solved
         if (shown != null) {
-            ExplanationSections(
-                title = "The circuit",
+            val circuitL10n = remember(shown.explanation) { ElectricalExplanationL10n.forCircuit(shown.explanation) }
+            ElectricalExplanationCards(
                 value = shown.explanation.value,
                 meaning = shown.explanation.meaning,
                 formula = shown.explanation.formula,
@@ -325,111 +604,53 @@ private fun CircuitBuilder(args: ToolArgs) {
                 why = shown.explanation.why,
                 checkTitle = shown.explanation.checkTitle,
                 checks = shown.explanation.checks,
+                sectionsL10n = circuitL10n,
             )
-
-            SectionCard(title = "Every part") {
-                for (component in state.circuit.components) {
-                    val result = shown.solution.components[component.id]
-                    ResultRow(
-                        label = component.label,
-                        value = if (result == null) {
-                            ""
-                        } else {
-                            "${CircuitExplainer.number(result.voltage)} V · " +
-                                "${CircuitExplainer.number(result.current)} A · " +
-                                "${CircuitExplainer.number(result.power)} W"
-                        },
-                    )
-                }
-            }
-
-            ActionRow(Modifier.fillMaxWidth()) {
-                ActionButton(
-                    text = if (showValues) "Hide the values" else "Show the values",
-                    onClick = { showValues = !showValues },
-                    modifier = Modifier.weight(1f),
-                )
-            }
         } else if (assessment.state == CircuitState.SOLVED) {
-            InfoNote("Press Calculate the circuit to see how it works out.")
-        }
-
-        // The part that is selected.
-        val selected = state.selectedComponent
-        if (selected != null && showSheet) {
-            ComponentEditorSheet(
-                component = selected,
-                result = liveResults[selected.id],
-                onApply = { updated ->
-                    state = CircuitEditor.updateComponent(state, updated.id) { updated }
-                    showSheet = false
-                },
-                onRotate = {
-                    state = CircuitEditor.rotateComponent(state, selected.id)
-                    showSheet = false
-                },
-                onDelete = {
-                    state = CircuitEditor.deleteComponent(state, selected.id)
-                    showSheet = false
-                },
-                onDismiss = { showSheet = false },
-            )
+            InfoNote(stringResource(R.string.tools_electrical_press_calculate))
         }
     }
 
-    // The examples.
     if (showExamples) {
         AlertDialog(
             onDismissRequest = { showExamples = false },
-            title = { Text("Example circuits") },
+            title = { Text(stringResource(R.string.tools_electrical_examples_title)) },
             text = {
                 Column(
                     Modifier.verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     for (example in CircuitExamples.all) {
-                        // The name of the example is on the left, with dots
-                        // filling the space to its right, so that the list
-                        // reads like a table of contents.
                         Column(
                             Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable {
-                                    state = state.copy(
-                                        circuit = example.circuit,
-                                        selected = null,
-                                        action = EditorAction.Idle,
-                                        undo = state.undo + state.circuit,
-                                        redo = emptyList(),
-                                    )
+                                    onSaved(saved.copy(editor = EngineCircuitEditor.replaceCircuit(editor, example.circuit)))
+                                    solved = null
                                     showExamples = false
                                 }
                                 .padding(vertical = 6.dp),
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    example.title,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                DotLeader(
-                                    Modifier
-                                        .weight(1f)
-                                        .padding(start = 8.dp, end = 2.dp)
-                                        .height(12.dp),
-                                )
-                            }
+                            CircuitPreview(
+                                circuit = example.circuit,
+                                height = 105.dp,
+                                testTag = "circuit_example_${example.id}",
+                            )
                             Text(
-                                example.teaching,
+                                localizedText(ElectricalExplanationL10n.example(example.id, "title"), example.title) ?: example.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                            Text(
+                                localizedText(ElectricalExplanationL10n.example(example.id, "teaching"), example.teaching) ?: example.teaching,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Start,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 2.dp),
+                                modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
                             )
                         }
                     }
@@ -437,58 +658,58 @@ private fun CircuitBuilder(args: ToolArgs) {
             },
             confirmButton = {
                 TextButton(onClick = { showExamples = false }) {
-                    Text("Close")
+                    Text(stringResource(R.string.tools_electrical_close))
                 }
             },
         )
     }
 
-    // The confirmation before the circuit is thrown away.
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text("Clear the circuit?") },
-            text = { Text("Everything on the canvas will be removed. This can be undone.") },
+            title = { Text(stringResource(R.string.tools_electrical_clear_dialog_title)) },
+            text = { Text(stringResource(R.string.tools_electrical_clear_dialog_text)) },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        state = CircuitEditor.clear(state)
+                        onSaved(saved.copy(editor = EngineCircuitEditor.clear(editor)))
+                        solved = null
                         confirmClear = false
                     },
                 ) {
-                    Text("Clear")
+                    Text(stringResource(R.string.tools_electrical_clear))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { confirmClear = false }) {
-                    Text("Keep it")
+                    Text(stringResource(R.string.tools_electrical_keep_it))
                 }
             },
         )
     }
 }
 
-/**
- * The calculators, for the questions that do not need a circuit drawn.
- */
+/** The calculators tab is intentionally unchanged. */
 @Composable
 private fun ElectricalCalculatorsPanel(args: ToolArgs) {
     var which by rememberSaveable { mutableStateOf("ohms") }
+    val basics = stringResource(R.string.tools_electrical_group_basics)
+    val around = stringResource(R.string.tools_electrical_group_around)
     val options = listOf(
-        Option("ohms", "Ohm's law and power", group = "The basics"),
-        Option("series", "Resistors in series", group = "The basics"),
-        Option("parallel", "Resistors in parallel", group = "The basics"),
-        Option("mixed", "A series part and a parallel part", group = "The basics"),
-        Option("divider", "Voltage divider", group = "The basics"),
-        Option("current", "Current divider", group = "The basics"),
-        Option("convert", "Write a value in another prefix", group = "Around the circuit"),
-        Option("colour", "Resistor colour code", group = "Around the circuit"),
-        Option("capacitor", "A capacitor", group = "Around the circuit"),
-        Option("timeconstant", "How long a circuit takes to settle", group = "Around the circuit"),
-        Option("ac", "An alternating circuit", group = "Around the circuit"),
+        Option("ohms", stringResource(R.string.tools_electrical_calc_ohms), group = basics),
+        Option("series", stringResource(R.string.tools_electrical_series_title), group = basics),
+        Option("parallel", stringResource(R.string.tools_electrical_parallel_title), group = basics),
+        Option("mixed", stringResource(R.string.tools_electrical_calc_mixed), group = basics),
+        Option("divider", stringResource(R.string.tools_electrical_voltage_divider_option), group = basics),
+        Option("current", stringResource(R.string.tools_electrical_current_divider_option), group = basics),
+        Option("convert", stringResource(R.string.tools_electrical_convert_title), group = around),
+        Option("colour", stringResource(R.string.tools_electrical_colour_option), group = around),
+        Option("capacitor", stringResource(R.string.tools_electrical_capacitor_title), group = around),
+        Option("timeconstant", stringResource(R.string.tools_electrical_calc_timeconstant_option), group = around),
+        Option("ac", stringResource(R.string.tools_electrical_ac_title), group = around),
     )
     SelectField(
-        label = "The calculation",
+        label = stringResource(R.string.tools_electrical_calculation_label),
         options = options,
         selected = which,
         onSelect = { which = it },
@@ -496,8 +717,8 @@ private fun ElectricalCalculatorsPanel(args: ToolArgs) {
 
     when (which) {
         "ohms" -> OhmsLawPanel(args)
-        "series" -> ResistorListPanel(title = "Resistors in series", parallel = false)
-        "parallel" -> ResistorListPanel(title = "Resistors in parallel", parallel = true)
+        "series" -> ResistorListPanel(title = stringResource(R.string.tools_electrical_series_title), parallel = false)
+        "parallel" -> ResistorListPanel(title = stringResource(R.string.tools_electrical_parallel_title), parallel = true)
         "mixed" -> MixedNetworkPanel()
         "divider" -> DividerPanel(args)
         "current" -> CurrentDividerPanel(args)
@@ -509,12 +730,6 @@ private fun ElectricalCalculatorsPanel(args: ToolArgs) {
     }
 }
 
-/**
- * The line of dots that fills the space beside a name.
- *
- * It is drawn as a dashed line, so the dots are the same whatever the
- * width of the space is, and they follow the text's own colour.
- */
 @Composable
 private fun DotLeader(modifier: Modifier = Modifier) {
     val colour = MaterialTheme.colorScheme.onSurfaceVariant
@@ -525,9 +740,7 @@ private fun DotLeader(modifier: Modifier = Modifier) {
             start = Offset(0f, middle),
             end = Offset(size.width, middle),
             strokeWidth = 2f,
-            pathEffect = PathEffect.dashPathEffect(
-                floatArrayOf(2f, 3.5f),
-            ),
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f, 3.5f)),
         )
     }
 }

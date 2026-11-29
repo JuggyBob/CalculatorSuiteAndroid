@@ -10,14 +10,20 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -47,8 +53,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 
 /**
  * Standard screen frame for every tool: title, short description, favourite
@@ -63,6 +73,15 @@ fun ToolScaffold(
     favorite: Boolean? = null,
     onToggleFavorite: (() -> Unit)? = null,
     scrollable: Boolean = true,
+    /** Optional compact subtitle style for long localized descriptions. */
+    subtitleFontSize: TextUnit? = null,
+    /**
+     * Number of lines the title may wrap to before it ellipsizes. Defaults to
+     * one, which keeps every existing tool header unchanged; a screen with a
+     * long localized name and header actions can raise it so the whole title
+     * fits beside those actions instead of being cut to "Circuit …".
+     */
+    titleMaxLines: Int = 1,
     actions: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -75,21 +94,34 @@ fun ToolScaffold(
                         Text(
                             title,
                             style = MaterialTheme.typography.titleLarge,
-                            maxLines = 1,
+                            maxLines = titleMaxLines,
+                            // Long localized tool names must end in an ellipsis,
+                            // not a hard clip at the edge of the top bar.
+                            overflow = TextOverflow.Ellipsis,
                         )
                         if (subtitle != null) {
                             Text(
                                 subtitle,
-                                style = MaterialTheme.typography.bodySmall,
+                                style = if (subtitleFontSize == null) {
+                                    MaterialTheme.typography.bodySmall
+                                } else {
+                                    MaterialTheme.typography.bodySmall.copy(
+                                        fontSize = subtitleFontSize,
+                                    )
+                                },
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back_cd),
+                        )
                     }
                 },
                 actions = {
@@ -98,7 +130,10 @@ fun ToolScaffold(
                         IconButton(onClick = onToggleFavorite) {
                             Icon(
                                 if (favorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                                contentDescription = if (favorite) "Remove from favourites" else "Add to favourites",
+                                contentDescription = stringResource(
+                                    if (favorite) R.string.common_favourite_remove_cd
+                                    else R.string.common_favourite_add_cd,
+                                ),
                                 tint = if (favorite) MaterialTheme.colorScheme.tertiary
                                 else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -127,6 +162,55 @@ fun ToolScaffold(
             content()
             Spacer(Modifier.height(28.dp))
         }
+    }
+}
+
+/**
+ * The one header used by the three dock-root pages.
+ *
+ * It applies the top safe inset itself (status bar plus display cutout), so the
+ * title can sit close to the top of the screen without ever being covered by a
+ * punch-hole camera. The 56 dp row puts the title at the same height as a tool
+ * screen's TopAppBar title and the calculator's DEG / fx toolbar.
+ *
+ * [onBack] is null on a root page. Settings passes it on the hub and on every
+ * subpage; the arrow is a 48 dp target and the title is still a full-height
+ * clickable area because the row itself is 56 dp tall.
+ */
+@Composable
+fun PageTopBar(
+    title: String,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    actions: @Composable RowScope.() -> Unit = {},
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+            .height(56.dp)
+            .padding(start = if (onBack != null) 4.dp else 16.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (onBack != null) {
+            IconButton(onClick = onBack) {
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.common_back_cd),
+                )
+            }
+        }
+        Text(
+            title,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = if (onBack != null) 4.dp else 0.dp),
+        )
+        actions()
     }
 }
 
@@ -221,7 +305,9 @@ fun ExpandablePanel(
                 )
                 Icon(
                     Icons.Filled.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
+                    contentDescription = stringResource(
+                        if (expanded) R.string.common_collapse_cd else R.string.common_expand_cd,
+                    ),
                     modifier = Modifier.rotate(rotation),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

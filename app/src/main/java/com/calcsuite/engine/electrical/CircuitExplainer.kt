@@ -3,6 +3,9 @@ package com.calcsuite.engine.electrical
 import java.math.BigDecimal
 import java.math.RoundingMode
 
+/** Visible boundary of the circuit editor's calculation model. */
+const val STATIC_DC_SCOPE = "Static DC steady state — no transient or AC waveform simulation."
+
 /**
  * One step of a calculation, as it is shown.
  *
@@ -55,6 +58,8 @@ data class CircuitExplanation(
     val why: String,
     val checkTitle: String,
     val checks: List<ExplanationStep>,
+    /** The simulation boundary shown alongside every circuit explanation. */
+    val scope: String = STATIC_DC_SCOPE,
 )
 
 /**
@@ -71,6 +76,9 @@ data class ComponentExplanation(
     val variables: List<FormulaVariable>,
     val steps: List<ExplanationStep>,
     val note: String,
+    val capacitance: String? = null,
+    val inductance: String? = null,
+    val powerRating: String? = null,
 )
 
 /**
@@ -100,9 +108,9 @@ object CircuitExplainer {
     /**
      * The explanation of the whole circuit.
      *
-     * When the resistor network can be reduced by the series and parallel
-     * rules, the reduction is shown with the names of the parts that were
-     * combined. When it cannot, the nodal method is explained instead, and
+     * When a pure resistor-and-lamp network can be reduced by the series and
+     * parallel rules, the reduction is shown with the names of the parts that
+     * were combined. When it cannot, the nodal method is explained instead, and
      * the equations that were solved are named.
      */
     fun explain(
@@ -119,7 +127,7 @@ object CircuitExplainer {
         val steps = mutableListOf<ExplanationStep>()
         val why = StringBuilder()
 
-        if (reduction.reduced && equivalent != null) {
+        if (reduction.reduced && reduction.unsupportedReason == null && equivalent != null) {
             why.append(
                 "The parts of this circuit can be reduced one pair at a time: " +
                     "parts in series carry the same current, so their resistances add, " +
@@ -153,16 +161,17 @@ object CircuitExplainer {
                     "parallel rules, because reducing them would change the way the " +
                     "branches share the current. The voltages are found instead by " +
                     "nodal analysis: one equation for the current balance at every " +
-                    "point that is not the ground, together with the voltage of each " +
-                    "source.",
+                    "point that is not the ground, together with a voltage constraint " +
+                    "for each source or ideal-short branch.",
             )
             steps.add(
                 ExplanationStep(
                     title = "The voltages are found by nodal analysis",
-                    formula = "Σ I leaving a point = 0, with V across each source",
+                    formula = "Σ I leaving a point = 0, with source V and ideal-short V = 0",
                     result = "the voltage of every point against the ground",
-                    note = "The current of every part then follows from its voltage and " +
-                        "its resistance.",
+                    note = "Each branch current then follows from its DC behavior: Ohm's law " +
+                        "for a resistor or lamp, the specified source current, the solved " +
+                        "ideal-short current, or zero for an open branch.",
                 ),
             )
             steps.add(
@@ -170,10 +179,14 @@ object CircuitExplainer {
                     title = "The current the source delivers",
                     formula = "I = the sum of the currents leaving the source",
                     result = "= ${number(current)} A",
-                    note = "This is the current that is shared between the branches.",
+                    note = "This signed total is the sum of the currents delivered by all sources.",
                 ),
             )
         }
+        if (!reduction.reduced && reduction.unsupportedReason != null) {
+            why.append(' ').append(reduction.unsupportedReason)
+        }
+        why.append(' ').append(STATIC_DC_SCOPE)
 
         val variables = buildList {
             add(FormulaVariable("V", "the voltage of the source", "${number(voltage)}", "V"))
@@ -203,9 +216,16 @@ object CircuitExplainer {
                 "The source sees ${number(equivalent)} Ω, so it delivers " +
                     "${number(current)} A and ${number(solution.totalPowerSupplied)} W."
             } else {
-                "The source delivers ${number(current)} A and " +
-                    "${number(solution.totalPowerSupplied)} W. The circuit has more than " +
-                    "one source, so a single equivalent resistance is not defined."
+                val reason = if (circuit.of(ComponentKind.VOLTAGE_SOURCE).size > 1 &&
+                    circuit.of(ComponentKind.CURRENT_SOURCE).isEmpty()
+                ) {
+                    "The circuit has more than one source, so a single equivalent " +
+                        "resistance is not defined."
+                } else {
+                    "A single equivalent resistance is not defined for this circuit."
+                }
+                "The sources deliver ${number(current)} A and " +
+                    "${number(solution.totalPowerSupplied)} W. $reason"
             },
             formula = if (equivalent != null) "I = V ÷ R" else "I = the sum of the branch currents",
             variables = variables,
@@ -227,7 +247,10 @@ object CircuitExplainer {
         val formula: String
         val variables = mutableListOf<FormulaVariable>()
         when (component.kind) {
-            ComponentKind.RESISTOR -> {
+            ComponentKind.RESISTOR,
+            ComponentKind.LAMP,
+            -> {
+                val isLamp = component.kind == ComponentKind.LAMP
                 val resistance = component.resistance?.toDouble() ?: 0.0
                 formula = "V = I × R, and P = V × I"
                 variables.add(
@@ -239,6 +262,11 @@ object CircuitExplainer {
                 variables.add(
                     FormulaVariable("I", "the current through it", "${number(result.current)}", "A"),
                 )
+                component.powerRating?.let {
+                    variables.add(
+                        FormulaVariable("P rated", "the rated power", "${number(it.toDouble())}", "W"),
+                    )
+                }
                 steps.add(
                     ExplanationStep(
                         title = "The current through it",
@@ -250,7 +278,7 @@ object CircuitExplainer {
                 )
                 steps.add(
                     ExplanationStep(
-                        title = "The power it turns into heat",
+                        title = if (isLamp) "The electrical power it takes" else "The power it turns into heat",
                         formula = "P = V × I = V² ÷ R",
                         substitution = "= ${number(result.voltage)} V × ${number(result.current)} A",
                         calculation = "= ${number(result.voltage)} × ${number(result.current)}",
@@ -258,8 +286,13 @@ object CircuitExplainer {
                         note = "A positive value means the part is taking the power in.",
                     ),
                 )
-                note = "The sign of the current says which way it runs through the part: " +
-                    "from the first terminal to the second when it is positive."
+                note = if (isLamp) {
+                    "The lamp is a constant-resistance teaching model. This power is electrical " +
+                        "dissipation, not a simulation of light output, heat, or brightness."
+                } else {
+                    "The sign of the current says which way it runs through the part: " +
+                        "from the first terminal to the second when it is positive."
+                }
             }
             ComponentKind.VOLTAGE_SOURCE -> {
                 val voltage = component.voltage?.toDouble() ?: 0.0
@@ -335,6 +368,123 @@ object CircuitExplainer {
                 note = "The current a source pushes is the same through every part of " +
                     "the branch it feeds."
             }
+            ComponentKind.CAPACITOR -> {
+                val capacitance = component.capacitance?.toDouble() ?: 0.0
+                val charge = capacitance * result.voltage
+                val energy = 0.5 * capacitance * result.voltage * result.voltage
+                formula = "I = 0 at DC steady state; Q = C × V; E = ½ × C × V²"
+                variables.add(
+                    FormulaVariable("C", "the capacitance", "${number(capacitance)}", "F"),
+                )
+                variables.add(
+                    FormulaVariable("V", "the voltage across it", "${number(result.voltage)}", "V"),
+                )
+                variables.add(
+                    FormulaVariable("I", "the steady-state current", "${number(result.current)}", "A"),
+                )
+                steps.add(
+                    ExplanationStep(
+                        title = "The capacitor is an open circuit at DC steady state",
+                        formula = "I = 0",
+                        result = "= ${number(result.current)} A",
+                        note = "Its two terminals still need wiring so the voltage across it is defined.",
+                    ),
+                )
+                steps.add(
+                    ExplanationStep(
+                        title = "The charge and energy at the solved voltage",
+                        formula = "Q = C × V, and E = ½ × C × V²",
+                        calculation = "Q = ${number(capacitance)} × ${number(result.voltage)}; " +
+                            "E = ½ × ${number(capacitance)} × ${number(result.voltage)}²",
+                        result = if (charge.isFinite() && energy.isFinite()) {
+                            "= ${number(charge)} C and ${number(energy)} J"
+                        } else {
+                            "outside the numeric display range"
+                        },
+                    ),
+                )
+                note = "The editor does not simulate charging, discharging, initial conditions, " +
+                    "or AC waveforms; it only reports the final static DC operating point."
+            }
+            ComponentKind.INDUCTOR -> {
+                val inductance = component.inductance?.toDouble() ?: 0.0
+                formula = "v = L × di/dt; at DC steady state v = 0"
+                variables.add(
+                    FormulaVariable("L", "the inductance", "${number(inductance)}", "H"),
+                )
+                variables.add(
+                    FormulaVariable("I", "the solved branch current", "${number(result.current)}", "A"),
+                )
+                steps.add(
+                    ExplanationStep(
+                        title = "The inductor is an ideal short at DC steady state",
+                        formula = "V = 0",
+                        result = "= ${number(result.voltage)} V",
+                        note = "The solver treats it as a zero-volt branch and solves its current.",
+                    ),
+                )
+                steps.add(
+                    ExplanationStep(
+                        title = "The inductance does not change the final DC current",
+                        formula = "v = L × di/dt = 0 when di/dt = 0",
+                        result = "= ${number(result.current)} A",
+                    ),
+                )
+                note = "This ideal model has no winding resistance and simulates no transient, " +
+                    "current change, or AC waveform."
+            }
+            ComponentKind.AMMETER -> {
+                formula = "V = 0; I = the measured series branch current"
+                variables.add(
+                    FormulaVariable("I", "the measured current", "${number(result.current)}", "A"),
+                )
+                variables.add(
+                    FormulaVariable("V", "the voltage across the ideal meter", "${number(result.voltage)}", "V"),
+                )
+                steps.add(
+                    ExplanationStep(
+                        title = "The ammeter carries the branch current",
+                        formula = "I = the solved ideal-short branch current",
+                        result = "= ${number(result.current)} A",
+                        note = "Connect it in series so all of the measured current passes through it.",
+                    ),
+                )
+                steps.add(
+                    ExplanationStep(
+                        title = "The ideal ammeter has no voltage drop",
+                        formula = "V = 0",
+                        result = "= ${number(result.voltage)} V",
+                    ),
+                )
+                note = "Connect it in series. This ideal meter has no burden resistance and does " +
+                    "not model a real instrument's loading, range, or fuse."
+            }
+            ComponentKind.VOLTMETER -> {
+                formula = "I = 0; V = the measured terminal voltage"
+                variables.add(
+                    FormulaVariable("V", "the measured voltage", "${number(result.voltage)}", "V"),
+                )
+                variables.add(
+                    FormulaVariable("I", "the ideal meter current", "${number(result.current)}", "A"),
+                )
+                steps.add(
+                    ExplanationStep(
+                        title = "The voltmeter measures the voltage between its terminals",
+                        formula = "V = V(first terminal) − V(second terminal)",
+                        result = "= ${number(result.voltage)} V",
+                        note = "Connect it in parallel with the component or subnetwork being measured.",
+                    ),
+                )
+                steps.add(
+                    ExplanationStep(
+                        title = "The ideal voltmeter draws no current",
+                        formula = "I = 0",
+                        result = "= ${number(result.current)} A",
+                    ),
+                )
+                note = "Connect it in parallel. This ideal infinite-resistance meter does not " +
+                    "load the circuit and does not model a real instrument's finite input resistance."
+            }
             ComponentKind.GROUND -> {
                 formula = "the ground is the reference point"
                 steps.add(
@@ -362,6 +512,9 @@ object CircuitExplainer {
             variables = variables,
             steps = steps,
             note = note,
+            capacitance = component.capacitance?.let { "${number(it.toDouble())} F" },
+            inductance = component.inductance?.let { "${number(it.toDouble())} H" },
+            powerRating = component.powerRating?.let { "${number(it.toDouble())} W" },
         )
     }
 
@@ -376,7 +529,7 @@ object CircuitExplainer {
         val checks = mutableListOf<ExplanationStep>()
 
         // The current balance at every point.
-        var worstNode = -1
+        var worstNode = (0 until topology.nodeCount).firstOrNull { it != topology.groundNode } ?: -1
         var worst = 0.0
         for (node in 0 until topology.nodeCount) {
             if (node == topology.groundNode) continue
@@ -400,7 +553,8 @@ object CircuitExplainer {
                     title = "The current balances at every point",
                     formula = "Σ I in = Σ I out",
                     result = "the largest mismatch is ${number(worst)} A",
-                    note = "This is Kirchhoff's current law, checked on the circuit itself.",
+                    note = "This is Kirchhoff's current law, checked with every component current, " +
+                        "including the solved currents in ideal-short branches.",
                 ),
             )
         }
@@ -416,24 +570,55 @@ object CircuitExplainer {
             ),
         )
 
-        // The drops around the loop, when there is one source.
+        // The drops around an actual single-resistor loop, when there is one
+        // source. Summing every resistor in an arbitrary multi-loop network
+        // would add parallel-branch drops that do not share a KVL loop.
         val source = circuit.of(ComponentKind.VOLTAGE_SOURCE).firstOrNull()
-        if (source != null) {
-            val drops = circuit.of(ComponentKind.RESISTOR).sumOf {
-                solution.components[it.id]?.voltage ?: 0.0
-            }
+        if (source != null && hasSingleResistorLoop(circuit, topology)) {
+            val drops = circuit.components
+                .filter { it.kind.isResistive }
+                .sumOf { kotlin.math.abs(solution.components[it.id]?.voltage ?: 0.0) }
+            val sourceVoltage = kotlin.math.abs(voltage)
             checks.add(
                 ExplanationStep(
                     title = "The voltage drops add up to the source",
                     formula = "Σ V drops = V of the source",
-                    substitution = "= ${number(drops)} V and ${number(voltage)} V",
-                    result = "the difference is ${number(voltage - drops)} V",
+                    substitution = "= ${number(drops)} V and ${number(sourceVoltage)} V",
+                    result = "the difference is ${number(sourceVoltage - drops)} V",
                     note = "This is Kirchhoff's voltage law around the loop.",
                 ),
             )
         }
 
         return checks
+    }
+
+    /** True only for one source and a genuine single loop of resistors or lamps. */
+    private fun hasSingleResistorLoop(circuit: Circuit, topology: CircuitTopology): Boolean {
+        if (circuit.components.any {
+                it.kind != ComponentKind.VOLTAGE_SOURCE &&
+                    it.kind != ComponentKind.RESISTOR &&
+                    it.kind != ComponentKind.LAMP &&
+                    it.kind != ComponentKind.GROUND
+            }
+        ) {
+            return false
+        }
+        if (circuit.of(ComponentKind.VOLTAGE_SOURCE).size != 1) return false
+        val resistors = circuit.components.filter { it.kind.isResistive }
+        if (resistors.isEmpty()) return false
+        val degrees = IntArray(topology.nodeCount)
+        var edges = 0
+        for (component in resistors + circuit.of(ComponentKind.VOLTAGE_SOURCE)) {
+            val terminals = component.terminals
+            val a = terminals.firstOrNull()?.let { topology.nodeOf(it) } ?: return false
+            val b = terminals.getOrNull(1)?.let { topology.nodeOf(it) } ?: return false
+            if (a == b) return false
+            degrees[a]++
+            degrees[b]++
+            edges++
+        }
+        return edges == topology.nodeCount && degrees.all { it == 2 }
     }
 
     /** The arithmetic of one reduction, written out. */

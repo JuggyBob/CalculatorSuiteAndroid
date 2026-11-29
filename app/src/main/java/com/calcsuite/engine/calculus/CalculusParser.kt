@@ -3,6 +3,8 @@ package com.calcsuite.engine.calculus
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.core.ok
 
 /**
@@ -29,20 +31,14 @@ class CalculusParser(private val text: String) {
     }
 
     companion object {
-        private val FUNCS = setOf(
-            "sin", "cos", "tan", "csc", "sec", "cot",
-            "asin", "acos", "atan", "atan2",
-            "sinh", "cosh", "tanh", "asinh", "acosh", "atanh",
-            "ln", "log", "log2", "exp", "sqrt", "cbrt", "root",
-            "abs", "sign", "floor", "ceil", "round", "min", "max",
-        )
+        private val FUNCS = CalculusFunctions.FUNCS
 
         fun parse(text: String): CalcResult<Node> = guarded(ErrorKind.Syntax) {
             when {
                 // A very long flat expression would build a tree that later
                 // walks (printing, simplifying, differentiating) cannot handle.
                 text.length > MAX_EXPRESSION_LENGTH ->
-                    err(ErrorKind.Syntax, "The expression is too long")
+                    errLocalized(ErrorKind.Syntax, "The expression is too long", EngineErrorKeysCalculus.PARSER_EXPRESSION_TOO_LONG)
                 else -> try {
                     parseChecked(text)
                 } catch (e: ParseError) {
@@ -56,10 +52,11 @@ class CalculusParser(private val text: String) {
         val node = p.parseExpr()
         p.skipSpace()
         if (!p.atEnd()) {
-            return err(ErrorKind.Syntax, "Unexpected “${p.rest()}”")
+            return errLocalized(ErrorKind.Syntax, "Unexpected “${p.rest()}”",
+                EngineErrorKeysCalculus.PARSER_UNEXPECTED_TEXT, p.rest())
         }
         return node?.let { ok(it) }
-            ?: err(ErrorKind.InvalidInput, "Enter an expression")
+            ?: errLocalized(ErrorKind.InvalidInput, "Enter an expression", EngineErrorKeysCalculus.PARSER_ENTER_EXPRESSION)
     }
     }
 
@@ -289,10 +286,18 @@ class CalculusParser(private val text: String) {
             } finally {
                 depth--
             }
-            return Node.Fun(lower, args)
+            // Fold aliases into existing nodes before any engine sees the
+            // tree: sqr/square/cube/pow become powers, nroot becomes root.
+            return try {
+                CalculusFunctions.call(lower, args)
+            } catch (e: IllegalArgumentException) {
+                throw ParseError(e.message ?: "Invalid arguments for $word")
+            }
         }
         Constants.value(word)?.let { return Node.Const(word) }
-        if (lower in FUNCS) return Node.Fun(lower, emptyList()) // will error on eval
+        if (lower in FUNCS) {
+            return Node.Fun(CalculusFunctions.canonical(lower), emptyList()) // will error on eval
+        }
         return Node.Var(word)
     }
 }

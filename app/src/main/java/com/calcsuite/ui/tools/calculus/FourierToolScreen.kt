@@ -22,7 +22,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.engine.advanced.FourierEngine
 import com.calcsuite.engine.advanced.FourierOperations
@@ -31,6 +34,7 @@ import com.calcsuite.engine.calculus.CalculusParser
 import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.ui.components.ErrorNotice
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.components.ExplanationCards
 import com.calcsuite.ui.components.FormulaCard
 import com.calcsuite.ui.components.InfoNote
@@ -60,7 +64,7 @@ private const val MAX_TOOL_HARMONICS = 60
 @Composable
 fun FourierToolScreen(args: ToolArgs) {
     ToolScaffold(
-        title = "Fourier Analysis",
+        title = args.tool.title,
         subtitle = args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
@@ -90,13 +94,14 @@ fun FourierToolContent(args: ToolArgs) {
     val typedHarmonics = harmonics.trim().toIntOrNull()
     val harmonicsTooLarge = typedHarmonics != null && typedHarmonics > MAX_TOOL_HARMONICS
 
-    // Read the samples once: values that are not numbers or not finite are
-    // rejected below rather than passed to the engine as zero.
+    // A malformed sample is an error, not a zero: the whole list is rejected so
+    // no transform is run against a different signal from the one on screen.
     val sampleValues = remember(samplesText) {
-        samplesText.split(",").map { it.trim().toDoubleOrNull() ?: 0.0 }
+        CalculusInputValidation.finiteDoubleList(samplesText)
     }
-    val tooManySamples = sampleValues.size > FourierEngine.MAX_SAMPLES
-    val nonFiniteSamples = sampleValues.any { !it.isFinite() }
+    val samplesInvalid = sampleValues == null
+    val safeSamples = sampleValues.orEmpty()
+    val tooManySamples = safeSamples.size > FourierEngine.MAX_SAMPLES
 
     val parsed = remember(functionText) {
         when (val result = CalculusParser.parse(functionText)) {
@@ -107,31 +112,45 @@ fun FourierToolContent(args: ToolArgs) {
     val parseError = remember(functionText) {
         when (val result = CalculusParser.parse(functionText)) {
             is CalcResult.Ok -> null
-            is CalcResult.Err -> result.error.message
+            is CalcResult.Err -> result.error
         }
     }
+
+    // Numeric fields are read once, strictly: an invalid field never falls back
+    // to a default, because the result would then answer a different problem.
+    val periodValue = CalculusInputValidation.finiteDouble(period)
+    val harmonicsValue = CalculusInputValidation.boundedInt(harmonics, 0, MAX_TOOL_HARMONICS)
+    val periodInvalid = periodValue == null
+    val harmonicsInvalid = harmonicsValue == null
+    val intervalValue = CalculusInputValidation.finiteDouble(interval)
+    val intervalInvalid = intervalValue == null || intervalValue <= 0.0
 
     var seriesResult by remember { mutableStateOf<FourierOperations.SeriesResult?>(null) }
     var transformResult by remember { mutableStateOf<FourierOperations.TransformResult?>(null) }
 
-    LaunchedEffect(parsed, period, harmonics, mode) {
-        if (mode == "Series" && parsed != null) {
-            val p = period.trim().toDoubleOrNull() ?: 0.0
-            val n = (harmonics.trim().toIntOrNull() ?: 0).coerceIn(0, MAX_TOOL_HARMONICS)
+    LaunchedEffect(parsed, periodValue, harmonicsValue, mode) {
+        if (mode == "Series" && parsed != null && periodValue != null && harmonicsValue != null) {
             seriesResult = withContext(Dispatchers.Default) {
-                FourierOperations.series(parsed, variable.trim().ifBlank { "x" }, p, n)
+                FourierOperations.series(
+                    parsed,
+                    variable.trim().ifBlank { "x" },
+                    periodValue,
+                    harmonicsValue,
+                )
             }
         } else {
             seriesResult = null
         }
     }
 
-    LaunchedEffect(samplesText, interval, mode) {
-        if (mode == "Samples" && !tooManySamples && !nonFiniteSamples) {
-            val step = interval.trim().toDoubleOrNull() ?: 1.0
+    LaunchedEffect(sampleValues, intervalValue, mode) {
+        val values = sampleValues
+        if (mode == "Samples" && values != null && intervalValue != null &&
+            !intervalInvalid && !tooManySamples
+        ) {
             transformResult = withContext(Dispatchers.Default) {
-                if (sampleValues.size < 2) null
-                else FourierOperations.transformOrNull(sampleValues.toDoubleArray(), step)
+                if (values.size < 2) null
+                else FourierOperations.transformOrNull(values.toDoubleArray(), intervalValue)
             }
         } else {
             transformResult = null
@@ -142,91 +161,102 @@ fun FourierToolContent(args: ToolArgs) {
         formula = "f(x) ≈ a₀/2 + Σₙ₌₁ᴺ [aₙ·cos(2πnx/T) + bₙ·sin(2πnx/T)]\n" +
             "aₙ = (2/T)·∫ f(x)·cos(2πnx/T) dx\n" +
             "bₙ = (2/T)·∫ f(x)·sin(2πnx/T) dx",
-        explanation = "A Fourier series writes a periodic function as a sum of waves. " +
-            "Each coefficient measures how much of the function sits at that frequency, " +
-            "and adding more of them makes the approximation closer.",
+        explanation = stringResource(R.string.tools_calculus_fourier_formula_explanation),
         variables = listOf(
-            "T" to "the period of the function",
-            "N" to "the number of harmonics kept",
-            "aₙ, bₙ" to "the cosine and sine coefficients",
+            "T" to stringResource(R.string.tools_calculus_fourier_symbol_period),
+            "N" to stringResource(R.string.tools_calculus_fourier_symbol_harmonics),
+            "aₙ, bₙ" to stringResource(R.string.tools_calculus_fourier_symbol_coefficients),
         ),
     )
 
     SegmentedChoice(
-        options = listOf("Series" to "Series", "Samples" to "Samples"),
+        options = listOf(
+            "Series" to stringResource(R.string.tools_calculus_fourier_mode_series),
+            "Samples" to stringResource(R.string.tools_calculus_fourier_mode_samples),
+        ),
         selected = mode,
         onSelect = { modeName = it },
-        label = "Input",
+        label = stringResource(R.string.tools_calculus_fourier_input_label),
     )
 
     if (mode == "Series") {
-        SectionCard(title = "The function") {
+        SectionCard(title = stringResource(R.string.tools_calculus_the_function_title)) {
             PlainField(
                 label = "f(x) =",
                 value = functionText,
                 onValueChange = { functionText = it },
                 monospace = true,
-                placeholder = "sin(x)",
+                placeholder = stringResource(R.string.tools_calculus_fourier_placeholder_sin),
             )
             PlainField(
-                label = "Variable",
+                label = stringResource(R.string.tools_calculus_fourier_variable_label),
                 value = variable,
                 onValueChange = { variable = it },
                 monospace = true,
-                placeholder = "x",
+                placeholder = stringResource(R.string.tools_calculus_fourier_placeholder_variable),
             )
             NumberField(
-                label = "Period T",
+                label = stringResource(R.string.tools_calculus_fourier_period_label),
                 value = period,
                 onValueChange = { period = it },
             )
             NumberField(
-                label = "Harmonics",
+                label = stringResource(R.string.tools_calculus_fourier_harmonics_label),
                 value = harmonics,
                 onValueChange = { harmonics = it },
                 integerOnly = true,
             )
-            parseError?.let { ErrorNotice(it) }
+            parseError?.let { ErrorNotice(localizedEngineError(it)) }
+            if (periodInvalid) ErrorNotice(stringResource(R.string.common_invalid_number))
+            if (harmonicsInvalid && !harmonicsTooLarge) {
+                ErrorNotice(stringResource(R.string.common_invalid_number))
+            }
             if (harmonicsTooLarge) {
                 ErrorNotice(
-                    "Use at most $MAX_TOOL_HARMONICS harmonics; $typedHarmonics would take " +
-                        "too long to compute.",
+                    stringResource(
+                        R.string.tools_calculus_fourier_harmonics_limit,
+                        MAX_TOOL_HARMONICS,
+                        typedHarmonics,
+                    ),
                 )
             }
             InfoNote(
-                "A function has to be periodic for the series to converge to it. A " +
-                    "function that is not periodic can still be approximated over one " +
-                    "interval, but the result is then an approximation on that interval " +
-                    "only, and it is labelled as such.",
+                stringResource(R.string.tools_calculus_fourier_periodic_note),
             )
         }
     } else {
-        SectionCard(title = "The samples") {
+        SectionCard(title = stringResource(R.string.tools_calculus_fourier_samples_title)) {
             PlainField(
-                label = "Sample values, in order",
+                label = stringResource(R.string.tools_calculus_fourier_sample_values_label),
                 value = samplesText,
                 onValueChange = { samplesText = it },
                 monospace = true,
-                placeholder = "0, 1, 0, -1",
+                placeholder = stringResource(R.string.tools_calculus_fourier_placeholder_samples),
             )
             NumberField(
-                label = "Length of the record",
+                label = stringResource(R.string.tools_calculus_fourier_length_of_record_label),
                 value = interval,
                 onValueChange = { interval = it },
+                error = if (intervalInvalid) stringResource(R.string.common_invalid_number) else null,
             )
             if (tooManySamples) {
                 ErrorNotice(
-                    "There are ${sampleValues.size} samples. Use at most " +
-                        "${FourierEngine.MAX_SAMPLES} for the transform.",
+                    pluralStringResource(
+                        R.plurals.tools_calculus_fourier_samples_limit,
+                        safeSamples.size,
+                        safeSamples.size,
+                        FourierEngine.MAX_SAMPLES,
+                    ),
                 )
             }
-            if (nonFiniteSamples) {
-                ErrorNotice("The samples must be finite numbers.")
+            if (samplesInvalid) {
+                ErrorNotice(stringResource(R.string.common_invalid_number))
             }
             InfoNote(
-                "Give the values in the order they were measured, equally spaced in " +
-                    "time. The length of the record is how much time the samples cover. " +
-                    "At most ${FourierEngine.MAX_SAMPLES} samples are accepted.",
+                stringResource(
+                    R.string.tools_calculus_fourier_samples_note,
+                    FourierEngine.MAX_SAMPLES,
+                ),
             )
         }
     }
@@ -236,10 +266,14 @@ fun FourierToolContent(args: ToolArgs) {
     val series = seriesResult
     if (series != null) {
         ResultCard(
-            label = "Fourier series",
+            label = stringResource(R.string.tools_calculus_fourier_series_label),
             value = series.series.render(variable.trim().ifBlank { "x" }),
-            caption = "N = ${series.series.harmonics} harmonics, T = " +
+            caption = pluralStringResource(
+                R.plurals.tools_calculus_fourier_harmonics_caption,
+                series.series.harmonics,
+                series.series.harmonics,
                 formatReal(series.series.period),
+            ),
             approx = true,
             onCopy = {
                     args.onRecord.record(
@@ -255,9 +289,12 @@ fun FourierToolContent(args: ToolArgs) {
                 },
             copyValue = series.series.render(variable.trim().ifBlank { "x" }),
         )
-        ResultRow(label = "Constant term a₀/2", value = formatReal(series.series.a0 / 2))
         ResultRow(
-            label = "Difference from the function",
+            label = stringResource(R.string.tools_calculus_fourier_constant_term_label),
+            value = formatReal(series.series.a0 / 2),
+        )
+        ResultRow(
+            label = stringResource(R.string.tools_calculus_fourier_difference_label),
             value = formatReal(series.error),
         )
         ExplanationCards(series.explanation)
@@ -266,26 +303,47 @@ fun FourierToolContent(args: ToolArgs) {
     val transform = transformResult
     if (transform != null) {
         ResultCard(
-            label = "Discrete transform",
-            value = "${transform.transform.sampleCount} bins, spacing " +
+            label = stringResource(R.string.tools_calculus_fourier_discrete_transform_label),
+            value = pluralStringResource(
+                R.plurals.tools_calculus_fourier_bins_caption,
+                transform.transform.sampleCount,
+                transform.transform.sampleCount,
                 formatReal(transform.transform.frequencyResolution),
-            caption = "The strongest harmonic is " +
-                (transform.transform.bins.maxByOrNull { it.magnitude }?.let {
-                    "bin ${it.index + 1} at ${formatReal(it.frequency)}"
-                } ?: "none"),
+            ),
+            caption = stringResource(
+                R.string.tools_calculus_fourier_strongest_prefix,
+                transform.transform.bins.maxByOrNull { it.magnitude }?.let {
+                    stringResource(
+                        R.string.tools_calculus_fourier_bin_at,
+                        it.index + 1,
+                        formatReal(it.frequency),
+                    )
+                } ?: stringResource(R.string.tools_calculus_fourier_none),
+            ),
             approx = true,
         )
-        SectionCard(title = "The bins") {
+        SectionCard(title = stringResource(R.string.tools_calculus_fourier_bins_title)) {
             for (bin in transform.transform.bins.take(8)) {
                 ResultRow(
-                    label = "bin ${bin.index + 1}  ·  f = ${formatReal(bin.frequency)}",
-                    value = "amplitude ${formatReal(bin.magnitude)}   " +
-                        "phase ${formatReal(bin.phase)}",
+                    label = stringResource(
+                        R.string.tools_calculus_fourier_bin_row_label,
+                        bin.index + 1,
+                        formatReal(bin.frequency),
+                    ),
+                    value = stringResource(
+                        R.string.tools_calculus_fourier_amplitude_phase,
+                        formatReal(bin.magnitude),
+                        formatReal(bin.phase),
+                    ),
                 )
             }
             if (transform.transform.bins.size > 8) {
                 Text(
-                    "…and ${transform.transform.bins.size - 8} more.",
+                    pluralStringResource(
+                        R.plurals.tools_calculus_fourier_more_bins,
+                        transform.transform.bins.size - 8,
+                        transform.transform.bins.size - 8,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -297,7 +355,7 @@ fun FourierToolContent(args: ToolArgs) {
     // ------------------------------------------------------------- the graph
 
     if (mode == "Series" && parsed != null && series != null) {
-        SectionCard(title = "The function and its approximation") {
+        SectionCard(title = stringResource(R.string.tools_calculus_fourier_function_approx_title)) {
             FourierGraph(
                 function = parsed,
                 variable = variable.trim().ifBlank { "x" },
@@ -311,16 +369,18 @@ fun FourierToolContent(args: ToolArgs) {
                 TextButton(onClick = {
                     val n = (harmonics.trim().toIntOrNull() ?: 3) - 1
                     harmonics = n.coerceIn(1, MAX_TOOL_HARMONICS).toString()
-                }) { Text("Fewer harmonics") }
+                }) {
+                    Text(stringResource(R.string.tools_calculus_fourier_fewer_harmonics))
+                }
                 TextButton(onClick = {
                     val n = (harmonics.trim().toIntOrNull() ?: 3) + 1
                     harmonics = n.coerceAtMost(MAX_TOOL_HARMONICS).toString()
-                }) { Text("More harmonics") }
+                }) {
+                    Text(stringResource(R.string.tools_calculus_fourier_more_harmonics))
+                }
             }
             Text(
-                "The mint curve is the function, and the amber curve is the truncated " +
-                    "series. Adding a harmonic brings the two closer, except near a " +
-                    "jump, where the series overshoots — the Gibbs phenomenon.",
+                stringResource(R.string.tools_calculus_fourier_function_curve_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -328,15 +388,14 @@ fun FourierToolContent(args: ToolArgs) {
     }
 
     if (mode == "Samples") {
-        SectionCard(title = "The samples and the spectrum") {
+        SectionCard(title = stringResource(R.string.tools_calculus_fourier_samples_spectrum_title)) {
             SampleGraph(
-                samples = sampleValues.take(FourierEngine.MAX_SAMPLES).toDoubleArray(),
+                samples = safeSamples.take(FourierEngine.MAX_SAMPLES).toDoubleArray(),
                 transform = transform?.transform,
                 modifier = Modifier.height(240.dp),
             )
             Text(
-                "The left picture is the signal as it was measured; the right picture is " +
-                    "the amplitude of each frequency in the transform.",
+                stringResource(R.string.tools_calculus_fourier_samples_graph_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Messaggi di errore del motore date e ore (italiano).
+    Le chiavi corrispondono a quelle del file inglese; solo i valori sono tradotti.
+    Convenzione delle chiavi: error_datetime_<strumento>_<codice>.
+-->
+<resources>
+    <string name="error_datetime_age_birth_after_reference">La data di nascita deve essere uguale o precedente alla data di riferimento</string>
+    <string name="error_datetime_age_invalid_calendar_date">%1$s-%2$s-%3$s non è una data valida nel calendario</string>
+    <string name="error_datetime_age_invalid_time_of_day">%1$s:%2$s:%3$s non è un orario valido</string>
+    <string name="error_datetime_datemath_time_units_need_start">Le unità ora, minuto e secondo richiedono un orario di partenza</string>
+    <string name="error_datetime_datemath_shift_out_of_range">Lo spostamento richiesto è fuori dall\'intervallo consentito</string>
+</resources>

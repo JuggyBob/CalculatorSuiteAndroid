@@ -1,4 +1,6 @@
 package com.calcsuite.ui.tools.health
+import android.content.Context
+import androidx.annotation.StringRes
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -7,6 +9,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.health.BodyFatEngine
@@ -24,6 +29,10 @@ import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.HealthExplanationProse
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineNotes
+import com.calcsuite.ui.i18n.localizedEngineString
 
 /**
  * Body fat estimate with the US Navy circumference method.
@@ -36,6 +45,7 @@ import com.calcsuite.ui.tools.ToolArgs
 @Composable
 fun BodyFatToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
+    val context = LocalContext.current
 
     var variant by rememberSaveable { mutableStateOf(FormulaVariant.MALE) }
     var height by rememberSaveable { mutableStateOf("") }
@@ -90,7 +100,7 @@ fun BodyFatToolScreen(args: ToolArgs) {
             }
         }
     val result = (computed as? CalcResult.Ok)?.value
-    val error = (computed as? CalcResult.Err)?.error?.message
+    val calcError = (computed as? CalcResult.Err)?.error
 
     ToolScaffold(
         title = args.tool.title,
@@ -101,141 +111,190 @@ fun BodyFatToolScreen(args: ToolArgs) {
     ) {
         SegmentedChoice(
             options = listOf(
-                FormulaVariant.MALE to "Male variant",
-                FormulaVariant.FEMALE to "Female variant",
+                FormulaVariant.MALE to stringResource(R.string.tools_misc_variant_male),
+                FormulaVariant.FEMALE to stringResource(R.string.tools_misc_variant_female),
             ),
             selected = variant,
             onSelect = { variant = it },
-            label = "Formula variant (US Navy method)",
+            label = stringResource(R.string.tools_misc_label_formula_variant),
         )
-        InfoNote(
-            "The US Navy method publishes one regression per variant; the measurement sets differ " +
-                "because the underlying studies fitted them separately (typical fat distribution " +
-                "differs between men and women). Pick the variant the formula was published for.",
-        )
+        InfoNote(stringResource(R.string.tools_misc_info_us_navy))
 
         NumberField(
-            label = "Height",
+            label = stringResource(R.string.tools_misc_height),
             value = height,
             onValueChange = { height = it },
             unit = "cm",
-            placeholder = "180",
+            placeholder = stringResource(R.string.tools_misc_placeholder_body_height),
             error = parseErrorBody(height),
         )
         NumberField(
-            label = "Neck circumference",
+            label = stringResource(R.string.tools_misc_neck_circumference),
             value = neck,
             onValueChange = { neck = it },
             unit = "cm",
-            placeholder = "38",
+            placeholder = stringResource(R.string.tools_misc_placeholder_neck),
             error = parseErrorBody(neck),
         )
         when (variant) {
             FormulaVariant.MALE -> NumberField(
-                label = "Abdomen circumference (at navel level)",
+                label = stringResource(R.string.tools_misc_abdomen_circumference),
                 value = abdomen,
                 onValueChange = { abdomen = it },
                 unit = "cm",
-                placeholder = "90",
+                placeholder = stringResource(R.string.tools_misc_placeholder_abdomen),
                 error = parseErrorBody(abdomen),
             )
             FormulaVariant.FEMALE -> {
                 NumberField(
-                    label = "Waist circumference (narrowest point)",
+                    label = stringResource(R.string.tools_misc_waist_circumference),
                     value = waist,
                     onValueChange = { waist = it },
                     unit = "cm",
-                    placeholder = "72",
+                    placeholder = stringResource(R.string.tools_misc_placeholder_waist),
                     error = parseErrorBody(waist),
                 )
                 NumberField(
-                    label = "Hip circumference (widest point)",
+                    label = stringResource(R.string.tools_misc_hip_circumference),
                     value = hip,
                     onValueChange = { hip = it },
                     unit = "cm",
-                    placeholder = "96",
+                    placeholder = stringResource(R.string.tools_misc_placeholder_hip),
                     error = parseErrorBody(hip),
                 )
             }
         }
 
-        ExpandablePanel(title = "Optional: lean and fat mass split") {
+        ExpandablePanel(title = stringResource(R.string.tools_misc_optional_mass_panel)) {
             NumberField(
-                label = "Body mass (optional)",
+                label = stringResource(R.string.tools_misc_body_mass_optional),
                 value = bodyMass,
                 onValueChange = { bodyMass = it },
                 unit = "kg",
-                placeholder = "80",
-                error = if (massEntered && massValue == null) "Enter a valid number" else null,
+                placeholder = stringResource(R.string.tools_misc_placeholder_body_mass),
+                error = if (massEntered && massValue == null) {
+                    stringResource(R.string.tools_misc_error_enter_valid_number)
+                } else {
+                    null
+                },
             )
-            InfoNote(
-                "With a body mass the estimate is split into fat mass and lean mass; " +
-                    "both inherit the ±3–4 percentage-point uncertainty of the percentage.",
-            )
+            InfoNote(stringResource(R.string.tools_misc_info_mass_split))
         }
 
         ResultCard(
-            label = "Estimated body fat",
+            label = stringResource(R.string.tools_misc_estimated_body_fat),
             value = result?.let { fmt.num(it.percent, precision = maxOf(fmt.precision, 10)) },
             unit = "%",
             approx = true,
-            caption = result?.methodName,
-            error = error,
+            caption = result?.let {
+                localizedEngineString(HealthExplanationProse.text(it.methodName), it.methodName)
+            },
+            error = calcError?.let { localizedEngineError(it) },
             onSave = result?.let { r ->
                 {
                     val measurements = when (variant) {
-                        FormulaVariant.MALE -> "height $height cm, neck $neck cm, abdomen $abdomen cm"
-                        FormulaVariant.FEMALE -> "height $height cm, neck $neck cm, waist $waist cm, hip $hip cm"
+                        FormulaVariant.MALE -> str(context, 
+                            R.string.tools_misc_record_measurements_male,
+                            height,
+                            neck,
+                            abdomen,
+                        )
+                        FormulaVariant.FEMALE -> str(context, 
+                            R.string.tools_misc_record_measurements_female,
+                            height,
+                            neck,
+                            waist,
+                            hip,
+                        )
                     }
-                    val summary = "Body fat (${if (variant == FormulaVariant.MALE) "male" else "female"} variant): $measurements"
-                    args.onRecord(summary, "${fmt.num(r.percent, precision = maxOf(fmt.precision, 10))} %")
+                    val variantWord = str(context, 
+                        if (variant == FormulaVariant.MALE) {
+                            R.string.tools_misc_record_male
+                        } else {
+                            R.string.tools_misc_record_female
+                        },
+                    )
+                    val summary = str(context, R.string.tools_misc_record_body_fat, variantWord, measurements)
+                    args.onRecord(
+                        summary,
+                        str(context, 
+                            R.string.tools_misc_record_body_fat_value,
+                            fmt.num(r.percent, precision = maxOf(fmt.precision, 10)),
+                        ),
+                    )
                 }
             },
         )
 
         if (result != null) {
             ResultRow(
-                label = "Method",
-                value = result.methodName,
+                label = stringResource(R.string.tools_misc_method),
+                value = localizedEngineString(
+                    HealthExplanationProse.text(result.methodName),
+                    result.methodName,
+                ),
             )
             result.fatMassKg?.let {
-                ResultRow(label = "Fat mass", value = fmt.num(it, precision = maxOf(fmt.precision, 10)), unit = "kg")
+                ResultRow(
+                    label = stringResource(R.string.tools_misc_fat_mass),
+                    value = fmt.num(it, precision = maxOf(fmt.precision, 10)),
+                    unit = "kg",
+                )
             }
             result.leanMassKg?.let {
-                ResultRow(label = "Lean mass", value = fmt.num(it, precision = maxOf(fmt.precision, 10)), unit = "kg")
+                ResultRow(
+                    label = stringResource(R.string.tools_misc_lean_mass),
+                    value = fmt.num(it, precision = maxOf(fmt.precision, 10)),
+                    unit = "kg",
+                )
             }
-            SectionCard(title = "Limitations") {
-                result.limitations.forEach { limitation ->
-                    Text(
-                        "• $limitation",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+            SectionCard(title = stringResource(R.string.tools_misc_limitations)) {
+                localizedEngineNotes(result.limitations, HealthExplanationProse::text)
+                    .forEach { limitation ->
+                        Text(
+                            stringResource(R.string.tools_misc_bullet_compact, limitation),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
             }
-            result.notes.forEach { InfoNote(it) }
+            localizedEngineNotes(result.notes, HealthExplanationProse::text)
+                .forEach { InfoNote(it) }
         }
 
         FormulaCard(
-            formula = "men:   %BF = 86.010·log₁₀(abdomen − neck) − 70.041·log₁₀(height) + 36.76\n" +
-                "women: %BF = 163.205·log₁₀(waist + hip − neck) − 97.684·log₁₀(height) − 78.387",
-            explanation = "US Navy circumference regressions (Hodgdon–Beckett). The published " +
-                "constants are defined with measurements in inches, so centimetre inputs are " +
-                "converted (1 in = 2.54 cm) before the formula is evaluated.",
+            formula = stringResource(
+                R.string.explain_health_body_fat_formula,
+                stringResource(R.string.tools_misc_body_fat_men),
+                stringResource(R.string.tools_misc_body_fat_women),
+            ),
+            explanation = stringResource(
+                R.string.explain_health_bodyfat_explanation,
+                "1 in = 2.54 cm",
+            ),
             variables = listOf(
-                "abdomen" to "abdomen circumference (men)",
-                "waist" to "waist circumference (women)",
-                "hip" to "hip circumference (women)",
-                "neck" to "neck circumference",
-                "height" to "body height",
+                "abdomen" to stringResource(R.string.tools_misc_var_abdomen_men),
+                "waist" to stringResource(R.string.tools_misc_var_waist_women),
+                "hip" to stringResource(R.string.tools_misc_var_hip_women),
+                "neck" to stringResource(R.string.tools_misc_var_neck_circumference),
+                "height" to stringResource(R.string.tools_misc_var_body_height),
             ),
         )
 
         if (result == null) {
-            InfoNote("Enter the measurements for the selected variant to see the estimate.")
+            InfoNote(stringResource(R.string.tools_misc_info_bodyfat_empty))
         }
     }
 }
 
+@Composable
 private fun parseErrorBody(raw: String): String? =
-    if (raw.isBlank() || Num.parseOrNull(raw) != null) null else "Enter a valid number"
+    if (raw.isBlank() || Num.parseOrNull(raw) != null) {
+        null
+    } else {
+        stringResource(R.string.tools_misc_error_enter_valid_number)
+    }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

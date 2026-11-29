@@ -2,6 +2,8 @@ package com.calcsuite.engine.calculus.ode
 
 import com.calcsuite.core.formatNumber
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.core.Rat
 import com.calcsuite.engine.calculus.DifferentiationEngine
 import com.calcsuite.engine.calculus.Evaluator
@@ -56,14 +58,14 @@ object OdeSolver {
     fun solve(request: OdeRequest): OdeResult = try {
         solveImpl(request)
     } catch (e: StackOverflowError) {
-        OdeResult.Invalid(TOO_DEEP_MESSAGE)
+        OdeResult.Invalid(TOO_DEEP_MESSAGE, EngineErrorMessage(EngineErrorKeysCalculus.GUARD_NESTED_TOO_DEEP))
     }
 
     private fun solveImpl(request: OdeRequest): OdeResult {
         val parsed = OdeParser.parse(request.equation)
         val ode = when (parsed) {
             is CalcResult.Ok -> parsed.value
-            is CalcResult.Err -> return OdeResult.Invalid(parsed.error.message)
+            is CalcResult.Err -> return OdeResult.Invalid(parsed.error.message, parsed.error.l10n)
         }
         val classification = OdeClassifier.classify(ode)
 
@@ -201,26 +203,49 @@ object OdeSolver {
         val condition = request.conditions.firstOrNull { it.order == 0 }
 
         if (condition != null) {
-            // In the separated form the constant is additive: C = F(x₀) − G(y₀).
-            val f0 = Evaluator.eval(separation.fIntegral, mapOf(x to condition.at)).valueOrNull()
-            val g0 = Evaluator.eval(separation.gIntegral, mapOf(y to condition.value)).valueOrNull()
-            if (f0 != null && g0 != null) {
-                val additive = f0 - g0
-                val shown = inversion?.constant?.invoke(additive) ?: additive
-                constantText = formatNumber(shown)
+            val equilibrium = separation.constantSolutions.firstOrNull { root ->
+                abs(root - condition.value) <= 1e-10 * maxOf(1.0, abs(root), abs(condition.value))
+            }
+            if (equilibrium != null) {
+                // The separated integrals divide by g(y), so they are not
+                // defined at an equilibrium. Select the lost constant solution
+                // explicitly instead of trying to evaluate ln|0| or 1/0.
+                particular = "y = ${formatNumber(equilibrium)}"
+                solutionNode = Node.Num(equilibrium)
                 steps.add(
-                    "Using y(${formatNumber(condition.at)}) = ${formatNumber(condition.value)}: " +
-                        "C = ${NodePrinter.print(separation.fIntegral)} at ${formatNumber(condition.at)} " +
-                        "− ${NodePrinter.print(separation.gIntegral)} at ${formatNumber(condition.value)} = " +
-                        "${formatNumber(additive)}" +
-                        (if (inversion != null && shown != additive) {
-                            ", which is ${formatNumber(shown)} in the explicit form below."
-                        } else {
-                            "."
-                        }),
+                    "The initial value y(${formatNumber(condition.at)}) = ${formatNumber(condition.value)} " +
+                        "is a zero of ${NodePrinter.print(form.b)}, so the solution is the constant " +
+                        "solution $particular.",
                 )
-                particular = inversion?.template?.replace("{C}", formatNumber(shown))
-                solutionNode = inversion?.node?.invoke(shown)
+            } else {
+                // In the separated form the constant is additive: C = F(x₀) − G(y₀).
+                val f0 = Evaluator.eval(separation.fIntegral, mapOf(x to condition.at)).valueOrNull()
+                val g0 = Evaluator.eval(separation.gIntegral, mapOf(y to condition.value)).valueOrNull()
+                if (f0 != null && g0 != null) {
+                    val additive = f0 - g0
+                    val magnitude = inversion?.constant?.invoke(additive) ?: additive
+                    val shown = if (SeparableSolver.isLogarithmicInversion(separation.gIntegral, y) && condition.value < 0.0) {
+                        -abs(magnitude)
+                    } else {
+                        magnitude
+                    }
+                    if (shown.isFinite()) {
+                        constantText = formatNumber(shown)
+                        steps.add(
+                            "Using y(${formatNumber(condition.at)}) = ${formatNumber(condition.value)}: " +
+                                "C = ${NodePrinter.print(separation.fIntegral)} at ${formatNumber(condition.at)} " +
+                                "− ${NodePrinter.print(separation.gIntegral)} at ${formatNumber(condition.value)} = " +
+                                "${formatNumber(additive)}" +
+                                (if (inversion != null && shown != additive) {
+                                    ", which is ${formatNumber(shown)} in the explicit form below."
+                                } else {
+                                    "."
+                                }),
+                        )
+                        particular = inversion?.template?.replace("{C}", formatNumber(shown))
+                        solutionNode = inversion?.node?.invoke(shown)
+                    }
+                }
             }
         }
 
@@ -243,7 +268,7 @@ object OdeSolver {
                 particularSolution = particular,
                 constants = listOfNotNull(constantText?.let { "C" to it }),
                 steps = steps,
-                verification = verifyBySubstitution(ode, solutionNode, x, y),
+                verification = verifyBySubstitution(ode, solutionNode, x, y, request.conditions),
                 interpretation = "The solution describes how $y changes with $x for the " +
                     "separated equation, together with any constant solutions that were lost " +
                     "when the two sides were divided.",
@@ -326,7 +351,7 @@ object OdeSolver {
                 particularSolution = particular,
                 constants = listOfNotNull(constantText?.let { "C" to it }),
                 steps = steps,
-                verification = verifyBySubstitution(ode, solutionNode, x, y),
+                verification = verifyBySubstitution(ode, solutionNode, x, y, request.conditions),
                 interpretation = "The solution describes how $y changes with $x for a linear " +
                     "equation: the homogeneous part is the decay or growth set by the equation, and " +
                     "the particular part is the response to the forcing term.",
@@ -397,9 +422,14 @@ object OdeSolver {
         var solutionNode: Node? = result.particular
         val constants = mutableListOf<Pair<String, String>>()
 
-        // Apply the conditions by solving for the constants.
-        val conditions = request.conditions.filter { it.order < result.basis.size + 1 }
-        if (conditions.isNotEmpty() && result.basis.isNotEmpty()) {
+        // Apply the conditions by solving for the constants. For a
+        // nonhomogeneous equation the particular solution and its derivatives
+        // must be subtracted from the right-hand side first.
+        val conditions = request.conditions.sortedBy { it.order }
+        if (conditions.isNotEmpty()) {
+            if (result.basis.isEmpty() || conditions.size != result.basis.size) {
+                return OdeResult.Invalid("The initial conditions could not be matched to the homogeneous basis.")
+            }
             val matrix = ArrayList<List<Double>>()
             val rhs = ArrayList<Double>()
             for (condition in conditions) {
@@ -408,48 +438,63 @@ object OdeSolver {
                     // A condition on y⁽ᵏ⁾ is a condition on the k-th derivative
                     // of the basis functions, not on the basis functions.
                     var function: Node = basis
-                    for (order in 0 until condition.order) {
-                        function = DifferentiationEngine.differentiate(function, x).valueOrNull() ?: break
+                    repeat(condition.order) {
+                        function = DifferentiationEngine.differentiate(function, x).valueOrNull()
+                            ?: return OdeResult.Invalid("A basis derivative could not be formed for the conditions.")
                     }
-                    val value = Evaluator.eval(function, mapOf(x to condition.at)).valueOrNull() ?: 0.0
+                    val value = Evaluator.eval(function, mapOf(x to condition.at)).valueOrNull()
+                        ?: return OdeResult.Invalid("A basis function could not be evaluated at the initial point.")
+                    if (!value.isFinite()) return OdeResult.Invalid("The initial-condition system is not representable.")
                     row.add(value)
                 }
+                var particularDerivative = result.particular
+                if (particularDerivative != null) {
+                    repeat(condition.order) {
+                        val current = particularDerivative ?: return OdeResult.Invalid("The particular solution could not be differentiated for the conditions.")
+                        particularDerivative = DifferentiationEngine.differentiate(current, x).valueOrNull()
+                            ?: return OdeResult.Invalid("The particular solution could not be differentiated for the conditions.")
+                    }
+                }
+                val particularValue = particularDerivative
+                    ?.let { Evaluator.eval(it, mapOf(x to condition.at)).valueOrNull() }
+                    ?: if (result.particular == null) 0.0 else return OdeResult.Invalid("The particular solution is undefined at the initial point.")
+                if (!particularValue.isFinite()) return OdeResult.Invalid("The particular solution is not representable at the initial point.")
+                val adjusted = condition.value - particularValue
+                if (!adjusted.isFinite()) return OdeResult.Invalid("The initial-condition system is not representable.")
                 matrix.add(row)
-                rhs.add(condition.value)
+                rhs.add(adjusted)
             }
             val solved = LinearSolve.solveReal(matrix, rhs)
-            if (solved != null) {
-                solved.forEachIndexed { index, value ->
-                    constants.add("C${index + 1}" to formatNumber(value))
-                }
-                val terms = result.basis.mapIndexed { index, basis ->
-                    val value = solved.getOrNull(index) ?: 0.0
-                    if (abs(value) < 1e-14) null else "${formatNumber(value)}·${NodePrinter.print(basis)}"
-                }.filterNotNull()
-                particular = if (particularText != null) {
-                    "$particularText + " + terms.joinToString(" + ")
-                } else {
-                    terms.joinToString(" + ")
-                }
-                // The solution as a tree, for the verification.
-                var node = result.particular
-                for (index in result.basis.indices) {
-                    val value = solved.getOrNull(index) ?: 0.0
-                    if (abs(value) < 1e-14) continue
-                    node = OdeParser.addTerms(
-                        node,
-                        Node.Mul(Node.Num(value), result.basis[index]),
-                    )
-                }
-                solutionNode = node
-                steps.add(
-                    "The conditions give " + conditions.size + " equation(s) for " +
-                        conditions.size + " constant(s), solved to give " +
-                        constants.joinToString(", ") { "${it.first} = ${it.second}" } + ".",
-                )
-            } else {
-                steps.add("The conditions could not be solved for the constants.")
+                ?: return OdeResult.Invalid("The initial conditions could not be solved for the constants.")
+            if (solved.any { !it.isFinite() }) {
+                return OdeResult.Invalid("The initial-condition constants are not representable.")
             }
+            solved.forEachIndexed { index, value ->
+                constants.add("C${index + 1}" to formatNumber(value))
+            }
+            val terms = result.basis.mapIndexed { index, basis ->
+                val value = solved[index]
+                if (value == 0.0) null else "${formatNumber(value)}·${NodePrinter.print(basis)}"
+            }.filterNotNull()
+            particular = renderParticularCombination(particularText, terms)
+            // The solution as a tree, for ODE and condition verification.
+            var node: Node? = result.particular
+            for (index in result.basis.indices) {
+                val value = solved[index]
+                if (value == 0.0) continue
+                node = OdeParser.addTerms(node, Node.Mul(Node.Num(value), result.basis[index]))
+            }
+            solutionNode = node ?: Node.Num(0.0)
+            steps.add(
+                "After subtracting the particular solution's derivatives, the conditions give " +
+                    conditions.size + " equation(s) for " + result.basis.size + " constant(s), solved to give " +
+                    constants.joinToString(", ") { "${it.first} = ${it.second}" } + ".",
+            )
+        }
+
+        val verification = verifyBySubstitution(ode, solutionNode, x, y, request.conditions)
+        if (verification?.verified == false) {
+            return OdeResult.Invalid("The computed solution did not satisfy the equation and initial conditions: ${verification.detail}")
         }
 
         return OdeResult.Solved(
@@ -461,7 +506,7 @@ object OdeSolver {
                 particularSolution = particular,
                 constants = constants,
                 steps = steps,
-                verification = verifyBySubstitution(ode, solutionNode, x, y),
+                verification = verification,
                 interpretation = "The homogeneous part is the motion the equation would have " +
                     "without any forcing term; the particular part is the response to the " +
                     "forcing term.",
@@ -480,6 +525,24 @@ object OdeSolver {
                 solutionNode = solutionNode,
             ),
         )
+    }
+
+    /** Renders a particular solution plus signed homogeneous terms. */
+    private fun renderParticularCombination(particularText: String?, terms: List<String>): String {
+        if (particularText == null && terms.isEmpty()) return "0"
+        return buildString {
+            if (particularText != null) append(particularText)
+            terms.forEachIndexed { index, raw ->
+                val negative = raw.startsWith("-")
+                val magnitude = if (negative) raw.substring(1) else raw
+                val body = magnitude.removePrefix("1·")
+                when {
+                    index == 0 && particularText == null -> append(if (negative) "−" else "").append(body)
+                    negative -> append(" − ").append(body)
+                    else -> append(" + ").append(body)
+                }
+            }
+        }
     }
 
     // --------------------------------------------------------- exact result
@@ -634,14 +697,17 @@ object OdeSolver {
         val x0 = condition?.at ?: request.numerical.from
         val y0 = condition?.value ?: 0.0
         if (condition == null && request.mode == SolveMode.INITIAL_VALUE) {
-            return OdeResult.Invalid("An initial value problem needs a starting value y(x₀) = …")
+            return OdeResult.Invalid("An initial value problem needs a starting value y(x₀) = …",
+                EngineErrorMessage(EngineErrorKeysCalculus.ODE_NEEDS_INITIAL_VALUE))
         }
         val settings = request.numerical
         if (settings.step <= 0.0) {
-            return OdeResult.Invalid("The step size must be greater than zero.")
+            return OdeResult.Invalid("The step size must be greater than zero.",
+                EngineErrorMessage(EngineErrorKeysCalculus.ODE_NUMERICAL_STEP_NOT_POSITIVE))
         }
         if (settings.to <= settings.from) {
-            return OdeResult.Invalid("The end of the interval must be greater than its start.")
+            return OdeResult.Invalid("The end of the interval must be greater than its start.",
+                EngineErrorMessage(EngineErrorKeysCalculus.ODE_INTERVAL_NOT_INCREASING))
         }
         // Check the real starting point, not just settings.from: the initial
         // condition may lie far outside the requested interval.
@@ -651,6 +717,7 @@ object OdeSolver {
             return OdeResult.Invalid(
                 "That would take $count steps, which is more than the tool will run. " +
                     "Use a larger step or a shorter interval.",
+                EngineErrorMessage(EngineErrorKeysCalculus.ODE_TOO_MANY_STEPS, listOf(count)),
             )
         }
 
@@ -665,8 +732,8 @@ object OdeSolver {
             step = settings.step,
             knownSolution = known,
         )
-        // An overflowing step is an invalid problem, not a solved one. The
-        // solver keeps only finite points in this shape (legacy RK4 wording).
+        // An undefined slope or overflowing step is an invalid problem, not a
+        // solved one. The numerical result carries the failure location/reason.
         numerical.failure?.let { return OdeResult.Invalid(it) }
 
         val stepsText = mutableListOf<String>()
@@ -713,40 +780,71 @@ object OdeSolver {
         solutionNode: Node?,
         x: String,
         y: String,
+        conditions: List<OdeCondition>,
     ): OdeVerification? {
         if (solutionNode == null) return null
         if (OdeParser.containsVariable(solutionNode, y)) return null
 
-        // The derivative of the solution, to the order of the equation.
-        var derivative: Node = solutionNode
+        // Keep every derivative tree so both the ODE residual and each initial
+        // condition can be checked against the same symbolic solution.
+        val derivatives = ArrayList<Node>(ode.order + 1)
+        derivatives.add(solutionNode)
         repeat(ode.order) {
-            derivative = DifferentiationEngine.differentiate(derivative, x).valueOrNull() ?: return null
+            val next = DifferentiationEngine.differentiate(derivatives.last(), x).valueOrNull()
+                ?: return null
+            derivatives.add(next)
         }
 
-        var worst = 0.0
-        var checked = 0
-        for (at in listOf(0.4, 0.9, 1.3)) {
-            val value = Evaluator.eval(solutionNode, mapOf(x to at)).valueOrNull() ?: continue
-            val environment = mutableMapOf(x to at, y to value)
-            // The lower derivatives are needed by the right-hand side.
-            var lower: Node = solutionNode
-            for (order in 1 until ode.order) {
-                lower = DifferentiationEngine.differentiate(lower, x).valueOrNull() ?: break
-                environment[OdeParser.derivativeName(order - 1)] =
-                    Evaluator.eval(lower, mapOf(x to at)).valueOrNull() ?: 0.0
-            }
-            val left = Evaluator.eval(derivative, environment).valueOrNull() ?: continue
+        var worstOde = 0.0
+        var odeScale = 1.0
+        var checkedOde = 0
+        val samplePoints = (conditions.map { it.at } + listOf(0.4, 0.9, 1.3)).distinct()
+        for (at in samplePoints) {
+            val values = derivatives.map { Evaluator.eval(it, mapOf(x to at)).valueOrNull() }
+            if (values.any { it == null }) continue
+            val finiteValues = values.filterNotNull()
+            val environment = mutableMapOf(x to at, y to finiteValues[0])
+            // OdeParser uses yd1, yd2, ... for y′, y″, ... .
+            for (order in 1..ode.order) environment[OdeParser.derivativeName(order)] = finiteValues[order]
+            val left = finiteValues[ode.order]
             val right = Evaluator.eval(ode.normalisedRhs, environment).valueOrNull() ?: continue
             val residual = abs(left - right)
-            if (residual > worst) worst = residual
-            checked++
+            if (residual > worstOde) worstOde = residual
+            odeScale = maxOf(odeScale, abs(left), abs(right))
+            checkedOde++
         }
-        if (checked == 0) return null
+
+        var worstCondition = 0.0
+        var conditionScale = 1.0
+        for (condition in conditions) {
+            val derivative = derivatives.getOrNull(condition.order) ?: return OdeVerification(
+                verified = false,
+                what = "The initial conditions could not be checked.",
+                detail = "No derivative of order ${condition.order} was available.",
+            )
+            val actual = Evaluator.eval(derivative, mapOf(x to condition.at)).valueOrNull()
+                ?: return OdeVerification(
+                    verified = false,
+                    what = "The initial conditions could not be checked.",
+                    detail = "The solution is undefined at an initial-condition point.",
+                )
+            val residual = abs(actual - condition.value)
+            worstCondition = maxOf(worstCondition, residual)
+            conditionScale = maxOf(conditionScale, abs(actual), abs(condition.value))
+        }
+
+        if (checkedOde == 0 && conditions.isEmpty()) return null
+        val odeVerified = checkedOde == 0 || worstOde <= 1e-6 * odeScale
+        val conditionsVerified = worstCondition <= 1e-6 * conditionScale
+        val detail = buildList {
+            if (checkedOde > 0) add("Largest ODE residual: ${formatNumber(worstOde)}")
+            if (conditions.isNotEmpty()) add("Largest initial-condition residual: ${formatNumber(worstCondition)}")
+        }.joinToString("; ")
         return OdeVerification(
-            verified = worst < 1e-6 * maxOf(1.0, worst),
-            what = "The solution was differentiated and the result compared with the " +
-                "right-hand side of the equation at several points.",
-            detail = "Largest residual over the points checked: ${formatNumber(worst)}",
+            verified = odeVerified && conditionsVerified,
+            what = "The solution was differentiated and checked against the equation" +
+                if (conditions.isNotEmpty()) " and every initial condition." else ".",
+            detail = detail,
         )
     }
 }

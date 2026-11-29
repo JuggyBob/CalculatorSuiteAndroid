@@ -1,9 +1,12 @@
 package com.calcsuite.ui.theme
 
+import androidx.annotation.StringRes
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import com.calcsuite.R
+import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 
@@ -15,17 +18,24 @@ import kotlin.math.min
  */
 enum class AccentPreset(
     val id: String,
-    val label: String,
+    /** The swatch label, resolved in Compose so it follows the device language. */
+    @StringRes val labelRes: Int,
     /** The brand colour, before it is adjusted for light or dark. */
     val colour: Color,
 ) {
-    GREEN("green", "Green", Color(0xFF1B6B4B)),
-    BLUE("blue", "Blue", Color(0xFF1B5E8C)),
-    TEAL("teal", "Teal", Color(0xFF0F6E6E)),
-    PURPLE("purple", "Purple", Color(0xFF5B3A9B)),
-    ROSE("rose", "Rose", Color(0xFF9B2F5B)),
-    ORANGE("orange", "Orange", Color(0xFF9B5518)),
-    SLATE("slate", "Slate", Color(0xFF445066));
+    GREEN("green", R.string.accent_green, Color(0xFF1B6B4B)),
+    BLUE("blue", R.string.accent_blue, Color(0xFF1B5E8C)),
+    TEAL("teal", R.string.accent_teal, Color(0xFF0F6E6E)),
+    PURPLE("purple", R.string.accent_purple, Color(0xFF5B3A9B)),
+    ROSE("rose", R.string.accent_rose, Color(0xFF9B2F5B)),
+    ORANGE("orange", R.string.accent_orange, Color(0xFF9B5518)),
+    SLATE("slate", R.string.accent_slate, Color(0xFF445066));
+
+    /**
+     * Plain-text name for JVM-side diagnostics only. The UI never uses this:
+     * it resolves [labelRes], so the swatch label is translatable.
+     */
+    val label: String get() = id.replaceFirstChar { it.uppercase(Locale.ROOT) }
 
     companion object {
         /** The accent a user who has not chosen one sees. */

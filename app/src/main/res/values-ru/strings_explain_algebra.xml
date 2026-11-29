@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к инструментам алгебры. Ключи совпадают с исходным
+    файлом values/strings_explain_algebra.xml. Формулы, обозначения, имена
+    переменных, числа и аргументы (%1$s, %2$d, ...) не переводятся.
+-->
+<resources>
+    <!-- Проценты: процент от -->
+    <string name="explain_algebra_percentage_percent_of_definition" formatted="false">Процент — это дробь со знаменателем 100. Взять p% от величины — значит разделить эту величину на 100 равных частей и взять p из них.</string>
+    <string name="explain_algebra_percentage_percent_of_condition_0" formatted="false">Необходимо ввести оба числа; инструмент воспринимает процент как обычное число, поэтому 15 означает 15%.</string>
+    <string name="explain_algebra_percentage_percent_of_condition_1">Величина может быть нулевой или отрицательной: умножение на процент определено для любой величины.</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_0">величина, от которой берётся процент</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_1" formatted="false">процент, например 15 для 15%</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_2" formatted="false">часть величины, которую выделяет p%</string>
+    <string name="explain_algebra_percentage_percent_of_method">Процент делится на 100 и умножается на величину с точностью вычислений приложения. В решении показаны дробь и умножение.</string>
+    <string name="explain_algebra_percentage_percent_of_interpretation" formatted="false">Результат — это часть величины, которую задаёт процент. Например, 15% от 200 равно 30.</string>
+    <string name="explain_algebra_percentage_percent_of_verification">На экране процент записан в виде дроби, а рядом с результатом указано базовое значение, поэтому умножение можно проверить напрямую.</string>
+    <string name="explain_algebra_percentage_percent_of_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Этот режим берёт обычный процент от одной величины; выражения вроде «15% больше, чем» относятся к режимам «Изменение» или «Исходное».</string>
+
+    <!-- Проценты: нахождение целого -->
+    <string name="explain_algebra_percentage_find_whole_definition">Нахождение целого — обратная задача: известны часть и соответствующий ей процент, по ним восстанавливается исходная величина.</string>
+    <string name="explain_algebra_percentage_find_whole_condition_0" formatted="false">Процент не должен быть нулевым. На экране появляется сообщение «Часть не может составлять 0% значения, поэтому целое не определено», и результат не выводится.</string>
+    <string name="explain_algebra_percentage_find_whole_condition_1">И часть, и процент должны быть введены как числа.</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_0">известная часть целого</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_1">процент, который представляет часть</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_2">восстанавливаемая величина</string>
+    <string name="explain_algebra_percentage_find_whole_method">Экран преобразует part = whole × p ÷ 100 в whole = part × 100 ÷ p и выполняет деление с точностью вычислений приложения.</string>
+    <string name="explain_algebra_percentage_find_whole_interpretation" formatted="false">Результат — величина, от которой получена часть. Часть 50 при 25% соответствует целому 200.</string>
+    <string name="explain_algebra_percentage_find_whole_verification">На экране процент показан в виде дроби; умножение найденного целого на эту дробь возвращает введённую часть.</string>
+    <string name="explain_algebra_percentage_find_whole_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Нулевой процент не даёт целого и отклоняется. Этот режим не отклоняет отрицательные значения, поэтому их знак предоставляется пользователю для интерпретации.</string>
+
+    <!-- Проценты: какой процент -->
+    <string name="explain_algebra_percentage_what_percent_definition">Этот режим выражает одну величину как долю от эталонной, приведённую к 100.</string>
+    <string name="explain_algebra_percentage_what_percent_condition_0">Эталонное значение не должно быть нулевым. PercentageEngine сообщает: «Эталонное значение равно нулю, поэтому процент от него не определён».</string>
+    <string name="explain_algebra_percentage_what_percent_condition_1">И часть, и целое должны быть введены как числа.</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_0">выражаемая величина</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_1">эталонное значение</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_2">доля, измеряемая в частях на сто</string>
+    <string name="explain_algebra_percentage_what_percent_method">PercentageEngine делит часть на эталонное значение и умножает на 100 с точностью вычислений приложения.</string>
+    <string name="explain_algebra_percentage_what_percent_interpretation" formatted="false">Результат показывает, сколько частей на сто составляет часть от целого. Он может превышать 100%, если часть больше эталонного значения.</string>
+    <string name="explain_algebra_percentage_what_percent_verification">Рядом с результатом показаны отношение part ÷ whole и дробь part / whole, поэтому можно проверить приведение к 100.</string>
+    <string name="explain_algebra_percentage_what_percent_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Эталонное значение не должно быть нулевым, а введённые числа считаются точными — на их округление не делается поправки.</string>
+
+    <!-- Проценты: изменение -->
+    <string name="explain_algebra_percentage_change_definition">Процентное изменение сравнивает разность двух значений с начальным значением и приводит это сравнение к 100.</string>
+    <string name="explain_algebra_percentage_change_condition_0">Начальное значение не должно быть нулевым. PercentageEngine сообщает: «Начальное значение равно нулю, поэтому процентное изменение не определено».</string>
+    <string name="explain_algebra_percentage_change_condition_1">Необходимо ввести начальное и конечное значения.</string>
+    <string name="explain_algebra_percentage_change_symbol_0">значение до изменения</string>
+    <string name="explain_algebra_percentage_change_symbol_1">значение после изменения</string>
+    <string name="explain_algebra_percentage_change_symbol_2">изменение со знаком, измеренное относительно начала</string>
+    <string name="explain_algebra_percentage_change_method">PercentageEngine.percentIncrease вычитает начальное значение из конечного, делит на начальное и умножает на 100. Положительный результат означает увеличение, отрицательный — уменьшение.</string>
+    <string name="explain_algebra_percentage_change_interpretation">Величина результата — изменение, измеренное относительно начального, а не конечного значения. На экране также указано направление изменения.</string>
+    <string name="explain_algebra_percentage_change_verification">На экране показаны абсолютное изменение и отношение end ÷ start; если вычесть это отношение из 1 и умножить на 100, получится тот же процент.</string>
+    <string name="explain_algebra_percentage_change_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Начальное значение не должно быть нулевым. Отрицательные значения допустимы, но знак результата зависит от знаков обоих значений, поэтому интерпретируйте его внимательно.</string>
+
+    <!-- Проценты: исходное значение -->
+    <string name="explain_algebra_percentage_original_definition">Этот режим отменяет процентное увеличение или уменьшение, чтобы найти значение, существовавшее до изменения.</string>
+    <string name="explain_algebra_percentage_original_condition_0" formatted="false">Уменьшение ровно на 100% нельзя отменить. PercentageEngine.recoverOriginal сообщает: «Уменьшение ровно на 100% не оставляет ничего, поэтому исходное значение восстановить нельзя».</string>
+    <string name="explain_algebra_percentage_original_condition_1">Переключатель задаёт множитель: плюс для увеличения, минус для уменьшения.</string>
+    <string name="explain_algebra_percentage_original_symbol_0">значение после изменения</string>
+    <string name="explain_algebra_percentage_original_symbol_1">процент увеличения или уменьшения</string>
+    <string name="explain_algebra_percentage_original_symbol_2">значение до изменения</string>
+    <string name="explain_algebra_percentage_original_method">Экран строит множитель 1 + p ÷ 100 или 1 − p ÷ 100 в зависимости от переключателя, затем делит на него конечное значение с точностью вычислений приложения.</string>
+    <string name="explain_algebra_percentage_original_interpretation">Результат — значение, которое после выбранного процентного изменения даёт введённое конечное значение.</string>
+    <string name="explain_algebra_percentage_original_verification">Строка «Проверка: исходное × множитель» умножает найденное значение обратно на множитель, поэтому его можно сразу сравнить с конечным значением.</string>
+    <string name="explain_algebra_percentage_original_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Отменяется только одно процентное изменение; цепочка изменений относится к режиму «Последовательные». При уменьшении на 100% исходное значение восстановить нельзя.</string>
+
+    <!-- Проценты: последовательные изменения -->
+    <string name="explain_algebra_percentage_successive_definition">Последовательные процентные изменения применяются одно за другим, каждое к результату предыдущего, поэтому их эффект перемножается, а не складывается.</string>
+    <string name="explain_algebra_percentage_successive_condition_0">Нужно хотя бы одно изменение. Для пустого списка PercentageEngine сообщает: «Введите хотя бы одно процентное изменение».</string>
+    <string name="explain_algebra_percentage_successive_condition_1">Начальное значение не должно быть нулевым. PercentageEngine сообщает: «Начальное значение равно нулю, поэтому процентное изменение не определено».</string>
+    <string name="explain_algebra_percentage_successive_condition_2">Изменения вводятся как числа, разделённые запятыми, точками с запятой или переводами строк.</string>
+    <string name="explain_algebra_percentage_successive_symbol_0">начальное значение</string>
+    <string name="explain_algebra_percentage_successive_symbol_1">каждый процент со знаком: положительный — вверх, отрицательный — вниз</string>
+    <string name="explain_algebra_percentage_successive_symbol_2">значение после всех изменений</string>
+    <string name="explain_algebra_percentage_successive_method">PercentageEngine последовательно умножает базу на каждый множитель 1 + changeᵢ ÷ 100 и выводит конечное значение и эффективное процентное изменение.</string>
+    <string name="explain_algebra_percentage_successive_interpretation">Каждое изменение действует на текущее значение, поэтому эффективное изменение не равно сумме процентов. Для сравнения экран показывает и эту простую сумму.</string>
+    <string name="explain_algebra_percentage_successive_verification">На экране приведено текущее значение после каждого изменения, а простая сумма процентов сопоставлена с эффективным изменением, поэтому накопление эффекта видно наглядно.</string>
+    <string name="explain_algebra_percentage_successive_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Список разбирается только как обычные числа, и начальное значение не должно быть нулевым. Отрицательные проценты означают уменьшение.</string>
+
+    <!-- Проценты: процентные пункты -->
+    <string name="explain_algebra_percentage_points_definition">Процентный пункт — единица для прямого сравнения двух процентов: это их простая разность.</string>
+    <string name="explain_algebra_percentage_points_condition_0">Обе записи должны быть процентами; экран воспринимает их как обычные числа.</string>
+    <string name="explain_algebra_percentage_points_condition_1" formatted="false">Более ранний процент может быть нулевым. В этом случае экран показывает относительное изменение 0%, а не делит на ноль.</string>
+    <string name="explain_algebra_percentage_points_symbol_0">более поздний процент</string>
+    <string name="explain_algebra_percentage_points_symbol_1">более ранний процент</string>
+    <string name="explain_algebra_percentage_points_symbol_2">непосредственная разность между ними</string>
+    <string name="explain_algebra_percentage_points_method">PercentageEngine.percentagePoints вычитает второй процент из первого. Экран также показывает обратную разность и относительное изменение от более раннего процента.</string>
+    <string name="explain_algebra_percentage_points_interpretation" formatted="false">Переход от 5% к 7% — это +2 процентных пункта. Относительное изменение делит эту разность на более ранний процент, поэтому та же разность составляет здесь +40%.</string>
+    <string name="explain_algebra_percentage_points_verification">На экране показаны обратная разность и относительное изменение, поэтому можно перепроверить направление и величину разности.</string>
+    <string name="explain_algebra_percentage_points_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Здесь проценты сравниваются друг с другом, а не изменение величины; для этого используйте режим «Изменение».</string>
+
+    <!-- Проценты: относительная разность -->
+    <string name="explain_algebra_percentage_relative_definition">Относительная разность в процентах измеряет различие двух значений относительно их среднего, поэтому при перестановке значений результат не меняется.</string>
+    <string name="explain_algebra_percentage_relative_condition_0">Оба значения не должны быть нулевыми одновременно. PercentageEngine сообщает: «Оба значения равны нулю, поэтому относительная разность не определена».</string>
+    <string name="explain_algebra_percentage_relative_condition_1">Значения не должны взаимно компенсироваться. Когда их среднее равно нулю, PercentageEngine сообщает: «Два значения взаимно компенсируются, поэтому относительная разность не определена».</string>
+    <string name="explain_algebra_percentage_relative_symbol_0">первое значение</string>
+    <string name="explain_algebra_percentage_relative_symbol_1">второе значение</string>
+    <string name="explain_algebra_percentage_relative_symbol_2">(a + b) ÷ 2 — эталон для разности</string>
+    <string name="explain_algebra_percentage_relative_method">PercentageEngine берёт абсолютную разность, делит её на абсолютную величину среднего и умножает на 100.</string>
+    <string name="explain_algebra_percentage_relative_interpretation">Результат — разность в процентах от среднего двух значений. У него нет направления, поскольку среднее относится к обоим значениям одинаково.</string>
+    <string name="explain_algebra_percentage_relative_verification">На экране показаны абсолютная разность и среднее, использованное в качестве эталона, поэтому деление можно проверить.</string>
+    <string name="explain_algebra_percentage_relative_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Пара, в которой оба значения равны нулю или взаимно компенсируются, отклоняется; при этой проверке числовой допуск не применяется.</string>
+
+    <!-- Проценты: общий резервный вариант -->
+    <string name="explain_algebra_percentage_general_definition">Действия с процентами записывают долю как число из 100: либо берут процент от величины, либо сравнивают две величины на этой шкале.</string>
+    <string name="explain_algebra_percentage_general_condition_0">Инструменту «Проценты» нужно задать один из восьми режимов; нераспознанный режим использует эту общую форму.</string>
+    <string name="explain_algebra_percentage_general_symbol_0">сравниваемая величина</string>
+    <string name="explain_algebra_percentage_general_symbol_1">эталонная величина</string>
+    <string name="explain_algebra_percentage_general_symbol_2">доля, измеряемая в частях на сто</string>
+    <string name="explain_algebra_percentage_general_method">Экран делит часть на эталон и умножает на 100 с точностью вычислений приложения.</string>
+    <string name="explain_algebra_percentage_general_interpretation">Результат показывает долю в частях на сто, независимо от введённых значений.</string>
+    <string name="explain_algebra_percentage_general_verification">Ход решения, предоставленный экраном, показан без изменений, поэтому по нему можно проверить вычисления.</string>
+    <string name="explain_algebra_percentage_general_limitations" formatted="false">Поддерживаются восемь форм работы с процентами: процент от, нахождение целого, какой %, изменение, исходное значение, последовательные изменения, процентные пункты и относительная разность. Для нераспознанного режима показывается эта общая формула вместо формулы конкретного режима.</string>
+
+    <!-- Средние: среднее арифметическое -->
+    <string name="explain_algebra_average_mean_definition">Среднее арифметическое — это сумма набора данных, поровну распределённая между его значениями.</string>
+    <string name="explain_algebra_average_mean_condition_0">Нужно хотя бы одно число. Для пустого набора AverageEngine.parseDataset сообщает: «Введите хотя бы одно число».</string>
+    <string name="explain_algebra_average_mean_condition_1">Числа разделяются запятыми, точками с запятой или переводами строк; пробел внутри числа означает группировку разрядов (1 234 = 1234).</string>
+    <string name="explain_algebra_average_mean_symbol_0">сумма всех значений</string>
+    <string name="explain_algebra_average_mean_symbol_1">сколько значений</string>
+    <string name="explain_algebra_average_mean_symbol_2">поровну распределённое значение</string>
+    <string name="explain_algebra_average_mean_method">AverageEngine складывает все значения и делит сумму на их количество с точностью вычислений приложения.</string>
+    <string name="explain_algebra_average_mean_interpretation">Среднее — значение, которое имел бы каждый элемент, если бы сумма была распределена поровну. Одно экстремальное значение может сильно его сдвинуть.</string>
+    <string name="explain_algebra_average_mean_verification">В разделе «Сводка данных» показаны сумма и количество, по которым получено среднее, поэтому деление можно проверить.</string>
+    <string name="explain_algebra_average_mean_limitations">Поддерживаются пять видов среднего: среднее арифметическое, взвешенное среднее, медиана, мода и среднее геометрическое. Этот режим читает плоский список чисел: он не разбирает выражения и не группирует данные.</string>
+
+    <!-- Средние: взвешенное -->
+    <string name="explain_algebra_average_weighted_definition">Взвешенное среднее позволяет каждому значению влиять на результат с указанным весом, а не поровну.</string>
+    <string name="explain_algebra_average_weighted_condition_0">На каждое значение должен приходиться один вес. Если количества не совпадают, экран сообщает, сколько было введено значений и сколько весов.</string>
+    <string name="explain_algebra_average_weighted_condition_1">Веса не должны быть отрицательными. AverageEngine.weightedMean сообщает: «Веса не должны быть отрицательными» и указывает соответствующее значение.</string>
+    <string name="explain_algebra_average_weighted_condition_2">Сумма весов не должна быть нулевой. AverageEngine сообщает: «Сумма весов равна нулю, поэтому взвешенное среднее не определено».</string>
+    <string name="explain_algebra_average_weighted_symbol_0">значение из набора данных</string>
+    <string name="explain_algebra_average_weighted_symbol_1">вес, соответствующий этому значению</string>
+    <string name="explain_algebra_average_weighted_symbol_2">сумма весов</string>
+    <string name="explain_algebra_average_weighted_method">AverageEngine умножает каждое значение на его вес, складывает произведения и делит на сумму весов. Экран выводит каждое произведение отдельной строкой.</string>
+    <string name="explain_algebra_average_weighted_interpretation">Значение с большим весом притягивает среднее к себе. Нулевой вес полностью исключает значение из усреднения.</string>
+    <string name="explain_algebra_average_weighted_verification">Рядом с результатом показаны все произведения значение × вес и сумма весов, поэтому деление можно проверить по каждому слагаемому.</string>
+    <string name="explain_algebra_average_weighted_limitations">Поддерживаются пять видов среднего: среднее арифметическое, взвешенное среднее, медиана, мода и среднее геометрическое. Веса должны быть неотрицательными и не все равными нулю. Для их масштабирования используется только деление на их сумму.</string>
+
+    <!-- Средние: медиана (общее условие с модой) -->
+    <string name="explain_algebra_average_median_definition">Медиана — центральное значение набора данных после его сортировки.</string>
+    <string name="explain_algebra_common_at_least_one_number">Нужно хотя бы одно число; пустой набор отклоняется.</string>
+    <string name="explain_algebra_average_median_condition_1">При чётном количестве значений усредняются два центральных; экран называет пару, которую использовал.</string>
+    <string name="explain_algebra_average_median_symbol_0">значения, расположенные по порядку</string>
+    <string name="explain_algebra_average_median_symbol_1">сколько значений</string>
+    <string name="explain_algebra_average_median_symbol_2">пара, усредняемая при чётном n</string>
+    <string name="explain_algebra_average_median_method">AverageEngine сортирует значения и берёт центральное, а при чётном количестве — среднее из двух центральных.</string>
+    <string name="explain_algebra_average_median_interpretation">Половина значений находится ниже или равна медиане, а половина — выше или равна ей, поэтому экстремальное значение сдвигает медиану меньше, чем среднее.</string>
+    <string name="explain_algebra_average_median_verification">Экран показывает отсортированный список и сообщает, было ли взято центральное значение или усреднены два центральных.</string>
+    <string name="explain_algebra_average_median_limitations">Поддерживаются пять видов среднего: среднее арифметическое, взвешенное среднее, медиана, мода и среднее геометрическое. Медиана использует только порядок значений: ей неважно, насколько далеко от центра находятся остальные.</string>
+
+    <!-- Средние: мода -->
+    <string name="explain_algebra_average_mode_definition">Мода — значение, которое встречается в наборе данных чаще всего.</string>
+    <string name="explain_algebra_average_mode_condition_1">Когда каждое значение встречается ровно один раз, экран сообщает: «Каждое значение встречается ровно один раз, поэтому моды нет». Несколько значений могут иметь одинаковую максимальную частоту.</string>
+    <string name="explain_algebra_average_mode_symbol_0">как часто встречается значение</string>
+    <string name="explain_algebra_average_mode_symbol_1">все значения с максимальной частотой</string>
+    <string name="explain_algebra_average_mode_method">AverageEngine подсчитывает, сколько раз встречается каждое значение, и возвращает все значения с наибольшей частотой.</string>
+    <string name="explain_algebra_average_mode_interpretation">Одна мода указывает на наиболее частое значение. Несколько мод означают, что у данных более одного пика, а отсутствие моды — что все значения различны.</string>
+    <string name="explain_algebra_average_mode_verification">В ходе решения указано, как часто встречается значение или значения-победители, а в «Сводке данных» моды приведены снова.</string>
+    <string name="explain_algebra_average_mode_limitations">Поддерживаются пять видов среднего: среднее арифметическое, взвешенное среднее, медиана, мода и среднее геометрическое. После разбора значения сравниваются точно, поэтому близкие, но не равные числа не объединяются.</string>
+
+    <!-- Средние: геометрическое -->
+    <string name="explain_algebra_average_geometric_definition">Среднее геометрическое — это корень n-й степени из произведения n положительных значений. Оно применяется к темпам роста и отношениям.</string>
+    <string name="explain_algebra_average_geometric_condition_0">Каждое значение должно быть строго положительным. AverageEngine.geometricMean сообщает: «Среднее геометрическое требует только положительных значений» и называет проблемное значение, если встретился ноль или отрицательное число.</string>
+    <string name="explain_algebra_average_geometric_condition_1">Нужно хотя бы одно число; пустой набор отклоняется.</string>
+    <string name="explain_algebra_average_geometric_symbol_0">строго положительное значение</string>
+    <string name="explain_algebra_average_geometric_symbol_1">сколько значений</string>
+    <string name="explain_algebra_average_geometric_symbol_2">произведение всех значений</string>
+    <string name="explain_algebra_average_geometric_method">AverageEngine перемножает значения и извлекает корень n-й степени. Одно значение возвращается без изменений.</string>
+    <string name="explain_algebra_average_geometric_interpretation">Среднее геометрическое — типичный множитель. Для положительных значений оно никогда не превышает среднее арифметическое.</string>
+    <string name="explain_algebra_average_geometric_verification">Экран показывает произведение и извлекаемый корень, а если корень не точен, помечает ответ как приблизительный.</string>
+    <string name="explain_algebra_average_geometric_limitations">Поддерживаются пять видов среднего: среднее арифметическое, взвешенное среднее, медиана, мода и среднее геометрическое. Нулевые и отрицательные значения отклоняются. Неточные корни показываются с точностью приложения и помечаются как приблизительные.</string>
+
+    <!-- Средние: общий резервный вариант -->
+    <string name="explain_algebra_average_general_definition">Среднее — это одно значение, представляющее весь набор данных. Инструмент предлагает несколько способов его выбрать.</string>
+    <string name="explain_algebra_average_general_condition_0">Инструменту «Средние» нужно задать один из пяти режимов; нераспознанный режим использует среднее арифметическое.</string>
+    <string name="explain_algebra_average_general_symbol_0">сумма всех значений</string>
+    <string name="explain_algebra_average_general_symbol_1">сколько значений</string>
+    <string name="explain_algebra_average_general_method">Экран складывает введённые значения и делит на их количество с точностью вычислений приложения.</string>
+    <string name="explain_algebra_average_general_interpretation">Результат — одно число, представляющее введённые данные.</string>
+    <string name="explain_algebra_average_general_verification">Ход решения, предоставленный экраном, показан без изменений, поэтому по нему можно проверить вычисления.</string>
+    <string name="explain_algebra_average_general_limitations">Поддерживаются пять видов среднего: среднее арифметическое, взвешенное среднее, медиана, мода и среднее геометрическое. Для нераспознанного режима показывается формула среднего арифметического вместо формулы конкретного режима.</string>
+
+    <!-- Пропорции: прямая -->
+    <string name="explain_algebra_proportion_direct_definition">Прямая пропорция означает равенство двух отношений, a/b = c/d. Три из четырёх значений определяют четвёртое.</string>
+    <string name="explain_algebra_proportion_direct_definition_target">Прямая пропорция означает равенство двух отношений, a/b = c/d. Три из четырёх значений определяют четвёртое. Решаем относительно %1$s.</string>
+    <string name="explain_algebra_proportion_direct_condition_0">Нужны три из четырёх значений. Если введено меньше, ProportionEngine сообщает, сколько значений было дано.</string>
+    <string name="explain_algebra_proportion_direct_condition_1">Слот, на который нужно делить, не должен быть нулевым. Движок сообщает, что слот равен нулю и неизвестное нельзя найти делением.</string>
+    <string name="explain_algebra_proportion_direct_symbol_0">первая пара: a над b</string>
+    <string name="explain_algebra_proportion_direct_symbol_1">вторая пара: c над d</string>
+    <string name="explain_algebra_proportion_direct_symbol_2">a × d и b × c, которые должны совпадать</string>
+    <string name="explain_algebra_proportion_direct_method">ProportionEngine выполняет перекрёстное умножение, выделяет неизвестный слот делением и подставляет ответ обратно в пропорцию.</string>
+    <string name="explain_algebra_proportion_direct_interpretation">Четвёртое значение — то, при котором оба отношения равны, поэтому пары изменяются согласованно.</string>
+    <string name="explain_algebra_proportion_direct_interpretation_target">Четвёртое значение — то, при котором оба отношения равны, поэтому пары изменяются согласованно. Решаем относительно %1$s.</string>
+    <string name="explain_algebra_proportion_direct_verification">Если решение существует, экран показывает строку «Проверка» от ProportionEngine, где сравниваются оба перекрёстных произведения после подстановки ответа.</string>
+    <string name="explain_algebra_proportion_direct_limitations">Поддерживаются две формы: прямая a/b = c/d и обратная a·b = c·d. Неизвестным может быть ровно один из четырёх слотов. Ноль в позиции, на которую нужно делить, отклоняется; системы пропорций не обрабатываются.</string>
+
+    <!-- Пропорции: обратная -->
+    <string name="explain_algebra_proportion_inverse_definition">Обратная пропорция сохраняет произведение двух связанных величин постоянным: когда одна растёт, другая уменьшается.</string>
+    <string name="explain_algebra_proportion_inverse_definition_target">Обратная пропорция сохраняет произведение двух связанных величин постоянным: когда одна растёт, другая уменьшается. Решаем относительно %1$s.</string>
+    <string name="explain_algebra_proportion_inverse_condition_0">Нужны три из четырёх значений; иначе движок сообщает, сколько было введено.</string>
+    <string name="explain_algebra_proportion_inverse_condition_1">Сомножитель неизвестного в его произведении не должен быть нулевым. Движок сообщает, что сомножитель равен нулю и неизвестное нельзя найти делением.</string>
+    <string name="explain_algebra_proportion_inverse_symbol_0">первая пара связанных величин</string>
+    <string name="explain_algebra_proportion_inverse_symbol_1">вторая пара связанных величин</string>
+    <string name="explain_algebra_proportion_inverse_symbol_2">a × b, равное c × d</string>
+    <string name="explain_algebra_proportion_inverse_method">ProportionEngine вычисляет известное произведение, выделяет неизвестное делением на его сомножитель и проверяет совпадение обоих произведений.</string>
+    <string name="explain_algebra_proportion_inverse_interpretation">Ответ — сочетание, при котором оба произведения равны, поэтому рост одной величины сопровождается уменьшением другой.</string>
+    <string name="explain_algebra_proportion_inverse_interpretation_target">Ответ — сочетание, при котором оба произведения равны, поэтому рост одной величины сопровождается уменьшением другой. Решаем относительно %1$s.</string>
+    <string name="explain_algebra_proportion_inverse_verification">Если решение существует, экран показывает строку «Проверка» от ProportionEngine, где сравниваются оба произведения после подстановки ответа.</string>
+    <string name="explain_algebra_proportion_inverse_limitations">Поддерживаются две формы: прямая a/b = c/d и обратная a·b = c·d. Неизвестным может быть ровно один из четырёх слотов. Нулевой сомножитель в произведении с неизвестным отклоняется; связи, отличные от постоянного произведения, не обрабатываются.</string>
+
+    <!-- Отношения: упрощение -->
+    <string name="explain_algebra_ratio_simplify_definition">Упрощение отношения делит каждый член на наибольший общий делитель, оставляя наименьшие целые числа с тем же отношением.</string>
+    <string name="explain_algebra_ratio_simplify_condition_0">RatioEngine.parse требует хотя бы двух членов, разделённых символом «:».</string>
+    <string name="explain_algebra_ratio_simplify_condition_1">Члены должны быть больше нуля: отрицательные отклоняются сообщением «Члены отношения не должны быть отрицательными», а нуль — сообщением «Члены отношения должны быть больше нуля».</string>
+    <string name="explain_algebra_ratio_simplify_condition_2">Члены с более чем 30 знаками после запятой нельзя упростить точно, поэтому они отклоняются.</string>
+    <string name="explain_algebra_ratio_simplify_symbol_0">введённые члены</string>
+    <string name="explain_algebra_ratio_simplify_symbol_1">наибольший общий делитель членов</string>
+    <string name="explain_algebra_ratio_simplify_symbol_2">наименьшие целые числа с тем же отношением</string>
+    <string name="explain_algebra_ratio_simplify_method">RatioEngine устраняет десятичные дроби умножением на степень десятки, находит наибольший общий делитель целых членов и делит на него все члены.</string>
+    <string name="explain_algebra_ratio_simplify_interpretation">Упрощённые члены — наименьшие целые числа, имеющие то же отношение, что и введённые члены.</string>
+    <string name="explain_algebra_ratio_simplify_verification">В ходе решения показаны масштабированные целые числа, их наибольший общий делитель и деление, поэтому результат можно проверить обратным умножением.</string>
+    <string name="explain_algebra_ratio_simplify_limitations">Поддерживаются шесть форм работы с отношениями: упрощение, масштабирование, разделение суммы, неизвестная часть, объединение и сравнение. Члены должны быть положительными, и точно упрощать можно не более 30 знаков после запятой. Дроби вида 3/4 распознаются.</string>
+
+    <!-- Отношения: масштабирование -->
+    <string name="explain_algebra_ratio_scale_definition">Масштабирование отношения умножает каждый член на один и тот же положительный коэффициент, давая эквивалентное отношение.</string>
+    <string name="explain_algebra_ratio_positive_terms">Члены должны быть больше нуля; RatioEngine отклоняет отрицательные и нулевые члены.</string>
+    <string name="explain_algebra_ratio_scale_condition_1">Масштабный коэффициент должен быть больше нуля. RatioEngine.scale сообщает: «Масштабный коэффициент должен быть больше нуля».</string>
+    <string name="explain_algebra_ratio_scale_symbol_0">введённые члены</string>
+    <string name="explain_algebra_ratio_scale_symbol_1">масштабный коэффициент</string>
+    <string name="explain_algebra_ratio_scale_symbol_2">члены после умножения</string>
+    <string name="explain_algebra_ratio_scale_method">RatioEngine умножает каждый член на коэффициент. Для сравнения экран также показывает формы ×10 и ÷10 и упрощённую форму.</string>
+    <string name="explain_algebra_ratio_scale_interpretation">Масштабированное отношение имеет другие члены, но ту же связь, поскольку каждый член увеличился или уменьшился в одно и то же число раз.</string>
+    <string name="explain_algebra_ratio_scale_verification">Экран показывает эквиваленты ×10 и ÷10 и упрощённую форму, поэтому эквивалентность можно проверить, вернув член к исходному масштабу.</string>
+    <string name="explain_algebra_ratio_scale_limitations">Поддерживаются шесть форм работы с отношениями: упрощение, масштабирование, разделение суммы, неизвестная часть, объединение и сравнение. Коэффициент и все члены должны быть положительными; коэффициент нуль или меньше отклоняется.</string>
+
+    <!-- Отношения: разделение суммы -->
+    <string name="explain_algebra_ratio_split_definition">Разделение суммы в отношении даёт каждому члену долю, пропорциональную его размеру.</string>
+    <string name="explain_algebra_ratio_split_condition_0">Сумма не должна быть отрицательной. RatioEngine.splitTotal сообщает: «Сумма не должна быть отрицательной».</string>
+    <string name="explain_algebra_ratio_split_condition_2">Количество знаков после запятой должно быть от 0 до 12. Экран сообщает: «Количество знаков после запятой должно быть от 0 до 12».</string>
+    <string name="explain_algebra_ratio_split_symbol_0">делимая сумма</string>
+    <string name="explain_algebra_ratio_split_symbol_1">член, определяющий одну долю</string>
+    <string name="explain_algebra_ratio_split_symbol_2">сумма, доставшаяся этому члену</string>
+    <string name="explain_algebra_ratio_split_symbol_3">выбранная точность для долей</string>
+    <string name="explain_algebra_ratio_split_method">RatioEngine вычисляет точные доли, округляет каждую вниз до выбранного числа знаков после запятой, затем раздаёт остаток по одной единице тем долям, у которых больше дробная часть.</string>
+    <string name="explain_algebra_ratio_split_interpretation">Каждая доля соответствует доле своего члена в сумме. Когда при выбранной точности разделить сумму точно нельзя, экран указывает, какие доли получили остаток.</string>
+    <string name="explain_algebra_ratio_split_verification">Экран показывает сумму долей и сообщает, было ли деление точным, сколько остатка было роздано и сколько нельзя было показать с такой точностью.</string>
+    <string name="explain_algebra_ratio_split_limitations">Поддерживаются шесть форм работы с отношениями: упрощение, масштабирование, разделение суммы, неизвестная часть, объединение и сравнение. Сумма должна быть неотрицательной, члены — положительными, а число знаков после запятой — от 0 до 12. Округление выполняется по методу наибольшего остатка, а не по правилу банковского округления.</string>
+
+    <!-- Отношения: неизвестная часть -->
+    <string name="explain_algebra_ratio_unknown_part_definition">Когда известна одна доля при разделении в отношении, можно найти значение одной единицы отношения и использовать его для любого другого члена.</string>
+    <string name="explain_algebra_ratio_unknown_part_condition_1">Известная доля должна быть больше нуля. RatioEngine сообщает: «Известная доля должна быть больше нуля».</string>
+    <string name="explain_algebra_ratio_unknown_part_condition_2">Номера членов должны быть от 1 до количества членов, причём два члена должны различаться. Движок сообщает об этом, если какая-либо проверка не прошла, в том числе «Выберите два разных члена».</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_0">введённая доля</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_1">номер члена (с 1), которому она принадлежит</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_2">номер искомого члена (с 1)</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_3">значение одной единицы отношения</string>
+    <string name="explain_algebra_ratio_unknown_part_method">RatioEngine делит известную долю на её член, чтобы получить одну единицу отношения, затем умножает эту единицу на неизвестный член.</string>
+    <string name="explain_algebra_ratio_unknown_part_interpretation">Ответ — доля выбранного члена в предположении, что одна и та же единица отношения относится ко всем членам.</string>
+    <string name="explain_algebra_ratio_unknown_part_verification">Экран показывает проверку движка: известная и вычисленная доли сохраняют введённое отношение.</string>
+    <string name="explain_algebra_ratio_unknown_part_limitations">Поддерживаются шесть форм работы с отношениями: упрощение, масштабирование, разделение суммы, неизвестная часть, объединение и сравнение. Нумерация членов начинается с 1, и нужно указать два разных члена; известная доля должна быть положительной.</string>
+
+    <!-- Отношения: объединение -->
+    <string name="explain_algebra_ratio_combine_definition">Объединение двух отношений с общей связывающей величиной даёт одну цепочку отношений для всех величин.</string>
+    <string name="explain_algebra_ratio_combine_condition_0">Оба отношения должны иметь положительные члены; отрицательные и нулевые члены отклоняются.</string>
+    <string name="explain_algebra_ratio_combine_condition_1">Связывающие члены должны представлять одну и ту же величину. Экран напоминает, что для объединения нужна общая связывающая величина.</string>
+    <string name="explain_algebra_ratio_combine_condition_2">Члены с более чем 30 знаками после запятой нельзя упростить точно; перед объединением оба отношения упрощаются.</string>
+    <string name="explain_algebra_ratio_combine_symbol_0">первое отношение</string>
+    <string name="explain_algebra_ratio_combine_symbol_1">второе отношение</string>
+    <string name="explain_algebra_ratio_combine_symbol_2">последний член первого и первый член второго отношения</string>
+    <string name="explain_algebra_ratio_combine_method">RatioEngine упрощает оба отношения, масштабирует их так, чтобы связывающий член совпадал на уровне наименьшего общего кратного, объединяет их и сокращает на общий делитель.</string>
+    <string name="explain_algebra_ratio_combine_interpretation">Цепочка отношений переводит все величины на одну шкалу, при этом связывающая величина встречается один раз.</string>
+    <string name="explain_algebra_ratio_combine_verification">В ходе решения показаны оба масштабированных отношения и связывающее значение, поэтому объединение можно проверить по каждому члену.</string>
+    <string name="explain_algebra_ratio_combine_limitations">Поддерживаются шесть форм работы с отношениями: упрощение, масштабирование, разделение суммы, неизвестная часть, объединение и сравнение. Поддерживается только цепочка из двух отношений: последний член первого связывается с первым членом второго. Более длинные цепочки и несвязанные члены не обрабатываются.</string>
+
+    <!-- Отношения: сравнение -->
+    <string name="explain_algebra_ratio_compare_definition">Сравнить два отношения — значит определить, какая из двух дробей больше.</string>
+    <string name="explain_algebra_ratio_compare_condition_0">Оба отношения должны содержать ровно два члена. RatioEngine сообщает: «Для сравнения нужны отношения из двух членов, например 2 : 3 и 4 : 6».</string>
+    <string name="explain_algebra_ratio_compare_symbol_0">первое отношение, читаемое как a ÷ b</string>
+    <string name="explain_algebra_ratio_compare_symbol_1">второе отношение, читаемое как c ÷ d</string>
+    <string name="explain_algebra_ratio_compare_symbol_2">a × d и c × b, по которым определяется результат</string>
+    <string name="explain_algebra_ratio_compare_method">RatioEngine сравнивает перекрёстные произведения точно. Показываемые десятичные значения округлены до 12 значащих цифр только для отображения.</string>
+    <string name="explain_algebra_ratio_compare_interpretation">Результат указывает, какое отношение меньше, равно или больше. Десятичные значения помогают оценить величину, но результат от них не зависит.</string>
+    <string name="explain_algebra_ratio_compare_verification">В ходе решения показаны оба перекрёстных произведения и указано, что сравнение точное, без допуска; на экране приведено то же пояснение.</string>
+    <string name="explain_algebra_ratio_compare_limitations">Поддерживаются шесть форм работы с отношениями: упрощение, масштабирование, разделение суммы, неизвестная часть, объединение и сравнение. Сравнивать можно только отношения из двух членов, и при вынесении результата числовой допуск не используется.</string>
+
+    <!-- Отношения: общий резервный вариант -->
+    <string name="explain_algebra_ratio_general_definition">Отношение сравнивает величины делением. Инструмент может упрощать, масштабировать и разделять отношения, находить неизвестный член, объединять и сравнивать их.</string>
+    <string name="explain_algebra_ratio_general_condition_0">Инструменту «Отношения» нужно задать один из шести режимов; нераспознанный режим использует упрощение.</string>
+    <string name="explain_algebra_ratio_general_symbol_0">члены отношения</string>
+    <string name="explain_algebra_ratio_general_symbol_1">наибольший общий делитель членов</string>
+    <string name="explain_algebra_ratio_general_method">Члены читаются как положительные числа, а ход решения строится с помощью упрощения в движке.</string>
+    <string name="explain_algebra_ratio_general_interpretation">Результат сохраняет ту же связь, что и введённое отношение.</string>
+    <string name="explain_algebra_ratio_general_verification">Ход решения, предоставленный экраном, показан без изменений, поэтому по нему можно проверить вычисления.</string>
+    <string name="explain_algebra_ratio_general_limitations">Поддерживаются шесть форм работы с отношениями: упрощение, масштабирование, разделение суммы, неизвестная часть, объединение и сравнение. Для нераспознанного режима показывается формула упрощения вместо формулы конкретного режима.</string>
+
+    <!-- Ход решения в режимах работы с отношениями -->
+    <string name="explain_algebra_ratio_simplify_step_decimals">Умножьте каждый член на 10^%1$d, чтобы избавиться от десятичных дробей: %2$s</string>
+    <string name="explain_algebra_ratio_scale_step_multiply">Умножьте каждый член отношения %1$s на %2$s</string>
+    <string name="explain_algebra_ratio_scale_step_equivalent">Эквивалентное отношение: %1$s</string>
+    <string name="explain_algebra_ratio_split_step_sum">Сумма членов отношения: %1$s = %2$s</string>
+    <string name="explain_algebra_ratio_split_step_share">Доля %1$d = %2$s × %3$s ÷ %4$s = %5$s</string>
+    <string name="explain_algebra_ratio_split_step_round">Округлите каждую долю вниз: десятичная точность — %1$d; затем раздайте остаток %2$s по одному %3$s за раз</string>
+    <string name="explain_algebra_ratio_split_step_shares">Доли: %1$s</string>
+    <string name="explain_algebra_ratio_unknown_step_ratio">Отношение: %1$s</string>
+    <string name="explain_algebra_ratio_unknown_step_unit">Одна единица отношения = %1$s ÷ %2$s = %3$s</string>
+    <string name="explain_algebra_ratio_unknown_step_term">Член %1$d = %2$s × %3$s = %4$s</string>
+    <string name="explain_algebra_ratio_unknown_verification">%1$s : %2$s сохраняет отношение %3$s</string>
+    <string name="explain_algebra_ratio_combine_step_simplify">Упростите оба отношения: %1$s и %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_link">Связывающие члены: %1$s и %2$s; их НОК равно %3$s</string>
+    <string name="explain_algebra_ratio_combine_step_rescale">Масштабируйте: %1$s и %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_merge">Объедините через общий член: %1$s</string>
+    <string name="explain_algebra_ratio_combine_step_divisor">Разделите на общий делитель %1$s: %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_result">Объединённое отношение: %1$s</string>
+    <string name="explain_algebra_ratio_compare_detail_less">%1$s меньше %2$s\u0020\u0020(%3$s против %4$s)</string>
+    <string name="explain_algebra_ratio_compare_detail_equal">%1$s равно %2$s\u0020\u0020(%3$s против %4$s)</string>
+    <string name="explain_algebra_ratio_compare_detail_greater">%1$s больше %2$s\u0020\u0020(%3$s против %4$s)</string>
+    <string name="explain_algebra_ratio_compare_step_fractions">Сравните значения как дроби: %1$s/%2$s и %3$s/%4$s</string>
+    <string name="explain_algebra_ratio_compare_step_cross">Выполните перекрёстное умножение: %1$s × %2$s = %3$s и %4$s × %5$s = %6$s</string>
+    <string name="explain_algebra_ratio_compare_step_exact">Сравнение точное (без допуска); показанные десятичные значения округлены для отображения</string>
+
+    <!-- НОД / НОК -->
+    <string name="explain_algebra_gcf_lcm_definition">Наибольший общий делитель — это наибольшее целое число, на которое делится каждое значение набора. Наименьшее общее кратное — наименьшее положительное целое число, которое делится на каждое значение. Обычно эти понятия определяют для двух или более положительных целых чисел.</string>
+    <string name="explain_algebra_gcf_lcm_condition_0">Классическое определение использует два или более положительных целых чисел; этот инструмент принимает одно или несколько целых и для одиночного значения выводит его одновременно как его собственный делитель и как его собственное кратное.</string>
+    <string name="explain_algebra_gcf_lcm_condition_1">Отрицательные значения используются по абсолютной величине, поэтому ни один из результатов не бывает отрицательным.</string>
+    <string name="explain_algebra_gcf_lcm_condition_2">Нуль по соглашению делает НОК равным нулю и пропускается при поиске НОД; набор, содержащий только нули, не имеет НОД.</string>
+    <string name="explain_algebra_gcf_lcm_condition_3">Разложение на простые множители предпринимается только если ненулевых значений не больше четырёх и каждое содержит не более 18 цифр.</string>
+    <string name="explain_algebra_gcf_lcm_symbol_0">одно из значений; отрицательное значение читается по абсолютной величине</string>
+    <string name="explain_algebra_gcf_lcm_symbol_1">наибольший общий делитель, также называемый наибольшим общим множителем</string>
+    <string name="explain_algebra_gcf_lcm_symbol_2">наименьшее общее кратное; lcm(x, 0) = 0 по соглашению</string>
+    <string name="explain_algebra_gcf_lcm_symbol_3">произведение абсолютных величин</string>
+    <string name="explain_algebra_gcf_lcm_method">Алгоритм Евклида заменяет большее значение остатком, пока остаток не станет нулём; последний ненулевой остаток и есть делитель. Для более чем двух значений результат для пары последовательно объединяется с каждым следующим значением. Когда доступно разложение на простые множители, для НОД общие степени простых чисел берут наименьший показатель для каждого простого, а для НОК все степени простых чисел берут наибольший показатель.</string>
+    <string name="explain_algebra_gcf_lcm_step_0">Замените каждое значение его абсолютной величиной и исключите нули при поиске НОД</string>
+    <string name="explain_algebra_gcf_lcm_step_1">Примените алгоритм Евклида к двум значениям и последовательно учтите результат для остальных</string>
+    <string name="explain_algebra_gcf_lcm_step_2">Вычислите НОК по формуле lcm(a, b) = |a × b| ÷ gcd(a, b), снова объединяя по одному значению</string>
+    <string name="explain_algebra_gcf_lcm_interpretation_zero">%1$s — наибольшее число, на которое делится каждое ненулевое значение. НОК равно 0, потому что присутствует нуль; это соглашение инструмента, а не положительное кратное.</string>
+    <string name="explain_algebra_gcf_lcm_interpretation">%1$s — наибольшее число, на которое делится каждое значение, а %2$s — наименьшее число, которое делится на каждое значение.</string>
+    <string name="explain_algebra_gcf_lcm_interpretation_none">Искомые величины — наибольший общий делитель и наименьшее общее кратное введённых значений.</string>
+    <string name="explain_algebra_gcf_lcm_verification_none">Для двух значений проверкой служит тождество gcd × lcm = |a × b|. Для больших наборов каждый указанный делитель проверяется на каждое значение, а найденное кратное проверяется на делимость каждым значением.</string>
+    <string name="explain_algebra_gcf_lcm_verification_pair">Для двух значений выполняется тождество gcd × lcm = |a × b|: %1$s × %2$s = %3$s и %4$s × %5$s = %6$s.</string>
+    <string name="explain_algebra_gcf_lcm_verification_check">Тождество для произведения пары применимо только к двум значениям. Для этих %1$d ненулевых значений проверка состоит в том, что каждое значение делится на %2$s и делит %3$s.</string>
+    <string name="explain_algebra_gcf_lcm_verification_failed">Тождество для произведения пары применимо только к двум значениям, а простая проверка делимости не подтвердила этот результат.</string>
+    <string name="explain_algebra_gcf_lcm_limitations">Оба результата вычисляются с точной арифметикой BigInteger, поэтому остаются точными даже для очень больших входных данных. Подход через степени простых чисел ограничен: разложение предпринимается не более чем для четырёх значений длиной не более 18 цифр, в остальных случаях оно пропускается. Читаются только целые числа; дроби и десятичные значения не распознаются.</string>
+
+    <!-- Комбинаторика: вероятность -->
+    <string name="explain_algebra_combinations_probability_definition">Режим вероятности использует гипергеометрическую модель. В совокупности из N элементов K особых; извлекаются n элементов без возвращения, а результат — вероятность того, что ровно k из них особые. Любое подмножество из n элементов равновероятно.</string>
+    <string name="explain_algebra_combinations_probability_symbol_0">размер совокупности</string>
+    <string name="explain_algebra_combinations_probability_symbol_1">число особых элементов в совокупности</string>
+    <string name="explain_algebra_combinations_probability_symbol_2">число извлечённых элементов</string>
+    <string name="explain_algebra_combinations_probability_symbol_3">точное число совпадений среди извлечённых элементов</string>
+    <string name="explain_algebra_combinations_probability_symbol_4">число способов выбрать b элементов из a</string>
+    <string name="explain_algebra_combinations_probability_method">Число благоприятных выборов C(K, k) · C(N − K, n − k) делится на число всех выборов C(N, n). Каждое количество — точное число BigInteger, а деление выполняется в контексте вычислений.</string>
+    <string name="explain_algebra_combinations_probability_step_0">Подсчитайте благоприятные извлечения: C(K, k) · C(N − K, n − k)</string>
+    <string name="explain_algebra_combinations_probability_step_1">Подсчитайте все возможные извлечения: C(N, n)</string>
+    <string name="explain_algebra_combinations_probability_step_2">Разделите число благоприятных исходов на общее число, чтобы получить вероятность</string>
+    <string name="explain_algebra_combinations_probability_interpretation">Результат — вероятность ровно k совпадений при n извлечениях без возвращения, а строка «Один из» содержит обратную величину, когда вероятность положительна. Это не биномиальная модель: биномиальная вероятность C(n, k) · p^k · (1 − p)^(n − k) предполагает независимые испытания с постоянной вероятностью p и возвращением, а здесь каждое извлечение меняет состав набора.</string>
+    <string name="explain_algebra_combinations_probability_verification">Число благоприятных исходов и общее число сначала вычисляются отдельно как точные целые числа, а затем берётся их отношение. Результат находится в пределах от 0 до 1, а значение «Один из» — это единица, делённая на это отношение.</string>
+
+    <!-- Комбинаторика: перестановка -->
+    <string name="explain_algebra_combinations_permutation_definition">Перестановка — это упорядоченный набор r элементов из набора n, где важен порядок: те же r элементов в другом порядке считаются другой перестановкой. Каждый элемент используется не более одного раза; режима с повторениями нет.</string>
+    <string name="explain_algebra_combinations_symbol_0">размер набора</string>
+    <string name="explain_algebra_combinations_symbol_1">сколько элементов выбрано</string>
+    <string name="explain_algebra_combinations_symbol_2">факториал — произведение целых чисел от 1 до этого числа</string>
+    <string name="explain_algebra_combinations_symbol_3">сочетания, где порядок не важен</string>
+    <string name="explain_algebra_combinations_symbol_4">перестановки, где порядок важен</string>
+    <string name="explain_algebra_combinations_permutation_method">Количество строится как точное произведение r убывающих множителей — от n до n − r + 1. Факториал n при этом не вычисляется.</string>
+    <string name="explain_algebra_combinations_permutation_step_0">Запишите P(n, r) = n! ÷ (n − r)!</string>
+    <string name="explain_algebra_combinations_permutation_step_1">Перемножьте убывающие множители n × (n − 1) × … × (n − r + 1)</string>
+    <string name="explain_algebra_combinations_permutation_step_2">Учитывайте каждый порядок отдельно, поскольку порядок важен</string>
+    <string name="explain_algebra_combinations_permutation_interpretation">Результат — число упорядоченных наборов, здесь %1$s. Порядок важен, поэтому те же r элементов в другом порядке учитываются отдельно. Для тех же n и r верно P(n, r) = C(n, r) × r!, поэтому это число больше числа сочетаний.</string>
+    <string name="explain_algebra_combinations_permutation_interpretation_none">Результат — число упорядоченных наборов. Порядок важен, поэтому те же r элементов в другом порядке учитываются отдельно. Для тех же n и r верно P(n, r) = C(n, r) × r!, поэтому это число больше числа сочетаний.</string>
+
+    <!-- Комбинаторика: сочетание -->
+    <string name="explain_algebra_combinations_combination_definition">Сочетание — это выбор r элементов из набора n, в котором порядок не важен: (a, b) и (b, a) — один и тот же выбор. Каждый элемент используется не более одного раза; режима с повторениями нет.</string>
+    <string name="explain_algebra_combinations_combination_method">Количество строится как точное произведение min(r, n − r) множителей с точным делением после каждого шага, поэтому факториал n не вычисляется.</string>
+    <string name="explain_algebra_combinations_combination_step_0">Запишите C(n, r) = n! ÷ (r! · (n − r)!)</string>
+    <string name="explain_algebra_combinations_combination_step_1">Сократите факториалы до произведения r множителей, делённого на r!</string>
+    <string name="explain_algebra_combinations_combination_step_2">Учитывайте каждый набор один раз, поскольку порядок не важен</string>
+    <string name="explain_algebra_combinations_combination_interpretation">Результат — число различных наборов из r элементов, здесь %1$s. Порядок не важен, поэтому (a, b) и (b, a) — один и тот же выбор и учитывается один раз.</string>
+    <string name="explain_algebra_combinations_combination_interpretation_none">Результат — число различных наборов из r элементов. Порядок не важен, поэтому (a, b) и (b, a) — один и тот же выбор и учитывается один раз.</string>
+    <string name="explain_algebra_combinations_selection_verification">Два количества связаны соотношением P(n, r) = C(n, r) × r!. Сравнение режимов nCr и nPr для тех же n и r показывает, применён ли множитель r!: перестановок больше.</string>
+    <string name="explain_algebra_combinations_condition_0">n и r должны быть целыми числами, причём n ≥ r ≥ 0.</string>
+    <string name="explain_algebra_combinations_condition_1">В режиме вероятности 0 ≤ K ≤ N, 0 ≤ n ≤ N и 0 ≤ k ≤ min(K, n).</string>
+    <string name="explain_algebra_combinations_condition_2">Любая вероятность успеха p в биномиальном расчёте должна лежать между 0 и 1; показанная здесь вероятность — отношение количеств и также лежит между 0 и 1.</string>
+    <string name="explain_algebra_combinations_condition_3">Выбор и извлечение происходят без возвращения; каждый элемент используется не более одного раза.</string>
+    <string name="explain_algebra_combinations_limitations">Количества — точные целые числа, но выводимое значение может насчитывать тысячи цифр. Сочетание вычисляет не более min(r, n − r) множителей, перестановка — не более r, с ограничением в 1 000 000 шагов; факториалы выше 100 000! и расчёты вероятности с n больше 100 000 отклоняются. Вероятности округляются до %1$d значащих цифр для отображения. Количества с повторениями и биномиальная модель с возвращением этим экраном не вычисляются.</string>
+
+    <!-- Простые числа -->
+    <string name="explain_algebra_prime_definition">Простое число — целое число больше 1, имеющее ровно два делителя: 1 и само число. Составное число имеет ещё один делитель. Число 1 не является ни простым, ни составным, а числа меньше 2 не являются простыми.</string>
+    <string name="explain_algebra_prime_condition_0">Принимается любое целое число; отрицательные числа, 0 и 1 отмечаются как не простые.</string>
+    <string name="explain_algebra_prime_condition_1">Перебор делителей выполняется по простым числам до 1000, найденным с помощью решета; для больших кандидатов используется тест Миллера-Рабина.</string>
+    <string name="explain_algebra_prime_condition_2">Ниже 3 317 044 064 679 887 385 961 981 двенадцать фиксированных оснований 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 и 37 дают доказательство. Выше этого значения 40 фиксированных оснований дают сильное вероятностное простое, а не доказательство.</string>
+    <string name="explain_algebra_prime_condition_3">На этом экране разложение показывается только для значений длиной до 20 цифр; сам движок отклоняет более 27 цифр.</string>
+    <string name="explain_algebra_prime_symbol_0">проверяемое целое число</string>
+    <string name="explain_algebra_prime_symbol_1">нечётная часть n − 1, используемая тестом Миллера-Рабина</string>
+    <string name="explain_algebra_prime_symbol_2">сколько раз 2 делит n − 1</string>
+    <string name="explain_algebra_prime_symbol_3">основание Миллера-Рабина; ниже 3.3 × 10^24 двенадцать фиксированных оснований доказывают ответ</string>
+    <string name="explain_algebra_prime_symbol_4">true — для достоверного заключения, false — для сильного вероятностного простого</string>
+    <string name="explain_algebra_prime_method">Малые кандидаты сравниваются с простыми числами из решета и делятся на каждое простое до 1000. Для больших кандидатов n − 1 записывается как 2^s · d, где d нечётно, и каждое основание проверяется модульным возведением в степень; один свидетель доказывает, что число составное. Разложение, когда оно показывается, повторяет деление на малые простые, а затем использует метод Полларда ρ с точными проверками.</string>
+    <string name="explain_algebra_prime_step_0">Простое число имеет ровно два делителя: 1 и само число</string>
+    <string name="explain_algebra_prime_step_1">Сначала перебирается деление на простые числа до 1000</string>
+    <string name="explain_algebra_prime_step_2">Затем свидетели Миллера-Рабина проверяются на нечётной части n − 1</string>
+    <string name="explain_algebra_prime_step_number">Проверяемое число: %1$s</string>
+    <string name="explain_algebra_prime_step_below_two">Значения меньше 2 не удовлетворяют определению простого числа</string>
+    <string name="explain_algebra_prime_step_small">Малые кандидаты проверяются делением на простые числа до 1000</string>
+    <string name="explain_algebra_prime_step_composite">Делитель или свидетель Миллера-Рабина доказывает, что число составное</string>
+    <string name="explain_algebra_prime_step_proven">Детерминированные основания не дали свидетеля, что доказывает простоту ниже 3.3 × 10^24</string>
+    <string name="explain_algebra_prime_step_probable">40 фиксированных оснований Миллера-Рабина не дали свидетеля, поэтому это сильное вероятностное простое</string>
+    <string name="explain_algebra_prime_step_powers">Найденные степени простых чисел: %1$s</string>
+    <string name="explain_algebra_prime_step_factorisation">Разложение: %1$s</string>
+    <string name="explain_algebra_prime_interpretation_none">Заключение «простое» означает ровно два делителя; заключение «составное» означает, что найден ещё один делитель.</string>
+    <string name="explain_algebra_prime_verification_ok">Найденные простые множители перемножаются обратно и сравниваются с исходным числом; %1$s показывается только если проверка прошла.</string>
+    <string name="explain_algebra_prime_verification_err">Разложение не показывается: %1$s. Заключение о простоте от него не зависит.</string>
+    <string name="explain_algebra_prime_verification_none">Движок перемножает найденные простые множители обратно и сверяет произведение с исходным числом, прежде чем показать их.</string>
+    <string name="explain_algebra_prime_limitations">Заключение точно только ниже 3 317 044 064 679 887 385 961 981, где его доказывают двенадцать фиксированных оснований Миллера-Рабина. Большие входные значения проверяются 40 фиксированными основаниями Миллера-Рабина, поэтому заключение «простое» там — сильное вероятностное простое, для которого известных контрпримеров нет, а не доказательство. Разложение ограничено гораздо сильнее: этот экран пытается выполнить его только до 20 цифр, а движок отклоняет более 27 цифр, поэтому большие полупростые числа могут остаться неразложенными. Для ближайших простых чисел используется тот же тест на простоту.</string>
+
+    <!-- Случайные числа -->
+    <string name="explain_algebra_random_decimal_definition">Генерация десятичного числа выбирает одну точку из сетки значений с выбранным числом знаков после запятой; все точки сетки равновероятны. Это не выбор из непрерывного интервала. Начальное значение делает java.util.Random детерминированным; стойкий режим переключается на java.security.SecureRandom и игнорирует начальное значение.</string>
+    <string name="explain_algebra_random_integer_definition">Равномерная генерация целого числа даёт каждому целому в диапазоне одинаковую вероятность; с фильтром по чётности вероятность равномерна для значений соответствующей чётности в диапазоне. Начальное значение делает java.util.Random детерминированным; стойкий режим переключается на java.security.SecureRandom и игнорирует начальное значение.</string>
+    <string name="explain_algebra_random_symbol_0">нижняя и верхняя границы диапазона (включительно)</string>
+    <string name="explain_algebra_random_symbol_1">равномерный выбор целого числа из размера области значений</string>
+    <string name="explain_algebra_random_symbol_2">число знаков после запятой, от 0 до 12</string>
+    <string name="explain_algebra_random_symbol_3">целое число, заставляющее java.util.Random повторять один и тот же список</string>
+    <string name="explain_algebra_random_symbol_4">генерация без возвращения, поэтому каждое значение встречается не более одного раза</string>
+    <string name="explain_algebra_random_condition_0">Количество должно быть целым числом от 1 до 1000, обе границы включаются. Если минимум превышает максимум, границы меняются местами и показывается пояснение.</string>
+    <string name="explain_algebra_random_condition_1">Для уникальных значений область должна содержать не меньше значений, чем требуется; фильтр по чётности должен оставить в диапазоне хотя бы одно значение.</string>
+    <string name="explain_algebra_random_condition_2">Число знаков после запятой должно быть от 0 до 12, а диапазон должен содержать хотя бы одну точку сетки.</string>
+    <string name="explain_algebra_random_condition_3">Начальное значение должно быть целым числом, помещающимся в Long; стойкий режим его игнорирует.</string>
+    <string name="explain_algebra_random_method">Случайные биты берутся под размер области, а кандидаты вне неё отбрасываются, поэтому принятые значения равномерны. При уникальной генерации целых либо перемешивается весь набор, если в нём не более 20 000 значений, либо значения добавляются в множество с ограничением числа попыток. При генерации десятичных выбирается целое без масштаба на сетке, затем применяется выбранный масштаб.</string>
+    <string name="explain_algebra_random_step_action">Записанное действие: %1$s</string>
+    <string name="explain_algebra_random_step_summary">Сводка по этому запуску: %1$s</string>
+    <string name="explain_algebra_random_step_empty">Нажмите «Сгенерировать», чтобы получить значения из выбранного диапазона</string>
+    <string name="explain_algebra_random_interpretation">Список — одна выборка по выбранному правилу, а в строках сводки показаны наименьшее значение, наибольшее значение, сумма и число различных значений. Равная вероятность описывает правило, а не обещание, что короткий список выглядит равномерно распределённым.</string>
+    <string name="explain_algebra_random_interpretation_run">Список — одна выборка по выбранному правилу, а в строках сводки показаны наименьшее значение, наибольшее значение, сумма и число различных значений для этого запуска. Равная вероятность описывает правило, а не обещание, что короткий список выглядит равномерно распределённым.</string>
+    <string name="explain_algebra_random_interpretation_unique">Список — одна выборка по выбранному правилу, а в строках сводки показаны наименьшее значение, наибольшее значение, сумма и число различных значений. Равная вероятность описывает правило, а не обещание, что короткий список выглядит равномерно распределённым; здесь все значения различны.</string>
+    <string name="explain_algebra_random_interpretation_run_unique">Список — одна выборка по выбранному правилу, а в строках сводки показаны наименьшее значение, наибольшее значение, сумма и число различных значений для этого запуска. Равная вероятность описывает правило, а не обещание, что короткий список выглядит равномерно распределённым; здесь все значения различны.</string>
+    <string name="explain_algebra_random_verification_secure">Никакое начальное значение не воспроизведёт стойкий список: java.security.SecureRandom игнорирует его, поэтому повторное нажатие «Сгенерировать» даст новый список. Строки наименьшего и наибольшего значений всё равно можно сверить с диапазоном.</string>
+    <string name="explain_algebra_random_verification_seeded">Сохраните тот же режим, границы, количество, чётность, уникальность и начальное значение и нажмите «Сгенерировать» снова, чтобы воспроизвести список: java.util.Random детерминирован, поэтому вернутся те же значения. В пояснении к генерации указано использованное начальное значение.</string>
+    <string name="explain_algebra_random_verification_unseeded">Фиксированного начального значения нет, поэтому повторное нажатие «Сгенерировать» даст новую выборку java.util.Random. Введите начальное значение, чтобы список был воспроизводимым.</string>
+    <string name="explain_algebra_random_limitations">Это статистические выборки, а не доказательство случайности, и короткий список может выглядеть неравномерным. java.util.Random с начальным значением или без него не является криптографически стойким; только стойкий режим использует java.security.SecureRandom. За раз можно сгенерировать не более 1000 значений. Уникальная генерация в очень большой области использует ограничение попыток и может не удаться, а десятичные значения — точки фиксированной сетки, а не непрерывные величины.</string>
+
+    <!-- Примечания к генерации случайных чисел -->
+    <string name="explain_algebra_random_note_bounds_swapped">Минимум был больше максимума, поэтому границы поменяли местами</string>
+    <string name="explain_algebra_random_note_unique_pool_any">Все значения различны (выборка из области значений: %1$d из %2$s)</string>
+    <string name="explain_algebra_random_note_unique_pool_even">Все значения различны (выборка из области чётных значений: %1$d из %2$s)</string>
+    <string name="explain_algebra_random_note_unique_pool_odd">Все значения различны (выборка из области нечётных значений: %1$d из %2$s)</string>
+    <string name="explain_algebra_random_note_unique">Все значения различны; их количество: %1$d</string>
+    <string name="explain_algebra_random_note_endpoints">Обе границы включаются: %1$s и %2$s могут встречаться</string>
+    <string name="explain_algebra_random_note_decimals">Значения заданы с десятичной точностью %1$d, и обе границы включаются</string>
+    <string name="explain_algebra_random_note_secure">Значения получены из java.security.SecureRandom (криптографически стойкого источника); начальное значение игнорируется</string>
+    <string name="explain_algebra_random_note_seeded">С начальным значением %1$s те же правила воспроизводят этот список (java.util.Random не является криптографически стойким)</string>
+    <string name="explain_algebra_random_note_unseeded">java.util.Random не является криптографически стойким; для конфиденциальных данных включите стойкий режим</string>
+
+    <!-- Уравнения: линейное -->
+    <string name="explain_algebra_equations_linear_definition">Решить уравнение — значит найти значение неизвестного, при котором обе части равны. В линейном уравнении неизвестное стоит только в первой степени, поэтому решение одно — либо его нет.</string>
+    <string name="explain_algebra_equations_linear_condition_0">Коэффициент при неизвестном не должен быть нулевым. Если он нулевой, уравнение не является линейным, и инструмент сообщает об этом, а не делит на ноль.</string>
+    <string name="explain_algebra_equations_linear_symbol_0">коэффициент при неизвестном</string>
+    <string name="explain_algebra_equations_linear_symbol_1">свободный член в левой части</string>
+    <string name="explain_algebra_equations_linear_symbol_2">свободный член в правой части</string>
+    <string name="explain_algebra_equations_linear_method">Обе части приводятся к стандартному виду ax + b = c, затем неизвестное выделяется с помощью точных дробей.</string>
+    <string name="explain_algebra_equations_linear_interpretation">Это значение, при котором обе части равны; проверка подставляет его обратно в уравнение, чтобы показать это.</string>
+    <string name="explain_algebra_equations_linear_limitations">Одно уравнение с одним неизвестным в первой степени. Уравнения, где неизвестное входит в произведение или встречается в обеих частях, не распознаются.</string>
+
+    <!-- Ход решения линейного уравнения: тождества и противоречия -->
+    <string name="explain_algebra_equations_linear_step_identity_same">Обе части упрощаются до одного и того же выражения, поэтому уравнение выполняется всегда</string>
+    <string name="explain_algebra_equations_linear_step_identity_every">Любое значение %1$s является решением (решений бесконечно много)</string>
+    <string name="explain_algebra_equations_linear_step_contradiction_cancel">Члены %1$s сокращаются, остаётся %2$s = 0</string>
+    <string name="explain_algebra_equations_linear_step_contradiction_false">Это равенство неверно, поэтому ни одно значение %1$s не удовлетворяет уравнению</string>
+    <string name="explain_algebra_equations_linear_check_identity">Отдельное значение для подстановки отсутствует — подходит любое число</string>
+    <string name="explain_algebra_equations_linear_check_contradiction">Противоречие %1$s = 0 не имеет решения</string>
+    <string name="explain_algebra_equations_linear_check_rounded">Подстановка даёт %1$s против %2$s; корень округлён</string>
+
+    <!-- Уравнения: квадратное -->
+    <string name="explain_algebra_equations_quadratic_definition">Квадратное уравнение содержит неизвестное во второй степени. Оно приводится к стандартному виду ax² + bx + c = 0, а ответ находится по дискриминанту.</string>
+    <string name="explain_algebra_equations_quadratic_condition_0">Коэффициент при квадрате не должен быть нулевым; иначе уравнение линейное и решается как линейное.</string>
+    <string name="explain_algebra_equations_quadratic_condition_1">Дискриминант определяет число корней: два, один повторяющийся корень или ни одного.</string>
+    <string name="explain_algebra_equations_quadratic_symbol_0">коэффициент при квадрате неизвестного</string>
+    <string name="explain_algebra_equations_quadratic_symbol_1">коэффициент при неизвестном</string>
+    <string name="explain_algebra_equations_quadratic_symbol_2">свободный член</string>
+    <string name="explain_algebra_equations_quadratic_symbol_3">дискриминант b² − 4ac, показывающий число корней</string>
+    <string name="explain_algebra_equations_quadratic_method">Уравнение приводится к стандартному виду ax² + bx + c = 0, вычисляется дискриминант, по нему находятся корни. Если дискриминант отрицателен, корни задаются как комплексные числа.</string>
+    <string name="explain_algebra_equations_quadratic_interpretation">Корни — точки, в которых парабола пересекает ось. Отрицательный дискриминант означает, что этого никогда не происходит.</string>
+    <string name="explain_algebra_equations_quadratic_limitations">Одно уравнение с одним неизвестным во второй степени. Уравнения более высокой степени и их системы не распознаются.</string>
+
+    <!-- Ход решения квадратного уравнения -->
+    <string name="explain_algebra_equations_quadratic_step_standard_form">Стандартный вид: %1$s</string>
+    <string name="explain_algebra_equations_quadratic_step_coefficients">Определите a = %1$s, b = %2$s, c = %3$s</string>
+    <string name="explain_algebra_equations_quadratic_step_discriminant">Дискриминант Δ = b² − 4ac = %1$s² − 4 × %2$s × %3$s = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_two_real_roots">Δ &gt; 0 → два различных действительных корня</string>
+    <string name="explain_algebra_equations_quadratic_step_real_formula">%1$s = (−b ± √Δ) ÷ 2a = (%2$s ± %3$s) ÷ %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_real_values">%1$s₁ = %2$s, %3$s₂ = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_double_root">Δ = 0 → один двукратный корень</string>
+    <string name="explain_algebra_equations_quadratic_step_double_value">%1$s = −b ÷ 2a = %2$s</string>
+    <string name="explain_algebra_equations_quadratic_step_no_real_root">Δ &lt; 0 → действительных корней нет</string>
+    <string name="explain_algebra_equations_quadratic_step_complex_roots">Комплексные корни: %1$s = −b ÷ 2a ± (√(−Δ) ÷ |2a|)i = %2$s ± %3$si</string>
+    <string name="explain_algebra_equations_quadratic_note_double_root">Корни совпадают: парабола касается оси %1$s в одной точке</string>
+    <string name="explain_algebra_equations_quadratic_note_complex_approximate">Комплексные корни приблизительные: квадратный корень иррационален (34 значащие цифры)</string>
+    <string name="explain_algebra_equations_quadratic_note_real_approximate">Действительные корни приблизительные (34 значащие цифры); показанные значения округлены</string>
+    <string name="explain_algebra_equations_quadratic_check_real">Подстановка %1$s = %2$s даёт %3$s ≈ 0</string>
+    <string name="explain_algebra_equations_quadratic_check_no_real">Уравнение не имеет действительного решения для %1$s</string>
+
+    <!-- Линейный случай в квадратном режиме -->
+    <string name="explain_algebra_equations_quadratic_linear_step_fallback">Коэффициент при ² равен нулю, поэтому уравнение линейное: %1$s</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_identity">Обе части тождественно равны: любое значение %1$s является решением</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_contradiction">Члены %1$s сокращаются, остаётся %2$s = 0, что неверно</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_value">%1$s = −(%2$s) ÷ %3$s = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_identity">Любое значение удовлетворяет уравнению</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_contradiction">Ни одно значение не удовлетворяет уравнению</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_value">Подстановка %1$s = %2$s даёт 0</string>
+    <string name="explain_algebra_equations_quadratic_linear_note_fallback">Формула для квадратного уравнения требует a ≠ 0; это уравнение решено как линейное</string>
+
+    <!-- Уравнения: система -->
+    <string name="explain_algebra_equations_system_definition">Система из двух уравнений с двумя неизвестными решается совместно. Оба уравнения задают прямые на плоскости, а ответ — точка их пересечения.</string>
+    <string name="explain_algebra_equations_system_condition_0">Определитель не должен быть нулевым. Если он равен нулю, прямые параллельны или совпадают, и инструмент сообщает об этом вместо точки.</string>
+    <string name="explain_algebra_equations_system_symbol_0">коэффициенты первого уравнения</string>
+    <string name="explain_algebra_equations_system_symbol_1">коэффициенты второго уравнения</string>
+    <string name="explain_algebra_equations_system_symbol_2">определитель a₁b₂ − a₂b₁, который не должен быть нулевым</string>
+    <string name="explain_algebra_equations_system_method">Оба уравнения решаются совместно выбранным методом, с точными дробями на всех шагах. Каждый метод показывает своё решение.</string>
+    <string name="explain_algebra_equations_system_formula_automatic">Метод выбирается для введённых уравнений</string>
+    <string name="explain_algebra_equations_system_formula_substitution">Одно уравнение преобразуется и подставляется в другое, остаётся уравнение с одним неизвестным</string>
+    <string name="explain_algebra_equations_system_formula_elimination">Уравнения комбинируются так, чтобы одна переменная сократилась</string>
+    <string name="explain_algebra_equations_system_formula_comparison">Оба уравнения записываются с одной и той же переменной в отдельности и приравниваются</string>
+    <string name="explain_algebra_equations_system_interpretation">Эта точка — место пересечения двух прямых; проверка подставляет её в оба уравнения.</string>
+    <string name="explain_algebra_equations_system_limitations">Два уравнения с двумя неизвестными, оба линейные. Три уравнения или квадратная система не распознаются.</string>
+
+    <!-- Ход решения системы из двух уравнений -->
+    <string name="explain_algebra_equations_system_step_equations">Система: %1$s\u0020\u0020и\u0020\u0020%2$s</string>
+    <string name="explain_algebra_equations_system_step_coefficients">В записи a₁%1$s + b₁%2$s = c₁ и a₂%3$s + b₂%4$s = c₂: %5$s</string>
+    <string name="explain_algebra_equations_system_step_coefficients_short">В записи a₁%1$s + b₁%2$s = c₁ и a₂%3$s + b₂%4$s = c₂</string>
+    <string name="explain_algebra_equations_system_step_determinant">Определитель D = a₁b₂ − a₂b₁ = %1$s × %2$s − %3$s × %4$s = %5$s</string>
+    <string name="explain_algebra_equations_system_step_determinant_zero">D = 0, поэтому уравнения зависимы или противоречивы</string>
+    <string name="explain_algebra_equations_system_step_same_line">Строки пропорциональны, включая свободные члены, поэтому уравнения описывают одну и ту же прямую: решением является любая её точка</string>
+    <string name="explain_algebra_equations_system_step_contradiction">Уравнения противоречат друг другу (нулевая строка с ненулевым свободным членом или параллельные прямые), поэтому решения нет</string>
+    <string name="explain_algebra_equations_system_step_unique">D ≠ 0, поэтому прямые пересекаются один раз: решение единственное</string>
+    <string name="explain_algebra_equations_system_step_x">%1$s = (c₁b₂ − c₂b₁) ÷ D = %2$s</string>
+    <string name="explain_algebra_equations_system_step_y">%1$s = (a₁c₂ − a₂c₁) ÷ D = %2$s</string>
+    <string name="explain_algebra_equations_system_check_agree">Проверка %1$s = %2$s, %3$s = %4$s: первое уравнение принимает вид %5$s, а второе — %6$s, поэтому обе части совпадают</string>
+    <string name="explain_algebra_equations_system_check_rounded">Проверка %1$s = %2$s, %3$s = %4$s: первое уравнение принимает вид %5$s, а второе — %6$s; значения различаются, поэтому корень округлён</string>
+    <string name="explain_algebra_equations_system_step_substitution_unavailable">Ни одно уравнение нельзя решить отдельно относительно %1$s, поэтому этим методом система не решается</string>
+    <string name="explain_algebra_equations_system_note_substitution_unavailable">Этот решатель справляется с системой, когда одно уравнение можно записать как выражение одного неизвестного через другое.</string>
+    <string name="explain_algebra_equations_system_step_solve_for_y_first">Возьмите первое уравнение и решите его относительно %1$s: %2$s</string>
+    <string name="explain_algebra_equations_system_step_solve_for_y_second">Возьмите второе уравнение и решите его относительно %1$s: %2$s</string>
+    <string name="explain_algebra_equations_system_step_substitute_first">Подставьте его в первое уравнение, чтобы осталось выражение только с %1$s</string>
+    <string name="explain_algebra_equations_system_step_substitute_second">Подставьте его во второе уравнение, чтобы осталось выражение только с %1$s</string>
+    <string name="explain_algebra_equations_system_step_substitution_degree">После подстановки получается многочлен степени выше 2, с которым этот решатель не справляется</string>
+    <string name="explain_algebra_equations_system_note_substitution_degree">Получившийся многочлен имеет слишком высокую степень.</string>
+    <string name="explain_algebra_equations_system_step_result">Получаем: %1$s = 0</string>
+    <string name="explain_algebra_equations_system_step_no_cancel">Ни одно неизвестное не может сократиться</string>
+    <string name="explain_algebra_equations_system_step_multiply_first">Умножьте первое уравнение на %1$s, чтобы члены %2$s стали одинаковыми</string>
+    <string name="explain_algebra_equations_system_step_subtract_second">Вычтите второе уравнение: члены %1$s сократятся, останется %2$s = 0</string>
+    <string name="explain_algebra_equations_system_step_subtract_not_one_unknown">При вычитании уравнений не остаётся ровно одно неизвестное</string>
+    <string name="explain_algebra_equations_system_note_use_substitution">Используйте подстановку: этот метод справляется с системой, когда одно уравнение можно записать как выражение одного неизвестного через другое.</string>
+    <string name="explain_algebra_equations_system_step_subtract_first_from_second">Вычтите из первого уравнения второе</string>
+    <string name="explain_algebra_equations_system_step_leaves">Останется: %1$s = 0</string>
+    <string name="explain_algebra_equations_system_step_comparison_unavailable">Одно из уравнений нельзя решить относительно %1$s</string>
+    <string name="explain_algebra_equations_system_step_comparison_first">Первое уравнение даёт %1$s = %2$s</string>
+    <string name="explain_algebra_equations_system_step_comparison_second">Второе уравнение даёт %1$s = %2$s</string>
+    <string name="explain_algebra_equations_system_step_equate">Приравняйте их, поскольку речь идёт об одном и том же %1$s</string>
+    <string name="explain_algebra_equations_system_step_quadratic_one">Это квадратное уравнение: дискриминант равен %1$s, поэтому есть %2$d действительный корень</string>
+    <string name="explain_algebra_equations_system_step_quadratic_many">Это квадратное уравнение: дискриминант равен %1$s, поэтому действительных корней: %2$d</string>
+    <string name="explain_algebra_equations_system_step_linear">Это линейное уравнение относительно %1$s</string>
+    <string name="explain_algebra_equations_system_step_constant_false">Всё сокращается, кроме %1$s = 0, что неверно при любом %2$s</string>
+    <string name="explain_algebra_equations_system_step_everything_cancels">Всё сокращается, поэтому уравнения означают одно и то же</string>
+    <string name="explain_algebra_equations_system_step_no_real_root">Действительных корней нет, поэтому у системы нет действительного решения</string>
+    <string name="explain_algebra_equations_system_note_no_real_root">Получившийся многочлен не имеет действительных корней.</string>
+    <string name="explain_algebra_equations_system_step_y_undetermined">Ни одно уравнение не содержит %1$s, поэтому %2$s не определяется</string>
+    <string name="explain_algebra_equations_system_note_y_free">Каждый корень приведённого уравнения подходит для любого %1$s</string>
+    <string name="explain_algebra_equations_system_step_solution_pair">%1$s = %2$s даёт %3$s = %4$s</string>
+
+    <!-- Множественное число: explain_algebra_random_draw_count -->
+    <plurals name="explain_algebra_random_draw_count">
+        <item quantity="one">Извлечено %1$d значение; первые несколько — %2$s</item>
+        <item quantity="few">Извлечено %1$d значения; первые несколько — %2$s</item>
+        <item quantity="many">Извлечено %1$d значений; первые несколько — %2$s</item>
+        <item quantity="other">Извлечено %1$d значения; первые несколько — %2$s</item>
+    </plurals>
+
+    <!-- Устройство B: шаги линейного уравнения и упрощения отношения от движка -->
+    <string name="explain_algebra_equations_linear_step_0">Перенесите все члены в левую часть: %1$s</string>
+    <string name="explain_algebra_equations_linear_step_1">Выделите член %1$s: %2$s</string>
+    <string name="explain_algebra_equations_linear_step_2">Разделите обе части на %1$s: %2$s</string>
+    <string name="explain_algebra_equations_linear_check">Подставьте обратно: левая часть %1$s, правая часть %2$s — корень удовлетворяет уравнению</string>
+    <string name="explain_algebra_ratio_simplify_step_0">Члены уже являются целыми числами: %1$s</string>
+    <string name="explain_algebra_ratio_simplify_step_1">Наибольший общий делитель %1$s равен %2$s</string>
+    <string name="explain_algebra_ratio_simplify_step_2">Разделите каждый член на %1$s: %2$s</string>
+
+    <!-- Заключения движка, которые раньше выводились как англоязычный текст. -->
+    <string name="explain_algebra_prime_verdict_digit_limit">У этого числа больше %1$d цифр, поэтому здесь нельзя проверить его простоту</string>
+    <string name="explain_algebra_prime_verdict_negative">Отрицательные числа не являются простыми: простое число больше 1</string>
+    <string name="explain_algebra_prime_verdict_zero">0 не является простым: его делит любое целое число</string>
+    <string name="explain_algebra_prime_verdict_one">1 не является ни простым, ни составным: у простого числа ровно два делителя</string>
+    <string name="explain_algebra_prime_verdict_prime">%1$s — простое число</string>
+    <string name="explain_algebra_prime_verdict_composite_divisor">%1$s — составное число: оно делится на %2$s</string>
+    <string name="explain_algebra_prime_verdict_composite_witness">%1$s — составное число: %2$s — свидетель непростоты по Миллеру — Рабину</string>
+    <string name="explain_algebra_prime_verdict_proven">%1$s — простое число (доказано: детерминированные основания Миллера — Рабина точны ниже 3.3 × 10^24)</string>
+    <string name="explain_algebra_prime_verdict_probable">%1$s прошло 40 раундов Миллера — Рабина с фиксированными основаниями, поэтому оно сильно вероятно простое — известных контрпримеров нет</string>
+
+    <string name="explain_algebra_proportion_verdict_exact">Оба перекрёстных произведения равны %1$s — пропорция соблюдается точно</string>
+    <string name="explain_algebra_proportion_verdict_agree">Оба перекрёстных произведения совпадают с точностью 34 значащих цифр (%1$s ≈ %2$s)</string>
+    <string name="explain_algebra_proportion_verdict_differ">Перекрёстные произведения различаются: %1$s против %2$s</string>
+</resources>

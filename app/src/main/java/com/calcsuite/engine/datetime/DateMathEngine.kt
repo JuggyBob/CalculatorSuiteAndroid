@@ -2,7 +2,7 @@ package com.calcsuite.engine.datetime
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.time.DateTimeException
 import java.time.Duration
@@ -19,7 +19,9 @@ import java.time.ZoneId
  *    local wall clock and clamps month arithmetic to the last valid day
  *    (31 January + 1 month → 29 February in a leap year, 28 February
  *    otherwise). Because it keeps the wall clock, one calendar day across a
- *    daylight-saving transition can be 23 or 25 hours of real time.
+ *    daylight-saving transition can be 23 or 25 hours of real time. A wall
+ *    time in a spring-forward gap is resolved forward; an overlap uses the
+ *    earlier offset and is identified in the notes.
  * 2. **Fixed-duration mode** adds exact seconds to the timeline (a week is
  *    7 × 24 h, a day is 24 h). It is only defined when the shift contains no
  *    years or months, which have no fixed length. With a [ZoneId] the engine
@@ -74,9 +76,10 @@ object DateMathEngine {
     /** Date-only mode: hour/minute/second units require a start time. */
     fun apply(start: LocalDate, shift: Shift, subtract: Boolean = false): CalcResult<Result> {
         if (shift.hasTimeFields) {
-            return err(
+            return errLocalized(
                 ErrorKind.InvalidInput,
                 "Hour, minute and second units need a start time",
+                EngineErrorKeysDatetime.DATEMATH_TIME_UNITS_NEED_START,
             )
         }
         return apply(start.atStartOfDay(), shift, subtract, zone = null, dateOnly = true)
@@ -102,27 +105,37 @@ object DateMathEngine {
     ): CalcResult<Result> {
         val sign = if (subtract) -1L else 1L
 
-        val result = try {
-            var d = start
+        val (calendar, clamped) = try {
             val startDay = start.dayOfMonth
-            d = d.plusYears(sign * shift.years)
-            d = d.plusMonths(sign * shift.months)
+            val signedYears = Math.multiplyExact(sign, shift.years)
+            val signedMonths = Math.multiplyExact(sign, shift.months)
+            val totalMonths = Math.addExact(Math.multiplyExact(signedYears, 12L), signedMonths)
+            // Combine years and months before clamping so a leap day is not
+            // lost by an intermediate year shift.
+            var d = start.plusMonths(totalMonths)
             val clampedNow = d.dayOfMonth != startDay
-            d = d.plusWeeks(sign * shift.weeks)
-            d = d.plusDays(sign * shift.days)
-            d = d.plusHours(sign * shift.hours)
-            d = d.plusMinutes(sign * shift.minutes)
-            d = d.plusSeconds(sign * shift.seconds)
+            d = d.plusWeeks(Math.multiplyExact(sign, shift.weeks))
+            d = d.plusDays(Math.multiplyExact(sign, shift.days))
+            d = d.plusHours(Math.multiplyExact(sign, shift.hours))
+            d = d.plusMinutes(Math.multiplyExact(sign, shift.minutes))
+            d = d.plusSeconds(Math.multiplyExact(sign, shift.seconds))
             d to clampedNow
         } catch (_: DateTimeException) {
-            return err(ErrorKind.InvalidInput, "The requested shift is out of range")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The requested shift is out of range",
+                EngineErrorKeysDatetime.DATEMATH_SHIFT_OUT_OF_RANGE,
+            )
         } catch (_: ArithmeticException) {
-            // java.time uses Math.addExact/multiplyExact for day/week/hour arithmetic;
-            // extreme Long shifts overflow and throw ArithmeticException rather than DateTimeException.
-            return err(ErrorKind.InvalidInput, "The requested shift is out of range")
+            // java.time and the combined-month calculation use exact math;
+            // extreme Long shifts overflow rather than wrapping silently.
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The requested shift is out of range",
+                EngineErrorKeysDatetime.DATEMATH_SHIFT_OUT_OF_RANGE,
+            )
         }
 
-        val (calendar, clamped) = result
         val clampNote = if (clamped) {
             "Year/month arithmetic would land on a day that does not exist in the target month, " +
                 "so the result is clamped to the last day of that month."
@@ -138,16 +151,31 @@ object DateMathEngine {
         }
 
         val zonedStart = zone?.let { start.atZone(it) }
-        val elapsed = if (zonedStart != null && !dateOnly) {
-            Duration.between(zonedStart.toInstant(), calendar.atZone(zone).toInstant())
+        val wallClockCalendar = calendar
+        val zonedCalendar = zone?.let { wallClockCalendar.atZone(it) }
+        val gap = zone != null && zone.rules.getValidOffsets(wallClockCalendar).isEmpty()
+        // java.time's explicit policy: shift a gap forward and use the earlier
+        // offset in an overlap. Return the resolved local time as the main result.
+        val resolvedCalendar = if (zonedCalendar != null && zonedCalendar.toLocalDateTime() != wallClockCalendar) {
+            zonedCalendar.toLocalDateTime()
+        } else {
+            wallClockCalendar
+        }
+        val overlap = zone != null && zone.rules.getValidOffsets(wallClockCalendar).size > 1
+        val startOverlap = zone != null && zone.rules.getValidOffsets(start).size > 1
+        val elapsed = if (zonedStart != null && zonedCalendar != null && !dateOnly) {
+            Duration.between(zonedStart.toInstant(), zonedCalendar.toInstant())
         } else {
             null
         }
-        val fixedResult = if (zonedStart != null && fixedDuration != null) {
-            zonedStart.toInstant().plus(fixedDuration).atZone(zone).toLocalDateTime()
+        val fixedZoned = if (zonedStart != null && fixedDuration != null) {
+            zonedStart.toInstant().plus(fixedDuration).atZone(zonedStart.zone)
         } else {
             null
         }
+        val fixedResult = fixedZoned?.toLocalDateTime()
+        val instantsDiffer = zonedCalendar != null && fixedZoned != null &&
+            zonedCalendar.toInstant() != fixedZoned.toInstant()
 
         val notes = buildList {
             add(
@@ -166,16 +194,30 @@ object DateMathEngine {
                         "have no fixed length; only calendar mode applies.",
                 )
             }
-            if (zone != null && elapsed != null && fixedResult != null && fixedDuration != null &&
-                fixedResult != calendar
-            ) {
+            if (zone != null && elapsed != null && fixedResult != null && fixedDuration != null) {
+                if (instantsDiffer || gap || overlap) {
+                    add(
+                        "In $zone the calendar result is ${formatDuration(elapsed)} of real time, while the " +
+                            "fixed-duration result is ${formatDuration(fixedDuration)} after the start " +
+                            "(DST transition inside the interval).",
+                    )
+                } else {
+                    add("In $zone the calendar result and the fixed-duration result coincide (no DST transition in the interval).")
+                }
+            }
+            if (gap && zone != null) {
                 add(
-                    "In $zone the calendar result is ${formatDuration(elapsed)} of real time, while the " +
-                        "fixed-duration result is ${formatDuration(fixedDuration)} after the start " +
-                        "(DST transition inside the interval).",
+                    "The local wall time $wallClockCalendar does not exist in $zone during the spring-forward " +
+                        "gap; it was resolved forward to $resolvedCalendar.",
                 )
-            } else if (zone != null && elapsed != null && fixedDuration != null) {
-                add("In $zone the calendar result and the fixed-duration result coincide (no DST transition in the interval).")
+            }
+            if (overlap && zone != null) {
+                add(
+                    "The local wall time $wallClockCalendar occurs twice in $zone during the fall-back overlap; " +
+                        "the earlier offset is used.",
+                )
+            } else if (startOverlap && zone != null) {
+                add("The start local time occurs twice in $zone during a fall-back overlap; the earlier offset is used.")
             }
             if (shift.isZero) {
                 add("The shift is zero, so the result equals the start.")
@@ -184,7 +226,7 @@ object DateMathEngine {
 
         return ok(
             Result(
-                result = calendar,
+                result = resolvedCalendar,
                 isDateTime = !dateOnly,
                 clamped = clamped,
                 clampNote = clampNote,
@@ -197,11 +239,14 @@ object DateMathEngine {
     }
 
     private fun formatDuration(d: Duration): String {
-        val totalMinutes = d.toMinutes()
+        val negative = d.isNegative
+        val absolute = if (negative) d.abs() else d
+        val totalMinutes = absolute.toMinutes()
         val hours = totalMinutes / 60
         val minutes = totalMinutes % 60
-        val seconds = d.minusMinutes(totalMinutes).seconds
+        val seconds = absolute.minusMinutes(totalMinutes).seconds
         return buildString {
+            if (negative) append("-")
             if (hours != 0L) append(hours).append(" h ")
             if (minutes != 0L) append(minutes).append(" min ")
             append(seconds).append(" s")

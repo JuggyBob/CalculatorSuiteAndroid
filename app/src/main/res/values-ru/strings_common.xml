@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ToolScaffold / PageTopBar / ExpandablePanel -->
+    <string name="common_back_cd">Назад</string>
+    <string name="common_favourite_add_cd">Добавить в избранное</string>
+    <string name="common_favourite_remove_cd">Убрать из избранного</string>
+    <string name="common_collapse_cd">Свернуть</string>
+    <string name="common_expand_cd">Развернуть</string>
+
+    <!-- Inputs: selector sheet and search -->
+    <string name="common_search">Поиск</string>
+    <string name="common_select">Выбрать</string>
+    <string name="common_selected_cd">Выбрано</string>
+    <string name="common_close">Закрыть</string>
+    <string name="common_invalid_number">Введите корректное число</string>
+    <string name="common_number_out_of_range">Число вне поддерживаемого диапазона</string>
+    <string name="common_storage_error">Не удалось сохранить или прочитать настройки. Проверьте свободное место; возможно, используются значения по умолчанию.</string>
+    <string name="common_history_corrupt">Сохранённую историю не удалось прочитать. Перед заменой сохранена резервная копия; новое вычисление начнёт пустую историю.</string>
+
+    <!-- Results: clipboard, copy actions and step overflow -->
+    <string name="common_clipboard_label">Результат</string>
+    <string name="common_copied">Скопировано</string>
+    <string name="common_copy_result_cd">Копировать результат</string>
+    <string name="common_copy_labelled">Копировать: %1$s</string>
+    <string name="common_save_to_history_cd">Сохранить в истории</string>
+    <plurals name="common_more_count">
+        <item quantity="one">… (ещё %1$d)</item>
+        <item quantity="few">… (ещё %1$d)</item>
+        <item quantity="many">… (ещё %1$d)</item>
+        <item quantity="other">… (ещё %1$d)</item>
+    </plurals>
+
+    <!-- Explainer section titles -->
+    <string name="explain_definition_title">Определение</string>
+    <string name="explain_formula_title">Формула</string>
+    <string name="explain_conditions_title">Условия</string>
+    <string name="explain_method_title">Метод</string>
+    <string name="explain_steps_title">Шаги</string>
+    <string name="explain_step_by_step_work_title">Пошаговое решение</string>
+    <string name="explain_working_title">Ход решения</string>
+    <string name="explain_interpretation_title">Интерпретация</string>
+    <string name="explain_verification_title">Проверка</string>
+    <string name="explain_limitations_title">Ограничения</string>
+    <string name="explain_result_and_meaning_title">Результат и его смысл</string>
+    <string name="explain_formula_and_variables_title">Формула и переменные</string>
+    <string name="explain_where_title">Где</string>
+    <string name="explain_step_by_step_calculation_title">Пошаговое вычисление</string>
+    <string name="explain_why_formula_applies_title">Почему применима эта формула</string>
+    <string name="explain_variable_symbol_meaning">%1$s — %2$s</string>
+    <string name="explain_used_value">Использовано: %1$s %2$s</string>
+</resources>

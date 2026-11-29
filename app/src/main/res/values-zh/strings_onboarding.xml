@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    首次启动的欢迎文案。符号、公式和英文搜索示例标为 translatable="false"，保持原文。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
+    <!-- 导航与屏幕阅读器标签 -->
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_previous">上一步</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_get_started">开始使用</string>
+    <string name="onboarding_page_indicator">第 %1$d 页，共 %2$d 页</string>
+
+    <!-- 第 1 页：欢迎 -->
+    <string name="onboarding_page1_eyebrow">欢迎</string>
+    <string name="onboarding_page1_title">一个应用，涵盖各类计算器</string>
+    <string name="onboarding_page1_body">随时快速算术，另有 %1$d 个专用工具，应对手机键盘难以完成的任务。</string>
+    <string name="onboarding_page1_bullet_preview">日常快速计算，实时预览结果</string>
+    <string name="onboarding_page1_bullet_tools">%1$d 个专业工具，可按名称或关键词搜索</string>
+    <string name="onboarding_page1_bullet_history">保存历史记录，方便找回之前的计算</string>
+    <!-- 纯记号："=" 徽标文字不翻译。 -->
+
+    <!-- 第 2 页：归类 -->
+    <string name="onboarding_page2_eyebrow">分类清晰</string>
+    <plurals name="onboarding_page2_title">
+        <item quantity="other">%1$d 个类别</item>
+    </plurals>
+    <string name="onboarding_page2_body">所有工具都按类别整理，搜索时输入你记得的内容即可 —— %1$s。</string>
+    <!-- 搜索示例：采用本地化搜索索引中确实能找到工具的词。 -->
+    <string name="onboarding_search_examples_terms">“贷款”, “卡路里”, “八进制”, “小费”</string>
+    <string name="onboarding_page2_category_bullet">%1$s —— %2$s</string>
+    <plurals name="onboarding_category_tool_count">
+        <item quantity="other">%1$d 个工具</item>
+    </plurals>
+
+    <!-- 第 3 页：微积分工作台 -->
+    <string name="onboarding_page3_eyebrow">数学</string>
+    <string name="onboarding_page3_title">完整的微积分工作台</string>
+    <string name="onboarding_page3_body">符号求导、不定积分、极限、级数和泰勒展开 —— 每一项都展示计算过程，而不只是答案。</string>
+    <string name="onboarding_page3_bullet_differentiation">符号和数值微分，包含偏导数</string>
+    <string name="onboarding_page3_bullet_integration">不定积分和定积分，给出精确结果</string>
+    <string name="onboarding_page3_bullet_series">极限、无穷级数与收敛性，使用 %1$s 和 %2$s 记号</string>
+    <string name="onboarding_page3_bullet_taylor">泰勒展开和麦克劳林展开、求根与极值</string>
+    <string name="onboarding_page3_bullet_graph">可缩放和平移的交互式图像，支持 %1$s 和面积计算</string>
+
+    <!-- 第 4 页：个性化 -->
+    <string name="onboarding_page4_eyebrow">由你定制</string>
+    <string name="onboarding_page4_title">按需定制</string>
+    <string name="onboarding_page4_body">选择数字的显示方式、显示精度，以及是否跟随系统主题。</string>
+    <string name="onboarding_page4_bullet_separator">千位分隔符：自动、逗号、句点、空格或撇号</string>
+    <string name="onboarding_page4_bullet_precision">结果精度为 3 至 15 位有效数字</string>
+    <string name="onboarding_page4_bullet_angle">默认使用度、弧度或百分度</string>
+    <string name="onboarding_page4_bullet_theme">浅色、深色或跟随壁纸颜色</string>
+    <string name="onboarding_page4_bullet_privacy">计算全部在你的设备上完成</string>
+</resources>

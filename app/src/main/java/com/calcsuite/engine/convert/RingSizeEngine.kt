@@ -3,8 +3,9 @@ package com.calcsuite.engine.convert
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.Num
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigDecimal
 
 /**
@@ -89,13 +90,25 @@ object RingSizeEngine {
     private fun rowFor(system: String, text: String): CalcResult<RingSizeMatch> {
         if (system == SYSTEM_DIAMETER || system == SYSTEM_CIRCUMFERENCE) {
             val parsed = Num.parseOrNull(text)
-                ?: return err(ErrorKind.InvalidInput, "Enter a measurement in millimetres")
+                ?: return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "Enter a measurement in millimetres",
+                    EngineErrorKeysConvert.CONVERT_RING_MEASUREMENT_REQUIRED,
+                )
             if (parsed.signum() <= 0) {
-                return err(ErrorKind.Domain, "Measurement must be greater than zero")
+                return errLocalized(
+                    ErrorKind.Domain,
+                    "Measurement must be greater than zero",
+                    EngineErrorKeysConvert.CONVERT_RING_MEASUREMENT_NOT_POSITIVE,
+                )
             }
             val pick = { row: RingSizeRow -> if (system == SYSTEM_DIAMETER) row.diameterMm else row.circumferenceMm }
             val closest = rows.minByOrNull { (pick(it) - parsed).abs() }
-                ?: return err(ErrorKind.InvalidInput, "Ring size table is empty")
+                ?: return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "Ring size table is empty",
+                    EngineErrorKeysConvert.CONVERT_RING_TABLE_EMPTY,
+                )
             val delta = parsed.subtract(pick(closest))
             val exact = delta.abs() <= EXACT_TOLERANCE
             val where = if (system == SYSTEM_DIAMETER) "diameter" else "circumference"
@@ -118,9 +131,20 @@ object RingSizeEngine {
 
         val parsed = if (system == SYSTEM_UK) null else Num.parseOrNull(text)
         if (parsed == null && system != SYSTEM_UK) {
-            return err(ErrorKind.InvalidInput, "Enter a ${systemLabel(system)} size")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Enter a ${systemLabel(system)} size",
+                EngineErrorKeysConvert.CONVERT_RING_SIZE_REQUIRED,
+                systemLabel(system),
+            )
         }
-        if (parsed != null && parsed.signum() <= 0) return err(ErrorKind.Domain, "Size must be greater than zero")
+        if (parsed != null && parsed.signum() <= 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Size must be greater than zero",
+                EngineErrorKeysConvert.CONVERT_RING_SIZE_NOT_POSITIVE,
+            )
+        }
         val exactRow = when (system) {
             SYSTEM_US -> rows.firstOrNull { Num.parseOrNull(it.us)?.compareTo(parsed) == 0 }
             SYSTEM_EU -> rows.firstOrNull { Num.parseOrNull(it.eu)?.compareTo(parsed) == 0 }
@@ -142,9 +166,11 @@ object RingSizeEngine {
             else -> null
         }
         if (nearestRow == null) {
-            return err(
+            return errLocalized(
                 ErrorKind.InvalidInput,
                 "'${text.trim()}' is not a UK ring size in this chart (F to Z+1)",
+                EngineErrorKeysConvert.CONVERT_RING_UK_NOT_LISTED,
+                text.trim(),
             )
         }
         return ok(
@@ -177,7 +203,11 @@ object RingSizeEngine {
     /** Row for a size or measurement expressed in [system]. */
     fun convert(system: String, sizeText: String): CalcResult<RingSizeMatch> {
         if (systems.none { it.first == system }) {
-            return err(ErrorKind.InvalidInput, "Unknown ring size system")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Unknown ring size system",
+                EngineErrorKeysConvert.CONVERT_RING_UNKNOWN_SYSTEM,
+            )
         }
         return rowFor(system, sizeText)
     }

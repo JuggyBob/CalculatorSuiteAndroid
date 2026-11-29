@@ -1,8 +1,11 @@
 package com.calcsuite.engine.finance
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysFinance
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.MathContext
@@ -66,8 +69,22 @@ data class ProductInput(
     val discountPercent: BigDecimal = BigDecimal.ZERO,
 )
 
-/** A product that could not take part in the comparison, with the reason. */
-data class RejectedProduct(val product: ProductInput, val message: String)
+/**
+ * A product that could not take part in the comparison, with the reason.
+ * [l10n] is additive: the English [message] stays the canonical fallback.
+ */
+data class RejectedProduct(
+    val product: ProductInput,
+    val message: String,
+    val l10n: EngineErrorMessage? = null,
+    /**
+     * The carrier of the nested error that rejected the product, when there is
+     * one. The UI resolves it first and passes the localized reason into the
+     * `UNIT_PRICE_REJECTED` template, so the reason is not English prose inside
+     * an otherwise translated sentence.
+     */
+    val reasonL10n: EngineErrorMessage? = null,
+)
 
 /** One comparable product with its normalised unit price. */
 data class UnitPriceRow(
@@ -115,13 +132,25 @@ object UnitPriceEngine {
     /** Normalises one product into the comparison base of its own dimension. */
     fun normalise(product: ProductInput): CalcResult<UnitPriceRow> {
         if (product.quantity.signum() <= 0) {
-            return err(ErrorKind.InvalidInput, "Quantity must be greater than zero")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Quantity must be greater than zero",
+                EngineErrorKeysFinance.UNIT_PRICE_QUANTITY_POSITIVE,
+            )
         }
         if (product.price.signum() < 0) {
-            return err(ErrorKind.InvalidInput, "Price must not be negative")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Price must not be negative",
+                EngineErrorKeysFinance.UNIT_PRICE_PRICE_NEGATIVE,
+            )
         }
         if (product.discountPercent.signum() < 0 || product.discountPercent >= HUNDRED) {
-            return err(ErrorKind.InvalidInput, "Discount must be between 0 and 100")
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Discount must be between 0 and 100",
+                EngineErrorKeysFinance.UNIT_PRICE_DISCOUNT_RANGE,
+            )
         }
         val effective = applyDiscount(product.price, product.discountPercent)
         val quantityInBase = product.quantity.multiply(product.unit.factor, MC)
@@ -154,34 +183,63 @@ object UnitPriceEngine {
      */
     fun compare(dimension: Measure, products: List<ProductInput>): CalcResult<UnitPriceComparison> {
         if (products.isEmpty()) {
-            return err(ErrorKind.Insufficient, "Add at least one product to compare")
+            return errLocalized(
+                ErrorKind.Insufficient,
+                "Add at least one product to compare",
+                EngineErrorKeysFinance.UNIT_PRICE_PRODUCTS_REQUIRED,
+            )
         }
         val rows = ArrayList<UnitPriceRow>(products.size)
         val rejected = ArrayList<RejectedProduct>()
         for (product in products) {
             if (product.unit.measure != dimension) {
                 val name = product.name.ifBlank { "Product" }
+                val productMeasure = product.unit.measure.label.lowercase()
+                val productSymbol = product.unit.symbol
+                val wantedMeasure = dimension.label.lowercase()
+                val wantedSymbol = dimension.baseSymbol
                 rejected += RejectedProduct(
                     product,
-                    "$name is measured in ${product.unit.measure.label.lowercase()} " +
-                        "(${product.unit.symbol}); it cannot be compared with " +
-                        "${dimension.label.lowercase()} (${dimension.baseSymbol})",
+                    "$name is measured in $productMeasure " +
+                        "($productSymbol); it cannot be compared with " +
+                        "$wantedMeasure ($wantedSymbol)",
+                    EngineErrorMessage(
+                        EngineErrorKeysFinance.UNIT_PRICE_CROSS_DIMENSION,
+                        listOf(name, productMeasure, productSymbol, wantedMeasure, wantedSymbol),
+                    ),
                 )
                 continue
             }
             when (val normalised = normalise(product)) {
                 is CalcResult.Ok -> rows += normalised.value
-                is CalcResult.Err -> rejected += RejectedProduct(
-                    product,
-                    "${product.name.ifBlank { "Product" }}: ${normalised.error.message}",
-                )
+                is CalcResult.Err -> {
+                    val name = product.name.ifBlank { "Product" }
+                    val reason = normalised.error.message
+                    rejected += RejectedProduct(
+                        product,
+                        "$name: $reason",
+                        EngineErrorMessage(
+                            EngineErrorKeysFinance.UNIT_PRICE_REJECTED,
+                            listOf(name, reason),
+                        ),
+                        reasonL10n = normalised.error.l10n,
+                    )
+                }
             }
         }
         if (rows.isEmpty()) {
-            return err(
-                ErrorKind.InvalidInput,
-                rejected.firstOrNull()?.message ?: "No products could be compared",
-            )
+            val first = rejected.firstOrNull()
+            // Rejected products already carry their own carrier; keep the
+            // English fallback for the unmatched case.
+            return if (first != null) {
+                err(ErrorKind.InvalidInput, first.message, first.l10n)
+            } else {
+                errLocalized(
+                    ErrorKind.InvalidInput,
+                    "No products could be compared",
+                    EngineErrorKeysFinance.UNIT_PRICE_NONE_COMPARABLE,
+                )
+            }
         }
         val sorted = rows.sortedWith(compareBy { it.unitPrice })
         val withRank = sorted.mapIndexed { index, row ->

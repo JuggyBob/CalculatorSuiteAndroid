@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
+    <!-- Navigation and screen-reader labels -->
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_previous">Назад</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_get_started">Начать</string>
+    <string name="onboarding_page_indicator">Страница %1$d из %2$d</string>
+
+    <!-- Page 1: welcome -->
+    <string name="onboarding_page1_eyebrow">Добро пожаловать</string>
+    <string name="onboarding_page1_title">Все калькуляторы в одном приложении</string>
+    <string name="onboarding_page1_body">Быстрая арифметика, когда она нужна, и специализированные инструменты (%1$d) для задач, которые не решить клавиатурой телефона.</string>
+    <string name="onboarding_page1_bullet_preview">Быстрый повседневный калькулятор с предварительным просмотром результата</string>
+    <string name="onboarding_page1_bullet_tools">Специализированные инструменты (%1$d), которые можно искать по названию или ключевому слову</string>
+    <string name="onboarding_page1_bullet_history">Сохранённая история, чтобы вы могли найти вычисления за вчерашний день</string>
+
+    <!-- Page 2: organisation -->
+    <string name="onboarding_page2_eyebrow">Всё на своих местах</string>
+    <plurals name="onboarding_page2_title">
+        <item quantity="one">%1$d категория</item>
+        <item quantity="few">%1$d категории</item>
+        <item quantity="many">%1$d категорий</item>
+        <item quantity="other">%1$d категории</item>
+    </plurals>
+    <string name="onboarding_page2_body">Всё размещено по категориям, а поиск находит нужное по тому, что вы помните, — %1$s.</string>
+    <string name="onboarding_search_examples_terms">“кредит”, “калории”, “восьмеричная”, “чаевые”</string>
+    <string name="onboarding_page2_category_bullet">%1$s — %2$s</string>
+    <plurals name="onboarding_category_tool_count">
+        <item quantity="one">%1$d инструмент</item>
+        <item quantity="few">%1$d инструмента</item>
+        <item quantity="many">%1$d инструментов</item>
+        <item quantity="other">%1$d инструмента</item>
+    </plurals>
+
+    <!-- Page 3: calculus workbench -->
+    <string name="onboarding_page3_eyebrow">Математика</string>
+    <string name="onboarding_page3_title">Полный набор инструментов математического анализа</string>
+    <string name="onboarding_page3_body">Символические производные, интегралы, пределы, ряды и разложения Тейлора — с ходом решения, а не только с ответом.</string>
+    <string name="onboarding_page3_bullet_differentiation">Символическое и численное дифференцирование, включая частные производные</string>
+    <string name="onboarding_page3_bullet_integration">Неопределённое и определённое интегрирование с точными результатами</string>
+    <string name="onboarding_page3_bullet_series">Пределы, бесконечные ряды и сходимость, нотации %1$s и %2$s</string>
+    <string name="onboarding_page3_bullet_taylor">Разложения Тейлора и Маклорена, корни и экстремумы</string>
+    <string name="onboarding_page3_bullet_graph">Интерактивный график, который можно масштабировать и перемещать, с %1$s и площадями</string>
+
+    <!-- Page 4: personalisation -->
+    <string name="onboarding_page4_eyebrow">Как вам удобно</string>
+    <string name="onboarding_page4_title">Настройте под себя</string>
+    <string name="onboarding_page4_body">Выберите, как записываются числа, какую точность вы видите и будет ли приложение следовать теме системы.</string>
+    <string name="onboarding_page4_bullet_separator">Разделитель тысяч: автоматически, запятая, точка, пробел или апостроф</string>
+    <string name="onboarding_page4_bullet_precision">Точность результата от 3 до 15 значащих цифр</string>
+    <string name="onboarding_page4_bullet_angle">Градусы, радианы или грады по умолчанию</string>
+    <string name="onboarding_page4_bullet_theme">Светлая, тёмная или цвета ваших обоев</string>
+    <string name="onboarding_page4_bullet_privacy">Вычисления остаются на вашем устройстве</string>
+</resources>

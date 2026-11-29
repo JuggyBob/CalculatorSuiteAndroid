@@ -26,7 +26,9 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.engine.advanced.formatReal
 import com.calcsuite.engine.calculus.Evaluator
@@ -47,12 +49,20 @@ import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.clickableRow
+import com.calcsuite.ui.i18n.localizedToken
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.tools.ToolArgs
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 import kotlin.math.hypot
 import com.calcsuite.ui.tools.prefill
+
+/** One cap, shared with the engine, for the typed partial-derivative order. */
+private const val MAX_PARTIAL_ORDER = MultivariableEngine.MAX_PARTIAL_ORDER
 
 /**
  * The Multivariable Calculus tool.
@@ -64,7 +74,7 @@ import com.calcsuite.ui.tools.prefill
 @Composable
 fun MultivariableToolScreen(args: ToolArgs) {
     ToolScaffold(
-        title = "Multivariable Calculus",
+        title = args.tool.title,
         subtitle = args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
@@ -101,7 +111,11 @@ fun MultivariableToolContent(args: ToolArgs) {
 
     val operation = MultiOperation.valueOf(operationName)
     val variables = variablesText.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-    val point = pointText.split(",").map { it.trim().toDoubleOrNull() ?: 0.0 }.toDoubleArray()
+    // The point is required: a malformed coordinate must not become a zero.
+    val pointValues = CalculusInputValidation.finiteDoubleList(pointText)
+    // Remembered so a recomposition does not give the effect a fresh array and
+    // start the calculation over again.
+    val point = remember(pointText) { pointValues.orEmpty().toDoubleArray() }
 
     // The variables are known, so the multiplication signs between them can be
     // put in before the expression is read.
@@ -114,7 +128,7 @@ fun MultivariableToolContent(args: ToolArgs) {
     val parseError = remember(functionText, variablesText, variables) {
         when (val result = MultivariableEngine.parse(functionText, variables)) {
             is CalcResult.Ok -> null
-            is CalcResult.Err -> result.error.message
+            is CalcResult.Err -> result.error
         }
     }
 
@@ -152,16 +166,39 @@ fun MultivariableToolContent(args: ToolArgs) {
         )
     }
 
+    // Every numeric field is read strictly. If one is malformed, no result is
+    // computed: solving with a fallback value would answer a different problem
+    // from the one shown on screen.
+    val pointInvalid = pointValues == null
+    val extrasInvalid = when (operation) {
+        MultiOperation.PARTIAL ->
+            CalculusInputValidation.boundedInt(orderText, 1, MAX_PARTIAL_ORDER) == null
+        MultiOperation.DIRECTIONAL ->
+            CalculusInputValidation.finiteDoubleList(directionText) == null
+        MultiOperation.DOUBLE_INTEGRAL, MultiOperation.TRIPLE_INTEGRAL ->
+            CalculusInputValidation.finiteDoublePairs(boundsText) == null
+        MultiOperation.LINE_INTEGRAL ->
+            CalculusInputValidation.finiteDouble(curveFrom) == null ||
+                CalculusInputValidation.finiteDouble(curveTo) == null
+        MultiOperation.CRITICAL ->
+            CalculusInputValidation.finiteDoublePairs(boxText) == null
+        else -> false
+    }
+    val fieldsInvalid = pointInvalid || extrasInvalid
+
     // The calculation runs off the main thread, and a newer request cancels
     // the one before it, so a stale answer cannot replace a fresh one.
     var outcome by remember { mutableStateOf<CalcResult<MultiResult>?>(null) }
-    LaunchedEffect(parsed, operation, variables, point, extras) {
-        if (parsed == null) {
+    LaunchedEffect(parsed, operation, variables, point, extras, fieldsInvalid) {
+        if (parsed == null || fieldsInvalid) {
             outcome = null
             return@LaunchedEffect
         }
+        val caller = currentCoroutineContext()
         outcome = withContext(Dispatchers.Default) {
-            MultivariableOperations.run(operation, parsed, variables, point, extras)
+            MultivariableOperations.run(operation, parsed, variables, point, extras) {
+                if (!caller.isActive) throw CancellationException()
+            }
         }
     }
 
@@ -170,48 +207,46 @@ fun MultivariableToolContent(args: ToolArgs) {
             "∇f = (∂f/∂x, ∂f/∂y)\n" +
             "H = ∂²f/∂(x, y)²\n" +
             "Dᵤf = ∇f · u",
-        explanation = "A function of several variables can be read in three directions at " +
-            "once: the partial derivatives say how it changes in each variable on its " +
-            "own, the gradient puts them together, and the Hessian says how the surface " +
-            "curves.",
+        explanation = stringResource(R.string.tools_calculus_multivariable_formula_explanation),
         variables = listOf(
-            "∂f/∂x" to "the partial derivative with respect to x, holding y still",
-            "∇f" to "the gradient, the vector of the partial derivatives",
-            "H" to "the Hessian, the matrix of the second partial derivatives",
+            "∂f/∂x" to stringResource(R.string.tools_calculus_multivariable_symbol_partial),
+            "∇f" to stringResource(R.string.tools_calculus_multivariable_symbol_gradient),
+            "H" to stringResource(R.string.tools_calculus_multivariable_symbol_hessian),
         ),
     )
 
-    SectionCard(title = "Function") {
+    SectionCard(title = stringResource(R.string.tools_calculus_function_title)) {
         PlainField(
             label = "f(x, y) =",
             value = functionText,
             onValueChange = { functionText = it },
             monospace = true,
-            placeholder = "x^2 + 3xy + y^2",
+            placeholder = stringResource(R.string.tools_calculus_multivariable_placeholder_function),
         )
         PlainField(
-            label = "Variables",
+            label = stringResource(R.string.tools_calculus_multivariable_variables_label),
             value = variablesText,
             onValueChange = { variablesText = it },
             monospace = true,
-            placeholder = "x, y",
+            placeholder = stringResource(R.string.tools_calculus_multivariable_placeholder_variables),
         )
         PlainField(
-            label = "Point",
+            label = stringResource(R.string.tools_calculus_multivariable_point_label),
             value = pointText,
             onValueChange = { pointText = it },
             monospace = true,
-            placeholder = "1, 2",
+            placeholder = stringResource(R.string.tools_calculus_multivariable_placeholder_point),
+            error = if (pointInvalid) stringResource(R.string.common_invalid_number) else null,
         )
-        parseError?.let { ErrorNotice(it) }
+        parseError?.let { ErrorNotice(localizedEngineError(it)) }
         Text(
-            "Examples:  x^2 + 3xy + y^2   ·   x^2 + y^2 + z^2   ·   sin(x)·cos(y)   ·   x·exp(y)",
+            stringResource(R.string.tools_calculus_multivariable_examples),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 
-    SectionCard(title = "Operation") {
+    SectionCard(title = stringResource(R.string.tools_calculus_operation_title)) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -229,7 +264,7 @@ fun MultivariableToolContent(args: ToolArgs) {
                     modifier = Modifier.clickableRow { operationName = candidate.name },
                 ) {
                     Text(
-                        candidate.label,
+                        localizedToken(candidate.label),
                         style = MaterialTheme.typography.labelLarge,
                         color = if (selected) {
                             MaterialTheme.colorScheme.onPrimaryContainer
@@ -245,16 +280,21 @@ fun MultivariableToolContent(args: ToolArgs) {
 
     // The inputs the operation needs.
     when (operation) {
-        MultiOperation.PARTIAL -> SectionCard(title = "Partial derivative") {
+        MultiOperation.PARTIAL -> SectionCard(
+        title = stringResource(R.string.tools_calculus_multivariable_partial_title),
+    ) {
             NumberField(
-                label = "Order",
+                label = stringResource(R.string.tools_calculus_order_label),
                 value = orderText,
                 onValueChange = { orderText = it },
                 integerOnly = true,
+                error = if (CalculusInputValidation.boundedInt(orderText, 1, MAX_PARTIAL_ORDER) == null) {
+                    stringResource(R.string.common_invalid_number)
+                } else null,
             )
             if (variables.size > 1) {
                 PlainField(
-                    label = "Second variable (for a mixed partial)",
+                    label = stringResource(R.string.tools_calculus_multivariable_second_variable_mixed_label),
                     value = secondVariable,
                     onValueChange = { secondVariable = it },
                     monospace = true,
@@ -263,108 +303,142 @@ fun MultivariableToolContent(args: ToolArgs) {
             }
         }
 
-        MultiOperation.DIRECTIONAL -> SectionCard(title = "Direction") {
+        MultiOperation.DIRECTIONAL -> SectionCard(
+        title = stringResource(R.string.tools_calculus_multivariable_direction_title),
+    ) {
             PlainField(
-                label = "Direction vector",
+                label = stringResource(R.string.tools_calculus_multivariable_direction_vector_label),
                 value = directionText,
                 onValueChange = { directionText = it },
                 monospace = true,
-                placeholder = "1, 0",
+                placeholder = stringResource(R.string.tools_calculus_multivariable_placeholder_direction),
+                error = if (CalculusInputValidation.finiteDoubleList(directionText) == null) {
+                    stringResource(R.string.common_invalid_number)
+                } else null,
             )
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 TextButton(onClick = { normalise = true }) {
-                    Text(if (normalise) "Normalised ✓" else "Normalise")
+                    Text(
+                        if (normalise) stringResource(R.string.tools_calculus_multivariable_normalised_checked)
+                        else stringResource(R.string.tools_calculus_multivariable_normalise),
+                    )
                 }
                 TextButton(onClick = { normalise = false }) {
-                    Text(if (!normalise) "As given ✓" else "Use as given")
+                    Text(
+                        if (!normalise) stringResource(R.string.tools_calculus_multivariable_as_given_checked)
+                        else stringResource(R.string.tools_calculus_multivariable_use_as_given),
+                    )
                 }
             }
             InfoNote(
-                "A normalised direction gives the rate of change per unit of distance; " +
-                    "used as given, it is the rate of change per unit of that vector.",
+                stringResource(R.string.tools_calculus_multivariable_normalise_note),
             )
         }
 
         MultiOperation.JACOBIAN,
         MultiOperation.DIVERGENCE,
-        MultiOperation.CURL -> SectionCard(title = "Vector field") {
+        MultiOperation.CURL -> SectionCard(
+            title = stringResource(R.string.tools_calculus_multivariable_vector_field_title),
+        ) {
             PlainField(
-                label = "Components, one per line",
+                label = stringResource(R.string.tools_calculus_multivariable_components_label),
                 value = fieldText,
                 onValueChange = { fieldText = it },
                 monospace = true,
                 placeholder = if (operation == MultiOperation.CURL) {
-                    "-y\nx\n0"
+                    stringResource(R.string.tools_calculus_multivariable_placeholder_curl_field)
                 } else {
-                    "x\ny"
+                    stringResource(R.string.tools_calculus_multivariable_placeholder_vector_field)
                 },
             )
             InfoNote(
-                "Give one expression for each component, in the order of the variables.",
+                stringResource(R.string.tools_calculus_multivariable_components_note),
             )
         }
 
-        MultiOperation.DOUBLE_INTEGRAL -> SectionCard(title = "Bounds") {
+        MultiOperation.DOUBLE_INTEGRAL -> SectionCard(
+            title = stringResource(R.string.tools_calculus_multivariable_bounds_title),
+        ) {
             PlainField(
-                label = "Bounds, low then high for each variable",
+                label = stringResource(R.string.tools_calculus_multivariable_bounds_label),
                 value = boundsText,
                 onValueChange = { boundsText = it },
                 monospace = true,
-                placeholder = "0, 1, 0, 1",
+                placeholder = stringResource(R.string.tools_calculus_multivariable_placeholder_bounds),
+                error = if (CalculusInputValidation.finiteDoublePairs(boundsText) == null) {
+                    stringResource(R.string.common_invalid_number)
+                } else null,
             )
         }
 
-        MultiOperation.TRIPLE_INTEGRAL -> SectionCard(title = "Bounds") {
+        MultiOperation.TRIPLE_INTEGRAL -> SectionCard(
+            title = stringResource(R.string.tools_calculus_multivariable_bounds_title),
+        ) {
             PlainField(
-                label = "Bounds, low then high for each variable",
+                label = stringResource(R.string.tools_calculus_multivariable_bounds_label),
                 value = boundsText,
                 onValueChange = { boundsText = it },
                 monospace = true,
-                placeholder = "0, 1, 0, 1, 0, 1",
+                placeholder = stringResource(R.string.tools_calculus_multivariable_placeholder_bounds3),
+                error = if (CalculusInputValidation.finiteDoublePairs(boundsText) == null) {
+                    stringResource(R.string.common_invalid_number)
+                } else null,
             )
         }
 
-        MultiOperation.LINE_INTEGRAL -> SectionCard(title = "Curve") {
+        MultiOperation.LINE_INTEGRAL -> SectionCard(
+            title = stringResource(R.string.tools_calculus_multivariable_curve_title),
+        ) {
             PlainField(
                 label = "x(t), y(t)",
                 value = curveText,
                 onValueChange = { curveText = it },
                 monospace = true,
-                placeholder = "t, t",
+                placeholder = stringResource(R.string.tools_calculus_multivariable_placeholder_curve),
             )
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 NumberField(
-                    label = "From t",
+                    label = stringResource(R.string.tools_calculus_from_t_label),
                     value = curveFrom,
                     onValueChange = { curveFrom = it },
                     modifier = Modifier.weight(1f),
+                    error = if (CalculusInputValidation.finiteDouble(curveFrom) == null) {
+                        stringResource(R.string.common_invalid_number)
+                    } else null,
                 )
                 NumberField(
-                    label = "To t",
+                    label = stringResource(R.string.tools_calculus_to_t_label),
                     value = curveTo,
                     onValueChange = { curveTo = it },
                     modifier = Modifier.weight(1f),
+                    error = if (CalculusInputValidation.finiteDouble(curveTo) == null) {
+                        stringResource(R.string.common_invalid_number)
+                    } else null,
                 )
             }
         }
 
-        MultiOperation.CRITICAL -> SectionCard(title = "Region to search") {
+        MultiOperation.CRITICAL -> SectionCard(
+            title = stringResource(R.string.tools_calculus_multivariable_region_title),
+        ) {
             PlainField(
-                label = "Bounds of the region",
+                label = stringResource(R.string.tools_calculus_multivariable_region_bounds_label),
                 value = boxText,
                 onValueChange = { boxText = it },
                 monospace = true,
-                placeholder = "-5, 5, -5, 5",
+                placeholder = stringResource(R.string.tools_calculus_multivariable_placeholder_region),
+                error = if (CalculusInputValidation.finiteDoublePairs(boxText) == null) {
+                    stringResource(R.string.common_invalid_number)
+                } else null,
             )
             InfoNote(
-                "A critical point outside the region is not found, so the region should " +
-                    "be chosen to contain the ones you are looking for.",
+                stringResource(R.string.tools_calculus_multivariable_region_note),
             )
         }
 
@@ -375,17 +449,25 @@ fun MultivariableToolContent(args: ToolArgs) {
 
     val result = (outcome as? CalcResult.Ok)?.value
     when (val current = outcome) {
-        null -> if (parseError == null) InfoNote("Working…")
-        is CalcResult.Err -> ErrorNotice(current.error.message)
+        null -> when {
+            fieldsInvalid -> ErrorNotice(stringResource(R.string.common_invalid_number))
+            parseError == null -> InfoNote(stringResource(R.string.tools_calculus_working))
+            else -> Unit
+        }
+        is CalcResult.Err -> ErrorNotice(localizedEngineError(current.error))
         is CalcResult.Ok -> {
             val answer = current.value
+            // The engine keeps the canonical English label; the existing
+            // tools_calculus_operation_* resources resolve it for the current
+            // locale through localizedToken.
+            val operationLabel = localizedToken(answer.operation.label)
             ResultCard(
-                label = answer.operation.label,
+                label = operationLabel,
                 value = answer.values.firstOrNull(),
                 caption = answer.values.drop(1).takeIf { it.isNotEmpty() }?.joinToString("   "),
                 onCopy = {
                     args.onRecord.record(
-                        answer.operation.label,
+                        operationLabel,
                         it,
                         mapOf(
                             "functionText" to functionText,
@@ -407,7 +489,7 @@ fun MultivariableToolContent(args: ToolArgs) {
     // ---------------------------------------------------------- the surface
 
     if (parsed != null && variables.size >= 2) {
-        SectionCard(title = "Surface and gradient") {
+        SectionCard(title = stringResource(R.string.tools_calculus_multivariable_surface_title)) {
             SurfaceView(
                 function = parsed,
                 xName = variables[0],
@@ -426,10 +508,12 @@ fun MultivariableToolContent(args: ToolArgs) {
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                TextButton(onClick = { view = SurfaceView.Default }) { Text("Reset view") }
+                TextButton(onClick = { view = SurfaceView.Default }) {
+                Text(stringResource(R.string.tools_calculus_reset_view))
+            }
             }
             Text(
-                "Drag to turn the surface and pinch to zoom. The colours show the height.",
+                stringResource(R.string.tools_calculus_multivariable_surface_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -440,8 +524,7 @@ fun MultivariableToolContent(args: ToolArgs) {
                 modifier = Modifier.height(220.dp),
             )
             Text(
-                "The level curves of the function, with the gradient drawn at sample " +
-                    "points and any critical points marked.",
+                stringResource(R.string.tools_calculus_multivariable_gradient_field_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

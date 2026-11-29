@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dock destinations. Reused as both labels and icon content descriptions. -->
+    <string name="nav_calculator">Калькулятор</string>
+    <string name="nav_tools">Инструменты</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Hidden-dock restore handle -->
+    <string name="dock_restore_show_bar_cd">Показать нижнюю панель</string>
+
+    <!-- Support the Project card -->
+    <string name="support_card_title">Поддержать проект</string>
+    <string name="support_card_body">Подписка на мои 2 канала поможет развивать проект, и я буду очень признателен.</string>
+    <string name="support_main_channel_cd">Подписка на основной канал YouTube</string>
+    <string name="support_coding_channel_cd">Подписка на канал о программировании YouTube</string>
+    <string name="support_subscribe_main_channel">Подписаться на основной канал (%1$s)</string>
+    <string name="support_subscribe_coding_channel">Подписаться на канал о программировании (%1$s)</string>
+</resources>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    微積分エンジンのエラーメッセージ（日本語）。常微分方程式（ODE）と多変数関数を含みます。
+    キー、数式、記号、変数名は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$s、...）で渡されます。
+-->
+<resources>
+    <string name="error_calculus_guard_nested_too_deep">式の入れ子が深すぎます。</string>
+    <string name="error_calculus_parser_expression_too_long">式が長すぎます。</string>
+    <string name="error_calculus_parser_unexpected_text">予期しない「%1$s」です。</string>
+    <string name="error_calculus_parser_enter_expression">式を入力してください。</string>
+    <string name="error_calculus_limit_point_not_number">極限を取る点は数値でなければなりません。</string>
+    <string name="error_calculus_limit_undetermined">極限を求められませんでした（点の近くで不連続または未定義のため）。</string>
+    <string name="error_calculus_series_last_index_below_first">最後の添字は最初の添字より小さくてはなりません。</string>
+    <string name="error_calculus_series_geometric_last_index_too_large">等比級数の和では最後の添字が大きすぎます。</string>
+    <string name="error_calculus_series_geometric_not_representable">等比級数の和を表せません。</string>
+    <string name="error_calculus_taylor_centre_not_number">中心は数値でなければなりません。</string>
+    <string name="error_calculus_taylor_order_not_whole">次数は整数でなければなりません。</string>
+    <string name="error_calculus_taylor_order_out_of_range">次数は 0 から 12 の間で選んでください。</string>
+    <string name="error_calculus_taylor_not_defined_at">関数は %1$s = %2$s で定義されていません。</string>
+    <string name="error_calculus_taylor_differentiation_failed">この関数はその回数だけ記号的に微分できません。</string>
+    <string name="error_calculus_series_lower_limit_not_whole">下限は整数でなければなりません。</string>
+    <string name="error_calculus_series_upper_limit_not_whole">上限は整数でなければなりません。</string>
+    <string name="error_calculus_series_upper_below_lower">上限は下限より小さくてはなりません。</string>
+    <string name="error_calculus_summation_range_too_large">範囲が大きすぎます（最大 100000 項）。</string>
+    <string name="error_calculus_summation_limits_too_large">総和の上限と下限が大きすぎます。</string>
+    <string name="error_calculus_summation_term_undefined">%1$s = %2$s における項が定義されていません。</string>
+    <string name="error_calculus_summation_term_not_representable">%1$s = %2$s における項を表せません。</string>
+    <string name="error_calculus_summation_sum_not_representable">総和を表せません。</string>
+    <string name="error_calculus_product_range_too_large">範囲が大きすぎます（最大 5000 項）。</string>
+    <string name="error_calculus_product_limits_too_large">総積の上限と下限が大きすぎます。</string>
+    <string name="error_calculus_product_factor_undefined">%1$s = %2$s における因子が定義されていません。</string>
+    <string name="error_calculus_product_factor_not_representable">%1$s = %2$s における因子を表せません。</string>
+    <string name="error_calculus_product_not_representable">総積を表せません。</string>
+    <string name="error_calculus_derivative_needs_argument">%1$s には引数が必要です。</string>
+    <string name="error_calculus_derivative_no_symbolic">%1$s の記号的な導関数は得られません。</string>
+    <string name="error_calculus_derivative_not_defined_near">関数は %1$s = %2$s の近くで定義されていません。</string>
+    <string name="error_calculus_derivative_numerical_not_representable">数値微分を表せません。</string>
+    <string name="error_calculus_integral_lower_not_number">下限は数値でなければなりません。</string>
+    <string name="error_calculus_integral_upper_not_number">上限は数値でなければなりません。</string>
+    <string name="error_calculus_integral_singularity">被積分関数は区間内に特異点を持つか、そこで定義されていません。</string>
+    <string name="error_calculus_integral_not_representable">積分を表せません。</string>
+    <string name="error_calculus_equation_interval_start_not_number">区間の開始値は数値でなければなりません。</string>
+    <string name="error_calculus_equation_interval_end_not_number">区間の終了値は数値でなければなりません。</string>
+    <string name="error_calculus_equation_interval_not_increasing">区間の終了値は開始値より大きくなければなりません。</string>
+    <string name="error_calculus_extrema_scan_failed">導関数の停留点を走査できませんでした。</string>
+    <string name="error_calculus_ode_initial_x_not_number">初期値 x は数値でなければなりません。</string>
+    <string name="error_calculus_ode_initial_y_not_number">初期値 y は数値でなければなりません。</string>
+    <string name="error_calculus_ode_steps_not_whole">ステップ数は整数でなければなりません。</string>
+    <string name="error_calculus_ode_step_not_number">ステップ幅は数値でなければなりません。</string>
+    <string name="error_calculus_ode_steps_out_of_range">ステップ数は 1 から 10000 の間で選んでください。</string>
+    <string name="error_calculus_ode_step_not_positive">ステップ幅は 0 より大きくなければなりません。</string>
+    <string name="error_calculus_ode_rhs_undefined">y\' は x = %1$s、y = %2$s で定義されていません。</string>
+    <string name="error_calculus_ode_left_region">解が定義域の外に出ました。</string>
+    <string name="error_calculus_ode_numerical_not_representable">数値解を表せません。</string>
+    <string name="error_calculus_multi_field_component_mismatch">%1$s 次元のベクトル場には %2$s 個の成分が必要ですが、%3$s 個が指定されました。</string>
+    <string name="error_calculus_multi_curl_needs_three_dims">回転（curl）は 3 次元のベクトル場に対して定義されます。</string>
+    <string name="error_calculus_multi_derivative_failed">導関数のいずれかを求められませんでした。</string>
+    <string name="error_calculus_multi_direction_size">方向には変数 1 つにつき 1 つの成分が必要です。</string>
+    <string name="error_calculus_multi_direction_zero">方向ベクトルは零ベクトルなので、方向を持ちません。</string>
+    <string name="error_calculus_multi_gradient_eval_failed">その点で勾配を計算できませんでした。</string>
+    <string name="error_calculus_multi_critical_needs_two_vars">臨界点の探索は 2 変数の関数に対して行います。</string>
+    <string name="error_calculus_multi_integral_budget">積分に必要な評価回数が多すぎます。より滑らかな関数か、小さい範囲を試してください。</string>
+    <string name="error_calculus_multi_double_integral_bounds">二重積分には 2 つの変数と 2 組の積分限が必要です。</string>
+    <string name="error_calculus_multi_double_integral_region">領域全体で積分を計算できませんでした。領域内に関数が未定義の点がある可能性があります。</string>
+    <string name="error_calculus_multi_triple_integral_bounds">三重積分には 3 つの変数と 3 組の積分限が必要です。</string>
+    <string name="error_calculus_multi_triple_integral_box">直方体領域全体で積分を計算できませんでした。</string>
+    <string name="error_calculus_multi_line_integral_curve">線積分には 2 つの変数と、2 つの関数で与えられる曲線が必要です。</string>
+    <string name="error_calculus_multi_line_curve_diff_failed">曲線を微分できませんでした。</string>
+    <string name="error_calculus_multi_line_integral_curve_eval">曲線全体に沿って積分を計算できませんでした。</string>
+    <string name="error_calculus_multi_name_variable">少なくとも 1 つの変数を指定してください。</string>
+    <string name="error_calculus_multi_give_direction">方向ベクトルを指定してください。</string>
+    <string name="error_calculus_multi_give_components">ベクトル値関数の成分を 1 行に 1 つずつ指定してください。</string>
+    <string name="error_calculus_multi_give_field_components">ベクトル場の成分を 1 行に 1 つずつ指定してください。</string>
+    <string name="error_calculus_multi_give_region">探索する領域を 2 組の積分限として指定してください。</string>
+    <string name="error_calculus_multi_give_two_bounds">2 組の積分限を指定してください。</string>
+    <string name="error_calculus_multi_give_three_bounds">3 組の積分限を指定してください。</string>
+    <string name="error_calculus_multi_give_curve">曲線をパラメーター t の 2 つの関数として指定してください。</string>
+    <string name="error_calculus_ode_enter_equation">微分方程式を入力してください。</string>
+    <string name="error_calculus_ode_equation_too_long">方程式が長すぎます。</string>
+    <string name="error_calculus_complex_no_value_at_point">その点で関数は値を持ちません。</string>
+    <string name="error_calculus_complex_contour_integral_failed">曲線全体に沿って積分を計算できませんでした。</string>
+    <string name="error_calculus_ode_needs_initial_value">初期値問題には開始値 y(x₀) = … が必要です。</string>
+    <string name="error_calculus_ode_numerical_step_not_positive">ステップ幅は 0 より大きくなければなりません。</string>
+    <string name="error_calculus_ode_interval_not_increasing">区間の終了値は開始値より大きくなければなりません。</string>
+    <string name="error_calculus_ode_too_many_steps">それには %1$s ステップかかり、このツールが実行できる回数を超えています。ステップ幅を大きくするか、区間を短くしてください。</string>
+
+    <!-- 監査修正：英語版とのキー差を解消する追加キー -->
+    <string name="error_calculus_pde_initial_unreadable">初期条件を読み取ることができませんでした。</string>
+    <string name="error_calculus_pde_numbers_unacceptable_1d">数値が正しくありません。長さ、ステップ数、時間を確認してください。</string>
+    <string name="error_calculus_pde_boundary_unreadable">境界値を読み取ることができませんでした。</string>
+    <string name="error_calculus_pde_numbers_unacceptable_2d">数値が正しくありません。正方形の大きさと格子点の数を確認してください。</string>
+</resources>

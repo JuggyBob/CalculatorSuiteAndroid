@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Shared converter chrome -->
+    <string name="tools_convert_from">Из</string>
+    <string name="tools_convert_to">В</string>
+    <string name="tools_convert_value">Значение</string>
+    <string name="tools_convert_result">Результат</string>
+    <string name="tools_convert_input">Ввод</string>
+    <string name="tools_convert_length">Длина</string>
+    <string name="tools_convert_time">Время</string>
+    <string name="tools_convert_duration">Длительность</string>
+    <string name="tools_convert_swap_units_cd">Поменять единицы местами</string>
+    <string name="tools_convert_error_valid_number">Введите корректное число</string>
+    <string name="tools_convert_error_valid_duration">Введите корректную длительность</string>
+    <string name="tools_convert_tip_save_history">Совет: нажмите на значок закладки у результата, чтобы сохранить это преобразование в истории.</string>
+
+    <!-- Cooking -->
+    <string name="tools_convert_cooking_amount">Количество</string>
+    <string name="tools_convert_cooking_need_density">Для связи объёма и массы (↔) нужна плотность — откройте панель ниже</string>
+    <string name="tools_convert_cooking_density_panel_title">Перевод между массой и объёмом (плотность)</string>
+    <string name="tools_convert_cooking_error_valid_amount">Введите корректное количество</string>
+    <string name="tools_convert_cooking_error_valid_density">Введите корректную плотность</string>
+    <string name="tools_convert_cooking_ingredient">Ингредиент</string>
+    <string name="tools_convert_cooking_density">Плотность</string>
+    <string name="tools_convert_cooking_result_with_density">Результат (с плотностью)</string>
+    <string name="tools_convert_cooking_caption">с использованием %1$s при %2$s g/mL</string>
+    <string name="tools_convert_cooking_water_reference">Типичное значение для воды</string>
+    <string name="tools_convert_cooking_density_info">Плотности взяты из таблиц веса ингредиентов USDA / King Arthur Baking и зависят от способа насыпания: стакан просеянной муки весит заметно меньше, чем плотно наполненный стакан.</string>
+
+    <!-- Data transfer -->
+    <string name="tools_convert_transfer_time_panel_title">Калькулятор времени передачи</string>
+    <string name="tools_convert_transfer_error_valid_file_size">Введите корректный размер файла</string>
+    <string name="tools_convert_transfer_error_valid_rate">Введите корректную скорость передачи</string>
+    <string name="tools_convert_transfer_file_size">Размер файла</string>
+    <string name="tools_convert_transfer_file_size_unit">Единица размера файла</string>
+    <string name="tools_convert_transfer_binary_label">Файл использует двоичное измерение (kB = 1024 B)</string>
+    <string name="tools_convert_transfer_binary_description">Отключите, чтобы считать kB/MB/GB/TB степенями 1000; KiB/MiB/GiB всегда двоичные</string>
+    <string name="tools_convert_transfer_rate_unit">Единица скорости передачи</string>
+    <string name="tools_convert_transfer_rate">Скорость передачи</string>
+    <string name="tools_convert_transfer_time">Время передачи</string>
+    <string name="tools_convert_transfer_theoretical_info" formatted="false">Теоретическое время: заголовки протоколов, задержка и перегрузки снижают реальную пропускную способность примерно до 60–90% скорости соединения.</string>
+    <string name="tools_convert_transfer_deadline_panel_title">Необходимая скорость для заданного срока</string>
+    <string name="tools_convert_transfer_target_duration">Целевая длительность</string>
+    <string name="tools_convert_transfer_required_rate">Требуемая скорость</string>
+    <string name="tools_convert_transfer_megabits_per_second">Мегабит в секунду</string>
+    <string name="tools_convert_transfer_megabytes_per_second">Мегабайт в секунду</string>
+
+    <!-- Volumetric flow -->
+    <string name="tools_convert_flow_volume_panel_title">Объём по расходу и времени</string>
+    <string name="tools_convert_flow_error_valid_rate">Введите корректный расход</string>
+    <string name="tools_convert_flow_error_valid_volume">Введите корректный объём</string>
+    <string name="tools_convert_flow_rate_unit">Единица расхода</string>
+    <string name="tools_convert_flow_rate">Расход</string>
+    <string name="tools_convert_flow_volume">Объём</string>
+    <string name="tools_convert_flow_volume_info">Объём = расход × время. Результат указывается в той единице объёма, которая соответствует выбранной единице расхода (m³/s → m³, L/min → L, gpm → US gallons).</string>
+    <string name="tools_convert_flow_time_panel_title">Время для подачи заданного объёма</string>
+    <string name="tools_convert_flow_volume_unit">Единица объёма</string>
+    <string name="tools_convert_flow_minutes">Минуты</string>
+    <string name="tools_convert_flow_hours">Часы</string>
+
+    <!-- Fuel -->
+    <string name="tools_convert_fuel_consumption">Расход топлива</string>
+    <string name="tools_convert_fuel_trip_panel_title">Топливо и стоимость поездки</string>
+    <string name="tools_convert_fuel_error_valid_distance">Введите корректное расстояние</string>
+    <string name="tools_convert_fuel_error_valid_consumption">Введите корректный расход топлива</string>
+    <string name="tools_convert_fuel_error_valid_price">Введите корректную цену</string>
+    <string name="tools_convert_fuel_trip_distance">Расстояние поездки</string>
+    <string name="tools_convert_fuel_consumption_unit">Единица расхода топлива</string>
+    <string name="tools_convert_fuel_price_per_litre">Цена за литр</string>
+    <string name="tools_convert_fuel_needed">Нужно топлива</string>
+    <string name="tools_convert_fuel_cost">Стоимость топлива</string>
+    <string name="tools_convert_fuel_consumption_l100km">Расход в L/100 km</string>
+
+    <!-- Numeric base -->
+    <string name="tools_convert_base_binary">Основание 2 — двоичная</string>
+    <string name="tools_convert_base_octal">Основание 8 — восьмеричная</string>
+    <string name="tools_convert_base_decimal">Основание 10 — десятичная</string>
+    <string name="tools_convert_base_hexadecimal">Основание 16 — шестнадцатеричная</string>
+    <string name="tools_convert_base_36">Основание 36</string>
+    <string name="tools_convert_base_generic">Основание %1$d</string>
+    <string name="tools_convert_base_error_enter_value">Введите значение</string>
+    <string name="tools_convert_base_input_base">Исходное основание</string>
+    <string name="tools_convert_base_other_bases_title">Значение в других системах счисления</string>
+    <string name="tools_convert_base_binary_label">Двоичная</string>
+    <string name="tools_convert_base_octal_label">Восьмеричная</string>
+    <string name="tools_convert_base_decimal_label">Десятичная</string>
+    <string name="tools_convert_base_hexadecimal_label">Шестнадцатеричная</string>
+    <string name="tools_convert_base_hex_label">Hex</string>
+    <string name="tools_convert_base_output_options_title">Итоговое основание и параметры отображения</string>
+    <string name="tools_convert_base_lowercase">строчные</string>
+    <string name="tools_convert_base_uppercase">ЗАГЛАВНЫЕ</string>
+    <string name="tools_convert_base_letter_digits">Буквенные цифры (основания больше 10)</string>
+    <string name="tools_convert_base_prefixes_label">Добавлять префиксы 0b / 0o / 0x</string>
+    <string name="tools_convert_base_prefixes_description">Показываются только для оснований 2, 8 и 16</string>
+    <string name="tools_convert_base_group_binary_label">Группировать двоичные цифры по 4</string>
+    <string name="tools_convert_base_output_base">Итоговое основание</string>
+    <string name="tools_convert_base_result_in">Результат в %1$s</string>
+    <string name="tools_convert_base_fixed_width_title">Фиксированная ширина и дополнительный код</string>
+    <string name="tools_convert_base_width_off">Выкл.</string>
+    <plurals name="tools_convert_base_width_bits">
+        <item quantity="one">%1$d бит</item>
+        <item quantity="few">%1$d бита</item>
+        <item quantity="many">%1$d битов</item>
+        <item quantity="other">%1$d бита</item>
+    </plurals>
+    <string name="tools_convert_base_fixed_width">Фиксированная ширина</string>
+    <string name="tools_convert_base_signed_label">Со знаком (дополнительный код)</string>
+    <string name="tools_convert_base_signed_description">Отрицательные значения представляются в дополнительном коде</string>
+    <string name="tools_convert_base_width_binary">%1$d-битная двоичная</string>
+    <string name="tools_convert_base_range">диапазон: %1$s</string>
+    <string name="tools_convert_base_bit_pattern">Битовый шаблон</string>
+    <string name="tools_convert_base_interpreted_signed">Интерпретируется как знаковое %1$d-битное</string>
+    <string name="tools_convert_base_signed_info">В знаковом режиме старший бит является знаковым: −1 — это все единицы (%1$s с дополнением до нужной ширины). Значения вне диапазона выводятся как есть, а не усекаются.</string>
+
+    <!-- Ring size -->
+    <string name="tools_convert_ring_finger_circumference">Окружность пальца</string>
+    <string name="tools_convert_ring_inner_diameter">Внутренний диаметр кольца</string>
+    <string name="tools_convert_ring_size">Размер кольца</string>
+    <string name="tools_convert_ring_closest_row">Ближайшая строка таблицы</string>
+    <string name="tools_convert_ring_chart_row">Строка таблицы</string>
+    <string name="tools_convert_ring_inner_diameter_row">Внутренний диаметр</string>
+    <string name="tools_convert_ring_circumference">Окружность</string>
+    <string name="tools_convert_ring_caption">диаметр %1$s mm · окружность %2$s mm</string>
+    <string name="tools_convert_ring_measure_info">Измерьте внутренний диаметр подходящего кольца (в mm) или оберните полоску бумаги вокруг пальца, отметьте её и измерьте длину — это окружность.</string>
+    <string name="tools_convert_ring_chart_info">Таблица — опубликованный справочник ювелира, и соответствия между системами приблизительны: размер пальца меняется с температурой и временем суток, широкие кольца (более 6 mm) сидят плотнее, а опубликованные окружности округлены (π × диаметр может немного отличаться).</string>
+
+    <!-- Roman numerals -->
+    <string name="tools_convert_roman_number_to_roman">Число → Римская</string>
+    <string name="tools_convert_roman_roman_to_number">Римская → Число</string>
+    <string name="tools_convert_roman_error_limit">Римские числа ограничены %1$d (MMMCMXCIX)</string>
+    <string name="tools_convert_roman_error_negative">Римские числа не могут изображать отрицательные числа</string>
+    <string name="tools_convert_roman_error_whole_number">Введите целое число</string>
+    <string name="tools_convert_roman_number">Число</string>
+    <string name="tools_convert_roman_numeral">Римское число</string>
+    <!-- The count is rendered in a separate field; the item text is only the unit word. -->
+    <plurals name="tools_convert_roman_symbols" tools:ignore="ImpliedQuantity">
+        <item quantity="one">символ</item>
+        <item quantity="few">символа</item>
+        <item quantity="many">символов</item>
+        <item quantity="other">символа</item>
+    </plurals>
+    <string name="tools_convert_roman_canonical">каноническая форма: %1$s</string>
+    <string name="tools_convert_roman_symbols_title">Символы и правила вычитания</string>
+    <string name="tools_convert_roman_zero_info">В римской системе нет нуля, а стандартный диапазон заканчивается на 3999 (MMMCMXCIX).</string>
+
+    <!-- Shoe size -->
+    <string name="tools_convert_shoe_error_foot_length">Введите длину стопы в миллиметрах</string>
+    <string name="tools_convert_shoe_audience_men">Мужские</string>
+    <string name="tools_convert_shoe_audience_women">Женские</string>
+    <string name="tools_convert_shoe_audience_children">Детские</string>
+    <string name="tools_convert_shoe_audience">Категория</string>
+    <string name="tools_convert_shoe_known_size">Известный размер</string>
+    <string name="tools_convert_shoe_foot_length">Длина стопы</string>
+    <string name="tools_convert_shoe_find_by">Найти по</string>
+    <string name="tools_convert_shoe_size_system">Система размеров</string>
+    <string name="tools_convert_shoe_size_label">Размер обуви %1$s</string>
+    <string name="tools_convert_shoe_size_conversion_title">Перевод размеров %1$s</string>
+    <string name="tools_convert_shoe_length_conversion_title">Перевод длины стопы (%1$s)</string>
+    <string name="tools_convert_shoe_shoe_size">Размер обуви</string>
+    <string name="tools_convert_shoe_caption">длина стопы %1$s mm · JP %2$s cm</string>
+    <string name="tools_convert_shoe_listed_range">Диапазон в таблице (%1$s)</string>
+    <string name="tools_convert_shoe_foot_lengths">Длины стопы</string>
+    <string name="tools_convert_shoe_last_info">Колодки обуви отличаются у разных брендов и моделей, а опубликованные таблицы в некоторых строках расходятся на полразмера, поэтому считайте эти соответствия приблизительными.</string>
+    <string name="tools_convert_shoe_measure_info">Измеряйте стопу вечером стоя, с пяткой у стены, и добавляйте 5–10 mm на пространство для пальцев; детям измеряйте заново каждые несколько месяцев.</string>
+
+    <!-- Temperature -->
+    <string name="tools_convert_temperature_celsius">Цельсий °C</string>
+    <string name="tools_convert_temperature_fahrenheit">Фаренгейт °F</string>
+    <string name="tools_convert_temperature_kelvin">Кельвин K</string>
+    <string name="tools_convert_temperature_input_scale">Исходная шкала</string>
+    <string name="tools_convert_temperature_label">Температура</string>
+    <!-- Устройство D: токены, подставляемые в локализованные примечания -->
+    <string name="tools_convert_common_token_above">выше</string>
+    <string name="tools_convert_common_token_below">ниже</string>
+
+    <string name="tools_convert_family_acceleration">ускорение</string>
+    <string name="tools_convert_family_angle">угол</string>
+    <string name="tools_convert_family_area">площадь</string>
+    <string name="tools_convert_family_data_storage">хранение данных</string>
+    <string name="tools_convert_family_energy">энергия</string>
+    <string name="tools_convert_family_force">сила</string>
+    <string name="tools_convert_family_length">длина</string>
+    <string name="tools_convert_family_power">мощность</string>
+    <string name="tools_convert_family_pressure">давление</string>
+    <string name="tools_convert_family_speed">скорость</string>
+    <string name="tools_convert_family_temperature">температура</string>
+    <string name="tools_convert_family_time">время</string>
+    <string name="tools_convert_family_torque">крутящий момент</string>
+    <string name="tools_convert_family_volume">объём</string>
+    <string name="tools_convert_family_volumetric_flow">объёмный расход</string>
+    <string name="tools_convert_family_weight_mass">вес и масса</string>
+    <string name="tools_convert_base_unit">основание %1$d</string>
+    <string name="tools_convert_base_group_binary_description">1111 0000 вместо 11110000</string>
+    <string name="tools_convert_base_record_conversion">%1$s (основание %2$d) → основание %3$d</string>
+    <string name="tools_convert_base_record_fixed_width">%1$s как %2$d-битное %3$s число</string>
+    <string name="tools_convert_base_token_signed">со знаком</string>
+    <string name="tools_convert_base_token_unsigned">без знака</string>
+    <string name="tools_convert_cooking_cup_us_label">чашка (США)</string>
+    <string name="tools_convert_cooking_cup_imp_label">чашка (имп.)</string>
+    <string name="tools_convert_cooking_record_density">при %1$s g/mL</string>
+    <string name="tools_convert_transfer_token_binary">двоичный</string>
+    <string name="tools_convert_transfer_token_decimal">десятичный</string>
+    <string name="tools_convert_transfer_record_transfer">%1$s %2$s (%3$s) при %4$s %5$s</string>
+    <string name="tools_convert_transfer_record_required">%1$s %2$s за %3$s s</string>
+    <string name="tools_convert_flow_record_volume">%1$s %2$s за %3$s s</string>
+    <string name="tools_convert_flow_record_time">%1$s %2$s при %3$s %4$s</string>
+    <string name="tools_convert_fuel_record_trip">%1$s km при %2$s %3$s</string>
+    <string name="tools_convert_fuel_record_trip_value">%1$s L, стоимость %2$s</string>
+</resources>

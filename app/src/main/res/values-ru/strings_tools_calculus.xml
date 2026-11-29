@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_calculus_collapse_tool_cd">Свернуть инструмент</string>
+    <string name="tools_calculus_expand_tool_cd">Развернуть инструмент</string>
+    <string name="tools_calculus_operation_has_own_tool">Для этой операции есть отдельный инструмент в разделе «Математический анализ».</string>
+    <string name="tools_calculus_conventions_help_title">Условные обозначения и справка</string>
+    <string name="tools_calculus_how_computed_title">Как это вычислялось</string>
+    <string name="tools_calculus_worked_examples_title">Разобранные примеры</string>
+    <string name="tools_calculus_terms_title">Термины</string>
+    <string name="tools_calculus_function_title">Функция</string>
+    <string name="tools_calculus_the_function_title">Функция</string>
+    <string name="tools_calculus_operation_title">Операция</string>
+    <string name="tools_calculus_order_label">Порядок</string>
+    <string name="tools_calculus_method_label">Метод</string>
+    <string name="tools_calculus_reset_view">Сбросить вид</string>
+    <string name="tools_calculus_working">Вычисление…</string>
+    <string name="tools_calculus_solving">Решение…</string>
+    <string name="tools_calculus_recalculating">Пересчёт…</string>
+    <string name="tools_calculus_yes">да</string>
+    <string name="tools_calculus_no">нет</string>
+    <string name="tools_calculus_nothing">ничего</string>
+    <string name="tools_calculus_from_t_label">От t</string>
+    <string name="tools_calculus_to_t_label">До t</string>
+    <string name="tools_calculus_function_label">f(%1$s) =</string>
+    <string name="tools_calculus_enter_function_of">Введите функцию от %1$s.</string>
+    <string name="tools_calculus_checks_at_point_title">Проверки в точке</string>
+    <string name="tools_calculus_variable_equals_label">%1$s =</string>
+    <string name="tools_calculus_function_at_point">f(%1$s) в точке %2$s</string>
+    <string name="tools_calculus_derivative_at_point">f′(%1$s) в точке %2$s</string>
+    <string name="tools_calculus_central_difference_check">Проверка центральной разностью</string>
+    <string name="tools_calculus_check_agrees">  — совпадает</string>
+    <string name="tools_calculus_check_differs">  — не совпадает, выражение может быть не дифференцируемо в этой точке</string>
+    <string name="tools_calculus_numeric_check_note">Численная проверка дифференцирует исходную функцию численно, поэтому она подтверждает символический ответ, а не повторяет его.</string>
+    <string name="tools_calculus_partial_derivatives_title">Частные производные</string>
+    <string name="tools_calculus_partial_note">Частная производная считает все переменные, кроме той, по которой дифференцируется, постоянными.</string>
+    <string name="tools_calculus_second_variable_label">Вторая переменная</string>
+    <string name="tools_calculus_partial_example_note">Для f(x, y) = x^2·y^3 производные: ∂f/∂x = 2x·y^3, ∂f/∂y = 3x^2·y^2 и ∂²f/∂y∂x = 6x·y^2.</string>
+    <string name="tools_calculus_derivative_formula_explanation">Производная — это наклон касательной. Она находится символически по правилам суммы, произведения, частного, степени и цепочки, поэтому ответ точен.</string>
+    <string name="tools_calculus_derivative_symbol_d_dx">Дифференцировать по x</string>
+    <string name="tools_calculus_derivative_symbol_partial">Частная производная — остальные переменные считать постоянными</string>
+    <string name="tools_calculus_differentiate_wrt_label">Дифференцировать по</string>
+    <string name="tools_calculus_integral_formula_explanation">Определённый интеграл — это алгебраическая площадь между кривой и осью. Если первообразная не выражается в элементарных функциях, панель неопределённого интеграла сообщает об этом, а определённый интеграл вычисляется численно.</string>
+    <string name="tools_calculus_antiderivative_exact">Первообразная — найдена точно</string>
+    <string name="tools_calculus_definite_integral_title">Определённый интеграл</string>
+    <string name="tools_calculus_lower_limit_a_label">Нижний предел a</string>
+    <string name="tools_calculus_upper_limit_b_label">Верхний предел b</string>
+    <string name="tools_calculus_limit_formula_explanation">Если прямая подстановка определена и непрерывна, предел равен этому значению. Иначе он находится численно с выбранной стороны; если стороны дают разные значения, предела не существует, и сообщается об этом.</string>
+    <string name="tools_calculus_approaches_label">%1$s стремится к</string>
+    <string name="tools_calculus_limit_placeholder">число или Infinity / -Infinity</string>
+    <string name="tools_calculus_approach_label">Подход</string>
+    <string name="tools_calculus_side_both">С обеих сторон</string>
+    <string name="tools_calculus_side_right">Справа</string>
+    <string name="tools_calculus_side_left">Слева</string>
+    <string name="tools_calculus_series_formula_explanation">Геометрический ряд сходится тогда и только тогда, когда модуль знаменателя меньше единицы. Для любого другого члена ряд показывается вместе со своей частичной суммой.</string>
+    <string name="tools_calculus_first_index_label">Первый индекс k =</string>
+    <string name="tools_calculus_last_index_label">Последний индекс k =</string>
+    <string name="tools_calculus_both_indices_whole">Оба индекса должны быть целыми числами.</string>
+    <string name="tools_calculus_convergence_test_title">Признак сходимости</string>
+    <string name="tools_calculus_known_series_title">Известные сходящиеся ряды</string>
+    <string name="tools_calculus_diverges_harmonic">Расходится (гармонический)</string>
+    <string name="tools_calculus_diverges_terms">Расходится (члены не стремятся к нулю)</string>
+    <string name="tools_calculus_taylor_formula_explanation">Ряд Тейлора при a = 0 называется рядом Маклорена. Каждый коэффициент — это n-я производная в центре, делённая на n!.</string>
+    <string name="tools_calculus_centre_a_label">Центр a</string>
+    <string name="tools_calculus_order_placeholder">от 0 до 12</string>
+    <string name="tools_calculus_sum_product_formula_explanation">Суммирование складывает все члены, произведение их перемножает. Каждый член вычисляется при каждом целочисленном индексе в заданном диапазоне.</string>
+    <string name="tools_calculus_from_k_label">От k =</string>
+    <string name="tools_calculus_to_k_label">До k =</string>
+    <string name="tools_calculus_limits_whole_numbers">Границы должны быть целыми числами.</string>
+    <string name="tools_calculus_factors_evaluated_title">Вычисленные множители</string>
+    <string name="tools_calculus_factorial_example_value">120  (то есть 5!)</string>
+    <string name="tools_calculus_roots_formula_explanation">Диапазон просматривается на смену знака, каждый интервал уточняется методом бисекции, который всегда сходится. Корни, касающиеся оси без смены знака, тоже находятся.</string>
+    <string name="tools_calculus_search_from_label">Искать от</string>
+    <string name="tools_calculus_search_to_label">Искать до</string>
+    <string name="tools_calculus_none_in_interval">нет в [%1$s, %2$s]</string>
+    <plurals name="tools_calculus_root_count">
+        <item quantity="one">%1$d корень в [%2$s, %3$s]</item>
+        <item quantity="few">%1$d корня в [%2$s, %3$s]</item>
+        <item quantity="many">%1$d корней в [%2$s, %3$s]</item>
+        <item quantity="other">%1$d корня в [%2$s, %3$s]</item>
+    </plurals>
+    <string name="tools_calculus_none_in_interval_short">нет в этом интервале</string>
+    <string name="tools_calculus_extrema_formula_explanation">Отрицательная вторая производная указывает на локальный максимум, положительная — на локальный минимум.</string>
+    <string name="tools_calculus_interval_from_label">Интервал от</string>
+    <string name="tools_calculus_interval_to_label">Интервал до</string>
+    <string name="tools_calculus_stationary_point_row">x = %1$s    f(x) = %2$s    %3$s</string>
+    <plurals name="tools_calculus_point_count">
+        <item quantity="one">%1$d точка</item>
+        <item quantity="few">%1$d точки</item>
+        <item quantity="many">%1$d точек</item>
+        <item quantity="other">%1$d точки</item>
+    </plurals>
+    <string name="tools_calculus_view_title">Вид</string>
+    <string name="tools_calculus_f_shown">f показана</string>
+    <string name="tools_calculus_f_hidden">f скрыта</string>
+    <string name="tools_calculus_derivative_shown">f′ показана</string>
+    <string name="tools_calculus_derivative_hidden">f′ скрыта</string>
+    <string name="tools_calculus_area_shown">площадь показана</string>
+    <string name="tools_calculus_area_hidden">площадь скрыта</string>
+    <string name="tools_calculus_hide_derivative">Скрыть f′</string>
+    <string name="tools_calculus_show_derivative">Показать f′</string>
+    <string name="tools_calculus_hide_area">Скрыть площадь</string>
+    <string name="tools_calculus_show_area">Показать площадь</string>
+    <string name="tools_calculus_area_from_a_label">Площадь от a</string>
+    <string name="tools_calculus_area_to_b_label">Площадь до b</string>
+    <string name="tools_calculus_shade_area_from_a_label">Закрасить площадь от a</string>
+    <string name="tools_calculus_shade_area_to_b_label">Закрасить площадь до b</string>
+    <string name="tools_calculus_graph_title">График</string>
+    <string name="tools_calculus_graph_gesture_note">Перетаскивайте, чтобы сдвинуть, используйте жест масштабирования относительно точки касания; «Сбросить вид» возвращает исходный вид.</string>
+    <string name="tools_calculus_graph_legend_note">Пунктирная кривая — f′; закрашенная полоса — площадь под f от a до b.</string>
+    <string name="tools_calculus_enter_function_to_plot">Введите функцию для построения графика.</string>
+    <string name="tools_calculus_help_symbols_title">Символы</string>
+    <string name="tools_calculus_help_syntax_title">Синтаксис ввода</string>
+    <string name="tools_calculus_help_operations_title">Что делает каждая операция</string>
+    <string name="tools_calculus_help_symbol_derivative">Производная f по x.</string>
+    <string name="tools_calculus_help_symbol_second_derivative">Вторая производная.</string>
+    <string name="tools_calculus_help_symbol_partial">Частная производная по y.</string>
+    <string name="tools_calculus_help_symbol_indefinite_integral">Неопределённый интеграл; ответ включает + C.</string>
+    <string name="tools_calculus_help_symbol_definite_integral">Определённый интеграл от a до b — алгебраическая площадь.</string>
+    <string name="tools_calculus_help_symbol_limit">Предел при x → a.</string>
+    <string name="tools_calculus_help_symbol_summation">Суммирование: сложите все члены от k = a до b.</string>
+    <string name="tools_calculus_help_symbol_product">Произведение: перемножьте все члены от k = a до b.</string>
+    <string name="tools_calculus_help_symbol_differential_equation">Дифференциальное уравнение; введите только правую часть.</string>
+    <string name="tools_calculus_help_symbol_power">Степень: x^2, e^x. Ассоциативность справа, поэтому 2^3^2 = 2^9.</string>
+    <string name="tools_calculus_help_symbol_implicit_multiplication">Неявное умножение.</string>
+    <string name="tools_calculus_help_symbol_adjacent_function">Число рядом с функцией означает произведение.</string>
+    <string name="tools_calculus_help_symbol_constants">Константы; p тоже принимается для π.</string>
+    <string name="tools_calculus_help_symbol_radians">Углы в радианах, как в научном калькуляторе.</string>
+    <string name="tools_calculus_help_symbol_inverse_trig">Обратные тригонометрические функции.</string>
+    <string name="tools_calculus_help_symbol_logarithms">Натуральный, десятичный и двоичный логарифмы, а также e^x.</string>
+    <string name="tools_calculus_help_symbol_roots">Квадратный, кубический корень и корень n-й степени.</string>
+    <string name="tools_calculus_help_symbol_power_aliases">Функции для степеней: sqr(x) и square(x) возводят значение в квадрат, cube(x) — в куб, а pow(x, y) возводит x в степень y.</string>
+    <string name="tools_calculus_help_symbol_root_aliases">Корни: cbrt(x) — кубический корень; root(x, n) и nroot(x, n) — корни n-й степени, при этом значение записывается первым.</string>
+    <string name="tools_calculus_help_symbol_rounding">Функции знака и округления.</string>
+    <string name="tools_calculus_help_symbol_factorial">Факториал, поэтому 5! = 120.</string>
+    <string name="tools_calculus_help_symbol_min_max">Минимум и максимум из двух аргументов.</string>
+    <string name="tools_calculus_help_op_derivative">Точное символическое дифференцирование по правилам суммы, произведения, частного, степени и цепочки. Выберите любую переменную, чтобы получить частную производную.</string>
+    <string name="tools_calculus_help_op_indefinite_integral">Точно для многочленов, 1/x, e^x, sin, cos и их сумм. Если элементарной первообразной нет, сообщается об этом, а не выдумывается ответ.</string>
+    <string name="tools_calculus_help_op_definite_integral">Адаптивное уточнение Симпсона, точность примерно 1 часть из 10^12.</string>
+    <string name="tools_calculus_help_op_limit">Прямая подстановка, если функция непрерывна, иначе численный предел, который сообщает о неудаче, если стороны расходятся.</string>
+    <string name="tools_calculus_help_op_series">Признак отношения для геометрического ряда и частичные суммы для любого другого члена.</string>
+    <string name="tools_calculus_help_op_taylor">Многократное символическое дифференцирование, порядок от 0 до 12.</string>
+    <string name="tools_calculus_help_op_roots">Поиск смен знака, затем бисекция каждого интервала до 1e-12.</string>
+    <string name="tools_calculus_help_op_extrema">Решает f′(x) = 0 и классифицирует каждую точку с помощью f″(x).</string>
+    <string name="tools_calculus_help_op_ode">Классический метод Рунге–Кутты четвёртого порядка.</string>
+    <string name="tools_calculus_help_op_graph">Строит f, а по запросу f′ и площадь под кривой.</string>
+    <string name="tools_calculus_help_example_power_rule">3x^2 — правило степени.</string>
+    <string name="tools_calculus_help_example_chain_rule">cos(x^2)·2x — правило цепочки.</string>
+    <string name="tools_calculus_help_example_product_rule">sin(x) + x·cos(x) — правило произведения.</string>
+    <string name="tools_calculus_help_example_exact_integral">x^3 ÷ 3 + C — точно.</string>
+    <string name="tools_calculus_help_example_log_integral">ln(x) + C — точно.</string>
+    <string name="tools_calculus_help_example_half_wave">2 — площадь под одной полуволной.</string>
+    <string name="tools_calculus_help_example_indeterminate">1 — неопределённость вида 0 ÷ 0.</string>
+    <string name="tools_calculus_help_example_sum_fifty_five">55.</string>
+    <string name="tools_calculus_help_example_product_one_twenty">120, то есть 5!.</string>
+    <string name="tools_calculus_help_example_roots">-2 и 2.</string>
+    <string name="tools_calculus_help_example_extrema">Локальный минимум при x = 2, где f(2) = -4.</string>
+    <string name="tools_calculus_help_example_ode">y(2) ≈ 7.389 — значение e².</string>
+    <string name="tools_calculus_help_exact_note">Символические результаты точны. Всё, что вычислено численно, помечено ≈.</string>
+    <string name="tools_calculus_help_graph_note">График всегда строится по x, поэтому используйте x как независимую переменную. Для частной производной измените поле «дифференцировать по».</string>
+    <string name="tools_calculus_graph_cd_prefix">График %1$s</string>
+    <string name="tools_calculus_graph_cd_derivative"> и его производной</string>
+    <string name="tools_calculus_graph_cd_area">, закрашенная площадь от %1$s до %2$s</string>
+    <string name="tools_calculus_graph_cd_range">. x от %1$s до %2$s</string>
+    <string name="tools_calculus_complex_plane_cd_centre">Комплексная плоскость с центром в %1$s и %2$s</string>
+    <string name="tools_calculus_complex_plane_cd_span">, охватывающая %1$s с каждой стороны. </string>
+    <plurals name="tools_calculus_complex_plane_cd_points">
+        <item quantity="one">%1$d точка отмечена.</item>
+        <item quantity="few">%1$d точки отмечены.</item>
+        <item quantity="many">%1$d точек отмечено.</item>
+        <item quantity="other">%1$d точки отмечены.</item>
+    </plurals>
+    <string name="tools_calculus_surface_cd_prefix">Трёхмерный график %1$s. Перетаскивайте, чтобы повернуть поверхность, тяните вниз, чтобы наклонить её, и используйте жест масштабирования.</string>
+    <string name="tools_calculus_ode_graph_cd_prefix">Поле направлений дифференциального уравнения</string>
+    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <plurals name="tools_calculus_ode_graph_cd_curves">
+        <item quantity="one">. Показана %1$d кривая решения</item>
+        <item quantity="few">. Показаны %1$d кривые решения</item>
+        <item quantity="many">. Показано %1$d кривых решений</item>
+        <item quantity="other">. Показана %1$d кривой решения</item>
+    </plurals>
+    <string name="tools_calculus_ode_graph_cd_hint">. Перетаскивайте, чтобы сдвинуть, и используйте жест масштабирования.</string>
+    <string name="tools_calculus_complex_what_to_do_label">Что сделать</string>
+    <string name="tools_calculus_complex_mode_calculator">Калькулятор</string>
+    <string name="tools_calculus_complex_mode_function">Функция</string>
+    <string name="tools_calculus_complex_mode_contour">Контур</string>
+    <string name="tools_calculus_complex_mode_residue">Вычет</string>
+    <string name="tools_calculus_complex_formula_explanation">Комплексное число — точка плоскости. Модуль — это расстояние до начала координат, аргумент — угол с действительной осью; вместе они задают полярную форму.</string>
+    <string name="tools_calculus_complex_symbol_parts">действительная и мнимая части</string>
+    <string name="tools_calculus_complex_symbol_modulus">модуль, расстояние до начала координат</string>
+    <string name="tools_calculus_complex_symbol_argument">аргумент, угол, взятый в (−π, π]</string>
+    <string name="tools_calculus_complex_two_numbers_title">Два комплексных числа</string>
+    <string name="tools_calculus_complex_real_a_label">a (действительная)</string>
+    <string name="tools_calculus_complex_imag_a_label">a (мнимая)</string>
+    <string name="tools_calculus_complex_real_b_label">b (действительная)</string>
+    <string name="tools_calculus_complex_imag_b_label">b (мнимая)</string>
+    <string name="tools_calculus_complex_operation_label">Операция</string>
+    <string name="tools_calculus_complex_exponent_label">Степень</string>
+    <string name="tools_calculus_complex_division_undefined">b равно нулю, поэтому деление не определено.</string>
+    <string name="tools_calculus_complex_real_part_label">Действительная часть</string>
+    <string name="tools_calculus_complex_imaginary_part_label">Мнимая часть</string>
+    <string name="tools_calculus_complex_modulus_label">Модуль</string>
+    <string name="tools_calculus_complex_argument_label">Аргумент</string>
+    <string name="tools_calculus_complex_polar_form_label">Полярная форма</string>
+    <string name="tools_calculus_complex_conjugate_label">Сопряжённое число</string>
+    <string name="tools_calculus_complex_powers_roots_title">Степени и корни</string>
+    <string name="tools_calculus_complex_principal_square_root_label">Главный квадратный корень</string>
+    <plurals name="tools_calculus_complex_all_nth_roots">
+        <item quantity="one">Все корни %1$d-й степени</item>
+        <item quantity="few">Все корни %1$d-й степени</item>
+        <item quantity="many">Все корни %1$d-й степени</item>
+        <item quantity="other">Все корни %1$d-й степени</item>
+    </plurals>
+    <string name="tools_calculus_complex_principal_log_label">Главный логарифм a</string>
+    <string name="tools_calculus_complex_real_part_of_z_label">Действительная часть z</string>
+    <string name="tools_calculus_complex_imaginary_part_of_z_label">Мнимая часть z</string>
+    <string name="tools_calculus_complex_function_note">Используйте z как комплексную переменную, например z^2, 1/z или exp(z).</string>
+    <string name="tools_calculus_complex_cauchy_residual_label">Невязка Коши–Римана</string>
+    <string name="tools_calculus_complex_plane_title">Комплексная плоскость</string>
+    <string name="tools_calculus_complex_plane_note">Мятная кривая — образ единичной окружности под действием функции. Перемещение изображения показывает другую часть того же образа; сама функция не меняется.</string>
+    <string name="tools_calculus_complex_function_contour_title">Функция и контур</string>
+    <string name="tools_calculus_complex_contour_note">Контур задан параметрически. Единичная окружность против часовой стрелки: x(t) = cos t, y(t) = sin t, при t от 0 до 2π.</string>
+    <string name="tools_calculus_complex_contour_caption">вдоль контура против часовой стрелки</string>
+    <string name="tools_calculus_complex_contour_title">Контур</string>
+    <string name="tools_calculus_complex_function_point_title">Функция и точка</string>
+    <string name="tools_calculus_complex_real_part_z0_label">Действительная часть z₀</string>
+    <string name="tools_calculus_complex_imaginary_part_z0_label">Мнимая часть z₀</string>
+    <string name="tools_calculus_complex_point_label">Точка</string>
+    <string name="tools_calculus_complex_residue_caption">вычет = %1$s</string>
+    <string name="tools_calculus_complex_order_of_pole_label">Порядок полюса</string>
+    <string name="tools_calculus_fourier_input_label">Ввод</string>
+    <string name="tools_calculus_fourier_mode_series">Ряд</string>
+    <string name="tools_calculus_fourier_mode_samples">Отсчёты</string>
+    <string name="tools_calculus_fourier_formula_explanation">Ряд Фурье представляет периодическую функцию в виде суммы волн. Каждый коэффициент показывает, какую долю функции составляет данная частота, и чем больше коэффициентов, тем ближе приближение.</string>
+    <string name="tools_calculus_fourier_symbol_period">период функции</string>
+    <string name="tools_calculus_fourier_symbol_harmonics">число учитываемых гармоник</string>
+    <string name="tools_calculus_fourier_symbol_coefficients">коэффициенты косинуса и синуса</string>
+    <string name="tools_calculus_fourier_variable_label">Переменная</string>
+    <string name="tools_calculus_fourier_period_label">Период T</string>
+    <string name="tools_calculus_fourier_harmonics_label">Гармоники</string>
+    <string name="tools_calculus_fourier_harmonics_limit">Используйте не более %1$d гармоник: для %2$d гармоник вычисление заняло бы слишком много времени.</string>
+    <string name="tools_calculus_fourier_periodic_note">Для сходимости ряда к функции функция должна быть периодической. Непериодическую функцию тоже можно приблизить на одном интервале, но результат будет приближением только на этом интервале, и это соответствующим образом помечено.</string>
+    <string name="tools_calculus_fourier_samples_title">Отсчёты</string>
+    <string name="tools_calculus_fourier_sample_values_label">Значения отсчётов по порядку</string>
+    <string name="tools_calculus_fourier_length_of_record_label">Длина записи</string>
+    <plurals name="tools_calculus_fourier_samples_limit">
+        <item quantity="one">Есть %1$d отсчёт. Для преобразования используйте не более %2$d отсчётов.</item>
+        <item quantity="few">Есть %1$d отсчёта. Для преобразования используйте не более %2$d отсчётов.</item>
+        <item quantity="many">Есть %1$d отсчётов. Для преобразования используйте не более %2$d отсчётов.</item>
+        <item quantity="other">Есть %1$d отсчёта. Для преобразования используйте не более %2$d отсчётов.</item>
+    </plurals>
+    <string name="tools_calculus_fourier_samples_finite_error">Значения отсчётов должны быть конечными числами.</string>
+    <string name="tools_calculus_fourier_samples_note">Укажите значения в порядке измерения, равноотстоящие по времени. Длина записи — это интервал времени, покрытый отсчётами. Принимается не более %1$d отсчётов.</string>
+    <string name="tools_calculus_fourier_series_label">Ряд Фурье</string>
+    <plurals name="tools_calculus_fourier_harmonics_caption">
+        <item quantity="one">N = %1$d гармоника, T = %2$s</item>
+        <item quantity="few">N = %1$d гармоники, T = %2$s</item>
+        <item quantity="many">N = %1$d гармоник, T = %2$s</item>
+        <item quantity="other">N = %1$d гармоники, T = %2$s</item>
+    </plurals>
+    <string name="tools_calculus_fourier_constant_term_label">Постоянный член a₀/2</string>
+    <string name="tools_calculus_fourier_difference_label">Отличие от функции</string>
+    <string name="tools_calculus_fourier_discrete_transform_label">Дискретное преобразование</string>
+    <plurals name="tools_calculus_fourier_bins_caption">
+        <item quantity="one">%1$d интервал, шаг %2$s</item>
+        <item quantity="few">%1$d интервала, шаг %2$s</item>
+        <item quantity="many">%1$d интервалов, шаг %2$s</item>
+        <item quantity="other">%1$d интервала, шаг %2$s</item>
+    </plurals>
+    <string name="tools_calculus_fourier_strongest_prefix">Самая сильная гармоника — %1$s</string>
+    <string name="tools_calculus_fourier_bin_at">интервал %1$d при %2$s</string>
+    <string name="tools_calculus_fourier_none">нет</string>
+    <string name="tools_calculus_fourier_bins_title">Интервалы</string>
+    <string name="tools_calculus_fourier_bin_row_label">интервал %1$d  ·  f = %2$s</string>
+    <string name="tools_calculus_fourier_amplitude_phase">амплитуда %1$s   фаза %2$s</string>
+    <plurals name="tools_calculus_fourier_more_bins">
+        <item quantity="one">…и ещё %1$d интервал.</item>
+        <item quantity="few">…и ещё %1$d интервала.</item>
+        <item quantity="many">…и ещё %1$d интервалов.</item>
+        <item quantity="other">…и ещё %1$d интервала.</item>
+    </plurals>
+    <string name="tools_calculus_fourier_function_approx_title">Функция и её приближение</string>
+    <string name="tools_calculus_fourier_fewer_harmonics">Меньше гармоник</string>
+    <string name="tools_calculus_fourier_more_harmonics">Больше гармоник</string>
+    <string name="tools_calculus_fourier_function_curve_note">Мятная кривая — функция, янтарная — усечённый ряд. Добавление гармоники сближает их, кроме окрестности разрыва, где ряд даёт выброс — явление Гиббса.</string>
+    <string name="tools_calculus_fourier_samples_spectrum_title">Отсчёты и спектр</string>
+    <string name="tools_calculus_fourier_samples_graph_note">Левое изображение — сигнал в том виде, в каком он измерялся; правое — амплитуда каждой частоты в преобразовании.</string>
+    <string name="tools_calculus_multivariable_formula_explanation">Функцию нескольких переменных можно читать в трёх направлениях сразу: частные производные показывают, как она меняется по каждой переменной в отдельности, градиент их объединяет, а гессиан показывает кривизну поверхности.</string>
+    <string name="tools_calculus_multivariable_symbol_partial">частная производная по x при фиксированном y</string>
+    <string name="tools_calculus_multivariable_symbol_gradient">градиент, вектор частных производных</string>
+    <string name="tools_calculus_multivariable_symbol_hessian">гессиан, матрица вторых частных производных</string>
+    <string name="tools_calculus_multivariable_examples">Примеры:  x^2 + 3xy + y^2   ·   x^2 + y^2 + z^2   ·   sin(x)·cos(y)   ·   x·exp(y)</string>
+    <string name="tools_calculus_multivariable_variables_label">Переменные</string>
+    <string name="tools_calculus_multivariable_point_label">Точка</string>
+    <string name="tools_calculus_multivariable_partial_title">Частная производная</string>
+    <string name="tools_calculus_operation_partial_derivative">Частная производная</string>
+    <string name="tools_calculus_operation_gradient">Градиент</string>
+    <string name="tools_calculus_operation_directional_derivative">Производная по направлению</string>
+    <string name="tools_calculus_operation_jacobian">Якобиан</string>
+    <string name="tools_calculus_operation_hessian">Гессиан</string>
+    <string name="tools_calculus_operation_divergence">Дивергенция</string>
+    <string name="tools_calculus_operation_curl">Ротор</string>
+    <string name="tools_calculus_operation_laplacian">Лапласиан</string>
+    <string name="tools_calculus_operation_critical_points">Критические точки</string>
+    <string name="tools_calculus_operation_double_integral">Двойной интеграл</string>
+    <string name="tools_calculus_operation_triple_integral">Тройной интеграл</string>
+    <string name="tools_calculus_operation_line_integral">Криволинейный интеграл</string>
+    <string name="tools_calculus_multivariable_second_variable_mixed_label">Вторая переменная (для смешанной производной)</string>
+    <string name="tools_calculus_multivariable_direction_title">Направление</string>
+    <string name="tools_calculus_multivariable_direction_vector_label">Вектор направления</string>
+    <string name="tools_calculus_multivariable_normalised_checked">Нормирован ✓</string>
+    <string name="tools_calculus_multivariable_normalise">Нормировать</string>
+    <string name="tools_calculus_multivariable_as_given_checked">Как задано ✓</string>
+    <string name="tools_calculus_multivariable_use_as_given">Использовать как задано</string>
+    <string name="tools_calculus_multivariable_normalise_note">Нормированное направление даёт скорость изменения на единицу расстояния; при использовании как задано — на единицу самого вектора.</string>
+    <string name="tools_calculus_multivariable_vector_field_title">Векторное поле</string>
+    <string name="tools_calculus_multivariable_components_label">Компоненты, по одной на строку</string>
+    <string name="tools_calculus_multivariable_components_note">Укажите по одному выражению для каждой компоненты в порядке переменных.</string>
+    <string name="tools_calculus_multivariable_bounds_title">Границы</string>
+    <string name="tools_calculus_multivariable_bounds_label">Границы, сначала нижние, затем верхние для каждой переменной</string>
+    <string name="tools_calculus_multivariable_curve_title">Кривая</string>
+    <string name="tools_calculus_multivariable_region_title">Область поиска</string>
+    <string name="tools_calculus_multivariable_region_bounds_label">Границы области</string>
+    <string name="tools_calculus_multivariable_region_note">Критическая точка вне области не находится, поэтому область следует выбрать так, чтобы она содержала нужные точки.</string>
+    <string name="tools_calculus_multivariable_surface_title">Поверхность и градиент</string>
+    <string name="tools_calculus_multivariable_surface_note">Перетаскивайте, чтобы повернуть поверхность, и используйте жест масштабирования. Цвет показывает высоту.</string>
+    <string name="tools_calculus_multivariable_gradient_field_note">Линии уровня функции с градиентом в выбранных точках и отмеченными критическими точками.</string>
+    <string name="tools_calculus_ode_condition_unreadable">Не удалось прочитать условие. Запишите его как y(0) = 3.</string>
+    <string name="tools_calculus_ode_formula_explanation">Дифференциальное уравнение связывает скорость изменения y с x и самой y. Инструмент читает уравнение, определяет его порядок и то, линейное оно, разделяемое или с постоянными коэффициентами, затем выбирает подходящий метод и показывает ход решения.</string>
+    <string name="tools_calculus_ode_symbol_dy_dx">dy/dx — скорость изменения y по x</string>
+    <string name="tools_calculus_ode_symbol_second">d²y/dx² — вторая производная</string>
+    <string name="tools_calculus_ode_symbol_rhs">правая часть, которая может содержать x и y</string>
+    <string name="tools_calculus_ode_equation_title">Уравнение</string>
+    <string name="tools_calculus_ode_equation_label">Дифференциальное уравнение</string>
+    <string name="tools_calculus_ode_notation_note">Записывайте производную как dy/dx, y′ или y″. Левая часть может быть суммой производных, например y″ − 3y′ + 2y, а правая может содержать x и y.</string>
+    <string name="tools_calculus_ode_examples">Примеры:  dy/dx = 2y   ·   y′ + y = x   ·   y″ − 3y′ + 2y = 0   ·   dy/dx = x·y</string>
+    <string name="tools_calculus_ode_how_label">Как решить</string>
+    <string name="tools_calculus_ode_mode_symbolic">%1$s: инструмент определяет порядок и вид уравнения и решает его в замкнутой форме, где это возможно.</string>
+    <string name="tools_calculus_ode_mode_initial">%1$s: уравнение решается, а константы определяются заданными вами условиями.</string>
+    <string name="tools_calculus_ode_mode_numerical">%1$s: решение шагает вперёд от начальной точки без замкнутой формы.</string>
+    <string name="tools_calculus_ode_initial_condition_title">Начальное условие</string>
+    <string name="tools_calculus_ode_starting_value_title">Начальное значение</string>
+    <string name="tools_calculus_ode_condition_label">Условие</string>
+    <string name="tools_calculus_ode_second_condition_label">Второе условие (для уравнения %1$s)</string>
+    <string name="tools_calculus_order_first">первого порядка</string>
+    <string name="tools_calculus_order_second">второго порядка</string>
+    <string name="tools_calculus_order_third">третьего порядка</string>
+    <string name="tools_calculus_order_fourth">четвёртого порядка</string>
+    <string name="tools_calculus_order_nth">%1$d-го порядка</string>
+    <string name="tools_calculus_ode_condition_note_initial">Уравнение первого порядка требует одного условия, второго порядка — одного для y и одного для y′. Инструмент не навязывает частное решение, если условия отсутствуют или противоречат друг другу.</string>
+    <string name="tools_calculus_ode_condition_note_numerical">Численный метод начинает с этой точки и шагает вперёд. Полученное решение — приближение, а не точный ответ.</string>
+    <string name="tools_calculus_ode_numerical_settings_title">Численные параметры</string>
+    <string name="tools_calculus_ode_from_x_label">От x</string>
+    <string name="tools_calculus_ode_to_x_label">До x</string>
+    <string name="tools_calculus_ode_step_size_label">Шаг</string>
+    <string name="tools_calculus_ode_no_closed_form_title">Нет замкнутой формы</string>
+    <string name="tools_calculus_ode_method_applies_label">Применимый метод</string>
+    <string name="tools_calculus_ode_solution_label">Решение</string>
+    <string name="tools_calculus_ode_general_solution_label">Общее решение</string>
+    <string name="tools_calculus_ode_numerical_solution_label">Численное решение</string>
+    <string name="tools_calculus_ode_section_classification">Уравнение и классификация</string>
+    <string name="tools_calculus_ode_section_why_method">Почему этот метод</string>
+    <string name="tools_calculus_ode_section_derivation">Пошаговый вывод</string>
+    <string name="tools_calculus_ode_section_conditions">Применение условий</string>
+    <string name="tools_calculus_ode_section_verification">Проверка</string>
+    <string name="tools_calculus_ode_section_interpretation">Интерпретация</string>
+    <string name="tools_calculus_ode_section_assumptions">Допущения и ограничения</string>
+    <string name="tools_calculus_ode_linear_in_y_label">Линейное относительно y</string>
+    <string name="tools_calculus_ode_forcing_term_label">Возмущающий член</string>
+    <string name="tools_calculus_ode_forcing_none">нет — уравнение однородное</string>
+    <string name="tools_calculus_ode_forcing_present">есть</string>
+    <string name="tools_calculus_ode_separable_label">Разделяемое</string>
+    <string name="tools_calculus_ode_first_order_linear_label">Линейное первого порядка</string>
+    <string name="tools_calculus_ode_constant_coefficients_label">Постоянные коэффициенты</string>
+    <string name="tools_calculus_ode_method_chosen">Инструмент выбрал %1$s.</string>
+    <string name="tools_calculus_ode_separated_form_label">Разделённая форма</string>
+    <string name="tools_calculus_residual_label">Невязка</string>
+    <string name="tools_calculus_ode_verification_unavailable">Этот ответ нельзя проверить автоматически, потому что он задан в форме, которую нельзя подставить обратно в уравнение. Вывод выше показывает, как он получен.</string>
+    <string name="tools_calculus_ode_verification_holds">Ответ подставлен обратно в уравнение, и оно выполняется.</string>
+    <string name="tools_calculus_ode_verification_fails">Ответ подставлен обратно в уравнение, но стороны не совпали — к результату следует отнестись осторожно.</string>
+    <string name="tools_calculus_ode_slope_field_title">Поле направлений и решение</string>
+    <string name="tools_calculus_ode_hide_field">Скрыть поле направлений</string>
+    <string name="tools_calculus_ode_show_field">Показать поле направлений</string>
+    <string name="tools_calculus_ode_field_note">Поле направлений строится по самому уравнению, поэтому оно всегда соответствует тому, что вы ввели. Кривая решения тоже рисуется, когда есть единственная кривая: задайте условие, чтобы зафиксировать константу, или запустите численный метод.</string>
+    <string name="tools_calculus_ode_numerical_values_title">Численные значения</string>
+    <string name="tools_calculus_ode_numerical_summary">%1$s от x = %2$s до x = %3$s с шагом %4$s.</string>
+    <string name="tools_calculus_ode_curve_label">решение</string>
+    <string name="tools_calculus_ode_numerical_curve_label">численное решение</string>
+    <string name="tools_calculus_ode_mode_tab_symbolic">Символьный</string>
+    <string name="tools_calculus_ode_mode_tab_initial">Начальное значение</string>
+    <string name="tools_calculus_ode_mode_tab_numerical">Численный</string>
+    <string name="tools_calculus_ode_mode_full_symbolic">Символьное решение</string>
+    <string name="tools_calculus_ode_mode_full_initial">Задача с начальными условиями</string>
+    <string name="tools_calculus_ode_mode_full_numerical">Численное решение</string>
+    <string name="tools_calculus_ode_method_separable">Уравнения с разделяющимися переменными</string>
+    <string name="tools_calculus_ode_method_first_order_linear">Линейные уравнения первого порядка</string>
+    <string name="tools_calculus_ode_method_constant_coefficient">Линейные уравнения с постоянными коэффициентами</string>
+    <string name="tools_calculus_ode_method_exact">Точные уравнения</string>
+    <string name="tools_calculus_ode_method_homogeneous">Однородные уравнения первого порядка</string>
+    <string name="tools_calculus_ode_method_numerical">Численное приближение</string>
+    <string name="tools_calculus_ode_numerical_method_euler">Метод Эйлера</string>
+    <string name="tools_calculus_ode_numerical_method_heun">Метод Хойна</string>
+    <string name="tools_calculus_ode_numerical_method_rk4">Классический метод Рунге–Кутты 4-го порядка</string>
+    <string name="tools_calculus_ode_numerical_method_desc_euler">На каждом шаге берётся наклон в текущей точке и делается шаг по прямой.</string>
+    <string name="tools_calculus_ode_numerical_method_desc_heun">Сначала строится предсказание методом Эйлера, затем оно исправляется с помощью наклона в предсказанной точке.</string>
+    <string name="tools_calculus_ode_numerical_method_desc_rk4">На каждом шаге объединяются четыре оценки наклона, что даёт гораздо более высокую точность при тех же затратах.</string>
+    <string name="tools_calculus_pde_formula_explanation">Дифференциальное уравнение в частных производных описывает, как величина меняется сразу по нескольким переменным. Инструмент решает поддерживаемые уравнения методом конечных разностей и прямо сообщает, что ответ — численное приближение.</string>
+    <string name="tools_calculus_pde_symbol_diffusivity">коэффициент диффузии, скорость распространения тепла</string>
+    <string name="tools_calculus_pde_symbol_speed">скорость волны</string>
+    <string name="tools_calculus_pde_symbol_quantity">моделируемая величина, например температура</string>
+    <string name="tools_calculus_pde_equation_label">Уравнение</string>
+    <string name="tools_calculus_pde_problem_title">Задача</string>
+    <string name="tools_calculus_pde_classification_title">Классификация</string>
+    <string name="tools_calculus_pde_equation_is_label">Уравнение является</string>
+    <string name="tools_calculus_pde_classification_note">Классификация использует дискриминант B² − 4AC второй части уравнения. Предполагается, что уравнение содержит две переменные и старшая часть не вырождена.</string>
+    <string name="tools_calculus_pde_rod_title">Стержень</string>
+    <string name="tools_calculus_pde_length_label">Длина</string>
+    <string name="tools_calculus_pde_initial_condition_label">Начальное условие u(x, 0)</string>
+    <string name="tools_calculus_pde_initial_velocity_label">Начальная скорость u_t(x, 0)</string>
+    <string name="tools_calculus_pde_wave_note">Волновое уравнение имеет второй порядок по времени, поэтому нужна и скорость, и смещение. Оставьте скорость нулём для волны, начинающейся из состояния покоя.</string>
+    <string name="tools_calculus_pde_left_end_label">u на левом конце</string>
+    <string name="tools_calculus_pde_right_end_label">u на правом конце</string>
+    <string name="tools_calculus_pde_space_points_label">Число точек по пространству</string>
+    <string name="tools_calculus_pde_time_steps_label">Число шагов по времени</string>
+    <string name="tools_calculus_pde_time_to_reach_label">Момент времени</string>
+    <string name="tools_calculus_pde_diffusivity_label">Коэффициент диффузии α</string>
+    <string name="tools_calculus_pde_speed_label">Скорость c</string>
+    <string name="tools_calculus_pde_square_title">Квадрат</string>
+    <string name="tools_calculus_pde_side_size_label">Размер стороны</string>
+    <string name="tools_calculus_pde_boundary_values_label">Граничные значения</string>
+    <string name="tools_calculus_pde_source_label">Источник f(x, y)</string>
+    <string name="tools_calculus_pde_grid_points_label">Точек на каждой стороне</string>
+    <string name="tools_calculus_pde_max_sweeps_label">Максимум проходов</string>
+    <string name="tools_calculus_pde_solution_label">Решение</string>
+    <string name="tools_calculus_pde_last_time_value">u в последний момент равно %1$s</string>
+    <string name="tools_calculus_pde_stability_number_label">Число устойчивости</string>
+    <string name="tools_calculus_pde_limit_is_label">Предел равен</string>
+    <string name="tools_calculus_pde_stable_label">Устойчиво</string>
+    <string name="tools_calculus_pde_unstable_value">нет — числа будут расти безгранично</string>
+    <string name="tools_calculus_pde_over_space_time_title">По пространству и времени</string>
+    <string name="tools_calculus_pde_space_time_caption">Горизонтальная ось — x от 0 до %1$s, вертикальная — время от 0 до %2$s. Цвет соответствует значению u.</string>
+    <string name="tools_calculus_pde_steady_state_label">Стационарное состояние</string>
+    <string name="tools_calculus_pde_steady_state_value">значения меняются от %1$s до %2$s</string>
+    <string name="tools_calculus_pde_sweeps_used_label">Использовано проходов</string>
+    <string name="tools_calculus_pde_flat_note">Все значения в поле одинаковы с точностью до доли процента, поэтому изображение одноцветное. Так выглядит уравнение Лапласа при постоянной границе: стационарное состояние везде равно этому значению. Задайте границе выражение, меняющееся от точки к точке, например sin(pi*x) или x, чтобы увидеть изменение поля.</string>
+    <string name="tools_calculus_pde_field_title">Поле</string>
+    <string name="tools_calculus_pde_field_caption">Цвет соответствует значению u. Горизонтальная ось — x, вертикальная — y, обе от 0 до %1$s.</string>
+    <string name="tools_calculus_series_ratio_example">2  (отношение 0.5)</string>
+
+    <!-- Примеры значений, вынесенные из перевода: записаны так же, как в исходном файле. -->
+
+    <!-- Классификация ОДУ: четыре concluding части подаются аргументами. -->
+    <string name="tools_calculus_ode_classification_summary">Это %1$s дифференциальное уравнение%2$s%3$s%4$s</string>
+    <string name="tools_calculus_ode_classification_linear">, линейное относительно y</string>
+    <string name="tools_calculus_ode_classification_no_forcing">, без правой части</string>
+    <string name="tools_calculus_ode_classification_not_linear">. y встречается в правой части, поэтому уравнение не линейно относительно y.</string>
+    <string name="tools_calculus_ode_classification_period">.</string>
+
+    <!-- Общие подписи результатов и слово для неопределённого значения. -->
+    <string name="tools_calculus_undefined">не определено</string>
+    <string name="tools_calculus_series_result_label">Ряд ∑ от k = %1$s для %2$s</string>
+    <string name="tools_calculus_series_history_label">ряд ∑ от k = %1$s для %2$s</string>
+    <string name="tools_calculus_taylor_result_label">Ряд Тейлора %1$s в точке %2$s = %3$s</string>
+    <string name="tools_calculus_roots_result_label">Корни %1$s = 0</string>
+    <string name="tools_calculus_stationary_points_result_label">Стационарные точки %1$s на [%2$s, %3$s]</string>
+    <string name="tools_calculus_roots_formula">Решить f(x) = 0 на [a, b]</string>
+</resources>

@@ -1,9 +1,11 @@
 package com.calcsuite.engine.algebra.inequality
 
 import com.calcsuite.core.CriticalRoot
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.core.formatNumber
 import com.calcsuite.core.PolynomialRoots
 import com.calcsuite.core.Rat
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 import kotlin.math.abs
 
@@ -53,14 +55,18 @@ sealed interface InequalityResult {
     /** A two-variable linear system, solved as a set of half-planes. */
     data class Plane(val system: PlaneSystem) : InequalityResult
 
-    data class Failed(val message: String) : InequalityResult
+    data class Failed(val message: String, val l10n: EngineErrorMessage? = null) : InequalityResult
 }
 
 /** The result of solving a system of linear inequalities in two variables. */
 data class PlaneSystem(
     val halfPlanes: List<HalfPlane>,
-    /** The feasible region, as a polygon. Empty when the system has no solution. */
+    /** A clipped plotting polygon; use [feasible], not this list, for mathematical emptiness. */
     val region: List<PlanePoint>,
+    /** Mathematical feasibility, independent of the plotting viewport. */
+    val feasible: Boolean = region.isNotEmpty(),
+    /** Whether the feasible region has an unbounded direction. */
+    val unbounded: Boolean = false,
     val steps: List<String>,
     val principle: String,
     val variableX: String,
@@ -94,48 +100,70 @@ object InequalitySolver {
         } catch (_: StackOverflowError) {
             // Parsing has a depth guard; this covers any deeper recursive walk
             // (absolute-value expansion, relation combination, expression use).
-            InequalityResult.Failed("The inequality is nested too deeply")
+            InequalityResult.Failed(
+                "The inequality is nested too deeply",
+                EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_NESTED_TOO_DEEPLY),
+            )
         }
 
     private fun solveImpl(input: String, mode: InequalityMode): InequalityResult {
-        if (input.isBlank()) return InequalityResult.Failed("Enter an inequality to solve")
+        if (input.isBlank()) return InequalityResult.Failed(
+            "Enter an inequality to solve",
+            EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_ENTER_INEQUALITY),
+        )
         val parsed = try {
             InequalityParser.parse(input, expectedVariables = if (mode == InequalityMode.TWO_VARIABLE) 2 else 1)
         } catch (e: InequalityParseException) {
-            return InequalityResult.Failed(e.message ?: "The inequality could not be read")
+            return InequalityResult.Failed(
+                e.message ?: "The inequality could not be read",
+                e.l10n ?: EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_COULD_NOT_READ),
+            )
         }
 
         if (mode == InequalityMode.TWO_VARIABLE || parsed.variables.size == 2) {
-            return LinearSystem2D.solve(parsed.relation, parsed.variables)
+            val twoVariables = if (mode == InequalityMode.TWO_VARIABLE && parsed.variables.size == 1) {
+                // The two-variable tool still accepts a half-plane such as
+                // x > 100; the unmentioned second variable is free.
+                listOf("x", "y")
+            } else {
+                parsed.variables
+            }
+            return LinearSystem2D.solve(parsed.relation, twoVariables)
         }
 
         // The chosen mode has to match what was actually typed, so a mistake is
         // reported instead of being solved in a way the user did not expect.
         val mismatch = when (mode) {
             InequalityMode.SINGLE ->
-                if (parsed.relationCount != 1) {
-                    "This mode expects a single inequality. Use the Compound or System mode for more."
-                } else null
+                if (parsed.relationCount != 1) InequalityResult.Failed(
+                    "This mode expects a single inequality. Use the Compound or System mode for more.",
+                    EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_MODE_EXPECTS_SINGLE),
+                ) else null
             InequalityMode.COMPOUND ->
-                if (parsed.relationCount != 2) {
-                    "This mode expects a chain of two comparisons, for example -2 < 3x + 1 <= 10."
-                } else null
+                if (parsed.relationCount != 2) InequalityResult.Failed(
+                    "This mode expects a chain of two comparisons, for example -2 < 3x + 1 <= 10.",
+                    EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_MODE_EXPECTS_CHAIN),
+                ) else null
             InequalityMode.SYSTEM ->
-                if (parsed.chainCount < 2) {
-                    "This mode expects several inequalities, one in each field, all of which must hold."
-                } else null
+                if (parsed.chainCount < 2) InequalityResult.Failed(
+                    "This mode expects several inequalities, one in each field, all of which must hold.",
+                    EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_MODE_EXPECTS_SYSTEM),
+                ) else null
             InequalityMode.TWO_VARIABLE -> null
         }
-        if (mismatch != null) return InequalityResult.Failed(mismatch)
+        if (mismatch != null) return mismatch
 
         val expanded = try {
             expandAbs(parsed.relation)
         } catch (e: InequalityParseException) {
-            return InequalityResult.Failed(e.message ?: "The inequality could not be read")
+            return InequalityResult.Failed(
+                e.message ?: "The inequality could not be read",
+                e.l10n ?: EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_COULD_NOT_READ),
+            )
         }
 
         val outcome = solveRelation(expanded, parsed.variable)
-        if (outcome is Outcome.Failure) return InequalityResult.Failed(outcome.message)
+        if (outcome is Outcome.Failure) return InequalityResult.Failed(outcome.message, outcome.l10n)
 
         val success = outcome as Outcome.Success
         val solution = success.solution
@@ -182,7 +210,7 @@ object InequalitySolver {
             val approximate: Boolean,
         ) : Outcome
 
-        data class Failure(val message: String) : Outcome
+        data class Failure(val message: String, val l10n: EngineErrorMessage? = null) : Outcome
     }
 
     /** Solves a relation tree, combining "and" by intersection and "or" by union. */
@@ -202,7 +230,10 @@ object InequalitySolver {
                 is Outcome.Success -> solved.add(outcome)
             }
         }
-        if (solved.isEmpty()) return Outcome.Failure("Enter at least one inequality")
+        if (solved.isEmpty()) return Outcome.Failure(
+            "Enter at least one inequality",
+            EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_ENTER_AT_LEAST_ONE),
+        )
 
         var intervals = solved.first().solution.intervals
         for (index in 1 until solved.size) {
@@ -303,10 +334,10 @@ object InequalitySolver {
             }
             CompareOp.GT, CompareOp.GE -> {
                 if (threshold.signum() < 0) {
-                    // Always true: an absolute value is never below zero.
-                    everything()
+                    // Always true where the inner expression is defined.
+                    definedEverywhere(inner)
                 } else if (threshold.signum() == 0 && op == CompareOp.GE) {
-                    everything()
+                    definedEverywhere(inner)
                 } else {
                     Rel.Or(
                         listOf(
@@ -337,13 +368,22 @@ object InequalitySolver {
     private fun impossible(): Rel =
         Rel.Simple(IExpr.Num(Rat.ONE), CompareOp.LT, IExpr.Num(Rat.ZERO))
 
-    /** A relation that every value satisfies. */
-    private fun everything(): Rel =
-        Rel.Simple(IExpr.Num(Rat.ZERO), CompareOp.LE, IExpr.Num(Rat.ONE))
+    /**
+     * A tautology that still carries the inner expression's domain.
+     *
+     * `g = g` is true exactly where g is defined. Keeping it as a relation lets
+     * the normal domain machinery retain rational poles and numeric domain
+     * intervals instead of replacing them with a domain-free constant.
+     */
+    private fun definedEverywhere(inner: IExpr): Rel =
+        Rel.Simple(inner, CompareOp.EQ, inner)
 
     // ------------------------------------------------------ solving one part
 
     private fun solveSimple(relation: Rel.Simple, variable: String): Outcome {
+        // Includes the domain-carrying tautology generated for |g| ≥ 0 and
+        // |g| > negative thresholds. It is also the correct reading of g = g.
+        if (relation.lhs == relation.rhs) return solveDomain(relation.lhs, variable)
         val difference = IExpr.Sub(relation.lhs, relation.rhs)
         val rational = difference.toRationalFunction(variable)
         return if (rational != null) {
@@ -385,8 +425,9 @@ object InequalitySolver {
         variable: String,
     ): Outcome {
         val numeratorRoots = PolynomialRoots.realRoots(rational.num)
-        val denominatorRoots = PolynomialRoots.realRoots(rational.den)
-        val isRational = rational.den.degree >= 1
+        val denominatorPolynomial = rational.den * rational.domain
+        val denominatorRoots = PolynomialRoots.realRoots(denominatorPolynomial)
+        val isRational = denominatorPolynomial.degree >= 1
         val kind = describeKind(rational, isRational)
 
         val steps = mutableListOf<String>()
@@ -405,7 +446,7 @@ object InequalitySolver {
         // A quadratic is worked out with its discriminant, so that the
         // student can see why there are two roots, one or none.
         val numerator = rational.num
-        if (numerator.degree == 2 && rational.den.degree == 0) {
+        if (numerator.degree == 2 && denominatorPolynomial.degree == 0) {
             val a = numerator.coefficient(2)
             val b = numerator.coefficient(1)
             val c = numerator.coefficient(0)
@@ -576,7 +617,88 @@ object InequalitySolver {
             kind = kind,
             principle = principleFor(kind),
             domainNote = domainNote,
-            approximate = numeratorRoots.any { !it.isExact },
+            approximate = numeratorRoots.any { !it.isExact } || denominatorRoots.any { !it.isExact },
+        )
+    }
+
+    // ------------------------------------------------------ expression domains
+
+    /** The set on which an expression is defined, used by absolute-value tautologies. */
+    private fun solveDomain(expr: IExpr, variable: String): Outcome {
+        val rational = expr.toRationalFunction(variable)
+        if (rational != null) {
+            val denominator = rational.den * rational.domain
+            val excluded = PolynomialRoots.realRoots(denominator)
+            val steps = mutableListOf<String>()
+            if (excluded.isEmpty()) {
+                return Outcome.Success(
+                    solution = SolutionSet.EVERYTHING,
+                    steps = steps,
+                    signChart = emptyList(),
+                    criticalPoints = emptyList(),
+                    kind = "rational domain",
+                    principle = principleFor("rational"),
+                    domainNote = null,
+                    approximate = false,
+                )
+            }
+
+            steps.add(
+                "The denominator vanishes at " + excluded.joinToString(", ") { it.display } +
+                    ", so those points are not in the domain and are always excluded.",
+            )
+            val segments = mutableListOf<Segment>()
+            var previous: Bound? = null
+            for (root in excluded) {
+                val bound = Bound(root.value, root.display, root.isExact)
+                segments.add(Segment.open(previous, bound))
+                previous = bound
+            }
+            segments.add(Segment.open(previous, null))
+            val domainNote = "The domain excludes " + excluded.joinToString(", ") { it.display } +
+                ", where the denominator is zero."
+            return Outcome.Success(
+                solution = SolutionSet(mergeSegments(segments)),
+                steps = steps,
+                signChart = emptyList(),
+                criticalPoints = excluded.map { CriticalPoint(it.value, it.display, it.isExact, true) },
+                kind = "rational domain",
+                principle = principleFor("rational"),
+                domainNote = domainNote,
+                approximate = excluded.any { !it.isExact },
+            )
+        }
+
+        val domainNote = "The domain was found by scanning, so it is approximate."
+        val scan = NumericScan.scan(expr, variable)
+        val segments = mutableListOf<Segment>()
+        var previous: Bound? = null
+        var foundDefinedPoint = false
+        for (point in scan.poles) {
+            val bound = Bound(point.value, point.display, false)
+            if (scan.sampleBetween(previous?.value, point.value) != null) {
+                foundDefinedPoint = true
+                segments.add(Segment.open(previous, bound))
+            }
+            if (NumericEval.eval(expr, mapOf(variable to point.value)).isFinite()) {
+                foundDefinedPoint = true
+                segments.add(Segment.point(bound))
+            }
+            previous = bound
+        }
+        if (scan.sampleBetween(previous?.value, null) != null) {
+            foundDefinedPoint = true
+            segments.add(Segment.open(previous, null))
+        }
+        return Outcome.Success(
+            solution = if (foundDefinedPoint) SolutionSet(mergeSegments(segments)) else SolutionSet.EMPTY,
+            steps = listOf(domainNote),
+            signChart = emptyList(),
+            criticalPoints = scan.poles.map { CriticalPoint(it.value, it.display, false, it.isPole) },
+            kind = "non-polynomial domain",
+            principle = principleFor("non-polynomial"),
+            domainNote = domainNote,
+            approximate = true,
         )
     }
 
@@ -604,12 +726,12 @@ object InequalitySolver {
 
         val scan = NumericScan.scan(difference, variable)
         if (scan.roots.isEmpty() && scan.poles.isEmpty()) {
-            val sample = scan.sampleBetween(null, null) ?: 0.0
-            val value = NumericEval.eval(difference, mapOf(variable to sample))
-            if (value.isNaN()) {
+            val sample = scan.sampleBetween(null, null)
+            if (sample == null || !NumericEval.eval(difference, mapOf(variable to sample)).isFinite()) {
                 return Outcome.Failure(
                     "The expression could not be evaluated anywhere on the number line, so there is " +
                         "nothing to solve. Check that the function and its arguments are written correctly.",
+                    EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_NOT_EVALUABLE),
                 )
             }
         }
@@ -618,21 +740,34 @@ object InequalitySolver {
         val signChart = mutableListOf<SignRow>()
         val segments = mutableListOf<Segment>()
 
+        val undefinedCount = scan.poles.count { it.isPole }
         steps.add(
             "Scanning for where f changes sign found " +
                 (if (scan.roots.isEmpty()) "no zeros" else "${scan.roots.size} zero(s)") +
-                (if (scan.poles.isEmpty()) "" else " and ${scan.poles.size} point(s) where f is undefined") + ".",
+                (if (undefinedCount == 0) "" else " and $undefinedCount point(s) where f is undefined") + ".",
         )
         steps.add(
             "A scan can miss zeros that fall between two sample points, so the critical points below " +
                 "are approximate.",
         )
 
-        val points = (scan.roots + scan.poles).sortedBy { it.value }
+        // Keep a pole/domain edge when it shares a value with a root, so an
+        // undefined point can never be restored by the root at the same place.
+        val points = (scan.poles + scan.roots).distinctBy { it.value }.sortedBy { it.value }
         var previous: Bound? = null
-        for (point in points) {
-            val bound = Bound(point.value, point.display, false)
-            val open = scan.signIn(previous?.value, bound.value, relation.op)
+        var firstAccepted: Boolean? = null
+        for ((index, point) in points.withIndex()) {
+            val open = scan.signIn(previous?.value, point.value, relation.op)
+            // A rational pole where the sign flips is an exact domain point:
+            // (1/(x−2))⁻¹ has the exact hole 2, not an approximate endpoint.
+            val after = scan.signIn(
+                point.value, points.getOrNull(index + 1)?.value, relation.op,
+            )
+            val signFlips = open.first != 0 && after.first != 0 && open.first != after.first
+            val exactPole = point.isPole && signFlips &&
+                abs(point.value - Math.rint(point.value)) < 1e-9
+            val bound = Bound(point.value, point.display, exactPole)
+            if (previous == null) firstAccepted = open.second
             signChart.add(
                 SignRow(
                     interval = openIntervalText(previous, bound),
@@ -643,7 +778,13 @@ object InequalitySolver {
                 ),
             )
             if (open.second) segments.add(Segment.open(previous, bound))
-            if (!point.isPole && relation.op.acceptsEquality) segments.add(Segment.point(bound))
+            val isRoot = scan.roots.any { it.value == point.value }
+            val pointValue = NumericEval.eval(difference, mapOf(variable to point.value))
+            val includePoint = pointValue.isFinite() && when {
+                isRoot -> relation.op.acceptsEquality
+                else -> satisfiesValue(pointValue, relation.op)
+            }
+            if (includePoint) segments.add(Segment.point(bound))
             previous = bound
         }
         val last = scan.signIn(previous?.value, null, relation.op)
@@ -657,6 +798,26 @@ object InequalitySolver {
             ),
         )
         if (last.second) segments.add(Segment.open(previous, null))
+
+        // A fixed scan cannot justify extending an accepted interval beyond its
+        // outer edge. With no observed zero there is no evidence that the
+        // interval ends, so fail explicitly instead of returning a truncated
+        // set as if it were global (for example ln(x) < 1000).
+        // A domain edge itself bounds an accepted run (for example the hole
+        // of (1/(x−2))⁻¹ at 2), so only an accepted *unbounded* run with no
+        // limiting point is suspect. Where the whole scan is defined and has
+        // no zero — an absolute value above a negative threshold, say — the
+        // constant sign is a complete answer, not a truncated one.
+        val observedSigns = signChart.map { it.sign }.filter { it != "zero" }.toSet()
+        val signChangedAtAnExcludedPoint = observedSigns.size > 1
+        if (scan.roots.isEmpty() && scan.poles.isNotEmpty() && !signChangedAtAnExcludedPoint &&
+            (firstAccepted == true || last.second)
+        ) {
+            return Outcome.Failure(
+                "The numerical scan reached the edge of its search range while the inequality was still " +
+                    "satisfied, so it cannot determine the complete solution set.",
+            )
+        }
 
         for (row in signChart) {
             steps.add(
@@ -686,6 +847,15 @@ object InequalitySolver {
         CompareOp.LE -> sign <= 0
         CompareOp.GE -> sign >= 0
         CompareOp.EQ -> sign == 0
+    }
+
+    private fun satisfiesValue(value: Double, op: CompareOp): Boolean = if (!value.isFinite()) false else {
+        val sign = when {
+            value > 0 -> 1
+            value < 0 -> -1
+            else -> 0
+        }
+        satisfies(sign, op)
     }
 
     private fun signText(sign: Int): String = when {

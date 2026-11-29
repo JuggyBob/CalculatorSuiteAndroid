@@ -17,8 +17,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.calcsuite.R
 import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.engine.calculus.Node
 import kotlin.math.abs
@@ -70,17 +73,24 @@ fun OdeGraph(
     var liveView by remember { mutableStateOf(view) }
     if (view != liveView) liveView = view
 
-    val describe = buildString {
-        append("The slope field of the differential equation")
-        rhs?.let { append(" y' = ").append(com.calcsuite.engine.calculus.NodePrinter.print(it)) }
-        if (curves.isNotEmpty()) {
-            append(". Showing ")
-            append(curves.size)
-            append(if (curves.size == 1) " solution curve" else " solution curves")
-            curves.forEach { append(", ").append(it.label) }
-        }
-        append(". Drag to pan and pinch to zoom.")
+    val prefix = stringResource(R.string.tools_calculus_ode_graph_cd_prefix)
+    val rhsPart = rhs?.let {
+        stringResource(
+            R.string.tools_calculus_ode_graph_cd_rhs,
+            com.calcsuite.engine.calculus.NodePrinter.print(it),
+        )
+    } ?: ""
+    val curvesPart = if (curves.isNotEmpty()) {
+        pluralStringResource(
+            R.plurals.tools_calculus_ode_graph_cd_curves,
+            curves.size,
+            curves.size,
+        ) + curves.joinToString("") { ", " + it.label }
+    } else {
+        ""
     }
+    val hint = stringResource(R.string.tools_calculus_ode_graph_cd_hint)
+    val describe = prefix + rhsPart + curvesPart + hint
 
     Box(
         modifier

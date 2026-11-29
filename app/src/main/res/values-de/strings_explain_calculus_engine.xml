@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Deutsche (de) Laufzeittexte für die Analysis-Kategorie. Diese Schlüssel
+     werden von CalculusExplanationRes aufgelöst, nicht von den gemeinsamen
+     ExplanationRes- oder EngineExplanationRes-Registern. Die Engines behalten
+     ihre kanonischen englischen Texte; nur die Compose-Anzeige löst diese
+     Übersetzungsträger auf. Formelschreibweise, Symbole, Variablennamen und
+     Zahlenwerte werden nicht übersetzt.
+-->
+<resources>
+    <!-- Verfahrensbeschriftungen und Grenzwerturteil. -->
+    <string name="explain_calculus_method_definite">Bestimmt</string>
+    <string name="explain_calculus_method_definite_simpson">Bestimmt (adaptive Simpson-Regel)</string>
+    <string name="explain_calculus_method_definite_simpson_unconverged">Bestimmt (adaptive Simpson-Regel — nicht vollständig konvergiert)</string>
+    <string name="explain_calculus_method_indefinite_not_elementary">Unbestimmt (nicht elementar)</string>
+    <string name="explain_calculus_method_limit_direct">Direktes Einsetzen</string>
+    <string name="explain_calculus_method_limit_numeric_both">Numerisch (von beiden Seiten)</string>
+    <string name="explain_calculus_method_limit_numeric_right">Numerisch (von rechts)</string>
+    <string name="explain_calculus_method_limit_numeric_left">Numerisch (von links)</string>
+    <string name="explain_calculus_method_limit_numeric_infinity">Numerisch (große x-Werte)</string>
+    <string name="explain_calculus_limit_value_does_not_exist">existiert nicht</string>
+
+    <!-- Integralrechnung. -->
+    <string name="explain_calculus_work_integral_equal_limits">Die Grenzen sind gleich, daher ist die Fläche unter der Kurve null.</string>
+    <string name="explain_calculus_work_integral_definite_range">∫ von %1$s bis %2$s von %3$s d%4$s</string>
+    <string name="explain_calculus_work_integral_adaptive_simpson">Das Intervall wird numerisch mit adaptiver Simpson-Verfeinerung integriert.</string>
+    <string name="explain_calculus_work_integral_refinement_limit">Die maximale Verfeinerungstiefe wurde erreicht, bevor das Fehlerziel erfüllt war; dieser Wert ist nur eine Schätzung.</string>
+    <string name="explain_calculus_work_integral_refinement_met">Die Verfeinerung hat das Fehlerziel erfüllt.</string>
+    <string name="explain_calculus_work_integral_result_approx">Ergebnis ≈ %1$s</string>
+    <string name="explain_calculus_work_integral_antiderivative_relation">Eine Stammfunktion F erfüllt F\'(%1$s) = %2$s.</string>
+    <string name="explain_calculus_work_integral_differentiate_check">Leiten Sie das Ergebnis ab, um es zu prüfen.</string>
+    <string name="explain_calculus_work_integral_indefinite_range">∫ %1$s d%2$s = %3$s + C</string>
+    <string name="explain_calculus_work_integral_no_elementary">%1$s hat keine elementare Stammfunktion.</string>
+    <string name="explain_calculus_work_integral_use_definite">Verwenden Sie das bestimmte Integral, um über ein Intervall einen numerischen Wert zu erhalten.</string>
+
+    <!-- Grenzwertrechnung. -->
+    <string name="explain_calculus_work_limit_continuous">Die Funktion ist an der Stelle stetig, daher lim = f(%1$s) = %2$s</string>
+    <string name="explain_calculus_work_limit_numeric_both">Direktes Einsetzen ergibt 0/0 oder einen undefinierten Wert, daher wird der Grenzwert numerisch von beiden Seiten gebildet.</string>
+    <string name="explain_calculus_work_limit_numeric_right">Direktes Einsetzen ergibt 0/0 oder einen undefinierten Wert, daher wird der Grenzwert numerisch von rechts gebildet.</string>
+    <string name="explain_calculus_work_limit_numeric_left">Direktes Einsetzen ergibt 0/0 oder einen undefinierten Wert, daher wird der Grenzwert numerisch von links gebildet.</string>
+    <string name="explain_calculus_work_limit_numeric_scales">Direktes Einsetzen ist undefiniert, daher wird der Grenzwert aus mehreren nahe gelegenen Abständen von beiden Seiten ermittelt.</string>
+    <string name="explain_calculus_work_limit_result">lim(%1$s → %2$s) = %3$s</string>
+    <string name="explain_calculus_work_limit_result_does_not_exist">lim(%1$s → %2$s) = existiert nicht</string>
+    <string name="explain_calculus_work_limit_infinity_sample">Ausgewertet bei x = ±10⁶, ±10⁷, …, um das Verhalten im Unendlichen zu beobachten.</string>
+    <string name="explain_calculus_work_limit_infinity_scales">Ausgewertet bei mehreren weit auseinanderliegenden Größenordnungen von x, um Konvergenz, Wachstum und Oszillation zu prüfen.</string>
+
+    <!-- Unendliche Reihen. -->
+    <string name="explain_calculus_work_series_range">∑ von %1$s bis %2$s von %3$s</string>
+    <string name="explain_calculus_work_series_p_rule">Eine p-Reihe konvergiert genau dann, wenn ihr Exponent kleiner als −1 ist.</string>
+    <string name="explain_calculus_work_series_sampled_terms">Glieder: %1$s, … , %2$s</string>
+    <string name="explain_calculus_work_series_necessary_condition">Eine notwendige Bedingung für Konvergenz ist, dass die Glieder gegen 0 streben.</string>
+    <string name="explain_calculus_work_series_partial_sum">Partialsumme = %1$s</string>
+    <string name="explain_calculus_work_series_terms_unreadable">Die Glieder konnten nicht ausgewertet werden</string>
+    <string name="explain_calculus_work_series_geometric_range">∑ von %1$s bis %2$s von r^%3$s mit r = %4$s</string>
+    <string name="explain_calculus_work_series_geometric_rule">Eine geometrische Reihe konvergiert, wenn |r| &lt; 1; hier ist |r| = %1$s.</string>
+    <string name="explain_calculus_work_series_ratio_test_diverges">Das Quotientenkriterium zeigt, dass die Glieder nicht kleiner werden, daher hat die Summe keinen endlichen Wert.</string>
+    <string name="explain_calculus_work_series_exact_sum">Exakte Summe = (r^%1$s − r^%2$s) ÷ (1 − r) = %3$s</string>
+
+    <!-- Taylor-Entwicklung. -->
+    <string name="explain_calculus_work_taylor_expansion">Maclaurin-/Taylor-Entwicklung von %1$s um %2$s = %3$s</string>
+    <string name="explain_calculus_work_taylor_constant">f(a) = %1$s</string>
+    <string name="explain_calculus_work_taylor_coefficient">(f^%1$d / %2$d!) = %3$s  →  %4$s</string>
+    <string name="explain_calculus_work_taylor_derivative_undefined">Die %1$d.-te Ableitung ist im Zentrum undefiniert.</string>
+
+    <!-- Summen und Produkte. -->
+    <string name="explain_calculus_work_sum_evaluated">%1$d Glieder ausgewertet → %2$s</string>
+    <string name="explain_calculus_work_sum_exact">Das Ergebnis ist exakt (konstantes Glied).</string>
+    <string name="explain_calculus_work_sum_numerical">Das Ergebnis entsteht durch numerische Akkumulation.</string>
+    <string name="explain_calculus_work_product_range">∏ von %1$s bis %2$s von %3$s</string>
+    <string name="explain_calculus_work_product_evaluated">%1$d Faktoren ausgewertet → %2$s</string>
+
+    <!-- Nullstellensuche. -->
+    <string name="explain_calculus_work_roots_scanned">Das Intervall [%1$s, %2$s] wurde auf Vorzeichenwechsel von %3$s = 0 abgesucht.</string>
+    <string name="explain_calculus_work_roots_bisection">Jedes Intervall wird durch Bisektion verfeinert.</string>
+    <string name="explain_calculus_work_roots_none">In diesem Intervall wurde keine Nullstelle gefunden — versuchen Sie einen größeren Bereich.</string>
+    <string name="explain_calculus_work_roots_found">%1$d Nullstelle(n) gefunden.</string>
+
+    <!-- Stationäre Punkte. -->
+    <string name="explain_calculus_work_extrema_derivative">Ableiten: f\'(x) = %1$s.</string>
+    <string name="explain_calculus_work_extrema_stationary_condition">Stationäre Punkte erfüllen f\'(x) = 0 innerhalb von [%1$s, %2$s].</string>
+    <string name="explain_calculus_work_extrema_second_derivative">Jeder wird mit der zweiten Ableitung f\'\'(x) klassifiziert.</string>
+    <string name="explain_calculus_work_extrema_classification_detail">Jeder wird mit f\'\'(x) klassifiziert; ist diese null, werden höhere Ableitungen und der Vorzeichenwechsel von f\'(x) geprüft.</string>
+    <string name="explain_calculus_work_extrema_none">In diesem Intervall wurde kein Stationärpunkt gefunden.</string>
+    <string name="explain_calculus_work_extrema_found">%1$d Stationärpunkt(e) gefunden.</string>
+
+    <!-- Beschriftungen für komplexe Singularitäten. -->
+    <string name="explain_calculus_singularity_regular">Regulärer Punkt</string>
+    <string name="explain_calculus_singularity_removable">Hebbare Singularität</string>
+    <string name="explain_calculus_singularity_simple_pole">Einfacher Pol</string>
+    <string name="explain_calculus_singularity_pole">Pol</string>
+    <string name="explain_calculus_singularity_essential">Wesentliche Singularität</string>
+    <string name="explain_calculus_singularity_unknown">Nicht klassifiziert</string>
+
+    <!-- Arten von partiellen Differentialgleichungen und ihre Beschreibungen. -->
+    <string name="explain_calculus_pde_kind_heat_short">Wärme</string>
+    <string name="explain_calculus_pde_kind_wave_short">Welle</string>
+    <string name="explain_calculus_pde_kind_laplace_short">Laplace</string>
+    <string name="explain_calculus_pde_kind_poisson_short">Poisson</string>
+    <string name="explain_calculus_pde_kind_heat_description">Wärme breitet sich entlang eines Stabs aus. Die zweite Differenz im Raum und die erste Differenz in der Zeit bestimmen den nächsten Wert.</string>
+    <string name="explain_calculus_pde_kind_wave_description">Eine Saite oder eine Welle breitet sich entlang einer Linie aus. Die Aktualisierung verwendet den aktuellen Wert, seine beiden Nachbarn und den vorherigen Wert in der Zeit.</string>
+    <string name="explain_calculus_pde_kind_laplace_description">Ein stationärer Zustand ohne Quelle. Der Wert an jedem inneren Punkt ist der Mittelwert seiner vier Nachbarn.</string>
+    <string name="explain_calculus_pde_kind_poisson_description">Ein stationärer Zustand mit einer Quelle. Der Wert an jedem inneren Punkt ist der Mittelwert seiner vier Nachbarn, abzüglich der Quelle.</string>
+
+    <!-- Klassifizierung von partiellen Differentialgleichungen und ihre Bedeutung. -->
+    <string name="explain_calculus_pde_class_elliptic_label">Elliptisch</string>
+    <string name="explain_calculus_pde_class_parabolic_label">Parabolisch</string>
+    <string name="explain_calculus_pde_class_hyperbolic_label">Hyperbolisch</string>
+    <string name="explain_calculus_pde_class_unknown_label">Nicht klassifizierbar</string>
+    <string name="explain_calculus_pde_class_elliptic_meaning">Der Wert an einem Punkt ist ein Mittelwert seiner Nachbarn, und das Problem hat einen eindeutigen stationären Zustand.</string>
+    <string name="explain_calculus_pde_class_parabolic_meaning">Die Gleichung beschreibt einen Prozess, der sich in eine Richtung ausbreitet, etwa Wärme, die entlang eines Stabs diffundiert.</string>
+    <string name="explain_calculus_pde_class_hyperbolic_meaning">Die Gleichung beschreibt eine Welle, und die Information wandert entlang der Charakteristiken.</string>
+    <string name="explain_calculus_pde_class_unknown_meaning">Die Koeffizienten beschreiben keine Gleichung zweiter Ordnung.</string>
+
+    <!-- Verfahrensbeschriftungen für partielle Differentialgleichungen. -->
+    <string name="explain_calculus_pde_method_heat">Vorwärtsdifferenzen in der Zeit, zentrale Differenzen im Raum</string>
+    <string name="explain_calculus_pde_method_wave">Das übliche Drei-Zeitpunkt-Schema für die Wellengleichung</string>
+    <string name="explain_calculus_pde_method_relaxation">Wiederholte Relaxation (Gauß–Seidel-Durchgang) auf dem Gitter</string>
+
+    <!-- Rechenweg für eindimensionale partielle Differentialgleichungen. -->
+    <string name="explain_calculus_pde_step_space_grid">Das Intervall [0, %1$s] wird in %2$d gleiche Teile geteilt, daher Δx = %3$s.</string>
+    <string name="explain_calculus_pde_step_time_grid">Der Zeitbereich [0, %1$s] wird in %2$d Schritte geteilt, daher Δt = %3$s.</string>
+    <string name="explain_calculus_pde_step_heat_update_intro">Für die Wärmeleitungsgleichung lautet die Aktualisierung</string>
+    <string name="explain_calculus_pde_step_heat_update_formula">%1$suᵢ^{n+1} = uᵢⁿ + r·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  mit r = α·Δt ÷ Δx².</string>
+    <string name="explain_calculus_pde_step_heat_r">Hier ist r = %1$s.</string>
+    <string name="explain_calculus_pde_step_wave_update_intro">Für die Wellengleichung lautet die Aktualisierung</string>
+    <string name="explain_calculus_pde_step_wave_update_formula">%1$suᵢ^{n+1} = 2·uᵢⁿ − uᵢ^{n−1} + s²·(uᵢ₊₁ⁿ − 2·uᵢⁿ + uᵢ₋₁ⁿ),  mit s = c·Δt ÷ Δx.</string>
+    <string name="explain_calculus_pde_step_wave_s">Hier ist s = %1$s.</string>
+    <string name="explain_calculus_pde_step_stability_holds">Die Stabilitätsbedingung ist erfüllt: %1$s ≤ %2$s.</string>
+    <string name="explain_calculus_pde_step_stability_fails">Die Stabilitätsbedingung ist nicht erfüllt: %1$s liegt über %2$s. Das Ergebnis würde divergieren, daher ist ein kleinerer Zeitschritt erforderlich.</string>
+    <string name="explain_calculus_pde_step_wave_rest">Es wurde keine Anfangsgeschwindigkeit angegeben, daher beginnt die Welle in Ruhe.</string>
+    <string name="explain_calculus_pde_step_wave_velocity">Die Anfangsgeschwindigkeit wird im ersten Schritt über die Taylor-Entwicklung zweiter Ordnung der Lösung berücksichtigt.</string>
+    <string name="explain_calculus_pde_step_boundary">Die Randwerte %1$s und %2$s werden bei jedem Schritt an den Enden festgehalten, sodass die Randbedingungen exakt erfüllt sind.</string>
+    <string name="explain_calculus_pde_step_approximation">Das Ergebnis ist eine numerische Näherung; das Finite-Differenzen-Verfahren hat einen Abbruchfehler der Ordnung Δx² im Raum.</string>
+
+    <!-- Rechenweg für zweidimensionale partielle Differentialgleichungen. -->
+    <string name="explain_calculus_pde_step_square_grid">Das Quadrat [0, %1$s]² wird in jeder Richtung in %2$d gleiche Teile geteilt, daher h = %3$s.</string>
+    <string name="explain_calculus_pde_step_average_laplace">An jedem inneren Punkt besagt die Gleichung, dass der Wert der Mittelwert der vier Nachbarn ist.</string>
+    <string name="explain_calculus_pde_step_average_poisson">An jedem inneren Punkt besagt die Gleichung, dass der Wert der Mittelwert der vier Nachbarn abzüglich der Quelle an diesem Punkt ist.</string>
+    <string name="explain_calculus_pde_step_relaxation">Die Relaxation wurde wiederholt, bis die größte Änderung zwischen aufeinanderfolgenden Durchläufen unter %1$s fiel, nach %2$d Durchläufen.</string>
+    <string name="explain_calculus_pde_step_steady_approximation">Das Ergebnis ist eine numerische Näherung des stationären Zustands.</string>
+</resources>

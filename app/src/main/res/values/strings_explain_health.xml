@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) prose for Health FormulaCard explanations. Unit identities
+    and numeric constants are passed as explicit positional arguments (%1$s,
+    %2$s, ...) so notation stays unchanged. Variable meanings in this category
+    are already stringResource-backed. Translation agents add the same keys
+    under values-<locale>.
+-->
+<resources>
+    <string name="explain_health_bmi_explanation">The imperial constant %1$s folds in the exact unit definitions (%2$s), so both forms give the same BMI for the same person. The category bands are applied to the BMI rounded to one decimal place.</string>
+    <string name="explain_health_calorie_explanation">1 MET is resting metabolism (%1$s). Gross includes that resting share, net is the activity\'s own cost.</string>
+    <string name="explain_health_bodyfat_explanation">US Navy circumference regressions (Hodgdon–Beckett). The published constants are defined with measurements in inches, so centimetre inputs are converted (%1$s) before the formula is evaluated.</string>
+
+    <!-- Engine-generated prose, resolved at the Compose seam with per-item English fallback -->
+    <string name="explain_health_bmi_note_who" formatted="false">WHO adult classification: underweight below 18.5, healthy range 18.5 – 24.9, overweight 25.0 – 29.9, obesity class 1 at 30.0 – 34.9, class 2 at 35.0 – 39.9, class 3 at 40.0 and above.</string>
+    <string name="explain_health_bmi_note_screening" formatted="false">BMI is a screening measure based on height and mass only; it is not a diagnosis and does not describe body composition.</string>
+    <string name="explain_health_bmi_note_minor" formatted="false">The adults-only weight classification does not apply to people under 18. BMI for children and adolescents is interpreted against age- and sex-specific growth charts, which this tool does not implement. The value shown is the same height/mass relationship, without a category.</string>
+    <string name="explain_health_bmi_note_band">This value falls in the "%1$s" band (%2$s).</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">Category boundaries are applied to the BMI rounded to one decimal place.</string>
+    <string name="explain_health_body_fat_method" formatted="false">US Navy circumference method (Hodgdon–Beckett regressions)</string>
+    <string name="explain_health_body_fat_limitation_0" formatted="false">Circumference estimates carry a measurement error of roughly ±3–4 percentage points.</string>
+    <string name="explain_health_body_fat_limitation_1" formatted="false">Accuracy differs by sex, age and ethnicity; the regressions were fitted on specific populations.</string>
+    <string name="explain_health_body_fat_limitation_2" formatted="false">The formula is statistically unreliable at the extremes (very low or very high body fat).</string>
+    <string name="explain_health_body_fat_limitation_3" formatted="false">This estimate is informational and is not a diagnosis or medical assessment.</string>
+    <string name="explain_health_body_fat_note_inches" formatted="false">Published constants are defined for measurements in inches; centimetre inputs are converted (1 in = 2.54 cm) before the regression is evaluated.</string>
+    <string name="explain_health_body_fat_note_clamped">The raw estimate (%1$s%%) fell below the formula\'s reliable floor and is reported as %2$s%%; the value is unreliable at this extreme.</string>
+    <string name="explain_health_body_fat_note_mass" formatted="false">Lean and fat mass are derived from the estimated percentage and the supplied body mass.</string>
+    <string name="explain_health_calorie_note_source">MET values are taken from the %1$s (representative values by activity class).</string>
+    <string name="explain_health_calorie_note_variability" formatted="false">Energy expenditure varies with fitness, technique, terrain and body composition; treat this as an informational estimate, not a measurement.</string>
+    <string name="explain_health_calorie_note_gross_net" formatted="false">Gross expenditure includes the energy you would have spent at rest; net expenditure subtracts one MET (3.5 mL O₂/kg/min, ≈ 1 kcal/kg/h).</string>
+    <string name="explain_health_calorie_note_negative" formatted="false">Net expenditure is negative because the MET value is below 1 (less than resting metabolism).</string>
+
+    <!-- Device-scoped A/C/D: BMI validation, body-fat formula, token resources -->
+    <string name="explain_health_bmi_validation_height_range">Height must be between 50 cm and 250 cm</string>
+    <string name="explain_health_bmi_validation_height_positive">Height must be greater than zero</string>
+    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(abdomen − neck) − 70.041·log₁₀(height) + 36.76\n%2$s: %%BF = 163.205·log₁₀(waist + hip − neck) − 97.684·log₁₀(height) − 78.387</string>
+    <string name="explain_health_calorie_var_energy">energy</string>
+</resources>

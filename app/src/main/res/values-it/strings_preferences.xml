@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Testi italiani delle schermate delle preferenze e dei selettori.
+    Nomi nativi delle lingue, bandiere, nomi dei caratteri, esempi matematici
+    e token di formato restano invariati, come nel file inglese.
+-->
+<resources>
+    <!-- Hub impostazioni e titoli delle pagine -->
+    <string name="settings_page_settings">Impostazioni</string>
+    <string name="settings_page_preferences">Preferenze</string>
+    <string name="settings_page_calculation">Calcolo</string>
+    <string name="settings_page_history_and_data">Cronologia e dati</string>
+    <string name="settings_page_about">Informazioni su CalcSuite</string>
+    <string name="settings_page_support">Assistenza</string>
+
+    <string name="settings_preferences_description">Lingua, carattere, tema e colori</string>
+    <string name="settings_calculation_description">Angolo, precisione, separatori e feedback aptico</string>
+    <string name="settings_about_description">Versione %1$s e cosa è cambiato</string>
+    <string name="settings_support_description">Iscriviti ai canali che sostengono il progetto</string>
+
+    <!-- Conferma cancellazione cronologia -->
+    <string name="settings_clear_history_title">Cancella tutta la cronologia?</string>
+    <plurals name="settings_clear_history_message">
+        <item quantity="one">Questa operazione elimina definitivamente %1$d calcolo salvato.</item>
+        <item quantity="many">Questa operazione elimina definitivamente %1$d calcoli salvati.</item>
+        <item quantity="other">Questa operazione elimina definitivamente %1$d calcoli salvati.</item>
+    </plurals>
+    <string name="settings_clear_all">Cancella tutto</string>
+
+    <!-- Cronologia e dati -->
+    <string name="settings_history_section">Cronologia</string>
+    <string name="settings_saved_calculations">Calcoli salvati</string>
+    <string name="settings_history_private">La cronologia non lascia mai il tuo dispositivo</string>
+    <plurals name="settings_history_count">
+        <item quantity="one">%1$d calcolo salvato</item>
+        <item quantity="many">%1$d calcoli salvati</item>
+        <item quantity="other">%1$d calcoli salvati</item>
+    </plurals>
+    <string name="settings_clear_all_history">Cancella tutta la cronologia</string>
+    <string name="settings_data_sources">Fonti dei dati</string>
+    <string name="settings_currency_sources_note">La conversione valutaria usa i tassi di riferimento giornalieri di open.er-api.com, memorizzati su questo dispositivo per l\'uso offline. I tassi di riferimento possono differire dai tassi, dalle commissioni e dagli spread applicati da banche, emittenti di carte o servizi di cambio.</string>
+    <string name="settings_local_only_note">Tutti gli altri calcoli vengono eseguiti interamente sul tuo dispositivo.</string>
+
+    <!-- Informazioni e piè di pagina con la versione -->
+    <string name="settings_about_row_label">Informazioni su Calc Suite</string>
+    <string name="settings_about_row_description">La versione installata, l\'ultima release e cosa è cambiato</string>
+    <string name="settings_open">Apri</string>
+    <string name="settings_version_footer">Calc Suite %1$s · %2$s su %3$s</string>
+    <plurals name="settings_tool_count">
+        <item quantity="one">%1$d strumento</item>
+        <item quantity="many">%1$d strumenti</item>
+        <item quantity="other">%1$d strumenti</item>
+    </plurals>
+    <plurals name="settings_category_count">
+        <item quantity="one">%1$d categoria</item>
+        <item quantity="many">%1$d categorie</item>
+        <item quantity="other">%1$d categorie</item>
+    </plurals>
+
+    <!-- Problemi del programma di installazione mostrati nella pagina Informazioni -->
+    <string name="settings_install_open_failed">Impossibile aprire il programma di installazione su questo telefono.</string>
+    <string name="settings_install_settings_failed">Impossibile aprire le impostazioni del telefono.</string>
+
+    <!-- Preferenze: lingua e carattere -->
+    <string name="pref_language">Lingua</string>
+    <string name="pref_font">Carattere</string>
+    <string name="pref_font_search_placeholder">Cerca caratteri</string>
+    <string name="pref_search_clear_cd">Cancella la ricerca</string>
+    <string name="pref_font_no_results">Nessun carattere trovato</string>
+    <string name="pref_selected_cd">Selezionato</string>
+
+    <!-- Preferenze: tema, colori di sistema e colore d'accento -->
+    <string name="pref_theme">Tema</string>
+    <string name="pref_theme_system">Sistema</string>
+    <string name="pref_theme_light">Chiaro</string>
+    <string name="pref_theme_dark">Scuro</string>
+    <string name="pref_theme_amoled">AMOLED</string>
+    <string name="pref_system_colours">Usa i colori di sistema</string>
+    <string name="pref_system_colours_description">Segui la palette dello sfondo di Android (Android 12+)</string>
+    <string name="pref_accent_colour">Colore d\'accento</string>
+    <string name="pref_accent_colour_description">Il colore usato per pulsanti, evidenziazioni e curve dei grafici.</string>
+    <string name="pref_accent_custom">Colore personalizzato</string>
+    <string name="pref_accent_default">Torna al verde predefinito</string>
+    <string name="pref_accent_in_use_cd">%1$s, in uso</string>
+    <string name="pref_cancel">Annulla</string>
+
+    <!-- Preferenze: calcolo -->
+    <string name="pref_angle">Unità angolare predefinita</string>
+    <string name="pref_angle_degrees">Gradi</string>
+    <string name="pref_angle_radians">Radianti</string>
+    <string name="pref_angle_gradians">Gradianti</string>
+    <string name="pref_precision">Precisione del risultato</string>
+    <plurals name="pref_precision_value">
+        <item quantity="one">%1$d cifra significativa</item>
+        <item quantity="many">%1$d cifre significative</item>
+        <item quantity="other">%1$d cifre significative</item>
+    </plurals>
+    <string name="pref_thousands_separators">Separatori delle migliaia</string>
+    <string name="pref_thousands_separators_description">Raggruppa le cifre dei numeri grandi per leggerli più facilmente</string>
+    <string name="pref_separator_style">Stile del separatore</string>
+    <string name="pref_large_numbers">Ora i numeri grandi si mostrano così: %1$s</string>
+    <string name="pref_separator_note">Influisce solo su come vengono mostrati i risultati. Puoi ancora digitare, incollare e calcolare con 1,234.56 o 1 234,56 come preferisci — il punto decimale segue sempre la regione del dispositivo.</string>
+    <string name="pref_separator_conflict">La tua regione usa &quot;%1$s&quot; come punto decimale, che è anche il separatore che hai scelto. Un numero con decimali raggruppati come 1%1$s234%1$s56 non può essere digitato senza ambiguità — scegli un altro separatore se riscrivi spesso i risultati.</string>
+    <string name="pref_haptics">Feedback aptico</string>
+    <string name="pref_haptics_description">Vibra leggermente quando premi i tasti della calcolatrice</string>
+
+    <!-- Nomi delle opzioni del separatore delle migliaia (i glifi restano nel codice) -->
+    <string name="sep_auto">Automatico</string>
+    <string name="sep_comma">Virgola</string>
+    <string name="sep_period">Punto</string>
+    <string name="sep_space">Spazio</string>
+    <string name="sep_apostrophe">Apostrofo</string>
+
+    <!-- Nomi dei colori predefiniti e foglio del colore personalizzato -->
+    <string name="accent_green">Verde</string>
+    <string name="accent_blue">Blu</string>
+    <string name="accent_teal">Verde acqua</string>
+    <string name="accent_purple">Viola</string>
+    <string name="accent_rose">Rosa</string>
+    <string name="accent_orange">Arancione</string>
+    <string name="accent_slate">Grigio ardesia</string>
+    <string name="accent_picker_title">Colore d\'accento personalizzato</string>
+    <string name="accent_chosen_cd">Il colore scelto</string>
+    <string name="accent_hue">Tonalità</string>
+    <string name="accent_invalid_hex">Questo non è un colore. Usa #RRGGBB.</string>
+    <string name="accent_hexadecimal">Esadecimale</string>
+    <string name="accent_use_this_colour">Usa questo colore</string>
+    <string name="accent_picker_cd">Il selettore del colore</string>
+
+    <!-- Categorie generiche dei caratteri di sistema; i nomi commerciali restano nel codice. -->
+    <string name="font_system_sans">Sans serif di sistema</string>
+    <string name="font_system_serif">Serif di sistema</string>
+    <string name="font_system_monospace">Monospaziato di sistema</string>
+    <string name="font_system_cursive">Corsivo di sistema</string>
+</resources>

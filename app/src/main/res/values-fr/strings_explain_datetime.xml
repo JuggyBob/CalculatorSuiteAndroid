@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Prose française (fr-FR) pour les cartes d\'explication des outils de dates et heures.
+    Les notations de dates qui doivent rester neutres sur le plan linguistique sont
+    transmises comme argument positionnel %1$s. Les agents de traduction ajoutent
+    les mêmes clés sous values-<locale>.
+-->
+<resources>
+    <string name="explain_datetime_age_explanation">Les années et les mois utilisent le calcul calendaire (un mois n\'est pas un nombre fixe de jours). Les totaux sont des durées écoulées exactes de la date de naissance à la date de référence ; le jour lui-même n\'est compté comme complet qu\'une fois son temps écoulé.</string>
+    <string name="explain_datetime_datemath_explanation">Les mois et les années utilisent le calcul calendaire : 31 janvier + 1 mois donne le 29 février une année bissextile et le 28 février sinon (le jour est ramené à la fin du mois). Les semaines, les jours et l\'heure sont ensuite ajoutés exactement. Lorsqu\'une heure de début est fournie, le résultat à durée fixe ajoute des secondes exactes sur la chronologie : les deux ne diffèrent que si un changement d\'heure saisonnier tombe dans l\'intervalle.</string>
+    <string name="explain_datetime_interval_explanation">Les deux lignes répondent à des questions différentes : l\'intervalle calendaire correspond à la façon dont on compte les dates (%1$s vaut 2 mois), tandis que les totaux écoulés mesurent le temps exact entre les deux instants. Les jours ouvrés comptent les dates du lundi au vendredi de la date de début (incluse) à la date de fin (exclue) ; aucun calendrier de jours fériés n\'est utilisé, donc les jours fériés ne sont pas soustraits.</string>
+
+    <!-- Prose générée par le moteur, résolue à l\'interface Compose avec un repli anglais par élément -->
+    <string name="explain_datetime_age_note_calendar" formatted="false">Les années, les mois et les jours forment une période calendaire (unités accomplies) et non une somme de mois de durée fixe.</string>
+    <string name="explain_datetime_age_note_totals" formatted="false">Les totaux de jours/semaines/mois sont des comptages exacts du temps écoulé ; les mois calendaires comptent de 28 à 31 jours.</string>
+    <string name="explain_datetime_age_note_leap_day" formatted="false">Pour une personne née le 29 février : lors des années ordinaires, l\'anniversaire suivant est compté le 1er mars (convention documentée de ce moteur).</string>
+    <string name="explain_datetime_age_note_next_year">Le prochain anniversaire aura lieu en %1$s.</string>
+    <string name="explain_datetime_datemath_clamp_note" formatted="false">Le calcul en années/mois conduirait à un jour qui n\'existe pas dans le mois visé ; le résultat est donc ramené au dernier jour de ce mois.</string>
+    <string name="explain_datetime_datemath_note_calendar" formatted="false">Le mode calendaire conserve l\'heure locale affichée : ajouter des jours conduit à la même heure de la journée, si bien qu\'un jour calendaire franchissant un changement d\'heure saisonnier peut durer 23 ou 25 heures.</string>
+    <string name="explain_datetime_datemath_note_fixed" formatted="false">Le mode à durée fixe ajoute des secondes exactes sur la chronologie (une semaine vaut 7 × 24 h, un jour 24 h) ; les deux modes donnent le même résultat sauf si un changement d\'heure saisonnier survient dans l\'intervalle.</string>
+    <string name="explain_datetime_datemath_note_no_fixed" formatted="false">Le mode à durée fixe n\'est pas défini pour les décalages en années/mois, car les mois calendaires n\'ont pas de durée fixe ; seul le mode calendaire s\'applique.</string>
+    <string name="explain_datetime_datemath_note_dst">Dans %1$s, le résultat calendaire est %2$s de temps réel, tandis que le résultat à durée fixe est %3$s après la date de début (changement d\'heure saisonnier dans l\'intervalle).</string>
+    <string name="explain_datetime_datemath_note_coincide">Dans %1$s, le résultat calendaire et le résultat à durée fixe coïncident (aucun changement d\'heure saisonnier dans l\'intervalle).</string>
+    <string name="explain_datetime_datemath_note_zero" formatted="false">Le décalage est nul ; le résultat est donc égal à la date de début.</string>
+    <string name="explain_datetime_interval_note_calendar" formatted="false">L\'intervalle calendaire (années/mois/jours) compte des unités calendaires entières ; les totaux écoulés de jours/heures/minutes/secondes mesurent le temps exact entre les deux instants.</string>
+    <string name="explain_datetime_interval_note_weeks" formatted="false">Les semaines et les jours décomposent le total de jours écoulés (semaines = jours / 7, reste = jours % 7).</string>
+    <string name="explain_datetime_interval_note_business" formatted="false">Les jours ouvrés comptent les dates du lundi au vendredi de la date de début (incluse) à la date de fin (exclue), sans calendrier de jours fériés ; les jours fériés ne sont pas soustraits.</string>
+    <string name="explain_datetime_interval_note_same" formatted="false">Les deux instants sont identiques ; toutes les différences sont donc nulles.</string>
+    <string name="explain_datetime_interval_note_times" formatted="false">L\'intervalle calendaire et le total de jours écoulés diffèrent ici car les deux moments ne tombent pas tous deux à minuit.</string>
+    <string name="explain_datetime_interval_note_months" formatted="false">Les mois sont des mois calendaires (28–31 jours) ; la partie années/mois de l\'intervalle calendaire ne correspond donc pas à un nombre entier de mois de durée fixe.</string>
+
+    <!-- Device-scoped C : corps des FormulaCard, avec les notations laissées telles quelles -->
+    <string name="explain_datetime_age_formula">âge exact = années, mois et jours accomplis entre les deux dates\ntotaux = jours / semaines / mois écoulés exacts</string>
+    <string name="explain_datetime_interval_formula">intervalle calendaire = années / mois / jours entiers entre les dates\ntemps écoulé total = jours / heures / minutes / secondes exacts</string>
+    <string name="explain_datetime_datemath_formula">calendaire : ajoutez d\'abord les années/mois, puis les semaines/jours/l\'heure\najustement jour/mois : min(jour, dernier jour du mois visé)</string>
+</resources>

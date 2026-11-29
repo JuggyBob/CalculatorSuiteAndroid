@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fehlermeldungen der Finanz-Engine (kanonische Werte Englisch / en-GB).
+    Die Finance-Agenten ergänzen hier nur weitere Strings; ändern Sie niemals
+    einen bestehenden Wert, da er der byte-genaue Fallback für JVM-Assertions
+    ist. Ergänzen Sie in derselben Änderung den passenden Eintrag in
+    EngineErrorResFinance.IDS.
+    Schlüsselbenennung: error_finance_<tool>_<code>.
+-->
+<resources>
+    <!-- CurrencyEngine -->
+    <string name="error_finance_currency_unknown_currency">Unbekannte Währung %1$s</string>
+    <string name="error_finance_currency_amount_negative">Der Betrag darf nicht negativ sein</string>
+    <string name="error_finance_currency_no_rate">Für %1$s ist kein Wechselkurs verfügbar</string>
+    <string name="error_finance_currency_rate_not_positive">Der Kurs für %1$s ist nicht positiv</string>
+    <string name="error_finance_currency_starting_rate_zero">Der Ausgangskurs ist null</string>
+
+    <!-- CurrencyRepository / RateParser -->
+    <string name="error_finance_rates_provider_error">Der Kursanbieter hat einen Fehler gemeldet</string>
+    <string name="error_finance_rates_data_missing">In der Antwort des Anbieters fehlten die Kursdaten</string>
+    <string name="error_finance_rates_no_usable_rates">Der Anbieter hat keine verwertbaren Kurse zurückgegeben</string>
+    <string name="error_finance_rates_unreadable">Die Wechselkursdaten konnten nicht gelesen werden</string>
+    <string name="error_finance_rates_no_rate">Für %1$s ist kein Kurs verfügbar</string>
+    <string name="error_finance_rates_rate_zero">Der Kurs für %1$s ist null</string>
+    <string name="error_finance_rates_invalid_code">Wählen Sie einen Währungscode aus drei Buchstaben</string>
+    <string name="error_finance_rates_http_error">Der Wechselkursdienst hat HTTP %1$s zurückgegeben</string>
+    <string name="error_finance_rates_no_internet">Keine Internetverbindung</string>
+    <string name="error_finance_rates_timeout">Die Anfrage an den Wechselkursdienst hat das Zeitlimit überschritten</string>
+    <string name="error_finance_rates_unreachable">Der Wechselkursdienst ist nicht erreichbar</string>
+
+    <!-- InterestEngine -->
+    <string name="error_finance_interest_contribution_negative">Der Einzahlungsbetrag darf nicht negativ sein</string>
+    <string name="error_finance_interest_contribution_continuous">Regelmäßige Einzahlungen benötigen eine periodische Häufigkeit, keine stetige Verzinsung</string>
+    <string name="error_finance_interest_result_overflow">Das Ergebnis ist zu groß, um dargestellt zu werden</string>
+    <string name="error_finance_interest_contribution_rate_overflow">Die Einzahlungsrate ist nicht darstellbar</string>
+    <string name="error_finance_interest_effective_rate_overflow">Der effektive Zinssatz ist nicht darstellbar</string>
+    <string name="error_finance_interest_rate_negative">Der Zinssatz darf nicht negativ sein</string>
+    <string name="error_finance_interest_principal_negative">Das Kapital darf nicht negativ sein</string>
+    <string name="error_finance_interest_duration_negative">Die Dauer darf nicht negativ sein</string>
+
+    <!-- LoanEngine -->
+    <string name="error_finance_loan_principal_positive">Das Kapital muss größer als null sein</string>
+    <string name="error_finance_loan_rate_negative">Der Zinssatz darf nicht negativ sein</string>
+    <string name="error_finance_loan_ppy_range">Die Anzahl der Zahlungen pro Jahr muss zwischen 1 und 366 liegen</string>
+    <string name="error_finance_loan_extra_negative">Die zusätzliche Zahlung darf nicht negativ sein</string>
+    <string name="error_finance_loan_oneoff_negative">Die einmalige Sonderzahlung darf nicht negativ sein</string>
+    <string name="error_finance_loan_term_or_payments">Geben Sie eine Laufzeit oder eine Anzahl von Zahlungen ein</string>
+    <string name="error_finance_loan_term_negative">Die Laufzeit darf nicht negativ sein</string>
+    <string name="error_finance_loan_at_least_one_payment">Das Darlehen muss mindestens eine Zahlung haben</string>
+    <string name="error_finance_loan_term_too_long">Die Laufzeit ist zu lang (höchstens %1$s Zahlungen)</string>
+    <string name="error_finance_loan_oneoff_period_range">Der Zeitpunkt der einmaligen Zahlung muss zwischen 1 und %1$s liegen</string>
+    <string name="error_finance_loan_principal_min">Das Kapital muss mindestens 0,01 betragen</string>
+    <string name="error_finance_loan_payment_rounds_to_zero">Die Zahlung wird auf null gerundet; erhöhen Sie das Kapital oder verkürzen Sie die Laufzeit</string>
+    <string name="error_finance_loan_payment_below_interest">Die periodische Zahlung deckt die Zinsen nicht; prüfen Sie Zinssatz und Laufzeit</string>
+    <string name="error_finance_loan_not_amortising">Das Darlehen wird mit diesen Zahlungen nicht getilgt; prüfen Sie die Eingaben</string>
+
+    <!-- TaxEngine -->
+    <string name="error_finance_tax_components_required">Fügen Sie mindestens eine Steuerkomponente hinzu</string>
+    <string name="error_finance_tax_amount_negative">Der Betrag darf nicht negativ sein</string>
+    <string name="error_finance_tax_rate_negative">Der Steuersatz darf nicht negativ sein</string>
+
+    <!-- TipEngine -->
+    <string name="error_finance_tip_bill_negative">Die Rechnung darf nicht negativ sein</string>
+    <string name="error_finance_tip_tax_negative">Die Steuer darf nicht negativ sein</string>
+    <string name="error_finance_tip_percentage_negative">Der Trinkgeldprozentsatz darf nicht negativ sein</string>
+    <string name="error_finance_tip_at_least_one_person">Es ist mindestens eine Person erforderlich</string>
+    <string name="error_finance_tip_max_people">Höchstens %1$s Personen können sich eine Rechnung teilen</string>
+    <string name="error_finance_tip_total_overflow">Der Rechnungsbetrag ist zu groß, um ihn aufzuteilen</string>
+
+    <!-- UnitPriceEngine -->
+    <string name="error_finance_unit_price_quantity_positive">Die Menge muss größer als null sein</string>
+    <string name="error_finance_unit_price_price_negative">Der Preis darf nicht negativ sein</string>
+    <string name="error_finance_unit_price_discount_range">Der Rabatt muss zwischen 0 und 100 liegen</string>
+    <string name="error_finance_unit_price_products_required">Fügen Sie mindestens ein Produkt zum Vergleich hinzu</string>
+    <string name="error_finance_unit_price_cross_dimension">%1$s wird in %2$s (%3$s) gemessen; es kann nicht mit %4$s (%5$s) verglichen werden</string>
+    <string name="error_finance_unit_price_rejected">%1$s: %2$s</string>
+    <string name="error_finance_unit_price_none_comparable">Es konnten keine Produkte verglichen werden</string>
+</resources>

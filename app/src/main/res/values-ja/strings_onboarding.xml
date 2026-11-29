@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    初回起動時のウェルカムテキスト。記号と数式は翻訳しません。検索例は日本語のキーワードです。
+    キーは英語版と同一です。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
+    <!-- ナビゲーションとスクリーンリーダーのラベル -->
+    <string name="onboarding_skip">スキップ</string>
+    <string name="onboarding_previous">前へ</string>
+    <string name="onboarding_next">次へ</string>
+    <string name="onboarding_get_started">始める</string>
+    <string name="onboarding_page_indicator">%2$d ページ中 %1$d ページ</string>
+
+    <!-- 1 ページ目：ようこそ -->
+    <string name="onboarding_page1_eyebrow">ようこそ</string>
+    <string name="onboarding_page1_title">すべての電卓を、この一つのアプリに</string>
+    <string name="onboarding_page1_body">必要なときにすぐ使える四則演算と、電話のキーパッドでは対応できない作業のための専用ツール %1$d 個を備えています。</string>
+    <string name="onboarding_page1_bullet_preview">計算結果をリアルタイムで確認できる、使いやすい日常の電卓</string>
+    <string name="onboarding_page1_bullet_tools">名前やキーワードで検索できる専門ツール %1$d 個</string>
+    <string name="onboarding_page1_bullet_history">保存された履歴から、昨日の計算もすぐに見つけられます</string>
+    <!-- 純粋な記号のため、「=」のキャプションは翻訳しません。 -->
+
+    <!-- 2 ページ目：整理 -->
+    <string name="onboarding_page2_eyebrow">整理</string>
+    <plurals name="onboarding_page2_title">
+        <item quantity="other">%1$d 個のカテゴリ</item>
+    </plurals>
+    <string name="onboarding_page2_body">すべてのツールはカテゴリに整理され、記憶にある言葉で検索できます — %1$s。</string>
+    <!-- 検索例のキーワードは日本語です。 -->
+    <string name="onboarding_search_examples_terms">“ローン”, “kcal”, “8 進”, “チップ”</string>
+    <string name="onboarding_page2_category_bullet">%1$s — %2$s</string>
+    <plurals name="onboarding_category_tool_count">
+        <item quantity="other">%1$d 個のツール</item>
+    </plurals>
+
+    <!-- 3 ページ目：微積分ワークベンチ -->
+    <string name="onboarding_page3_eyebrow">数学</string>
+    <string name="onboarding_page3_title">本格的な微積分ワークベンチ</string>
+    <string name="onboarding_page3_body">記号微分、不定積分、極限、級数、テイラー展開。答えだけでなく、計算の過程もすべて表示します。</string>
+    <string name="onboarding_page3_bullet_differentiation">記号微分と数値微分（偏導関数にも対応）</string>
+    <string name="onboarding_page3_bullet_integration">不定積分と定積分（厳密な結果も表示）</string>
+    <string name="onboarding_page3_bullet_series">極限、無限級数と収束、%1$s と %2$s の記法</string>
+    <string name="onboarding_page3_bullet_taylor">テイラー展開とマクローリン展開、根と極値</string>
+    <string name="onboarding_page3_bullet_graph">拡大・移動できる対話的なグラフ。%1$s や面積も表示します。</string>
+
+    <!-- 4 ページ目：自分好みに -->
+    <string name="onboarding_page4_eyebrow">自分らしく</string>
+    <string name="onboarding_page4_title">自分好みに設定できます</string>
+    <string name="onboarding_page4_body">数字の表記、表示する精度、端末のテーマに従うかどうかを選べます。</string>
+    <string name="onboarding_page4_bullet_separator">桁区切り記号：自動、コンマ、ピリオド、スペース、アポストロフ</string>
+    <string name="onboarding_page4_bullet_precision">有効数字 3 桁から 15 桁の結果精度</string>
+    <string name="onboarding_page4_bullet_angle">デフォルトの角度単位は度、ラジアン、グラードから選択</string>
+    <string name="onboarding_page4_bullet_theme">ライト、ダーク、または壁紙の色</string>
+    <string name="onboarding_page4_bullet_privacy">計算は端末内に保存されます</string>
+</resources>

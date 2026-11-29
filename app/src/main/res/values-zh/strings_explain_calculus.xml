@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    微积分解释文本的简体中文（zh）版本，键名与 CalculusExplanationL10n 中使用的
+    稳定名称一致。公式记号、符号、变量名和数值字面量一律不翻译。
+    动态值以显式位置参数（%1$s、%2$d 等）传入，可按需调整顺序。
+-->
+<resources>
+    <!-- 导数 -->
+    <string name="explain_calculus_derivative_definition">导数衡量函数变化的快慢。它是曲线在某点处切线的斜率，由两点互相靠近时弦的斜率的极限求得。</string>
+    <string name="explain_calculus_derivative_symbol_0">f 关于 x 的导数</string>
+    <string name="explain_calculus_derivative_symbol_1">对以下表达式关于 x 求导</string>
+    <string name="explain_calculus_derivative_symbol_2">x 的微小变化量，用于中心差分检验</string>
+    <string name="explain_calculus_derivative_symbol_3">测量斜率时所用的点</string>
+    <string name="explain_calculus_derivative_condition_0">表达式必须能解析为关于所选变量的函数。</string>
+    <string name="explain_calculus_derivative_condition_1">上述极限在该点必须存在，切线斜率才有定义。</string>
+    <string name="explain_calculus_derivative_condition_2">求偏导数时，所有其他变量保持不变。</string>
+    <string name="explain_calculus_derivative_method">表达式会被解析成一棵树，再按和、积、商、幂与链式法则求导。输出的导数在显示前会先化简，计算过程会注明所用的法则。</string>
+    <string name="explain_calculus_derivative_step_no_result">未得到导数。请检查表达式能否解析，以及是否使用了求导器已知的函数。</string>
+    <string name="explain_calculus_derivative_step_rule_sum_difference">和差法则：对每一项分别求导。</string>
+    <string name="explain_calculus_derivative_step_rule_product">乘积法则：%1$s</string>
+    <string name="explain_calculus_derivative_step_rule_quotient">商法则：%1$s</string>
+    <string name="explain_calculus_derivative_step_rule_power_chain">幂/链式法则：d/d%1$s a^b = a^b · (b\'·ln a + b·a\'/a).</string>
+    <string name="explain_calculus_derivative_step_rule_chain">链式法则：d/d%1$s f(g) = f\'(g)·g\'.</string>
+    <string name="explain_calculus_derivative_step_rule_constant">常数的导数为 0。</string>
+    <string name="explain_calculus_derivative_interpretation">结果是 %1$s 在任意有定义的 %2$s 处的斜率。“在某点的检验”卡片会在所选值处分别计算 f 和 f′。</string>
+    <string name="explain_calculus_derivative_verification">“在某点的检验”卡片把所选 %1$s 处输出的 f′ 与中心差分 (f(%1$s+h) − f(%1$s−h)) ÷ 2h（h = 1e-6）比较。两者相差在千分之一以内，即确认该点的符号结果。</string>
+    <string name="explain_calculus_derivative_limitations">对解析器已知的函数，求导是符号化的；未知函数在此无法求导。数值检验只测试一个点，重复求导属于泰勒工具。</string>
+
+    <!-- 积分 -->
+    <string name="explain_calculus_integral_definition">原函数撤销求导：F′(x) = f(x)。定积分累加曲线与横轴之间的有向面积，因此位于轴下方的面积计为负。</string>
+    <string name="explain_calculus_integral_symbol_0">不定积分，即一族原函数</string>
+    <string name="explain_calculus_integral_symbol_1">导数为 f(x) 的原函数</string>
+    <string name="explain_calculus_integral_symbol_2">积分常数，对同一族原函数都相同</string>
+    <string name="explain_calculus_integral_symbol_3">定积分的下限与上限</string>
+    <string name="explain_calculus_integral_symbol_4">被积的函数，称为被积函数</string>
+    <string name="explain_calculus_integral_condition_0">若未识别出初等原函数，不定积分面板会明确说明。</string>
+    <string name="explain_calculus_integral_condition_1">定积分要求 f 在整个区间上有定义；区间内有奇点时会报告该情况，而不给出数值。</string>
+    <string name="explain_calculus_integral_condition_2">交换上下限会改变定积分结果的符号。</string>
+    <string name="explain_calculus_integral_method">不定积分通过匹配已知模式并化简原函数求得。定积分用自适应辛普森细化进行数值积分，不会代回原函数求值。</string>
+    <string name="explain_calculus_integral_step_no_result">未得到定积分结果。请检查表达式与两个上下限。</string>
+    <string name="explain_calculus_integral_interpretation">不定积分的结果是一族相差一个常数的函数。对 %1$s，定积分结果是从 %2$s 到 %3$s 的有向面积。结果为负表示更多曲线位于横轴下方。</string>
+    <string name="explain_calculus_integral_verification_zero_width">两个上下限相等，区间宽度为零，因此无需对函数取样即可得出值 0。</string>
+    <string name="explain_calculus_integral_verification_simpson">自适应辛普森法比较整个区间的估计值与两个半区间估计值之和。当两者相对差异超过 1e-13 时继续细分，最多 24 层；若某个取样点无定义，则报告奇点。</string>
+    <string name="explain_calculus_integral_limitations">不定积分面板能识别多项式、1/x、e^x、sin、cos 及其和与常数倍；其他输入会报告为不存在初等原函数。即使存在初等原函数，定积分结果仍是数值。图像上的阴影带只是绘制效果，并非本次计算所得的值。</string>
+
+    <!-- 极限 -->
+    <string name="explain_calculus_limit_definition">极限是当变量趋近某一点时函数所趋近的值。函数在该点可以没有定义，极限依然存在。</string>
+    <string name="explain_calculus_limit_symbol_0">极限运算符</string>
+    <string name="explain_calculus_limit_symbol_1">变量从所选的一侧或两侧趋近该点</string>
+    <string name="explain_calculus_limit_symbol_2">被研究其变化趋势的函数</string>
+    <string name="explain_calculus_limit_symbol_3">函数所趋近的值</string>
+    <string name="explain_calculus_limit_condition_0">该点必须是数字；Infinity 和 -Infinity 表示求趋于无穷时的趋势。</string>
+    <string name="explain_calculus_limit_condition_1">直接代入只有在函数连续时才能给出极限。</string>
+    <string name="explain_calculus_limit_condition_2">对于双侧极限，左侧和右侧的值必须一致。</string>
+    <string name="explain_calculus_limit_method">工具先尝试直接代入。若无定义，则从所选侧在离该点很近处取样；对于趋于无穷的极限，则取变量的很大值进行取样。</string>
+    <string name="explain_calculus_limit_step_no_result">未得到极限。请检查表达式及其趋近的点。</string>
+    <string name="explain_calculus_limit_interpretation">该值表示当 %2$s 趋近 %3$s 时 %1$s 的趋向。“不存在”表示所取两侧不一致，或未找到有限的趋势。</string>
+    <string name="explain_calculus_limit_verification">工具会说明所用的方法。对于双侧数值极限，它在 %1$s ± 1e-4 处计算 f，仅当两值的相对差异不超过百分之一时才接受答案。在无穷处，它先在 ±10⁶ 取值，再取该量级的十倍。</string>
+    <string name="explain_calculus_limit_limitations">数值极限只是由很小的偏移量估计得出，变化很快或振荡的函数可能误导结果。工具不会手动做代数约分。单侧答案取决于所选的一侧。</string>
+
+    <!-- 级数 -->
+    <string name="explain_calculus_series_definition">无穷级数是数列各项之和。当部分和趋近某个有限值时级数收敛，否则发散。</string>
+    <string name="explain_calculus_series_symbol_0">在指定指标范围内把各项相加</string>
+    <string name="explain_calculus_series_symbol_1">等比级数的固定比值</string>
+    <string name="explain_calculus_series_symbol_2">从首项到末项变化的指标</string>
+    <string name="explain_calculus_series_symbol_3">输入的首项指标与末项指标</string>
+    <string name="explain_calculus_series_symbol_4">指标 %1$s 处项的值</string>
+    <string name="explain_calculus_series_condition_0">仅对形如 r^%1$s 且比值 r 为数字的项使用闭式公式。</string>
+    <string name="explain_calculus_series_condition_1">等比级数的闭式公式要求 |r| &lt; 1；否则级数发散。</string>
+    <string name="explain_calculus_series_condition_2">部分和最多计算 5000 项。</string>
+    <string name="explain_calculus_series_method">引擎能识别 r^%1$s 并套用等比级数求和公式，或检查各项是否趋于缩小。对于其他项，它把有限数量的项相加并给出该部分和。</string>
+    <string name="explain_calculus_series_step_no_result">未得到级数结果。请检查表达式和两个指标。</string>
+    <string name="explain_calculus_series_interpretation">对 %1$s，结论会说明级数是否有有限和，并在已知时给出闭式公式。部分和的结论只是所输入范围内的总和，并不说明无穷级数的情况。</string>
+    <string name="explain_calculus_series_verification">对等比项，计算过程会给出比值，并在使用 r^%1$s ÷ (1 − r) 前比较 |r| 与 1。对其他项，它比较首项指标处的项与往后 50 个指标处的项，判断各项是否趋于零。</string>
+    <string name="explain_calculus_series_limitations">这里只有等比项有闭式公式。其他结论来自对项大小的有限检查，并非一般的收敛性证明；超过 5000 项的范围会被拒绝。</string>
+
+    <!-- 泰勒级数 -->
+    <string name="explain_calculus_taylor_definition">泰勒级数把函数在一点附近写成 (x − a) 的幂之和，系数来自函数在该点的各阶导数。当 a = 0 时称为麦克劳林级数。</string>
+    <string name="explain_calculus_taylor_symbol_0">展开中心，此处为 %1$s</string>
+    <string name="explain_calculus_taylor_symbol_1">在中心处求值的 k 阶导数</string>
+    <string name="explain_calculus_taylor_symbol_2">k 的阶乘，用于除去该导数</string>
+    <string name="explain_calculus_taylor_symbol_3">保留的最高次幂，取 0 到 12</string>
+    <string name="explain_calculus_taylor_symbol_4">中心附近要使用级数的点</string>
+    <string name="explain_calculus_taylor_condition_0">函数必须在中心处有定义。</string>
+    <string name="explain_calculus_taylor_condition_1">直到所选阶数的每一阶导数都必须能符号求导。</string>
+    <string name="explain_calculus_taylor_condition_2">阶数必须是 0 到 12 之间的整数。</string>
+    <string name="explain_calculus_taylor_method">工具反复对表达式求导，每步之后化简，在中心处计算每个导数并除以 k!。每个系数都列在“项”卡片中。</string>
+    <string name="explain_calculus_taylor_step_no_result">未得到展开式。请检查表达式、中心以及 0 到 12 之间的阶数。</string>
+    <string name="explain_calculus_taylor_interpretation">对 %1$s，结论会注明阶数，“项”卡片列出常数项和每个系数。在该阶数截断会留下余项，因此级数在远离中心处只是近似。</string>
+    <string name="explain_calculus_taylor_verification">“项”卡片给出 f(%1$s) 和每个系数 f⁽ᵏ⁾(%1$s) ÷ k!，因此可分别与输入函数在中心处的导数比较。若某阶导数在那里无定义，计算过程会说明。</string>
+    <string name="explain_calculus_taylor_limitations">系数按双精度计算，并非精确值。阶数上限为 12，级数只在中心附近可靠，且工具不估计余项。</string>
+
+    <!-- 求和与连乘 -->
+    <string name="explain_calculus_sum_product_definition">求和把表达式在某个范围内每个整数指标处的值相加。连乘符号则把这些值相乘。</string>
+    <string name="explain_calculus_sum_product_symbol_0">在指标范围内把各项相加</string>
+    <string name="explain_calculus_sum_product_symbol_1">在指标范围内把各因子相乘</string>
+    <string name="explain_calculus_sum_product_symbol_2">在指标 %1$s 处求值的项或因子</string>
+    <string name="explain_calculus_sum_product_symbol_3">首个与末个整数指标</string>
+    <string name="explain_calculus_sum_product_symbol_4">每次增加一的指标</string>
+    <string name="explain_calculus_sum_product_condition_0">两个限都必须是整数，且上限不得小于下限。</string>
+    <string name="explain_calculus_sum_product_condition_1">范围内每个项或因子都必须有定义。</string>
+    <string name="explain_calculus_sum_product_condition_2">求和最多 100000 项，连乘最多 5000 个因子。</string>
+    <string name="explain_calculus_sum_product_method">引擎在每个整数指标处计算表达式，并以双精度累加和或积。计算过程会说明用了多少个值。</string>
+    <string name="explain_calculus_sum_product_step_no_sum">未得到和。请检查表达式和两个指标。</string>
+    <string name="explain_calculus_sum_product_interpretation">结果把 %1$s 在恰好所输入范围内的值相加或相乘。改变任一端限都会改变所用值的个数。</string>
+    <string name="explain_calculus_sum_product_verification">计算过程给出已求值的项数或因子数，可据此对照输入检查范围。遇到表达式无定义的指标，引擎会以定义域错误停止。</string>
+    <string name="explain_calculus_sum_product_limitations">结果是双精度累加值，并非精确的和或积。只支持一个指标。求和超过 100000 项或连乘超过 5000 个因子的范围会被拒绝。</string>
+
+    <!-- 根 -->
+    <string name="explain_calculus_roots_definition">函数的根是使 f(x) = 0 的 x 值。在图像上是与横轴的交点，或曲线与横轴相切的点。</string>
+    <string name="explain_calculus_roots_symbol_0">要求其零点的函数</string>
+    <string name="explain_calculus_roots_symbol_1">使函数为零的值</string>
+    <string name="explain_calculus_roots_symbol_2">搜索区间的两端</string>
+    <string name="explain_calculus_roots_symbol_3">已知含有一个根的较短区间</string>
+    <string name="explain_calculus_roots_condition_0">区间的下限必须小于上限，且 f 在其内部有定义。</string>
+    <string name="explain_calculus_roots_condition_1">二分法要求 f 在区间两端异号。</string>
+    <string name="explain_calculus_roots_condition_2">函数在该区间上应当连续；跳跃可能被误判为穿越横轴。</string>
+    <string name="explain_calculus_roots_method">引擎在 2000 个点上扫描区间，对所有变号的区间做二分直到宽度小于 1e-12，再用牛顿法改进根。相距小于 1e-8 的结果会合并。</string>
+    <string name="explain_calculus_roots_step_no_result">未得到根。请检查表达式与搜索区间。</string>
+    <string name="explain_calculus_roots_interpretation">报告的每一个数都使 %1$s 在扫描精度内为零。结果为空表示在该区间内未发现变号，并不说明函数处处无根。</string>
+    <string name="explain_calculus_roots_verification">每个根都来自函数变号的区间，并细化到区间宽度不超过 1e-12。计算过程报告找到的根数以及被扫描的区间。</string>
+    <string name="explain_calculus_roots_limitations">只与横轴相切而不变号的根不会被找到。非常接近的根可能合并，复数根不在本工具范围内。只搜索所选区间。</string>
+
+    <!-- 极值 -->
+    <string name="explain_calculus_extrema_definition">极值指局部极大值或局部极小值。在内部驻点处一阶导数为零，二阶导数决定它是哪一种点。</string>
+    <string name="explain_calculus_extrema_symbol_0">一阶导数，在驻点处为零</string>
+    <string name="explain_calculus_extrema_symbol_1">二阶导数，其符号用于判别该点的类型</string>
+    <string name="explain_calculus_extrema_symbol_2">驻点的位置</string>
+    <string name="explain_calculus_extrema_symbol_3">搜索驻点的区间</string>
+    <string name="explain_calculus_extrema_condition_0">所考虑的点处函数必须能符号求导。</string>
+    <string name="explain_calculus_extrema_condition_1">该点必须位于所选区间内部；端点不参与检验。</string>
+    <string name="explain_calculus_extrema_condition_2">要有非零的二阶导数，才能判定极大或极小。</string>
+    <string name="explain_calculus_extrema_method">工具对 f 求导，在区间内搜索 f′ 的根，并在每个根处计算 f。凡能求值之处，它用 f″ 判别每一点的类型，否则用 f′ 的中心差分判别。</string>
+    <string name="explain_calculus_extrema_step_no_result">未得到驻点。请检查表达式与区间。</string>
+    <string name="explain_calculus_extrema_interpretation">%1$s 的每一行给出 x、f(x) 的值及其分类。结果是局部的：附近或区间外的点可能更高或更低。</string>
+    <string name="explain_calculus_extrema_verification">每个点都是区间内输出的一阶导数的根，其类型由该处二阶导数的符号决定。计算过程给出 f′ 和找到的点数。</string>
+    <string name="explain_calculus_extrema_limitations">端点与非驻点的尖角不予考虑。扫描可能漏掉 f′ 只接触零而不变号的驻点；f″ = 0 会报告为驻点，而不是确定的极大值或极小值。</string>
+
+    <!-- 图像 -->
+    <string name="explain_calculus_graph_definition">图像把函数的值随变量绘制出来。同一幅图还可以用虚线表示导数，并用阴影标出两个限之间函数下方的面积。</string>
+    <string name="explain_calculus_graph_symbol_0">正在绘制的实线曲线</string>
+    <string name="explain_calculus_graph_symbol_1">虚线曲线，即 f 的符号导数</string>
+    <string name="explain_calculus_graph_symbol_2">横轴；图像始终沿 x 轴绘制</string>
+    <string name="explain_calculus_graph_symbol_3">曲线下方阴影带的两端限</string>
+    <string name="explain_calculus_graph_condition_0">表达式必须能解析，否则工具会说明没有可绘制的内容。</string>
+    <string name="explain_calculus_graph_condition_1">绘图以 x 为自变量，即使表达式中出现其他字母也是如此。</string>
+    <string name="explain_calculus_graph_condition_2">只绘制有限的取样值。无定义、无穷或非常大的值会使曲线断开，而不是形成尖峰。</string>
+    <string name="explain_calculus_graph_method">函数在可见宽度内取样，点数在 120 到 900 之间；凡取值不可用之处路径都会断开。导数由符号求出并画成虚线。阴影带使用 240 个取样点，并裁剪到可见的 x 窗口。</string>
+    <string name="explain_calculus_graph_step_parse_failure">表达式无法解析，因此未绘制曲线。</string>
+    <string name="explain_calculus_graph_step_plotted">在可见 x 窗口内绘制了 f = %1$s。</string>
+    <string name="explain_calculus_graph_step_derivative">画出了虚线的导数 f′ = %1$s。</string>
+    <string name="explain_calculus_graph_interpretation">实线曲线显示当前视图中的 %1$s。拖动可平移，双指可在触点附近缩放。重置视图会回到两轴均为 −10 到 10。</string>
+    <string name="explain_calculus_graph_verification">绘图在视图内取 120 到 900 个 x 值计算 f，并跳过无定义、无穷或大于 1e12 的值。阴影使用裁剪到窗口的 240 个取样点，读数则直接计算下限处的 f。这些是绘图检查，不是求解。</string>
+    <string name="explain_calculus_graph_limitations">绘图只使用 x。取样可能漏掉两点之间的窄峰或快速振荡，因此图像是示意而非证明。阴影带由取样点绘制，并非积分工具给出的自适应辛普森值。</string>
+
+    <!-- 复数：运算 -->
+    <string name="explain_calculus_complex_arithmetic_definition">复数运算通过加入虚部来扩充实数，其中 i² = −1。平面、多项式和指数函数都需要它。</string>
+    <string name="explain_calculus_complex_arithmetic_symbol_0">虚数单位，满足 i² = −1</string>
+    <string name="explain_calculus_complex_arithmetic_symbol_1">z 的共轭，即 a − bi</string>
+    <string name="explain_calculus_complex_arithmetic_condition_0">除法要求除数非零。</string>
+    <string name="explain_calculus_complex_arithmetic_method">运算法则与普通算术相同，但要始终留意 i² = −1；分母通过乘以共轭来有理化。</string>
+    <string name="explain_calculus_complex_arithmetic_step_a">a = %1$s，b = %2$s。</string>
+    <string name="explain_calculus_complex_arithmetic_step_result">结果为 %1$s。</string>
+    <string name="explain_calculus_complex_arithmetic_interpretation">模是到原点的距离，辐角是角度，因此复数既是一个点，也是带有方向的长度。</string>
+    <string name="explain_calculus_complex_arithmetic_limitations">对数、方根和幂都取主支，即虚部介于 −π 与 π 之间的值。其他值与之相差 2πi 的整数倍。</string>
+
+    <!-- 复数：全纯 -->
+    <string name="explain_calculus_complex_holomorphic_definition">复函数能作为复函数求导的地方称为全纯。柯西–黎曼方程就是其判定条件。</string>
+    <string name="explain_calculus_complex_holomorphic_symbol_0">函数的实部与虚部</string>
+    <string name="explain_calculus_complex_holomorphic_condition_0">函数必须在点的某个邻域内有定义且可导，并且远离分支割线。</string>
+    <string name="explain_calculus_complex_holomorphic_method">四个偏导数用小步长的有限差分求出，再比较每个方程的两端。</string>
+    <string name="explain_calculus_complex_holomorphic_step_derivatives">函数在该点被求值，偏导数以步长 %1$s 求出。</string>
+    <string name="explain_calculus_complex_holomorphic_step_residual">残差 |uₓ − v_y| + |u_y + vₓ| 为 %1$s。</string>
+    <string name="explain_calculus_complex_holomorphic_interpretation">残差很小说明两个方程在检验精度内成立，这正是函数在该点全纯时应有的表现。</string>
+    <string name="explain_calculus_complex_holomorphic_verification">残差是对该点处两个方程的直接数值检验。</string>
+    <string name="explain_calculus_complex_holomorphic_limitations">这只是某一点上的数值检验，不是证明。某一处方程恰好成立并不能说明函数在其他地方的情况，而且有限差分可能被不可导的函数误导。</string>
+
+    <!-- 复数：围道积分 -->
+    <string name="explain_calculus_complex_contour_definition">围道积分把复函数在复平面上一条曲线上的值累加起来。</string>
+    <string name="explain_calculus_complex_contour_symbol_0">围道，由 z(t) 给出</string>
+    <string name="explain_calculus_complex_contour_symbol_1">曲线的导数，它携带每一小段的方向和长度</string>
+    <string name="explain_calculus_complex_contour_condition_0">函数必须在整条围道上有定义。</string>
+    <string name="explain_calculus_complex_contour_condition_1">结果取决于围道的行进方向，以及所取的围道。</string>
+    <string name="explain_calculus_complex_contour_method">函数被拉回到曲线上，乘以曲线的导数，再用自适应辛普森法积分。</string>
+    <string name="explain_calculus_complex_contour_step_curve">曲线为 (x(t), y(t)) = (%1$s, %2$s)。</string>
+    <string name="explain_calculus_complex_contour_step_integral">积分的值为 %1$s。</string>
+    <string name="explain_calculus_complex_contour_interpretation">当函数在一条简单闭围道内部有极点时，积分为 2πi 乘以留数，且值与围道的具体形状无关。</string>
+    <string name="explain_calculus_complex_contour_limitations">结果是围道积分的数值近似，不是闭式表达式。</string>
+
+    <!-- 复数：留数 -->
+    <string name="explain_calculus_complex_residue_definition">留数是函数在极点附近展开式中 (z − z₀)⁻¹ 的系数，也是留数定理所计的量。</string>
+    <string name="explain_calculus_complex_residue_symbol_0">正在考察的点</string>
+    <string name="explain_calculus_complex_residue_symbol_1">极点的阶数</string>
+    <string name="explain_calculus_complex_residue_condition_0">该点必须是函数的奇点，留数才有意义。</string>
+    <string name="explain_calculus_complex_residue_method">沿若干方向以逐步缩小的步长取 (z − z₀)ᵏ·f(z) 的极限，再对所得值取平均。</string>
+    <string name="explain_calculus_complex_residue_interpretation">留数定理指出，函数沿简单闭围道的积分等于 2πi 乘以围道内各极点的留数之和。</string>
+    <string name="explain_calculus_complex_residue_limitations">留数是由极限估计出的数值，且极限只沿少数几个方向取得。它不是对系数的符号计算。</string>
+
+    <!-- 偏微分方程：一维 -->
+    <string name="explain_calculus_pde_1d_definition">热方程描述热量沿细杆传播，波动方程描述波沿弦传播。</string>
+    <string name="explain_calculus_pde_1d_symbol_0">被建模的量，例如温度</string>
+    <string name="explain_calculus_pde_1d_symbol_1">空间步长</string>
+    <string name="explain_calculus_pde_1d_symbol_2">时间步长</string>
+    <string name="explain_calculus_pde_1d_condition_0">时间步长必须满足稳定性条件，否则数值会不断增大而无法稳定。</string>
+    <string name="explain_calculus_pde_1d_condition_1">必须给出初始条件以及两个边界值。</string>
+    <string name="explain_calculus_pde_1d_interpretation">图像的每一行表示细杆在某一时刻的形状，各行合起来显示这一形状如何变化。</string>
+    <string name="explain_calculus_pde_1d_verification">每一步都施加边界值，因此数值解精确满足这些边界值。</string>
+    <string name="explain_calculus_pde_1d_limitations">这是数值近似，空间截断误差为 Δx² 阶，并非方程的精确解。</string>
+
+    <!-- 偏微分方程：二维 -->
+    <string name="explain_calculus_pde_2d_definition">拉普拉斯方程指出，某点的值是其邻近值的平均；泊松方程则加入一个源项。</string>
+    <string name="explain_calculus_pde_2d_symbol_0">被建模的量</string>
+    <string name="explain_calculus_pde_2d_symbol_1">源项，用于泊松方程</string>
+    <string name="explain_calculus_pde_2d_condition_0">必须给出边界值，否则问题没有唯一解。</string>
+    <string name="explain_calculus_pde_2d_condition_1">当各值不再变化时停止松弛，因此结果的精度取决于所设容差。</string>
+    <string name="explain_calculus_pde_2d_interpretation">图像显示稳态：各量停止变化后趋于的形状。</string>
+    <string name="explain_calculus_pde_2d_verification">松弛过程从不改变边界值，因此边界值精确成立。</string>
+    <string name="explain_calculus_pde_2d_limitations">这是数值近似。区域为正方形，四条边都由同一个表达式给出边界。</string>
+
+    <!-- 傅里叶级数 -->
+    <string name="explain_calculus_fourier_series_definition">傅里叶级数把周期函数写成正弦与余弦之和，这些正弦余弦的周期都是函数周期的整数分之一。</string>
+    <string name="explain_calculus_fourier_series_symbol_0">函数的周期</string>
+    <string name="explain_calculus_fourier_series_symbol_1">第 n 次谐波的余弦系数与正弦系数</string>
+    <string name="explain_calculus_fourier_series_symbol_2">保留的谐波项数</string>
+    <string name="explain_calculus_fourier_series_condition_0">函数必须具有周期 T，级数才会收敛于该函数。</string>
+    <string name="explain_calculus_fourier_series_condition_1">系数通过数值积分求得，因此是估计值而非精确值。</string>
+    <string name="explain_calculus_fourier_series_method">每个系数都是函数与基函数乘积的积分，再除以周期。积分使用固定的复合辛普森法，分段数足以分辨所保留的最高次谐波。</string>
+    <string name="explain_calculus_fourier_series_step_basis">函数按基 cos(2πnx/T) 与 sin(2πnx/T) 展开，其周期为 T = %1$s。</string>
+    <string name="explain_calculus_fourier_series_step_constant">常数项为</string>
+    <string name="explain_calculus_fourier_series_step_a0">  a₀ = (2/T)·∫ f(x) dx = %1$s</string>
+    <string name="explain_calculus_fourier_series_step_a">  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_b">  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_truncated">截断后的级数为</string>
+    <string name="explain_calculus_fourier_series_step_rendered">  %1$s</string>
+    <string name="explain_calculus_fourier_series_step_rms">函数与截断级数在一个周期内的均方根差为 %1$s。</string>
+    <string name="explain_calculus_fourier_series_interpretation">常数项是函数在一个周期内的平均值，一次谐波是形状的最大摆动。此后每增加一次谐波，都会加入更精细的细节。</string>
+    <string name="explain_calculus_fourier_series_verification">函数与截断级数在一个周期内的差已测得为 %1$s。</string>
+    <string name="explain_calculus_fourier_series_limitations">系数是数值结果，级数只在函数具有周期性且足够光滑时收敛于该函数。在跳跃附近级数会过冲，即吉布斯现象；增加项数并不能减小过冲。</string>
+
+    <!-- 傅里叶变换 -->
+    <string name="explain_calculus_fourier_transform_definition">离散傅里叶变换把一列取样值转换为一列振幅与相位，每个频率对应一项。</string>
+    <string name="explain_calculus_fourier_transform_symbol_0">取样点的个数</string>
+    <string name="explain_calculus_fourier_transform_symbol_1">变换在第 k 个频点处的值</string>
+    <string name="explain_calculus_fourier_transform_symbol_2">频点的间距，等于取样区间长度的倒数</string>
+    <string name="explain_calculus_fourier_transform_condition_0">取样值必须在时间上等距。</string>
+    <string name="explain_calculus_fourier_transform_condition_1">变换描述的是取样值，而不是取样之间的函数。</string>
+    <string name="explain_calculus_fourier_transform_condition_2">使用快速算法时取样数必须是 2 的幂；否则使用直接变换，结果相同。</string>
+    <string name="explain_calculus_fourier_transform_method">取样数允许时，变换用快速算法计算；否则用直接求和计算。</string>
+    <string name="explain_calculus_fourier_transform_step_samples">把 %1$d 个取样值视为长度为 %2$s 的一个周期。</string>
+    <string name="explain_calculus_fourier_transform_step_formula">变换为 Xₖ = Σⱼ yⱼ·e^(−2πijk/n)，给出每个频率的振幅与相位。</string>
+    <string name="explain_calculus_fourier_transform_step_largest">最大的频点是第 %1$d 个，频率为 %2$s，幅值为 %3$s。</string>
+    <string name="explain_calculus_fourier_transform_step_spacing">频点间距为 %1$s。</string>
+    <string name="explain_calculus_fourier_transform_interpretation">某一频率处的振幅很大，表示信号在该频率上有很强的成分。</string>
+    <string name="explain_calculus_fourier_transform_limitations">这是离散变换，不是连续傅里叶变换。取样值不能确定取样之间的函数，频率分辨率受记录长度限制。</string>
+
+    <!-- 多元：偏导数 -->
+    <string name="explain_calculus_multi_partial_definition">偏导数衡量多元函数在其中一个变量变化、其余变量保持不变时的变化快慢。</string>
+    <string name="explain_calculus_multi_partial_symbol_0">该函数</string>
+    <string name="explain_calculus_multi_partial_symbol_1">正在对其求导的变量</string>
+    <string name="explain_calculus_multi_partial_symbol_2">该变量的微小变化量</string>
+    <string name="explain_calculus_multi_partial_condition_0">函数必须在点的某个邻域内有定义。</string>
+    <string name="explain_calculus_multi_partial_condition_1">其余变量保持不变，因此结果只是被求导变量的函数。</string>
+    <string name="explain_calculus_multi_partial_method">引擎对表达式树求导时，把被求导变量设为 1、其余变量设为 0，这正是偏导数的规则。</string>
+    <string name="explain_calculus_multi_partial_step_hold_single">对 %1$s 的偏导数通过保持另一个变量不变来求取。</string>
+    <string name="explain_calculus_multi_partial_step_hold_plural">对 %1$s 的偏导数通过保持其余变量不变来求取。</string>
+    <string name="explain_calculus_multi_partial_step_value">在 %1$s 处，值为 %2$s。</string>
+    <string name="explain_calculus_multi_partial_interpretation">结果给出 f 只随 %1$s 变化的快慢，其余变量保持冻结。</string>
+    <string name="explain_calculus_multi_partial_verification">导数在 %1$s 处被求值。</string>
+    <string name="explain_calculus_multi_partial_limitations">当函数由引擎可求导的运算组合而成时，结果是精确的。引擎无法符号求导的函数会如实报告，而不会猜测。</string>
+
+    <!-- 多元：梯度 -->
+    <string name="explain_calculus_multi_gradient_definition">梯度把各偏导数收集到一个向量中。它的方向是函数增长最快的方向，长度表示增长的快慢。</string>
+    <string name="explain_calculus_multi_gradient_symbol_0">f 的梯度向量</string>
+    <string name="explain_calculus_multi_gradient_condition_0">函数必须在点处可微。</string>
+    <string name="explain_calculus_multi_gradient_method">每个偏导数都在其余变量不变的情况下求出，结果组合成一个向量。</string>
+    <string name="explain_calculus_multi_gradient_step_intro">梯度是由一阶偏导数构成的向量。</string>
+    <string name="explain_calculus_multi_gradient_step_vector">因此梯度为 ∇f = (%1$s)。</string>
+    <string name="explain_calculus_multi_gradient_step_at_point">在 %1$s 处，梯度为 (%2$s)。</string>
+    <string name="explain_calculus_multi_gradient_step_no_point">无法在所选点处求出梯度。</string>
+    <string name="explain_calculus_multi_gradient_interpretation">梯度指向曲面最陡的上升方向，因此沿梯度前进是增大函数值的最快方式。</string>
+    <string name="explain_calculus_multi_gradient_verification">梯度在 %1$s 处被求值。</string>
+    <string name="explain_calculus_multi_gradient_limitations">梯度只在函数可微处有定义；在某点偏导数不存在时求值会失败，并会如实报告。</string>
+
+    <!-- 多元：方向导数 -->
+    <string name="explain_calculus_multi_directional_definition">方向导数是函数沿给定方向的变化率。</string>
+    <string name="explain_calculus_multi_directional_symbol_0">f 在该点处的梯度</string>
+    <string name="explain_calculus_multi_directional_symbol_1">方向；当约定要求时会被归一化</string>
+    <string name="explain_calculus_multi_directional_condition_0">方向不得为零向量。</string>
+    <string name="explain_calculus_multi_directional_condition_1">方向归一化后，结果是每单位距离的变化率；否则是每单位方向向量的变化率。</string>
+    <string name="explain_calculus_multi_directional_method">先求梯度，再与方向作点积。</string>
+    <string name="explain_calculus_multi_directional_step_normalised">方向向量已归一化，因此结果是每单位距离的变化率：</string>
+    <string name="explain_calculus_multi_directional_step_as_given">方向向量按输入原样使用，不作归一化。</string>
+    <string name="explain_calculus_multi_directional_step_dot_product">方向导数是梯度与方向的点积：</string>
+    <string name="explain_calculus_multi_directional_interpretation">正值表示函数沿该方向增大，负值表示减小，零表示该方向与梯度垂直，因此在该处的一阶近似下函数不变。</string>
+    <string name="explain_calculus_multi_directional_verification">点积在 %1$s 处被求值。</string>
+    <string name="explain_calculus_multi_directional_limitations">这是一阶变化率。沿曲线时，实际变化还取决于方向如何转动。</string>
+
+    <!-- 多元：雅可比矩阵 -->
+    <string name="explain_calculus_multi_jacobian_definition">雅可比矩阵收集向量值函数的各个偏导数。</string>
+    <string name="explain_calculus_multi_jacobian_symbol_0">向量值函数的各分量</string>
+    <string name="explain_calculus_multi_jacobian_symbol_1">偏导数构成的矩阵</string>
+    <string name="explain_calculus_multi_jacobian_condition_0">函数必须在点处可微。</string>
+    <string name="explain_calculus_multi_jacobian_method">每个分量都对每个变量求导，求导时其余变量保持不变。</string>
+    <string name="explain_calculus_multi_jacobian_step_intro">雅可比矩阵对函数的每个分量有一行，对每个变量有一列。</string>
+    <string name="explain_calculus_multi_jacobian_interpretation">雅可比矩阵在一阶近似下把变量的微小变化转换为各分量的相应变化。其行列式表示映射把面积拉伸了多少。</string>
+    <string name="explain_calculus_multi_jacobian_limitations">雅可比矩阵只是映射的线性部分，不能描述远离该点时发生的情况。</string>
+
+    <!-- 多元：海塞矩阵 -->
+    <string name="explain_calculus_multi_hessian_definition">海塞矩阵存放二阶偏导数。它描述曲面的曲率，并决定临界点的分类。</string>
+    <string name="explain_calculus_multi_hessian_symbol_0">海塞矩阵</string>
+    <string name="explain_calculus_multi_hessian_symbol_1">行列式，用于判定曲率的符号</string>
+    <string name="explain_calculus_multi_hessian_condition_0">该点处二阶偏导数必须存在。</string>
+    <string name="explain_calculus_multi_hessian_condition_1">二阶导数判别法要求海塞矩阵在临界点处非奇异。</string>
+    <string name="explain_calculus_multi_hessian_method">每个二阶偏导数都通过求两次导数得到，每次针对一个变量。</string>
+    <string name="explain_calculus_multi_hessian_step_intro">海塞矩阵存放二阶偏导数。</string>
+    <string name="explain_calculus_multi_hessian_step_determinant">在 %1$s 处，海塞矩阵的行列式为 %2$s。</string>
+    <string name="explain_calculus_multi_hessian_step_no_point">无法在所选点处求出海塞矩阵。</string>
+    <string name="explain_calculus_multi_hessian_interpretation">海塞矩阵正定表示曲面在该处向上弯曲，负定表示向下弯曲，不定表示同时在两个方向上弯曲——即鞍点。</string>
+    <string name="explain_calculus_multi_hessian_limitations">行列式为零时二阶导数判别法无法给出结论，工具会如实报告而不作猜测。</string>
+
+    <!-- 多元：散度 -->
+    <string name="explain_calculus_multi_divergence_definition">向量场的散度衡量场在某点向外扩散或向内汇聚的程度。</string>
+    <string name="explain_calculus_multi_divergence_symbol_0">向量场</string>
+    <string name="explain_calculus_multi_divergence_symbol_1">散度，是一个标量</string>
+    <string name="explain_calculus_multi_divergence_condition_0">场的每个变量都需要有一个分量。</string>
+    <string name="explain_calculus_multi_divergence_method">把对角线上的偏导数相加。</string>
+    <string name="explain_calculus_multi_divergence_step_sum">相加得到散度：%1$s</string>
+    <string name="explain_calculus_multi_divergence_interpretation">散度为正表示场从该点向外扩散，为负表示在此汇聚，为零表示两者平衡。</string>
+    <string name="explain_calculus_multi_divergence_verification">散度在 %1$s 处被求值。</string>
+    <string name="explain_calculus_multi_divergence_limitations">散度是局部量，不能说明场本身有多大。</string>
+
+    <!-- 多元：旋度 -->
+    <string name="explain_calculus_multi_curl_definition">向量场的旋度衡量场绕某点转动的程度。</string>
+    <string name="explain_calculus_multi_curl_symbol_0">向量场，分量为 F₁, F₂, F₃</string>
+    <string name="explain_calculus_multi_curl_symbol_1">旋度，是一个向量</string>
+    <string name="explain_calculus_multi_curl_condition_0">场必须有三个分量，且必须有三个变量。</string>
+    <string name="explain_calculus_multi_curl_method">六个混合偏导数被求出后两两配对。</string>
+    <string name="explain_calculus_multi_curl_step_intro">旋度为</string>
+    <string name="explain_calculus_multi_curl_step_at_point">在 %1$s 处，旋度为 (%2$s)。</string>
+    <string name="explain_calculus_multi_curl_interpretation">旋度指向场绕其转动的轴，长度表示在该处转动有多剧烈。</string>
+    <string name="explain_calculus_multi_curl_verification">旋度在 %1$s 处被求值。</string>
+    <string name="explain_calculus_multi_curl_limitations">旋度针对三维场定义；在二维中改用标量旋度 ∂F₂/∂x − ∂F₁/∂y。</string>
+
+    <!-- 多元：拉普拉斯算子 -->
+    <string name="explain_calculus_multi_laplacian_definition">拉普拉斯算子是各二阶偏导数之和，是热方程与拉普拉斯方程背后的算子。</string>
+    <string name="explain_calculus_multi_laplacian_symbol_0">拉普拉斯算子，是一个标量</string>
+    <string name="explain_calculus_multi_laplacian_condition_0">二阶偏导数必须存在。</string>
+    <string name="explain_calculus_multi_laplacian_method">求出每个二阶偏导数并把它们相加。</string>
+    <string name="explain_calculus_multi_laplacian_step_sum">相加得到拉普拉斯算子：%1$s</string>
+    <string name="explain_calculus_multi_laplacian_interpretation">拉普拉斯算子为正表示函数平均而言在各个方向都向上弯曲，为负表示向下弯曲。</string>
+    <string name="explain_calculus_multi_laplacian_verification">拉普拉斯算子在 %1$s 处被求值。</string>
+    <string name="explain_calculus_multi_laplacian_limitations">拉普拉斯算子是海塞矩阵的迹，因此不说明曲率的方向。</string>
+
+    <!-- 多元：临界点 -->
+    <string name="explain_calculus_multi_critical_definition">二元函数的临界点是两个偏导数都为零的点，因此曲面在该处是平的。</string>
+    <string name="explain_calculus_multi_critical_condition_0">必须给出搜索区域；区域之外的临界点不会被找到。</string>
+    <string name="explain_calculus_multi_critical_condition_1">分类要求海塞矩阵在该点非奇异。</string>
+    <string name="explain_calculus_multi_critical_method">在网格上扫描梯度的变号处，并用牛顿法对梯度方程组细化每个候选点。</string>
+    <string name="explain_calculus_multi_critical_step_intro">临界点是梯度为零之处，因此曲面在两个方向上都平坦。</string>
+    <string name="explain_calculus_multi_critical_step_region">在区域 %1$s 中扫描梯度的变号处，并用牛顿法细化候选点。</string>
+    <string name="explain_calculus_multi_critical_step_empty">在该区域内未找到临界点。</string>
+    <string name="explain_calculus_multi_critical_interpretation">局部极小点是附近各点都高于它的点，局部极大点是附近各点都低于它的点，鞍点则是附近既有高点也有低点的点。</string>
+    <string name="explain_calculus_multi_critical_verification_none">搜索在该区域内未找到临界点，这一结论只针对该区域。</string>
+    <string name="explain_calculus_multi_critical_verification_classified">每个点都根据在其处求值的海塞矩阵进行分类。</string>
+    <string name="explain_calculus_multi_critical_limitations">扫描可能漏掉网格未落在附近的临界点，因此应谨慎选择区域。海塞矩阵判别无法确定时，该点会报告为无法判定。</string>
+
+    <!-- 多元：二重积分 -->
+    <string name="explain_calculus_multi_double_integral_definition">二重积分把函数在区域上的值累加起来，每个小块的面积作为其权重。</string>
+    <string name="explain_calculus_multi_double_integral_symbol_0">被积函数</string>
+    <string name="explain_calculus_multi_double_integral_symbol_1">区域，以每个变量的区间给出</string>
+    <string name="explain_calculus_multi_double_integral_condition_0">函数必须在整个区域上有定义且有界。</string>
+    <string name="explain_calculus_multi_double_integral_condition_1">此处区域为矩形，因此各变量的边界相互独立。</string>
+    <string name="explain_calculus_multi_double_integral_method">内层积分对每个外层变量的值用自适应辛普森法计算，外层积分也用同样的方法。</string>
+    <string name="explain_calculus_multi_double_integral_step_region">积分区域为矩形 [%1$s, %2$s] × [%3$s, %4$s]。</string>
+    <string name="explain_calculus_multi_double_integral_step_inner">先对 %1$s 求内层积分，再对 %2$s 求外层积分。</string>
+    <string name="explain_calculus_multi_double_integral_step_result">结果为 %1$s。</string>
+    <string name="explain_calculus_multi_double_integral_interpretation">该值是函数在整个区域上的总量。函数处处为正时，该值就是曲面下方、区域上方的体积。</string>
+    <string name="explain_calculus_multi_double_integral_verification">该值按两种积分次序各计算一次，结果一致。</string>
+    <string name="explain_calculus_multi_double_integral_limitations">结果是数值近似，不是闭式表达式。误差由自适应规则控制，远小于所显示的最后一位数字。</string>
+
+    <!-- 多元：三重积分 -->
+    <string name="explain_calculus_multi_triple_integral_definition">三重积分把函数在立体区域上的值累加起来，每个小块的体积作为其权重。</string>
+    <string name="explain_calculus_multi_triple_integral_symbol_0">被积函数</string>
+    <string name="explain_calculus_multi_triple_integral_symbol_1">体积元素</string>
+    <string name="explain_calculus_multi_triple_integral_condition_0">函数必须在整个长方体内有定义且有界。</string>
+    <string name="explain_calculus_multi_triple_integral_method">三个积分由内向外依次计算，每个都使用自适应辛普森法。</string>
+    <string name="explain_calculus_multi_triple_integral_step_box">积分区域为长方体 %1$s。</string>
+    <string name="explain_calculus_multi_triple_integral_step_order">最内层对 %1$s 积分，然后是 %2$s，最后是 %3$s。</string>
+    <string name="explain_calculus_multi_triple_integral_step_result">结果为 %1$s。</string>
+    <string name="explain_calculus_multi_triple_integral_interpretation">该值是函数在整个立体上的总量。</string>
+    <string name="explain_calculus_multi_triple_integral_limitations">结果是数值近似。区域只支持长方体；其他形状需要另行写出各边界。</string>
+
+    <!-- 多元：曲线积分 -->
+    <string name="explain_calculus_multi_line_integral_definition">曲线积分把函数沿一条曲线的值累加起来，每小段弧长作为其权重。</string>
+    <string name="explain_calculus_multi_line_integral_symbol_0">曲线</string>
+    <string name="explain_calculus_multi_line_integral_symbol_1">弧长元素</string>
+    <string name="explain_calculus_multi_line_integral_condition_0">曲线必须以参数形式给出，以便计算其长度。</string>
+    <string name="explain_calculus_multi_line_integral_method">函数被拉回到曲线上，乘以速率 √(x′² + y′²)，再对所得关于 t 的函数积分。</string>
+    <string name="explain_calculus_multi_line_integral_step_curve">曲线为 (x(t), y(t)) = (%1$s, %2$s)，t 从 %3$s 到 %4$s。</string>
+    <string name="explain_calculus_multi_line_integral_step_arc">弧长元素为 ds = √(x′(t)² + y′(t)²)·dt，因此积分化为</string>
+    <string name="explain_calculus_multi_line_integral_step_result">结果为 %1$s。</string>
+    <string name="explain_calculus_multi_line_integral_interpretation">该值是函数沿曲线的总量，以曲线长度而非面积计权。</string>
+    <string name="explain_calculus_multi_line_integral_limitations">结果是沿曲线积分的数值近似。</string>
+
+    <!-- 设备限定 B/A：可分离变量微分方程的步骤与局限 -->
+    <string name="explain_calculus_ode_separable_step_0">右边可以分离变量：%1$s。</string>
+    <string name="explain_calculus_ode_separable_step_1">除以 %1$s 并乘以 dx，得到分离后的方程 dy ÷ %1$s = %2$s·dx。</string>
+    <string name="explain_calculus_ode_separable_step_2">两边积分：%1$s，因此 %2$s。</string>
+    <string name="explain_calculus_ode_separable_step_3">除以 %1$s 会漏掉它为零时的常值解，即 y = %2$s；这些也是原方程的解。</string>
+    <string name="explain_calculus_ode_separable_limitation_0">右边是仅含 %1$s 的因子与仅含 %2$s 的因子的乘积。</string>
+
+    <!-- 补充：常微分方程的方法假设、步骤、解释、验证、失败与数值诊断 -->
+    <string name="explain_calculus_ode_method_assumption_separable">右边可拆成只含 x 的因子与只含 y 的因子。</string>
+    <string name="explain_calculus_ode_method_assumption_first_order_linear">方程为 y′ + P(x)·y = Q(x)，因此存在积分因子。</string>
+    <string name="explain_calculus_ode_method_assumption_constant_coefficient">各导数的系数均为常数，因此可用特征方程。</string>
+    <string name="explain_calculus_ode_method_assumption_exact">M(x,y) + N(x,y)·y′ = 0 的积分因子为 1。</string>
+    <string name="explain_calculus_ode_method_assumption_homogeneous">右边只依赖比值 y/x，因此可代入 y = v·x。</string>
+    <string name="explain_calculus_ode_method_assumption_numerical">未得到闭式解，因此用数值方法逐步推进。</string>
+    <string name="explain_calculus_ode_linear_assumption_quadrature">特解只用积分形式给出，因为剩下的积分没有初等原函数。</string>
+    <string name="explain_calculus_ode_assumption_undetermined">特解由待定系数法得到。</string>
+    <string name="explain_calculus_ode_constant_assumption_homogeneous_only">未得到特解，因此答案只含齐次解。</string>
+    <string name="explain_calculus_ode_exact_assumption">方程是恰当的，因此两边可直接积分。</string>
+    <string name="explain_calculus_ode_homogeneous_assumption">右边只依赖 y/x。</string>
+    <string name="explain_calculus_ode_numerical_assumption_approximated">解是近似值，并非精确求解。</string>
+    <string name="explain_calculus_ode_linear_step_standard">把方程写成标准形式 y′ + P(x)·y = Q(x)。</string>
+    <string name="explain_calculus_ode_linear_step_multiplying">两边乘以 μ 后，左边变成 μ·y 的导数，因为 (μ·y)′ = μ·y′ + μ′·y = μ·(y′ + P·y)。</string>
+    <string name="explain_calculus_ode_linear_step_integrating">积分得 μ·y = ∫ μ·Q dx + C，因此 y = (∫ μ·Q dx + C) ÷ μ。</string>
+    <string name="explain_calculus_ode_constant_step_intro">方程系数为常数，因此齐次解来自特征方程。</string>
+    <string name="explain_calculus_ode_constant_step_zero_rhs">右端为零，因此方程是齐次的，通解即为答案。</string>
+    <string name="explain_calculus_ode_constant_step_no_particular">该非齐次项无法求出特解，因此只给出齐次解。</string>
+    <string name="explain_calculus_ode_constant_step_conditions_failed">无法由条件解出这些常数。</string>
+    <string name="explain_calculus_ode_exact_step_intro">方程是恰当的：混合偏导相同，因此不需要积分因子。</string>
+    <string name="explain_calculus_ode_homogeneous_step_intro">右边只依赖比值 y/x，因此方程是齐次的。</string>
+    <string name="explain_calculus_ode_homogeneous_step_constant">于是 x·dv/dx = 0，故 v 为常数，y = C·x。</string>
+    <string name="explain_calculus_ode_numerical_step_desc_euler">每一步取当前点的斜率，沿直线前进。</string>
+    <string name="explain_calculus_ode_numerical_step_desc_heun">先用欧拉法预测，再用预测点的斜率校正。</string>
+    <string name="explain_calculus_ode_numerical_step_desc_rk4">每步综合四个斜率估计，在同等计算量下精度高得多。</string>
+    <string name="explain_calculus_ode_numerical_step_euler">欧拉法使用 y₁ = y₀ + h·f(x₀, y₀)：取当前点的斜率，沿直线走一步。</string>
+    <string name="explain_calculus_ode_numerical_step_heun">Heun 法先用欧拉法预测，再校正：y₁ = y₀ + h·(k₁ + k₂)/2，其中 k₁ 是当前点的斜率，k₂ 是预测点的斜率。</string>
+    <string name="explain_calculus_ode_numerical_step_rk4">RK4 每步综合四个斜率估计 —— 起点、中点（两次）和终点 —— 并按权重 1, 2, 2, 1 组合。</string>
+    <string name="explain_calculus_ode_numerical_step_undefined_start">起点处右端没有定义，方法无法开始。</string>
+    <string name="explain_calculus_ode_numerical_step_predicted_out">%1$s预测点离开了方程有定义的区域</string>
+    <string name="explain_calculus_ode_numerical_step_intermediate_out">%1$s中间点离开了方程有定义的区域</string>
+    <string name="explain_calculus_ode_numerical_overflow">数值解无法表示</string>
+    <string name="explain_calculus_ode_numerical_step_too_deep">表达式嵌套过深，未执行任何步。</string>
+    <string name="explain_calculus_ode_constant_interpretation">齐次部分是方程在没有非齐次项时的运动；特解部分是对非齐次项的响应。</string>
+    <string name="explain_calculus_ode_exact_interpretation">左边是某个势函数的导数，因此解是该势函数的等值线。</string>
+    <string name="explain_calculus_ode_exact_limitation">除非给出条件，否则常数无法确定；而且条件必须施加于隐式形式。</string>
+    <string name="explain_calculus_ode_homogeneous_interpretation_lines">每条过原点的直线都是解。</string>
+    <string name="explain_calculus_ode_homogeneous_interpretation_family">解曲线是一族直线，其形状由方程中的比值决定。</string>
+    <string name="explain_calculus_ode_numerical_interpretation">这是近似解，不是精确解。在当前步长下，这些值是所选方法能给出的最好结果；步长减半会使结果更接近真解。</string>
+    <string name="explain_calculus_ode_numerical_limitation">数值解的质量取决于步长和方法。</string>
+    <string name="explain_calculus_ode_verification_what">已对解求导，并在若干点上将结果与方程右端比较。</string>
+    <string name="explain_calculus_ode_verification_what_conditions">已对解求导，并对照方程及每一个初始条件进行检验。</string>
+    <string name="explain_calculus_ode_failure_none">没有已实现的方法适用于该方程。</string>
+    <string name="explain_calculus_ode_failure_first_order">该一阶方程既不可分离，对 y 也不是线性的，又不是常系数形式，因此没有已实现的方法适用。</string>
+    <string name="explain_calculus_ode_failure_suggestion">仍可用数值方法求解这个初值问题，从起点逐步推进解。</string>
+    <string name="explain_calculus_ode_separable_step_using">由 y(%1$s) = %2$s：C = %3$s（在 %4$s 处）− %5$s（在 %6$s 处）= %7$s。</string>
+    <string name="explain_calculus_ode_separable_step_using_explicit">由 y(%1$s) = %2$s：C = %3$s（在 %4$s 处）− %5$s（在 %6$s 处）= %7$s，即下面的显式形式 %8$s。</string>
+    <string name="explain_calculus_ode_linear_step_p">%1$sP(x) = %2$s</string>
+    <string name="explain_calculus_ode_linear_step_q">%1$sQ(x) = %2$s</string>
+    <string name="explain_calculus_ode_linear_step_integrating_factor">积分因子为 μ(x) = e^(∫P dx) = e^(%1$s)。</string>
+    <string name="explain_calculus_ode_linear_step_particular">一个特解为 y_p = %1$s。</string>
+    <string name="explain_calculus_ode_linear_step_using">由 y(%1$s) = %2$s：C = (%2$s − %3$s) ÷ %4$s = %5$s。</string>
+    <string name="explain_calculus_ode_linear_step_quadrature">剩下的积分 ∫ e^(%1$s)·%2$s dx 没有初等原函数，因此解以这种形式给出。</string>
+    <string name="explain_calculus_ode_linear_assumption">方程对 %1$s 是线性的，因此存在积分因子。</string>
+    <string name="explain_calculus_ode_constant_step_char">特征方程：%1$s = 0</string>
+    <string name="explain_calculus_ode_constant_step_roots">其根为 %1$s。</string>
+    <string name="explain_calculus_ode_constant_step_homogeneous">由此得到齐次解 y_h = %1$s。</string>
+    <string name="explain_calculus_ode_constant_step_particular">用待定系数法得到的特解为 y_p = %1$s。</string>
+    <string name="explain_calculus_ode_constant_step_conditions">条件给出 %2$s 个常数的 %1$s 个方程，解得 %3$s。</string>
+    <string name="explain_calculus_ode_constant_step_conditions_adjusted">减去特解的导数后，条件给出 %2$s 个常数的 %1$s 个方程，解得 %3$s。</string>
+    <string name="explain_calculus_ode_exact_step_write">写成 M dx + N dy = 0，其中 M = %1$s，N = %2$s，</string>
+    <string name="explain_calculus_ode_exact_step_solution">解为 ∫M dx + ∫N dy = C，即 %1$s + %2$s = C。</string>
+    <string name="explain_calculus_ode_homogeneous_step_substitute">代入 y = v·x，则 y′ = v + x·dv/dx，方程变为 x·dv/dx = %1$s·v + %2$s − v。</string>
+    <string name="explain_calculus_ode_homogeneous_step_separating">分离变量得 dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x。</string>
+    <string name="explain_calculus_ode_homogeneous_step_integrate">积分并解出 y，得 %1$s。</string>
+    <string name="explain_calculus_ode_numerical_step_rhs">右端为 f(%1$s, %2$s) = %3$s。</string>
+    <string name="explain_calculus_ode_numerical_step_first">第一步，从 x = %1$s、y = %2$s 出发：</string>
+    <string name="explain_calculus_ode_numerical_step_k1">%1$sk₁ = f(%2$s, %3$s) = %4$s</string>
+    <string name="explain_calculus_ode_numerical_step_euler_y1">%1$sy₁ = %2$s + %3$s·%4$s = %5$s</string>
+    <string name="explain_calculus_ode_numerical_step_predicted">  预测 y = %1$s 得 k₂ = %2$s</string>
+    <string name="explain_calculus_ode_numerical_step_heun_y1">%1$sy₁ = %2$s + %3$s·(%4$s + %5$s)/2 = %6$s</string>
+    <string name="explain_calculus_ode_numerical_step_rk4_k">%1$sk₁ = %2$s，k₂ = %3$s，k₃ = %4$s，k₄ = %5$s</string>
+    <string name="explain_calculus_ode_numerical_step_rk4_y1">%1$sy₁ = %2$s + %3$s/6·(k₁ + 2k₂ + 2k₃ + k₄) = %4$s</string>
+    <string name="explain_calculus_ode_numerical_refused_steps">从 %2$s 推进到 %1$s 需要 %3$s 步，超过工具上限（最多 %4$s 步）。未执行任何步。</string>
+    <string name="explain_calculus_ode_numerical_step_no_closed_form">未得到闭式解：%1$s</string>
+    <string name="explain_calculus_ode_numerical_assumption_method">所用方法为 %1$s，其精度为 %2$s 阶。</string>
+    <string name="explain_calculus_ode_numerical_error_indicator">相邻两步之间的最大变化：%1$s。这只是答案分辨率的粗略参考，并非保证的误差界。</string>
+    <string name="explain_calculus_ode_numerical_comparison">与已知解相比，区间上的最大误差为 %1$s。</string>
+    <string name="explain_calculus_ode_verification_detail">所检验各点的最大残差：%1$s</string>
+    <string name="explain_calculus_ode_verification_detail_conditions">ODE 最大残差：%1$s；初始条件最大残差：%2$s</string>
+    <string name="explain_calculus_ode_separable_interpretation">解描述了分离后的方程中 %1$s 随 %2$s 的变化，并包含两边相除时丢失的常值解。</string>
+    <string name="explain_calculus_ode_linear_interpretation">解描述了线性方程中 %1$s 随 %2$s 的变化：齐次部分是由方程决定的衰减或增长，特解部分是对非齐次项的响应。</string>
+    <string name="explain_calculus_ode_failure_order_nonconstant">这是 %1$s 阶方程，系数不全为常数，因此特征方程不适用，也没有其他已实现的方法可以处理。</string>
+    <string name="explain_calculus_ode_failure_order_constant">这是 %1$s 阶常系数方程，但无法求出特解，因此不给出闭式解。</string>
+</resources>

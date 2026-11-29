@@ -189,4 +189,134 @@ class CircuitValidatorTest {
         assertTrue("the wire limit is named: ${byWires.message}", byWires.message!!.contains("wires"))
         assertTrue("the wire limit has a suggestion", !byWires.suggestion.isNullOrBlank())
     }
+
+    @Test fun theNewComponentExamplesAreSolved() {
+        for (id in listOf("capacitor-dc", "inductor-dc", "meters-lamp")) {
+            val assessment = CircuitValidator.assess(CircuitExamples.byId(id)!!.circuit)
+            assertEquals("$id should be solved: ${assessment.message}", CircuitState.SOLVED, assessment.state)
+            assertTrue(assessment.isSolved)
+        }
+    }
+
+    @Test fun missingAndInvalidReactiveValuesHavePreciseStates() {
+        for ((id, componentId, property) in listOf(
+            Triple("capacitor-dc", "C1", "capacitance"),
+            Triple("inductor-dc", "L1", "inductance"),
+        )) {
+            val original = CircuitExamples.byId(id)!!.circuit
+            val values = listOf(null, BigDecimal.ZERO, BigDecimal("-1"), BigDecimal("1e400"))
+            for (value in values) {
+                val circuit = original.copy(
+                    components = original.components.map { component ->
+                        if (component.id != componentId) component else if (property == "capacitance") {
+                            component.copy(capacitance = value)
+                        } else {
+                            component.copy(inductance = value)
+                        }
+                    },
+                )
+                val assessment = CircuitValidator.assess(circuit)
+                assertEquals(
+                    "$componentId value $value has the right state",
+                    if (value == null) CircuitState.INCOMPLETE else CircuitState.INVALID,
+                    assessment.state,
+                )
+                assertTrue(assessment.message!!.contains(componentId))
+                assertEquals(componentId, assessment.componentId)
+            }
+        }
+    }
+
+    @Test fun lampAndPowerRatingUseTheSharedValueRules() {
+        val original = CircuitExamples.byId("meters-lamp")!!.circuit
+        for (resistance in listOf(null, BigDecimal.ZERO, BigDecimal("-1"), BigDecimal("1e400"))) {
+            val assessment = CircuitValidator.assess(
+                original.copy(
+                    components = original.components.map {
+                        if (it.id == "LMP1") it.copy(resistance = resistance) else it
+                    },
+                ),
+            )
+            assertEquals(
+                if (resistance == null) CircuitState.INCOMPLETE else CircuitState.INVALID,
+                assessment.state,
+            )
+            assertTrue(assessment.message!!.contains("LMP1"))
+        }
+        for (rating in listOf(BigDecimal("-1"), BigDecimal("1e400"))) {
+            val assessment = CircuitValidator.assess(
+                original.copy(
+                    components = original.components.map {
+                        if (it.id == "LMP1") it.copy(powerRating = rating) else it
+                    },
+                ),
+            )
+            assertEquals(CircuitState.INVALID, assessment.state)
+            assertTrue(assessment.message!!.contains("power rating"))
+        }
+    }
+
+    @Test fun meterWiringErrorsAreInvalidAndActionable() {
+        val meters = CircuitExamples.byId("meters-lamp")!!.circuit
+        val shunt = meters.copy(
+            components = meters.components + component("R2", ComponentKind.RESISTOR, resistance = "240"),
+            wires = meters.wires + listOf(
+                wire("w7", "LMP1", 1, "R2", 0),
+                wire("w8", "R2", 1, "V1", 1),
+            ),
+        )
+        val ammeter = CircuitValidator.assess(shunt)
+        assertEquals(CircuitState.INVALID, ammeter.state)
+        assertTrue(ammeter.message!!.contains("series"))
+        assertEquals("A1", ammeter.componentId)
+
+        val seriesMeter = goodCircuit().let { original ->
+            original.copy(
+                components = original.components + CircuitComponent(
+                    "VM1", ComponentKind.VOLTMETER, "VM1",
+                ),
+                wires = original.wires.map { wire ->
+                    if (wire.id == "w1") CircuitWire("w1", wire.from, TerminalRef("VM1", 0)) else wire
+                } + wire("w4", "VM1", 1, "R1", 0),
+            )
+        }
+        val voltmeter = CircuitValidator.assess(seriesMeter)
+        assertEquals(CircuitState.INVALID, voltmeter.state)
+        assertTrue(voltmeter.message!!.contains("parallel"))
+        assertEquals("VM1", voltmeter.componentId)
+    }
+
+    @Test fun integrityAndRouteFailuresAreInvalidBeforeSolving() {
+        val duplicate = goodCircuit().copy(
+            components = goodCircuit().components + component("R1", ComponentKind.RESISTOR, resistance = "50"),
+        )
+        val duplicateAssessment = CircuitValidator.assess(duplicate)
+        assertEquals(CircuitState.INVALID, duplicateAssessment.state)
+        assertEquals(EngineErrorKeysElectrical.CIRCUIT_DUPLICATE_ID, duplicateAssessment.messageL10n?.key)
+
+        val badGeometry = goodCircuit().copy(
+            components = goodCircuit().components.map {
+                if (it.id == "R1") it.copy(x = Double.NaN) else it
+            },
+        )
+        assertEquals(CircuitState.INVALID, CircuitValidator.assess(badGeometry).state)
+
+        val badRoute = goodCircuit().copy(
+            wires = goodCircuit().wires.map { wire ->
+                if (wire.id == "w1") {
+                    wire.copy(
+                        route = WireRoute(
+                            WireRouteMode.AUTO,
+                            List(WireRouting.MAX_POINTS_PER_WIRE + 1) { CircuitPoint(it.toDouble(), 0.0) },
+                        ),
+                    )
+                } else {
+                    wire
+                }
+            },
+        )
+        val routeAssessment = CircuitValidator.assess(badRoute)
+        assertEquals(CircuitState.INVALID, routeAssessment.state)
+        assertEquals(EngineErrorKeysElectrical.CIRCUIT_ROUTE_POINT_LIMIT, routeAssessment.messageL10n?.key)
+    }
 }

@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für die Erklärungskarten im Bereich Elektrik.
+    Formeln, Einheitenzeichen, Symbole, Bauteilkennungen, SI-Präfixe und
+    Schreibweisen bleiben unverändert und werden dort, wo ein Satz sie
+    braucht, als Positionsargumente übergeben. Übersetzungen fügen denselben
+    Schlüssel unter values-<locale> hinzu.
+-->
+<resources>
+    <string name="explain_electrical_common_meaning">%1$s: %2$s</string>
+    <string name="explain_electrical_common_check_title">Prüfen Sie Ihr Ergebnis</string>
+    <string name="explain_electrical_common_check_difference">die Differenz beträgt %1$s</string>
+    <string name="explain_electrical_common_check_powers">Die Leistungen addieren sich zur Leistung der Quelle</string>
+    <string name="explain_electrical_common_step_source_current">Der Strom, den die Quelle liefert</string>
+    <string name="explain_electrical_common_step_used_next">Dies wird im nächsten Schritt verwendet.</string>
+    <string name="explain_electrical_common_step_power_heat_voltage">Die Leistung, die es in Wärme umwandelt, beträgt P = V² ÷ R = %1$s W.</string>
+    <string name="explain_electrical_common_step_power_heat_current">Die Leistung, die es in Wärme umwandelt, beträgt P = I² × R = %1$s W.</string>
+    <string name="explain_electrical_common_step_current_branch">Der Strom durch %1$s</string>
+    <string name="explain_electrical_common_step_final_voltage_63" formatted="false">= 63 % der Endspannung</string>
+    <string name="explain_electrical_common_step_final_voltage_99" formatted="false">= 99 % der Endspannung</string>
+    <string name="explain_electrical_ohms_explanation">Das Ohm-Gesetz verknüpft Spannung, Strom und Widerstand; das Leistungsgesetz verbindet diese Größen. Geben Sie zwei beliebige Größen ein, so werden die beiden anderen aus diesen Beziehungen berechnet. SI-Präfixe (µ, m, k, M) werden vor der Berechnung angewendet, sodass 5 kΩ als 5000 Ω übergeben wird.</string>
+    <string name="explain_electrical_ohms_assumption_0">Idealer Gleichstromkreis: Das Ohm-Gesetz (V = I·R) und das Leistungsgesetz (P = V·I) beschreiben die gesamte Schaltung.</string>
+    <string name="explain_electrical_ohms_assumption_1">Keine Wechselstrom-Impedanz, kein temperaturabhängiger Widerstand und keine nichtlinearen Bauteile (Dioden, Transistoren).</string>
+    <string name="explain_electrical_ohms_assumption_2">Alle Größen sind positive Beträge; wo eine Quadratwurzel nötig ist, wird die Hauptwurzel (positive Wurzel) verwendet.</string>
+    <string name="explain_electrical_ohms_note_match">Der eingegebene Wert %1$s stimmt mit dem aus %2$s und %3$s folgenden Wert innerhalb der relativen Toleranz von 1e-6 überein.</string>
+    <string name="explain_electrical_ohms_note_base">Alle vier Größen werden in SI-Basiseinheiten ausgegeben: Volt, Ampere, Ohm und Watt.</string>
+
+    <string name="explain_electrical_series_title">Widerstände in Reihe</string>
+    <string name="explain_electrical_series_row_total_resistance">Gesamtwiderstand</string>
+    <string name="explain_electrical_series_row_current">Strom</string>
+    <string name="explain_electrical_series_row_drop">Spannungsabfall an %1$s</string>
+    <string name="explain_electrical_series_row_power">Leistung in %1$s</string>
+    <string name="explain_electrical_series_row_total_power">Gesamtleistung</string>
+    <string name="explain_electrical_series_var_0">die Spannung der Quelle</string>
+    <string name="explain_electrical_series_var_1">der Strom durch die Schaltung</string>
+    <string name="explain_electrical_series_var_2">der Gesamtwiderstand</string>
+    <string name="explain_electrical_series_step_resistances_add">Die Widerstände addieren sich</string>
+    <string name="explain_electrical_series_step_resistances_add_note">Durch jedes Bauteil fließt derselbe Strom, weil er nirgendwohin abfließen kann.</string>
+    <string name="explain_electrical_series_step_current">Der Strom durch die Schaltung</string>
+    <string name="explain_electrical_series_step_power">Die Leistung, die die gesamte Schaltung aufnimmt</string>
+    <string name="explain_electrical_series_why">Die Bauteile liegen in Reihe, weil durch jedes von ihnen derselbe Strom fließt; daher addieren sich ihre Widerstände und die Spannungsabfälle ergeben die Quellspannung.</string>
+    <string name="explain_electrical_series_check_drops">Die Spannungsabfälle ergeben die Quellspannung</string>
+
+    <string name="explain_electrical_parallel_title">Widerstände parallel</string>
+    <string name="explain_electrical_parallel_row_combined">Ersatzwiderstand</string>
+    <string name="explain_electrical_parallel_row_current">Gesamtstrom</string>
+    <string name="explain_electrical_parallel_row_branch_current">Strom in %1$s</string>
+    <string name="explain_electrical_parallel_row_power">Leistung in %1$s</string>
+    <string name="explain_electrical_parallel_row_total_power">Gesamtleistung</string>
+    <string name="explain_electrical_parallel_var_0">die Spannung der Quelle</string>
+    <string name="explain_electrical_parallel_var_1">der Gesamtstrom</string>
+    <string name="explain_electrical_parallel_var_2">der Ersatzwiderstand</string>
+    <string name="explain_electrical_parallel_step_conductances">Die Leitwerte addieren sich</string>
+    <string name="explain_electrical_parallel_step_conductances_note">Der Widerstand der Parallelschaltung ist der Kehrwert davon.</string>
+    <string name="explain_electrical_parallel_step_combined">Der Ersatzwiderstand der Parallelschaltung</string>
+    <string name="explain_electrical_parallel_why">Die Bauteile liegen parallel, weil jeder Zweig mit denselben beiden Punkten verbunden ist; daher liegt an jedem die volle Quellspannung an und die Zweigströme addieren sich.</string>
+    <string name="explain_electrical_parallel_check_branches">Die Zweigströme ergeben den Gesamtstrom</string>
+
+    <string name="explain_electrical_mixed_title">Ein Teil in Reihe und ein Teil parallel</string>
+    <string name="explain_electrical_mixed_row_parallel">Parallelteil</string>
+    <string name="explain_electrical_mixed_row_total_resistance">Gesamtwiderstand</string>
+    <string name="explain_electrical_mixed_row_total_current">Gesamtstrom</string>
+    <string name="explain_electrical_mixed_row_drop">Spannungsabfall an %1$s</string>
+    <string name="explain_electrical_mixed_row_parallel_voltage">Spannung am Parallelteil</string>
+    <string name="explain_electrical_mixed_row_branch_current">Strom in %1$s</string>
+    <string name="explain_electrical_mixed_row_total_power">Gesamtleistung</string>
+    <string name="explain_electrical_mixed_var_0">die Spannung der Quelle</string>
+    <string name="explain_electrical_mixed_var_1">der Gesamtstrom</string>
+    <string name="explain_electrical_mixed_var_2">der Gesamtwiderstand</string>
+    <string name="explain_electrical_mixed_step_parallel_first">Zuerst wird der Parallelteil zusammengefasst</string>
+    <string name="explain_electrical_mixed_step_parallel_first_note">Die parallel liegenden Bauteile haben dieselbe Spannung.</string>
+    <string name="explain_electrical_mixed_step_series_added">Danach wird der Reihenteil hinzugefügt</string>
+    <string name="explain_electrical_mixed_step_series_added_note">Der Strom durch den Reihenteil ist der Strom der gesamten Schaltung und teilt sich anschließend auf die Zweige auf.</string>
+    <string name="explain_electrical_mixed_step_series_current">Der Strom durch den Reihenteil</string>
+    <string name="explain_electrical_mixed_step_series_drop">Der Spannungsabfall am Reihenteil</string>
+    <string name="explain_electrical_mixed_step_series_drop_note">Was von der Quellspannung übrig bleibt, liegt am Parallelteil an.</string>
+    <string name="explain_electrical_mixed_step_parallel_voltage">Die Spannung am Parallelteil</string>
+    <string name="explain_electrical_mixed_why">Der Strom fließt durch %1$s und teilt sich dann auf die Zweige auf, daher wird der Reihenteil zum zusammengefassten Parallelteil addiert.</string>
+    <string name="explain_electrical_mixed_check_branches">Die Zweigströme ergeben den Strom im Reihenteil</string>
+    <string name="explain_electrical_mixed_check_drops">Die Spannungsabfälle ergeben die Quellspannung</string>
+
+    <string name="explain_electrical_divider_title">Spannungsteiler</string>
+    <string name="explain_electrical_divider_row_current">Strom</string>
+    <string name="explain_electrical_divider_row_first_drop">Spannungsabfall am ersten Widerstand</string>
+    <string name="explain_electrical_divider_row_total_resistance">Gesamtwiderstand</string>
+    <string name="explain_electrical_divider_var_0">die Eingangsspannung</string>
+    <string name="explain_electrical_divider_var_1">die Ausgangsspannung</string>
+    <string name="explain_electrical_divider_var_2">der Widerstand oberhalb des Ausgangs</string>
+    <string name="explain_electrical_divider_var_3">der Widerstand unterhalb des Ausgangs</string>
+    <string name="explain_electrical_divider_step_current">Der Strom durch den Spannungsteiler</string>
+    <string name="explain_electrical_divider_step_output">Die Ausgangsspannung, am zweiten Widerstand</string>
+    <string name="explain_electrical_divider_why">Die beiden Widerstände liegen in Reihe, sodass durch beide derselbe Strom fließt und der Ausgang der Teil der Eingangsspannung ist, der am zweiten Widerstand anliegt. Die Formel geht davon aus, dass am Ausgang keine Last entnommen wird; eine Last am Ausgang verändert das Ergebnis.</string>
+    <string name="explain_electrical_divider_check_drops">Die beiden Spannungsabfälle ergeben die Eingangsspannung</string>
+
+    <string name="explain_electrical_current_title">Stromteiler</string>
+    <string name="explain_electrical_current_row_first">Strom im ersten Zweig</string>
+    <string name="explain_electrical_current_row_second">Strom im zweiten Zweig</string>
+    <string name="explain_electrical_current_row_combined">Ersatzwiderstand</string>
+    <string name="explain_electrical_current_var_0">der Gesamtstrom</string>
+    <string name="explain_electrical_current_var_1">der Strom im ersten Zweig</string>
+    <string name="explain_electrical_current_var_2">der Widerstand des ersten Zweigs</string>
+    <string name="explain_electrical_current_var_3">der Widerstand des zweiten Zweigs</string>
+    <string name="explain_electrical_current_step_combined">Der Ersatzwiderstand der beiden Zweige</string>
+    <string name="explain_electrical_current_step_first">Der Strom durch den ersten Zweig</string>
+    <string name="explain_electrical_current_step_first_note">Der Zweig mit dem kleineren Widerstand nimmt den größeren Anteil des Stroms auf.</string>
+    <string name="explain_electrical_current_step_second">Der Strom durch den zweiten Zweig</string>
+    <string name="explain_electrical_current_why">Die beiden Zweige liegen parallel, sodass an beiden dieselbe Spannung anliegt und der kleinere Widerstand den größeren Anteil des Stroms aufnimmt.</string>
+    <string name="explain_electrical_current_check_branches">Die Zweigströme ergeben den Gesamtstrom</string>
+
+    <string name="explain_electrical_network_title">Ein Reihen- und Parallelnetzwerk</string>
+    <string name="explain_electrical_network_row_total_resistance">Gesamtwiderstand</string>
+    <string name="explain_electrical_network_row_current">Strom</string>
+    <string name="explain_electrical_network_row_total_power">Gesamtleistung</string>
+    <string name="explain_electrical_network_row_parts">Bauteile</string>
+    <string name="explain_electrical_network_var_0">der Widerstand des gesamten Netzwerks</string>
+    <string name="explain_electrical_network_var_1">die Spannung der Quelle</string>
+    <string name="explain_electrical_network_step_built">Das Netzwerk, wie es aufgebaut ist</string>
+    <string name="explain_electrical_network_step_final">Dies ist der Widerstand des gesamten Netzwerks.</string>
+    <string name="explain_electrical_network_step_reduction_series">%1$s liegen in Reihe</string>
+    <string name="explain_electrical_network_step_reduction_parallel">%1$s liegen parallel</string>
+    <string name="explain_electrical_network_check_reductions">Die Zusammenfassungen führen zum Ergebnis</string>
+    <string name="explain_electrical_network_check_parts">das Netzwerk hat %1$s Widerstände</string>
+    <string name="explain_electrical_network_why">Das Netzwerk wird von innen nach außen reduziert: Zuerst wird die kleinste Gruppe zusammengefasst und durch ihren Ersatzwiderstand ersetzt, und so weiter, bis nur noch ein Widerstand übrig bleibt.</string>
+
+    <string name="explain_electrical_convert_title">Einheitenumrechnung</string>
+    <string name="explain_electrical_convert_row_given">Wie angegeben</string>
+    <string name="explain_electrical_convert_row_base">In der Basiseinheit</string>
+    <string name="explain_electrical_convert_row_prefix">Mit dem neuen Präfix</string>
+    <string name="explain_electrical_convert_var_0">die Zahl in der ursprünglichen Angabe</string>
+    <string name="explain_electrical_convert_var_1">die Zehnerpotenz, für die das Präfix steht</string>
+    <string name="explain_electrical_convert_step_base">Der Wert in seiner Basiseinheit</string>
+    <string name="explain_electrical_convert_step_new_prefix">Derselbe Wert mit dem neuen Präfix</string>
+    <string name="explain_electrical_convert_why">Jedes Präfix ist eine Zehnerpotenz, daher ändert sich der Wert selbst nie – nur die Art, wie er geschrieben wird. Der Solver bewahrt den Wert stets in seiner Basiseinheit, sodass dies immer nur eine Änderung der Schreibweise ist, nie der Zahl.</string>
+    <string name="explain_electrical_convert_check_back">Die Umrechnung zurück ergibt den ursprünglichen Wert</string>
+
+    <string name="explain_electrical_colour_title">Farbcode für Widerstände</string>
+    <string name="explain_electrical_colour_row_bands">Streifen</string>
+    <string name="explain_electrical_colour_row_value">Wert</string>
+    <string name="explain_electrical_colour_row_tolerance">Toleranz</string>
+    <string name="explain_electrical_colour_row_range">Bereich</string>
+    <string name="explain_electrical_colour_var_0">der Widerstand</string>
+    <string name="explain_electrical_colour_var_1">die Zehnerpotenz des Multiplikator-Streifens</string>
+    <string name="explain_electrical_colour_step_digits">Die ersten beiden Streifen ergeben die Ziffern</string>
+    <string name="explain_electrical_colour_step_multiplier">Der dritte Streifen ist der Multiplikator</string>
+    <string name="explain_electrical_colour_step_multiplier_note">Der Multiplikator-Streifen ist %1$s.</string>
+    <string name="explain_electrical_colour_step_tolerance">Der Toleranz-Streifen</string>
+    <string name="explain_electrical_colour_step_range">= %1$s Ω bis %2$s Ω</string>
+    <string name="explain_electrical_colour_why">Die Streifen werden von links nach rechts gelesen. Die ersten beiden ergeben die Ziffern, der dritte die Zehnerpotenz, mit der sie multipliziert werden, und der letzte, falls vorhanden, gibt an, wie stark der tatsächliche Widerstand vom angegebenen Wert abweichen darf.</string>
+    <string name="explain_electrical_colour_check_tolerance">Der Wert liegt innerhalb der Toleranz</string>
+
+    <string name="explain_electrical_colour_write_title">Farbcode für Widerstände</string>
+    <string name="explain_electrical_colour_write_var_0">der Widerstand</string>
+    <string name="explain_electrical_colour_write_row_closest">Nächstliegender Standardwert</string>
+    <string name="explain_electrical_colour_write_step_digits">Die Ziffern werden aufgeschrieben</string>
+    <string name="explain_electrical_colour_write_step_multiplier">Der Multiplikator wird aufgeschrieben</string>
+    <string name="explain_electrical_colour_write_step_multiplier_note">Der Multiplikator-Streifen ist %1$s.</string>
+    <string name="explain_electrical_colour_write_why">Ein Widerstand wird mit den zwei Ziffern seines Werts und der Zehnerpotenz, mit der sie multipliziert werden, gekennzeichnet, damit der Wert abgelesen werden kann, ohne eine Zahl mit vielen Nullen schreiben zu müssen.</string>
+    <string name="explain_electrical_colour_write_check_back">Das Ablesen der Streifen ergibt denselben Wert</string>
+
+    <string name="explain_electrical_capacitor_title">Ein Kondensator</string>
+    <string name="explain_electrical_capacitor_row_charge">Ladung</string>
+    <string name="explain_electrical_capacitor_row_energy">Energie</string>
+    <string name="explain_electrical_capacitor_row_time_constant">Zeitkonstante</string>
+    <string name="explain_electrical_capacitor_row_one_tau">Eine Zeitkonstante</string>
+    <string name="explain_electrical_capacitor_row_five_tau">Fünf Zeitkonstanten</string>
+    <string name="explain_electrical_capacitor_var_0">die Kapazität</string>
+    <string name="explain_electrical_capacitor_var_1">die Spannung daran</string>
+    <string name="explain_electrical_capacitor_var_2">die Ladung, die er speichert</string>
+    <string name="explain_electrical_capacitor_step_charge">Die Ladung, die der Kondensator speichert</string>
+    <string name="explain_electrical_capacitor_step_energy">Die darin gespeicherte Energie</string>
+    <string name="explain_electrical_capacitor_step_energy_note">Die Energie befindet sich im elektrischen Feld zwischen den Platten. Sie wird beim Entladen des Kondensators freigesetzt.</string>
+    <string name="explain_electrical_capacitor_step_charging">Die Zeit, die er zum Laden braucht</string>
+    <string name="explain_electrical_capacitor_step_charging_note" formatted="false">Nach einer Zeitkonstante hat der Kondensator 63 % der Versorgungsspannung erreicht, nach fünf liegt er innerhalb von 1 % daran.</string>
+    <string name="explain_electrical_capacitor_why">Ein Kondensator speichert Ladung auf zwei Platten mit einem Isolator dazwischen. Die aufgenommene Ladung ist die Kapazität mal der Spannung, und die Energie im Feld wächst mit dem Quadrat der Spannung – deshalb speichert eine Verdopplung der Spannung viermal so viel Energie.</string>
+    <string name="explain_electrical_capacitor_check_voltage">Die Spannung nach einer Zeitkonstante</string>
+
+    <string name="explain_electrical_timeconstant_rc_title">Eine RC-Schaltung</string>
+    <string name="explain_electrical_timeconstant_rc_row_tau">Zeitkonstante</string>
+    <string name="explain_electrical_timeconstant_rc_row_one">Nach 1 τ</string>
+    <string name="explain_electrical_timeconstant_rc_row_five">Nach 5 τ</string>
+    <string name="explain_electrical_timeconstant_rc_var_0">die Zeitkonstante</string>
+    <string name="explain_electrical_timeconstant_rc_var_1">der Widerstand</string>
+    <string name="explain_electrical_timeconstant_rc_var_2">die Kapazität</string>
+    <string name="explain_electrical_timeconstant_rc_step_tau">Die Zeitkonstante</string>
+    <string name="explain_electrical_timeconstant_rc_step_one">Nach einer Zeitkonstante</string>
+    <string name="explain_electrical_timeconstant_rc_step_five">Nach fünf Zeitkonstanten</string>
+    <string name="explain_electrical_timeconstant_rc_check_curve" formatted="false">Die Kurve liegt dort nach einer Zeitkonstante bei 63 %</string>
+
+    <string name="explain_electrical_timeconstant_rl_title">Eine RL-Schaltung</string>
+    <string name="explain_electrical_timeconstant_rl_row_tau">Zeitkonstante</string>
+    <string name="explain_electrical_timeconstant_rl_row_one">Nach 1 τ</string>
+    <string name="explain_electrical_timeconstant_rl_row_five">Nach 5 τ</string>
+    <string name="explain_electrical_timeconstant_rl_var_0">die Zeitkonstante</string>
+    <string name="explain_electrical_timeconstant_rl_var_1">der Widerstand</string>
+    <string name="explain_electrical_timeconstant_rl_var_2">die Induktivität</string>
+    <string name="explain_electrical_timeconstant_rl_step_tau">Die Zeitkonstante</string>
+    <string name="explain_electrical_timeconstant_rl_step_one">Nach einer Zeitkonstante</string>
+    <string name="explain_electrical_timeconstant_rl_step_five">Nach fünf Zeitkonstanten</string>
+    <string name="explain_electrical_timeconstant_rl_check_curve" formatted="false">Die Kurve liegt dort nach einer Zeitkonstante bei 63 %</string>
+    <string name="explain_electrical_timeconstant_rc_why">Die Zeitkonstante gibt an, wie schnell sich ein Kondensator über einen Widerstand auflädt. Je größer der Widerstand oder die Kapazität, desto länger dauert es.</string>
+    <string name="explain_electrical_timeconstant_rl_why">Die Zeitkonstante gibt an, wie schnell der Strom in einer Spule ansteigt. Je größer die Induktivität, desto länger dauert es; je größer der Widerstand, desto schneller stellt sich der Endwert ein.</string>
+
+    <string name="explain_electrical_ac_title">Eine Wechselstromschaltung</string>
+    <string name="explain_electrical_ac_row_angular">Kreisfrequenz</string>
+    <string name="explain_electrical_ac_row_inductive">Induktive Reaktanz</string>
+    <string name="explain_electrical_ac_row_capacitive">Kapazitive Reaktanz</string>
+    <string name="explain_electrical_ac_row_impedance">Impedanz</string>
+    <string name="explain_electrical_ac_row_current">Strom</string>
+    <string name="explain_electrical_ac_row_phase">Phase</string>
+    <string name="explain_electrical_ac_row_power_factor">Leistungsfaktor</string>
+    <string name="explain_electrical_ac_row_real_power">Wirkleistung</string>
+    <string name="explain_electrical_ac_row_reactive_power">Blindleistung</string>
+    <string name="explain_electrical_ac_row_peak_voltage">Spitzenspannung</string>
+    <string name="explain_electrical_ac_var_0">die Frequenz</string>
+    <string name="explain_electrical_ac_var_1">die Effektivspannung</string>
+    <string name="explain_electrical_ac_var_2">der Widerstand</string>
+    <string name="explain_electrical_ac_var_3">die Impedanz</string>
+    <string name="explain_electrical_ac_var_4">die Phase zwischen Spannung und Strom</string>
+    <string name="explain_electrical_ac_step_angular">Die Kreisfrequenz</string>
+    <string name="explain_electrical_ac_step_inductive">Die induktive Reaktanz</string>
+    <string name="explain_electrical_ac_step_inductive_note">Eine Spule widersetzt sich einer Änderung des Stroms, daher verhält sie sich wie ein Widerstand dieser Größe.</string>
+    <string name="explain_electrical_ac_step_capacitive">Die kapazitive Reaktanz</string>
+    <string name="explain_electrical_ac_step_capacitive_note">Ein Kondensator widersetzt sich einer Änderung der Spannung, daher verhält er sich wie ein Widerstand dieser Größe.</string>
+    <string name="explain_electrical_ac_step_impedance">Die Impedanz der Schaltung</string>
+    <string name="explain_electrical_ac_step_current">Der Strom, den die Schaltung aufnimmt</string>
+    <string name="explain_electrical_ac_step_phase">Die Phase des Stroms</string>
+    <string name="explain_electrical_ac_step_phase_lags">Der Strom hinkt der Spannung nach, weil die Schaltung eher induktiv als kapazitiv ist.</string>
+    <string name="explain_electrical_ac_step_phase_leads">Der Strom eilt der Spannung voraus, weil die Schaltung eher kapazitiv als induktiv ist.</string>
+    <string name="explain_electrical_ac_why">Eine Wechselspannung wird als Effektivwert angegeben, also als der Wert, den ein einfaches Messgerät anzeigt. Widerstand und Reaktanzen addieren sich nicht direkt, wohl aber ihre Quadrate; daraus ergibt sich die Impedanz, die für die Größe des Stroms wie ein Widerstand wirkt.</string>
+    <string name="explain_electrical_ac_check_impedance">Die Impedanz folgt aus dem Widerstand und der Reaktanz</string>
+    <string name="explain_electrical_ac_check_real_power">Die Wirkleistung kann nicht größer als die Gesamtleistung sein</string>
+
+    <string name="explain_electrical_circuit_meaning">Die Quelle sieht %1$s Ω, also liefert sie %2$s A und %3$s W.</string>
+    <string name="explain_electrical_circuit_meaning_multi">Die Quelle liefert %1$s A und %2$s W. Die Schaltung enthält mehr als eine Quelle, daher ist ein einzelner Ersatzwiderstand nicht definiert.</string>
+    <string name="explain_electrical_circuit_var_0">die Spannung der Quelle</string>
+    <string name="explain_electrical_circuit_var_1">der Strom, den die Quelle liefert</string>
+    <string name="explain_electrical_circuit_var_2">der Widerstand, den die Quelle sieht</string>
+    <string name="explain_electrical_circuit_step_reduction_series">%1$s liegen in Reihe</string>
+    <string name="explain_electrical_circuit_step_reduction_parallel">%1$s liegen parallel</string>
+    <string name="explain_electrical_circuit_step_reduction_note">Dies wird im nächsten Schritt verwendet.</string>
+    <string name="explain_electrical_circuit_step_current_series_note">Dieser Strom fließt durch jedes Bauteil des Reihenzweigs.</string>
+    <string name="explain_electrical_circuit_step_nodal">Die Spannungen werden durch Knotenanalyse bestimmt</string>
+    <string name="explain_electrical_circuit_step_nodal_result">die Spannung jedes Punkts gegen die Masse</string>
+    <string name="explain_electrical_circuit_step_nodal_note">Der Strom jedes Bauteils ergibt sich dann aus seiner Spannung und seinem Widerstand.</string>
+    <string name="explain_electrical_circuit_step_current_branches_note">Dies ist der Strom, der sich auf die Zweige verteilt.</string>
+    <string name="explain_electrical_circuit_why_reduced">Die Bauteile dieser Schaltung lassen sich paarweise zusammenfassen: Bauteile in Reihe führen denselben Strom, daher addieren sich ihre Widerstände; bei Bauteilen parallel liegt dieselbe Spannung an, daher addieren sich ihre Leitwerte.</string>
+    <string name="explain_electrical_circuit_why_nodal">Diese Schaltung enthält Zweige, die sich nicht nach den Regeln für Reihe und Parallel zusammenfassen lassen, weil eine solche Zusammenfassung die Stromaufteilung zwischen den Zweigen verändern würde. Stattdessen werden die Spannungen durch Knotenanalyse bestimmt: eine Gleichung für die Strombilanz an jedem Punkt, der nicht die Masse ist, zusammen mit der Spannung jeder Quelle.</string>
+    <string name="explain_electrical_circuit_check_current">Der Strom ist an jedem Punkt im Gleichgewicht</string>
+    <string name="explain_electrical_circuit_check_current_note">Dies ist die Kirchhoffsche Stromregel, geprüft an der Schaltung selbst.</string>
+    <string name="explain_electrical_circuit_check_power">Die von der Quelle gelieferte Leistung ist die von den Bauteilen aufgenommene Leistung</string>
+    <string name="explain_electrical_circuit_check_drops">Die Spannungsabfälle ergeben die Quellspannung</string>
+    <string name="explain_electrical_circuit_check_drops_note">Dies ist die Kirchhoffsche Spannungsregel entlang der Masche.</string>
+
+    <string name="explain_electrical_validator_parts_limit">Diese Schaltung hat mehr als %1$d Bauteile. Teilen Sie sie in kleinere Schaltungen auf.</string>
+    <string name="explain_electrical_validator_wires_limit">Diese Schaltung hat mehr als %1$d Leitungen. Teilen Sie sie in kleinere Schaltungen auf.</string>
+    <string name="explain_electrical_validator_wire_broken">Eine Leitung endet nicht an einem Anschluss.</string>
+    <string name="explain_electrical_validator_dangling">%1$s ist auf einer Seite mit nichts verbunden.</string>
+    <string name="explain_electrical_validator_no_ground">Die Schaltung hat keine Masse.</string>
+    <string name="explain_electrical_validator_no_resistance">%1$s hat noch keinen Widerstand.</string>
+    <string name="explain_electrical_validator_no_voltage">%1$s hat noch keine Spannung.</string>
+    <string name="explain_electrical_validator_no_current">%1$s hat noch keinen Strom.</string>
+    <string name="explain_electrical_validator_resistance_positive">Der Widerstand von %1$s muss größer als null sein.</string>
+    <string name="explain_electrical_validator_needs_ground">Die Schaltung benötigt eine Masse. Fügen Sie eine hinzu, damit die Spannungen einen Bezugspunkt haben.</string>
+    <string name="explain_electrical_validator_resistance_number">Der Widerstand von %1$s muss eine positive Zahl sein.</string>
+    <string name="explain_electrical_validator_voltage_number">Die Spannung von %1$s muss eine Zahl sein.</string>
+    <string name="explain_electrical_validator_current_number">Der Strom von %1$s muss eine Zahl sein.</string>
+    <string name="explain_electrical_validator_short_circuited">%1$s ist kurzgeschlossen: Die beiden Enden sind durch eine Leitung verbunden, daher kann daran keine %2$s V anliegen.</string>
+    <string name="explain_electrical_validator_nothing_to_solve">Die Schaltung enthält nichts zu berechnen. Fügen Sie eine Quelle und ein zu berechnendes Bauteil hinzu.</string>
+    <string name="explain_electrical_validator_unsolvable">Die Schaltung lässt sich in dieser Form nicht berechnen. Die häufigsten Gründe sind, dass ein Teil nicht mit der Masse verbunden ist oder dass zwei Quellen einander entgegenwirken.</string>
+
+    <string name="explain_electrical_example_battery_title">Eine Batterie und ein Widerstand</string>
+    <string name="explain_electrical_example_battery_teaching">Die einfachste Schaltung überhaupt. Die gesamte Quellspannung liegt am Widerstand an, daher ergibt das Ohm-Gesetz den Strom.</string>
+    <string name="explain_electrical_example_series_title">Zwei Widerstände in Reihe</string>
+    <string name="explain_electrical_example_series_teaching">Durch beide Widerstände fließt derselbe Strom, daher addieren sich ihre Widerstände und die Spannungsabfälle ergeben die Quellspannung.</string>
+    <string name="explain_electrical_example_parallel_title">Zwei Widerstände parallel</string>
+    <string name="explain_electrical_example_parallel_teaching">An jedem Zweig liegt die volle Quellspannung an, und die Zweigströme ergeben den Strom, den die Quelle liefert.</string>
+    <string name="explain_electrical_example_mixed_title">Ein Widerstand und ein Parallelpaar</string>
+    <string name="explain_electrical_example_mixed_teaching">Der Strom fließt durch den ersten Widerstand und teilt sich dann auf die beiden Zweige auf, daher wird zuerst das Parallelpaar zusammengefasst und anschließend der Reihenwiderstand addiert.</string>
+    <string name="explain_electrical_example_switch_title">Ein Schalter in der Schaltung</string>
+    <string name="explain_electrical_example_switch_teaching">Öffnen Sie den Schalter, so ist der Zweig unterbrochen: Es fließt kein Strom und die gesamte Quellspannung liegt am Schalter an. Schließen Sie ihn, ist der Strom derselbe wie ohne den Schalter.</string>
+    <string name="explain_electrical_example_branches_title">Drei Zweige parallel</string>
+    <string name="explain_electrical_example_branches_teaching">An jedem Zweig liegt die Quellspannung an, daher nimmt jeder seinen eigenen Strom auf und die drei addieren sich.</string>
+    <string name="explain_electrical_example_divider_title">Ein Spannungsteiler</string>
+    <string name="explain_electrical_example_divider_teaching">Zwei Widerstände in Reihe an der Quelle. Der Ausgang ist der Teil der Quellspannung, der am zweiten Widerstand anliegt.</string>
+
+    <!-- Gerätebezogen B/C/D: Prüfformeln, Formel des Farbcodes und Wertezeilen der RC-Schaltung -->
+    <string name="explain_electrical_series_check_drops_formula">Σ Spannungsabfälle = V der Quelle</string>
+    <string name="explain_electrical_common_check_powers_formula">Σ P = P der Quelle</string>
+    <string name="explain_electrical_colour_resistance_formula">R = (erste Ziffer × 10 + zweite Ziffer) × 10ⁿ</string>
+    <string name="explain_electrical_common_rc_value_row">%1$s %% von %2$s V</string>
+    <string name="explain_electrical_common_and_substitution">%1$s %2$s %3$s</string>
+    <string name="explain_electrical_parallel_check_branches_formula">Σ I %1$s = I %2$s</string>
+    <string name="explain_electrical_error_third_band_multiplier">Der dritte Streifen ist der Multiplikator.</string>
+    <string name="explain_electrical_colour_write_step_digits_formula">Ziffern = die ersten beiden Ziffern von R</string>
+    <string name="explain_electrical_colour_write_step_digits_result">= %1$s - %2$s</string>
+
+    <!-- Wertezeilen des Rechnerergebnisses: Konnektiv und Formulierungen des Endwerts sind übersetzbar. -->
+    <string name="explain_electrical_colour_row_range_value">%1$s Ω bis %2$s Ω</string>
+    <string name="explain_electrical_timeconstant_row_final_63" formatted="false">63 % des Endwerts</string>
+    <string name="explain_electrical_timeconstant_row_final_99" formatted="false">99 % des Endwerts</string>
+    <!-- Netzwerkprüfung mit Zähler; die Anzahl ist ein Positionsargument %1$d. -->
+    <plurals name="explain_electrical_network_check_parts_count">
+        <item quantity="one">das Netzwerk hat %1$d Widerstand</item>
+        <item quantity="other">das Netzwerk hat %1$d Widerstände</item>
+    </plurals>
+</resources>

@@ -131,6 +131,7 @@ object AlgebraExplanationsNumber {
             interpretation = interpretation,
             verification = verification,
             limitations = limitations,
+            l10n = AlgebraExplanationL10n.gcfLcm(report, interpretation, verification, steps),
         )
     }
 
@@ -287,6 +288,14 @@ object AlgebraExplanationsNumber {
             interpretation = interpretation,
             verification = verification,
             limitations = limitations,
+            l10n = AlgebraExplanationL10n.combinatorics(
+                probabilityMode = probabilityMode,
+                permutationMode = permutationMode,
+                engineSteps = (probability?.steps?.isNotEmpty() == true) ||
+                    (selection?.steps?.isNotEmpty() == true),
+                value = selection?.value?.toString(),
+                precision = Num.EVAL_CONTEXT.precision,
+            ),
         )
     }
 
@@ -392,6 +401,7 @@ object AlgebraExplanationsNumber {
             interpretation = interpretation,
             verification = verification,
             limitations = limitations,
+            l10n = AlgebraExplanationL10n.prime(check, factorization),
         )
     }
 
@@ -515,6 +525,16 @@ object AlgebraExplanationsNumber {
             interpretation = interpretation,
             verification = verification,
             limitations = limitations,
+            l10n = AlgebraExplanationL10n.random(
+                decimalMode = decimalMode,
+                notes = notes,
+                summary = summary,
+                lastAction = lastAction,
+                generated = generated,
+                secure = secure,
+                seeded = seeded,
+                unique = unique,
+            ),
         )
     }
 }

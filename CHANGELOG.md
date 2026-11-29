@@ -6,6 +6,51 @@ This project uses a plain, human-written changelog. **Version 1.0.0 was the firs
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) for the version number.
 
+## [4.0.0] — 2026-11-29
+
+A major release that rebuilds the shell around a three-page dock, adds seven languages and a searchable 63-font picker, rebuilds the electrical editor and adds circuit presets, gives the calculator a working `fx` layer and shared function names, and brings every explanation into one accordion card. `versionName = 4.0.0`, `versionCode = 9`, `minSdk 26`, `targetSdk 36`. The app still offers **66 tools across 9 categories**.
+
+### Added
+
+- **A three-page shell.** Calculator, Tools and Settings now sit behind a floating liquid-glass dock with a sliding accent circle. The dock auto-hides after three seconds and returns from a restore handle; page, header and settings transitions animate over about 200 ms. Calculator is the first page — quick arithmetic, the DEG/fx toolbar and round History and AI buttons, with no search field or category grid. Tools holds the persistent "Search tools" field, the nine categories, favourites, recents and the scientific calculator. Settings opens on a hub with five rows, including a new Support page. Switching pages keeps each root's state.
+- **Seven languages.** English stays the default; Italian, French, German, Simplified Chinese, Japanese and Russian are selectable from a dropdown that shows the country flag to the left of the native name. A per-app locale is applied through `attachBaseContext` on API 26–36 and takes effect without a restart. Tool titles, descriptions and categories, search results, history titles, onboarding examples and explanation prose follow the chosen locale, with a per-field English fallback when a translation is missing. English remains canonical: **5,033 translatable keys per locale × 6 locales = 30,198 localized entries**, plus 1,786 explanation keys per locale.
+- **A searchable font picker.** Preferences offers **63 selectable faces** — four system fonts and 59 bundled families (86 TTF files, 59 SIL OFL 1.1 licences). Type to filter by name, pick a face, and the typography recomposes immediately; the choice is persisted in DataStore and survives process death.
+- **An electrical editor and circuit presets.** Electrical Circuits now shows a fitted read-only preview with an **Edit Circuit** action that opens a full-screen editor. Parts are placed from a compact, scrollable shelf, selected with a Delete/Rotate/Info/Edit toolbar and rotated in 45° clockwise steps. Wires use automatic obstacle-aware orthogonal routing with optional manual bends, and crossing wires still do not connect. Capacitor, inductor, ammeter, voltmeter and lamp join resistors, sources, switches and ground, with static DC behaviour and an info sheet for each component. Circuits are stored in a v2 codec that migrates v1 saves, and up to **24 named presets** can be saved, renamed, opened and deleted from the editor.
+- **Calculator keys and shared functions.** The `fx` chip now reliably shows and hides the scientific rows: 18 keys in a 3×6 grid with a `2nd` layer, a `ⁿ√` key whose long-press opens an integer-index dialog (`root(x, n)`), and an `Ans` key that inserts the last result; the redundant second pair of parentheses is gone. A single shared `FunctionCatalog` supplies names, aliases, arity, help and snippets to the calculator, calculus, inequality, equation, complex and AI grammars, adding `sqr`/`square`, `cube`, `cbrt`, `root`/`nroot`, `pow`, `p` = π, real `log10` and `fact`.
+
+### Changed
+
+- **"Appearance" is now Preferences.** The settings subpage hosts the new font and language pickers alongside themes, accent colour and the existing options; the hub's Back button still returns from a subpage to the hub.
+- **Explanations share one card.** Electrical, Converters, Finance and Scientific joined algebra, calculus and advanced mathematics in the shared `ExplainerCard` / `ExplanationCards` accordion — one normal-width surface, hairline dividers, one open section at a time and a 200 ms chevron animation. Finance's separate formula card was folded into the accordion, Scientific's three help panels became one card, and the explanation prose is localized.
+- **The calculator display.** The typed expression is right-aligned to the same edge as the answer in larger type (28 sp expression, 32 sp answer); an answer identical to the expression is not repeated, `=` changes only the answer colour, and opening `fx` slides the display up while the keypad stays bottom-anchored.
+- **The AI problem solver moved to Tools.** The brain button no longer sits on the calculator; an "AI problem solver" card opens the existing screen from the Tools page.
+- **The dock's final shape.** One flat accent-tinted surface, a 280 dp centred bar, pure black or white icons, a 240 ms sliding highlight with a trailing halo, and a restore handle only on the three root pages. Any complete tap on a page, including a calculator key, hides the dock, and holding the dock pauses auto-hide.
+- **README screenshots and support cards.** The three stale screenshot references were replaced by a curated, themed gallery from the 4.0.0 capture set — shell and calculation, Preferences, circuit editor and presets, the shared explanation accordion, finance/converters and theme/accent — with correct relative paths, alt text and captions. The README support section and feature list now mention the GitHub **Star the repo** card and the **YouTube** card on the Support page.
+
+### Fixed
+
+- Findings from the final audits: a parser arity crash, stale AI results and images, main-thread heavy work and unbounded external reads, and a critical plural-format crash in the Age tool — a 29 February birthday now reports `25 y · 0 m · 0 d` without an exception. Applied-math corrections include the interest contribution rate, rhombus diagonals and triangle bounds.
+- Calculator history entries for `calc.standard` and `calc.scientific` reopen the Calculator and Scientific screens instead of reporting "Tool unavailable"; `fx` state is panel-owned so the toggle works on both screens; with an empty expression `Ans` inserts `0`, and the root key puts the caret after `(`.
+- The electrical editor title no longer clips, rotation is clockwise with attached wires kept, on-canvas V/A/W labels no longer collide, and the header's *Edit Circuit* text button became a compact pen icon.
+- Clearing the Tools search no longer leaves a blank band above the keyboard, and switching Light ↔ AMOLED no longer resets the Settings subpage.
+
+### Security
+
+- No new network access: the online features remain currency rates, the optional AI provider chosen by the user and the GitHub update check. The requested permissions are unchanged (`INTERNET`, `ACCESS_NETWORK_STATE`, `REQUEST_INSTALL_PACKAGES`). User-supplied AI keys stay AES-GCM encrypted in the Android Keystore and are redacted from errors and logs — **no secret is logged**. Circuit presets and font/language choices are stored locally, with bounded sizes and corrupt-document quarantine for presets.
+
+### Known limitations
+
+- On stock Android with the system in light mode, the platform's pre-app starting window is still white for about 1.2 s before the Amoled UI; MIUI launches dark. The app's own first composed frame is black, so a fully dark launch is not claimed.
+- The dock's held-drag lens is verified by unit tests and a stationary hold on device rather than an automated continuous drag. The AMOLED screenshot is near-black (`#020202`–`#0B0B0C`) because of a device capture floor; the theme palette is `#000000`.
+- The electrical editor is for steady direct current with ideal components: no transient analysis, AC waveform, heating or brightness simulation.
+
+### Verification
+
+- **2,417 JVM unit tests, 0 failures** — the latest documented gate (2026-11-29).
+- Android Lint: **0 errors, 120 warnings, 0 MissingTranslation, 0 ExtraTranslation.**
+- Device checks on a physical Poco X4 GT (Android 14) covered the three-page dock and auto-hide, 63 fonts with search and immediate apply, all seven languages, localized explanation cards and search chips, the electrical editor and presets including v1 migration, the `fx` layer, `ⁿ√`/`Ans`, shared function aliases, and the Age fix. The app was restored to English / System sans / Light / Calculator after each run.
+- Documentation check: every gallery image resolves to a file in `docs/screenshots/` at 1080 × 2400, with no stale screenshot links left in the README; the light/green onboarding capture was deliberately excluded from the themed gallery.
+
 ## [3.1.0] — 2026-11-25
 
 A release that adds a true-black theme, brings the written analysis to the algebra and calculus tools, turns settings into a hub of four pages, and looks for an update when the app starts. Expanding the calculator is now a short animation rather than a jump, and the partial-differential-equation picture is drawn with far less stutter. `versionName = 3.1.0`, `versionCode = 8`, `minSdk 26`, `targetSdk 36`. The app offers **66 tools across 9 categories**.
@@ -453,6 +498,7 @@ Documented in full in [ROADMAP.md](ROADMAP.md) and [docs/CALCULUS_GUIDE.md](docs
 - `assembleDebug` and the signed release build both succeed.
 - On-device checks covering onboarding (first launch, navigation, skip, finish, restart persistence), the separator setting (all five styles, live update, persistence), portrait lock across 13 destinations, light and dark themes, and 14 assertions on the two calculus fixes.
 
+[4.0.0]: https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/tag/v4.0.0
 [3.1.0]: https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/tag/v3.1.0
 [3.0.3]: https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/tag/v3.0.3
 [3.0.2]: https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/tag/v3.0.2

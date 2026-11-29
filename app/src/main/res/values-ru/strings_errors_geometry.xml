@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках движка геометрии (английский канонический текст в values/).
+    Ключи совпадают с исходным файлом; аргументы (%1$s, %2$s, ...) сохраняются
+    в точности как в исходнике. Именование ключей: error_geometry_<tool>_<code>.
+-->
+<resources>
+    <string name="error_geometry_shape_included_angle_range">Заключённый угол должен быть больше 0° и меньше 180°</string>
+    <string name="error_geometry_shape_triangle_inequality">Стороны %1$s, %2$s и %3$s не образуют треугольник: %4$s + %5$s = %6$s не больше %7$s</string>
+    <string name="error_geometry_triangle_included_angle_too_close">Заключённый угол слишком близок к 180° для этих сторон</string>
+    <string name="error_geometry_parallelogram_slanted_shorter_than_height">Наклонная сторона (%1$s) не может быть короче высоты (%2$s)</string>
+    <string name="error_geometry_rhombus_angle_theta_range">Угол θ должен быть больше 0° и меньше 180°</string>
+    <string name="error_geometry_trapezoid_leg_one_shorter_than_height">Боковая сторона 1 (%1$s) не может быть короче высоты (%2$s)</string>
+    <string name="error_geometry_trapezoid_leg_two_shorter_than_height">Боковая сторона 2 (%1$s) не может быть короче высоты (%2$s)</string>
+    <string name="error_geometry_polygon_undefined_cotangent">Угол многоугольника даёт неопределённый котангенс</string>
+    <string name="error_geometry_polygon_degenerate">Многоугольник вырожден</string>
+    <string name="error_geometry_polygon_min_sides">Правильный многоугольник должен иметь не менее 3 сторон</string>
+    <string name="error_geometry_shape_must_be_positive">%1$s должно быть больше нуля</string>
+    <string name="error_geometry_body_triangle_inequality">Стороны основания %1$s, %2$s и %3$s не образуют треугольник: %4$s + %5$s = %6$s не больше %7$s</string>
+    <string name="error_geometry_body_must_be_positive">%1$s должно быть больше нуля</string>
+</resources>

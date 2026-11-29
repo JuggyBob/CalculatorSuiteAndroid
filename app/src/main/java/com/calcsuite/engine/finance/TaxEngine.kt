@@ -1,8 +1,9 @@
 package com.calcsuite.engine.finance
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.EngineErrorKeysFinance
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
 import com.calcsuite.core.map
 import com.calcsuite.core.ok
 import java.math.BigDecimal
@@ -90,7 +91,11 @@ object TaxEngine {
     ): CalcResult<MultiBreakdown> {
         amountError(net)?.let { return it }
         if (components.isEmpty()) {
-            return err(ErrorKind.Insufficient, "Add at least one tax component")
+            return errLocalized(
+                ErrorKind.Insufficient,
+                "Add at least one tax component",
+                EngineErrorKeysFinance.TAX_COMPONENTS_REQUIRED,
+            )
         }
         var total = BigDecimal.ZERO
         val parts = ArrayList<Component>(components.size)
@@ -118,7 +123,11 @@ object TaxEngine {
     ): CalcResult<MultiBreakdown> {
         amountError(gross)?.let { return it }
         if (components.isEmpty()) {
-            return err(ErrorKind.Insufficient, "Add at least one tax component")
+            return errLocalized(
+                ErrorKind.Insufficient,
+                "Add at least one tax component",
+                EngineErrorKeysFinance.TAX_COMPONENTS_REQUIRED,
+            )
         }
         var combined = BigDecimal.ZERO
         components.forEach { (_, ratePct) ->
@@ -145,13 +154,68 @@ object TaxEngine {
     /** Settlement rounding used by screens and receipts. */
     fun roundToCents(value: BigDecimal): BigDecimal = value.setScale(2, RoundingMode.HALF_UP)
 
+    /**
+     * Cent-settled single-rate receipt. The net and gross are rounded HALF_UP;
+     * tax is the residual so the displayed rows always add up exactly.
+     */
+    fun settleReceipt(value: Breakdown): Breakdown {
+        val net = roundToCents(value.net)
+        val gross = roundToCents(value.gross)
+        return Breakdown(net = net, tax = gross.subtract(net), gross = gross)
+    }
+
+    /**
+     * Cent-settled multi-rate receipt. Total tax is allocated by the largest
+     * remainder method, so component rows sum exactly to the displayed tax.
+     * Equal remainders are resolved in the original component order.
+     */
+    fun settleReceipt(value: MultiBreakdown): MultiBreakdown {
+        val gross = roundToCents(value.gross)
+        val totalTax = roundToCents(value.totalTax)
+        val net = gross.subtract(totalTax)
+        val exactCents = value.components.map { it.tax.movePointRight(2) }
+        val allocatedCents = exactCents.map { it.setScale(0, RoundingMode.FLOOR) }.toMutableList()
+        val totalCents = totalTax.movePointRight(2).setScale(0, RoundingMode.HALF_UP)
+        var remaining = totalCents.subtract(
+            allocatedCents.fold(BigDecimal.ZERO) { sum, cents -> sum.add(cents) },
+        )
+        val byRemainder = value.components.indices.sortedByDescending { index ->
+            exactCents[index].subtract(allocatedCents[index])
+        }
+        for (index in byRemainder) {
+            if (remaining.signum() <= 0) break
+            allocatedCents[index] = allocatedCents[index].add(BigDecimal.ONE)
+            remaining = remaining.subtract(BigDecimal.ONE)
+        }
+        val components = value.components.mapIndexed { index, component ->
+            component.copy(tax = allocatedCents[index].movePointLeft(2))
+        }
+        return MultiBreakdown(net = net, totalTax = totalTax, gross = gross, components = components)
+    }
+
     // -------------------------------------------------------------- internals
 
     private fun factor(ratePct: BigDecimal): BigDecimal = ratePct.divide(HUNDRED, MC)
 
     private fun amountError(amount: BigDecimal): CalcResult<Nothing>? =
-        if (amount.signum() < 0) err(ErrorKind.InvalidInput, "Amount must not be negative") else null
+        if (amount.signum() < 0) {
+            errLocalized(
+                ErrorKind.InvalidInput,
+                "Amount must not be negative",
+                EngineErrorKeysFinance.TAX_AMOUNT_NEGATIVE,
+            )
+        } else {
+            null
+        }
 
     private fun rateError(ratePct: BigDecimal): CalcResult<Nothing>? =
-        if (ratePct.signum() < 0) err(ErrorKind.InvalidInput, "Rate must not be negative") else null
+        if (ratePct.signum() < 0) {
+            errLocalized(
+                ErrorKind.InvalidInput,
+                "Rate must not be negative",
+                EngineErrorKeysFinance.TAX_RATE_NEGATIVE,
+            )
+        } else {
+            null
+        }
 }

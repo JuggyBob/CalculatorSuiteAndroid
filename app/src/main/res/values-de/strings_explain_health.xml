@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für Health-FormulaCard-Erklärungen. Einheitenidentitäten
+    und numerische Konstanten werden als explizite Positionsargumente (%1$s,
+    %2$s, ...) übergeben, damit die Schreibweise unverändert bleibt.
+    Variablenbedeutungen in dieser Kategorie werden bereits über stringResource
+    bereitgestellt. Übersetzungen fügen dieselben Schlüssel unter
+    values-<locale> hinzu.
+-->
+<resources>
+    <string name="explain_health_bmi_explanation">Die imperiale Konstante %1$s berücksichtigt die exakten Einheitendefinitionen (%2$s), sodass beide Formen für dieselbe Person denselben BMI ergeben. Die Kategoriebereiche werden auf den auf eine Dezimalstelle gerundeten BMI angewendet.</string>
+    <string name="explain_health_calorie_explanation">1 MET entspricht dem Ruhestoffwechsel (%1$s). Der Bruttowert enthält diesen Ruheanteil, der Nettowert ist der allein durch die Aktivität verursachte Verbrauch.</string>
+    <string name="explain_health_bodyfat_explanation">Regressionsformeln der US-Navy für Körperumfänge (Hodgdon–Beckett). Die veröffentlichten Konstanten sind für Maße in Zoll definiert, daher werden Zentimeter-Eingaben vor der Auswertung der Formel umgerechnet (%1$s).</string>
+
+    <!-- Maschinell erzeugte Prosa, am Compose-Übergang mit englischem Rückfallwert pro Eintrag aufgelöst -->
+    <string name="explain_health_bmi_note_who" formatted="false">WHO-Klassifikation für Erwachsene: Untergewicht unter 18.5, normales Gewicht 18.5 – 24.9, Übergewicht 25.0 – 29.9, Adipositas Grad 1 bei 30.0 – 34.9, Grad 2 bei 35.0 – 39.9, Grad 3 bei 40.0 und darüber.</string>
+    <string name="explain_health_bmi_note_screening" formatted="false">Der BMI ist ein Screening-Maßwert, der nur auf Körpergröße und Masse beruht; er ist keine Diagnose und beschreibt nicht die Körperzusammensetzung.</string>
+    <string name="explain_health_bmi_note_minor" formatted="false">Die nur für Erwachsene geltende Gewichtsklassifikation findet keine Anwendung bei Personen unter 18 Jahren. Der BMI von Kindern und Jugendlichen wird anhand alters- und geschlechtsspezifischer Wachstumskurven interpretiert, die dieses Werkzeug nicht implementiert. Der angezeigte Wert entspricht derselben Beziehung zwischen Körpergröße und Masse, jedoch ohne Kategorie.</string>
+    <string name="explain_health_bmi_note_band">Dieser Wert liegt im Bereich „%1$s“ (%2$s).</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">Die Kategoriegrenzen werden auf den auf eine Dezimalstelle gerundeten BMI angewendet.</string>
+    <string name="explain_health_body_fat_method" formatted="false">Umfangsmethode der US-Navy (Hodgdon–Beckett-Regressionen)</string>
+    <string name="explain_health_body_fat_limitation_0" formatted="false">Schätzungen aus Körperumfängen sind mit einem Messfehler von etwa ±3–4 Prozentpunkten behaftet.</string>
+    <string name="explain_health_body_fat_limitation_1" formatted="false">Die Genauigkeit unterscheidet sich nach Geschlecht, Alter und Ethnizität; die Regressionsformeln wurden an spezifischen Populationen angepasst.</string>
+    <string name="explain_health_body_fat_limitation_2" formatted="false">Die Formel ist im Extrembereich (sehr niedriger oder sehr hoher Körperfettanteil) statistisch unzuverlässig.</string>
+    <string name="explain_health_body_fat_limitation_3" formatted="false">Diese Schätzung dient der Information und ist keine Diagnose oder medizinische Beurteilung.</string>
+    <string name="explain_health_body_fat_note_inches" formatted="false">Die veröffentlichten Konstanten sind für Maße in Zoll definiert; Zentimeter-Eingaben werden vor der Auswertung der Regression umgerechnet (1 in = 2.54 cm).</string>
+    <string name="explain_health_body_fat_note_clamped">Der Rohwert der Schätzung (%1$s%%) lag unter der zuverlässigen Untergrenze der Formel und wird als %2$s%% angegeben; dieser Wert ist an diesem Extrem unzuverlässig.</string>
+    <string name="explain_health_body_fat_note_mass" formatted="false">Magermasse und Fettmasse werden aus dem geschätzten Prozentsatz und der angegebenen Körpermasse abgeleitet.</string>
+    <string name="explain_health_calorie_note_source">Die MET-Werte stammen aus dem %1$s (repräsentative Werte nach Aktivitätsklasse).</string>
+    <string name="explain_health_calorie_note_variability" formatted="false">Der Energieumsatz hängt von Fitness, Technik, Gelände und Körperzusammensetzung ab; betrachten Sie dies als informative Schätzung und nicht als Messung.</string>
+    <string name="explain_health_calorie_note_gross_net" formatted="false">Der Bruttoumsatz schließt die Energie ein, die Sie im Ruhezustand verbraucht hätten; der Nettoumsatz zieht ein MET ab (3.5 mL O₂/kg/min, ≈ 1 kcal/kg/h).</string>
+    <string name="explain_health_calorie_note_negative" formatted="false">Der Nettoumsatz ist negativ, weil der MET-Wert unter 1 liegt (geringer als der Ruhestoffwechsel).</string>
+
+    <!-- Gerätebezogen B/C: Validierung der Körpergröße, Körperfettformel und Energiebegriff -->
+    <string name="explain_health_bmi_validation_height_range">Die Körpergröße muss zwischen 50 cm und 250 cm liegen</string>
+    <string name="explain_health_bmi_validation_height_positive">Die Körpergröße muss größer als null sein</string>
+    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(Bauch − Hals) − 70.041·log₁₀(Körpergröße) + 36.76\n%2$s: %%BF = 163.205·log₁₀(Taille + Hüfte − Hals) − 97.684·log₁₀(Körpergröße) − 78.387</string>
+    <string name="explain_health_calorie_var_energy">Energie</string>
+</resources>

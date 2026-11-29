@@ -1,10 +1,13 @@
 package com.calcsuite.engine.advanced
 
 import com.calcsuite.core.CalcResult
+import com.calcsuite.core.ErrorKind
 import com.calcsuite.engine.calculus.CalculusParser
 import com.calcsuite.engine.calculus.Evaluator
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.PI
@@ -614,11 +617,79 @@ class PdeEngineTest {
         assertEquals("the middle of the square", -0.0737, known.values[15][15], 0.002)
     }
 
-    @Test fun anUnusableSourceValueActsAsZero() {
-        // The source overflows on every point. As before, an unreadable or
-        // non-finite source value contributes zero rather than spreading
-        // NaN or infinity through the relaxation.
-        val solution = PdeEngine.solve2D(
+    @Test fun anUndefinedInitialGridValueIsADomainError() {
+        val result = PdeEngine.solve1DResult(
+            kind = PdeKind.HEAT,
+            initial = parse("1/(x-0.5)"),
+            variable = "x",
+            length = 1.0,
+            spaceSteps = 2,
+            timeSteps = 1,
+            timeEnd = 0.1,
+            left = 0.0,
+            right = 0.0,
+            alpha = 0.0,
+            speed = 0.0,
+        )
+        assertTrue("a singular initial condition must not produce a field", result is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (result as CalcResult.Err).error.kind)
+    }
+
+    @Test fun anUndefinedWaveVelocityIsADomainError() {
+        val result = PdeEngine.solve1DResult(
+            kind = PdeKind.WAVE,
+            initial = parse("0"),
+            variable = "x",
+            length = 1.0,
+            spaceSteps = 2,
+            timeSteps = 2,
+            timeEnd = 0.1,
+            left = 0.0,
+            right = 0.0,
+            alpha = 0.0,
+            speed = 1.0,
+            initialVelocity = parse("1/(x-0.5)"),
+        )
+        assertTrue(result is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (result as CalcResult.Err).error.kind)
+    }
+
+    @Test fun anUndefinedBoundaryValueIsADomainError() {
+        val result = PdeEngine.solve2DResult(
+            kind = PdeKind.LAPLACE,
+            boundary = parse("1/(x-0.5)"),
+            source = null,
+            xVar = "x",
+            yVar = "y",
+            size = 1.0,
+            gridPoints = 9,
+            iterations = 10,
+        )
+        assertTrue("a singular boundary must not produce a field", result is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (result as CalcResult.Err).error.kind)
+    }
+
+    @Test fun anUndefinedSourceValueIsADomainError() {
+        val result = PdeEngine.solve2DResult(
+            kind = PdeKind.POISSON,
+            boundary = parse("0"),
+            source = parse("1/(x-0.5)"),
+            xVar = "x",
+            yVar = "y",
+            size = 1.0,
+            gridPoints = 9,
+            iterations = 10,
+        )
+        assertTrue("a singular source must not produce a field", result is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (result as CalcResult.Err).error.kind)
+        assertNull(PdeEngine.solve2D(
+            PdeKind.POISSON, parse("0"), parse("1/(x-0.5)"), "x", "y",
+            1.0, 9, 10,
+        ))
+    }
+
+    @Test fun aNonFiniteSourceIsRejectedRatherThanReplacedByZero() {
+        val result = PdeEngine.solve2DResult(
             kind = PdeKind.POISSON,
             boundary = parse("0"),
             source = parse("1e308*1e308"),
@@ -627,12 +698,42 @@ class PdeEngineTest {
             size = 1.0,
             gridPoints = 9,
             iterations = 100,
+        )
+        assertTrue(result is CalcResult.Err)
+        assertEquals(ErrorKind.Overflow, (result as CalcResult.Err).error.kind)
+    }
+
+    @Test fun reachingTheIterationLimitIsNotReportedAsConvergence() {
+        val solution = PdeEngine.solve2D(
+            kind = PdeKind.LAPLACE,
+            boundary = parse("y"),
+            source = null,
+            xVar = "x",
+            yVar = "y",
+            size = 1.0,
+            gridPoints = 9,
+            iterations = 1,
+            tolerance = 1e-8,
         )!!
-        for (row in solution.values) {
-            for (value in row) {
-                assertEquals("an unusable source must contribute zero", 0.0, value, 1e-12)
-            }
-        }
+        assertEquals(1, solution.iterations)
+        assertFalse("one sweep did not meet the tolerance", solution.converged)
+        assertTrue(solution.largestChange > 1e-8)
+        assertTrue(solution.steps.any { it.contains("iteration limit") })
+    }
+
+    @Test fun tinyEllipticCoefficientsAreStillElliptic() {
+        assertEquals(
+            PdeClassification.Kind.ELLIPTIC,
+            PdeClassification.classify(1e-7, 0.0, 1e-7),
+        )
+        assertEquals(
+            PdeClassification.Kind.HYPERBOLIC,
+            PdeClassification.classify(1e200, 0.0, -1e200),
+        )
+        assertEquals(
+            PdeClassification.Kind.ELLIPTIC,
+            PdeClassification.classify(1e300, 1e-300, 1e-300),
+        )
     }
 
     @Test fun theLargestGridStaysFinite() {

@@ -1,5 +1,6 @@
 package com.calcsuite.engine.calculus.ode
 
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.engine.calculus.Node
 
 /**
@@ -215,5 +216,8 @@ data class OdeFailure(
 sealed interface OdeResult {
     data class Solved(val solution: OdeSolution) : OdeResult
     data class Unsupported(val failure: OdeFailure) : OdeResult
-    data class Invalid(val message: String) : OdeResult
+    data class Invalid(
+        val message: String,
+        val l10n: EngineErrorMessage? = null,
+    ) : OdeResult
 }

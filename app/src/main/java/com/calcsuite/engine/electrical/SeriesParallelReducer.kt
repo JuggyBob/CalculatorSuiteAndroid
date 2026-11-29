@@ -32,21 +32,25 @@ enum class ReductionKind(val label: String, val formula: String) {
  * @param equivalent the resistance the whole network makes, in ohms, when it
  *   could be reduced to one part.
  * @param reduced true when the network was reduced to a single resistance.
+ * @param unsupportedReason why series/parallel reduction is inapplicable, or
+ *   null when this is a supported resistive network that simply did not reduce.
  */
 data class ReductionResult(
     val steps: List<Reduction> = emptyList(),
     val equivalent: Double? = null,
     val reduced: Boolean = false,
+    val unsupportedReason: String? = null,
 )
 
 /**
- * Reduces a resistor network by the series and parallel rules.
+ * Reduces a resistor-and-lamp network by the series and parallel rules.
  *
  * The reduction is only done when it is valid: two parts are in series when
  * they meet at a point that joins nothing else, and in parallel when they
- * join the same two points. A network that cannot be reduced is reported as
- * such, so that the explanation can fall back on the nodal method rather
- * than showing a reduction that does not apply.
+ * join the same two points. Current sources, switches, capacitors, inductors,
+ * and meters make the network unsupported for this educational reduction, so
+ * the explanation can fall back on nodal analysis rather than showing steps
+ * that do not apply.
  */
 class SeriesParallelReducer(
     private val circuit: Circuit,
@@ -65,15 +69,35 @@ class SeriesParallelReducer(
 
     /** Reduces the network. */
     fun reduce(): ReductionResult {
+        val unsupported = circuit.components.firstOrNull {
+            it.kind != ComponentKind.RESISTOR &&
+                it.kind != ComponentKind.LAMP &&
+                it.kind != ComponentKind.VOLTAGE_SOURCE &&
+                it.kind != ComponentKind.GROUND
+        }
+        if (unsupported != null) {
+            return ReductionResult(
+                unsupportedReason = "${unsupported.label} is not a resistor or lamp, " +
+                    "so series/parallel reduction does not apply to this static DC circuit.",
+            )
+        }
+
         val edges = mutableListOf<Edge>()
         for (component in circuit.components) {
             val terminals = component.terminals
             val a = terminals.firstOrNull()?.let { topology.nodeOf(it) } ?: continue
             val b = terminals.getOrNull(1)?.let { topology.nodeOf(it) }
             when (component.kind) {
-                ComponentKind.RESISTOR -> {
-                    val value = component.resistance?.toDouble() ?: continue
-                    if (b == null) continue
+                ComponentKind.RESISTOR,
+                ComponentKind.LAMP,
+                -> {
+                    val value = component.resistance?.toDouble()
+                    if (b == null || value == null || !value.isFinite() || value <= 0.0) {
+                        return ReductionResult(
+                            unsupportedReason = "${component.label} needs a finite resistance " +
+                                "greater than zero before it can be reduced.",
+                        )
+                    }
                     edges.add(Edge(component.id, component.label, a, b, value))
                 }
                 ComponentKind.VOLTAGE_SOURCE -> {
@@ -82,11 +106,12 @@ class SeriesParallelReducer(
                     // point it joins is never reduced away.
                     edges.add(Edge(component.id, component.label, a, b, Double.MAX_VALUE, true))
                 }
-                else -> Unit
+                ComponentKind.GROUND -> Unit
+                else -> Unit // The supported-kind check above makes this unreachable.
             }
         }
         if (edges.none { !it.isSource }) {
-            return ReductionResult()
+            return ReductionResult(unsupportedReason = "There is no resistive part to reduce.")
         }
 
         val steps = mutableListOf<Reduction>()
@@ -104,14 +129,23 @@ class SeriesParallelReducer(
                 val second = parallel[1]
                 // Add the conductances rather than multiplying the resistances:
                 // the product of two large ones would overflow to infinity.
-                val combined = 1.0 / (1.0 / first.resistance + 1.0 / second.resistance)
+                val conductance = 1.0 / first.resistance + 1.0 / second.resistance
+                val combined = 1.0 / conductance
+                if (!conductance.isFinite() || conductance <= 0.0 ||
+                    !combined.isFinite() || combined <= 0.0
+                ) {
+                    return ReductionResult(
+                        steps = steps,
+                        unsupportedReason = "The parallel resistance is outside the numeric range.",
+                    )
+                }
                 steps.add(
                     Reduction(
                         kind = ReductionKind.PARALLEL,
                         names = listOf(first.label, second.label),
                         before = combined,
                         after = combined,
-                        formula = "R = (R₁ × R₂) ÷ (R₁ + R₂)",
+                        formula = ReductionKind.PARALLEL.formula,
                         values = listOf(first.resistance, second.resistance),
                     ),
                 )
@@ -144,13 +178,19 @@ class SeriesParallelReducer(
                 val first = series.value[0]
                 val second = series.value[1]
                 val combined = first.resistance + second.resistance
+                if (!combined.isFinite()) {
+                    return ReductionResult(
+                        steps = steps,
+                        unsupportedReason = "The series resistance is outside the numeric range.",
+                    )
+                }
                 steps.add(
                     Reduction(
                         kind = ReductionKind.SERIES,
                         names = listOf(first.label, second.label),
                         before = combined,
                         after = combined,
-                        formula = "R = R₁ + R₂",
+                        formula = ReductionKind.SERIES.formula,
                         values = listOf(first.resistance, second.resistance),
                     ),
                 )

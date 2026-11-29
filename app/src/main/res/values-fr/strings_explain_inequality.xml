@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Prose française (fr-FR) pour les explications pas à pas des inéquations. Les clés
+    sont utilisées par InequalityExplanationRes et transmises par LocalizedText depuis
+    le mappeur pur Kotlin InequalityExplanationL10n.
+
+    Les notations de formules, les symboles, les intervalles, les racines, les noms de
+    variables et les valeurs numériques arrivent comme arguments positionnels explicites
+    (%1$s, %2$d, ...) afin de pouvoir être réordonnés par le traducteur et de ne jamais
+    être traduits. Les agents de traduction ajoutent les mêmes clés sous values-<locale> ;
+    le résolveur revient aux valeurs anglaises lorsqu'une clé ou une ressource manque.
+-->
+<resources>
+    <!-- Étapes à une variable : ouverture et conclusion -->
+    <string name="explain_inequality_step_absolute_opening">L\'expression contient une valeur absolue : elle est donc séparée selon les cas qu\'une valeur absolue crée, et la réponse est là où ces cas se chevauchent.</string>
+    <string name="explain_inequality_step_empty_solution">Aucune valeur ne satisfait toutes les conditions : l\'ensemble des solutions est donc vide.</string>
+    <string name="explain_inequality_step_solution_set">L\'ensemble des solutions est %1$s.</string>
+    <string name="explain_inequality_step_union">Faites l\'union avec l\'ensemble précédent : une valeur convient si l\'une ou l\'autre des parties est satisfaite.</string>
+    <string name="explain_inequality_step_intersect">Faites l\'intersection avec l\'ensemble précédent : une valeur ne convient que si toutes les parties sont satisfaites.</string>
+
+    <!-- Étapes à une variable : les sept types d'inéquation font partie de la phrase d'ouverture -->
+    <string name="explain_inequality_step_kind_rational">Il s\'agit d\'une inéquation rationnelle en %1$s.</string>
+    <string name="explain_inequality_step_kind_constant">Il s\'agit d\'une inéquation constante en %1$s.</string>
+    <string name="explain_inequality_step_kind_linear">Il s\'agit d\'une inéquation linéaire en %1$s.</string>
+    <string name="explain_inequality_step_kind_quadratic">Il s\'agit d\'une inéquation quadratique en %1$s.</string>
+    <string name="explain_inequality_step_kind_cubic">Il s\'agit d\'une inéquation cubique en %1$s.</string>
+    <string name="explain_inequality_step_kind_quartic">Il s\'agit d\'une inéquation quartique en %1$s.</string>
+    <string name="explain_inequality_step_kind_polynomial">Il s\'agit d\'une inéquation polynomiale de degré %1$d en %2$s.</string>
+
+    <!-- Étapes à une variable : mise sous forme canonique et discriminant -->
+    <string name="explain_inequality_step_move_to_one_side">Ramenez tout d\'un même côté : %1$s.</string>
+    <string name="explain_inequality_step_already_f_zero">L\'inéquation est déjà de la forme %1$s.</string>
+    <string name="explain_inequality_step_quadratic_coefficients">f(%1$s) est le polynôme quadratique %2$s, donc a = %3$s, b = %4$s et c = %5$s.</string>
+    <string name="explain_inequality_step_discriminant">Son discriminant est %1$s.</string>
+    <string name="explain_inequality_step_delta_zero">Δ = 0, donc le polynôme quadratique touche l\'axe en un seul point : il a une racine double, %1$s.</string>
+    <string name="explain_inequality_step_repeated_root_sign">Le signe ne change pas en une racine multiple : le polynôme quadratique garde le signe de son coefficient dominant de part et d\'autre.</string>
+    <string name="explain_inequality_step_delta_positive">Δ &gt; 0, donc le polynôme quadratique coupe l\'axe en deux points : il a deux racines réelles distinctes, x = (−b ± √Δ) ÷ 2a.</string>
+    <string name="explain_inequality_step_sign_pattern_positive">Le signe change en chacune d\'elles et, comme le coefficient dominant est %1$s, le polynôme quadratique est positif à l\'extérieur des deux racines et négatif entre elles.</string>
+    <string name="explain_inequality_step_sign_pattern_negative">Le signe change en chacune d\'elles et, comme le coefficient dominant est %1$s, le polynôme quadratique est négatif à l\'extérieur des deux racines et positif entre elles.</string>
+    <string name="explain_inequality_step_delta_negative">Δ &lt; 0, donc le polynôme quadratique ne coupe jamais l\'axe : il n\'a pas de racines réelles.</string>
+    <string name="explain_inequality_step_everywhere_positive">Le signe est partout celui du coefficient dominant, donc le polynôme quadratique est positif pour toute valeur de %1$s.</string>
+    <string name="explain_inequality_step_everywhere_negative">Le signe est partout celui du coefficient dominant, donc le polynôme quadratique est négatif pour toute valeur de %1$s.</string>
+    <string name="explain_inequality_step_no_zeros_no_poles">f(%1$s) n\'a ni zéros ni pôles, donc son signe est le même partout.</string>
+    <string name="explain_inequality_step_test_zero_satisfies">En testant %1$s = 0, on obtient f = %2$s, ce qui satisfait l\'inéquation.</string>
+    <string name="explain_inequality_step_test_zero_not_satisfies">En testant %1$s = 0, on obtient f = %2$s, ce qui ne satisfait pas l\'inéquation.</string>
+    <string name="explain_inequality_step_every_value_solution">Donc toute valeur de %1$s est une solution.</string>
+    <string name="explain_inequality_step_no_value_solution">Donc aucune valeur de %1$s n\'est une solution.</string>
+
+    <!-- Étapes à une variable : zéros, pôles et tableau de signes -->
+    <string name="explain_inequality_step_find_zeros">Cherchez où %1$s.</string>
+    <string name="explain_inequality_step_no_real_zeros">Il n\'y a pas de zéros réels, donc f ne passe jamais par zéro.</string>
+    <string name="explain_inequality_step_zeros_are">Les zéros sont %1$s.</string>
+    <string name="explain_inequality_step_zeros_are_numeric">Les zéros sont %1$s (%2$d d\'entre eux trouvés numériquement).</string>
+    <string name="explain_inequality_step_denominator_vanishes">Le dénominateur s\'annule en %1$s : ces points ne sont donc pas dans le domaine et sont toujours exclus.</string>
+    <string name="explain_inequality_step_sign_each_interval">Le signe de %1$s sur chaque intervalle détermine la réponse.</string>
+    <string name="explain_inequality_step_interval_satisfies_positive">Sur %1$s, f = %2$s → positif — satisfait l\'inéquation.</string>
+    <string name="explain_inequality_step_interval_satisfies_negative">Sur %1$s, f = %2$s → négatif — satisfait l\'inéquation.</string>
+    <string name="explain_inequality_step_interval_satisfies_zero">Sur %1$s, f = %2$s → zéro — satisfait l\'inéquation.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_positive">Sur %1$s, f = %2$s → positif — ne satisfait pas l\'inéquation.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_negative">Sur %1$s, f = %2$s → négatif — ne satisfait pas l\'inéquation.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_zero">Sur %1$s, f = %2$s → zéro — ne satisfait pas l\'inéquation.</string>
+    <string name="explain_inequality_step_at_root_undefined">En %1$s = %2$s, l\'expression n\'est pas définie, donc ce point est exclu.</string>
+    <string name="explain_inequality_step_at_root_included">En %1$s = %2$s, f = 0, donc le point est inclus.</string>
+    <string name="explain_inequality_step_at_root_excluded_strict">En %1$s = %2$s, f = 0, donc le point est exclu par la comparaison stricte.</string>
+
+    <!-- Étapes à une variable : le balayage numérique de repli -->
+    <string name="explain_inequality_step_non_polynomial_intro">Cette inéquation fait intervenir une fonction qui ne peut pas être ramenée à un polynôme : elle est donc résolue par balayage de la droite numérique.</string>
+    <string name="explain_inequality_step_scan_found_no_zeros">Le balayage des changements de signe de f n\'a trouvé aucun zéro.</string>
+    <string name="explain_inequality_step_scan_found_zeros">Le balayage des changements de signe de f a trouvé %1$d zéro(s).</string>
+    <string name="explain_inequality_step_scan_found_no_zeros_with_poles">Le balayage des changements de signe de f n\'a trouvé aucun zéro et %1$d point(s) où f n\'est pas définie.</string>
+    <string name="explain_inequality_step_scan_found_zeros_with_poles">Le balayage des changements de signe de f a trouvé %1$d zéro(s) et %2$d point(s) où f n\'est pas définie.</string>
+    <string name="explain_inequality_step_scan_approximate">Un balayage peut manquer des zéros situés entre deux points d\'échantillonnage : les points critiques ci-dessous sont donc approximatifs.</string>
+    <string name="explain_inequality_step_scan_results_approximate">Ces résultats proviennent d\'un balayage numérique, donc les points critiques sont approximatifs.</string>
+
+    <!-- Notes sur le domaine et le tableau de signes -->
+    <string name="explain_inequality_domain_excludes">Le domaine exclut %1$s, où le dénominateur est nul.</string>
+    <string name="explain_inequality_domain_scan_approximate">Le domaine a été trouvé par balayage, donc il est approximatif.</string>
+    <string name="explain_inequality_chart_note_denominator_zero">le dénominateur est nul ici, donc ce point est exclu</string>
+    <string name="explain_inequality_chart_note_undefined">l\'expression n\'est pas définie ici, donc ce point est exclu</string>
+
+    <!-- Principes « pourquoi cela marche » -->
+    <string name="explain_inequality_principle_rational">Une expression rationnelle ne change de signe que là où son numérateur est nul ou son dénominateur est nul. Ces points divisent la droite numérique en intervalles, et sur chaque intervalle le signe est fixe. Tester un point par intervalle suffit donc à résoudre toute l\'inéquation.</string>
+    <string name="explain_inequality_principle_linear">Une expression linéaire change de signe exactement une fois, en son unique zéro. Ce zéro divise la droite numérique en deux intervalles de signes opposés : tester un point de chaque côté suffit.</string>
+    <string name="explain_inequality_principle_polynomial">Un polynôme ne change de signe qu\'en ses zéros réels. Ces zéros divisent la droite numérique en intervalles, et comme le signe est continu, il ne peut pas changer à l\'intérieur d\'un intervalle — tester un point par intervalle suffit donc à résoudre toute l\'inéquation. Un zéro est inclus uniquement lorsque la comparaison admet l\'égalité.</string>
+    <string name="explain_inequality_principle_constant">L\'expression ne dépend pas de la variable, donc soit toutes les valeurs satisfont l\'inéquation, soit aucune ne la satisfait.</string>
+    <string name="explain_inequality_principle_non_polynomial">L\'expression n\'est pas un polynôme : on la résout en balayant la droite numérique pour repérer les points où elle est nulle ou non définie, puis en testant le signe entre ces points. Le résultat est approximatif.</string>
+    <string name="explain_inequality_principle_plane">Chaque inéquation linéaire correspond à un côté d\'une droite, et la solution du système est la zone où tous ces côtés se chevauchent. Tester un point de chaque côté d\'une droite indique quel côté hachurer, et la région de chevauchement est l\'ensemble des points qui satisfont toutes les inéquations à la fois.</string>
+
+    <!-- Étapes à deux variables / dans le plan -->
+    <string name="explain_inequality_plane_step_system_one">Il s\'agit d\'un système de 1 inéquation linéaire en %1$s et %2$s.</string>
+    <string name="explain_inequality_plane_step_system_many">Il s\'agit d\'un système de %1$d inéquations linéaires en %2$s et %3$s.</string>
+    <string name="explain_inequality_plane_step_rewrite">Réécrivez « %1$s » sous la forme %2$s.</string>
+    <string name="explain_inequality_plane_step_boundary">Sa frontière est la droite %1$s.</string>
+    <string name="explain_inequality_plane_step_test_point_on_side">Testez le point (0, 0) : le membre de gauche vaut %1$s, ce qui est du côté requis, donc ce côté est hachuré.</string>
+    <string name="explain_inequality_plane_step_test_point_off_side">Testez le point (0, 0) : le membre de gauche vaut %1$s, ce qui n\'est pas du côté requis.</string>
+    <string name="explain_inequality_plane_step_shade">Hachurez le côté requis de chaque frontière et conservez la région où toutes se chevauchent.</string>
+    <string name="explain_inequality_plane_step_no_overlap">Les côtés hachurés ne se chevauchent nulle part, donc le système n\'a pas de solution.</string>
+    <string name="explain_inequality_plane_step_vertices">La région admissible a pour sommets %1$s.</string>
+
+    <!-- Mots de signe utilisés dans le tableau de signes -->
+    <string name="explain_inequality_sign_positive">positif</string>
+    <string name="explain_inequality_sign_negative">négatif</string>
+    <string name="explain_inequality_sign_zero">zéro</string>
+
+    <!-- Étiquettes et indications des modes -->
+    <string name="explain_inequality_mode_single_label">Simple</string>
+    <string name="explain_inequality_mode_single_hint">Une inéquation à une variable, par exemple 2x + 3 &lt; 11</string>
+    <string name="explain_inequality_mode_compound_label">Composée</string>
+    <string name="explain_inequality_mode_compound_hint">Une chaîne, par exemple -2 &lt; 3x + 1 &lt;= 10</string>
+    <string name="explain_inequality_mode_system_label">Système</string>
+    <string name="explain_inequality_mode_system_hint">Plusieurs inéquations, une par champ, qui doivent toutes être vérifiées</string>
+    <string name="explain_inequality_mode_two_vars_label">Deux variables</string>
+    <string name="explain_inequality_mode_two_vars_hint">Inéquations linéaires en x et y, par exemple y &gt; 2x - 1</string>
+</resources>

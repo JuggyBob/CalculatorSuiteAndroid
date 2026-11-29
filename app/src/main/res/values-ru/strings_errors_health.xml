@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Сообщения об ошибках движка здоровья (английский канонический текст в values/).
+    Ключи совпадают с исходным файлом; аргументы (%1$s, %2$s, ...) и единицы
+    измерения (cm, kg) сохраняются в точности как в исходнике.
+    Именование ключей: error_health_<tool>_<code>.
+-->
+<resources>
+    <!-- ИМТ -->
+    <string name="error_health_bmi_height_not_positive">Рост должен быть больше нуля</string>
+    <string name="error_health_bmi_height_out_of_range">Рост должен быть от 50 cm до 250 cm</string>
+    <string name="error_health_bmi_body_mass_not_positive">Масса тела должна быть больше нуля</string>
+    <string name="error_health_bmi_body_mass_out_of_range">Масса тела должна быть от 1 kg до 500 kg</string>
+
+    <!-- Процент жира в организме -->
+    <string name="error_health_bodyfat_height_not_positive">Рост должен быть больше нуля</string>
+    <string name="error_health_bodyfat_neck_not_positive">Обхват шеи должен быть больше нуля</string>
+    <string name="error_health_bodyfat_male_abdomen_missing">Мужская формула требует обхвата живота</string>
+    <string name="error_health_bodyfat_abdomen_not_positive">Обхват живота должен быть больше нуля</string>
+    <string name="error_health_bodyfat_abdomen_not_greater_than_neck">Обхват живота должен быть больше обхвата шеи</string>
+    <string name="error_health_bodyfat_female_waist_missing">Женская формула требует обхвата талии</string>
+    <string name="error_health_bodyfat_female_hip_missing">Женская формула требует обхвата бёдер</string>
+    <string name="error_health_bodyfat_waist_not_positive">Обхват талии должен быть больше нуля</string>
+    <string name="error_health_bodyfat_hip_not_positive">Обхват бёдер должен быть больше нуля</string>
+    <string name="error_health_bodyfat_waist_plus_hip_not_greater_than_neck">Сумма обхватов талии и бёдер должна превышать обхват шеи</string>
+    <string name="error_health_bodyfat_measurements_out_of_range">Измерения выходят за поддерживаемый диапазон</string>
+    <string name="error_health_bodyfat_body_mass_not_positive">Масса тела должна быть больше нуля</string>
+
+    <!-- Калории -->
+    <string name="error_health_calorie_unknown_activity">Неизвестный вид активности</string>
+    <string name="error_health_calorie_body_mass_not_positive">Масса тела должна быть больше нуля</string>
+    <string name="error_health_calorie_body_mass_out_of_range">Масса тела должна быть от 20 kg до 400 kg</string>
+    <string name="error_health_calorie_duration_not_positive">Длительность должна быть больше нуля</string>
+    <string name="error_health_calorie_met_not_positive">Значение MET должно быть больше нуля</string>
+</resources>

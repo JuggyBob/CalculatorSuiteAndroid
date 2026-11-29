@@ -59,7 +59,7 @@ Expected:   1265.84  (my bank quotes this)
 
 | | |
 |---|---|
-| **App version** | <!-- e.g. 3.1.0, shown on the About page --> |
+| **App version** | <!-- e.g. 4.0.0, shown on the About page --> |
 | **Device** | <!-- e.g. Pixel 7 --> |
 | **Android version** | <!-- e.g. Android 14 --> |
 | **Theme** | <!-- system / light / dark / amoled, and whether dynamic colour is on --> |

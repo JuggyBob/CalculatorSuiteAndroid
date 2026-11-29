@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    几何类 FormulaCard 解释文本及一条硬编码图例含义的简体中文（zh）版本。公式记号、
+    符号和数值字面量均作为显式位置参数（%1$s、%2$s 等）传入，保持原文不变。
+    不可翻译的条目不在此列出。
+-->
+<resources>
+    <!-- 平面图形 -->
+    <string name="explain_geometry_shape_square_explanation">边长为 %1$s 的正方形：面积、周长和对角线。</string>
+    <string name="explain_geometry_shape_rectangle_explanation">宽为 %1$s、高为 %2$s 的矩形。</string>
+    <string name="explain_geometry_shape_triangle_base_height_explanation">底与对应的高只能确定面积：周长和各角无法由它们确定。</string>
+    <string name="explain_geometry_shape_triangle_three_sides_explanation">海伦公式。三条边可确定整个三角形；各角由余弦定理求得。</string>
+    <string name="explain_geometry_shape_triangle_two_sides_angle_explanation">两条边及其夹角；第三边由余弦定理求得。</string>
+    <string name="explain_geometry_shape_equilateral_triangle_explanation">边长为 %1$s 的等边三角形。外接圆半径恰好是内切圆半径的两倍。</string>
+    <string name="explain_geometry_shape_parallelogram_explanation">底与垂直高可求面积；求周长和各角还需要斜边。</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_explanation">对角线为 %1$s 和 %2$s 的菱形；两条对角线互相垂直平分。</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_explanation">边长为 %1$s、内角为 %2$s 的菱形；两条对角线分别为 %3$s 和 %4$s。</string>
+    <string name="explain_geometry_shape_trapezoid_explanation">平行边为 %1$s 和 %2$s、高为 %3$s；求周长还需要两腰 %4$s 和 %5$s。</string>
+    <string name="explain_geometry_shape_circle_explanation">半径为 %1$s 的圆；半径、直径或周长三者只需给出其一。</string>
+    <string name="explain_geometry_shape_semicircle_explanation">圆的一半：周长包含沿直径的直边。</string>
+    <string name="explain_geometry_shape_ellipse_explanation">半轴为 %1$s 和 %2$s。周长没有精确的初等表达式，因此采用拉马努金第二近似公式。</string>
+    <string name="explain_geometry_shape_polygon_side_explanation">边长为 %2$s 的正 %1$s 边形。</string>
+    <string name="explain_geometry_shape_polygon_circumradius_explanation">内接于半径为 %2$s 的圆的正 %1$s 边形。</string>
+
+    <!-- 立体 -->
+    <string name="explain_geometry_body_cube_explanation">棱长为 %1$s 的正方体：体积、全面积与侧面积、对角线。</string>
+    <string name="explain_geometry_body_rectangular_prism_explanation">三条棱长为 %1$s、%2$s 和 %3$s 的长方体。</string>
+    <string name="explain_geometry_body_sphere_explanation">半径为 %1$s 的球；%2$s 为大圆周长。</string>
+    <string name="explain_geometry_body_hemisphere_explanation">半个球，全面积包含平坦的圆形底面。</string>
+    <string name="explain_geometry_body_cylinder_explanation">半径为 %1$s、高为 %2$s 的直圆柱。</string>
+    <string name="explain_geometry_body_cone_explanation">直圆锥；%1$s 为沿侧面的母线长。</string>
+    <string name="explain_geometry_body_square_pyramid_explanation">正四棱锥：顶点位于底面中心的正上方。</string>
+    <string name="explain_geometry_body_triangular_prism_explanation">以边长为 %1$s 的等边三角形为底面的直棱柱。</string>
+    <string name="explain_geometry_body_tetrahedron_explanation">正四面体：四个面都是边长为 %1$s 的等边三角形。</string>
+    <string name="explain_geometry_body_general_pyramid_explanation">任意三角形底面，垂直高为 %1$s；求各侧面还需要顶点的水平位置。</string>
+
+    <!-- 引擎生成的说明文本，在 Compose 层按条目回退到英文 -->
+    <string name="explain_geometry_shape_square_validation_0" formatted="false">对角线 s√2 为无理数；显示值已四舍五入。</string>
+    <string name="explain_geometry_shape_rectangle_validation_0" formatted="false">对角线 √(w² + h²) 仅在特定宽高下为有理数；显示值已四舍五入。</string>
+    <string name="explain_geometry_shape_triangle_base_height_validation_0" formatted="false">底和高只能确定面积：有无限多个三角形具有相同的底和高，因此边长、周长和各角均无法确定。</string>
+    <string name="explain_geometry_shape_triangle_three_sides_validation_0" formatted="false">余弦定理通过反三角函数求值，因此各角约为 15 位有效数字的近似值。</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_angle">C = %1$s° 为边 a 与边 b 的夹角。</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_precision" formatted="false">第三边由余弦定理求得；各角约为 15 位有效数字的近似值。</string>
+    <string name="explain_geometry_shape_equilateral_triangle_validation_0" formatted="false">除周长外，所有数值都涉及 √3 并已四舍五入；外接圆半径恰好是内切圆半径的两倍（√3/3 = 2 × √3/6）。</string>
+    <string name="explain_geometry_shape_parallelogram_validation_angle">角度由 sin θ = height / slanted side = %1$s/%2$s ≈ %3$s° 求得（显示值已四舍五入）。</string>
+    <string name="explain_geometry_shape_parallelogram_validation_side" formatted="false">斜边仅用于求周长和各角；面积只使用底和高。</string>
+    <string name="explain_geometry_shape_parallelogram_validation_diagonals" formatted="false">对角线取决于斜边的倾斜方向，而输入条件并未确定这一点。</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_0" formatted="false">对角线为 p 和 q 的菱形，其边长为 √((p/2)² + (q/2)²)；两条对角线互相垂直平分。</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_1" formatted="false">各角约为 15 位有效数字的近似值。</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_0" formatted="false">对给定边长 a，两条对角线满足 p² + q² = 4a²。</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_1" formatted="false">涉及 sin θ、cos θ 和平方根的数值均已四舍五入。</string>
+    <string name="explain_geometry_shape_trapezoid_validation_both_legs" formatted="false">两底和高可确定面积；需提供两条腰才能求出周长。</string>
+    <string name="explain_geometry_shape_trapezoid_validation_one_leg" formatted="false">求周长需要两条腰；目前只给出了一条。</string>
+    <string name="explain_geometry_shape_trapezoid_validation_area" formatted="false">两腰不影响面积，也无法仅由两腰推得高。</string>
+    <string name="explain_geometry_common_validation_pi" formatted="false">π 按 34 位精度参与计算；显示值已四舍五入。</string>
+    <string name="explain_geometry_shape_semicircle_validation_0" formatted="false">半圆的周长包含沿直径的直边（arc + 2r = r(π + 2)）。</string>
+    <string name="explain_geometry_shape_ellipse_validation_axes" formatted="false">半轴 a 原本小于 b；计算时完全按输入值使用（椭圆形状相同，只是发生了旋转）。</string>
+    <string name="explain_geometry_shape_polygon_validation_0" formatted="false">假定多边形为正多边形（各边相等、各角相等）；三角函数值按 34 位精度计算，显示时四舍五入。</string>
+    <string name="explain_geometry_body_cube_validation_0" formatted="false">对角线涉及 √2 和 √3；显示值已四舍五入。</string>
+    <string name="explain_geometry_body_rectangular_prism_validation_0" formatted="false">空间对角线 √(a² + b² + c²) 以四舍五入后的值显示。</string>
+    <string name="explain_geometry_body_hemisphere_validation_0" formatted="false">全面积包含平坦的圆形底面（3πr²）。</string>
+    <string name="explain_geometry_body_cylinder_validation_0" formatted="false">假定为直圆柱：轴线垂直于圆形底面。</string>
+    <string name="explain_geometry_body_cone_validation_0" formatted="false">假定为直圆锥；顶角为尖端处的完整张开角，约为 15 位有效数字的近似值。</string>
+    <string name="explain_geometry_body_square_pyramid_validation_0" formatted="false">假定为正四棱锥：顶点位于正方形底面中心的正上方，四个三角形侧面全等。</string>
+    <string name="explain_geometry_body_triangular_prism_validation_0" formatted="false">假定为直棱柱：三个矩形侧面垂直于边长为 a 的等边底面。</string>
+    <string name="explain_geometry_body_tetrahedron_validation_0" formatted="false">假定为正四面体：四个面都是边长为 a 的等边三角形，顶点位于底面重心之上。</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_height" formatted="false">高是顶点到底面所在平面的垂直距离；体积与顶点在底面之上的水平位置无关。</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_faces" formatted="false">仅由底面边长和高无法确定各侧面——还需要顶点的水平位置。</string>
+
+    <!-- 引擎生成的五个步骤模板；其余步骤仅含记号，保持英文。 -->
+    <string name="explain_geometry_shape_triangle_two_sides_step_perimeter">周长 = a + b + c ≈ %1$s，因此 s ≈ %2$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_p">p 对角线两端顶点的角 = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_q">q 对角线两端顶点的角 = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_long_diagonal">连接两个 θ 顶点的对角线 = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_short_diagonal">连接另外两个顶点的对角线 = %1$s</string>
+</resources>

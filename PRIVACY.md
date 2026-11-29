@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last reviewed: 25 November 2026 — Applies to Calculator Suite 3.1.0**
+**Last reviewed: 29 November 2026 — Applies to Calculator Suite 4.0.0**
 
 The short version: Calculator Suite does not collect, transmit, sell or share personal data. It has no accounts, no analytics, no advertising and no tracking. Everything you do in the app stays on your device, apart from three narrow, documented network paths: currency exchange rates, the optional AI problem solver and the update check.
 
@@ -37,7 +37,7 @@ All persistence uses Android **DataStore Preferences**, in the app's private int
 | Calculation history | `history` key — a JSON array, max **500** entries | To show your recent calculations | Until you delete it or uninstall |
 | Favourites | `favorites` key — a set of tool ids | To show starred tools first | Until you change it or uninstall |
 | Recently used tools | `recents` key — max 8 tool ids | To show recents on the main screen | Until you change it or uninstall |
-| Settings | `theme_mode`, `angle_mode`, `precision`, `grouping`, `thousands_separator`, `haptics`, `dynamic_color`, `accent` | To remember your preferences | Until you change it or uninstall |
+| Settings | `theme_mode`, `angle_mode`, `precision`, `grouping`, `thousands_separator`, `haptics`, `dynamic_color`, `accent`, `font_id`, `language_tag` | To remember your preferences, including the chosen typeface and interface language | Until you change it or uninstall |
 | Onboarding state | `onboarding_complete` | So the welcome pages appear once only | Until you change it or uninstall |
 | Suppressed update prompts | `suppressed_release_tags` — a set of release tags, in the updater DataStore | To remember which releases you chose "Never show again" for | Until you clear app data |
 | Last automatic update check | `last_auto_check` — a timestamp, in the updater DataStore | To keep the start-up check to at most once every three hours | Replaced at the next automatic check |
@@ -53,7 +53,7 @@ You can erase all of it at any time with **Settings → History and data → Cle
 
 ### Android backups
 
-Android's system backup may include app data if you have device backup enabled. That backup is handled by Android and your device manufacturer, under Google's terms — not by this project. As of 3.1.0 the app opts out for its own data: `backup_rules.xml` (Android 11 and below) and `data_extraction_rules.xml` (Android 12 and above) exclude the whole DataStore directory from cloud backup and device-to-device transfer. That covers calculation history, settings, cached rates, the AI configuration and the update-check cache, so none of them are backed up.
+Android's system backup may include app data if you have device backup enabled. That backup is handled by Android and your device manufacturer, under Google's terms — not by this project. Since 3.1.0 (and still in 4.0.0) the app opts out for its own data: `backup_rules.xml` (Android 11 and below) and `data_extraction_rules.xml` (Android 12 and above) exclude the whole DataStore directory from cloud backup and device-to-device transfer. That covers calculation history, settings, cached rates, the AI configuration and the update-check cache, so none of them are backed up.
 
 ## 4. Network activity
 

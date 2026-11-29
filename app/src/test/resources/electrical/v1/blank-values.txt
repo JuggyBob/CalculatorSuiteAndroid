@@ -1,0 +1,5 @@
+v1
+c|R1|RESISTOR|R1|0|0|1|||||
+c|V1|VOLTAGE_SOURCE|V1|-120|-40|3|||||
+c|S1|SWITCH|S1|70|5|0|||||
+c|GND|GROUND|Ground|-120|-140|0|||||

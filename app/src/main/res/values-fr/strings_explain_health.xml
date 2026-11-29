@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Prose française (fr-FR) pour les cartes d\'explication des outils de santé. Les
+    identités d\'unités et les constantes numériques sont transmises comme arguments
+    positionnels explicites (%1$s, %2$s, ...) afin que les notations restent inchangées.
+    Dans cette catégorie, la signification des variables provient déjà de ressources
+    stringResource. Les agents de traduction ajoutent les mêmes clés sous values-<locale>.
+-->
+<resources>
+    <string name="explain_health_bmi_explanation">La constante impériale %1$s intègre les définitions exactes des unités (%2$s) : les deux formules donnent donc le même IMC pour la même personne. Les catégories s\'appliquent à l\'IMC arrondi à une décimale.</string>
+    <string name="explain_health_calorie_explanation">1 MET correspond au métabolisme au repos (%1$s). La valeur brute inclut cette part de repos ; la valeur nette est le coût propre de l\'activité.</string>
+    <string name="explain_health_bodyfat_explanation">Régressions de la marine américaine fondées sur les circonférences (Hodgdon–Beckett). Les constantes publiées sont définies pour des mesures en pouces : les saisies en centimètres sont donc converties (%1$s) avant l\'évaluation de la formule.</string>
+
+    <!-- Prose générée par le moteur, résolue à l\'interface Compose avec un repli anglais par élément -->
+    <string name="explain_health_bmi_note_who" formatted="false">Classification OMS chez l\'adulte : insuffisance pondérale en dessous de 18.5, plage normale 18.5 – 24.9, surpoids 25.0 – 29.9, obésité de classe 1 à 30.0 – 34.9, classe 2 à 35.0 – 39.9, classe 3 à 40.0 et plus.</string>
+    <string name="explain_health_bmi_note_screening" formatted="false">L\'IMC est un indicateur de dépistage fondé uniquement sur la taille et la masse ; il ne constitue pas un diagnostic et ne décrit pas la composition corporelle.</string>
+    <string name="explain_health_bmi_note_minor" formatted="false">La classification pondérale réservée aux adultes ne s\'applique pas aux personnes de moins de 18 ans. L\'IMC des enfants et des adolescents s\'interprète à l\'aide de courbes de croissance propres à l\'âge et au sexe, que cet outil ne met pas en œuvre. La valeur affichée correspond à la même relation taille/masse, sans catégorie.</string>
+    <string name="explain_health_bmi_note_band">Cette valeur se situe dans la catégorie "%1$s" (%2$s).</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">Les limites des catégories s\'appliquent à l\'IMC arrondi à une décimale.</string>
+    <string name="explain_health_body_fat_method" formatted="false">Méthode des circonférences de la marine américaine (régressions de Hodgdon–Beckett)</string>
+    <string name="explain_health_body_fat_limitation_0" formatted="false">Les estimations par circonférence comportent une erreur de mesure d\'environ ±3–4 points de pourcentage.</string>
+    <string name="explain_health_body_fat_limitation_1" formatted="false">La précision varie selon le sexe, l\'âge et l\'origine ethnique ; les régressions ont été ajustées sur des populations particulières.</string>
+    <string name="explain_health_body_fat_limitation_2" formatted="false">La formule est statistiquement peu fiable aux extrêmes (très faible ou très fort pourcentage de graisse corporelle).</string>
+    <string name="explain_health_body_fat_limitation_3" formatted="false">Cette estimation est fournie à titre informatif et ne constitue ni un diagnostic ni une évaluation médicale.</string>
+    <string name="explain_health_body_fat_note_inches" formatted="false">Les constantes publiées sont définies pour des mesures en pouces ; les saisies en centimètres sont converties (1 in = 2.54 cm) avant l\'évaluation de la régression.</string>
+    <string name="explain_health_body_fat_note_clamped">L\'estimation brute (%1$s%%) est inférieure au seuil de fiabilité de la formule et est signalée comme %2$s%% ; cette valeur n\'est pas fiable à ce niveau extrême.</string>
+    <string name="explain_health_body_fat_note_mass" formatted="false">La masse maigre et la masse grasse sont déduites du pourcentage estimé et de la masse corporelle fournie.</string>
+    <string name="explain_health_calorie_note_source">Les valeurs de MET sont tirées de %1$s (valeurs représentatives par classe d\'activité).</string>
+    <string name="explain_health_calorie_note_variability" formatted="false">La dépense énergétique varie selon la condition physique, la technique, le terrain et la composition corporelle ; considérez-la comme une estimation informative et non comme une mesure.</string>
+    <string name="explain_health_calorie_note_gross_net" formatted="false">La dépense brute inclut l\'énergie que vous auriez dépensée au repos ; la dépense nette soustrait un MET (3.5 mL O₂/kg/min, ≈ 1 kcal/kg/h).</string>
+    <string name="explain_health_calorie_note_negative" formatted="false">La dépense nette est négative car la valeur de MET est inférieure à 1 (moins que le métabolisme au repos).</string>
+
+    <!-- Device-scoped A/C/D : validation de la taille, formule du pourcentage de graisse corporelle, jetons -->
+    <string name="explain_health_bmi_validation_height_range">La taille doit être comprise entre 50 cm et 250 cm</string>
+    <string name="explain_health_bmi_validation_height_positive">La taille doit être supérieure à zéro</string>
+    <string name="explain_health_body_fat_formula">%1$s :   %%BF = 86.010·log₁₀(abdomen − neck) − 70.041·log₁₀(height) + 36.76\n%2$s : %%BF = 163.205·log₁₀(waist + hip − neck) − 97.684·log₁₀(height) − 78.387</string>
+    <string name="explain_health_calorie_var_energy">énergie</string>
+</resources>

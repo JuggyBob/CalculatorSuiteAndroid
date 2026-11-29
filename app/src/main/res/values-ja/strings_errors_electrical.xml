@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    電気エンジンのエラーメッセージ（日本語）。
+    キーは英語版と同一です。%1$s などのプレースホルダーは変更しないでください。
+-->
+<resources>
+    <string name="error_electrical_extras_value_negative">値は負の値にできません。</string>
+    <string name="error_electrical_extras_bands_min_three">抵抗器には少なくとも 3 本のバンドが必要です。</string>
+    <string name="error_electrical_extras_bands_first_two_digits">最初の 2 本のバンドは数字です。</string>
+    <string name="error_electrical_extras_bands_third_multiplier">3 番目のバンドは倍率です。</string>
+    <string name="error_electrical_extras_resistance_positive">抵抗値はゼロより大きくしてください。</string>
+    <string name="error_electrical_extras_bands_multiplier_unavailable">その値には、標準バンドでは表せない倍率が必要です。</string>
+    <string name="error_electrical_extras_capacitance_positive">静電容量はゼロより大きくしてください。</string>
+    <string name="error_electrical_extras_voltage_negative">電圧は負の値にできません。</string>
+    <string name="error_electrical_extras_both_values_positive">両方の値はゼロより大きくしてください。</string>
+    <string name="error_electrical_extras_timeconstant_kind">回路の種類は RC または RL で指定してください。</string>
+    <string name="error_electrical_extras_ac_frequency_positive">周波数はゼロより大きくしてください。</string>
+    <string name="error_electrical_extras_ac_inductance_negative">インダクタンスは負の値にできません。</string>
+
+    <string name="error_electrical_calculators_add_resistor">抵抗器を 1 つ以上追加してください。</string>
+    <string name="error_electrical_component_resistance_positive">%1$s の抵抗値はゼロより大きくしてください。</string>
+    <string name="error_electrical_calculators_series_resistance_positive">直列抵抗はゼロより大きくしてください。</string>
+    <string name="error_electrical_calculators_add_parallel_resistor">並列部分に抵抗器を 1 つ以上追加してください。</string>
+    <string name="error_electrical_calculators_both_resistances_positive">両方の抵抗値はゼロより大きくしてください。</string>
+    <string name="error_electrical_calculators_finite_numbers">値は有限の数値でなければなりません。</string>
+    <string name="error_electrical_calculators_network_resistance_positive">すべての部分の抵抗値はゼロより大きくしてください。</string>
+
+    <string name="error_electrical_circuit_parts_limit">この回路の部品が %1$s 個を超えています。小さな回路に分割してください。</string>
+    <string name="error_electrical_circuit_wires_limit">この回路の配線が %1$s 本を超えています。小さな回路に分割してください。</string>
+    <string name="error_electrical_circuit_needs_ground">回路には接地が必要です。電圧の基準となる接地を追加してください。</string>
+    <string name="error_electrical_circuit_resistance_number">%1$s の抵抗値は正の数値で指定してください。</string>
+    <string name="error_electrical_circuit_voltage_number">%1$s の電圧は数値で指定してください。</string>
+    <string name="error_electrical_circuit_current_number">%1$s の電流は数値で指定してください。</string>
+    <string name="error_electrical_circuit_short_circuited">%1$s は短絡しています。両端が配線でつながっているため、%2$s V を保持できません。</string>
+    <string name="error_electrical_circuit_nothing_to_solve">回路に解くべきものがありません。電源と求める部品を追加してください。</string>
+    <string name="error_electrical_circuit_unsolvable">この回路はそのままでは解けません。よくある原因は、回路の一部が接地されていないことや、2 つの電源が互いに逆らっていることです。</string>
+
+    <string name="error_electrical_validator_circuit_empty">回路が空です。</string>
+    <string name="error_electrical_validator_wire_broken">配線の端が端子に接続されていません。</string>
+    <string name="error_electrical_validator_dangling">%1$s の片側が何にも接続されていません。</string>
+    <string name="error_electrical_validator_no_ground">回路に接地がありません。</string>
+    <string name="error_electrical_validator_no_resistance">%1$s にはまだ抵抗値が設定されていません。</string>
+    <string name="error_electrical_validator_no_voltage">%1$s にはまだ電圧が設定されていません。</string>
+    <string name="error_electrical_validator_no_current">%1$s にはまだ電流が設定されていません。</string>
+
+    <!-- 追加された検証・構造チェックのキー -->
+    <string name="error_electrical_circuit_capacitance_number">%1$s の静電容量は正の数値で指定してください。</string>
+    <string name="error_electrical_circuit_inductance_number">%1$s のインダクタンスは正の数値で指定してください。</string>
+    <string name="error_electrical_circuit_ideal_short_inconsistent">%1$s の両端子が同じノードにあるため、理想短絡分岐の電流は定義されません。</string>
+    <string name="error_electrical_circuit_numeric_overflow">回路の値が大きすぎるか小さすぎて、確実に解けません。</string>
+    <string name="error_electrical_circuit_integrity_invalid">回路の構造が無効です：%1$s</string>
+    <string name="error_electrical_component_capacitance_positive">%1$s の静電容量はゼロより大きくしてください。</string>
+    <string name="error_electrical_component_inductance_positive">%1$s のインダクタンスはゼロより大きくしてください。</string>
+    <string name="error_electrical_component_power_rating_finite">%1$s の定格電力は有限の数値で指定してください。</string>
+    <string name="error_electrical_component_power_rating_nonnegative">%1$s の定格電力は負の値にできません。</string>
+    <string name="error_electrical_circuit_component_id_required">部品の ID が空です。</string>
+    <string name="error_electrical_circuit_wire_id_required">配線の ID が空です。</string>
+    <string name="error_electrical_circuit_duplicate_id">ID %1$s が複数回使用されています。</string>
+    <string name="error_electrical_circuit_non_finite_position">%1$s の %2$s 座標が有限の数値ではありません。</string>
+    <string name="error_electrical_circuit_non_finite_rotation">%1$s の回転角度が有限の数値ではありません。</string>
+    <string name="error_electrical_circuit_rotation_out_of_range">%1$s の回転角度が [0, 360) の範囲外です。</string>
+    <string name="error_electrical_circuit_same_endpoint">配線の両端に同じ端子は指定できません。</string>
+    <string name="error_electrical_circuit_route_point_limit">配線の経由点が %1$s 個を超えています。</string>
+    <string name="error_electrical_circuit_total_route_point_limit">回路の経由点が %1$s 個を超えています。</string>
+    <string name="error_electrical_circuit_route_too_short">配線の経路には少なくとも 2 つの点が必要です。</string>
+    <string name="error_electrical_circuit_route_non_finite">経由点 %1$s が有限の数値ではありません。</string>
+    <string name="error_electrical_circuit_route_duplicate_point">配線の経路に連続する重複点があります。</string>
+    <string name="error_electrical_circuit_manual_route_not_orthogonal">手動の配線経路は直交していなければなりません。</string>
+    <string name="error_electrical_validator_no_capacitance">%1$s にはまだ静電容量が設定されていません。</string>
+    <string name="error_electrical_validator_no_inductance">%1$s にはまだインダクタンスが設定されていません。</string>
+    <string name="error_electrical_validator_ammeter_series">%1$s が並列に接続されています。電流計は直列に接続してください。</string>
+    <string name="error_electrical_validator_voltmeter_parallel">%1$s が測定する電圧と並列に接続されていません。</string>
+</resources>

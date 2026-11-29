@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Historique</string>
+    <string name="history_back_cd">Retour</string>
+    <string name="history_clear_all_cd">Effacer tout l\'historique</string>
+
+    <string name="history_empty_title">Aucun calcul pour l\'instant</string>
+    <string name="history_empty_body">Les résultats de vos calculs sont enregistrés ici, uniquement sur cet appareil.</string>
+
+    <plurals name="history_entry_count">
+        <item quantity="one">%1$d entrée · enregistrée localement</item>
+        <item quantity="other">%1$d entrées · enregistrées localement</item>
+        <item quantity="many">%1$d entrées · enregistrées localement</item>
+    </plurals>
+
+    <string name="history_copy_label">Entrée de l\'historique</string>
+    <string name="history_copy_entry_cd">Copier l\'entrée</string>
+    <string name="history_delete_entry_cd">Supprimer l\'entrée</string>
+
+    <string name="history_clear_title">Effacer tout l\'historique ?</string>
+    <plurals name="history_clear_body">
+        <item quantity="one">Cette action supprime définitivement %1$d calcul enregistré de cet appareil.</item>
+        <item quantity="other">Cette action supprime définitivement %1$d calculs enregistrés de cet appareil.</item>
+        <item quantity="many">Cette action supprime définitivement %1$d calculs enregistrés de cet appareil.</item>
+    </plurals>
+    <string name="history_clear_confirm">Tout effacer</string>
+    <string name="history_cancel">Annuler</string>
+
+    <!-- Entrées enregistrées qui sont résolues à l\'affichage : un changement
+         de langue met aussi à jour les anciennes entrées de l\'historique. -->
+    <string name="history_input_ai_picture">Problème résolu à partir d\'une photo</string>
+    <string name="history_input_random_integer">%1$d entier(s) dans [%2$s, %3$s]%4$s</string>
+    <string name="history_input_random_decimal">%1$d décimal(e)s dans [%2$s, %3$s] avec %4$s décimale(s)</string>
+    <string name="history_input_random_suffix_unique">, uniques</string>
+    <string name="history_input_random_suffix_even">, pairs</string>
+    <string name="history_input_random_suffix_odd">, impairs</string>
+</resources>

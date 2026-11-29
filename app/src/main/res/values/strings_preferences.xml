@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English (en-GB) baseline for the shared preferences screens and their pickers.
+  Native language names, flags, font brand names, math samples and format tokens
+  are deliberately kept in code: they are not translated.
+-->
+<resources>
+    <!-- Settings hub and page titles -->
+    <string name="settings_page_settings">Settings</string>
+    <string name="settings_page_preferences">Preferences</string>
+    <string name="settings_page_calculation">Calculation</string>
+    <string name="settings_page_history_and_data">History and data</string>
+    <string name="settings_page_about">About CalcSuite</string>
+    <string name="settings_page_support">Support</string>
+
+    <string name="settings_preferences_description">Language, font, theme and colours</string>
+    <string name="settings_calculation_description">Angle, precision, separators and haptics</string>
+    <string name="settings_about_description">Version %1$s and what changed</string>
+    <string name="settings_support_description">Subscribe to the channels that keep the project going</string>
+
+    <!-- Clear-history confirmation -->
+    <string name="settings_clear_history_title">Clear all history?</string>
+    <plurals name="settings_clear_history_message">
+        <item quantity="one">This permanently deletes %1$d saved calculation.</item>
+        <item quantity="other">This permanently deletes %1$d saved calculations.</item>
+    </plurals>
+    <string name="settings_clear_all">Clear all</string>
+
+    <!-- History and data -->
+    <string name="settings_history_section">History</string>
+    <string name="settings_saved_calculations">Saved calculations</string>
+    <string name="settings_history_private">History never leaves your device</string>
+    <plurals name="settings_history_count">
+        <item quantity="one">%1$d saved calculation</item>
+        <item quantity="other">%1$d saved calculations</item>
+    </plurals>
+    <string name="settings_clear_all_history">Clear all history</string>
+    <string name="settings_data_sources">Data sources</string>
+    <string name="settings_currency_sources_note">Currency conversion uses daily reference rates from open.er-api.com, cached on this device for offline use. Reference rates may differ from the rates, fees and spreads applied by banks, card issuers or exchange services.</string>
+    <string name="settings_local_only_note">All other calculations run entirely on your device.</string>
+
+    <!-- About and version footer -->
+    <string name="settings_about_row_label">About Calc Suite</string>
+    <string name="settings_about_row_description">The installed version, the newest release and what changed in it</string>
+    <string name="settings_open">Open</string>
+    <string name="settings_version_footer">Calc Suite %1$s · %2$s across %3$s</string>
+    <plurals name="settings_tool_count">
+        <item quantity="one">%1$d tool</item>
+        <item quantity="other">%1$d tools</item>
+    </plurals>
+    <plurals name="settings_category_count">
+        <item quantity="one">%1$d category</item>
+        <item quantity="other">%1$d categories</item>
+    </plurals>
+
+    <!-- Installer problems shown on the About page -->
+    <string name="settings_install_open_failed">The installer could not be opened on this phone.</string>
+    <string name="settings_install_settings_failed">The settings screen of the phone could not be opened.</string>
+
+    <!-- Preferences: language and font -->
+    <string name="pref_language">Language</string>
+    <string name="pref_font">Font</string>
+    <string name="pref_font_search_placeholder">Search fonts</string>
+    <string name="pref_search_clear_cd">Clear search</string>
+    <string name="pref_font_no_results">No fonts found</string>
+    <string name="pref_selected_cd">Selected</string>
+
+    <!-- Preferences: theme, system colours and accent -->
+    <string name="pref_theme">Theme</string>
+    <string name="pref_theme_system">System</string>
+    <string name="pref_theme_light">Light</string>
+    <string name="pref_theme_dark">Dark</string>
+    <string name="pref_theme_amoled">Amoled</string>
+    <string name="pref_system_colours">Use system colours</string>
+    <string name="pref_system_colours_description">Follow the Android wallpaper palette (Android 12+)</string>
+    <string name="pref_accent_colour">Accent colour</string>
+    <string name="pref_accent_colour_description">The colour used for buttons, highlights and the curves in the graphs.</string>
+    <string name="pref_accent_custom">Custom colour</string>
+    <string name="pref_accent_default">Back to the default green</string>
+    <string name="pref_accent_in_use_cd">%1$s, in use</string>
+    <string name="pref_cancel">Cancel</string>
+
+    <!-- Preferences: calculation -->
+    <string name="pref_angle">Default angle unit</string>
+    <string name="pref_angle_degrees">Degrees</string>
+    <string name="pref_angle_radians">Radians</string>
+    <string name="pref_angle_gradians">Gradians</string>
+    <string name="pref_precision">Result precision</string>
+    <plurals name="pref_precision_value">
+        <item quantity="one">%1$d significant digit</item>
+        <item quantity="other">%1$d significant digits</item>
+    </plurals>
+    <string name="pref_thousands_separators">Thousands separators</string>
+    <string name="pref_thousands_separators_description">Group digits in large numbers for easier reading</string>
+    <string name="pref_separator_style">Separator style</string>
+    <string name="pref_large_numbers">Large numbers now read %1$s</string>
+    <string name="pref_separator_note">Affects how results are displayed only. You can still type, paste and calculate with 1,234.56 or 1 234,56 whichever way you like — the decimal point always follows your device\'s region.</string>
+    <string name="pref_separator_conflict">Your region uses &quot;%1$s&quot; as the decimal point, which is also the separator you picked. A grouped decimal such as 1%1$s234%1$s56 cannot be typed back in unambiguously — pick another separator if you retype results often.</string>
+    <string name="pref_haptics">Haptic feedback</string>
+    <string name="pref_haptics_description">Vibrate slightly when pressing calculator keys</string>
+
+    <!-- Thousands separator option names (the glyphs themselves stay in code) -->
+    <string name="sep_auto">Auto</string>
+    <string name="sep_comma">Comma</string>
+    <string name="sep_period">Period</string>
+    <string name="sep_space">Space</string>
+    <string name="sep_apostrophe">Apostrophe</string>
+
+    <!-- Accent preset names and the custom-colour sheet -->
+    <string name="accent_green">Green</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_purple">Purple</string>
+    <string name="accent_rose">Rose</string>
+    <string name="accent_orange">Orange</string>
+    <string name="accent_slate">Slate</string>
+    <string name="accent_picker_title">Custom accent colour</string>
+    <string name="accent_chosen_cd">The chosen colour</string>
+    <string name="accent_hue">Hue</string>
+    <string name="accent_invalid_hex">That is not a colour. Use #RRGGBB.</string>
+    <string name="accent_hexadecimal">Hexadecimal</string>
+    <string name="accent_use_this_colour">Use this colour</string>
+    <string name="accent_picker_cd">The colour picker</string>
+
+    <!-- Generic system font categories. Brand names stay in code. -->
+    <string name="font_system_sans">System sans</string>
+    <string name="font_system_serif">System serif</string>
+    <string name="font_system_monospace">System monospace</string>
+    <string name="font_system_cursive">System cursive</string>
+</resources>

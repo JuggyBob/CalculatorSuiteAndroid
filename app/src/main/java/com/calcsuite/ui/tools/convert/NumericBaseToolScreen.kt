@@ -3,13 +3,16 @@ package com.calcsuite.ui.tools.convert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
 import com.calcsuite.engine.convert.NumericBaseEngine
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.components.ExpandablePanel
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.Option
@@ -27,18 +30,26 @@ import java.math.BigInteger
 
 private const val WIDTH_OFF = 0
 
+@Composable
 private fun baseLabel(base: Int): String = when (base) {
-    2 -> "Base 2 — binary"
-    8 -> "Base 8 — octal"
-    10 -> "Base 10 — decimal"
-    16 -> "Base 16 — hexadecimal"
-    36 -> "Base 36"
-    else -> "Base $base"
+    2 -> stringResource(R.string.tools_convert_base_binary)
+    8 -> stringResource(R.string.tools_convert_base_octal)
+    10 -> stringResource(R.string.tools_convert_base_decimal)
+    16 -> stringResource(R.string.tools_convert_base_hexadecimal)
+    36 -> stringResource(R.string.tools_convert_base_36)
+    else -> stringResource(R.string.tools_convert_base_generic, base)
 }
 
 @Composable
 fun NumericBaseToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
+    val binaryLabel = stringResource(R.string.tools_convert_base_binary_label)
+    val octalLabel = stringResource(R.string.tools_convert_base_octal_label)
+    val decimalLabel = stringResource(R.string.tools_convert_base_decimal_label)
+    val hexadecimalLabel = stringResource(R.string.tools_convert_base_hexadecimal_label)
+    val hexLabel = stringResource(R.string.tools_convert_base_hex_label)
+    val resultLabel = stringResource(R.string.tools_convert_result)
+    val bitPatternLabel = stringResource(R.string.tools_convert_base_bit_pattern)
 
     var inputText by rememberSaveable { mutableStateOf("255") }
     var inputBase by rememberSaveable { mutableStateOf(10) }
@@ -49,16 +60,21 @@ fun NumericBaseToolScreen(args: ToolArgs) {
     var width by rememberSaveable { mutableStateOf(WIDTH_OFF) }
     var signed by rememberSaveable { mutableStateOf(true) }
 
-    val baseOptions = remember {
-        (NumericBaseEngine.MIN_BASE..NumericBaseEngine.MAX_BASE).map { Option(it, baseLabel(it)) }
+    // Built in the composable scope so option labels follow a locale change.
+    val baseOptions = mutableListOf<Option<Int>>()
+    for (base in NumericBaseEngine.MIN_BASE..NumericBaseEngine.MAX_BASE) {
+        baseOptions.add(Option(base, baseLabel(base)))
     }
 
     val parsed: CalcResult<BigInteger> = when {
-        inputText.isBlank() -> err(ErrorKind.InvalidInput, "Enter a value")
+        inputText.isBlank() -> err(
+            ErrorKind.InvalidInput,
+            stringResource(R.string.tools_convert_base_error_enter_value),
+        )
         else -> NumericBaseEngine.parse(inputText, inputBase)
     }
     val value = (parsed as? CalcResult.Ok)?.value
-    val parseError = (parsed as? CalcResult.Err)?.error?.message
+    val parseError = (parsed as? CalcResult.Err)?.error?.let { localizedEngineError(it) }
 
     ToolScaffold(
         title = args.tool.title,
@@ -68,7 +84,7 @@ fun NumericBaseToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         PlainField(
-            label = "Value",
+            label = stringResource(R.string.tools_convert_value),
             value = inputText,
             onValueChange = { inputText = it },
             error = if (inputText.isNotBlank()) parseError else null,
@@ -76,62 +92,65 @@ fun NumericBaseToolScreen(args: ToolArgs) {
             monospace = true,
         )
         SelectField(
-            label = "Input base",
+            label = stringResource(R.string.tools_convert_base_input_base),
             options = baseOptions,
             selected = inputBase,
             onSelect = { inputBase = it },
         )
 
         if (value != null) {
-            SectionCard(title = "Value in other bases") {
+            SectionCard(title = stringResource(R.string.tools_convert_base_other_bases_title)) {
                 ResultRow(
-                    label = "Binary",
+                    label = binaryLabel,
                     value = NumericBaseEngine.render(value, 2, groupBinary = groupBinary),
-                    unit = "base 2",
-                    onCopy = { copy(it, "Binary") },
+                    unit = stringResource(R.string.tools_convert_base_unit, 2),
+                    onCopy = { copy(it, binaryLabel) },
                 )
                 ResultRow(
-                    label = "Octal",
+                    label = octalLabel,
                     value = NumericBaseEngine.render(value, 8),
-                    unit = "base 8",
-                    onCopy = { copy(it, "Octal") },
+                    unit = stringResource(R.string.tools_convert_base_unit, 8),
+                    onCopy = { copy(it, octalLabel) },
                 )
                 ResultRow(
-                    label = "Decimal",
+                    label = decimalLabel,
                     value = NumericBaseEngine.render(value, 10),
-                    unit = "base 10",
-                    onCopy = { copy(it, "Decimal") },
+                    unit = stringResource(R.string.tools_convert_base_unit, 10),
+                    onCopy = { copy(it, decimalLabel) },
                 )
                 ResultRow(
-                    label = "Hexadecimal",
+                    label = hexadecimalLabel,
                     value = NumericBaseEngine.render(value, 16, uppercase = uppercase),
-                    unit = "base 16",
-                    onCopy = { copy(it, "Hex") },
+                    unit = stringResource(R.string.tools_convert_base_unit, 16),
+                    onCopy = { copy(it, hexLabel) },
                 )
             }
         }
 
-        ExpandablePanel(title = "Output base and display options") {
+        ExpandablePanel(title = stringResource(R.string.tools_convert_base_output_options_title)) {
             SegmentedChoice(
-                options = listOf(false to "lowercase", true to "UPPERCASE"),
+                options = listOf(
+                    false to stringResource(R.string.tools_convert_base_lowercase),
+                    true to stringResource(R.string.tools_convert_base_uppercase),
+                ),
                 selected = uppercase,
                 onSelect = { uppercase = it },
-                label = "Letter digits (bases above 10)",
+                label = stringResource(R.string.tools_convert_base_letter_digits),
             )
             ToggleRow(
-                label = "Add 0b / 0o / 0x prefixes",
-                description = "Only shown for bases 2, 8 and 16",
+                label = stringResource(R.string.tools_convert_base_prefixes_label),
+                description = stringResource(R.string.tools_convert_base_prefixes_description),
                 checked = prefixes,
                 onCheckedChange = { prefixes = it },
             )
             ToggleRow(
-                label = "Group binary digits in 4s",
-                description = "1111 0000 instead of 11110000",
+                label = stringResource(R.string.tools_convert_base_group_binary_label),
+                description = stringResource(R.string.tools_convert_base_group_binary_description),
                 checked = groupBinary,
                 onCheckedChange = { groupBinary = it },
             )
             SelectField(
-                label = "Output base",
+                label = stringResource(R.string.tools_convert_base_output_base),
                 options = baseOptions,
                 selected = outputBase,
                 onSelect = { outputBase = it },
@@ -145,19 +164,26 @@ fun NumericBaseToolScreen(args: ToolArgs) {
                     groupBinary = groupBinary,
                 )
             }
+            val conversionRecord = stringResource(
+                R.string.tools_convert_base_record_conversion,
+                inputText.trim(), inputBase, outputBase,
+            )
             ResultCard(
-                label = "Result in ${baseLabel(outputBase)}",
+                label = stringResource(
+                    R.string.tools_convert_base_result_in,
+                    baseLabel(outputBase),
+                ),
                 value = rendered,
                 error = when {
                     value == null -> parseError
                     else -> null
                 },
-                onCopy = { copy(it, "Result") },
+                onCopy = { copy(it, resultLabel) },
                 copyValue = rendered,
                 onSave = rendered?.let {
                     {
                         args.onRecord(
-                            "${inputText.trim()} (base $inputBase) → base $outputBase",
+                            conversionRecord,
                             it,
                         )
                     }
@@ -165,43 +191,54 @@ fun NumericBaseToolScreen(args: ToolArgs) {
             )
         }
 
-        ExpandablePanel(title = "Fixed width and two's complement") {
+        ExpandablePanel(title = stringResource(R.string.tools_convert_base_fixed_width_title)) {
             SegmentedChoice(
                 options = listOf(
-                    WIDTH_OFF to "Off",
-                    8 to "8 bit",
-                    16 to "16 bit",
-                    32 to "32 bit",
-                    64 to "64 bit",
+                    WIDTH_OFF to stringResource(R.string.tools_convert_base_width_off),
+                    8 to pluralStringResource(R.plurals.tools_convert_base_width_bits, 8, 8),
+                    16 to pluralStringResource(R.plurals.tools_convert_base_width_bits, 16, 16),
+                    32 to pluralStringResource(R.plurals.tools_convert_base_width_bits, 32, 32),
+                    64 to pluralStringResource(R.plurals.tools_convert_base_width_bits, 64, 64),
                 ),
                 selected = width,
                 onSelect = { width = it },
-                label = "Fixed width",
+                label = stringResource(R.string.tools_convert_base_fixed_width),
             )
             if (width != WIDTH_OFF) {
                 ToggleRow(
-                    label = "Signed (two's complement)",
-                    description = "Negative values use the two's-complement bit pattern",
+                    label = stringResource(R.string.tools_convert_base_signed_label),
+                    description = stringResource(R.string.tools_convert_base_signed_description),
                     checked = signed,
                     onCheckedChange = { signed = it },
                 )
                 val fixed = value?.let { NumericBaseEngine.toFixedWidth(it, width, signed) }
                 val pattern = (fixed as? CalcResult.Ok)?.value
-                val fixedError = (fixed as? CalcResult.Err)?.error?.message
+                val fixedError = (fixed as? CalcResult.Err)?.error?.let { localizedEngineError(it) }
+                val fixedWidthRecord = stringResource(
+                    R.string.tools_convert_base_record_fixed_width,
+                    inputText.trim(),
+                    width,
+                    stringResource(
+                        if (signed) R.string.tools_convert_base_token_signed
+                        else R.string.tools_convert_base_token_unsigned,
+                    ),
+                )
                 ResultCard(
-                    label = "$width-bit binary",
+                    label = stringResource(R.string.tools_convert_base_width_binary, width),
                     value = pattern?.let { NumericBaseEngine.render(BigInteger(it, 2), 2, groupBinary = true) },
                     error = fixedError ?: if (value == null) parseError else null,
-                    caption = when {
-                        pattern == null -> null
-                        else -> "range: ${NumericBaseEngine.rangeText(width, signed)}"
+                    caption = pattern?.let {
+                        stringResource(
+                            R.string.tools_convert_base_range,
+                            NumericBaseEngine.rangeText(width, signed),
+                        )
                     },
-                    onCopy = { copy(it, "Bit pattern") },
+                    onCopy = { copy(it, bitPatternLabel) },
                     copyValue = pattern,
                     onSave = pattern?.let {
                         {
                             args.onRecord(
-                                "${inputText.trim()} as $width-bit ${if (signed) "signed" else "unsigned"}",
+                                fixedWidthRecord,
                                 it,
                             )
                         }
@@ -211,15 +248,20 @@ fun NumericBaseToolScreen(args: ToolArgs) {
                     val interpreted = NumericBaseEngine.fromTwosComplement(pattern, 2, width)
                         .valueOrNull()
                     ResultRow(
-                        label = "Interpreted as signed $width-bit",
+                        label = stringResource(
+                            R.string.tools_convert_base_interpreted_signed,
+                            width,
+                        ),
                         value = interpreted?.toString() ?: "—",
-                        unit = "base 10",
+                        unit = stringResource(R.string.tools_convert_base_unit, 10),
                     )
                 }
             }
             InfoNote(
-                "In signed mode the top bit is the sign bit: −1 is all ones (${NumericBaseEngine.render(BigInteger.valueOf(-1), 2)} " +
-                    "padded to the width). Values outside the range are reported instead of being truncated.",
+                stringResource(
+                    R.string.tools_convert_base_signed_info,
+                    NumericBaseEngine.render(BigInteger.valueOf(-1), 2),
+                ),
             )
         }
     }

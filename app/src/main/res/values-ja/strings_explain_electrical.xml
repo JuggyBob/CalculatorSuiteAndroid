@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    電気の解説カード用日本語テキスト。キーは英語版と同一です。
+    数式、単位記号、SI 接頭辞、部品 ID、記号は翻訳せず、そのまま使用しています。
+    動的な値は位置指定の引数（%1$s、%1$d など）で渡されます。
+    翻訳不可（translatable="false"）の項目は含みません。
+-->
+<resources>
+    <string name="explain_electrical_common_meaning">%1$s: %2$s</string>
+    <string name="explain_electrical_common_check_title">答えを確認する</string>
+    <string name="explain_electrical_common_check_difference">差は %1$s です。</string>
+    <string name="explain_electrical_common_check_powers">各部の電力の合計は電源の電力と等しいです。</string>
+    <string name="explain_electrical_common_step_source_current">電源が供給する電流</string>
+    <string name="explain_electrical_common_step_used_next">これは次の手順で使います。</string>
+    <string name="explain_electrical_common_step_power_heat_voltage">熱に変わる電力は P = V² ÷ R = %1$s W です。</string>
+    <string name="explain_electrical_common_step_power_heat_current">熱に変わる電力は P = I² × R = %1$s W です。</string>
+    <string name="explain_electrical_common_step_current_branch">%1$s を流れる電流</string>
+    <string name="explain_electrical_common_step_final_voltage_63" formatted="false">= 最終電圧の 63 %</string>
+    <string name="explain_electrical_common_step_final_voltage_99" formatted="false">= 最終電圧の 99 %</string>
+    <string name="explain_electrical_ohms_explanation">オームの法則は電圧・電流・抵抗の関係を表し、電力の法則がそれらを結びつけます。2 つの量を入力すると、残りの 2 つがこれらの関係から求まります。SI 接頭辞（µ、m、k、M）は計算エンジンが動く前に適用されるため、5 kΩ は 5000 Ω として渡されます。</string>
+    <string name="explain_electrical_ohms_assumption_0">理想の直流回路：オームの法則（V = I·R）と電力の法則（P = V·I）が回路全体を表します。</string>
+    <string name="explain_electrical_ohms_assumption_1">交流のインピーダンス、温度依存の抵抗、非線形素子（ダイオード、トランジスタ）は扱いません。</string>
+    <string name="explain_electrical_ohms_assumption_2">すべての量は正の大きさです。平方根が必要な場合は、正の解（主値）を使います。</string>
+    <string name="explain_electrical_ohms_note_match">入力された %1$s は、%2$s と %3$s から求まる値と相対許容差 1e-6 の範囲内で一致しました。</string>
+    <string name="explain_electrical_ohms_note_base">4 つの量はすべて SI 基本単位（ボルト、アンペア、オーム、ワット）で返されます。</string>
+    <string name="explain_electrical_series_title">直列の抵抗</string>
+    <string name="explain_electrical_series_row_total_resistance">総抵抗</string>
+    <string name="explain_electrical_series_row_current">電流</string>
+    <string name="explain_electrical_series_row_drop">%1$s の電圧降下</string>
+    <string name="explain_electrical_series_row_power">%1$s の電力</string>
+    <string name="explain_electrical_series_row_total_power">総電力</string>
+    <string name="explain_electrical_series_var_0">電源の電圧</string>
+    <string name="explain_electrical_series_var_1">回路を流れる電流</string>
+    <string name="explain_electrical_series_var_2">総抵抗</string>
+    <string name="explain_electrical_series_step_resistances_add">抵抗を合計します</string>
+    <string name="explain_electrical_series_step_resistances_add_note">電流は行き場がないため、すべての部品に同じ電流が流れます。</string>
+    <string name="explain_electrical_series_step_current">回路を流れる電流</string>
+    <string name="explain_electrical_series_step_power">回路全体が消費する電力</string>
+    <string name="explain_electrical_series_why">各部品に同じ電流が流れるため、部品は直列になっています。抵抗は足し合わされ、電圧降下の合計は電源の電圧になります。</string>
+    <string name="explain_electrical_series_check_drops">電圧降下の合計は電源の電圧と等しいです</string>
+    <string name="explain_electrical_parallel_title">並列の抵抗</string>
+    <string name="explain_electrical_parallel_row_combined">合成抵抗</string>
+    <string name="explain_electrical_parallel_row_current">総電流</string>
+    <string name="explain_electrical_parallel_row_branch_current">%1$s を流れる電流</string>
+    <string name="explain_electrical_parallel_row_power">%1$s の電力</string>
+    <string name="explain_electrical_parallel_row_total_power">総電力</string>
+    <string name="explain_electrical_parallel_var_0">電源の電圧</string>
+    <string name="explain_electrical_parallel_var_1">総電流</string>
+    <string name="explain_electrical_parallel_var_2">合成抵抗</string>
+    <string name="explain_electrical_parallel_step_conductances">コンダクタンスを合計します</string>
+    <string name="explain_electrical_parallel_step_conductances_note">合成された抵抗は、その合計の逆数です。</string>
+    <string name="explain_electrical_parallel_step_combined">合成抵抗</string>
+    <string name="explain_electrical_parallel_why">各分岐が同じ 2 つの点に接続されているため、部品は並列になっています。各分岐には電源電圧の全体がかかり、分岐電流の合計が総電流になります。</string>
+    <string name="explain_electrical_parallel_check_branches">分岐電流の合計は総電流と等しいです</string>
+    <string name="explain_electrical_mixed_title">直列部分と並列部分</string>
+    <string name="explain_electrical_mixed_row_parallel">並列部分</string>
+    <string name="explain_electrical_mixed_row_total_resistance">総抵抗</string>
+    <string name="explain_electrical_mixed_row_total_current">総電流</string>
+    <string name="explain_electrical_mixed_row_drop">%1$s の電圧降下</string>
+    <string name="explain_electrical_mixed_row_parallel_voltage">並列部分の両端電圧</string>
+    <string name="explain_electrical_mixed_row_branch_current">%1$s を流れる電流</string>
+    <string name="explain_electrical_mixed_row_total_power">総電力</string>
+    <string name="explain_electrical_mixed_var_0">電源の電圧</string>
+    <string name="explain_electrical_mixed_var_1">総電流</string>
+    <string name="explain_electrical_mixed_var_2">総抵抗</string>
+    <string name="explain_electrical_mixed_step_parallel_first">まず並列部分を等価抵抗にまとめます</string>
+    <string name="explain_electrical_mixed_step_parallel_first_note">並列になっている部品は同じ電圧がかかります。</string>
+    <string name="explain_electrical_mixed_step_series_added">次に直列部分をそれに加えます</string>
+    <string name="explain_electrical_mixed_step_series_added_note">直列部分を流れる電流は回路全体の電流で、その後、分岐に分かれます。</string>
+    <string name="explain_electrical_mixed_step_series_current">直列部分を流れる電流</string>
+    <string name="explain_electrical_mixed_step_series_drop">直列部分の電圧降下</string>
+    <string name="explain_electrical_mixed_step_series_drop_note">電源電圧の残りが並列部分にかかります。</string>
+    <string name="explain_electrical_mixed_step_parallel_voltage">並列部分の両端電圧</string>
+    <string name="explain_electrical_mixed_why">電流は %1$s を通ってから分岐に分かれるため、直列部分を合成済みの並列部分に加えます。</string>
+    <string name="explain_electrical_mixed_check_branches">分岐電流の合計は直列部分の電流と等しいです</string>
+    <string name="explain_electrical_mixed_check_drops">電圧降下の合計は電源の電圧と等しいです</string>
+    <string name="explain_electrical_divider_title">分圧回路</string>
+    <string name="explain_electrical_divider_row_current">電流</string>
+    <string name="explain_electrical_divider_row_first_drop">1 番目の抵抗の電圧降下</string>
+    <string name="explain_electrical_divider_row_total_resistance">総抵抗</string>
+    <string name="explain_electrical_divider_var_0">入力電圧</string>
+    <string name="explain_electrical_divider_var_1">出力電圧</string>
+    <string name="explain_electrical_divider_var_2">出力より上の抵抗</string>
+    <string name="explain_electrical_divider_var_3">出力より下の抵抗</string>
+    <string name="explain_electrical_divider_step_current">分圧回路を流れる電流</string>
+    <string name="explain_electrical_divider_step_output">2 番目の抵抗の両端に現れる出力電圧</string>
+    <string name="explain_electrical_divider_why">2 つの抵抗は直列なので、両方に同じ電流が流れ、出力は入力電圧のうち 2 番目の抵抗にかかる分です。この式は出力から電流が取り出されないことを前提としています。出力に負荷を接続すると答えが変わります。</string>
+    <string name="explain_electrical_divider_check_drops">2 つの電圧降下の合計は入力電圧と等しいです</string>
+    <string name="explain_electrical_current_title">分流回路</string>
+    <string name="explain_electrical_current_row_first">1 番目の分岐の電流</string>
+    <string name="explain_electrical_current_row_second">2 番目の分岐の電流</string>
+    <string name="explain_electrical_current_row_combined">合成抵抗</string>
+    <string name="explain_electrical_current_var_0">総電流</string>
+    <string name="explain_electrical_current_var_1">1 番目の分岐の電流</string>
+    <string name="explain_electrical_current_var_2">1 番目の分岐の抵抗</string>
+    <string name="explain_electrical_current_var_3">2 番目の分岐の抵抗</string>
+    <string name="explain_electrical_current_step_combined">2 つの分岐の合成抵抗</string>
+    <string name="explain_electrical_current_step_first">1 番目の分岐を流れる電流</string>
+    <string name="explain_electrical_current_step_first_note">抵抗が小さい分岐ほど、大きな電流が流れます。</string>
+    <string name="explain_electrical_current_step_second">2 番目の分岐を流れる電流</string>
+    <string name="explain_electrical_current_why">2 つの分岐は並列なので、両方に同じ電圧がかかり、抵抗が小さい分岐ほど大きな電流が流れます。</string>
+    <string name="explain_electrical_current_check_branches">分岐電流の合計は総電流と等しいです</string>
+    <string name="explain_electrical_network_title">直列と並列の回路網</string>
+    <string name="explain_electrical_network_row_total_resistance">総抵抗</string>
+    <string name="explain_electrical_network_row_current">電流</string>
+    <string name="explain_electrical_network_row_total_power">総電力</string>
+    <string name="explain_electrical_network_row_parts">部品</string>
+    <string name="explain_electrical_network_var_0">回路網全体の抵抗</string>
+    <string name="explain_electrical_network_var_1">電源の電圧</string>
+    <string name="explain_electrical_network_step_built">組み立てられたままの回路網</string>
+    <string name="explain_electrical_network_step_final">これが回路網全体の抵抗です。</string>
+    <string name="explain_electrical_network_step_reduction_series">%1$s は直列です</string>
+    <string name="explain_electrical_network_step_reduction_parallel">%1$s は並列です</string>
+    <string name="explain_electrical_network_check_reductions">段階的な合成が答えにつながります</string>
+    <string name="explain_electrical_network_check_parts">回路網には抵抗が %1$s 個あります</string>
+    <string name="explain_electrical_network_why">回路網は内側から順に単純化されます。最小のグループを先に合成して等価抵抗に置き換え、抵抗が 1 つになるまでこれを繰り返します。</string>
+    <string name="explain_electrical_convert_title">単位換算</string>
+    <string name="explain_electrical_convert_row_given">入力された値のまま</string>
+    <string name="explain_electrical_convert_row_base">基本単位で表す</string>
+    <string name="explain_electrical_convert_row_prefix">新しい接頭辞で表す</string>
+    <string name="explain_electrical_convert_var_0">入力された数値</string>
+    <string name="explain_electrical_convert_var_1">接頭辞が表す 10 のべき乗</string>
+    <string name="explain_electrical_convert_step_base">基本単位での値</string>
+    <string name="explain_electrical_convert_step_new_prefix">同じ値を新しい接頭辞で表したもの</string>
+    <string name="explain_electrical_convert_why">すべての接頭辞は 10 のべき乗です。そのため値そのものは変わらず、表し方だけが変わります。ソルバーは常に基本単位で値を保持するため、変化するのは表記だけで、数値ではありません。</string>
+    <string name="explain_electrical_convert_check_back">元に戻すと最初の値になります</string>
+    <string name="explain_electrical_colour_title">抵抗の色コード</string>
+    <string name="explain_electrical_colour_row_bands">バンド</string>
+    <string name="explain_electrical_colour_row_value">抵抗値</string>
+    <string name="explain_electrical_colour_row_tolerance">許容差</string>
+    <string name="explain_electrical_colour_row_range">範囲</string>
+    <string name="explain_electrical_colour_var_0">抵抗値</string>
+    <string name="explain_electrical_colour_var_1">倍率バンドの 10 のべき乗</string>
+    <string name="explain_electrical_colour_step_digits">最初の 2 つのバンドが数字を表します</string>
+    <string name="explain_electrical_colour_step_multiplier">3 番目のバンドが倍率です</string>
+    <string name="explain_electrical_colour_step_multiplier_note">倍率バンドは %1$s です。</string>
+    <string name="explain_electrical_colour_step_tolerance">許容差バンド</string>
+    <string name="explain_electrical_colour_step_range">= %1$s Ω から %2$s Ω</string>
+    <string name="explain_electrical_colour_why">バンドは左から右へ読みます。最初の 2 つが数字を表し、3 番目が掛ける 10 のべき乗を表します。最後にバンドがある場合は、実際の抵抗が表示値からどれだけずれる可能性があるかを示します。</string>
+    <string name="explain_electrical_colour_check_tolerance">値は許容差の範囲内です</string>
+    <string name="explain_electrical_colour_write_title">抵抗の色コード</string>
+    <string name="explain_electrical_colour_write_var_0">抵抗値</string>
+    <string name="explain_electrical_colour_write_row_closest">最も近い標準値</string>
+    <string name="explain_electrical_colour_write_step_digits">数字を書き出します</string>
+    <string name="explain_electrical_colour_write_step_multiplier">倍率を書き出します</string>
+    <string name="explain_electrical_colour_write_step_multiplier_note">倍率バンドは %1$s です。</string>
+    <string name="explain_electrical_colour_write_why">抵抗には、値の 2 桁とそれに掛ける 10 のべき乗が表示されます。これにより、多くのゼロを並べて数値を書かなくても値を読み取れます。</string>
+    <string name="explain_electrical_colour_write_check_back">バンドを読み直すと同じ値になります</string>
+    <string name="explain_electrical_capacitor_title">コンデンサ</string>
+    <string name="explain_electrical_capacitor_row_charge">電荷</string>
+    <string name="explain_electrical_capacitor_row_energy">エネルギー</string>
+    <string name="explain_electrical_capacitor_row_time_constant">時定数</string>
+    <string name="explain_electrical_capacitor_row_one_tau">1 つの時定数</string>
+    <string name="explain_electrical_capacitor_row_five_tau">5 つの時定数</string>
+    <string name="explain_electrical_capacitor_var_0">静電容量</string>
+    <string name="explain_electrical_capacitor_var_1">コンデンサの両端電圧</string>
+    <string name="explain_electrical_capacitor_var_2">蓄えられている電荷</string>
+    <string name="explain_electrical_capacitor_step_charge">コンデンサに蓄えられる電荷</string>
+    <string name="explain_electrical_capacitor_step_energy">蓄えられたエネルギー</string>
+    <string name="explain_electrical_capacitor_step_energy_note">エネルギーは極板間の電界に蓄えられます。コンデンサが放電されると解放されます。</string>
+    <string name="explain_electrical_capacitor_step_charging">充電にかかる時間</string>
+    <string name="explain_electrical_capacitor_step_charging_note" formatted="false">1 つの時定数後にコンデンサの電圧は電源電圧の 63 % に達し、5 つの時定数後には 1 % 以内でその値に近づきます。</string>
+    <string name="explain_electrical_capacitor_why">コンデンサは、絶縁体を挟んだ 2 枚の極板に電荷を蓄えます。蓄えられる電荷は静電容量に電圧を掛けたもので、電界のエネルギーは電圧の 2 乗に比例して増えます。そのため、電圧を 2 倍にするとエネルギーは 4 倍になります。</string>
+    <string name="explain_electrical_capacitor_check_voltage">1 つの時定数後の電圧</string>
+    <string name="explain_electrical_timeconstant_rc_title">RC 回路</string>
+    <string name="explain_electrical_timeconstant_rc_row_tau">時定数</string>
+    <string name="explain_electrical_timeconstant_rc_row_one">1 τ 後</string>
+    <string name="explain_electrical_timeconstant_rc_row_five">5 τ 後</string>
+    <string name="explain_electrical_timeconstant_rc_var_0">時定数</string>
+    <string name="explain_electrical_timeconstant_rc_var_1">抵抗</string>
+    <string name="explain_electrical_timeconstant_rc_var_2">静電容量</string>
+    <string name="explain_electrical_timeconstant_rc_step_tau">時定数</string>
+    <string name="explain_electrical_timeconstant_rc_step_one">1 つの時定数後</string>
+    <string name="explain_electrical_timeconstant_rc_step_five">5 つの時定数後</string>
+    <string name="explain_electrical_timeconstant_rc_check_curve" formatted="false">1 つの時定数後、曲線は最終値の 63 % になります</string>
+    <string name="explain_electrical_timeconstant_rl_title">RL 回路</string>
+    <string name="explain_electrical_timeconstant_rl_row_tau">時定数</string>
+    <string name="explain_electrical_timeconstant_rl_row_one">1 τ 後</string>
+    <string name="explain_electrical_timeconstant_rl_row_five">5 τ 後</string>
+    <string name="explain_electrical_timeconstant_rl_var_0">時定数</string>
+    <string name="explain_electrical_timeconstant_rl_var_1">抵抗</string>
+    <string name="explain_electrical_timeconstant_rl_var_2">インダクタンス</string>
+    <string name="explain_electrical_timeconstant_rl_step_tau">時定数</string>
+    <string name="explain_electrical_timeconstant_rl_step_one">1 つの時定数後</string>
+    <string name="explain_electrical_timeconstant_rl_step_five">5 つの時定数後</string>
+    <string name="explain_electrical_timeconstant_rl_check_curve" formatted="false">1 つの時定数後、曲線は最終値の 63 % になります</string>
+    <string name="explain_electrical_timeconstant_rc_why">時定数は、コンデンサが抵抗を介して充電される速さを表します。抵抗や静電容量が大きいほど、時間がかかります。</string>
+    <string name="explain_electrical_timeconstant_rl_why">時定数は、インダクタの電流が立ち上がる速さを表します。インダクタンスが大きいほど時間がかかり、抵抗が大きいほど早く落ち着きます。</string>
+    <string name="explain_electrical_ac_title">交流回路</string>
+    <string name="explain_electrical_ac_row_angular">角周波数</string>
+    <string name="explain_electrical_ac_row_inductive">誘導リアクタンス</string>
+    <string name="explain_electrical_ac_row_capacitive">容量リアクタンス</string>
+    <string name="explain_electrical_ac_row_impedance">インピーダンス</string>
+    <string name="explain_electrical_ac_row_current">電流</string>
+    <string name="explain_electrical_ac_row_phase">位相</string>
+    <string name="explain_electrical_ac_row_power_factor">力率</string>
+    <string name="explain_electrical_ac_row_real_power">有効電力</string>
+    <string name="explain_electrical_ac_row_reactive_power">無効電力</string>
+    <string name="explain_electrical_ac_row_peak_voltage">ピーク電圧</string>
+    <string name="explain_electrical_ac_var_0">周波数</string>
+    <string name="explain_electrical_ac_var_1">実効電圧</string>
+    <string name="explain_electrical_ac_var_2">抵抗</string>
+    <string name="explain_electrical_ac_var_3">インピーダンス</string>
+    <string name="explain_electrical_ac_var_4">電圧と電流の位相差</string>
+    <string name="explain_electrical_ac_step_angular">角周波数</string>
+    <string name="explain_electrical_ac_step_inductive">誘導リアクタンス</string>
+    <string name="explain_electrical_ac_step_inductive_note">インダクタは電流の変化に逆らうため、この大きさの抵抗のように振る舞います。</string>
+    <string name="explain_electrical_ac_step_capacitive">容量リアクタンス</string>
+    <string name="explain_electrical_ac_step_capacitive_note">コンデンサは電圧の変化に逆らうため、この大きさの抵抗のように振る舞います。</string>
+    <string name="explain_electrical_ac_step_impedance">回路のインピーダンス</string>
+    <string name="explain_electrical_ac_step_current">回路に流れる電流</string>
+    <string name="explain_electrical_ac_step_phase">電流の位相</string>
+    <string name="explain_electrical_ac_step_phase_lags">回路は容量性より誘導性が強いため、電流は電圧より遅れます。</string>
+    <string name="explain_electrical_ac_step_phase_leads">回路は誘導性より容量性が強いため、電流は電圧より進みます。</string>
+    <string name="explain_electrical_ac_why">交流電圧は実効値で与えられます。これは通常の計器が示す値です。抵抗とリアクタンスは直接足し合わせられませんが、2 乗は足し合わされ、それからインピーダンスが求まります。インピーダンスは電流の大きさに対して抵抗のように振る舞います。</string>
+    <string name="explain_electrical_ac_check_impedance">インピーダンスは抵抗とリアクタンスから求まります</string>
+    <string name="explain_electrical_ac_check_real_power">有効電力は総電力を超えられません</string>
+    <string name="explain_electrical_circuit_meaning">電源から見た抵抗は %1$s Ω なので、電源は %2$s A と %3$s W を供給します。</string>
+    <string name="explain_electrical_circuit_meaning_multi">電源は %1$s A と %2$s W を供給します。回路には複数の電源があるため、単一の等価抵抗は定義されません。</string>
+    <string name="explain_electrical_circuit_var_0">電源の電圧</string>
+    <string name="explain_electrical_circuit_var_1">電源が供給する電流</string>
+    <string name="explain_electrical_circuit_var_2">電源から見た抵抗</string>
+    <string name="explain_electrical_circuit_step_reduction_series">%1$s は直列です</string>
+    <string name="explain_electrical_circuit_step_reduction_parallel">%1$s は並列です</string>
+    <string name="explain_electrical_circuit_step_reduction_note">これは次の手順で使います。</string>
+    <string name="explain_electrical_circuit_step_current_series_note">この電流は直列経路のすべての部品を流れます。</string>
+    <string name="explain_electrical_circuit_step_nodal">電圧はノード解析で求めます</string>
+    <string name="explain_electrical_circuit_step_nodal_result">各点の接地に対する電圧</string>
+    <string name="explain_electrical_circuit_step_nodal_note">各部品の電流は、その電圧と抵抗から求められます。</string>
+    <string name="explain_electrical_circuit_step_current_branches_note">これは分岐間で分け合われる電流です。</string>
+    <string name="explain_electrical_circuit_why_reduced">この回路の部品は、1 組ずつ単純化できます。直列の部品には同じ電流が流れるため抵抗が足し合わされ、並列の部品には同じ電圧がかかるためコンダクタンスが足し合わされます。</string>
+    <string name="explain_electrical_circuit_why_nodal">この回路には、直列・並列の規則では単純化できない分岐があります。単純化すると分岐間の電流の分かれ方が変わってしまうためです。代わりにノード解析で電圧を求めます。接地以外の各点で電流のつり合いの式を立て、各電源の電圧と合わせて解きます。</string>
+    <string name="explain_electrical_circuit_check_current">すべての点で電流がつり合います</string>
+    <string name="explain_electrical_circuit_check_current_note">これはキルヒホッフの電流則を回路そのものについて確認したものです。</string>
+    <string name="explain_electrical_circuit_check_power">電源が供給する電力は、部品が消費する電力と等しいです</string>
+    <string name="explain_electrical_circuit_check_drops">電圧降下の合計は電源の電圧と等しいです</string>
+    <string name="explain_electrical_circuit_check_drops_note">これは回路一周についてのキルヒホッフの電圧則です。</string>
+    <string name="explain_electrical_validator_parts_limit">この回路には %1$d 個を超える部品があります。より小さな回路に分けてください。</string>
+    <string name="explain_electrical_validator_wires_limit">この回路には %1$d 本を超える配線があります。より小さな回路に分けてください。</string>
+    <string name="explain_electrical_validator_wire_broken">配線の端が端子に接続されていません。</string>
+    <string name="explain_electrical_validator_dangling">%1$s の片側が何にも接続されていません。</string>
+    <string name="explain_electrical_validator_no_ground">回路に接地がありません。</string>
+    <string name="explain_electrical_validator_no_resistance">%1$s に抵抗値がまだ設定されていません。</string>
+    <string name="explain_electrical_validator_no_voltage">%1$s に電圧がまだ設定されていません。</string>
+    <string name="explain_electrical_validator_no_current">%1$s に電流がまだ設定されていません。</string>
+    <string name="explain_electrical_validator_resistance_positive">%1$s の抵抗は 0 より大きくしてください。</string>
+    <string name="explain_electrical_validator_needs_ground">回路には接地が必要です。電圧の基準となる接地を追加してください。</string>
+    <string name="explain_electrical_validator_resistance_number">%1$s の抵抗は正の数でなければなりません。</string>
+    <string name="explain_electrical_validator_voltage_number">%1$s の電圧は数値でなければなりません。</string>
+    <string name="explain_electrical_validator_current_number">%1$s の電流は数値でなければなりません。</string>
+    <string name="explain_electrical_validator_short_circuited">%1$s は短絡しています。両端が配線でつながっているため、%2$s V を保持できません。</string>
+    <string name="explain_electrical_validator_nothing_to_solve">回路には解くものがありません。電源と計算する部品を追加してください。</string>
+    <string name="explain_electrical_validator_unsolvable">この回路は現状のままでは解けません。よくある理由は、回路の一部が接地に接続されていないことや、2 つの電源が互いに競合していることです。</string>
+    <string name="explain_electrical_example_battery_title">電池と抵抗</string>
+    <string name="explain_electrical_example_battery_teaching">最も単純な回路です。電源電圧のすべてが抵抗にかかるため、オームの法則で電流が求まります。</string>
+    <string name="explain_electrical_example_series_title">直列の 2 つの抵抗</string>
+    <string name="explain_electrical_example_series_teaching">2 つの抵抗に同じ電流が流れるため、抵抗は足し合わされ、電圧降下の合計は電源の電圧になります。</string>
+    <string name="explain_electrical_example_parallel_title">並列の 2 つの抵抗</string>
+    <string name="explain_electrical_example_parallel_teaching">各分岐に電源電圧の全体がかかり、分岐電流の合計が電源の供給電流になります。</string>
+    <string name="explain_electrical_example_mixed_title">抵抗と並列ペア</string>
+    <string name="explain_electrical_example_mixed_teaching">電流は最初の抵抗を通ってから 2 つの分岐に分かれるため、まず並列ペアを合成し、そこに直列の抵抗を加えます。</string>
+    <string name="explain_electrical_example_switch_title">回路内のスイッチ</string>
+    <string name="explain_electrical_example_switch_teaching">スイッチを開くと分岐が切れて電流が流れなくなり、電源電圧のすべてがスイッチの両端に現れます。閉じると、スイッチがない場合と同じ電流が流れます。</string>
+    <string name="explain_electrical_example_branches_title">並列の 3 つの分岐</string>
+    <string name="explain_electrical_example_branches_teaching">すべての分岐に電源電圧がかかるため、各分岐にそれぞれ電流が流れ、3 つの合計が総電流になります。</string>
+    <string name="explain_electrical_example_divider_title">分圧回路</string>
+    <string name="explain_electrical_example_divider_teaching">電源に対して直列に 2 つの抵抗を接続します。出力は、2 番目の抵抗にかかる電源電圧の分です。</string>
+
+    <!-- デバイス固有 B/C/D：確認の数式、色コードの数式、RC の値の行 -->
+    <string name="explain_electrical_series_check_drops_formula">Σ V 降下 = 電源の V</string>
+    <string name="explain_electrical_common_check_powers_formula">Σ P = 電源の P</string>
+    <string name="explain_electrical_colour_resistance_formula">R = (最初の桁 × 10 + 2 番目の桁) × 10ⁿ</string>
+    <string name="explain_electrical_common_rc_value_row">%2$s V の %1$s %%</string>
+    <string name="explain_electrical_common_and_substitution">%1$s %2$s %3$s</string>
+    <string name="explain_electrical_parallel_check_branches_formula">Σ I %1$s = I %2$s</string>
+    <string name="explain_electrical_error_third_band_multiplier">3 番目のバンドは倍率です。</string>
+    <string name="explain_electrical_colour_write_step_digits_formula">桁 = R の最初の 2 桁</string>
+    <string name="explain_electrical_colour_write_step_digits_result">= %1$s – %2$s</string>
+
+    <!-- 計算結果の行と確認の文 -->
+    <string name="explain_electrical_colour_row_range_value">%1$s Ω から %2$s Ω</string>
+    <string name="explain_electrical_timeconstant_row_final_63" formatted="false">最終値の 63 %</string>
+    <string name="explain_electrical_timeconstant_row_final_99" formatted="false">最終値の 99 %</string>
+    <plurals name="explain_electrical_network_check_parts_count">
+        <item quantity="other">回路網には抵抗が %1$d 個あります</item>
+    </plurals>
+</resources>

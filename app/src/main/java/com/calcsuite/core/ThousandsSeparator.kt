@@ -1,5 +1,8 @@
 package com.calcsuite.core
 
+import androidx.annotation.StringRes
+import com.calcsuite.R
+
 /**
  * Preferred thousands separator for numbers shown on screen.
  *
@@ -15,15 +18,16 @@ package com.calcsuite.core
 enum class ThousandsSeparator(
     /** The separator to insert, or null to derive it from the locale. */
     val glyph: String?,
-    val label: String,
+    /** Display name, resolved in Compose so it follows the device language. */
+    @StringRes val labelRes: Int,
 ) {
     /** Keep the locale-derived separator, so nothing changes until you opt in. */
-    Locale(null, "Auto"),
-    Comma(",", "Comma"),
-    Period(".", "Period"),
+    Locale(null, R.string.sep_auto),
+    Comma(",", R.string.sep_comma),
+    Period(".", R.string.sep_period),
     /** A no-break space, so a grouped number never wraps mid-value. */
-    Space("\u00A0", "Space"),
-    Apostrophe("'", "Apostrophe"),
+    Space("\u00A0", R.string.sep_space),
+    Apostrophe("'", R.string.sep_apostrophe),
     ;
 
     /** The separator to actually use for a locale whose decimal mark is [decimal]. */

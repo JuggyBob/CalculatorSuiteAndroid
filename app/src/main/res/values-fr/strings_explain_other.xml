@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Prose française (fr-FR) pour les cartes d\'explication des autres outils.
+    L\'identité d\'unité est transmise comme argument positionnel %1$s afin de
+    rester inchangée. Dans cette catégorie, la signification des variables provient
+    déjà de ressources stringResource. Les agents de traduction ajoutent la même clé
+    sous values-<locale>.
+-->
+<resources>
+    <string name="explain_other_mileage_explanation">L\'économie de carburant et la consommation de carburant sont l\'une l\'inverse de l\'autre ; les valeurs avec le gallon américain et le gallon impérial diffèrent d\'environ 20%% parce que les gallons sont différents (%1$s). Le coût du trajet est le prix du carburant multiplié par le volume de carburant.</string>
+
+    <!-- Prose générée par le moteur, résolue à l\'interface Compose avec un repli anglais par élément -->
+    <string name="explain_other_mileage_note_definitions" formatted="false">Définitions exactes : 1 mile = 1.609 344 km, 1 gallon américain = 3.785 411 784 L, 1 gallon impérial = 4.546 09 L.</string>
+    <string name="explain_other_mileage_note_distinct" formatted="false">La distance du trajet, l\'économie de carburant (L/100 km, mpg), la consommation de carburant (km/L) et le coût du trajet sont des grandeurs distinctes et sont affichées séparément.</string>
+    <string name="explain_other_mileage_note_gallons" formatted="false">Les gallons américain et impérial diffèrent d\'environ 20% : vérifiez quel gallon est utilisé par votre pompe et par les données de votre véhicule.</string>
+    <string name="explain_other_mileage_note_price_unit">Le prix est interprété par %1$s, l\'unité dans laquelle le carburant a été saisi.</string>
+</resources>

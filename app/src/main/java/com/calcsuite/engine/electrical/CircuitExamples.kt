@@ -33,7 +33,12 @@ object CircuitExamples {
         seriesWithSwitch(),
         parallelBranches(),
         voltageDivider(),
-    )
+        capacitorDc(),
+        inductorDc(),
+        metersLamp(),
+    ).map { example ->
+        example.copy(circuit = WireRouteMaintenance.routeAllAutomatic(example.circuit))
+    }
 
     /** The sample with that name. */
     fun byId(id: String): Example? = all.firstOrNull { it.id == id }
@@ -65,7 +70,7 @@ object CircuitExamples {
         ohms: String,
         x: Double,
         y: Double,
-        rotation: Int = 0,
+        rotationDegrees: Double = 0.0,
     ) = CircuitComponent(
         id = id,
         kind = ComponentKind.RESISTOR,
@@ -73,7 +78,7 @@ object CircuitExamples {
         resistance = BigDecimal(ohms),
         x = x,
         y = y,
-        rotation = rotation,
+        rotationDegrees = rotationDegrees,
     )
 
     private fun source(
@@ -82,7 +87,7 @@ object CircuitExamples {
         volts: String,
         x: Double = SOURCE_X,
         y: Double = SOURCE_Y,
-        rotation: Int = 3,
+        rotationDegrees: Double = 270.0,
     ) = CircuitComponent(
         id = id,
         kind = ComponentKind.VOLTAGE_SOURCE,
@@ -90,7 +95,7 @@ object CircuitExamples {
         voltage = BigDecimal(volts),
         x = x,
         y = y,
-        rotation = rotation,
+        rotationDegrees = rotationDegrees,
     )
 
     private fun ground(
@@ -118,6 +123,88 @@ object CircuitExamples {
         switchClosed = closed,
         x = x,
         y = y,
+    )
+
+    private fun capacitor(
+        id: String,
+        label: String,
+        farads: String,
+        x: Double,
+        y: Double,
+        rotationDegrees: Double = 0.0,
+    ) = CircuitComponent(
+        id = id,
+        kind = ComponentKind.CAPACITOR,
+        label = label,
+        capacitance = BigDecimal(farads),
+        x = x,
+        y = y,
+        rotationDegrees = rotationDegrees,
+    )
+
+    private fun inductor(
+        id: String,
+        label: String,
+        henries: String,
+        x: Double,
+        y: Double,
+        rotationDegrees: Double = 0.0,
+    ) = CircuitComponent(
+        id = id,
+        kind = ComponentKind.INDUCTOR,
+        label = label,
+        inductance = BigDecimal(henries),
+        x = x,
+        y = y,
+        rotationDegrees = rotationDegrees,
+    )
+
+    private fun lamp(
+        id: String,
+        label: String,
+        ohms: String,
+        x: Double,
+        y: Double,
+        rotationDegrees: Double = 0.0,
+    ) = CircuitComponent(
+        id = id,
+        kind = ComponentKind.LAMP,
+        label = label,
+        resistance = BigDecimal(ohms),
+        powerRating = BigDecimal("2"),
+        x = x,
+        y = y,
+        rotationDegrees = rotationDegrees,
+    )
+
+    private fun ammeter(
+        id: String,
+        label: String,
+        x: Double,
+        y: Double,
+        rotationDegrees: Double = 0.0,
+    ) = CircuitComponent(
+        id = id,
+        kind = ComponentKind.AMMETER,
+        label = label,
+        x = x,
+        y = y,
+        rotationDegrees = rotationDegrees,
+    )
+
+    private fun voltmeter(
+        id: String,
+        label: String,
+        x: Double,
+        y: Double,
+        rotationDegrees: Double = 0.0,
+    ) = CircuitComponent(
+        id = id,
+        kind = ComponentKind.VOLTMETER,
+        label = label,
+        x = x,
+        y = y,
+        rotationDegrees = rotationDegrees,
     )
 
     private fun wire(id: String, from: String, fromIndex: Int, to: String, toIndex: Int) =
@@ -276,6 +363,76 @@ object CircuitExamples {
                 wire("w2", "R1", 1, "R2", 0),
                 wire("w3", "R2", 1, "V1", 1),
                 wire("w4", "V1", 1, "GND", 0),
+            ),
+        ),
+    )
+
+    private fun capacitorDc() = Example(
+        id = "capacitor-dc",
+        title = "A capacitor at DC steady state",
+        teaching = "The capacitor is across the resistor, so it has the same 12 V. " +
+            "At DC steady state it is an open circuit and carries no current; " +
+            "the resistor answer is unchanged.",
+        circuit = Circuit(
+            components = listOf(
+                source("V1", "V1", "12"),
+                resistor("R1", "R1", "100", x = -30.0, y = TOP_Y),
+                capacitor("C1", "C1", "0.0001", x = -30.0, y = -70.0),
+                ground(),
+            ),
+            wires = listOf(
+                wire("w1", "V1", 0, "R1", 0),
+                wire("w2", "V1", 0, "C1", 0),
+                wire("w3", "R1", 1, "V1", 1),
+                wire("w4", "R1", 1, "C1", 1),
+                wire("w5", "V1", 1, "GND", 0),
+            ),
+        ),
+    )
+
+    private fun inductorDc() = Example(
+        id = "inductor-dc",
+        title = "An inductor at DC steady state",
+        teaching = "The 10 mH inductor is in series with the 100 Ω resistor. " +
+            "At DC steady state the ideal inductor is a short, so the current is " +
+            "0.12 A and the inductor voltage is zero.",
+        circuit = Circuit(
+            components = listOf(
+                source("V1", "V1", "12"),
+                resistor("R1", "R1", "100", x = -30.0, y = TOP_Y),
+                inductor("L1", "L1", "0.01", x = 70.0, y = TOP_Y),
+                ground(),
+            ),
+            wires = listOf(
+                wire("w1", "V1", 0, "R1", 0),
+                wire("w2", "R1", 1, "L1", 0),
+                wire("w3", "L1", 1, "V1", 1),
+                wire("w4", "V1", 1, "GND", 0),
+            ),
+        ),
+    )
+
+    private fun metersLamp() = Example(
+        id = "meters-lamp",
+        title = "Meters measuring a lamp",
+        teaching = "The ammeter is in series with the 120 Ω lamp and reads 0.1 A. " +
+            "The voltmeter is in parallel and reads 12 V. The constant-resistance " +
+            "lamp model dissipates 1.2 W.",
+        circuit = Circuit(
+            components = listOf(
+                source("V1", "V1", "12"),
+                lamp("LMP1", "LMP1", "120", x = -30.0, y = TOP_Y),
+                ammeter("A1", "A1", x = 70.0, y = TOP_Y),
+                voltmeter("VM1", "VM1", x = -30.0, y = -70.0),
+                ground(),
+            ),
+            wires = listOf(
+                wire("w1", "V1", 0, "LMP1", 0),
+                wire("w2", "V1", 0, "VM1", 0),
+                wire("w3", "LMP1", 1, "A1", 0),
+                wire("w4", "LMP1", 1, "VM1", 1),
+                wire("w5", "A1", 1, "V1", 1),
+                wire("w6", "V1", 1, "GND", 0),
             ),
         ),
     )

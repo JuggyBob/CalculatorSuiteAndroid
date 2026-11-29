@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">История</string>
+    <string name="history_back_cd">Назад</string>
+    <string name="history_clear_all_cd">Очистить историю</string>
+
+    <string name="history_empty_title">Пока нет вычислений</string>
+    <string name="history_empty_body">Результаты вычислений сохраняются здесь и только на этом устройстве.</string>
+
+    <plurals name="history_entry_count">
+        <item quantity="one">%1$d запись · сохранено локально</item>
+        <item quantity="few">%1$d записи · сохранено локально</item>
+        <item quantity="many">%1$d записей · сохранено локально</item>
+        <item quantity="other">%1$d записи · сохранено локально</item>
+    </plurals>
+
+    <string name="history_copy_label">Запись истории</string>
+    <string name="history_copy_entry_cd">Копировать запись</string>
+    <string name="history_delete_entry_cd">Удалить запись</string>
+
+    <string name="history_clear_title">Очистить историю?</string>
+    <plurals name="history_clear_body">
+        <item quantity="one">Это безвозвратно удалит %1$d сохранённое вычисление с этого устройства.</item>
+        <item quantity="few">Это безвозвратно удалит %1$d сохранённых вычисления с этого устройства.</item>
+        <item quantity="many">Это безвозвратно удалит %1$d сохранённых вычислений с этого устройства.</item>
+        <item quantity="other">Это безвозвратно удалит %1$d сохранённого вычисления с этого устройства.</item>
+    </plurals>
+    <string name="history_clear_confirm">Очистить всё</string>
+    <string name="history_cancel">Отмена</string>
+    <!-- Сохранённые вводимые значения, которые заново подставляются при показе истории -->
+    <string name="history_input_ai_picture">Задача решена по фото</string>
+    <string name="history_input_random_integer">Целые числа: %1$d в [%2$s, %3$s]%4$s</string>
+    <string name="history_input_random_decimal">Десятичные числа: %1$d в [%2$s, %3$s], знаков после запятой: %4$s</string>
+    <string name="history_input_random_suffix_unique">, уникальные</string>
+    <string name="history_input_random_suffix_even">, чётные</string>
+    <string name="history_input_random_suffix_odd">, нечётные</string>
+</resources>

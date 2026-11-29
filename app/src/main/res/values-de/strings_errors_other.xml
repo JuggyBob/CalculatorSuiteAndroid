@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fehlermeldungen der übrigen Engines (kanonische Werte Englisch / en-GB).
+    Die „Other“-Agenten ergänzen hier nur weitere Strings; ändern Sie niemals
+    einen bestehenden Wert, da er der byte-genaue Fallback für JVM-Assertions
+    ist. Ergänzen Sie in derselben Änderung den passenden Eintrag in
+    EngineErrorResOther.IDS.
+    Schlüsselbenennung: error_other_<tool>_<code>.
+-->
+<resources>
+    <string name="error_other_mileage_trip_distance_not_positive">Die Fahrtstrecke muss größer als null sein</string>
+    <string name="error_other_mileage_fuel_used_not_positive">Die verbrauchte Kraftstoffmenge muss größer als null sein</string>
+    <string name="error_other_mileage_price_negative">Der Preis darf nicht negativ sein</string>
+    <string name="error_other_mileage_odometer_negative">Die Kilometerzählerstände dürfen nicht negativ sein</string>
+    <string name="error_other_mileage_end_odometer_less_than_start">Der Endzählerstand darf nicht niedriger sein als der Anfangszählerstand</string>
+
+    <string name="error_other_ohms_quantity_negative">%1$s kann nicht negativ sein</string>
+    <string name="error_other_ohms_provide_two_quantities">Geben Sie genau zwei der Größen Spannung, Strom, Widerstand oder Leistung an</string>
+    <string name="error_other_ohms_values_not_combinable">Die angegebenen Werte lassen sich nicht miteinander kombinieren</string>
+    <string name="error_other_ohms_provided_value_mismatch">Der angegebene Wert %1$s (%2$s %3$s) stimmt nicht mit dem aus %4$s und %5$s folgenden Wert (%6$s %7$s) überein</string>
+    <string name="error_other_ohms_zero_voltage_zero_current_undetermined">Null Spannung bei null Strom lässt Widerstand und Leistung unbestimmt</string>
+    <string name="error_other_ohms_zero_current_nonzero_voltage_infinite_resistance">Null Strom bei einer von null verschiedenen Spannung würde einen unendlichen Widerstand bedeuten, der außerhalb dieses idealen Modells liegt</string>
+    <string name="error_other_ohms_zero_voltage_zero_resistance_undetermined">Null Spannung bei null Widerstand lässt Strom und Leistung unbestimmt</string>
+    <string name="error_other_ohms_zero_resistance_nonzero_voltage_not_physical">Null Widerstand bei einer von null verschiedenen Spannung ist keine physikalische Lösung für eine ideale Schaltung</string>
+    <string name="error_other_ohms_zero_voltage_zero_power_undetermined">Null Spannung bei null Leistung lässt Strom und Widerstand unbestimmt</string>
+    <string name="error_other_ohms_nonzero_power_zero_voltage_not_physical">Eine von null verschiedene Leistung bei null Spannung ist keine physikalische Lösung für eine ideale Schaltung</string>
+    <string name="error_other_ohms_zero_power_nonzero_voltage_infinite_resistance">Null Leistung bei einer von null verschiedenen Spannung würde einen unendlichen Widerstand bedeuten, der außerhalb dieses idealen Modells liegt</string>
+    <string name="error_other_ohms_zero_current_zero_power_undetermined">Null Strom bei null Leistung lässt Spannung und Widerstand unbestimmt</string>
+    <string name="error_other_ohms_nonzero_power_zero_current_not_physical">Eine von null verschiedene Leistung bei null Strom ist keine physikalische Lösung für eine ideale Schaltung</string>
+    <string name="error_other_ohms_zero_power_zero_resistance_undetermined">Null Leistung bei null Widerstand lässt Spannung und Strom unbestimmt</string>
+    <string name="error_other_ohms_nonzero_power_zero_resistance_not_physical">Eine von null verschiedene Leistung bei null Widerstand ist keine physikalische Lösung für eine ideale Schaltung</string>
+</resources>

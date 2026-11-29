@@ -4,6 +4,7 @@ import com.calcsuite.engine.convert.UnitDef
 import com.calcsuite.engine.convert.UnitFamily
 import com.calcsuite.engine.convert.UnitFamily.Companion.CTX
 import com.calcsuite.engine.convert.bd
+import com.calcsuite.ui.i18n.EngineErrorKeysConvert
 import java.math.BigDecimal
 
 /**
@@ -42,4 +43,5 @@ val TemperatureFamily = UnitFamily(
             null
         }
     },
+    baseValidatorKey = EngineErrorKeysConvert.CONVERT_TEMPERATURE_BELOW_ABSOLUTE_ZERO,
 )

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Поля каталога компонентов -->
+    <string name="electrical_field_label">Позиционное обозначение</string>
+    <string name="electrical_field_resistance">Сопротивление</string>
+    <string name="electrical_field_voltage">Напряжение источника</string>
+    <string name="electrical_field_current">Ток источника</string>
+    <string name="electrical_field_switch">Состояние выключателя</string>
+    <string name="electrical_field_capacitance">Ёмкость</string>
+    <string name="electrical_field_inductance">Индуктивность</string>
+    <string name="electrical_field_power_rating">Номинальная мощность</string>
+    <string name="electrical_error_label_blank">Позиционное обозначение не может быть пустым.</string>
+    <string name="electrical_error_label_duplicate">Для компонентов одного типа используйте уникальные позиционные обозначения.</string>
+    <string name="electrical_error_number">Введите конечное число.</string>
+    <string name="electrical_error_positive">Введите значение больше нуля.</string>
+    <string name="electrical_error_nonnegative">Введите значение больше нуля или равное нулю.</string>
+
+    <!-- Заголовки разделов карточки компонента -->
+    <string name="electrical_info_definition">Определение</string>
+    <string name="electrical_info_use">Типичное применение</string>
+    <string name="electrical_info_terminals">Выводы и полярность</string>
+    <string name="electrical_info_properties">Изменяемые свойства</string>
+    <string name="electrical_info_no_editable_value">Нет изменяемых электрических значений.</string>
+    <string name="electrical_info_dc_behavior">Поведение в установившемся режиме постоянного тока</string>
+    <string name="electrical_info_formulas">Используемые формулы</string>
+    <string name="electrical_info_tip">Совет по подключению</string>
+    <string name="electrical_info_limitation">Ограничение</string>
+    <string name="electrical_info_current_values">Текущие рассчитанные значения</string>
+
+    <!-- Резистор -->
+    <string name="electrical_component_resistor_title">Резистор</string>
+    <string name="electrical_component_resistor_short">Резистор</string>
+    <string name="electrical_component_resistor_definition">Резистор ограничивает ток и создаёт падение напряжения, пропорциональное току через него.</string>
+    <string name="electrical_component_resistor_use">Резисторы задают ток, делят напряжение, смещают цепи и рассеивают мощность.</string>
+    <string name="electrical_component_resistor_terminals">Два неполярных вывода. Ток считается положительным от вывода 1 к выводу 2.</string>
+    <string name="electrical_component_resistor_dc">В установившемся режиме постоянного тока ведёт себя как резистор: V = I R.</string>
+    <string name="electrical_component_resistor_tip">Подключите резистор в ту ветвь, ток или падение напряжения в которой хотите контролировать.</string>
+    <string name="electrical_component_resistor_limitation">Идеальное постоянное сопротивление. Температура, допуск и нагрев не моделируются.</string>
+    <string name="electrical_component_resistor_example">Небольшой пример: источник 12 V и резистор 100 Ω.</string>
+
+    <!-- Источник напряжения -->
+    <string name="electrical_component_voltage_source_title">Источник напряжения</string>
+    <string name="electrical_component_voltage_source_short">Источник V</string>
+    <string name="electrical_component_voltage_source_definition">Идеальный источник, поддерживающий заданное напряжение между своими выводами.</string>
+    <string name="electrical_component_voltage_source_use">Источники напряжения моделируют батареи, блоки питания и подаваемые испытательные напряжения.</string>
+    <string name="electrical_component_voltage_source_terminals">При положительном значении источника вывод 1 положительный, а вывод 2 отрицательный.</string>
+    <string name="electrical_component_voltage_source_dc">Ограничение по напряжению: напряжение на выводах равно значению источника.</string>
+    <string name="electrical_component_voltage_source_tip">Подключите землю к отрицательной стороне, если хотите положительные напряжения узлов.</string>
+    <string name="electrical_component_voltage_source_limitation">Идеальный источник напряжения. Внутреннее сопротивление, просадка напряжения и истощение энергии не моделируются.</string>
+    <string name="electrical_component_voltage_source_example">Небольшой пример: источник 12 V, питающий резистор 100 Ω.</string>
+
+    <!-- Источник тока -->
+    <string name="electrical_component_current_source_title">Источник тока</string>
+    <string name="electrical_component_current_source_short">Источник I</string>
+    <string name="electrical_component_current_source_definition">Идеальный источник, создающий заданный ток от первого вывода ко второму.</string>
+    <string name="electrical_component_current_source_use">Источники тока моделируют управляемую подачу тока, смещение и испытательное воздействие.</string>
+    <string name="electrical_component_current_source_terminals">Положительный ток течёт внутри источника от вывода 1 к выводу 2.</string>
+    <string name="electrical_component_current_source_dc">Подача тока: ток в ветви равен заданному току источника.</string>
+    <string name="electrical_component_current_source_tip">Обеспечьте путь возврата и заземление, чтобы подаваемый ток имел куда течь.</string>
+    <string name="electrical_component_current_source_limitation">Идеальный источник тока. Пределы допустимого выходного напряжения и внутреннее сопротивление источника не моделируются.</string>
+    <string name="electrical_component_current_source_example">Небольшой пример: источник 0.1 A, питающий резистор 100 Ω.</string>
+
+    <!-- Выключатель -->
+    <string name="electrical_component_switch_title">Выключатель</string>
+    <string name="electrical_component_switch_short">Выключатель</string>
+    <string name="electrical_component_switch_definition">Компонент с двумя состояниями: соединяет свои выводы идеальным замыканием или размыкает их.</string>
+    <string name="electrical_component_switch_use">Выключатели включают и отключают ветви в учебных схемах и примерах управления.</string>
+    <string name="electrical_component_switch_terminals">Два неполярных вывода.</string>
+    <string name="electrical_component_switch_dc">Замкнутый выключатель — идеальное замыкание, разомкнутый — разрыв цепи.</string>
+    <string name="electrical_component_switch_tip">Подключите выключатель последовательно с ветвью, которой он управляет.</string>
+    <string name="electrical_component_switch_limitation">Идеальное мгновенное переключение. Сопротивление контактов, дребезг и искрение не моделируются.</string>
+    <string name="electrical_component_switch_example">Небольшой пример: выключатель последовательно с источником и резистором.</string>
+
+    <!-- Земля -->
+    <string name="electrical_component_ground_title">Земля</string>
+    <string name="electrical_component_ground_short">Земля</string>
+    <string name="electrical_component_ground_definition">Точка нулевого потенциала, относительно которой измеряются напряжения других узлов.</string>
+    <string name="electrical_component_ground_use">Земля задаёт точку отсчёта напряжения в цепи.</string>
+    <string name="electrical_component_ground_terminals">Один вывод опорного потенциала.</string>
+    <string name="electrical_component_ground_dc">Узел опорного потенциала с напряжением 0 V.</string>
+    <string name="electrical_component_ground_tip">Подключите землю к обратному проводу источника или к другой точке, выбранной в качестве опорной.</string>
+    <string name="electrical_component_ground_limitation">Идеальная опора. Сопротивление заземления, помехи и замыкания на землю не моделируются.</string>
+    <string name="electrical_component_ground_example">Небольшой пример: обратный провод источника соединён с землёй.</string>
+
+    <!-- Конденсатор -->
+    <string name="electrical_component_capacitor_title">Конденсатор</string>
+    <string name="electrical_component_capacitor_short">Конденсатор</string>
+    <string name="electrical_component_capacitor_definition">Компонент, который накапливает заряд и энергию в электрическом поле.</string>
+    <string name="electrical_component_capacitor_use">Конденсаторы накапливают энергию, связывают сигналы и задают постоянную времени в отдельных калькуляторах.</string>
+    <string name="electrical_component_capacitor_terminals">В этой идеализированной учебной модели — два неполярных вывода.</string>
+    <string name="electrical_component_capacitor_dc">В установившемся режиме постоянного тока работает как разрыв цепи, поэтому установившийся ток равен нулю.</string>
+    <string name="electrical_component_capacitor_tip">Подключите оба вывода. Конденсатор, включённый параллельно резистору, имеет то же напряжение, что и резистор, но не проводит постоянный ток.</string>
+    <string name="electrical_component_capacitor_limitation">Переходные процессы и переменный ток не моделируются. Утечка, потери в диэлектрике и полярность не учитываются.</string>
+    <string name="electrical_component_capacitor_example">Небольшой пример: конденсатор, подключённый параллельно резистору.</string>
+
+    <!-- Катушка индуктивности -->
+    <string name="electrical_component_inductor_title">Катушка индуктивности</string>
+    <string name="electrical_component_inductor_short">Катушка</string>
+    <string name="electrical_component_inductor_definition">Компонент, который накапливает энергию в магнитном поле и противодействует изменению тока.</string>
+    <string name="electrical_component_inductor_use">Катушки индуктивности применяются в фильтрах, дросселях и RL-цепях; постоянные времени RL рассчитываются в отдельных калькуляторах.</string>
+    <string name="electrical_component_inductor_terminals">Два неполярных вывода.</string>
+    <string name="electrical_component_inductor_dc">В установившемся режиме постоянного тока работает как идеальное замыкание, поэтому установившееся напряжение на нём равно нулю.</string>
+    <string name="electrical_component_inductor_tip">Подключите катушку последовательно с ветвью, через которую хотите пропустить постоянный ток.</string>
+    <string name="electrical_component_inductor_limitation">Переходные процессы и переменный ток не моделируются. Сопротивление обмотки, насыщение и потери не учитываются.</string>
+    <string name="electrical_component_inductor_example">Небольшой пример: идеальная катушка индуктивности последовательно с резистором.</string>
+
+    <!-- Амперметр -->
+    <string name="electrical_component_ammeter_title">Амперметр</string>
+    <string name="electrical_component_ammeter_short">Амперметр</string>
+    <string name="electrical_component_ammeter_definition">Прибор, показывающий ток в ветви.</string>
+    <string name="electrical_component_ammeter_use">Амперметр используют для измерения тока в последовательной ветви.</string>
+    <string name="electrical_component_ammeter_terminals">Два неполярных вывода; показываемый ток считается положительным от вывода 1 к выводу 2.</string>
+    <string name="electrical_component_ammeter_dc">Идеальное замыкание с нулевым падением напряжения; показывает рассчитанный ток ветви.</string>
+    <string name="electrical_component_ammeter_tip">Подключайте амперметр последовательно, никогда — напрямую к источнику напряжения.</string>
+    <string name="electrical_component_ammeter_limitation">Идеальный прибор: без собственного сопротивления, пределов измерения и погрешности от нагрузки.</string>
+    <string name="electrical_component_ammeter_example">Небольшой пример: амперметр последовательно с резистором.</string>
+
+    <!-- Вольтметр -->
+    <string name="electrical_component_voltmeter_title">Вольтметр</string>
+    <string name="electrical_component_voltmeter_short">Вольтметр</string>
+    <string name="electrical_component_voltmeter_definition">Прибор, показывающий напряжение между двумя узлами.</string>
+    <string name="electrical_component_voltmeter_use">Вольтметр используют для измерения разности потенциалов на ветви.</string>
+    <string name="electrical_component_voltmeter_terminals">Два неполярных вывода; напряжение измеряется от вывода 1 к выводу 2.</string>
+    <string name="electrical_component_voltmeter_dc">Идеальный разрыв цепи с нулевым током; показывает рассчитанное напряжение на выводах.</string>
+    <string name="electrical_component_voltmeter_tip">Подключайте вольтметр параллельно компоненту или узлам, напряжение которых измеряете.</string>
+    <string name="electrical_component_voltmeter_limitation">Идеальный прибор с бесконечно большим входным сопротивлением. Пределы измерения и влияние на цепь не моделируются.</string>
+    <string name="electrical_component_voltmeter_example">Небольшой пример: вольтметр, подключённый параллельно резистору.</string>
+
+    <!-- Лампа -->
+    <string name="electrical_component_lamp_title">Лампа</string>
+    <string name="electrical_component_lamp_short">Лампа</string>
+    <string name="electrical_component_lamp_definition">Резистивная нагрузка, задаваемая постоянным сопротивлением и необязательной номинальной мощностью.</string>
+    <string name="electrical_component_lamp_use">Лампа — наглядный пример сопротивления, тока и электрической мощности.</string>
+    <string name="electrical_component_lamp_terminals">Два неполярных вывода.</string>
+    <string name="electrical_component_lamp_dc">В установившемся режиме постоянного тока ведёт себя как резистор: V = I R и P = V I.</string>
+    <string name="electrical_component_lamp_tip">Задайте сопротивлением нужный для примера ток, затем сравните рассеиваемую мощность с номинальной.</string>
+    <string name="electrical_component_lamp_limitation">Приближение постоянного сопротивления. Световой поток, температура нити и яркость не моделируются.</string>
+    <string name="electrical_component_lamp_example">Небольшой пример: лампа 120 Ω, питаемая напряжением 12 V.</string>
+</resources>

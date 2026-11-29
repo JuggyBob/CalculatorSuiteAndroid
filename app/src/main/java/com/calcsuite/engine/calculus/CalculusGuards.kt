@@ -2,7 +2,8 @@ package com.calcsuite.engine.calculus
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
-import com.calcsuite.core.err
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 
 /**
  * Shared limits for the recursive calculus code.
@@ -29,5 +30,5 @@ internal inline fun <T> guarded(
 ): CalcResult<T> = try {
     body()
 } catch (e: StackOverflowError) {
-    err(kind, message)
+    errLocalized(kind, message, EngineErrorKeysCalculus.GUARD_NESTED_TOO_DEEP)
 }

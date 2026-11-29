@@ -11,7 +11,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.Num
@@ -55,30 +57,30 @@ internal fun DateTripleField(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             NumberField(
-                label = "Day",
+                label = stringResource(R.string.tools_misc_day),
                 value = day,
                 onValueChange = onDay,
                 modifier = Modifier.fillMaxWidth(0.3f),
                 error = dayError,
-                placeholder = "31",
+                placeholder = stringResource(R.string.tools_misc_placeholder_day),
                 integerOnly = true,
             )
             NumberField(
-                label = "Month",
+                label = stringResource(R.string.tools_misc_month),
                 value = month,
                 onValueChange = onMonth,
                 modifier = Modifier.fillMaxWidth(0.3f),
                 error = monthError,
-                placeholder = "12",
+                placeholder = stringResource(R.string.tools_misc_placeholder_month),
                 integerOnly = true,
             )
             NumberField(
-                label = "Year",
+                label = stringResource(R.string.tools_misc_year),
                 value = year,
                 onValueChange = onYear,
                 modifier = Modifier.fillMaxWidth(0.37f),
                 error = yearError,
-                placeholder = "2024",
+                placeholder = stringResource(R.string.tools_misc_placeholder_year),
                 integerOnly = true,
             )
         }
@@ -106,21 +108,21 @@ internal fun TimePairField(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             NumberField(
-                label = "Hour",
+                label = stringResource(R.string.tools_misc_hour),
                 value = hour,
                 onValueChange = onHour,
                 modifier = Modifier.weight(1f),
                 error = hourError,
-                placeholder = "14",
+                placeholder = stringResource(R.string.tools_misc_placeholder_hour),
                 integerOnly = true,
             )
             NumberField(
-                label = "Minute",
+                label = stringResource(R.string.tools_misc_minute),
                 value = minute,
                 onValueChange = onMinute,
                 modifier = Modifier.weight(1f),
                 error = minuteError,
-                placeholder = "30",
+                placeholder = stringResource(R.string.tools_misc_placeholder_time_minute),
                 integerOnly = true,
             )
         }
@@ -135,16 +137,23 @@ internal fun parseWholeNumber(raw: String): Int? {
 }
 
 /** Field-level error for an integer input, null while blank or valid. */
+@Composable
 internal fun intFieldError(raw: String, label: String, min: Int, max: Int): String? {
     if (raw.isBlank()) return null
-    val value = parseWholeNumber(raw) ?: return "$label must be a whole number"
-    return if (value < min || value > max) "$label must be between $min and $max" else null
+    val value = parseWholeNumber(raw)
+        ?: return stringResource(R.string.tools_misc_error_whole_number_for, label)
+    return if (value < min || value > max) {
+        stringResource(R.string.tools_misc_error_between, label, min, max)
+    } else {
+        null
+    }
 }
 
 /**
  * Reads a day/month/year triple. Returns null while any field is blank,
  * an error for malformed or impossible dates, and the date otherwise.
  */
+@Composable
 internal fun parseDateFields(
     day: String,
     month: String,
@@ -152,22 +161,28 @@ internal fun parseDateFields(
     what: String,
 ): CalcResult<LocalDate>? {
     if (day.isBlank() || month.isBlank() || year.isBlank()) return null
+    val dayWord = stringResource(R.string.tools_misc_word_day)
+    val monthWord = stringResource(R.string.tools_misc_word_month)
+    val yearWord = stringResource(R.string.tools_misc_word_year)
     val d = parseWholeNumber(day)
-        ?: return err(ErrorKind.InvalidInput, "$what: day must be a whole number")
+        ?: return err(ErrorKind.InvalidInput, stringResource(R.string.tools_misc_error_field_whole_number, what, dayWord))
     val m = parseWholeNumber(month)
-        ?: return err(ErrorKind.InvalidInput, "$what: month must be a whole number")
+        ?: return err(ErrorKind.InvalidInput, stringResource(R.string.tools_misc_error_field_whole_number, what, monthWord))
     val y = parseWholeNumber(year)
-        ?: return err(ErrorKind.InvalidInput, "$what: year must be a whole number")
+        ?: return err(ErrorKind.InvalidInput, stringResource(R.string.tools_misc_error_field_whole_number, what, yearWord))
     return AgeEngine.dateOf(y, m, d)
 }
 
 /** Reads an hour/minute pair; null while either field is blank. */
+@Composable
 internal fun parseTimeFields(hour: String, minute: String, what: String): CalcResult<LocalTime>? {
     if (hour.isBlank() || minute.isBlank()) return null
+    val hourWord = stringResource(R.string.tools_misc_word_hour)
+    val minuteWord = stringResource(R.string.tools_misc_word_minute)
     val h = parseWholeNumber(hour)
-        ?: return err(ErrorKind.InvalidInput, "$what: hour must be a whole number")
+        ?: return err(ErrorKind.InvalidInput, stringResource(R.string.tools_misc_error_field_whole_number, what, hourWord))
     val m = parseWholeNumber(minute)
-        ?: return err(ErrorKind.InvalidInput, "$what: minute must be a whole number")
+        ?: return err(ErrorKind.InvalidInput, stringResource(R.string.tools_misc_error_field_whole_number, what, minuteWord))
     return AgeEngine.timeOf(h, m)
 }
 

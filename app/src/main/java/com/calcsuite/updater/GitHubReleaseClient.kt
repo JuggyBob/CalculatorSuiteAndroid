@@ -6,7 +6,11 @@ import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
 import java.net.UnknownHostException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 /** The owner of the repository the releases are published in. */
@@ -59,6 +63,10 @@ class GitHubReleaseClient(
             setRequestProperty("Accept", "application/vnd.github+json")
             setRequestProperty("User-Agent", "CalcSuite-Android")
         }
+        // Leaving the screen cancels the caller's job. Disconnect from the job
+        // itself so a read blocked on a socket is interrupted too, not left to
+        // run until the socket timeout expires.
+        val onCompletion = coroutineContext[Job]?.invokeOnCompletion { connection.disconnect() }
         try {
             val status = connection.responseCode
             // responseCode is what follows redirects; check where we actually
@@ -84,6 +92,8 @@ class GitHubReleaseClient(
             ReleaseParser.parse(text) ?: throw ReleaseUnavailableException(
                 "The information about the newest release could not be read.",
             )
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: ReleaseUnavailableException) {
             throw e
         } catch (e: UnknownHostException) {
@@ -93,16 +103,19 @@ class GitHubReleaseClient(
         } catch (e: Exception) {
             throw ReleaseUnavailableException("The newest release could not be read.")
         } finally {
+            onCompletion?.dispose()
             connection.disconnect()
         }
     }
 
     /** Reads the reply, refusing a body larger than [limit] bytes. */
-    private fun readAll(stream: InputStream, limit: Int): String {
+    private suspend fun readAll(stream: InputStream, limit: Int): String {
         val buffer = ByteArrayOutputStream()
         val chunk = ByteArray(8 * 1024)
         var total = 0
+        val context = currentCoroutineContext()
         while (true) {
+            context.ensureActive()
             val read = stream.read(chunk)
             if (read <= 0) break
             total += read

@@ -1,10 +1,13 @@
 package com.calcsuite
 
+import android.content.Context
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.os.LocaleList
+import java.util.Locale
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -18,7 +21,9 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
+import com.calcsuite.data.AppLanguage
 import com.calcsuite.data.Settings
+import com.calcsuite.data.readStartupSettings
 import com.calcsuite.ui.CalcSuiteApp
 import com.calcsuite.ui.LocalApp
 import com.calcsuite.ui.theme.AmoledBackground
@@ -27,13 +32,48 @@ import com.calcsuite.ui.theme.DarkBackground
 import com.calcsuite.ui.theme.LightBackground
 import com.calcsuite.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 
 class MainActivity : ComponentActivity() {
+
+    /** The theme from the one bounded startup read, reused in onCreate. */
+    private var startupTheme: ThemeMode = ThemeMode.System
+
+    /**
+     * Apply the saved language before the first view or composition is created,
+     * so every string and format follows it on the very first frame too. Both
+     * startup preferences come from one bounded DataStore read; this replaces
+     * two separate blocking reads and gives both the same fallback.
+     */
+    override fun attachBaseContext(newBase: Context) {
+        val (tag, theme) = try {
+            runBlocking {
+                withTimeoutOrNull(300L) { readStartupSettings(newBase) }
+            } ?: (AppLanguage.DEFAULT.tag to ThemeMode.System)
+        } catch (e: Exception) {
+            AppLanguage.DEFAULT.tag to ThemeMode.System
+        }
+        startupTheme = theme
+
+        val base = if (tag in AppLanguage.SUPPORTED_TAGS) {
+            try {
+                val config = Configuration(newBase.resources.configuration)
+                val locale = Locale.forLanguageTag(tag)
+                config.setLocales(LocaleList(locale))
+                Locale.setDefault(locale)
+                newBase.createConfigurationContext(config)
+            } catch (e: Exception) {
+                newBase
+            }
+        } else {
+            newBase
+        }
+        super.attachBaseContext(base)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -47,19 +87,11 @@ class MainActivity : ComponentActivity() {
         val container = (application as CalculatorApp).container
 
         // Set the window background synchronously before the first frame to
-        // avoid a white (or dark-grey, for AMOLED) flash. Read the saved theme
-        // once with a short bound: the stored AMOLED theme must paint black
-        // even while the system is in light mode. A slow or failing store
-        // falls back to the system preference.
-        val savedMode = try {
-            runBlocking {
-                withTimeoutOrNull(300L) {
-                    container.settings.settings.map { it.themeMode }.first()
-                }
-            } ?: ThemeMode.System
-        } catch (e: Exception) {
-            ThemeMode.System
-        }
+        // avoid a white (or dark-grey, for AMOLED) flash. The theme was already
+        // read together with the language in attachBaseContext, so this does
+        // not block startup a second time. The stored AMOLED theme still paints
+        // black even while the system is in light mode.
+        val savedMode = startupTheme
 
         // Apply the saved choice at the app level once too: the system draws
         // the starting window before the process exists, so this makes the

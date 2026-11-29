@@ -97,6 +97,11 @@ class ElectricalUnitsTest {
             "1 \u00b5F",
             ElectricalUnits.display(BigDecimal("0.000001"), ElectricalUnits.Unit.CAPACITANCE),
         )
+        assertEquals(
+            "a millihenry is written with milli",
+            "10 mH",
+            ElectricalUnits.display(BigDecimal("0.01"), ElectricalUnits.Unit.INDUCTANCE),
+        )
     }
 
     @Test fun everyQuantityHasItsSymbol() {
@@ -105,5 +110,7 @@ class ElectricalUnitsTest {
         assertEquals("\u03a9", ElectricalUnits.Unit.RESISTANCE.symbol)
         assertEquals("W", ElectricalUnits.Unit.POWER.symbol)
         assertEquals("F", ElectricalUnits.Unit.CAPACITANCE.symbol)
+        assertEquals("H", ElectricalUnits.Unit.INDUCTANCE.symbol)
+        assertEquals("henry", ElectricalUnits.Unit.INDUCTANCE.base)
     }
 }

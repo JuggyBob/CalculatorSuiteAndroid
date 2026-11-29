@@ -11,6 +11,7 @@ import androidx.compose.material3.LocalTonalElevationEnabled
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
 private val LightScheme = lightColorScheme(
@@ -133,6 +134,8 @@ fun CalcSuiteTheme(
     dynamicColor: Boolean = false,
     /** The accent the user has chosen. */
     accent: Accent = Accent.DEFAULT,
+    /** The font the user has chosen; also drives the numeric text style. */
+    font: AppFont = AppFonts.DEFAULT,
     content: @Composable () -> Unit,
 ) {
     val amoled = themeMode == ThemeMode.Amoled
@@ -142,31 +145,47 @@ fun CalcSuiteTheme(
         ThemeMode.Dark, ThemeMode.Amoled -> true
     }
     val context = LocalContext.current
-    val base = when {
-        // AMOLED ignores dynamic colour: a wallpaper-derived scheme would
-        // tint the background and the surface, so they would not be black.
-        amoled -> baseScheme(dark = true, amoled = true)
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        dark -> DarkScheme
-        else -> LightScheme
+    // These are the only inputs that can change the colour scheme. Dynamic
+    // schemes allocate a fresh ColorScheme on every call, so key the cache on
+    // the settings rather than on the allocated object: without this, every
+    // settings emission (slider tick, history add, locale read) rebuilt the
+    // scheme and invalidated every MaterialTheme consumer below the theme.
+    val base = remember(themeMode, dynamicColor, dark, context) {
+        when {
+            // AMOLED ignores dynamic colour: a wallpaper-derived scheme would
+            // tint the background and the surface, so they would not be black.
+            amoled -> baseScheme(dark = true, amoled = true)
+            dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+                if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            dark -> DarkScheme
+            else -> LightScheme
+        }
     }
     // The accent only changes the accent family, so the surfaces and the text
     // keep the app's own colours.
-    val scheme = accentScheme(base, accent.colour, dark)
+    val scheme = remember(base, accent.colour, dark) { accentScheme(base, accent.colour, dark) }
+    // Same for the 15-style typography and the numeric style: both are pure
+    // functions of the chosen font and should not be rebuilt on recomposition.
+    val typography = remember(font.family) { calcTypography(font.family) }
+    val numberStyle = remember(font.family) { numberTextStyle(font.family) }
     MaterialTheme(
         colorScheme = scheme,
-        typography = CalcTypography,
+        typography = typography,
         shapes = CalcShapes,
     ) {
-        if (amoled) {
-            // The default dark-theme elevation overlay is translucent white:
-            // on an elevated card it would lift true black to grey. Disabling
-            // tonal elevation turns that tinting off, keeping AMOLED black.
-            CompositionLocalProvider(LocalTonalElevationEnabled provides false) {
-                content()
-            }
-        } else {
+        // The providers are unconditional on purpose. Adding or removing one
+        // only for AMOLED (or for a font change) changed the composition shape
+        // whenever the user switched, which recreated every screen below the
+        // theme and reset the settings subpage to the hub. A stable wrapper
+        // keeps all remember/rememberSaveable state across theme changes.
+        //
+        // The default dark-theme elevation overlay is translucent white: on an
+        // elevated card it would lift true black to grey. Disabling tonal
+        // elevation turns that tinting off, keeping AMOLED black.
+        CompositionLocalProvider(
+            LocalTonalElevationEnabled provides !amoled,
+            LocalNumberTextStyle provides numberStyle,
+        ) {
             content()
         }
     }

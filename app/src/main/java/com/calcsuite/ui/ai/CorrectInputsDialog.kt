@@ -16,8 +16,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.ai.tool.AiToolRegistry
+import com.calcsuite.ui.i18n.AiUiText
 
 /**
  * The dialog that lets the user correct what the model read.
@@ -41,15 +44,22 @@ fun CorrectInputsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(spec?.title ?: "The inputs") },
+        title = {
+            Text(
+                if (spec != null) {
+                    AiUiText.toolTitle(spec)
+                } else {
+                    stringResource(R.string.ai_inputs_title_fallback)
+                },
+            )
+        },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    "Check what was read from the picture. The tool runs again with " +
-                        "what is written here.",
+                    stringResource(R.string.ai_inputs_instructions),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -57,7 +67,7 @@ fun CorrectInputsDialog(
                     OutlinedTextField(
                         value = values[argument.name].orEmpty(),
                         onValueChange = { values = values + (argument.name to it) },
-                        label = { Text(argument.name) },
+                        label = { Text(AiUiText.argumentLabel(argument.name)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -66,12 +76,12 @@ fun CorrectInputsDialog(
         },
         confirmButton = {
             TextButton(onClick = { onRun(values) }) {
-                Text("Run it")
+                Text(stringResource(R.string.ai_run_inputs))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.ai_cancel))
             }
         },
     )

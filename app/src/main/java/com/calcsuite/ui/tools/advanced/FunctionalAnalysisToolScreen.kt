@@ -12,7 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
+import com.calcsuite.engine.advanced.ComplexNum
 import com.calcsuite.engine.advanced.Explanation
 import com.calcsuite.engine.advanced.LinearAlgebra
 import com.calcsuite.engine.advanced.Matrix
@@ -26,6 +29,7 @@ import com.calcsuite.ui.components.ResultCard
 import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
+import com.calcsuite.ui.components.rememberBackground
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.tools.ToolArgs
 import kotlin.math.abs
@@ -34,15 +38,16 @@ import com.calcsuite.ui.tools.prefill
 /**
  * The Functional Analysis tool.
  *
- * The computations are real and finite: norms, inner products, orthogonal " +
- * "projections, least squares, eigenvalues and eigenvectors of a matrix, and " +
- * "an orthonormal basis. The infinite-dimensional case is explained rather " +
- * "than computed, because a finite calculation does not settle it.
+ * The norm and projection computations are real and finite: norms, inner
+ * products, orthogonal projections, least squares, and an orthonormal basis.
+ * Matrix eigenvalues and eigenvectors may be complex. The infinite-dimensional
+ * case is explained rather than computed, because a finite calculation does not
+ * settle it.
  */
 @Composable
 fun FunctionalAnalysisToolScreen(args: ToolArgs) {
     ToolScaffold(
-        title = "Functional Analysis",
+        title = stringResource(R.string.tools_advanced_functional_title),
         subtitle = args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
@@ -63,27 +68,24 @@ fun FunctionalAnalysisContent(args: ToolArgs) {
             "d(u, v) = ‖u − v‖\n" +
             "projᵥ u = (⟨u, v⟩ ÷ ⟨v, v⟩)·v\n" +
             "Au = λu",
-        explanation = "Functional analysis studies spaces of functions by giving them " +
-            "a geometry: a norm measures size and an inner product measures angle. " +
-            "The tool does the arithmetic for finite examples, where the answers are " +
-            "exact.",
+        explanation = stringResource(R.string.explain_advanced_functional_formula_body),
         variables = listOf(
-            "⟨u, v⟩" to "the inner product, which measures the angle between two vectors",
-            "‖v‖" to "the norm, the length of a vector",
-            "A" to "an operator, a matrix acting on a vector",
+            "⟨u, v⟩" to stringResource(R.string.explain_advanced_functional_var_inner),
+            "‖v‖" to stringResource(R.string.explain_advanced_functional_var_norm),
+            "A" to stringResource(R.string.explain_advanced_functional_var_op),
         ),
     )
 
     SegmentedChoice(
         options = listOf(
-            "Norms and inner products" to "Norms",
-            "Projections and least squares" to "Projections",
-            "Operators and eigenvalues" to "Operators",
-            "The infinite-dimensional case" to "Concepts",
+            "Norms and inner products" to stringResource(R.string.tools_advanced_functional_tab_norms),
+            "Projections and least squares" to stringResource(R.string.tools_advanced_functional_tab_projections),
+            "Operators and eigenvalues" to stringResource(R.string.tools_advanced_functional_tab_operators),
+            "The infinite-dimensional case" to stringResource(R.string.tools_advanced_functional_tab_concepts),
         ),
         selected = section,
         onSelect = { section = it },
-        label = "What to do",
+        label = stringResource(R.string.tools_advanced_functional_sections_label),
     )
 
     when (section) {
@@ -109,37 +111,56 @@ private fun NormsSection(args: ToolArgs) {
     val u = parseVector(first)
     val v = parseVector(second)
     if (u == null || v == null) {
-        ErrorNotice("The vectors could not be read. Give the components separated by commas.")
+        ErrorNotice(stringResource(R.string.tools_advanced_functional_error_vectors_unreadable))
         return
     }
     if (u.size != v.size) {
         // The inner product is only defined for two vectors of the same length,
         // and the engine refuses it, so the check is made here.
-        ErrorNotice("The two vectors must have the same number of components: " +
-            "${u.size} and ${v.size} were given.")
+        ErrorNotice(
+            stringResource(
+                R.string.tools_advanced_functional_error_vector_sizes,
+                u.size,
+                v.size,
+            ),
+        )
         return
     }
 
     val inner = LinearAlgebra.innerProduct(u, v)
     ResultCard(
-        label = "The inner product",
+        label = stringResource(R.string.tools_advanced_functional_result_inner_product),
         value = formatReal(inner),
         caption = "⟨u, v⟩",
     )
-    ResultRow(label = "The norm of u", value = formatReal(LinearAlgebra.norm(u)))
-    ResultRow(label = "The norm of v", value = formatReal(LinearAlgebra.norm(v)))
     ResultRow(
-        label = "The distance between them",
+        label = stringResource(R.string.tools_advanced_functional_result_norm_u),
+        value = formatReal(LinearAlgebra.norm(u)),
+    )
+    ResultRow(
+        label = stringResource(R.string.tools_advanced_functional_result_norm_v),
+        value = formatReal(LinearAlgebra.norm(v)),
+    )
+    ResultRow(
+        label = stringResource(R.string.tools_advanced_functional_result_distance),
         value = formatReal(LinearAlgebra.distance(u, v)),
     )
     val angle = LinearAlgebra.angle(u, v)
+    val angleText = if (angle == null) {
+        stringResource(R.string.tools_advanced_common_not_defined)
+    } else {
+        "${formatReal(angle * 180 / Math.PI)}°"
+    }
     ResultRow(
-        label = "The angle between them",
-        value = angle?.let { "${formatReal(it * 180 / Math.PI)}°" } ?: "not defined",
+        label = stringResource(R.string.tools_advanced_functional_result_angle),
+        value = angleText,
     )
     ResultRow(
-        label = "They are orthogonal",
-        value = if (abs(inner) < 1e-12) "yes" else "no",
+        label = stringResource(R.string.tools_advanced_functional_result_orthogonal),
+        value = stringResource(
+            if (abs(inner) < 1e-12) R.string.tools_advanced_common_yes
+            else R.string.tools_advanced_common_no,
+        ),
     )
 
     ExplanationCards(
@@ -168,6 +189,13 @@ private fun NormsSection(args: ToolArgs) {
             limitations = "This is the real inner product on a finite-dimensional space. " +
                 "The inner product on a function space is an integral instead of a sum, " +
                 "and that is explained further down.",
+            l10n = AdvancedExplanationL10n.functionalNorms(
+                u.joinToString(", ") { formatReal(it) },
+                v.joinToString(", ") { formatReal(it) },
+                formatReal(inner),
+                formatReal(LinearAlgebra.norm(u)),
+                formatReal(LinearAlgebra.norm(v)),
+            ),
         ),
     )
 }
@@ -185,14 +213,18 @@ private fun ProjectionSection() {
     val u = parseVector(target)
     val basisVectors = parseVectorList(basis)
     if (u == null || basisVectors.isEmpty()) {
-        ErrorNotice("The vectors could not be read.")
+        ErrorNotice(stringResource(R.string.tools_advanced_functional_error_projection_vectors_unreadable))
         return
     }
     if (basisVectors.any { it.size != u.size }) {
         // Every vector of the basis has to have as many components as the
         // vector being projected, or the inner product is not defined.
-        ErrorNotice("Every vector of the basis must have ${u.size} components, the same " +
-            "as the vector being projected.")
+        ErrorNotice(
+            stringResource(
+                R.string.tools_advanced_functional_error_basis_dimensions,
+                u.size,
+            ),
+        )
         return
     }
 
@@ -201,57 +233,74 @@ private fun ProjectionSection() {
     val residual = DoubleArray(u.size) { u[it] - projection[it] }
 
     ResultCard(
-        label = "The projection",
+        label = stringResource(R.string.tools_advanced_functional_result_projection),
         value = projection.joinToString(", ") { formatReal(it) },
-        caption = "the closest point of the span to u",
+        caption = stringResource(R.string.tools_advanced_functional_projection_caption),
     )
     ResultRow(
-        label = "The residual",
+        label = stringResource(R.string.tools_advanced_functional_result_residual),
         value = residual.joinToString(", ") { formatReal(it) },
     )
     ResultRow(
-        label = "Its length",
+        label = stringResource(R.string.tools_advanced_functional_result_its_length),
         value = formatReal(LinearAlgebra.norm(residual)),
     )
     ResultRow(
-        label = "The orthonormal basis",
+        label = stringResource(R.string.tools_advanced_functional_result_orthonormal_basis),
         value = orthonormal.joinToString("   ") { basis ->
             "(" + basis.joinToString(", ") { formatReal(it) } + ")"
         },
     )
     ResultRow(
-        label = "The basis is orthonormal",
-        value = if (LinearAlgebra.isOrthonormal(orthonormal)) "yes" else "no",
+        label = stringResource(R.string.tools_advanced_functional_result_basis_orthonormal),
+        value = stringResource(
+            if (LinearAlgebra.isOrthonormal(orthonormal)) R.string.tools_advanced_common_yes
+            else R.string.tools_advanced_common_no,
+        ),
     )
 
     // The least-squares fit.
     val rows = parseMatrix(data)
     val b = parseVector(right)
     if (rows == null || b == null || rows.isEmpty()) {
-        InfoNote("Give the points of the data set as rows, and the values on the right as " +
-            "one finite number per row, to fit a line to them. At most " +
-            "${Matrix.MAX_DIM} rows and ${Matrix.MAX_DIM} columns are accepted.")
+        InfoNote(
+            stringResource(
+                R.string.tools_advanced_functional_note_least_squares,
+                Matrix.MAX_DIM,
+                Matrix.MAX_DIM,
+            ),
+        )
     } else if (rows.size != b.size) {
         // The data vector holds one value for each row of the matrix, so the
         // two have to agree.
-        ErrorNotice("The data has ${rows.size} row(s) but ${b.size} value(s) were given on " +
-            "the right; they have to match.")
+        ErrorNotice(
+            stringResource(
+                R.string.tools_advanced_functional_error_data_length_mismatch,
+                rows.size,
+                b.size,
+            ),
+        )
     } else {
         val matrix = Matrix.ofOrNull(rows.size, rows[0].size)
         if (matrix == null) {
-            ErrorNotice("The data is too large. Use at most ${Matrix.MAX_DIM} rows and " +
-                "${Matrix.MAX_DIM} columns.")
+            ErrorNotice(
+                stringResource(
+                    R.string.tools_advanced_functional_error_data_too_large,
+                    Matrix.MAX_DIM,
+                    Matrix.MAX_DIM,
+                ),
+            )
             return
         }
         for (i in rows.indices) for (j in rows[0].indices) matrix[i, j] = rows[i][j]
         val fit = LinearAlgebra.leastSquares(matrix, b)
         if (fit != null) {
             ResultRow(
-                label = "The least-squares coefficients",
+                label = stringResource(R.string.tools_advanced_functional_result_least_squares_coefficients),
                 value = fit.coefficients.joinToString(", ") { formatReal(it) },
             )
             ResultRow(
-                label = "The length of the residual",
+                label = stringResource(R.string.tools_advanced_functional_result_residual_length),
                 value = formatReal(fit.residualNorm),
             )
         }
@@ -284,6 +333,10 @@ private fun ProjectionSection() {
                 "in infinite dimensions, but a projection onto an infinite-dimensional " +
                 "subspace needs the subspace to be closed, and that is not something " +
                 "this tool can check.",
+            l10n = AdvancedExplanationL10n.functionalProjection(
+                projection.joinToString(", ") { formatReal(it) },
+                residual.joinToString(", ") { formatReal(it) },
+            ),
         ),
     )
 }
@@ -299,55 +352,88 @@ private fun OperatorSection() {
     val rows = parseMatrix(matrixText)
     val vector = parseVector(vectorText)
     if (rows == null || rows.isEmpty() || rows.any { it.size != rows[0].size }) {
-        ErrorNotice("The matrix could not be read. Give finite numbers, rows separated " +
-            "by semicolons and columns by commas, with at most ${Matrix.MAX_DIM} of each.")
+        ErrorNotice(
+            stringResource(
+                R.string.tools_advanced_functional_error_matrix_unreadable,
+                Matrix.MAX_DIM,
+            ),
+        )
         return
     }
     if (rows.size != rows[0].size) {
         // Only a square matrix has eigenvalues, and the engine refuses the
         // others, so the check is made here.
-        ErrorNotice("Only a square matrix has eigenvalues, and this one is " +
-            "${rows.size} by ${rows[0].size}.")
+        ErrorNotice(
+            stringResource(
+                R.string.tools_advanced_functional_error_matrix_not_square,
+                rows.size,
+                rows[0].size,
+            ),
+        )
         return
     }
     val matrix = Matrix.ofOrNull(rows.size, rows[0].size)
     if (matrix == null) {
-        ErrorNotice("The matrix is too large. Use at most ${Matrix.MAX_DIM} rows and " +
-            "${Matrix.MAX_DIM} columns.")
+        ErrorNotice(
+            stringResource(
+                R.string.tools_advanced_functional_error_matrix_too_large,
+                Matrix.MAX_DIM,
+                Matrix.MAX_DIM,
+            ),
+        )
         return
     }
     for (i in rows.indices) for (j in rows[0].indices) matrix[i, j] = rows[i][j]
 
-    val eigen = matrix.eigen()
+    // A general matrix needs its characteristic polynomial and its roots. Do
+    // that once, off the main thread, and reuse the one decomposition for the
+    // eigenvalues, the spectral radius and the contraction test.
+    val eigen = rememberBackground(matrixText) { matrix.eigen() } ?: return
     val symmetric = matrix.isSymmetric()
+    val eigenvalueText = (0 until eigen.size).joinToString(", ") { i ->
+        formatEigenvalue(
+            eigen.values[i],
+            if (i < eigen.imaginary.size) eigen.imaginary[i] else 0.0,
+        )
+    }
 
     ResultCard(
-        label = "The eigenvalues",
-        value = eigen.values.joinToString(", ") { formatReal(it) },
-        caption = if (symmetric) "found by the Jacobi method" else "from the characteristic polynomial",
+        label = stringResource(R.string.tools_advanced_functional_result_eigenvalues),
+        value = eigenvalueText,
+        caption = stringResource(
+            if (symmetric) R.string.tools_advanced_functional_eigenvalues_caption_jacobi
+            else R.string.tools_advanced_functional_eigenvalues_caption_charpoly,
+        ),
     )
     for (i in 0 until eigen.size) {
         val imaginary = if (i < eigen.imaginary.size) eigen.imaginary[i] else 0.0
-        val value = if (abs(imaginary) > 1e-9) {
-            "${formatReal(eigen.values[i])} ${if (imaginary < 0) "−" else "+"} " +
-                "${formatReal(abs(imaginary))}i"
-        } else {
-            formatReal(eigen.values[i])
-        }
+        val value = formatEigenvalue(eigen.values[i], imaginary)
+        val complexVector = eigen.complexVector(i)
+        val vectorText = complexVector?.let { (real, imaginaryPart) ->
+            real.indices.joinToString(", ") { ComplexNum(real[it], imaginaryPart[it]).cartesian() }
+        } ?: "not available"
         ResultRow(
-            label = "Eigenvector ${i + 1}",
-            value = "λ = $value,  v = (" +
-                eigen.vector(i).joinToString(", ") { formatReal(it) } + ")",
+            label = stringResource(R.string.tools_advanced_functional_result_eigenvector, i + 1),
+            value = "λ = $value,  v = ($vectorText)",
         )
     }
-    ResultRow(label = "The matrix is symmetric", value = if (symmetric) "yes" else "no")
     ResultRow(
-        label = "Its spectral radius",
-        value = formatReal(LinearAlgebra.spectralRadius(matrix)),
+        label = stringResource(R.string.tools_advanced_functional_result_matrix_symmetric),
+        value = stringResource(
+            if (symmetric) R.string.tools_advanced_common_yes
+            else R.string.tools_advanced_common_no,
+        ),
     )
     ResultRow(
-        label = "It is a contraction",
-        value = if (LinearAlgebra.isContraction(matrix)) "yes" else "no",
+        label = stringResource(R.string.tools_advanced_functional_result_spectral_radius),
+        value = formatReal(LinearAlgebra.spectralRadius(eigen)),
+    )
+    ResultRow(
+        label = stringResource(R.string.tools_advanced_functional_result_contraction),
+        value = stringResource(
+            if (LinearAlgebra.isContraction(eigen)) R.string.tools_advanced_common_yes
+            else R.string.tools_advanced_common_no,
+        ),
     )
     if (vector != null) {
         if (vector.size == matrix.cols) {
@@ -357,8 +443,13 @@ private fun OperatorSection() {
                 value = image.joinToString(", ") { formatReal(it) },
             )
         } else {
-            InfoNote("The vector has ${vector.size} components, but the matrix has " +
-                "${matrix.cols} columns, so A·v was not computed.")
+            InfoNote(
+                stringResource(
+                    R.string.tools_advanced_functional_note_vector_columns,
+                    vector.size,
+                    matrix.cols,
+                ),
+            )
         }
     }
 
@@ -374,19 +465,21 @@ private fun OperatorSection() {
             ),
             method = "A symmetric matrix is handled with the Jacobi rotation method, " +
                 "which is both stable and accurate. Any other matrix has its " +
-                "characteristic polynomial formed and its roots found.",
+                "characteristic polynomial formed and its roots found; each usable " +
+                "eigenvector comes from a complex null space of A − λI.",
             steps = listOf(
                 "The characteristic polynomial was formed and its roots found.",
-                "The eigenvalues are " + eigen.values.joinToString(", ") { formatReal(it) } + ".",
+                "The eigenvalues are $eigenvalueText.",
             ),
             interpretation = "The eigenvectors give the directions in which the " +
                 "operator does no turning, and the eigenvalues say how much it " +
                 "stretches each of them.",
             verification = null,
             limitations = "For a matrix that is not symmetric the eigenvalues are " +
-                "found numerically and may be complex. The eigenvectors are the null " +
-                "space of A − λI, computed numerically, so they are only as good as " +
-                "the root that was found.",
+                "found numerically and may be complex. Their eigenvectors are computed in " +
+                "the complex null space of A − λI. If no non-zero vector can be verified, " +
+                "the vector is shown as not available rather than as a zero placeholder.",
+            l10n = AdvancedExplanationL10n.functionalOperator(eigenvalueText),
         ),
     )
 }
@@ -396,22 +489,22 @@ private fun OperatorSection() {
  */
 @Composable
 private fun ConceptsSection() {
-    SectionCard(title = "The spaces") {
+    SectionCard(title = stringResource(R.string.tools_advanced_functional_section_spaces)) {
         Text(
-            "A vector space of functions is a space in which the vectors are " +
-                "functions and the addition and the scaling are the ordinary ones. " +
-                "What makes it a normed space, and then a Banach space or a Hilbert " +
-                "space, is the norm and the inner product.",
+            stringResource(R.string.tools_advanced_functional_concepts_prose),
             style = MaterialTheme.typography.bodyMedium,
         )
-        ResultRow(label = "C[0, 1]", value = "the continuous functions on the interval")
+        ResultRow(
+            label = "C[0, 1]",
+            value = stringResource(R.string.tools_advanced_functional_space_continuous_value),
+        )
         ResultRow(
             label = "L²[0, 1]",
-            value = "the square-integrable functions, with the inner product ∫ f·g",
+            value = stringResource(R.string.tools_advanced_functional_space_l2_value),
         )
         ResultRow(
             label = "ℓ²",
-            value = "the square-summable sequences, with the inner product Σ aₖbₖ",
+            value = stringResource(R.string.tools_advanced_functional_space_lseq_value),
         )
     }
     ExplanationCards(
@@ -441,8 +534,16 @@ private fun ConceptsSection() {
                 "A finite matrix is a model of an operator, not an operator on a " +
                 "function space, and a theorem about the one does not carry over to " +
                 "the other without work.",
+            l10n = AdvancedExplanationL10n.functionalConcepts(),
         ),
     )
+}
+
+/** Formats a possibly complex eigenvalue without an absolute imaginary cutoff. */
+private fun formatEigenvalue(real: Double, imaginary: Double): String {
+    if (imaginary == 0.0 || abs(imaginary) <= 1e-12 * abs(real)) return formatReal(real)
+    val sign = if (imaginary < 0.0) "−" else "+"
+    return "${formatReal(real)} $sign ${formatReal(abs(imaginary))}i"
 }
 
 /**

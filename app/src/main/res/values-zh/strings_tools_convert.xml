@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared converter chrome -->
+    <string name="tools_convert_from">从</string>
+    <string name="tools_convert_to">到</string>
+    <string name="tools_convert_value">值</string>
+    <string name="tools_convert_result">结果</string>
+    <string name="tools_convert_input">输入</string>
+    <string name="tools_convert_length">长度</string>
+    <string name="tools_convert_time">时间</string>
+    <string name="tools_convert_duration">时长</string>
+    <string name="tools_convert_swap_units_cd">交换单位</string>
+    <string name="tools_convert_error_valid_number">请输入有效数字</string>
+    <string name="tools_convert_error_valid_duration">请输入有效的时长</string>
+    <string name="tools_convert_tip_save_history">提示：点击结果上的书签图标，可将此换算保存到历史记录。</string>
+
+    <!-- Cooking -->
+    <string name="tools_convert_cooking_amount">用量</string>
+    <string name="tools_convert_cooking_need_density">体积 ↔ 质量需要密度 — 展开下方面板</string>
+    <string name="tools_convert_cooking_density_panel_title">在质量与体积之间换算（密度）</string>
+    <string name="tools_convert_cooking_error_valid_amount">请输入有效的用量</string>
+    <string name="tools_convert_cooking_error_valid_density">请输入有效的密度</string>
+    <string name="tools_convert_cooking_ingredient">食材</string>
+    <string name="tools_convert_cooking_density">密度</string>
+    <string name="tools_convert_cooking_result_with_density">结果（含密度）</string>
+    <string name="tools_convert_cooking_caption">使用 %1$s，密度 %2$s g/mL</string>
+    <string name="tools_convert_cooking_water_reference">水的常见参考值</string>
+    <string name="tools_convert_cooking_density_info">密度数据参考 USDA / King Arthur Baking 的食材重量表，会随压实程度变化：一杯过筛面粉的重量明显低于一杯压实面粉。</string>
+
+    <!-- Data transfer -->
+    <string name="tools_convert_transfer_time_panel_title">传输时间计算器</string>
+    <string name="tools_convert_transfer_error_valid_file_size">请输入有效的文件大小</string>
+    <string name="tools_convert_transfer_error_valid_rate">请输入有效的传输速率</string>
+    <string name="tools_convert_transfer_file_size">文件大小</string>
+    <string name="tools_convert_transfer_file_size_unit">文件大小单位</string>
+    <string name="tools_convert_transfer_binary_label">文件采用二进制大小（kB = 1024 B）</string>
+    <string name="tools_convert_transfer_binary_description">关闭后按 1000 的幂解读 kB/MB/GB/TB；KiB/MiB/GiB 始终为二进制</string>
+    <string name="tools_convert_transfer_rate_unit">传输速率单位</string>
+    <string name="tools_convert_transfer_rate">传输速率</string>
+    <string name="tools_convert_transfer_time">传输时间</string>
+    <string name="tools_convert_transfer_theoretical_info" formatted="false">理论时间：协议头、延迟和拥塞会使实际吞吐量降至链路速率的约 60–90%。</string>
+    <string name="tools_convert_transfer_deadline_panel_title">达到指定期限所需的传输速率</string>
+    <string name="tools_convert_transfer_target_duration">目标时长</string>
+    <string name="tools_convert_transfer_required_rate">所需速率</string>
+    <string name="tools_convert_transfer_megabits_per_second">兆比特每秒</string>
+    <string name="tools_convert_transfer_megabytes_per_second">兆字节每秒</string>
+
+    <!-- Volumetric flow -->
+    <string name="tools_convert_flow_volume_panel_title">由流量和时间计算体积</string>
+    <string name="tools_convert_flow_error_valid_rate">请输入有效的流量</string>
+    <string name="tools_convert_flow_error_valid_volume">请输入有效的体积</string>
+    <string name="tools_convert_flow_rate_unit">流量单位</string>
+    <string name="tools_convert_flow_rate">流量</string>
+    <string name="tools_convert_flow_volume">体积</string>
+    <string name="tools_convert_flow_volume_info">体积 = 流量 × 时间。结果以与所选流量单位配套的体积单位显示（m³/s → m³、L/min → L、gpm → 美制加仑）。</string>
+    <string name="tools_convert_flow_time_panel_title">输送指定体积所需的时间</string>
+    <string name="tools_convert_flow_volume_unit">体积单位</string>
+    <string name="tools_convert_flow_minutes">分钟</string>
+    <string name="tools_convert_flow_hours">小时</string>
+
+    <!-- Fuel -->
+    <string name="tools_convert_fuel_consumption">油耗</string>
+    <string name="tools_convert_fuel_trip_panel_title">行程油耗与费用</string>
+    <string name="tools_convert_fuel_error_valid_distance">请输入有效的距离</string>
+    <string name="tools_convert_fuel_error_valid_consumption">请输入有效的油耗</string>
+    <string name="tools_convert_fuel_error_valid_price">请输入有效的价格</string>
+    <string name="tools_convert_fuel_trip_distance">行程距离</string>
+    <string name="tools_convert_fuel_consumption_unit">油耗单位</string>
+    <string name="tools_convert_fuel_price_per_litre">每升价格</string>
+    <string name="tools_convert_fuel_needed">所需燃油量</string>
+    <string name="tools_convert_fuel_cost">燃油费用</string>
+    <string name="tools_convert_fuel_consumption_l100km">以 L/100 km 表示的油耗</string>
+
+    <!-- Numeric base -->
+    <string name="tools_convert_base_binary">基数 2 — 二进制</string>
+    <string name="tools_convert_base_octal">基数 8 — 八进制</string>
+    <string name="tools_convert_base_decimal">基数 10 — 十进制</string>
+    <string name="tools_convert_base_hexadecimal">基数 16 — 十六进制</string>
+    <string name="tools_convert_base_36">36 进制</string>
+    <string name="tools_convert_base_generic">基数 %1$d</string>
+    <string name="tools_convert_base_error_enter_value">请输入数值</string>
+    <string name="tools_convert_base_input_base">输入基数</string>
+    <string name="tools_convert_base_other_bases_title">其他进制下的数值</string>
+    <string name="tools_convert_base_binary_label">二进制</string>
+    <string name="tools_convert_base_octal_label">八进制</string>
+    <string name="tools_convert_base_decimal_label">十进制</string>
+    <string name="tools_convert_base_hexadecimal_label">十六进制</string>
+    <string name="tools_convert_base_hex_label">十六进制</string>
+    <string name="tools_convert_base_output_options_title">输出基数与显示选项</string>
+    <string name="tools_convert_base_lowercase">小写</string>
+    <string name="tools_convert_base_uppercase">大写</string>
+    <string name="tools_convert_base_letter_digits">字母数字位（10 以上的进制）</string>
+    <string name="tools_convert_base_prefixes_label">添加 0b / 0o / 0x 前缀</string>
+    <string name="tools_convert_base_prefixes_description">仅在 2、8、16 进制下显示</string>
+    <string name="tools_convert_base_group_binary_label">二进制数每 4 位一组</string>
+    <string name="tools_convert_base_output_base">输出基数</string>
+    <string name="tools_convert_base_result_in">%1$s 下的结果</string>
+    <string name="tools_convert_base_fixed_width_title">固定位宽与二进制补码</string>
+    <string name="tools_convert_base_width_off">关闭</string>
+    <plurals name="tools_convert_base_width_bits">
+        <item quantity="other">%1$d 位</item>
+    </plurals>
+    <string name="tools_convert_base_fixed_width">固定位宽</string>
+    <string name="tools_convert_base_signed_label">有符号数（二进制补码）</string>
+    <string name="tools_convert_base_signed_description">负值采用二进制补码位模式</string>
+    <string name="tools_convert_base_width_binary">%1$d 位二进制数</string>
+    <string name="tools_convert_base_range">范围：%1$s</string>
+    <string name="tools_convert_base_bit_pattern">位模式</string>
+    <string name="tools_convert_base_interpreted_signed">按有符号 %1$d 位解读</string>
+    <string name="tools_convert_base_signed_info">在有符号模式下，最高位为符号位：−1 的位模式全为 1（%1$s 已按位宽补位）。超出范围的数值会被报告，而不是截断。</string>
+
+    <!-- Ring size -->
+    <string name="tools_convert_ring_finger_circumference">手指周长</string>
+    <string name="tools_convert_ring_inner_diameter">戒指内径</string>
+    <string name="tools_convert_ring_size">戒指尺寸</string>
+    <string name="tools_convert_ring_closest_row">最接近的对照表行</string>
+    <string name="tools_convert_ring_chart_row">对照表行</string>
+    <string name="tools_convert_ring_inner_diameter_row">内径</string>
+    <string name="tools_convert_ring_circumference">周长</string>
+    <string name="tools_convert_ring_caption">直径 %1$s mm · 周长 %2$s mm</string>
+    <string name="tools_convert_ring_measure_info">测量合适戒指的内径（以 mm 计），或用纸条绕手指一圈，做好标记后测量长度作为周长。</string>
+    <string name="tools_convert_ring_chart_info">该对照表来自公开的珠宝商参考表，不同体系之间的对应值为近似值：手指尺寸会随温度和一天中的时间变化，宽度超过 6 mm 的戒指佩戴更紧，公开的周长值经过取整（π × 直径可能略有差异）。</string>
+
+    <!-- Roman numerals -->
+    <string name="tools_convert_roman_number_to_roman">数字 → 罗马数字</string>
+    <string name="tools_convert_roman_roman_to_number">罗马数字 → 数字</string>
+    <string name="tools_convert_roman_error_limit">罗马数字最大为 %1$d（MMMCMXCIX）</string>
+    <string name="tools_convert_roman_error_negative">罗马数字不能表示负数</string>
+    <string name="tools_convert_roman_error_whole_number">请输入整数</string>
+    <string name="tools_convert_roman_number">数字</string>
+    <string name="tools_convert_roman_numeral">罗马数字</string>
+    <plurals name="tools_convert_roman_symbols">
+        <item quantity="other">符号</item>
+    </plurals>
+    <string name="tools_convert_roman_canonical">标准形式：%1$s</string>
+    <string name="tools_convert_roman_symbols_title">符号与减法规则</string>
+    <string name="tools_convert_roman_zero_info">罗马数字没有零，标准范围止于 3999（MMMCMXCIX）。</string>
+
+    <!-- Shoe size -->
+    <string name="tools_convert_shoe_error_foot_length">请输入以毫米为单位的脚长</string>
+    <string name="tools_convert_shoe_audience_men">男士</string>
+    <string name="tools_convert_shoe_audience_women">女士</string>
+    <string name="tools_convert_shoe_audience_children">儿童</string>
+    <string name="tools_convert_shoe_audience">适用人群</string>
+    <string name="tools_convert_shoe_known_size">已知尺码</string>
+    <string name="tools_convert_shoe_foot_length">脚长</string>
+    <string name="tools_convert_shoe_find_by">查找方式</string>
+    <string name="tools_convert_shoe_size_system">尺码体系</string>
+    <string name="tools_convert_shoe_size_label">%1$s 鞋码</string>
+    <string name="tools_convert_shoe_size_conversion_title">%1$s 尺码换算</string>
+    <string name="tools_convert_shoe_length_conversion_title">%1$s 脚长换算</string>
+    <string name="tools_convert_shoe_shoe_size">鞋码</string>
+    <string name="tools_convert_shoe_caption">脚长 %1$s mm · JP %2$s cm</string>
+    <string name="tools_convert_shoe_listed_range">列出范围（%1$s）</string>
+    <string name="tools_convert_shoe_foot_lengths">脚长列表</string>
+    <string name="tools_convert_shoe_last_info">不同品牌和款式的鞋楦有所不同，公开对照表在若干行上相差半个尺码，因此这些对应关系仅供参考。</string>
+    <string name="tools_convert_shoe_measure_info">请在傍晚站立时测量脚长，脚跟贴墙，并留出 5–10 mm 的余量；儿童应每隔几个月重新测量。</string>
+
+    <!-- Temperature -->
+    <string name="tools_convert_temperature_celsius">摄氏度 °C</string>
+    <string name="tools_convert_temperature_fahrenheit">华氏度 °F</string>
+    <string name="tools_convert_temperature_kelvin">开尔文 K</string>
+    <string name="tools_convert_temperature_input_scale">输入温标</string>
+    <string name="tools_convert_temperature_label">温度</string>
+
+    <!-- 设备限定 D：注入本地化注记的词元参数 -->
+    <string name="tools_convert_common_token_above">高于</string>
+    <string name="tools_convert_common_token_below">低于</string>
+
+    <string name="tools_convert_family_acceleration">加速度</string>
+    <string name="tools_convert_family_angle">角度</string>
+    <string name="tools_convert_family_area">面积</string>
+    <string name="tools_convert_family_data_storage">数据存储</string>
+    <string name="tools_convert_family_energy">能量</string>
+    <string name="tools_convert_family_force">力</string>
+    <string name="tools_convert_family_length">长度</string>
+    <string name="tools_convert_family_power">功率</string>
+    <string name="tools_convert_family_pressure">压力</string>
+    <string name="tools_convert_family_speed">速度</string>
+    <string name="tools_convert_family_temperature">温度</string>
+    <string name="tools_convert_family_time">时间</string>
+    <string name="tools_convert_family_torque">扭矩</string>
+    <string name="tools_convert_family_volume">体积</string>
+    <string name="tools_convert_family_volumetric_flow">体积流量</string>
+    <string name="tools_convert_family_weight_mass">重量与质量</string>
+    <string name="tools_convert_base_unit">%1$d 进制</string>
+    <string name="tools_convert_base_group_binary_description">1111 0000 而非 11110000</string>
+    <string name="tools_convert_base_record_conversion">%1$s（%2$d 进制）→ %3$d 进制</string>
+    <string name="tools_convert_base_record_fixed_width">%1$s 作为 %2$d 位%3$s数</string>
+    <string name="tools_convert_base_token_signed">有符号</string>
+    <string name="tools_convert_base_token_unsigned">无符号</string>
+    <string name="tools_convert_cooking_cup_us_label">杯（美制）</string>
+    <string name="tools_convert_cooking_cup_imp_label">杯（英制）</string>
+    <string name="tools_convert_cooking_record_density">以 %1$s g/mL</string>
+    <string name="tools_convert_transfer_token_binary">二进制</string>
+    <string name="tools_convert_transfer_token_decimal">十进制</string>
+    <string name="tools_convert_transfer_record_transfer">%1$s %2$s（%3$s），速率 %4$s %5$s</string>
+    <string name="tools_convert_transfer_record_required">%1$s %2$s，%3$s s 内</string>
+    <string name="tools_convert_flow_record_volume">%1$s %2$s，持续 %3$s s</string>
+    <string name="tools_convert_flow_record_time">%1$s %2$s，流量 %3$s %4$s</string>
+    <string name="tools_convert_fuel_record_trip">%1$s km，油耗 %2$s %3$s</string>
+    <string name="tools_convert_fuel_record_trip_value">%1$s L，费用 %2$s</string>
+</resources>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für Geometrie-FormulaCard-Erklärungen und die eine
+    fest codierte Legendenbedeutung. Formelschreibweise, Symbole und
+    Zahlenwerte werden als explizite Positionsargumente (%1$s, %2$s, ...)
+    übergeben, damit sie unverändert bleiben. Übersetzungen fügen die
+    übersetzbaren Schlüssel unter values-<locale> hinzu.
+-->
+<resources>
+    <!-- 2D-Formen -->
+    <string name="explain_geometry_shape_square_explanation">Ein Quadrat mit der Seite %1$s: Fläche, Umfang und Diagonale.</string>
+    <string name="explain_geometry_shape_rectangle_explanation">Ein Rechteck mit der Breite %1$s und der Höhe %2$s.</string>
+    <string name="explain_geometry_shape_triangle_base_height_explanation">Eine Grundseite und die zugehörige Höhe bestimmen nur die Fläche: Umfang und Winkel sind dadurch nicht festgelegt.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_explanation">Die Heronsche Formel. Die drei Seiten bestimmen das gesamte Dreieck; die Winkel ergeben sich aus dem Kosinussatz.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_angle_explanation">Zwei Seiten und der von ihnen eingeschlossene Winkel; die dritte Seite folgt aus dem Kosinussatz.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_explanation">Ein gleichseitiges Dreieck mit der Seite %1$s. Der Umkreisradius ist genau doppelt so groß wie der Inkreisradius.</string>
+    <string name="explain_geometry_shape_parallelogram_explanation">Grundseite und senkrechte Höhe ergeben die Fläche; für Umfang und Winkel wird die schräge Seite benötigt.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_explanation">Ein Rhombus mit den Diagonalen %1$s und %2$s; die Diagonalen schneiden sich rechtwinklig und halbieren sich gegenseitig.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_explanation">Ein Rhombus mit der Seite %1$s und dem Innenwinkel %2$s; die Diagonalen haben die Längen %3$s und %4$s.</string>
+    <string name="explain_geometry_shape_trapezoid_explanation">Ein Trapez mit den parallelen Seiten %1$s und %2$s sowie der Höhe %3$s; die Schenkel %4$s und %5$s werden für den Umfang benötigt.</string>
+    <string name="explain_geometry_shape_circle_explanation">Ein Kreis mit dem Radius %1$s; geben Sie genau einen von Radius, Durchmesser oder Umfang an.</string>
+    <string name="explain_geometry_shape_semicircle_explanation">Die Hälfte einer Kreisscheibe: der Umfang schließt die gerade Kante entlang des Durchmessers ein.</string>
+    <string name="explain_geometry_shape_ellipse_explanation">Halbachsen %1$s und %2$s. Der Umfang hat keine exakte elementare Form, daher wird die zweite Näherung von Ramanujan verwendet.</string>
+    <string name="explain_geometry_shape_polygon_side_explanation">Ein regelmäßiges %1$s-Eck mit der Seite %2$s.</string>
+    <string name="explain_geometry_shape_polygon_circumradius_explanation">Ein regelmäßiges %1$s-Eck, das einem Kreis mit dem Radius %2$s eingeschrieben ist.</string>
+
+    <!-- 3D-Körper -->
+    <string name="explain_geometry_body_cube_explanation">Ein Würfel mit der Kantenlänge %1$s: Volumen, Gesamt- und Mantelfläche, Diagonalen.</string>
+    <string name="explain_geometry_body_rectangular_prism_explanation">Ein Quader mit den Kanten %1$s, %2$s und %3$s.</string>
+    <string name="explain_geometry_body_sphere_explanation">Eine Kugel mit dem Radius %1$s; %2$s ist der Umfang des Großkreises.</string>
+    <string name="explain_geometry_body_hemisphere_explanation">Die Hälfte einer Kugel, wobei die flache Kreisgrundfläche in die Gesamtoberfläche einbezogen ist.</string>
+    <string name="explain_geometry_body_cylinder_explanation">Ein gerader Kreiszylinder mit dem Radius %1$s und der Höhe %2$s.</string>
+    <string name="explain_geometry_body_cone_explanation">Ein gerader Kreiskegel; %1$s ist die Mantellinie (Schräghöhe) an der Seite.</string>
+    <string name="explain_geometry_body_square_pyramid_explanation">Eine regelmäßige, gerade quadratische Pyramide: die Spitze liegt über dem Mittelpunkt der Grundfläche.</string>
+    <string name="explain_geometry_body_triangular_prism_explanation">Ein gerades Prisma mit einem gleichseitigen Dreieck der Seite %1$s als Grundfläche.</string>
+    <string name="explain_geometry_body_tetrahedron_explanation">Ein reguläres Tetraeder: alle vier Flächen sind gleichseitige Dreiecke mit der Seite %1$s.</string>
+    <string name="explain_geometry_body_general_pyramid_explanation">Eine beliebige dreieckige Grundfläche mit der senkrechten Höhe %1$s; für die Seitenflächen wird zusätzlich die horizontale Position der Spitze benötigt.</string>
+
+    <!-- Maschinell erzeugte Prosa, am Compose-Übergang mit englischem Rückfallwert pro Eintrag aufgelöst -->
+    <string name="explain_geometry_shape_square_validation_0" formatted="false">Die Diagonale s√2 ist irrational; der angezeigte Wert ist gerundet.</string>
+    <string name="explain_geometry_shape_rectangle_validation_0" formatted="false">Die Diagonale √(w² + h²) ist nur für besondere Breiten und Höhen rational; der angezeigte Wert ist gerundet.</string>
+    <string name="explain_geometry_shape_triangle_base_height_validation_0" formatted="false">Eine Grundseite und eine Höhe legen nur die Fläche fest: unendlich viele Dreiecke haben dieselben, daher sind Seitenlängen, Umfang und Winkel nicht bestimmt.</string>
+    <string name="explain_geometry_shape_triangle_three_sides_validation_0" formatted="false">Der Kosinussatz wird mit inversen trigonometrischen Funktionen ausgewertet, daher sind die Winkel auf etwa 15 signifikante Stellen genau.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_angle">C = %1$s° ist der Winkel zwischen den Seiten a und b.</string>
+    <string name="explain_geometry_shape_triangle_two_sides_validation_precision" formatted="false">Die dritte Seite folgt aus dem Kosinussatz; die Winkel sind auf etwa 15 signifikante Stellen genau.</string>
+    <string name="explain_geometry_shape_equilateral_triangle_validation_0" formatted="false">Alle Werte außer dem Umfang enthalten √3 und sind gerundet; der Umkreisradius ist genau doppelt so groß wie der Inkreisradius (√3/3 = 2 × √3/6).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_angle">Der Winkel ergibt sich aus sin θ = Höhe / schräge Seite = %1$s/%2$s ≈ %3$s° (die Anzeige ist gerundet).</string>
+    <string name="explain_geometry_shape_parallelogram_validation_side" formatted="false">Die schräge Seite wird nur für Umfang und Winkel benötigt; für die Fläche genügen Grundseite und Höhe.</string>
+    <string name="explain_geometry_shape_parallelogram_validation_diagonals" formatted="false">Die Diagonalen hängen davon ab, in welche Richtung die schräge Seite geneigt ist; das ist durch die Eingaben nicht festgelegt.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_0" formatted="false">Ein Rhombus mit den Diagonalen p und q hat die Seite √((p/2)² + (q/2)²); die Diagonalen schneiden sich rechtwinklig und halbieren sich gegenseitig.</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_validation_1" formatted="false">Die Winkel sind auf etwa 15 signifikante Stellen genau.</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_0" formatted="false">Für die gegebene Seite a erfüllen die beiden Diagonalen p² + q² = 4a².</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_validation_1" formatted="false">Werte mit sin θ, cos θ und Quadratwurzeln sind gerundet.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_both_legs" formatted="false">Grundseiten und Höhe legen die Fläche fest; geben Sie beide Schenkel an, um den Umfang zu erhalten.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_one_leg" formatted="false">Für den Umfang sind beide Schenkel erforderlich; es wurde nur einer angegeben.</string>
+    <string name="explain_geometry_shape_trapezoid_validation_area" formatted="false">Die Schenkel beeinflussen die Fläche nicht, und die Höhe lässt sich nicht allein aus den Schenkeln ableiten.</string>
+    <string name="explain_geometry_common_validation_pi" formatted="false">π wird mit einer Genauigkeit von 34 Stellen verwendet; angezeigte Werte sind gerundet.</string>
+    <string name="explain_geometry_shape_semicircle_validation_0" formatted="false">Der Umfang eines Halbkreises schließt die gerade Kante entlang des Durchmessers ein (Bogen + 2r = r(π + 2)).</string>
+    <string name="explain_geometry_shape_ellipse_validation_axes" formatted="false">Die Halbachse a war kleiner als b; die Achsen wurden genau wie eingegeben verwendet (die Ellipse hat dieselbe Form, nur gedreht).</string>
+    <string name="explain_geometry_shape_polygon_validation_0" formatted="false">Das Polygon wird als regelmäßig angenommen (alle Seiten und Winkel gleich); trigonometrische Werte werden mit 34 Stellen Genauigkeit berechnet und gerundet angezeigt.</string>
+    <string name="explain_geometry_body_cube_validation_0" formatted="false">Die Diagonalen enthalten √2 und √3; die angezeigten Werte sind gerundet.</string>
+    <string name="explain_geometry_body_rectangular_prism_validation_0" formatted="false">Die Raumdiagonale √(a² + b² + c²) wird gerundet angezeigt.</string>
+    <string name="explain_geometry_body_hemisphere_validation_0" formatted="false">Die Gesamtoberfläche schließt die flache Kreisgrundfläche ein (3πr²).</string>
+    <string name="explain_geometry_body_cylinder_validation_0" formatted="false">Es wird ein gerader Kreiszylinder angenommen: Die Achse steht senkrecht auf den Kreisgrundflächen.</string>
+    <string name="explain_geometry_body_cone_validation_0" formatted="false">Es wird ein gerader Kreiskegel angenommen; der Spitzenwinkel ist der vollständige Öffnungswinkel an der Spitze und auf etwa 15 signifikante Stellen genau.</string>
+    <string name="explain_geometry_body_square_pyramid_validation_0" formatted="false">Es wird eine regelmäßige, gerade quadratische Pyramide angenommen: Die Spitze liegt senkrecht über dem Mittelpunkt der quadratischen Grundfläche, und alle vier Dreiecksflächen sind kongruent.</string>
+    <string name="explain_geometry_body_triangular_prism_validation_0" formatted="false">Es wird ein gerades Prisma angenommen: Die drei rechteckigen Seitenflächen stehen senkrecht auf einer gleichseitigen Grundfläche der Seite a.</string>
+    <string name="explain_geometry_body_tetrahedron_validation_0" formatted="false">Es wird ein reguläres Tetraeder angenommen: Alle vier Flächen sind gleichseitige Dreiecke mit der Seite a, und die Spitze liegt über dem Schwerpunkt der Grundfläche.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_height" formatted="false">Die Höhe ist der senkrechte Abstand von der Spitze zur Ebene der Grundfläche; das Volumen hängt nicht davon ab, wo die Spitze über der Grundfläche liegt.</string>
+    <string name="explain_geometry_body_triangular_pyramid_validation_faces" formatted="false">Die Seitenflächen sind nicht allein durch die Seiten der Grundfläche und die Höhe bestimmt — zusätzlich wird die horizontale Position der Spitze benötigt.</string>
+
+    <!-- Die fünf Prosa-Schrittvorlagen (maschinell erzeugt); alle weiteren Schritte
+         enthalten nur Schreibweise und bleiben englisch; Formeln/Symbole/Werte sind %n$s-Argumente. -->
+    <string name="explain_geometry_shape_triangle_two_sides_step_perimeter">Umfang = a + b + c ≈ %1$s, also s ≈ %2$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_p">Winkel an den Eckpunkten der p-Diagonale = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_diagonals_step_angle_q">Winkel an den Eckpunkten der q-Diagonale = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_long_diagonal">Diagonale zwischen den θ-Eckpunkten = %1$s</string>
+    <string name="explain_geometry_shape_rhombus_side_angle_step_short_diagonal">Diagonale zwischen den anderen Eckpunkten = %1$s</string>
+</resources>

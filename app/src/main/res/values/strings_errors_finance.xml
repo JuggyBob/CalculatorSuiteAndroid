@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Finance engine error messages (English / en-GB canonical values).
+    Finance agents append strings here only; never change an existing value,
+    it is the byte-exact fallback for JVM assertions. Add the matching entry to
+    EngineErrorResFinance.IDS in the same change.
+    Key naming: error_finance_<tool>_<code>.
+-->
+<resources>
+    <!-- CurrencyEngine -->
+    <string name="error_finance_currency_unknown_currency">Unknown currency %1$s</string>
+    <string name="error_finance_currency_amount_negative">Amount must not be negative</string>
+    <string name="error_finance_currency_no_rate">No exchange rate available for %1$s</string>
+    <string name="error_finance_currency_rate_not_positive">The rate for %1$s is not positive</string>
+    <string name="error_finance_currency_starting_rate_zero">The starting rate is zero</string>
+
+    <!-- CurrencyRepository / RateParser -->
+    <string name="error_finance_rates_provider_error">Rate provider reported an error</string>
+    <string name="error_finance_rates_data_missing">Rate data was missing from the provider response</string>
+    <string name="error_finance_rates_no_usable_rates">The provider returned no usable rates</string>
+    <string name="error_finance_rates_unreadable">The exchange-rate data could not be read</string>
+    <string name="error_finance_rates_no_rate">No rate available for %1$s</string>
+    <string name="error_finance_rates_rate_zero">The rate for %1$s is zero</string>
+    <string name="error_finance_rates_invalid_code">Choose a three-letter currency code</string>
+    <string name="error_finance_rates_http_error">Exchange-rate service returned HTTP %1$s</string>
+    <string name="error_finance_rates_no_internet">No internet connection</string>
+    <string name="error_finance_rates_timeout">The exchange-rate service timed out</string>
+    <string name="error_finance_rates_unreachable">Could not reach the exchange-rate service</string>
+
+    <!-- InterestEngine -->
+    <string name="error_finance_interest_contribution_negative">Contribution amount must not be negative</string>
+    <string name="error_finance_interest_contribution_continuous">Regular contributions need a periodic frequency, not continuous compounding</string>
+    <string name="error_finance_interest_result_overflow">The result is too large to represent</string>
+    <string name="error_finance_interest_contribution_rate_overflow">The contribution rate is not representable</string>
+    <string name="error_finance_interest_effective_rate_overflow">The effective rate is not representable</string>
+    <string name="error_finance_interest_rate_negative">Rate must not be negative</string>
+    <string name="error_finance_interest_principal_negative">Principal must not be negative</string>
+    <string name="error_finance_interest_duration_negative">Duration must not be negative</string>
+
+    <!-- LoanEngine -->
+    <string name="error_finance_loan_principal_positive">Principal must be greater than zero</string>
+    <string name="error_finance_loan_rate_negative">Interest rate must not be negative</string>
+    <string name="error_finance_loan_ppy_range">Payments per year must be between 1 and 366</string>
+    <string name="error_finance_loan_extra_negative">Extra payment must not be negative</string>
+    <string name="error_finance_loan_oneoff_negative">One-off extra payment must not be negative</string>
+    <string name="error_finance_loan_term_or_payments">Enter a term or a number of payments</string>
+    <string name="error_finance_loan_term_negative">Term must not be negative</string>
+    <string name="error_finance_loan_at_least_one_payment">The loan must have at least one payment</string>
+    <string name="error_finance_loan_term_too_long">The term is too long (at most %1$s payments)</string>
+    <string name="error_finance_loan_oneoff_period_range">The one-off payment period must be between 1 and %1$s</string>
+    <string name="error_finance_loan_principal_min">Principal must be at least 0.01</string>
+    <string name="error_finance_loan_payment_rounds_to_zero">The payment rounds to zero; increase the principal or shorten the term</string>
+    <string name="error_finance_loan_payment_below_interest">The periodic payment does not cover the interest; check the rate and term</string>
+    <string name="error_finance_loan_not_amortising">The loan does not amortise with these payments; check the inputs</string>
+
+    <!-- TaxEngine -->
+    <string name="error_finance_tax_components_required">Add at least one tax component</string>
+    <string name="error_finance_tax_amount_negative">Amount must not be negative</string>
+    <string name="error_finance_tax_rate_negative">Rate must not be negative</string>
+
+    <!-- TipEngine -->
+    <string name="error_finance_tip_bill_negative">Bill must not be negative</string>
+    <string name="error_finance_tip_tax_negative">Tax must not be negative</string>
+    <string name="error_finance_tip_percentage_negative">Tip percentage must not be negative</string>
+    <string name="error_finance_tip_at_least_one_person">At least one person is required</string>
+    <string name="error_finance_tip_max_people">At most %1$s people can share one bill</string>
+    <string name="error_finance_tip_total_overflow">The bill total is too large to split</string>
+
+    <!-- UnitPriceEngine -->
+    <string name="error_finance_unit_price_quantity_positive">Quantity must be greater than zero</string>
+    <string name="error_finance_unit_price_price_negative">Price must not be negative</string>
+    <string name="error_finance_unit_price_discount_range">Discount must be between 0 and 100</string>
+    <string name="error_finance_unit_price_products_required">Add at least one product to compare</string>
+    <string name="error_finance_unit_price_cross_dimension">%1$s is measured in %2$s (%3$s); it cannot be compared with %4$s (%5$s)</string>
+    <string name="error_finance_unit_price_rejected">%1$s: %2$s</string>
+    <string name="error_finance_unit_price_none_comparable">No products could be compared</string>
+</resources>

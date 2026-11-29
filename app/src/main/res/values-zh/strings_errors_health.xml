@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    健康引擎错误提示（简体中文）。
+    键名与 values/ 中保持一致，仅翻译显示文本；占位符、格式符号与公式保持不变。
+    键名格式：error_health_<tool>_<code>。
+-->
+<resources>
+    <!-- BMI -->
+    <string name="error_health_bmi_height_not_positive">身高必须大于零</string>
+    <string name="error_health_bmi_height_out_of_range">身高必须在 50 cm 到 250 cm 之间</string>
+    <string name="error_health_bmi_body_mass_not_positive">体重必须大于零</string>
+    <string name="error_health_bmi_body_mass_out_of_range">体重必须在 1 kg 到 500 kg 之间</string>
+
+    <!-- 体脂率 -->
+    <string name="error_health_bodyfat_height_not_positive">身高必须大于零</string>
+    <string name="error_health_bodyfat_neck_not_positive">颈围必须大于零</string>
+    <string name="error_health_bodyfat_male_abdomen_missing">男性公式需要腹围</string>
+    <string name="error_health_bodyfat_abdomen_not_positive">腹围必须大于零</string>
+    <string name="error_health_bodyfat_abdomen_not_greater_than_neck">腹围必须大于颈围</string>
+    <string name="error_health_bodyfat_female_waist_missing">女性公式需要腰围</string>
+    <string name="error_health_bodyfat_female_hip_missing">女性公式需要臀围</string>
+    <string name="error_health_bodyfat_waist_not_positive">腰围必须大于零</string>
+    <string name="error_health_bodyfat_hip_not_positive">臀围必须大于零</string>
+    <string name="error_health_bodyfat_waist_plus_hip_not_greater_than_neck">腰围与臀围之和必须大于颈围</string>
+    <string name="error_health_bodyfat_measurements_out_of_range">测量值超出支持的范围</string>
+    <string name="error_health_bodyfat_body_mass_not_positive">体重必须大于零</string>
+
+    <!-- 卡路里 -->
+    <string name="error_health_calorie_unknown_activity">未知活动</string>
+    <string name="error_health_calorie_body_mass_not_positive">体重必须大于零</string>
+    <string name="error_health_calorie_body_mass_out_of_range">体重必须在 20 kg 到 400 kg 之间</string>
+    <string name="error_health_calorie_duration_not_positive">时长必须大于零</string>
+    <string name="error_health_calorie_met_not_positive">MET 值必须大于零</string>
+</resources>

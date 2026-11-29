@@ -101,7 +101,7 @@ class CircuitTopologyTest {
         assertEquals("there are three nodes", 3, topology.nodeCount)
     }
 
-    @Test fun aClosedSwitchJoinsItsTerminals() {
+    @Test fun aClosedSwitchRemainsABranchSoItsCurrentCanBeSolved() {
         val circuit = Circuit(
             components = listOf(
                 component("R1", ComponentKind.RESISTOR),
@@ -110,10 +110,11 @@ class CircuitTopologyTest {
             wires = listOf(),
         )
         val topology = CircuitTopology(circuit)
-        assertTrue(
-            "a closed switch is a conductor",
+        assertFalse(
+            "a closed switch is stamped as a zero-volt branch, not collapsed into a wire",
             topology.areJoined(TerminalRef("S1", 0), TerminalRef("S1", 1)),
         )
+        assertEquals(4, topology.nodeCount)
     }
 
     @Test fun anOpenSwitchJoinsNothing() {

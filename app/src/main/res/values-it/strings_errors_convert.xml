@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Messaggi di errore del motore di conversione (italiano).
+    Le chiavi corrispondono a quelle del file inglese; solo i valori sono tradotti.
+    Convenzione delle chiavi: error_convert_<strumento>_<codice>.
+-->
+<resources>
+    <!-- Ricerche di unità condivise. -->
+    <string name="error_convert_unit_unknown_source">Unità di partenza sconosciuta</string>
+    <string name="error_convert_unit_unknown_target">Unità di arrivo sconosciuta</string>
+
+    <!-- Cucina. -->
+    <string name="error_convert_cooking_cross_dimension">Per convertire tra volume e massa serve la densità di un ingrediente</string>
+    <string name="error_convert_cooking_density_not_positive">La densità deve essere maggiore di zero</string>
+
+    <!-- Consumo di carburante. -->
+    <string name="error_convert_fuel_zero_l_per_100km">Uno zero nei consumi non può essere convertito; 0 L/100 km significherebbe che non serve mai carburante</string>
+    <string name="error_convert_fuel_zero_infinite_distance">Un consumo zero non può essere convertito; implicherebbe una distanza infinita per unità di carburante</string>
+    <string name="error_convert_fuel_consumption_not_positive">Il consumo deve essere maggiore di zero</string>
+    <string name="error_convert_fuel_unknown_consumption_unit">Unità di consumo sconosciuta</string>
+    <string name="error_convert_fuel_distance_not_positive">La distanza deve essere maggiore di zero</string>
+    <string name="error_convert_fuel_price_negative">Il prezzo non può essere negativo</string>
+
+    <!-- Basi numeriche e complemento a due. -->
+    <string name="error_convert_base_out_of_range">La base deve essere compresa tra %1$s e %2$s</string>
+    <string name="error_convert_base_input_too_long">L\'input è troppo lungo (al massimo %1$s caratteri)</string>
+    <string name="error_convert_base_empty">Inserisci un valore in base %1$s</string>
+    <string name="error_convert_base_invalid_digit">Il carattere \'%1$s\' non è una cifra valida in base %2$s (cifre valide: %3$s)</string>
+    <string name="error_convert_base_fixed_width">La larghezza fissa deve essere di 8, 16, 32 o 64 bit</string>
+    <string name="error_convert_base_signed_overflow">%1$s non rientra in un valore con segno a %2$s bit (intervallo %3$s)</string>
+    <string name="error_convert_base_unsigned_negative">%1$s è negativo e non può essere un valore senza segno a %2$s bit (intervallo %3$s)</string>
+    <string name="error_convert_base_unsigned_overflow">%1$s non rientra in un valore senza segno a %2$s bit (intervallo %3$s)</string>
+    <string name="error_convert_base_twos_negative">L\'input in complemento a due è una sequenza di bit; rimuovi il segno meno</string>
+    <string name="error_convert_base_twos_overflow">%1$s non rientra in %2$s bit (massimo %3$s)</string>
+
+    <!-- Numeri romani. -->
+    <string name="error_convert_roman_negative">I numeri romani non possono rappresentare numeri negativi</string>
+    <string name="error_convert_roman_zero">I numeri romani non hanno un simbolo per lo zero</string>
+    <string name="error_convert_roman_too_large">I numeri romani sono limitati a %1$s (MMMCMXCIX)</string>
+    <string name="error_convert_roman_outside_range">Il valore è fuori dall\'intervallo dei numeri romani</string>
+    <string name="error_convert_roman_empty">Inserisci un numero romano</string>
+    <string name="error_convert_roman_input_too_long">Un numero romano ha al massimo %1$s caratteri</string>
+    <string name="error_convert_roman_invalid_symbol">\'%1$s\' non è un simbolo romano (I, V, X, L, C, D, M)</string>
+    <string name="error_convert_roman_nonstandard_above_max">%1$s non è una notazione romana standard e %2$s supera il massimo %3$s (il più grande numero standard: MMMCMXCIX)</string>
+    <string name="error_convert_roman_nonstandard_canonical">%1$s non è una notazione romana standard; %2$s si scrive %3$s</string>
+    <string name="error_convert_roman_invalid">%1$s non è un numero romano valido</string>
+
+    <!-- Misure degli anelli. -->
+    <string name="error_convert_ring_measurement_required">Inserisci una misura in millimetri</string>
+    <string name="error_convert_ring_measurement_not_positive">La misura deve essere maggiore di zero</string>
+    <string name="error_convert_ring_table_empty">La tabella delle misure degli anelli è vuota</string>
+    <string name="error_convert_ring_size_required">Inserisci una misura %1$s</string>
+    <string name="error_convert_ring_size_not_positive">La misura deve essere maggiore di zero</string>
+    <string name="error_convert_ring_uk_not_listed">\'%1$s\' non è una misura britannica in questa tabella (da F a Z+1)</string>
+    <string name="error_convert_ring_unknown_system">Sistema di misurazione degli anelli sconosciuto</string>
+
+    <!-- Taglie delle scarpe. -->
+    <string name="error_convert_shoe_unknown_system">Sistema di misurazione delle scarpe sconosciuto</string>
+    <string name="error_convert_shoe_size_required">Inserisci una taglia di scarpe %1$s</string>
+    <string name="error_convert_shoe_size_negative">La taglia non può essere negativa</string>
+    <string name="error_convert_shoe_no_sizes">Nessuna taglia è elencata per %1$s</string>
+    <string name="error_convert_shoe_size_not_listed">%1$s %2$s non è una taglia %3$s presente nell\'elenco; taglie più vicine: %4$s</string>
+    <string name="error_convert_shoe_foot_length_not_positive">La lunghezza del piede deve essere maggiore di zero</string>
+    <string name="error_convert_shoe_foot_length_outside_range">%1$s mm è del tutto fuori dall\'intervallo %2$s (%3$s); controlla la fascia di riferimento o la misura</string>
+
+    <!-- Trasferimento dati / dimensioni dei file. -->
+    <string name="error_convert_transfer_rate_negative">La velocità di trasferimento non può essere negativa</string>
+    <string name="error_convert_transfer_file_size_negative">La dimensione del file non può essere negativa</string>
+    <string name="error_convert_transfer_unknown_file_size_unit">Unità di dimensione dei file sconosciuta</string>
+    <string name="error_convert_transfer_rate_not_positive">La velocità di trasferimento deve essere maggiore di zero</string>
+    <string name="error_convert_transfer_unknown_rate_unit">Unità di velocità sconosciuta</string>
+    <string name="error_convert_transfer_duration_not_positive">La durata deve essere maggiore di zero</string>
+    <string name="error_convert_transfer_duration_negative">La durata non può essere negativa</string>
+
+    <!-- Infrastruttura delle conversioni lineari/affini. -->
+    <string name="error_convert_unit_zero_factor">L\'unità di arrivo ha un fattore zero</string>
+    <string name="error_convert_temperature_below_absolute_zero">La temperatura non può essere inferiore allo zero assoluto (-273.15 °C / 0 K)</string>
+
+    <!-- Portata volumetrica. -->
+    <string name="error_convert_flow_unknown_flow_unit">Unità di portata sconosciuta</string>
+    <string name="error_convert_flow_time_negative">Il tempo non può essere negativo</string>
+    <string name="error_convert_flow_rate_negative">La portata non può essere negativa</string>
+    <string name="error_convert_flow_unknown_volume_unit">Unità di volume sconosciuta</string>
+    <string name="error_convert_flow_volume_negative">Il volume non può essere negativo</string>
+    <string name="error_convert_flow_rate_not_positive">La portata deve essere maggiore di zero</string>
+</resources>

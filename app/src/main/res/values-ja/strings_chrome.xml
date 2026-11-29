@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    シェル／ナビゲーションの日本語テキスト。ルート名、テストタグ、
+    チャンネル URL はリソースに含みません。
+-->
+<resources>
+    <!-- ドックの移動先。ラベルとアイコンの内容説明の両方に使用します。 -->
+    <string name="nav_calculator">電卓</string>
+    <string name="nav_tools">ツール</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- 非表示になったドックの復元ハンドル -->
+    <string name="dock_restore_show_bar_cd">下部バーを表示</string>
+
+    <!-- プロジェクトサポートカード -->
+    <string name="support_card_title">プロジェクトをサポート</string>
+    <string name="support_card_body">2 つのチャンネルを購読していただければ、プロジェクトの継続に役立ちます。ご購読は大変ありがたく思います。</string>
+    <!-- ブランド名はすべてのロケールでそのままにします。 -->
+    <string name="support_main_channel_cd">YouTube のメインチャンネルを購読</string>
+    <string name="support_coding_channel_cd">YouTube のコーディングチャンネルを購読</string>
+    <!-- ハンドルは引数として渡されるため翻訳しません。 -->
+    <string name="support_subscribe_main_channel">メインチャンネルを購読（%1$s）</string>
+    <string name="support_subscribe_coding_channel">コーディングチャンネルを購読（%1$s）</string>
+</resources>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    代数エンジンのエラーメッセージ（日本語）。キー、数式、記号、変数名は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$s、...）で渡されます。
+-->
+<resources>
+    <string name="error_algebra_average_enter_at_least_one_number">少なくとも 1 つの数値を入力してください。</string>
+    <string name="error_algebra_average_could_not_read_number">「%1$s」を数値として読み取れませんでした。</string>
+    <string name="error_algebra_common_division_by_zero">0 で割ることはできません。</string>
+    <string name="error_algebra_common_expression_nested_too_deeply">式の入れ子が深すぎます。</string>
+    <string name="error_algebra_common_exponents_only_0_1_2">指数は 0、1、2 のみに対応しています。</string>
+    <string name="error_algebra_common_expression_empty">式が空です。</string>
+    <string name="error_algebra_common_decimal_places_out_of_range">小数桁数は 0 から 12 の間でなければなりません。</string>
+    <string name="error_algebra_average_weight_count_mismatch">値 1 つにつき重みを 1 つ指定してください。値が %1$s 個なのに重みは %2$s 個です。</string>
+    <string name="error_algebra_average_negative_weight">重みは負であってはなりません（%1$s が見つかりました）。</string>
+    <string name="error_algebra_average_weight_sum_zero">重みの合計が 0 のため、加重平均は定義されません。</string>
+    <string name="error_algebra_average_geometric_requires_positive">相乗平均には正の値のみ使用できます（%1$s が見つかりました）。</string>
+    <string name="error_algebra_average_geometric_undefined">これらの値の相乗平均は定義されません。</string>
+    <string name="error_algebra_bivariate_degree_above_two">その式は次数が 2 より高いため、このソルバーでは解けません。</string>
+    <string name="error_algebra_combinatorics_selection_too_large">組み合わせが大きすぎてここでは計算できません。</string>
+    <string name="error_algebra_combinatorics_exact_selection_too_many_digits">正確な組み合わせは %1$s 桁を超えるため、ここでは表示できません。</string>
+    <string name="error_algebra_combinatorics_arrangement_too_large">順列が大きすぎてここでは計算できません。</string>
+    <string name="error_algebra_combinatorics_exact_arrangement_too_many_digits">正確な順列は %1$s 桁を超えるため、ここでは表示できません。</string>
+    <string name="error_algebra_combinatorics_n_negative">n は負であってはなりません。</string>
+    <string name="error_algebra_combinatorics_factorial_too_large">100 000! を超える階乗はこのツールでは扱えません。</string>
+    <string name="error_algebra_combinatorics_r_negative">r は負であってはなりません。</string>
+    <string name="error_algebra_combinatorics_r_exceeds_n">r は n を超えてはなりません。</string>
+    <string name="error_algebra_combinatorics_k_negative">k は負であってはなりません。</string>
+    <string name="error_algebra_combinatorics_k_exceeds_n">k は n を超えてはなりません。</string>
+    <string name="error_algebra_combinatorics_probability_out_of_range">確率は 0 から 1 の間でなければなりません。</string>
+    <string name="error_algebra_combinatorics_n_too_large_for_probability">n が大きすぎるため、この確率計算は行えません。</string>
+    <string name="error_algebra_combinatorics_population_negative">母集団は負であってはなりません。</string>
+    <string name="error_algebra_combinatorics_special_items_out_of_range">特別な項目の数は 0 以上、母集団数以下でなければなりません。</string>
+    <string name="error_algebra_combinatorics_drawn_items_out_of_range">抽出する項目数は 0 以上、母集団数以下でなければなりません。</string>
+    <string name="error_algebra_combinatorics_matches_out_of_range">一致数は 0 以上、min(drawn, special) 以下でなければなりません。</string>
+    <string name="error_algebra_equation_product_degree_above_two">積の次数が 2 より高いため、このツールでは解けません。</string>
+    <string name="error_algebra_equation_enter_expression">式を入力してください。</string>
+    <string name="error_algebra_equation_expression_unparseable">式を解析できませんでした。</string>
+    <string name="error_algebra_equation_unexpected_character">予期しない文字 \'%1$s\' が見つかりました。</string>
+    <string name="error_algebra_equation_unexpected_token">予期しない %1$s です。</string>
+    <string name="error_algebra_equation_dividing_by_variable">%1$s を含む式で割ることはできません。</string>
+    <string name="error_algebra_equation_exponent_not_whole_number">指数は整数でなければなりません。</string>
+    <string name="error_algebra_equation_malformed_exponent">指数「%1$s」の形式が不正です。</string>
+    <string name="error_algebra_equation_malformed_number">数値「%1$s」の形式が不正です。</string>
+    <string name="error_algebra_equation_unknown_name">不明な名前「%1$s」です。このツールは「%2$s」の式を解きます。</string>
+        <string name="error_algebra_equation_unsupported_function">「%1$s」はここではサポートされていません。このツールは次数 0、1 または 2 の多項式方程式を解きます。</string>
+<string name="error_algebra_equation_missing_closing_bracket">閉じ括弧がありません。</string>
+    <string name="error_algebra_equation_include_one_equals_example">「=」記号を 1 つ入れてください（例：2x + 4 = 10）。</string>
+    <string name="error_algebra_equation_include_only_one_equals">「=」記号は 1 つだけ入れてください。</string>
+    <string name="error_algebra_equation_quadratic_switch_mode">この方程式は 2 次方程式です。「2 次方程式」モードに切り替えてください。</string>
+    <string name="error_algebra_equation_discriminant_undefined">判別式を計算できませんでした。</string>
+    <string name="error_algebra_gcf_lcm_enter_whole_number">少なくとも 1 つの整数を入力してください。</string>
+    <string name="error_algebra_gcf_lcm_could_not_read_number">「%1$s」を整数として読み取れませんでした。</string>
+    <string name="error_algebra_gcf_lcm_gcf_zero_zero_undefined">0 と 0 の最大公約数は定義されません。</string>
+    <string name="error_algebra_gcf_lcm_enter_at_least_one_number">少なくとも 1 つの数値を入力してください。</string>
+    <string name="error_algebra_percentage_reference_zero">基準値が 0 のため、その値に対するパーセントは定義されません。</string>
+    <string name="error_algebra_percentage_start_zero">開始値が 0 のため、パーセント変化は定義されません。</string>
+    <string name="error_algebra_percentage_decrease_100" formatted="false">ちょうど 100% の減少では何も残らないため、元の値を求められません。</string>
+    <string name="error_algebra_percentage_enter_at_least_one_change">少なくとも 1 つのパーセント変化を入力してください。</string>
+    <string name="error_algebra_percentage_both_values_zero">両方の値が 0 のため、相対差は定義されません。</string>
+    <string name="error_algebra_percentage_values_cancel">2 つの値が打ち消し合うため、相対差は定義されません。</string>
+    <string name="error_algebra_prime_primality_digit_limit">素数判定は %1$s 桁までの数値に制限されています。</string>
+    <string name="error_algebra_prime_enter_positive_integer">素因数分解する正の整数を入力してください。</string>
+    <string name="error_algebra_prime_zero_no_factorization">0 には素因数分解がありません。すべての素数が 0 を割り切るためです。</string>
+    <string name="error_algebra_prime_too_large_to_factor_or_test">この数値は大きすぎるため、ここでは素因数分解も素数判定もできません。</string>
+    <string name="error_algebra_prime_too_large_to_factor_quickly">この数値は大きすぎるため、素因数分解をすばやく行えません。素数判定は可能です。</string>
+    <string name="error_algebra_prime_could_not_factor_quickly">この数値はすばやく素因数分解できませんでした。素数判定は可能です。</string>
+    <string name="error_algebra_prime_internal_check_failed">内部の素因数分解チェックに失敗しました。結果は生成されませんでした。</string>
+    <string name="error_algebra_prime_search_digit_limit">素数の検索は %1$s 桁までの数値に制限されています。</string>
+    <string name="error_algebra_prime_next_beyond_limit">次の素数は %1$s 桁の検索限界を超えています。</string>
+    <string name="error_algebra_proportion_three_values_needed">4 つの値のうち 3 つが必要です。入力されたのは %1$s 個だけです。</string>
+    <string name="error_algebra_proportion_divisor_zero">%1$s が 0 のため、%2$s を割り算で求めることはできません。</string>
+    <string name="error_algebra_random_count_at_least_one">個数は 1 以上でなければなりません。</string>
+    <string name="error_algebra_random_count_limit">一度に生成できるのは最大 %1$s 個です。</string>
+    <string name="error_algebra_random_no_even">選択した範囲に偶数がありません。</string>
+    <string name="error_algebra_random_no_odd">選択した範囲に奇数がありません。</string>
+    <string name="error_algebra_random_not_enough_unique">%2$s の範囲から重複のない値を %1$s 個生成することはできません。</string>
+    <string name="error_algebra_random_could_not_draw_distinct">十分な数の異なる値を抽出できませんでした。個数を減らしてください。</string>
+    <string name="error_algebra_random_no_value_with_decimals">選択した範囲には小数第 %1$s 位の値がありません。</string>
+    <string name="error_algebra_ratio_enter_ratio">比を入力してください（例：12 : 18）。</string>
+    <string name="error_algebra_ratio_needs_two_terms_separated">比は「:」で区切られた 2 つ以上の項が必要です。</string>
+    <string name="error_algebra_ratio_every_term_needs_number">すべての項に数値を含めてください。</string>
+    <string name="error_algebra_ratio_could_not_read_term">「%1$s」を数値または分数として読み取れませんでした。</string>
+    <string name="error_algebra_ratio_zero_denominator">項「%1$s」の分母が 0 です。</string>
+    <string name="error_algebra_ratio_needs_two_terms">比には 2 つ以上の項が必要です。</string>
+    <string name="error_algebra_ratio_terms_not_negative">比の項は負であってはなりません。</string>
+    <string name="error_algebra_ratio_terms_positive">比の項は 0 より大きくなければなりません。</string>
+    <string name="error_algebra_ratio_too_many_decimals">小数第 30 位を超える項は正確に簡略化できません。</string>
+    <string name="error_algebra_ratio_scale_factor_positive">倍率は 0 より大きくなければなりません。</string>
+    <string name="error_algebra_ratio_total_not_negative">合計は負であってはなりません。</string>
+    <string name="error_algebra_ratio_term_numbers_out_of_range">項番号は 1 から %1$s の間でなければなりません。</string>
+    <string name="error_algebra_ratio_choose_two_different_terms">異なる 2 つの項を選んでください。</string>
+    <string name="error_algebra_ratio_known_share_positive">既知の分け前は 0 より大きくなければなりません。</string>
+    <string name="error_algebra_ratio_could_not_simplify_first">最初の比を簡略化できませんでした。</string>
+    <string name="error_algebra_ratio_could_not_simplify_second">2 番目の比を簡略化できませんでした。</string>
+    <string name="error_algebra_ratio_comparison_needs_two_terms">比較には 2 項の比が必要です（例：2 : 3 と 4 : 6）。</string>
+    <string name="error_algebra_system_nested_too_deeply">方程式の入れ子が深すぎます。</string>
+    <string name="error_algebra_system_first_equation_unreadable">1 番目の方程式を読み取れませんでした：%1$s</string>
+    <string name="error_algebra_system_second_equation_unreadable">2 番目の方程式を読み取れませんでした：%1$s</string>
+    <string name="error_algebra_system_method_not_applicable">%1$s はこの連立方程式には適用できません。適用できる解法は次のとおりです：%2$s</string>
+    <string name="error_algebra_system_no_method_chosen">解法が選択されていません。</string>
+    <string name="error_algebra_system_equation_not_solvable_for_y">その方程式は %1$s について解けません。</string>
+    <string name="error_algebra_system_not_reached">その連立方程式はこのソルバーでは解けません。</string>
+    <string name="error_algebra_system_polynomial_not_solved">その多項式は解けませんでした。</string>
+    <string name="error_algebra_system_include_one_equals">「=」記号を 1 つ入れてください。</string>
+    <string name="error_algebra_system_equation_unreadable">方程式を読み取れませんでした。</string>
+    <string name="error_algebra_system_more_in_expression">式に余分な部分があります。</string>
+    <string name="error_algebra_system_only_number_divided_by">割ることができるのは数値だけです。</string>
+    <string name="error_algebra_system_exponent_not_whole_number">指数が整数ではありません。</string>
+    <string name="error_algebra_system_exponent_not_number">指数が数値ではありません。</string>
+    <string name="error_algebra_system_number_not_number">「%1$s」は数値ではありません。</string>
+    <string name="error_algebra_system_name_not_unknown">「%1$s」は未知数ではありません。</string>
+    <string name="error_algebra_system_bracket_not_closed">括弧が閉じられていません。</string>
+    <string name="error_algebra_system_expression_not_complete">式が未完成です。</string>
+    <string name="error_algebra_system_expression_too_high_degree">その式は次数が高すぎます。</string>
+
+    <!-- 監査修正：英語版とのキー差を解消する追加キー -->
+    <string name="error_algebra_inequality_nested_too_deeply">不等式の入れ子が深すぎます。</string>
+    <string name="error_algebra_inequality_enter_inequality">解く不等式を入力してください。</string>
+    <string name="error_algebra_inequality_could_not_read">不等式を読み取ることができませんでした。</string>
+    <string name="error_algebra_inequality_mode_expects_single">このモードでは不等式を 1 つだけ入力してください。複合や連立の不等式には、それぞれ「複合」または「連立」モードを使ってください。</string>
+    <string name="error_algebra_inequality_mode_expects_chain">このモードでは、例：-2 &lt; 3x + 1 &lt;= 10 のような 2 つの比較から成る連鎖を入力してください。</string>
+    <string name="error_algebra_inequality_mode_expects_system">このモードでは複数の不等式を入力してください。各欄に 1 つずつ入力し、すべてを満たす必要があります。</string>
+    <string name="error_algebra_inequality_enter_at_least_one">不等式を少なくとも 1 つ入力してください。</string>
+    <string name="error_algebra_inequality_not_evaluable">数直線上のどこでも式を評価できませんでした。解くものがありません。関数とその引数の書き方を確認してください。</string>
+    <string name="error_algebra_inequality_two_vars_need_two">2 変数の連立には x と y のように 2 つの変数が必要です。</string>
+    <string name="error_algebra_inequality_cannot_draw_or">このモードでは不等式間に「または」を描けません。各不等式を個別に解いてください。</string>
+    <string name="error_algebra_inequality_system_not_linear">この連立方程式は、すべての不等式が %1$s と %2$s について一次のときにだけ解けます。%1$s^2 や %1$s·%2$s のような項があると実行可能領域が曲がり、このツールでは描けません。</string>
+    <string name="error_algebra_inequality_equality_no_region">2 変数の連立で等式を与えると領域ではなく直線になるため、塗りつぶす領域がありません。</string>
+    <string name="error_algebra_inequality_not_a_number">「%1$s」は数ではありません。</string>
+    <string name="error_algebra_inequality_unknown_character">「%1$s」はこのツールが理解できないものです。</string>
+    <string name="error_algebra_inequality_expected">%1$s が必要です。</string>
+    <string name="error_algebra_inequality_needs_comparison">不等式には &lt;、&gt;、≤ または ≥ のような比較が必要です。</string>
+    <string name="error_algebra_inequality_unknown_comparison">「%1$s」はこのツールが理解できる比較ではありません。</string>
+    <string name="error_algebra_inequality_abs_needs_closing">絶対値には閉じる | が必要です。</string>
+    <string name="error_algebra_inequality_unknown_function">未知の関数「%1$s」です。</string>
+    <string name="error_algebra_inequality_needs_single_comparison">不等式には &lt;、&gt;、≤ または ≥ のいずれか 1 つの比較が必要です。</string>
+    <string name="error_algebra_inequality_too_many_variables">このツールは 1 変数で解きますが、入力には %1$s が含まれています。</string>
+    <string name="error_algebra_inequality_needs_variable">不等式には変数が必要です。例：x</string>
+</resources>

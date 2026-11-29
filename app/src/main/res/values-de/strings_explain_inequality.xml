@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche (de) Prosa für Schritt-für-Schritt-Erklärungen zu Ungleichungen.
+    Formelschreibweise, Symbole, Intervalle, Nullstellen, Variablennamen und
+    Zahlenwerte werden als explizite Positionsargumente (%1$s, %2$d, ...)
+    übergeben, damit sie unverändert bleiben und vom Übersetzer umgestellt
+    werden können. Fehlende Schlüssel fallen auf die englischen Werte zurück.
+-->
+<resources>
+    <!-- Schritte mit einer Variablen: Eröffnung und Abschluss -->
+    <string name="explain_inequality_step_absolute_opening">Der Ausdruck enthält einen Betrag, daher wird er in die durch den Betrag entstehenden Fälle zerlegt; die Antwort ergibt sich dort, wo sie sich überschneiden.</string>
+    <string name="explain_inequality_step_empty_solution">Kein Wert erfüllt alle Bedingungen, daher ist die Lösungsmenge leer.</string>
+    <string name="explain_inequality_step_solution_set">Die Lösungsmenge ist %1$s.</string>
+    <string name="explain_inequality_step_union">Bilden Sie die Vereinigung mit der vorherigen Menge: Ein Wert ist zulässig, wenn mindestens einer der Teile erfüllt ist.</string>
+    <string name="explain_inequality_step_intersect">Bilden Sie den Schnitt mit der vorherigen Menge: Ein Wert ist nur zulässig, wenn jeder Teil erfüllt ist.</string>
+
+    <!-- Schritte mit einer Variablen: die sieben Ungleichungsarten sind Teil des Eröffnungssatzes -->
+    <string name="explain_inequality_step_kind_rational">Dies ist eine rationale Ungleichung in %1$s.</string>
+    <string name="explain_inequality_step_kind_constant">Dies ist eine konstante Ungleichung in %1$s.</string>
+    <string name="explain_inequality_step_kind_linear">Dies ist eine lineare Ungleichung in %1$s.</string>
+    <string name="explain_inequality_step_kind_quadratic">Dies ist eine quadratische Ungleichung in %1$s.</string>
+    <string name="explain_inequality_step_kind_cubic">Dies ist eine kubische Ungleichung in %1$s.</string>
+    <string name="explain_inequality_step_kind_quartic">Dies ist eine quartische Ungleichung in %1$s.</string>
+    <string name="explain_inequality_step_kind_polynomial">Dies ist eine polynomielle Ungleichung vom Grad %1$d in %2$s.</string>
+
+    <!-- Schritte mit einer Variablen: Umformen und Diskriminante -->
+    <string name="explain_inequality_step_move_to_one_side">Bringen Sie alles auf eine Seite: %1$s.</string>
+    <string name="explain_inequality_step_already_f_zero">Die Ungleichung hat bereits die Form %1$s.</string>
+    <string name="explain_inequality_step_quadratic_coefficients">f(%1$s) ist das quadratische Polynom %2$s, also a = %3$s, b = %4$s und c = %5$s.</string>
+    <string name="explain_inequality_step_discriminant">Die Diskriminante ist %1$s.</string>
+    <string name="explain_inequality_step_delta_zero">Δ = 0, daher berührt das Quadratpolynom die Achse an einem Punkt: Es hat eine doppelte Nullstelle, %1$s.</string>
+    <string name="explain_inequality_step_repeated_root_sign">An einer doppelten Nullstelle wechselt das Vorzeichen nicht: Das Quadratpolynom behält auf beiden Seiten das Vorzeichen seines Leitkoeffizienten.</string>
+    <string name="explain_inequality_step_delta_positive">Δ &gt; 0, daher schneidet das Quadratpolynom die Achse zweimal: Es hat zwei verschiedene reelle Nullstellen, x = (−b ± √Δ) ÷ 2a.</string>
+    <string name="explain_inequality_step_sign_pattern_positive">An beiden wechselt das Vorzeichen, und weil der Leitkoeffizient %1$s ist, ist das Quadratpolynom außerhalb der beiden Nullstellen positiv und dazwischen negativ.</string>
+    <string name="explain_inequality_step_sign_pattern_negative">An beiden wechselt das Vorzeichen, und weil der Leitkoeffizient %1$s ist, ist das Quadratpolynom außerhalb der beiden Nullstellen negativ und dazwischen positiv.</string>
+    <string name="explain_inequality_step_delta_negative">Δ &lt; 0, daher schneidet das Quadratpolynom die Achse nie: Es hat keine reellen Nullstellen.</string>
+    <string name="explain_inequality_step_everywhere_positive">Das Vorzeichen entspricht überall dem des Leitkoeffizienten, daher ist das Quadratpolynom für jeden Wert von %1$s positiv.</string>
+    <string name="explain_inequality_step_everywhere_negative">Das Vorzeichen entspricht überall dem des Leitkoeffizienten, daher ist das Quadratpolynom für jeden Wert von %1$s negativ.</string>
+    <string name="explain_inequality_step_no_zeros_no_poles">f(%1$s) hat weder Nullstellen noch Pole, daher ist das Vorzeichen überall gleich.</string>
+    <string name="explain_inequality_step_test_zero_satisfies">Einsetzen von %1$s = 0 ergibt f = %2$s, was die Ungleichung erfüllt.</string>
+    <string name="explain_inequality_step_test_zero_not_satisfies">Einsetzen von %1$s = 0 ergibt f = %2$s, was die Ungleichung nicht erfüllt.</string>
+    <string name="explain_inequality_step_every_value_solution">Also ist jeder Wert von %1$s eine Lösung.</string>
+    <string name="explain_inequality_step_no_value_solution">Also ist kein Wert von %1$s eine Lösung.</string>
+
+    <!-- Schritte mit einer Variablen: Nullstellen, Pole und Vorzeichentabelle -->
+    <string name="explain_inequality_step_find_zeros">Bestimmen Sie die Stellen, an denen %1$s.</string>
+    <string name="explain_inequality_step_no_real_zeros">Es gibt keine reellen Nullstellen, daher geht f nie durch null.</string>
+    <string name="explain_inequality_step_zeros_are">Die Nullstellen sind %1$s.</string>
+    <string name="explain_inequality_step_zeros_are_numeric">Die Nullstellen sind %1$s (%2$d davon numerisch gefunden).</string>
+    <string name="explain_inequality_step_denominator_vanishes">Der Nenner wird bei %1$s null, daher liegen diese Punkte nicht im Definitionsbereich und werden stets ausgeschlossen.</string>
+    <string name="explain_inequality_step_sign_each_interval">Das Vorzeichen von %1$s in jedem Intervall entscheidet über die Antwort.</string>
+    <string name="explain_inequality_step_interval_satisfies_positive">In %1$s ist f = %2$s → positiv — erfüllt die Ungleichung.</string>
+    <string name="explain_inequality_step_interval_satisfies_negative">In %1$s ist f = %2$s → negativ — erfüllt die Ungleichung.</string>
+    <string name="explain_inequality_step_interval_satisfies_zero">In %1$s ist f = %2$s → null — erfüllt die Ungleichung.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_positive">In %1$s ist f = %2$s → positiv — erfüllt die Ungleichung nicht.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_negative">In %1$s ist f = %2$s → negativ — erfüllt die Ungleichung nicht.</string>
+    <string name="explain_inequality_step_interval_not_satisfies_zero">In %1$s ist f = %2$s → null — erfüllt die Ungleichung nicht.</string>
+    <string name="explain_inequality_step_at_root_undefined">Bei %1$s = %2$s ist der Ausdruck nicht definiert, daher wird er ausgeschlossen.</string>
+    <string name="explain_inequality_step_at_root_included">Bei %1$s = %2$s ist f = 0, daher wird der Punkt eingeschlossen.</string>
+    <string name="explain_inequality_step_at_root_excluded_strict">Bei %1$s = %2$s ist f = 0, daher wird der Punkt aufgrund der strengen Ungleichung ausgeschlossen.</string>
+
+    <!-- Schritte mit einer Variablen: der numerische Rückfall -->
+    <string name="explain_inequality_step_non_polynomial_intro">Diese Ungleichung enthält eine Funktion, die sich nicht in ein Polynom umformen lässt, daher wird sie durch Absuchen der Zahlengeraden gelöst.</string>
+    <string name="explain_inequality_step_scan_found_no_zeros">Das Absuchen nach Vorzeichenwechseln von f ergab keine Nullstellen.</string>
+    <string name="explain_inequality_step_scan_found_zeros">Das Absuchen nach Vorzeichenwechseln von f ergab %1$d Nullstelle(n).</string>
+    <string name="explain_inequality_step_scan_found_no_zeros_with_poles">Das Absuchen nach Vorzeichenwechseln von f ergab keine Nullstellen und %1$d Punkt(e), an denen f nicht definiert ist.</string>
+    <string name="explain_inequality_step_scan_found_zeros_with_poles">Das Absuchen nach Vorzeichenwechseln von f ergab %1$d Nullstelle(n) und %2$d Punkt(e), an denen f nicht definiert ist.</string>
+    <string name="explain_inequality_step_scan_approximate">Beim Absuchen können Nullstellen übersehen werden, die zwischen zwei Stützpunkten liegen, daher sind die folgenden kritischen Punkte näherungsweise.</string>
+    <string name="explain_inequality_step_scan_results_approximate">Diese Ergebnisse stammen aus einem numerischen Absuchen, daher sind die kritischen Punkte näherungsweise.</string>
+
+    <!-- Hinweise zu Definitionsbereich und Vorzeichentabelle -->
+    <string name="explain_inequality_domain_excludes">Der Definitionsbereich schließt %1$s aus, wo der Nenner null ist.</string>
+    <string name="explain_inequality_domain_scan_approximate">Der Definitionsbereich wurde durch Absuchen bestimmt und ist daher näherungsweise.</string>
+    <string name="explain_inequality_chart_note_denominator_zero">hier ist der Nenner null, daher wird dieser Punkt ausgeschlossen</string>
+    <string name="explain_inequality_chart_note_undefined">hier ist der Ausdruck nicht definiert, daher wird dieser Punkt ausgeschlossen</string>
+
+    <!-- Grundsätze unter „Warum funktioniert das?“ -->
+    <string name="explain_inequality_principle_rational">Ein rationaler Ausdruck wechselt das Vorzeichen nur dort, wo der Zähler oder der Nenner null ist. Diese Punkte teilen die Zahlengerade in Intervalle, in denen das Vorzeichen jeweils fest bleibt. Das Testen eines Punktes je Intervall entscheidet daher über die gesamte Ungleichung.</string>
+    <string name="explain_inequality_principle_linear">Ein linearer Ausdruck wechselt das Vorzeichen genau einmal, an seiner einzigen Nullstelle. Diese Nullstelle teilt die Zahlengerade in zwei Intervalle mit entgegengesetzten Vorzeichen, sodass das Testen eines Punktes auf jeder Seite genügt.</string>
+    <string name="explain_inequality_principle_polynomial">Ein Polynom wechselt das Vorzeichen nur an seinen reellen Nullstellen. Diese Nullstellen teilen die Zahlengerade in Intervalle; da das Vorzeichen stetig ist, kann es sich innerhalb eines Intervalls nicht ändern — das Testen eines Punktes je Intervall entscheidet daher über die gesamte Ungleichung. Eine Nullstelle wird nur eingeschlossen, wenn der Vergleich die Gleichheit zulässt.</string>
+    <string name="explain_inequality_principle_constant">Der Ausdruck hängt nicht von der Variablen ab, daher erfüllt entweder jeder Wert die Ungleichung oder keiner.</string>
+    <string name="explain_inequality_principle_non_polynomial">Der Ausdruck ist kein Polynom, daher wird die Zahlengerade nach den Punkten abgesucht, an denen er null oder nicht definiert ist, und dazwischen das Vorzeichen geprüft. Das Ergebnis ist näherungsweise.</string>
+    <string name="explain_inequality_principle_plane">Jede lineare Ungleichung entspricht einer Seite einer Geraden, und die Lösung des Systems liegt dort, wo sich alle diese Seiten überschneiden. Wenn Sie auf jeder Seite einer Geraden einen Punkt prüfen, erfahren Sie, welche Seite schattiert wird; der Überschneidungsbereich ist die Menge der Punkte, die alle Ungleichungen gleichzeitig erfüllen.</string>
+
+    <!-- Schritte mit zwei Variablen bzw. in der Ebene -->
+    <string name="explain_inequality_plane_step_system_one">Dies ist ein System mit 1 linearer Ungleichung in %1$s und %2$s.</string>
+    <string name="explain_inequality_plane_step_system_many">Dies ist ein System mit %1$d linearen Ungleichungen in %2$s und %3$s.</string>
+    <string name="explain_inequality_plane_step_rewrite">Schreiben Sie „%1$s“ als %2$s um.</string>
+    <string name="explain_inequality_plane_step_boundary">Die Grenze ist die Gerade %1$s.</string>
+    <string name="explain_inequality_plane_step_test_point_on_side">Prüfen Sie den Punkt (0, 0): Die linke Seite ist %1$s, was auf der geforderten Seite liegt, daher wird diese Seite schattiert.</string>
+    <string name="explain_inequality_plane_step_test_point_off_side">Prüfen Sie den Punkt (0, 0): Die linke Seite ist %1$s, was nicht auf der geforderten Seite liegt.</string>
+    <string name="explain_inequality_plane_step_shade">Schattieren Sie bei jeder Grenze die geforderte Seite und behalten Sie den Bereich, in dem alle sich überschneiden.</string>
+    <string name="explain_inequality_plane_step_no_overlap">Die schattierten Seiten überschneiden sich nirgends, daher hat das System keine Lösung.</string>
+    <string name="explain_inequality_plane_step_vertices">Der zulässige Bereich hat die Eckpunkte %1$s.</string>
+
+    <!-- Vorzeichenbegriffe in der Vorzeichentabelle -->
+    <string name="explain_inequality_sign_positive">positiv</string>
+    <string name="explain_inequality_sign_negative">negativ</string>
+    <string name="explain_inequality_sign_zero">null</string>
+
+    <!-- Modus-Auswahl und Hinweise -->
+    <string name="explain_inequality_mode_single_label">Einzel</string>
+    <string name="explain_inequality_mode_single_hint">Eine Ungleichung in einer Variablen, zum Beispiel 2x + 3 &lt; 11</string>
+    <string name="explain_inequality_mode_compound_label">Verkettet</string>
+    <string name="explain_inequality_mode_compound_hint">Eine Verkettung, zum Beispiel -2 &lt; 3x + 1 &lt;= 10</string>
+    <string name="explain_inequality_mode_system_label">System</string>
+    <string name="explain_inequality_mode_system_hint">Mehrere Ungleichungen, eine in jedem Feld, die alle gelten müssen</string>
+    <string name="explain_inequality_mode_two_vars_label">Zwei Variablen</string>
+    <string name="explain_inequality_mode_two_vars_hint">Lineare Ungleichungen in x und y, zum Beispiel y &gt; 2x - 1</string>
+</resources>

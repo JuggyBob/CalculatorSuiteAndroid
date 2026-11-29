@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Update card -->
+    <string name="update_card_title">Обновления</string>
+    <string name="update_check_for_updates">Проверить обновления</string>
+    <string name="update_check">Проверить</string>
+    <string name="update_checking">Проверка…</string>
+    <string name="update_check_on_start">Проверять при запуске</string>
+    <string name="update_check_on_start_description">Автоматически проверяйте наличие обновлений при запуске CalcSuite.</string>
+    <string name="update_startup_title">Доступно обновление</string>
+    <string name="update_startup_update">Обновить</string>
+    <string name="update_startup_dont_show_again">Больше не показывать для этой версии</string>
+    <string name="update_download_progress">Загрузка: %1$s из %2$s</string>
+    <string name="update_download_progress_unknown_total">Загрузка: %1$s</string>
+    <string name="update_cancel_download">Отменить загрузку</string>
+    <string name="update_download_update">Скачать обновление</string>
+    <string name="update_open_release_page">Открыть страницу выпуска</string>
+    <string name="update_install_update">Установить обновление</string>
+    <string name="update_install_permission_note">Android попросит подтвердить установку. Приложение не может установить что-либо самостоятельно.</string>
+    <string name="update_no_package_note">Выпуск опубликован, но в нём нет пакета, который можно установить без догадок о том, какой нужен. Файлы есть на странице выпуска.</string>
+
+    <!-- About dialog -->
+    <string name="update_about_title">О программе Calc Suite</string>
+    <string name="update_installed_version">Установленная версия: %1$s</string>
+    <string name="update_latest_release">Последний выпуск: %1$s · опубликован %2$s</string>
+    <string name="update_latest_release_no_date">Последний выпуск: %1$s</string>
+    <string name="update_latest_release_unreadable">Не удалось прочитать последний выпуск.</string>
+    <string name="update_cached_notes_note">Это заметки последнего выпуска, прочитанного на этом устройстве.</string>
+    <string name="update_up_to_date">У вас последняя версия.</string>
+    <string name="update_available">Версия %1$s доступна для скачивания.</string>
+    <string name="update_available_unknown">Доступна более новая версия.</string>
+    <string name="update_downloading">Загрузка обновления…</string>
+    <string name="update_ready_to_install">Обновление готово к установке.</string>
+    <string name="update_no_package_about">В последнем выпуске нет пакета, который можно установить отсюда.</string>
+    <string name="update_whats_new">Что нового</string>
+    <string name="update_no_notes">У этого выпуска нет заметок.</string>
+    <string name="update_release_page">Страница выпуска</string>
+    <string name="update_download">Скачать</string>
+    <string name="update_download_install_now">Скачать и установить сейчас</string>
+    <string name="update_cancel">Отмена</string>
+    <string name="update_install">Установить</string>
+    <string name="update_never_show_again">Больше не показывать</string>
+    <string name="update_close">Закрыть</string>
+
+    <!-- One-line status -->
+    <string name="update_status_idle">Узнайте, появилась ли на GitHub более новая версия.</string>
+    <string name="update_status_checking">Поиск более новой версии…</string>
+    <string name="update_status_up_to_date">У вас последняя версия (%1$s).</string>
+    <string name="update_status_available">Доступна версия %1$s.</string>
+    <string name="update_status_available_unknown">Доступна более новая версия.</string>
+    <string name="update_status_no_package">Версия %1$s опубликована, но в ней нет пакета, который можно установить отсюда.</string>
+    <string name="update_status_no_package_unknown">Более новая версия опубликована, но в ней нет пакета, который можно установить отсюда.</string>
+
+    <!-- Problems reported by the updater -->
+    <string name="update_installer_unavailable">Не удалось открыть установщик на этом телефоне.</string>
+    <string name="update_settings_unavailable">Не удалось открыть настройки телефона.</string>
+    <string name="update_version_unreadable">Не удалось прочитать версию установленного приложения.</string>
+    <string name="update_download_failed">Загрузка не удалась.</string>
+    <string name="update_wrong_package">Скачанный файл предназначен для другого приложения, поэтому он не был открыт.</string>
+    <string name="update_not_newer">Скачанный файл не новее установленного приложения, поэтому он не был открыт.</string>
+    <string name="update_wrong_signature">Скачанный файл подписан другим сертификатом, поэтому Android откажет ему. Он не был открыт.</string>
+    <!-- Сообщения об ошибках уровня обновления -->
+    <string name="update_error_release_address">Выпуск пришёл с неожиданного адреса.</string>
+    <string name="update_error_no_release">Пока нет опубликованных выпусков.</string>
+    <string name="update_error_rate_limited">GitHub сейчас ограничивает число запросов. Повторите попытку через некоторое время.</string>
+    <string name="update_error_github_status">Не удалось связаться с GitHub (он ответил %1$s).</string>
+    <string name="update_error_release_unreadable">Не удалось прочитать информацию о последнем выпуске.</string>
+    <string name="update_error_no_connection">Нет подключения к интернету.</string>
+    <string name="update_error_github_timeout">GitHub не ответил вовремя.</string>
+    <string name="update_error_newest_unreadable">Не удалось прочитать последний выпуск.</string>
+    <string name="update_error_release_too_large">Информация о последнем выпуске слишком большая.</string>
+    <string name="update_error_release_version_unreadable">Не удалось прочитать версию последнего выпуска. Откройте страницу выпуска, чтобы увидеть её.</string>
+    <string name="update_error_download_host">Загрузка идёт не с GitHub.</string>
+    <string name="update_error_download_redirect">Загрузка была перенаправлена не на GitHub.</string>
+    <string name="update_error_download_status">Не удалось начать загрузку (сервер ответил %1$s).</string>
+    <string name="update_error_download_too_large">Файл слишком большой, чтобы сохранить его на этом телефоне.</string>
+    <string name="update_error_download_cancelled">Загрузка отменена.</string>
+    <string name="update_error_download_empty">В результате загрузки получился пустой файл.</string>
+    <string name="update_error_download_cut_short">Загрузка прервалась. Повторите попытку.</string>
+    <string name="update_error_digest_unreadable">Не удалось прочитать контрольную сумму выпуска.</string>
+    <string name="update_error_digest_unsupported">Контрольная сумма выпуска использует неподдерживаемый алгоритм.</string>
+    <string name="update_error_download_unverifiable">Не удалось проверить загруженный файл.</string>
+    <string name="update_error_digest_mismatch">Загруженный файл не совпадает с контрольной суммой выпуска. Он не был сохранён.</string>
+    <string name="update_error_replace_failed">Не удалось заменить прежнюю загрузку.</string>
+    <string name="update_error_save_failed">Не удалось сохранить загрузку.</string>
+    <string name="update_error_download_failed_retry">Загрузка не удалась. Повторите попытку.</string>
+    <string name="update_error_download_timeout">Время загрузки истекло.</string>
+    <string name="update_error_package_unreadable">Не удалось прочитать загруженный пакет.</string>
+    <string name="update_error_signature_unreadable">Не удалось прочитать подпись загруженного пакета.</string>
+</resources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    换算器 FormulaCard 解释文本及六条硬编码变量含义的简体中文（zh）版本。共用的
+    线性换算模板以 %1$s 传入系列名称；公式、符号、单位和数值字面量同样作为位置
+    参数传入，记号保持不变。不可翻译的条目不在此列出。
+-->
+<resources>
+    <!-- 共用的说明分区标题 -->
+    <string name="explain_convert_notes_title">说明</string>
+
+    <!-- 所有线性／仿射换算页面共用的模板 -->
+    <string name="explain_convert_linear_explanation">本系列的换算以 %1$s 基本单位为基准定义，计算过程不损失精度，仅在显示时对结果四舍五入。</string>
+
+    <!-- 烹饪 -->
+    <string name="explain_convert_cooking_explanation">勺、杯和毫升是体积单位；克、盎司和磅是质量单位。同一量纲内的换算为固定系数；跨量纲换算则需要密度。</string>
+    <string name="explain_convert_cooking_var_density">食材密度，单位为 %1$s</string>
+
+    <!-- 燃油 -->
+    <string name="explain_convert_fuel_explanation">燃油消耗为倒数关系：以升/100 km 为标准形式，其他单位均通过它换算。常数由加仑和英里的精确定义计算得出。</string>
+
+    <!-- 流量 -->
+    <string name="explain_convert_flow_explanation">先将体积换算为 %1$s、速率换算为 %2$s，再作除法，因此流量与体积单位可以任意组合。</string>
+
+    <!-- 罗马数字 -->
+    <string name="explain_convert_roman_explanation">4、9、40、90、400 和 900 采用减法表示（IV、IX、XL、XC、CD、CM）。只接受规范写法：IIII、VX 或 IC 会被拒绝，并给出规范形式。</string>
+
+    <!-- 温度 -->
+    <string name="explain_convert_temperature_explanation">每种温标都是仿射关系：%1$s。换算按 34 位工作精度计算，仅在显示时四舍五入。</string>
+    <string name="explain_convert_temperature_var_celsius">摄氏度，%1$s</string>
+    <string name="explain_convert_temperature_var_fahrenheit">华氏度，%1$s</string>
+    <string name="explain_convert_temperature_var_kelvin">开尔文，热力学温度</string>
+
+    <!-- 引擎生成的说明文本，在 Compose 层按条目回退到英文 -->
+    <string name="explain_convert_acceleration_note_0" formatted="false">1 g₀ = 9.80665 m/s² 为精确值（标准重力，CGPM 1901）。</string>
+    <string name="explain_convert_acceleration_note_1" formatted="false">1 ft/s² = 0.3048 m/s² 为精确值，由 1 foot = 0.3048 m 得出。</string>
+    <string name="explain_convert_angle_note_0" formatted="false">180° = π rad，400 grad = 2π rad，1 turn = 2π rad。</string>
+    <string name="explain_convert_angle_note_1" formatted="false">1° = 60 角分 = 3600 角秒。</string>
+    <string name="explain_convert_angle_note_2" formatted="false">完全支持负角（顺时针）和超过一圈的角度。</string>
+    <string name="explain_convert_area_note_0" formatted="false">1 ha = 10 000 m²，1 acre = 4046.8564224 m² 为精确值（国际英亩）。</string>
+    <string name="explain_convert_area_note_1" formatted="false">平方英尺、平方码和平方英里的换算系数是相应线性系数的精确平方。</string>
+    <string name="explain_convert_datastorage_note_0" formatted="false">1 byte = 8 bits 为精确值：1 MB = 8 000 000 bits，1 MiB = 8 388 608 bits。</string>
+    <string name="explain_convert_datastorage_note_1" formatted="false">按 SI 规定，十进制前缀（kB、MB、GB）以 1000 递进；二进制前缀（KiB、MiB、GiB）以 1024 递进。</string>
+    <string name="explain_convert_datastorage_note_2" formatted="false">操作系统常以十进制标签显示二进制大小——请确认数值采用的是哪种约定。</string>
+    <string name="explain_convert_energy_note_0" formatted="false">1 kWh = 3 600 000 J，1 Wh = 3600 J 均为精确值。</string>
+    <string name="explain_convert_energy_note_1" formatted="false">营养标签上的食物卡路里等于一千卡（4184 J），并非小的热化学卡。</string>
+    <string name="explain_convert_energy_note_2" formatted="false">1 eV = 1.602176634×10⁻¹⁹ J 为精确值（SI 2019 年基本电荷定义）。</string>
+    <string name="explain_convert_flow_note_0" formatted="false">1 US gpm = 3.785411784 L/min = 6.30901964e-5 m³/s 为精确值；英制 gpm 更大（4.54609 L/min）。</string>
+    <string name="explain_convert_flow_note_1" formatted="false">1 m³/s = 1000 L/s = 60 000 L/min。</string>
+    <string name="explain_convert_flow_note_2" formatted="false">美制 gpm 用于管道和泵；cfs（ft³/s）用于河流和大流量。</string>
+    <string name="explain_convert_force_note_0" formatted="false">1 kgf = 9.80665 N 为精确值，由标准重力定义得出。</string>
+    <string name="explain_convert_force_note_1" formatted="false">1 lbf = 0.45359237 kg × 9.80665 m/s² = 4.4482216152605 N 为精确值。</string>
+    <string name="explain_convert_force_note_2" formatted="false">1 N = 100 000 dyn（1 dyn = 1e-5 N，CGS）。</string>
+    <string name="explain_convert_length_note_0" formatted="false">1 inch = 25.4 mm 为精确值；1 nautical mile = 1852 m 亦为精确值。</string>
+    <string name="explain_convert_length_note_1" formatted="false">天文单位、光年和秒差距采用 IAU 2012 精确定义。</string>
+    <string name="explain_convert_power_note_0" formatted="false">1 机械马力 = 550 ft·lbf/s = 745.69987158227022 W。</string>
+    <string name="explain_convert_power_note_1" formatted="false">1 metric hp（PS、cv）= 75 kgf·m/s = 735.49875 W——比机械马力约低 1.4%。</string>
+    <string name="explain_convert_power_note_2" formatted="false">1 BTU/h (IT) ≈ 0.293071 W，由 1 BTU_IT = 1055.05585262 J 除以 3600 s 得出。</string>
+    <string name="explain_convert_pressure_note_0" formatted="false">1 atm = 101 325 Pa，1 bar = 100 000 Pa 均为精确值。</string>
+    <string name="explain_convert_pressure_note_1" formatted="false">1 atm = 760 torr；1 torr = 101325/760 Pa 为精确值，等于 1 mmHg。</string>
+    <string name="explain_convert_pressure_note_2" formatted="false">1 psi = 4.4482216152605 N / 0.0254² m² = 6894.757293168361 Pa 为精确值。</string>
+    <string name="explain_convert_speed_note_0" formatted="false">1 m/s = 3.6 km/h 为精确值（km/h 定义为每 3600 s 行进 1000 m）。</string>
+    <string name="explain_convert_speed_note_1" formatted="false">1 knot = 1852 m/h 为精确值（1 nautical mile = 1852 m）。</string>
+    <string name="explain_convert_speed_note_2" formatted="false">1 mph = 0.44704 m/s 为精确值。</string>
+    <string name="explain_convert_temperature_note_0" formatted="false">0 °C = 32 °F = 273.15 K，且 −40 °C = −40 °F。</string>
+    <string name="explain_convert_temperature_note_1" formatted="false">绝对零度为 0 K = −273.15 °C = −459.67 °F；低于该值的输入会被拒绝。</string>
+    <string name="explain_convert_temperature_note_2" formatted="false">开尔文是热力学基本单位；相同的温度间隔为 1 K = 1 °C。</string>
+    <string name="explain_convert_time_note_0" formatted="false">月和年项为平均值：1 month = 30.436875 days，1 year = 365.2425 days（公历平均）。</string>
+    <string name="explain_convert_time_note_1" formatted="false">实际日历月为 28–31 天，日历年为 365 或 366 天——平均值仅用于估算。</string>
+    <string name="explain_convert_time_note_2" formatted="false">1 day = 24 h = 1440 min 为精确值；1 week = 7 days 亦为精确值。</string>
+    <string name="explain_convert_torque_note_0" formatted="false">力矩与能量量纲相同但属于不同的量：1 N·m 的力矩并不等于 1 J 的能量。</string>
+    <string name="explain_convert_torque_note_1" formatted="false">1 lbf·ft = 1.3558179483314004 N·m 为精确值（由 lbf 与英尺的精确定义相乘得出）。</string>
+    <string name="explain_convert_torque_note_2" formatted="false">1 lbf·in = 1/12 lbf·ft = 0.1129848290276167 N·m 为精确值。</string>
+    <string name="explain_convert_volume_note_0" formatted="false">1 US gallon = 3.785411784 L；1 Imperial gallon = 4.54609 L——两种加仑相差约 20%。</string>
+    <string name="explain_convert_volume_note_1" formatted="false">1 L = 1000 mL，1 m³ = 1000 L 均为精确值。</string>
+    <string name="explain_convert_volume_note_2" formatted="false">美制与英制的液量盎司、品脱、夸脱和加仑大小不同；换算前请确认所属组别。</string>
+    <string name="explain_convert_weight_note_0" formatted="false">这些单位度量的是质量而非力；这里的“重量”是日常用语中的质量。</string>
+    <string name="explain_convert_weight_note_1" formatted="false">1 lb = 0.45359237 kg 为精确值，1 oz = 1/16 lb = 0.028349523125 kg 亦为精确值。</string>
+    <string name="explain_convert_weight_note_2" formatted="false">1 stone = 14 lb，1 US short ton = 2000 lb；英制长吨（UK）为 2240 lb。</string>
+    <string name="explain_convert_roman_rule_i" formatted="false">从 V 和 X 中减去（IV = 4, IX = 9）</string>
+    <string name="explain_convert_roman_rule_x" formatted="false">从 L 和 C 中减去（XL = 40, XC = 90）</string>
+    <string name="explain_convert_roman_rule_c" formatted="false">从 D 和 M 中减去（CD = 400, CM = 900）</string>
+    <string name="explain_convert_roman_rule_never" formatted="false">从不做减法</string>
+    <string name="explain_convert_fuel_note_mpg_us" formatted="false">由美制加仑推算的升数：1 US gal = 3.785411784 L</string>
+    <string name="explain_convert_fuel_note_mpg_uk" formatted="false">由英制加仑推算的升数：1 Imp gal = 4.54609 L</string>
+    <string name="explain_convert_fuel_note_mi_l" formatted="false">由 1 mile = 1.609344 km 推算的升数</string>
+    <string name="explain_convert_ring_note_exact">与所列 %1$s %2$s mm 相差不超过 0.05 mm。</string>
+    <string name="explain_convert_ring_note_nearest">%1$s mm 比最近一行 %3$s %2$s mm（美制 %4$s，%5$s %6$s mm）。</string>
+    <string name="explain_convert_shoe_note_exact">测得的脚长与 %1$s mm 一行相符。</string>
+    <string name="explain_convert_shoe_note_nearest">%1$s mm %2$s %3$s mm 一行；合脚程度因品牌而异</string>
+
+    <!-- 设备限定 C/D：FormulaCard 正文与通用基准注记 -->
+    <string name="explain_convert_temperature_formula">开尔文值 = 数值 × 系数 + 偏移量</string>
+    <string name="explain_convert_cooking_formula">质量 = 体积 × 密度        体积 = 质量 ÷ 密度</string>
+    <string name="explain_convert_cooking_var_density_symbol">密度</string>
+    <string name="explain_convert_common_base_note">（基准：%1$s %2$s 每 %3$s）</string>
+    <!-- 补充：不可翻译的数值字面量（与 values/ 保持一致） -->
+</resources>

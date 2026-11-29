@@ -180,7 +180,9 @@ object PolynomialRoots {
         // Not a perfect square: the roots are irrational, so they are given in
         // radical form and their value is computed numerically.
         val twoA = Rat.of(2L) * a
-        val spread = discriminant.squareRootAsDouble() / twoA.toDouble()
+        // The radical is an unsigned distance from the centre. Dividing by the
+        // signed 2a reverses the labels when the leading coefficient is negative.
+        val spread = discriminant.squareRootAsDouble() / (Rat.of(2L) * a.abs()).toDouble()
         val spreadSquared = discriminant / (Rat.of(4L) * a * a)
         val radical = if (spreadSquared.isInteger()) {
             spreadSquared.toString()

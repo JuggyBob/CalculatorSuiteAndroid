@@ -1,4 +1,7 @@
 package com.calcsuite.ui.tools.algebra
+import android.content.Context
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,7 +15,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.algebra.RatioEngine
@@ -28,10 +34,21 @@ import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
+import com.calcsuite.ui.i18n.AlgebraDeviceExplanationProse
+import com.calcsuite.ui.i18n.localizedAlgebraNotes
+import com.calcsuite.ui.i18n.localizedAlgebraString
 import com.calcsuite.ui.tools.ToolArgs
 import java.math.BigDecimal
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.localizedEngineError
 
 private enum class RatioMode { Simplify, Scale, Split, UnknownPart, Combine, Compare }
+
+/** Checked BigInteger to Int narrowing: null when the value will not fit. */
+private fun java.math.BigInteger.toIntOrNull(): Int? {
+    val narrowed = toInt()
+    return if (narrowed.toBigInteger() == this) narrowed else null
+}
 
 private data class RatioOutcome(
     val label: String,
@@ -39,6 +56,7 @@ private data class RatioOutcome(
     val copyValue: String? = null,
     val caption: String? = null,
     val error: String? = null,
+    val errorL10n: EngineErrorMessage? = null,
     val rows: List<Pair<String, String>> = emptyList(),
     val steps: List<String> = emptyList(),
     val formula: String,
@@ -49,6 +67,7 @@ private data class RatioOutcome(
 fun RatioToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val context = LocalContext.current
 
     var modeName by rememberSaveable { mutableStateOf(RatioMode.Simplify.name) }
     val mode = RatioMode.valueOf(modeName)
@@ -64,30 +83,33 @@ fun RatioToolScreen(args: ToolArgs) {
     fun num(v: BigDecimal) = fmt.num(v, precision = maxOf(fmt.precision, 10))
 
     val outcome: RatioOutcome = remember(
-        fmt, mode, ratio, secondRatio, factor, total, decimals, knownIndex, knownValue, unknownIndex,
+        fmt, mode, ratio, secondRatio, factor, total, decimals, knownIndex, knownValue, unknownIndex, context,
     ) {
         when (mode) {
             RatioMode.Simplify -> {
                 val simplified = RatioEngine.simplify(ratio)
                 when (simplified) {
-                    is CalcResult.Err -> RatioOutcome("Simplified ratio", error = simplified.error.message, formula = "a : b = (a ÷ g) : (b ÷ g)")
+                    is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_simplified), error = simplified.error.message, errorL10n = simplified.error.l10n, formula = "a : b = (a ÷ g) : (b ÷ g)")
                     is CalcResult.Ok -> {
                         val result = simplified.value
                         RatioOutcome(
-                            label = "Simplified ratio",
+                            label = str(context, R.string.tools_algebra_ratio_simplified),
                             value = result.text,
                             copyValue = result.text,
-                            caption = "Divided by the greatest common divisor ${result.divisor}",
+                            caption = str(context, 
+                                R.string.tools_algebra_ratio_caption_divisor,
+                                result.divisor,
+                            ),
                             rows = buildList {
-                                add("Terms" to result.input.joinToString(" : ") { num(it) })
+                                add(str(context, R.string.tools_algebra_ratio_terms) to result.input.joinToString(" : ") { num(it) })
                                 if (result.scaleFactor != java.math.BigInteger.ONE) {
-                                    add("Integers after clearing decimals" to result.scaled.joinToString(" : "))
+                                    add(str(context, R.string.tools_algebra_ratio_integers_after_decimals) to result.scaled.joinToString(" : "))
                                 }
-                                add("Greatest common divisor" to result.divisor.toString())
+                                add(str(context, R.string.tools_algebra_ratio_greatest_common_divisor) to result.divisor.toString())
                             },
                             steps = result.steps,
                             formula = "a : b = (a ÷ g) : (b ÷ g),  g = gcd(a, b)",
-                            explanation = "Dividing every term by their greatest common divisor gives the smallest integers with the same ratio.",
+                            explanation = str(context, R.string.tools_algebra_ratio_explanation_simplify),
                         )
                     }
                 }
@@ -97,17 +119,20 @@ fun RatioToolScreen(args: ToolArgs) {
                 val parsed = RatioEngine.parse(ratio)
                 val factorValue = Num.parseOrNull(factor)
                 when {
-                    parsed is CalcResult.Err -> RatioOutcome("Scaled ratio", error = parsed.error.message, formula = "a : b → (k·a) : (k·b)")
-                    factorValue == null -> RatioOutcome("Scaled ratio", error = "Enter a valid scale factor", formula = "a : b → (k·a) : (k·b)")
+                    parsed is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_scaled), error = parsed.error.message, errorL10n = parsed.error.l10n, formula = "a : b → (k·a) : (k·b)")
+                    factorValue == null -> RatioOutcome(str(context, R.string.tools_algebra_ratio_scaled), error = str(context, R.string.tools_algebra_ratio_error_scale_factor), formula = "a : b → (k·a) : (k·b)")
                     else -> {
                         val ratioTerms = (parsed as CalcResult.Ok).value
                         val scaled = RatioEngine.scale(ratioTerms, factorValue)
                         when (scaled) {
-                            is CalcResult.Err -> RatioOutcome("Scaled ratio", error = scaled.error.message, formula = "a : b → (k·a) : (k·b)")
+                            is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_scaled), error = scaled.error.message, errorL10n = scaled.error.l10n, formula = "a : b → (k·a) : (k·b)")
                             is CalcResult.Ok -> {
                                 val equivalents = RatioEngine.equivalents(ratioTerms).valueOrNull()
                                 RatioOutcome(
-                                    label = "Ratio multiplied by ${num(factorValue)}",
+                                    label = str(context, 
+                                        R.string.tools_algebra_ratio_label_multiplied,
+                                        num(factorValue),
+                                    ),
                                     value = scaled.value.text,
                                     copyValue = scaled.value.text,
                                     rows = buildList {
@@ -115,11 +140,11 @@ fun RatioToolScreen(args: ToolArgs) {
                                             add("× 10" to pair.first.text)
                                             add("÷ 10" to pair.second.text)
                                         }
-                                        add("Simplified form" to (RatioEngine.simplify(ratioTerms).valueOrNull()?.text ?: "—"))
+                                        add(str(context, R.string.tools_algebra_ratio_simplified_form) to (RatioEngine.simplify(ratioTerms).valueOrNull()?.text ?: "—"))
                                     },
                                     steps = scaled.value.steps,
                                     formula = "a : b → (k · a) : (k · b)",
-                                    explanation = "Scaling multiplies every term by the same positive number, so the ratio keeps its value.",
+                                    explanation = str(context, R.string.tools_algebra_ratio_explanation_scale),
                                 )
                             }
                         }
@@ -130,38 +155,66 @@ fun RatioToolScreen(args: ToolArgs) {
             RatioMode.Split -> {
                 val parsed = RatioEngine.parse(ratio)
                 val totalValue = Num.parseOrNull(total)
-                val decimalPlaces = Num.parseIntOrNull(decimals)?.toInt()
+                val decimalPlaces = Num.parseIntOrNull(decimals)?.toIntOrNull()
                 when {
-                    parsed is CalcResult.Err -> RatioOutcome("Shares", error = parsed.error.message, formula = "shareᵢ = total × termᵢ ÷ Σterms")
-                    totalValue == null -> RatioOutcome("Shares", error = "Enter a valid total", formula = "shareᵢ = total × termᵢ ÷ Σterms")
+                    parsed is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_shares), error = parsed.error.message, errorL10n = parsed.error.l10n, formula = "shareᵢ = total × termᵢ ÷ Σterms")
+                    totalValue == null -> RatioOutcome(str(context, R.string.tools_algebra_ratio_shares), error = str(context, R.string.tools_algebra_ratio_error_total), formula = "shareᵢ = total × termᵢ ÷ Σterms")
                     decimalPlaces == null || decimalPlaces < 0 || decimalPlaces > 12 ->
-                        RatioOutcome("Shares", error = "Decimal places must be between 0 and 12", formula = "shareᵢ = total × termᵢ ÷ Σterms")
+                        RatioOutcome(str(context, R.string.tools_algebra_ratio_shares), error = str(context, R.string.tools_algebra_ratio_error_decimal_places), formula = "shareᵢ = total × termᵢ ÷ Σterms")
                     else -> {
                         val ratioTerms = (parsed as CalcResult.Ok).value
                         val split = RatioEngine.splitTotal(totalValue, ratioTerms, decimalPlaces)
                         when (split) {
-                            is CalcResult.Err -> RatioOutcome("Shares", error = split.error.message, formula = "shareᵢ = total × termᵢ ÷ Σterms")
+                            is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_shares), error = split.error.message, errorL10n = split.error.l10n, formula = "shareᵢ = total × termᵢ ÷ Σterms")
                             is CalcResult.Ok -> {
                                 val result = split.value
                                 val shareTotal = result.shares.fold(BigDecimal.ZERO) { acc, share -> acc.add(share) }
                                 RatioOutcome(
-                                    label = "Split ${num(totalValue)} in the ratio ${ratioTerms.joinToString(" : ") { num(it) }}",
+                                    label = str(context, 
+                                        R.string.tools_algebra_ratio_label_split,
+                                        num(totalValue),
+                                        ratioTerms.joinToString(" : ") { num(it) },
+                                    ),
                                     value = result.shares.joinToString(" + ") { num(it) },
                                     copyValue = result.shares.joinToString(", ") { Num.formatForCopy(it) },
                                     caption = when {
                                         result.unallocatedRemainder.signum() != 0 ->
-                                            "Shares add up to ${num(shareTotal)}; ${num(result.unallocatedRemainder)} cannot be shown with $decimalPlaces decimal place(s)"
+                                            pluralStr(context, 
+                                                R.plurals.tools_algebra_ratio_caption_unallocated,
+                                                decimalPlaces,
+                                                num(shareTotal),
+                                                num(result.unallocatedRemainder),
+                                                decimalPlaces,
+                                            )
                                         !result.exactDivision ->
-                                            "The ${num(result.remainderDistributed)} remainder was handed out one unit at a time"
-                                        else -> "The shares add up to exactly ${num(shareTotal)}"
+                                            str(context, 
+                                                R.string.tools_algebra_ratio_caption_remainder,
+                                                num(result.remainderDistributed),
+                                            )
+                                        else -> str(context, 
+                                            R.string.tools_algebra_ratio_caption_exact_shares,
+                                            num(shareTotal),
+                                        )
                                     },
                                     rows = result.shares.mapIndexed { index, share ->
                                         val term = ratioTerms.getOrNull(index)
-                                        "Share ${index + 1}${if (term != null) " (term ${num(term)})" else ""}" to num(share)
+                                        val label = if (term == null) {
+                                            str(context, 
+                                                R.string.tools_algebra_ratio_share,
+                                                index + 1,
+                                            )
+                                        } else {
+                                            str(context, 
+                                                R.string.tools_algebra_ratio_share_term,
+                                                index + 1,
+                                                num(term),
+                                            )
+                                        }
+                                        label to num(share)
                                     },
                                     steps = result.steps,
                                     formula = "shareᵢ = total × termᵢ ÷ (Σ of all terms)",
-                                    explanation = "Every share is proportional to its term; a remainder is distributed one unit at a time, largest fractional part first.",
+                                    explanation = str(context, R.string.tools_algebra_ratio_explanation_split),
                                 )
                             }
                         }
@@ -172,13 +225,13 @@ fun RatioToolScreen(args: ToolArgs) {
             RatioMode.UnknownPart -> {
                 val parsed = RatioEngine.parse(ratio)
                 val known = Num.parseOrNull(knownValue)
-                val known1Based = Num.parseIntOrNull(knownIndex)?.toInt()
-                val unknown1Based = Num.parseIntOrNull(unknownIndex)?.toInt()
+                val known1Based = Num.parseIntOrNull(knownIndex)?.toIntOrNull()
+                val unknown1Based = Num.parseIntOrNull(unknownIndex)?.toIntOrNull()
                 when {
-                    parsed is CalcResult.Err -> RatioOutcome("Unknown share", error = parsed.error.message, formula = "share = known × term ÷ knownTerm")
-                    known == null -> RatioOutcome("Unknown share", error = "Enter a valid known share", formula = "share = known × term ÷ knownTerm")
+                    parsed is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_unknown_share), error = parsed.error.message, errorL10n = parsed.error.l10n, formula = "share = known × term ÷ knownTerm")
+                    known == null -> RatioOutcome(str(context, R.string.tools_algebra_ratio_unknown_share), error = str(context, R.string.tools_algebra_ratio_error_known_share), formula = "share = known × term ÷ knownTerm")
                     known1Based == null || unknown1Based == null ->
-                        RatioOutcome("Unknown share", error = "Term numbers must be whole numbers", formula = "share = known × term ÷ knownTerm")
+                        RatioOutcome(str(context, R.string.tools_algebra_ratio_unknown_share), error = str(context, R.string.tools_algebra_ratio_error_terms_whole), formula = "share = known × term ÷ knownTerm")
                     else -> {
                         val ratioTerms = (parsed as CalcResult.Ok).value
                         val result = RatioEngine.unknownPart(
@@ -188,21 +241,25 @@ fun RatioToolScreen(args: ToolArgs) {
                             unknown1Based - 1,
                         )
                         when (result) {
-                            is CalcResult.Err -> RatioOutcome("Unknown share", error = result.error.message, formula = "share = known × term ÷ knownTerm")
+                            is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_unknown_share), error = result.error.message, errorL10n = result.error.l10n, formula = "share = known × term ÷ knownTerm")
                             is CalcResult.Ok -> {
                                 val value = result.value
                                 RatioOutcome(
-                                    label = "Term ${unknown1Based} of the ratio ${ratioTerms.joinToString(" : ") { num(it) }}",
+                                    label = str(context, 
+                                        R.string.tools_algebra_ratio_label_term,
+                                        unknown1Based,
+                                        ratioTerms.joinToString(" : ") { num(it) },
+                                    ),
                                     value = num(value.value),
                                     copyValue = Num.formatForCopy(value.value),
                                     caption = value.verification,
                                     rows = listOf(
-                                        "One ratio unit" to num(value.unit),
-                                        "Known term ${known1Based}" to num(known),
+                                        str(context, R.string.tools_algebra_ratio_one_unit) to num(value.unit),
+                                        str(context, R.string.tools_algebra_ratio_known_term, known1Based) to num(known),
                                     ),
-                                    steps = value.steps + "Verification: ${value.verification}",
+                                    steps = value.steps,
                                     formula = "unknown share = known share × its term ÷ the known term",
-                                    explanation = "A ratio fixes how many units each term represents; knowing any one share reveals the unit size.",
+                                    explanation = str(context, R.string.tools_algebra_ratio_explanation_unknown),
                                 )
                             }
                         }
@@ -214,29 +271,32 @@ fun RatioToolScreen(args: ToolArgs) {
                 val first = RatioEngine.parse(ratio)
                 val second = RatioEngine.parse(secondRatio)
                 when {
-                    first is CalcResult.Err -> RatioOutcome("Combined ratio", error = first.error.message, formula = "a : b  and  b : c  →  a : b : c")
-                    second is CalcResult.Err -> RatioOutcome("Combined ratio", error = second.error.message, formula = "a : b  and  b : c  →  a : b : c")
+                    first is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_combined), error = first.error.message, errorL10n = first.error.l10n, formula = "a : b  and  b : c  →  a : b : c")
+                    second is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_combined), error = second.error.message, errorL10n = second.error.l10n, formula = "a : b  and  b : c  →  a : b : c")
                     else -> {
                         val firstTerms = (first as CalcResult.Ok).value
                         val secondTerms = (second as CalcResult.Ok).value
                         val combined = RatioEngine.combine(firstTerms, secondTerms)
                         when (combined) {
-                            is CalcResult.Err -> RatioOutcome("Combined ratio", error = combined.error.message, formula = "a : b  and  b : c  →  a : b : c")
+                            is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_combined), error = combined.error.message, errorL10n = combined.error.l10n, formula = "a : b  and  b : c  →  a : b : c")
                             is CalcResult.Ok -> {
                                 val result = combined.value
                                 RatioOutcome(
-                                    label = "Chained ratio",
+                                    label = str(context, R.string.tools_algebra_ratio_chained),
                                     value = result.text,
                                     copyValue = result.text,
-                                    caption = "${result.left.joinToString(" : ")} chained with " +
-                                        "${result.right.joinToString(" : ")} through their linking term",
+                                    caption = str(context, 
+                                        R.string.tools_algebra_ratio_caption_chained,
+                                        result.left.joinToString(" : "),
+                                        result.right.joinToString(" : "),
+                                    ),
                                     rows = listOf(
-                                        "First ratio rescaled" to result.leftScaled.joinToString(" : "),
-                                        "Second ratio rescaled" to result.rightScaled.joinToString(" : "),
+                                        str(context, R.string.tools_algebra_ratio_first_rescaled) to result.leftScaled.joinToString(" : "),
+                                        str(context, R.string.tools_algebra_ratio_second_rescaled) to result.rightScaled.joinToString(" : "),
                                     ),
                                     steps = result.steps,
                                     formula = "a : b  and  b : c  →  a : b : c",
-                                    explanation = "The last term of the first ratio and the first term of the second describe the same quantity, so both ratios are rescaled to that common value before merging.",
+                                    explanation = str(context, R.string.tools_algebra_ratio_explanation_combine),
                                 )
                             }
                         }
@@ -248,31 +308,31 @@ fun RatioToolScreen(args: ToolArgs) {
                 val first = RatioEngine.parse(ratio)
                 val second = RatioEngine.parse(secondRatio)
                 when {
-                    first is CalcResult.Err -> RatioOutcome("Comparison", error = first.error.message, formula = "compare cross products: a × d vs c × b")
-                    second is CalcResult.Err -> RatioOutcome("Comparison", error = second.error.message, formula = "compare cross products: a × d vs c × b")
+                    first is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_comparison), error = first.error.message, errorL10n = first.error.l10n, formula = "compare cross products: a × d vs c × b")
+                    second is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_comparison), error = second.error.message, errorL10n = second.error.l10n, formula = "compare cross products: a × d vs c × b")
                     else -> {
                         val firstTerms = (first as CalcResult.Ok).value
                         val secondTerms = (second as CalcResult.Ok).value
                         val compared = RatioEngine.compare(firstTerms, secondTerms)
                         when (compared) {
-                            is CalcResult.Err -> RatioOutcome("Comparison", error = compared.error.message, formula = "compare cross products: a × d vs c × b")
+                            is CalcResult.Err -> RatioOutcome(str(context, R.string.tools_algebra_ratio_comparison), error = compared.error.message, errorL10n = compared.error.l10n, formula = "compare cross products: a × d vs c × b")
                             is CalcResult.Ok -> {
                                 val result = compared.value
                                 RatioOutcome(
-                                    label = "Comparison",
+                                    label = str(context, R.string.tools_algebra_ratio_comparison),
                                     value = when (result.relation) {
-                                        RatioEngine.RatioRelation.Less -> "First ratio is smaller"
-                                        RatioEngine.RatioRelation.Equal -> "The ratios are equal"
-                                        RatioEngine.RatioRelation.Greater -> "First ratio is greater"
+                                        RatioEngine.RatioRelation.Less -> str(context, R.string.tools_algebra_ratio_relation_less)
+                                        RatioEngine.RatioRelation.Equal -> str(context, R.string.tools_algebra_ratio_relation_equal)
+                                        RatioEngine.RatioRelation.Greater -> str(context, R.string.tools_algebra_ratio_relation_greater)
                                     },
                                     caption = result.detail,
                                     rows = listOf(
-                                        "First ratio as a decimal" to num(result.leftValue),
-                                        "Second ratio as a decimal" to num(result.rightValue),
+                                        str(context, R.string.tools_algebra_ratio_first_decimal) to num(result.leftValue),
+                                        str(context, R.string.tools_algebra_ratio_second_decimal) to num(result.rightValue),
                                     ),
                                     steps = result.steps,
                                     formula = "a : b ⋛ c : d  ⟺  a × d ⋛ c × b",
-                                    explanation = "The verdict uses exact cross multiplication; the decimal values are rounded to 12 significant digits for display.",
+                                    explanation = str(context, R.string.tools_algebra_ratio_explanation_compare),
                                 )
                             }
                         }
@@ -292,24 +352,24 @@ fun RatioToolScreen(args: ToolArgs) {
             TextButton(onClick = {
                 ratio = "12 : 18"; secondRatio = "2 : 3"; factor = "10"; total = "100"
                 decimals = "2"; knownIndex = "1"; knownValue = "40"; unknownIndex = "2"
-            }) { Text("Reset") }
+            }) { Text(stringResource(R.string.tools_algebra_reset)) }
         },
     ) {
         SegmentedChoice(
             options = listOf(
-                RatioMode.Simplify.name to "Simplify",
-                RatioMode.Scale.name to "Scale",
-                RatioMode.Split.name to "Split total",
+                RatioMode.Simplify.name to stringResource(R.string.tools_algebra_ratio_mode_simplify),
+                RatioMode.Scale.name to stringResource(R.string.tools_algebra_ratio_mode_scale),
+                RatioMode.Split.name to stringResource(R.string.tools_algebra_ratio_mode_split_total),
             ),
             selected = modeName,
             onSelect = { modeName = it },
-            label = "Mode",
+            label = stringResource(R.string.tools_algebra_mode),
         )
         SegmentedChoice(
             options = listOf(
-                RatioMode.UnknownPart.name to "Unknown part",
-                RatioMode.Combine.name to "Combine",
-                RatioMode.Compare.name to "Compare",
+                RatioMode.UnknownPart.name to stringResource(R.string.tools_algebra_ratio_mode_unknown_part),
+                RatioMode.Combine.name to stringResource(R.string.tools_algebra_ratio_mode_combine),
+                RatioMode.Compare.name to stringResource(R.string.tools_algebra_ratio_mode_compare),
             ),
             selected = modeName,
             onSelect = { modeName = it },
@@ -317,86 +377,116 @@ fun RatioToolScreen(args: ToolArgs) {
 
         when (mode) {
             RatioMode.Simplify -> PlainField(
-                label = "Ratio",
+                label = stringResource(R.string.tools_algebra_ratio_label),
                 value = ratio,
                 onValueChange = { ratio = it },
                 placeholder = "12 : 18",
-                error = (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message,
+                error = localizedEngineError((RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.l10n, (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message),
                 monospace = true,
             )
             RatioMode.Scale -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PlainField(
-                    label = "Ratio",
+                    label = stringResource(R.string.tools_algebra_ratio_label),
                     value = ratio,
                     onValueChange = { ratio = it },
                     placeholder = "12 : 18",
-                    error = (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message,
+                    error = localizedEngineError((RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.l10n, (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message),
                     monospace = true,
                 )
-                NumberField("Scale factor", factor, { factor = it }, error = if (Num.parseOrNull(factor) == null) "Enter a valid number" else null)
+                NumberField(
+                    stringResource(R.string.tools_algebra_ratio_scale_factor),
+                    factor,
+                    { factor = it },
+                    error = if (Num.parseOrNull(factor) == null) stringResource(R.string.tools_algebra_error_valid_number) else null,
+                )
             }
             RatioMode.Split -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PlainField(
-                    label = "Ratio",
+                    label = stringResource(R.string.tools_algebra_ratio_label),
                     value = ratio,
                     onValueChange = { ratio = it },
                     placeholder = "2 : 3",
-                    error = (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message,
+                    error = localizedEngineError((RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.l10n, (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message),
                     monospace = true,
                 )
-                NumberField("Total to split", total, { total = it }, error = if (Num.parseOrNull(total) == null) "Enter a valid number" else null)
                 NumberField(
-                    label = "Decimal places for money",
+                    stringResource(R.string.tools_algebra_ratio_total_to_split),
+                    total,
+                    { total = it },
+                    error = if (Num.parseOrNull(total) == null) stringResource(R.string.tools_algebra_error_valid_number) else null,
+                )
+                NumberField(
+                    label = stringResource(R.string.tools_algebra_ratio_decimal_places_money),
                     value = decimals,
                     onValueChange = { decimals = it },
                     integerOnly = true,
-                    error = if (Num.parseIntOrNull(decimals) == null) "Enter a whole number" else null,
+                    error = if (Num.parseIntOrNull(decimals) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
                 )
             }
             RatioMode.UnknownPart -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PlainField(
-                    label = "Ratio",
+                    label = stringResource(R.string.tools_algebra_ratio_label),
                     value = ratio,
                     onValueChange = { ratio = it },
                     placeholder = "2 : 3",
-                    error = (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message,
+                    error = localizedEngineError((RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.l10n, (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message),
                     monospace = true,
                 )
-                NumberField("Known term number (1-based)", knownIndex, { knownIndex = it }, integerOnly = true, error = if (Num.parseIntOrNull(knownIndex) == null) "Enter a whole number" else null)
-                NumberField("Known share", knownValue, { knownValue = it }, error = if (Num.parseOrNull(knownValue) == null) "Enter a valid number" else null)
-                NumberField("Unknown term number (1-based)", unknownIndex, { unknownIndex = it }, integerOnly = true, error = if (Num.parseIntOrNull(unknownIndex) == null) "Enter a whole number" else null)
+                NumberField(
+                    stringResource(R.string.tools_algebra_ratio_known_term_number),
+                    knownIndex,
+                    { knownIndex = it },
+                    integerOnly = true,
+                    error = if (Num.parseIntOrNull(knownIndex) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
+                )
+                NumberField(
+                    stringResource(R.string.tools_algebra_ratio_known_share),
+                    knownValue,
+                    { knownValue = it },
+                    error = if (Num.parseOrNull(knownValue) == null) stringResource(R.string.tools_algebra_error_valid_number) else null,
+                )
+                NumberField(
+                    stringResource(R.string.tools_algebra_ratio_unknown_term_number),
+                    unknownIndex,
+                    { unknownIndex = it },
+                    integerOnly = true,
+                    error = if (Num.parseIntOrNull(unknownIndex) == null) stringResource(R.string.tools_algebra_error_whole_number) else null,
+                )
             }
             RatioMode.Combine, RatioMode.Compare -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PlainField(
-                    label = "First ratio",
+                    label = stringResource(R.string.tools_algebra_ratio_first_ratio),
                     value = ratio,
                     onValueChange = { ratio = it },
                     placeholder = "1 : 2",
-                    error = (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message,
+                    error = localizedEngineError((RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.l10n, (RatioEngine.parse(ratio) as? CalcResult.Err)?.error?.message),
                     monospace = true,
                 )
                 PlainField(
-                    label = "Second ratio",
+                    label = stringResource(R.string.tools_algebra_ratio_second_ratio),
                     value = secondRatio,
                     onValueChange = { secondRatio = it },
                     placeholder = "2 : 3",
-                    error = (RatioEngine.parse(secondRatio) as? CalcResult.Err)?.error?.message,
+                    error = localizedEngineError((RatioEngine.parse(secondRatio) as? CalcResult.Err)?.error?.l10n, (RatioEngine.parse(secondRatio) as? CalcResult.Err)?.error?.message),
                     monospace = true,
                 )
             }
         }
 
+        val localizedCaption = outcome.caption?.let {
+            localizedAlgebraString(it, AlgebraDeviceExplanationProse::ratio)
+        }
         ResultCard(
             label = outcome.label,
             value = outcome.value,
-            caption = outcome.caption,
-            error = outcome.error,
+            caption = localizedCaption,
+            error = localizedEngineError(outcome.errorL10n, outcome.error),
             onCopy = { copy(it, outcome.label) },
             copyValue = outcome.copyValue,
             onSave = outcome.copyValue?.let { text ->
                 {
                     args.onRecord(
-                        "${ratioModeLabel(mode)}: ${if (mode == RatioMode.Combine || mode == RatioMode.Compare) "$ratio vs $secondRatio" else ratio}",
+                        "${ratioModeLabel(context, mode)}: ${if (mode == RatioMode.Combine || mode == RatioMode.Compare) "$ratio vs $secondRatio" else ratio}",
                         text,
                     )
                 }
@@ -409,34 +499,49 @@ fun RatioToolScreen(args: ToolArgs) {
             }
         }
 
-        if (outcome.steps.isNotEmpty()) {
-            StepsCard(outcome.steps)
+        val localizedSteps = localizedAlgebraNotes(outcome.steps, AlgebraDeviceExplanationProse::ratio)
+            .toMutableList()
+        if (mode == RatioMode.UnknownPart && localizedCaption != null) {
+            localizedSteps += stringResource(
+                R.string.tools_algebra_ratio_step_verification,
+                localizedCaption,
+            )
+        }
+        if (localizedSteps.isNotEmpty()) {
+            StepsCard(localizedSteps)
         }
 
         FormulaCard(formula = outcome.formula, explanation = outcome.explanation)
 
         if (mode == RatioMode.Combine) {
-            InfoNote("Combining needs a shared linking quantity: the last term of the first ratio represents the same thing as the first term of the second.")
+            InfoNote(stringResource(R.string.tools_algebra_ratio_note_combine))
         }
         if (mode == RatioMode.Compare) {
-            InfoNote("Ratios are compared as fractions (a ÷ b); no tolerance is needed because the cross products are exact.")
+            InfoNote(stringResource(R.string.tools_algebra_ratio_note_compare))
         }
 
         ExplanationCards(
             AlgebraExplanationsBasic.ratioExplanation(
                 modeName = mode.name,
-                steps = outcome.steps,
-                verification = if (mode == RatioMode.UnknownPart) outcome.caption else null,
+                steps = localizedSteps,
+                verification = if (mode == RatioMode.UnknownPart) localizedCaption else null,
             ),
         )
     }
 }
 
-private fun ratioModeLabel(mode: RatioMode): String = when (mode) {
-    RatioMode.Simplify -> "simplify"
-    RatioMode.Scale -> "scale"
-    RatioMode.Split -> "split total"
-    RatioMode.UnknownPart -> "unknown part"
-    RatioMode.Combine -> "combine"
-    RatioMode.Compare -> "compare"
+private fun ratioModeLabel(context: android.content.Context, mode: RatioMode): String = when (mode) {
+    RatioMode.Simplify -> str(context, R.string.tools_algebra_ratio_saved_simplify)
+    RatioMode.Scale -> str(context, R.string.tools_algebra_ratio_saved_scale)
+    RatioMode.Split -> str(context, R.string.tools_algebra_ratio_saved_split)
+    RatioMode.UnknownPart -> str(context, R.string.tools_algebra_ratio_saved_unknown)
+    RatioMode.Combine -> str(context, R.string.tools_algebra_ratio_saved_combine)
+    RatioMode.Compare -> str(context, R.string.tools_algebra_ratio_saved_compare)
 }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)
+
+
+private fun pluralStr(context: Context, @PluralsRes id: Int, quantity: Int, vararg args: Any): String = context.resources.getQuantityString(id, quantity, *args)

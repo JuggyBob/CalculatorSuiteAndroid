@@ -34,8 +34,19 @@ sealed interface NoteBlock {
  */
 object ReleaseNotes {
 
+    /** A cap on remote note text and on the blocks drawn from it. */
+    const val MAX_NOTE_CHARS = 20_000
+    const val MAX_BLOCKS = 200
+
     /** The notes of a release, as the blocks the screen draws. */
     fun parse(markdown: String): List<NoteBlock> {
+        // Release notes are remote text. Bound the work before parsing and
+        // composing it, so a huge document cannot stall the main thread.
+        val bounded = if (markdown.length > MAX_NOTE_CHARS) {
+            markdown.substring(0, MAX_NOTE_CHARS)
+        } else {
+            markdown
+        }
         val blocks = mutableListOf<NoteBlock>()
         val paragraph = mutableListOf<String>()
         fun flushParagraph() {
@@ -44,7 +55,8 @@ object ReleaseNotes {
             paragraph.clear()
             if (text.isNotEmpty()) blocks.add(NoteBlock.Paragraph(inline(text)))
         }
-        for (raw in markdown.lines()) {
+        for (raw in bounded.lines()) {
+            if (blocks.size >= MAX_BLOCKS) break
             val line = raw.trimEnd()
             val trimmed = line.trim()
             if (trimmed.isEmpty()) {
@@ -70,8 +82,8 @@ object ReleaseNotes {
             }
             paragraph.add(trimmed)
         }
-        flushParagraph()
-        return blocks
+        if (blocks.size < MAX_BLOCKS) flushParagraph()
+        return blocks.take(MAX_BLOCKS)
     }
 
     /** The level of the heading and the text after the marker, when there is one. */

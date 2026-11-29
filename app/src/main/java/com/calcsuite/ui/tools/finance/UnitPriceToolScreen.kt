@@ -17,20 +17,24 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.finance.Measure
 import com.calcsuite.engine.finance.ProductInput
 import com.calcsuite.engine.finance.PriceUnit
+import com.calcsuite.engine.finance.UnitPriceComparison
 import com.calcsuite.engine.finance.UnitPriceEngine
 import com.calcsuite.ui.components.ErrorNotice
+import com.calcsuite.ui.components.ExplanationCards
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.Option
@@ -45,6 +49,12 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.i18n.FinanceExplanationProse
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedEngineString
+import com.calcsuite.ui.i18n.localizedFinanceError
+import com.calcsuite.ui.i18n.localizedMeasure
+import com.calcsuite.ui.i18n.localizedPriceUnit
 import java.math.BigDecimal
 
 /** One editable product line, serialised for [rememberSaveable]. */
@@ -92,6 +102,9 @@ private fun defaultUnitFor(dimension: Measure): PriceUnit = when (dimension) {
     Measure.LENGTH -> PriceUnit.METRE
 }
 
+/** A practical cap on comparison rows so a pasted list cannot grow forever. */
+private const val MAX_PRODUCTS = 50
+
 /**
  * "Which pack is actually cheaper?" — several products are normalised to the
  * same comparison unit (per kg, per L, per item, per m) and ranked by unit
@@ -102,6 +115,7 @@ private fun defaultUnitFor(dimension: Measure): PriceUnit = when (dimension) {
 fun UnitPriceToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val unitPriceCopyLabel = stringResource(R.string.tools_finance_unit_price_clipboard_label)
 
     var dimensionId by rememberSaveable { mutableStateOf(Measure.MASS.id) }
     var forms by rememberSaveable(stateSaver = ProductListSaver) {
@@ -115,15 +129,23 @@ fun UnitPriceToolScreen(args: ToolArgs) {
         val quantity = Num.parseOrNull(form.quantity)
         val discountText = form.discount.trim()
         val discount = if (discountText.isEmpty()) BigDecimal.ZERO else Num.parseOrNull(discountText)
-        val priceError = if (form.price.isNotBlank() && price == null) "Enter a valid price" else null
-        val quantityError = if (form.quantity.isNotBlank() && quantity == null) "Enter a valid quantity" else null
-        val discountError = if (discountText.isNotEmpty() && discount == null) "Enter a valid percentage" else null
+        val priceError = if (form.price.isNotBlank() && price == null) {
+            stringResource(R.string.tools_finance_unit_price_error_price)
+        } else null
+        val quantityError = if (form.quantity.isNotBlank() && quantity == null) {
+            stringResource(R.string.tools_finance_unit_price_error_quantity)
+        } else null
+        val discountError = if (discountText.isNotEmpty() && discount == null) {
+            stringResource(R.string.tools_finance_error_valid_percentage)
+        } else null
         val input = if (
             price != null && quantity != null && discount != null &&
             priceError == null && quantityError == null && discountError == null
         ) {
             ProductInput(
-                name = form.name.trim().ifBlank { "Product ${index + 1}" },
+                name = form.name.trim().ifBlank {
+                    stringResource(R.string.tools_finance_unit_price_product, index + 1)
+                },
                 price = price,
                 quantity = quantity,
                 unit = unit,
@@ -137,11 +159,22 @@ fun UnitPriceToolScreen(args: ToolArgs) {
     val inputs = prepared.mapNotNull { it.input }
 
     val comparison = if (inputs.isEmpty()) null else UnitPriceEngine.compare(dimension, inputs)
-    val unitOptions = remember {
-        PriceUnit.entries.map { unit ->
-            Option(unit.id, unit.label, group = unit.measure.label, symbol = unit.symbol)
-        }
+    val unitOptions = PriceUnit.entries.map { unit ->
+        Option(unit.id, localizedPriceUnit(unit), group = localizedMeasure(unit.measure), symbol = unit.symbol)
     }
+
+    // Explainer fields resolved at this seam; product editors, ranked rows and
+    // rejected-product notices stay outside the shared card.
+    val unitPriceBest = (comparison as? CalcResult.Ok<UnitPriceComparison>)?.value?.best
+    val unitPriceFormula = stringResource(R.string.explain_finance_unit_price_formula)
+    val unitPriceMethod = stringResource(R.string.explain_finance_unit_price_explanation)
+    val unitPriceConditions = listOf(
+        stringResource(R.string.tools_finance_unit_price_dimension_note),
+        localizedEngineString(
+            FinanceExplanationProse.text(UnitPriceEngine.CROSS_DIMENSION_NOTE),
+            UnitPriceEngine.CROSS_DIMENSION_NOTE,
+        ),
+    )
 
     ToolScaffold(
         title = args.tool.title,
@@ -151,26 +184,25 @@ fun UnitPriceToolScreen(args: ToolArgs) {
         onToggleFavorite = args.onToggleFavorite,
     ) {
         SegmentedChoice(
-            options = Measure.entries.map { it.id to it.label },
+            options = Measure.entries.map { it.id to localizedMeasure(it) },
             selected = dimensionId,
             onSelect = { dimensionId = it },
-            label = "Compare prices by",
+            label = stringResource(R.string.tools_finance_unit_price_compare_by),
         )
-        InfoNote(
-            "Only rank products with the same dimension: mass (per kg), volume (per L), " +
-                "count (per item) or length (per m).",
-        )
+        InfoNote(stringResource(R.string.tools_finance_unit_price_dimension_note))
 
         forms.forEachIndexed { index, form ->
-            SectionCard(title = "Product ${index + 1}") {
+            SectionCard(
+                title = stringResource(R.string.tools_finance_unit_price_product, index + 1),
+            ) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     PlainField(
-                        label = "Name (optional)",
+                        label = stringResource(R.string.tools_finance_unit_price_name),
                         value = form.name,
                         onValueChange = { value ->
                             forms = forms.toMutableList().also { it[index] = form.copy(name = value) }
                         },
-                        placeholder = "e.g. Flour",
+                        placeholder = stringResource(R.string.tools_finance_unit_price_name_placeholder),
                         modifier = Modifier.weight(1f),
                     )
                     IconButton(
@@ -181,7 +213,10 @@ fun UnitPriceToolScreen(args: ToolArgs) {
                     ) {
                         Icon(
                             Icons.Filled.Close,
-                            contentDescription = "Remove product ${index + 1}",
+                            contentDescription = stringResource(
+                                R.string.tools_finance_unit_price_remove_cd,
+                                index + 1,
+                            ),
                         )
                     }
                 }
@@ -190,7 +225,7 @@ fun UnitPriceToolScreen(args: ToolArgs) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     NumberField(
-                        label = "Price",
+                        label = stringResource(R.string.tools_finance_unit_price_price),
                         value = form.price,
                         onValueChange = { value ->
                             forms = forms.toMutableList().also { it[index] = form.copy(price = value) }
@@ -200,7 +235,7 @@ fun UnitPriceToolScreen(args: ToolArgs) {
                         error = prepared[index].priceError,
                     )
                     NumberField(
-                        label = "Quantity",
+                        label = stringResource(R.string.tools_finance_unit_price_quantity),
                         value = form.quantity,
                         onValueChange = { value ->
                             forms = forms.toMutableList().also { it[index] = form.copy(quantity = value) }
@@ -211,7 +246,7 @@ fun UnitPriceToolScreen(args: ToolArgs) {
                     )
                 }
                 SelectField(
-                    label = "Unit",
+                    label = stringResource(R.string.tools_finance_unit_price_unit),
                     options = unitOptions,
                     selected = form.unitId,
                     onSelect = { value ->
@@ -219,7 +254,7 @@ fun UnitPriceToolScreen(args: ToolArgs) {
                     },
                 )
                 NumberField(
-                    label = "Discount (optional)",
+                    label = stringResource(R.string.tools_finance_unit_price_discount),
                     value = form.discount,
                     onValueChange = { value ->
                         forms = forms.toMutableList().also { it[index] = form.copy(discount = value) }
@@ -233,40 +268,61 @@ fun UnitPriceToolScreen(args: ToolArgs) {
 
         OutlinedButton(
             onClick = {
-                forms = forms + ProductForm(unitId = defaultUnitFor(dimension).id)
+                if (forms.size < MAX_PRODUCTS) {
+                    forms = forms + ProductForm(unitId = defaultUnitFor(dimension).id)
+                }
             },
+            enabled = forms.size < MAX_PRODUCTS,
         ) {
             Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Add product")
+            Text(stringResource(R.string.tools_finance_unit_price_add_product))
         }
 
         when (comparison) {
-            null -> InfoNote("Enter a price and quantity for at least one product.")
+            null -> InfoNote(stringResource(R.string.tools_finance_unit_price_empty))
 
-            is CalcResult.Err -> ErrorNotice(comparison.error.message)
+            is CalcResult.Err -> ErrorNotice(
+                localizedFinanceError(comparison.error.l10n, comparison.error.message)
+                    ?: comparison.error.message,
+            )
 
             is CalcResult.Ok -> {
                 val value = comparison.value
                 val best = value.best
                 if (best != null) {
+                    val savedTitle = pluralStringResource(
+                        R.plurals.tools_finance_unit_price_saved_title,
+                        value.rows.size,
+                        value.rows.size,
+                        localizedMeasure(value.dimension).lowercase(),
+                    )
+                    val savedBest = stringResource(
+                        R.string.tools_finance_unit_price_saved_best,
+                        best.product.name,
+                        fmt.num(best.unitPrice, precision = maxOf(fmt.precision, 8)),
+                        value.dimension.baseSymbol,
+                    )
                     ResultCard(
-                        label = "Best value",
+                        label = stringResource(R.string.tools_finance_unit_price_best_value),
                         value = fmt.num(best.unitPrice, precision = maxOf(fmt.precision, 8)),
-                        unit = "per ${value.dimension.baseSymbol}",
-                        caption = "${best.product.name}: ${fmt.num(best.effectivePrice)} for " +
-                            "${fmt.num(best.product.quantity)} ${best.product.unit.symbol} " +
-                            "= ${fmt.num(best.quantityInBase, precision = maxOf(fmt.precision, 8))} " +
-                            "${value.dimension.baseSymbol}",
-                        onCopy = { copy(it, "Unit price") },
+                        unit = stringResource(
+                            R.string.tools_finance_unit_price_per_base,
+                            value.dimension.baseSymbol,
+                        ),
+                        caption = stringResource(
+                            R.string.tools_finance_unit_price_best_caption,
+                            best.product.name,
+                            fmt.num(best.effectivePrice),
+                            fmt.num(best.product.quantity),
+                            best.product.unit.symbol,
+                            fmt.num(best.quantityInBase, precision = maxOf(fmt.precision, 8)),
+                            value.dimension.baseSymbol,
+                        ),
+                        onCopy = { copy(it, unitPriceCopyLabel) },
                         copyValue = Num.formatForCopy(best.unitPrice),
                         onSave = {
-                            args.onRecord(
-                                "${value.rows.size} products compared by ${value.dimension.label.lowercase()}",
-                                "Best: ${best.product.name} at " +
-                                    "${fmt.num(best.unitPrice, precision = maxOf(fmt.precision, 8))} " +
-                                    "per ${value.dimension.baseSymbol}",
-                            )
+                            args.onRecord(savedTitle, savedBest)
                         },
                     )
                 }
@@ -277,43 +333,103 @@ fun UnitPriceToolScreen(args: ToolArgs) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Pill(
-                        text = "Cheapest: ${best?.product?.name ?: "—"}",
+                        text = stringResource(
+                            R.string.tools_finance_unit_price_cheapest,
+                            best?.product?.name ?: "—",
+                        ),
                         color = MaterialTheme.colorScheme.primary,
                     )
                     if (value.rows.size > 1) {
-                        Pill("${value.rows.size} comparable products")
+                        Pill(
+                            pluralStringResource(
+                                R.plurals.tools_finance_unit_price_comparable_count,
+                                value.rows.size,
+                                value.rows.size,
+                            ),
+                        )
                     }
                 }
 
                 value.rows.forEach { row ->
                     ResultRow(
-                        label = "#${row.rank} ${row.product.name} — " +
-                            "${fmt.num(row.effectivePrice)} for " +
-                            "${fmt.num(row.product.quantity)} ${row.product.unit.symbol}" +
-                            (if (row.product.discountPercent.signum() > 0) {
-                                " (after ${fmt.num(row.product.discountPercent)}% discount)"
-                            } else {
-                                ""
-                            }),
+                        label = if (row.product.discountPercent.signum() > 0) {
+                            stringResource(
+                                R.string.tools_finance_unit_price_row_label_discount,
+                                row.rank,
+                                row.product.name,
+                                fmt.num(row.effectivePrice),
+                                fmt.num(row.product.quantity),
+                                row.product.unit.symbol,
+                                fmt.num(row.product.discountPercent),
+                            )
+                        } else {
+                            stringResource(
+                                R.string.tools_finance_unit_price_row_label,
+                                row.rank,
+                                row.product.name,
+                                fmt.num(row.effectivePrice),
+                                fmt.num(row.product.quantity),
+                                row.product.unit.symbol,
+                            )
+                        },
                         value = fmt.num(row.unitPrice, precision = maxOf(fmt.precision, 8)),
-                        unit = "per ${value.dimension.baseSymbol}",
+                        unit = stringResource(
+                            R.string.tools_finance_unit_price_per_base,
+                            value.dimension.baseSymbol,
+                        ),
                         emphasis = row.bestValue,
-                        onCopy = { copy(Num.formatForCopy(row.unitPrice), "Unit price") },
+                        onCopy = { copy(Num.formatForCopy(row.unitPrice), unitPriceCopyLabel) },
                     )
                 }
 
                 if (value.rejected.isNotEmpty()) {
                     value.rejected.forEach { rejected ->
-                        ErrorNotice(rejected.message)
+                        // The nested normalization error already has a localized
+                        // carrier. Resolve it first and feed the translated reason
+                        // into the two-argument "name: reason" template, keeping
+                        // the canonical English message as the final fallback.
+                        val reason = localizedEngineError(rejected.reasonL10n, null)
+                        val carrier = rejected.l10n
+                        val text = if (reason != null && carrier != null) {
+                            localizedEngineError(
+                                carrier.copy(
+                                    args = listOf(carrier.args.getOrNull(0) ?: "", reason),
+                                ),
+                                rejected.message,
+                            ) ?: rejected.message
+                        } else {
+                            localizedEngineError(carrier, rejected.message) ?: rejected.message
+                        }
+                        ErrorNotice(text)
                     }
                 }
             }
         }
 
-        InfoNote(UnitPriceEngine.CROSS_DIMENSION_NOTE)
         InfoNote(
-            "Discounts are applied to the price before normalising, and the ranking always uses " +
-                "the normalised unit price — a bigger pack is not automatically cheaper.",
+            localizedEngineString(
+                FinanceExplanationProse.text(UnitPriceEngine.CROSS_DIMENSION_NOTE),
+                UnitPriceEngine.CROSS_DIMENSION_NOTE,
+            ),
+        )
+        InfoNote(stringResource(R.string.tools_finance_unit_price_discount_note))
+
+        ExplanationCards(
+            explanation = FinanceExplanations.build(
+                FinanceExplanations.Content(
+                    definition = args.tool.description,
+                    formula = unitPriceFormula,
+                    // This tool's formula has no symbol legend of its own.
+                    symbols = emptyList(),
+                    conditions = unitPriceConditions,
+                    method = unitPriceMethod,
+                    interpretation = stringResource(
+                        R.string.tools_finance_unit_price_cheapest,
+                        unitPriceBest?.product?.name ?: "—",
+                    ),
+                    limitations = stringResource(R.string.tools_finance_unit_price_discount_note),
+                ),
+            ),
         )
     }
 }

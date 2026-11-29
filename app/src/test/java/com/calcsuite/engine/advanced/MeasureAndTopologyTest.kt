@@ -88,6 +88,15 @@ class MeasureAndTopologyTest {
         )
     }
 
+    @Test fun aFiniteSpikeHasZeroIntegralEvenWhenSampled() {
+        val spike = MeasureEngine.spikeFunction(listOf(0.5))
+        assertEquals(1.0, spike(0.5), 0.0)
+        assertEquals(0.0, spike(0.5 + 1e-13), 0.0)
+        assertEquals(0.0, MeasureEngine.finitePointSpikeIntegral(listOf(0.5)), 0.0)
+        val sums = MeasureEngine.riemannSums(spike, 0.0, 1.0, 200, 4)!!
+        assertTrue("a sampled upper sum need not be the integral", sums.upper > 0.0)
+    }
+
     @Test fun aFiniteSetIsANullSet() {
         assertTrue(MeasureEngine.isNull(RealSet.of(doubleArrayOf(0.5, 0.5))))
         assertFalse(MeasureEngine.isNull(RealSet.of(doubleArrayOf(0.0, 1.0))))
@@ -118,6 +127,23 @@ class MeasureAndTopologyTest {
         )
     }
 
+    @Test fun intervalsMissingTheirSharedPointAreDisconnected() {
+        val set = RealSet.fromIntervals(
+            listOf(
+                Interval(0.0, 1.0, openFrom = true, openTo = true),
+                Interval(1.0, 2.0, openFrom = true, openTo = true),
+            ),
+        )
+        assertFalse("(0,1) ∪ (1,2) is separated by the missing point 1", set.isConnected())
+        assertEquals("[0, 2]", set.derivedSet().render())
+    }
+
+    @Test fun theDerivedSetContainsAllLimitPointsNotJustEndpoints() {
+        val closed = RealSet.of(doubleArrayOf(0.0, 1.0))
+        assertEquals("[0, 1]", closed.derivedSet().render())
+        assertTrue(RealSet.of(doubleArrayOf(0.5, 0.5)).derivedSet().isEmpty)
+    }
+
     @Test fun anIntervalIsConnectedButTwoPiecesAreNot() {
         assertTrue("one interval is connected", RealSet.of(doubleArrayOf(0.0, 1.0)).isConnected())
         assertFalse(
@@ -140,15 +166,13 @@ class MeasureAndTopologyTest {
     }
 
     @Test fun aFiniteSpaceHasItsOpenSets() {
-        // The three-point space with the smallest neighbourhoods {a}, {a, b}
-        // and {b, c} has five open sets: ∅, {a}, {a, b}, {b, c} and the whole
-        // space. {b} is not one: no union of those neighbourhoods isolates b.
+        // A valid nested-neighbourhood topology: {a}, {a,b}, {a,b,c}.
         val space = FiniteSpace(
             points = listOf("a", "b", "c"),
-            neighbourhoods = listOf(listOf(0), listOf(0, 1), listOf(1, 2)),
+            neighbourhoods = listOf(listOf(0), listOf(0, 1), listOf(0, 1, 2)),
         )
         val open = space.openSets()
-        assertEquals(5, open.size)
+        assertEquals(4, open.size)
         assertTrue("the empty set is open", open.any { it.isEmpty() })
         assertTrue("the whole space is open", open.any { it.size == 3 })
         assertTrue("the smallest neighbourhood is open", open.any { it == setOf(0) })
@@ -169,7 +193,7 @@ class MeasureAndTopologyTest {
     @Test fun aFiniteSpaceFindsTheInteriorAndTheClosure() {
         val space = FiniteSpace(
             points = listOf("a", "b", "c"),
-            neighbourhoods = listOf(listOf(0), listOf(0, 1), listOf(1, 2)),
+            neighbourhoods = listOf(listOf(0), listOf(0, 1), listOf(0, 1, 2)),
         )
         // The interior of {a, b} contains {a, b}, which is open.
         val interior = space.interior(setOf(0, 1))
@@ -212,6 +236,19 @@ class MeasureAndTopologyTest {
             val u = example.map(x)
             assertTrue("the image should be inside (0, 1), but it was $u", u > 0.0 && u < 1.0)
         }
+    }
+
+    @Test fun aClosedRectangleHasAnOpenInteriorAndClosedClosure() {
+        val region = PlaneRegion(PlaneRegion.Kind.RECTANGLE, radius = 2.0)
+        assertFalse("the rendered closed square is not open", region.isOpen())
+        assertTrue(region.isClosed())
+        assertTrue(region.interior().isOpen())
+        assertFalse(region.interior().isClosed())
+        assertTrue(region.closure().isClosed())
+        assertFalse(region.boundary().isOpen())
+        assertTrue(region.boundary().isClosed())
+        assertEquals(0.0, region.boundary().area, 1e-12)
+        assertTrue(region.boundary().interior().isEmptyRegion)
     }
 
     @Test fun aDiscIsOpenButNotClosed() {

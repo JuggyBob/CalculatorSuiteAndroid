@@ -53,66 +53,40 @@ object Consts {
         ConstantDef("φ", PHI, "Golden ratio φ"),
     )
 
-    fun find(name: String): ConstantDef? = ALL.firstOrNull { it.name == name.lowercase() }
+    /**
+     * Looks up a constant by canonical name or alias (`p` → π, `π` → pi, …).
+     * Alias resolution lives in [FunctionCatalog] so docs and parser agree.
+     */
+    fun find(name: String): ConstantDef? {
+        val key = name.lowercase()
+        val canonical = FunctionCatalog.resolveConstant(key) ?: key
+        return ALL.firstOrNull { it.name == canonical }
+    }
 }
 
 object Functions {
-    val ALL: List<FunctionDef> = listOf(
-        FunctionDef("sin", 1, 1, "sin(x)", "Sine"),
-        FunctionDef("cos", 1, 1, "cos(x)", "Cosine"),
-        FunctionDef("tan", 1, 1, "tan(x)", "Tangent"),
-        FunctionDef("csc", 1, 1, "csc(x)", "Cosecant (1/sin)"),
-        FunctionDef("sec", 1, 1, "sec(x)", "Secant (1/cos)"),
-        FunctionDef("cot", 1, 1, "cot(x)", "Cotangent (1/tan)"),
-        FunctionDef("asin", 1, 1, "asin(x)", "Arcsine (result in current angle unit)"),
-        FunctionDef("acos", 1, 1, "acos(x)", "Arccosine"),
-        FunctionDef("atan", 1, 1, "atan(x)", "Arctangent"),
-        FunctionDef("atan2", 2, 2, "atan2(y, x)", "Angle of the point (x, y)"),
-        FunctionDef("sinh", 1, 1, "sinh(x)", "Hyperbolic sine"),
-        FunctionDef("cosh", 1, 1, "cosh(x)", "Hyperbolic cosine"),
-        FunctionDef("tanh", 1, 1, "tanh(x)", "Hyperbolic tangent"),
-        FunctionDef("asinh", 1, 1, "asinh(x)", "Inverse hyperbolic sine"),
-        FunctionDef("acosh", 1, 1, "acosh(x)", "Inverse hyperbolic cosine"),
-        FunctionDef("atanh", 1, 1, "atanh(x)", "Inverse hyperbolic tangent"),
-        FunctionDef("ln", 1, 1, "ln(x)", "Natural logarithm"),
-        FunctionDef("log", 1, 2, "log(x[, base])", "Base-10 logarithm, or log(x, base)"),
-        FunctionDef("log2", 1, 1, "log2(x)", "Base-2 logarithm"),
-        FunctionDef("exp", 1, 1, "exp(x)", "e raised to x"),
-        FunctionDef("sqrt", 1, 1, "sqrt(x)", "Square root"),
-        FunctionDef("cbrt", 1, 1, "cbrt(x)", "Cube root"),
-        FunctionDef("root", 2, 2, "root(x, n)", "n-th root of x"),
-        FunctionDef("abs", 1, 1, "abs(x)", "Absolute value"),
-        FunctionDef("sign", 1, 1, "sign(x)", "−1, 0 or 1"),
-        FunctionDef("floor", 1, 1, "floor(x)", "Round down"),
-        FunctionDef("ceil", 1, 1, "ceil(x)", "Round up"),
-        FunctionDef("round", 1, 2, "round(x[, digits])", "Round half away from zero"),
-        FunctionDef("fact", 1, 1, "fact(n)", "Factorial of a non-negative integer"),
-        FunctionDef("ncr", 2, 2, "nCr(n, r)", "Combinations (exact integer)"),
-        FunctionDef("npr", 2, 2, "nPr(n, r)", "Permutations (exact integer)"),
-        FunctionDef("gcd", 2, 2, "gcd(a, b)", "Greatest common divisor"),
-        FunctionDef("lcm", 2, 2, "lcm(a, b)", "Least common multiple"),
-        FunctionDef("min", 1, 8, "min(a, b, …)", "Smallest value"),
-        FunctionDef("max", 1, 8, "max(a, b, …)", "Largest value"),
-        FunctionDef("hypot", 2, 2, "hypot(x, y)", "√(x² + y²)"),
-        FunctionDef("deg", 1, 1, "deg(x)", "Convert radians to degrees"),
-        FunctionDef("rad", 1, 1, "rad(x)", "Convert degrees to radians"),
-    )
+    /** Canonical entries projected from [FunctionCatalog]; aliases are not listed. */
+    val ALL: List<FunctionDef> = FunctionCatalog.ALL.map {
+        FunctionDef(it.canonical, it.minArgs, it.maxArgs, it.signature, it.description)
+    }
 
     private val byName: Map<String, FunctionDef> = ALL.associateBy { it.name }
 
-    fun find(name: String): FunctionDef? = byName[name.lowercase()]
+    /** Resolves aliases through the catalog, then returns the canonical definition. */
+    fun find(name: String): FunctionDef? =
+        FunctionCatalog.resolve(name)?.let { byName[it.canonical] }
 
     /**
      * The subset that has a dedicated key on the scientific keypad, paired with
      * the label printed on that key. Used by the help panel so the documented
      * list matches what the user can actually press.
+     *
+     * The old `"log10" to "10ˣ"` entry was a lie: that key inserts `10^(`,
+     * not a `log10(...)` call. `log10` is now a real typed-only function.
      */
-    val KEYPAD: Map<String, String> = mapOf(
-        "sin" to "sin", "cos" to "cos", "tan" to "tan",
-        "asin" to "sin⁻¹", "acos" to "cos⁻¹", "atan" to "tan⁻¹",
-        "ln" to "ln", "exp" to "eˣ", "log" to "log", "log10" to "10ˣ",
-        "sqrt" to "√", "cbrt" to "∛",
-    )
+    val KEYPAD: Map<String, String> = FunctionCatalog.ALL.mapNotNull { entry ->
+        entry.keypadLabel?.let { entry.canonical to it }
+    }.toMap()
 
     /** Function names reachable by typing but with no dedicated keypad key. */
     val TYPED_ONLY: Set<String> = ALL.map { it.name }.toSet() - KEYPAD.keys

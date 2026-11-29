@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    単位変換の解説カード用日本語テキスト。キー、数式、記号、単位は英語版と同じです。
+    動的な値は位置指定の引数（%1$s、%2$s）で渡されるため、記号やリテラルは変更せずにそのまま使用しています。
+    翻訳不可（translatable="false"）の項目は含みません。
+-->
+<resources>
+    <!-- 解説カードの共通セクション見出し -->
+    <string name="explain_convert_notes_title">注記</string>
+
+    <!-- すべてのリニア／アフィン変換画面に共通のテンプレート -->
+    <string name="explain_convert_linear_explanation">このファミリーの換算は %1$s 基準単位を基準に定義され、表示用に丸められる前に精度を落とさずに適用されます。</string>
+
+    <!-- 調理 -->
+    <string name="explain_convert_cooking_explanation">スプーン、カップ、ミリリットルは体積で、グラム、オンス、ポンドは質量です。同じ次元内では換算は一定の係数で行われ、異なる次元間では密度が必要です。</string>
+    <string name="explain_convert_cooking_var_density">材料の密度（単位：%1$s）</string>
+
+    <!-- 燃料 -->
+    <string name="explain_convert_fuel_explanation">燃費と燃料消費量は互いに逆数です。100 km あたりのリットル数が標準形で、他のすべての単位はこれを経由して換算されます。定数はガロンとマイルの正確な定義から計算されています。</string>
+
+    <!-- 流量 -->
+    <string name="explain_convert_flow_explanation">割り算の前に体積を %1$s に、流量を %2$s に換算するため、流量と体積の単位のどんな組み合わせでも有効です。</string>
+
+    <!-- ローマ数字 -->
+    <string name="explain_convert_roman_explanation">4、9、40、90、400、900 には減価表記（IV、IX、XL、XC、CD、CM）が使われます。正規の表記のみ受け付けられ、IIII、VX、IC は拒否され、正規の形が示されます。</string>
+
+    <!-- 温度 -->
+    <string name="explain_convert_temperature_explanation">各目盛はアフィン変換です：%1$s。換算は 34 桁の計算精度で行われ、表示時のみ丸められます。</string>
+    <string name="explain_convert_temperature_var_celsius">摂氏、%1$s</string>
+    <string name="explain_convert_temperature_var_fahrenheit">華氏、%1$s</string>
+    <string name="explain_convert_temperature_var_kelvin">ケルビン、熱力学温度</string>
+
+    <!-- エンジン生成のテキスト（Compose 層で解決し、項目ごとに英語フォールバックを保持） -->
+    <string name="explain_convert_acceleration_note_0" formatted="false">1 g₀ = 9.80665 m/s² が正確な値です（標準重力、CGPM 1901）。</string>
+    <string name="explain_convert_acceleration_note_1" formatted="false">1 ft/s² = 0.3048 m/s² が正確な値で、1 foot = 0.3048 m から導かれます。</string>
+    <string name="explain_convert_angle_note_0" formatted="false">180° = π rad、400 grad = 2π rad、1 turn = 2π rad です。</string>
+    <string name="explain_convert_angle_note_1" formatted="false">1° = 60 角分 = 3600 角秒です。</string>
+    <string name="explain_convert_angle_note_2" formatted="false">負の角度（時計回り）や 1 回転を超える角度にも完全に対応しています。</string>
+    <string name="explain_convert_area_note_0" formatted="false">1 ha = 10 000 m²、1 acre = 4046.8564224 m² が正確な値です（国際エーカー）。</string>
+    <string name="explain_convert_area_note_1" formatted="false">平方フィート、平方ヤード、平方マイルの係数は、長さの係数の正確な二乗です。</string>
+    <string name="explain_convert_datastorage_note_0" formatted="false">1 byte = 8 bits が正確な値です。1 MB = 8 000 000 bits、1 MiB = 8 388 608 bits です。</string>
+    <string name="explain_convert_datastorage_note_1" formatted="false">10 進の接頭辞（kB、MB、GB）は SI に従って 1000 ずつ増えます。2 進の接頭辞（KiB、MiB、GiB）は 1024 ずつ増えます。</string>
+    <string name="explain_convert_datastorage_note_2" formatted="false">OS は 2 進のサイズを 10 進の表記で表示することがよくあります。数値がどちらの規則に従うか確認してください。</string>
+    <string name="explain_convert_energy_note_0" formatted="false">1 kWh = 3 600 000 J、1 Wh = 3600 J が正確な値です。</string>
+    <string name="explain_convert_energy_note_1" formatted="false">栄養表示に記載される食品カロリーは 1 キロカロリー（4184 J）に等しく、小さい方の熱化学カロリーではありません。</string>
+    <string name="explain_convert_energy_note_2" formatted="false">1 eV = 1.602176634×10⁻¹⁹ J が正確な値です（SI 2019 による素電荷の定義）。</string>
+    <string name="explain_convert_flow_note_0" formatted="false">1 US gpm = 3.785411784 L/min = 6.30901964e-5 m³/s が正確な値です。英ガロン基準の gpm は大きく、4.54609 L/min です。</string>
+    <string name="explain_convert_flow_note_1" formatted="false">1 m³/s = 1000 L/s = 60 000 L/min です。</string>
+    <string name="explain_convert_flow_note_2" formatted="false">米国ガロン/分（US gpm）は配管やポンプに、cfs（ft³/s）は河川や大流量に使われます。</string>
+    <string name="explain_convert_force_note_0" formatted="false">1 kgf = 9.80665 N が正確な値で、標準重力の定義から導かれます。</string>
+    <string name="explain_convert_force_note_1" formatted="false">1 lbf = 0.45359237 kg × 9.80665 m/s² = 4.4482216152605 N が正確な値です。</string>
+    <string name="explain_convert_force_note_2" formatted="false">1 N = 100 000 dyn です（1 dyn = 1e-5 N、CGS 単位系）。</string>
+    <string name="explain_convert_length_note_0" formatted="false">1 inch = 25.4 mm、1 nautical mile = 1852 m が正確な値です。</string>
+    <string name="explain_convert_length_note_1" formatted="false">天文単位、光年、パーセクには IAU 2012 の正確な定義が使われます。</string>
+    <string name="explain_convert_power_note_0" formatted="false">1 英制馬力 = 550 ft·lbf/s = 745.69987158227022 W です。</string>
+    <string name="explain_convert_power_note_1" formatted="false">1 metric hp（PS、cv）= 75 kgf·m/s = 735.49875 W で、mechanical hp より約 1.4% 小さいです。</string>
+    <string name="explain_convert_power_note_2" formatted="false">1 BTU/h (IT) ≈ 0.293071 W です。1 BTU_IT = 1055.05585262 J を 3600 s で割った値から導かれます。</string>
+    <string name="explain_convert_pressure_note_0" formatted="false">1 atm = 101 325 Pa、1 bar = 100 000 Pa が正確な値です。</string>
+    <string name="explain_convert_pressure_note_1" formatted="false">1 atm = 760 torr です。1 torr = 101325/760 Pa が正確な値で、1 mmHg に等しいです。</string>
+    <string name="explain_convert_pressure_note_2" formatted="false">1 psi = 4.4482216152605 N / 0.0254² m² = 6894.757293168361 Pa が正確な値です。</string>
+    <string name="explain_convert_speed_note_0" formatted="false">1 m/s = 3.6 km/h が正確な値です（km/h は 3600 s あたり 1000 m と定義されています）。</string>
+    <string name="explain_convert_speed_note_1" formatted="false">1 knot = 1852 m/h が正確な値です（1 nautical mile = 1852 m）。</string>
+    <string name="explain_convert_speed_note_2" formatted="false">1 mph = 0.44704 m/s が正確な値です。</string>
+    <string name="explain_convert_temperature_note_0" formatted="false">0 °C = 32 °F = 273.15 K で、−40 °C = −40 °F です。</string>
+    <string name="explain_convert_temperature_note_1" formatted="false">絶対零度は 0 K = −273.15 °C = −459.67 °F です。これより低い値は受け付けられません。</string>
+    <string name="explain_convert_temperature_note_2" formatted="false">ケルビンは熱力学の基本単位です。同じ温度間隔は 1 K = 1 °C です。</string>
+    <string name="explain_convert_time_note_0" formatted="false">月と年の項目は平均値です。1 month = 30.436875 days、1 year = 365.2425 days（グレゴリオ暦の平均）。</string>
+    <string name="explain_convert_time_note_1" formatted="false">実際の暦の月は 28–31 日、暦の年は 365 日または 366 日です。平均値は概算にのみ使用してください。</string>
+    <string name="explain_convert_time_note_2" formatted="false">1 day = 24 h = 1440 min、1 week = 7 days が正確な値です。</string>
+    <string name="explain_convert_torque_note_0" formatted="false">トルクとエネルギーは次元が同じですが、異なる量です。1 N·m のトルクは 1 J のエネルギーではありません。</string>
+    <string name="explain_convert_torque_note_1" formatted="false">1 lbf·ft = 1.3558179483314004 N·m が正確な値です（lbf とフィートの定義の正確な積）。</string>
+    <string name="explain_convert_torque_note_2" formatted="false">1 lbf·in = 1/12 lbf·ft = 0.1129848290276167 N·m が正確な値です。</string>
+    <string name="explain_convert_volume_note_0" formatted="false">1 US gallon = 3.785411784 L、1 Imperial gallon = 4.54609 L です。この 2 つのガロンは約 20% 異なります。</string>
+    <string name="explain_convert_volume_note_1" formatted="false">1 L = 1000 mL、1 m³ = 1000 L が正確な値です。</string>
+    <string name="explain_convert_volume_note_2" formatted="false">米国と英の液量オンス、パイント、クォート、ガロンは大きさが異なります。換算する前にどちらのグループか確認してください。</string>
+    <string name="explain_convert_weight_note_0" formatted="false">これらの単位は力ではなく質量を測ります。ここでの「重量」は日常語の質量を指します。</string>
+    <string name="explain_convert_weight_note_1" formatted="false">1 lb = 0.45359237 kg、1 oz = 1/16 lb = 0.028349523125 kg が正確な値です。</string>
+    <string name="explain_convert_weight_note_2" formatted="false">1 stone = 14 lb、1 US short ton = 2000 lb です。英の long ton は 2240 lb です。</string>
+    <string name="explain_convert_roman_rule_i" formatted="false">V と X から引きます（IV = 4、IX = 9）</string>
+    <string name="explain_convert_roman_rule_x" formatted="false">L と C から引きます（XL = 40、XC = 90）</string>
+    <string name="explain_convert_roman_rule_c" formatted="false">D と M から引きます（CD = 400、CM = 900）</string>
+    <string name="explain_convert_roman_rule_never" formatted="false">減算しません</string>
+    <string name="explain_convert_fuel_note_mpg_us" formatted="false">米国ガロンから導いたリットル数：1 US gal = 3.785411784 L</string>
+    <string name="explain_convert_fuel_note_mpg_uk" formatted="false">英ガロンから導いたリットル数：1 Imp gal = 4.54609 L</string>
+    <string name="explain_convert_fuel_note_mi_l" formatted="false">1 mile = 1.609344 km から導いたリットル数</string>
+    <string name="explain_convert_ring_note_exact">表示されている %1$s %2$s mm の 0.05 mm 以内です。</string>
+    <string name="explain_convert_ring_note_nearest">%1$s mm は最も近い行より %2$s mm %3$s です（米国 %4$s、%5$s %6$s mm）。</string>
+    <string name="explain_convert_shoe_note_exact">測定した足の長さは %1$s mm の行と一致します。</string>
+    <string name="explain_convert_shoe_note_nearest">%1$s mm は %3$s mm の行より %2$s です。フィット感はブランドによって異なります</string>
+
+    <!-- デバイス固有 C/D：数式カードの本文と共通の基準の注記 -->
+    <string name="explain_convert_temperature_formula">ケルビンでの値 = 値 × 係数 + オフセット</string>
+    <string name="explain_convert_cooking_formula">質量 = 体積 × 密度        体積 = 質量 ÷ 密度</string>
+    <string name="explain_convert_cooking_var_density_symbol">密度</string>
+    <string name="explain_convert_common_base_note">(基準：%1$s %2$s / %3$s)</string>
+
+    <!-- カップの体積の定数（値は英語版と同じ） -->
+</resources>

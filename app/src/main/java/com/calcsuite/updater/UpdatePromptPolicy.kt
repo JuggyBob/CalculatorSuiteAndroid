@@ -54,6 +54,61 @@ object UpdatePromptPolicy {
     }
 
     /**
+     * True when the opt-in startup check may run now.
+     *
+     * This deliberately does not read [AUTO_CHECK_INTERVAL_MS]: a person who
+     * asked for a check on start must not have it silently skipped because a
+     * previous process checked recently. [alreadyDone] is process-scoped and
+     * supplies the one-attempt guard across Activity recreation.
+     */
+    fun shouldRunStartupCheck(
+        enabled: Boolean,
+        online: Boolean,
+        alreadyDone: Boolean,
+        stateIsIdle: Boolean,
+    ): Boolean = enabled && online && !alreadyDone && stateIsIdle
+
+    /**
+     * The stable identity used for a release in suppression storage.
+     *
+     * The parsed version is preferred, so `v3.1.1`, `3.1.1` and build metadata
+     * variants share one key. A non-version tag is retained as a fallback.
+     */
+    fun releaseKey(tag: String?, version: AppVersion?): String? {
+        val normalized = version?.text?.let { AppVersion.parse(it)?.text }
+        if (normalized != null) return normalized
+        val clean = tag?.trim().orEmpty()
+        if (clean.isEmpty()) return null
+        return AppVersion.parse(clean)?.text ?: clean
+    }
+
+    /** Adds one already-normalized release identity after Cancel. */
+    fun suppressionAfterCancel(key: String?, suppressedTags: Set<String>): Set<String> =
+        suppressionAfterNeverShow(key, suppressedTags)
+
+    /**
+     * The suppression set after Cancel with "Don't show again" checked.
+     *
+     * Both the raw tag and the normalized version are kept, matching releases
+     * stored by older versions as well as the current version identity. A newer
+     * version has a different key and remains eligible.
+     */
+    fun suppressionAfterCancel(
+        tag: String?,
+        version: AppVersion?,
+        suppressedTags: Set<String>,
+    ): Set<String> {
+        val clean = tag?.trim().orEmpty()
+        val key = releaseKey(clean, version)
+        if (clean.isEmpty() && key == null) return suppressedTags
+        return buildSet {
+            addAll(suppressedTags)
+            if (clean.isNotEmpty()) add(clean)
+            if (key != null) add(key)
+        }
+    }
+
+    /**
      * The set of suppressed tags after "Never show again" for [tag].
      *
      * Only the given tag is added: a newer release keeps its own tag and is
@@ -68,23 +123,41 @@ object UpdatePromptPolicy {
     /**
      * True when the release prompt should be shown.
      *
-     * The release must be newer than the installed version, its tag must not
-     * be suppressed, and the state must be one that can offer a release. All
-     * unreadable inputs fail safe (no prompt) rather than guessing.
+     * The release must be newer than the installed version, neither its raw
+     * tag nor its normalized version may be suppressed, and the state must be
+     * one that can offer a release. All unreadable inputs fail safe (no prompt)
+     * rather than guessing.
      */
     fun shouldPrompt(
         installedVersion: String?,
         latestTag: String?,
         suppressedTags: Set<String>,
         state: UpdatePromptState,
+        latestVersion: AppVersion? = null,
     ): Boolean {
         if (state == UpdatePromptState.Inert) return false
         val tag = latestTag?.trim().orEmpty()
-        if (tag.isEmpty() || tag in suppressedTags) return false
+        if (tag.isEmpty()) return false
+        val key = releaseKey(tag, latestVersion) ?: return false
+        val legacyVersionSuppressed = suppressedTags.any { AppVersion.parse(it)?.text == key }
+        if (tag in suppressedTags || key in suppressedTags || legacyVersionSuppressed) return false
         val installed = AppVersion.parse(installedVersion.orEmpty()) ?: return false
-        val latest = AppVersion.parse(tag) ?: return false
+        val latest = latestVersion ?: AppVersion.parse(tag) ?: return false
         return latest > installed
     }
+
+    /**
+     * True when an otherwise eligible startup prompt may be shown.
+     *
+     * Cancel records the release key for this process only. The same release
+     * stays closed after recomposition or Activity recreation, while a newer
+     * release key is still allowed to prompt.
+     */
+    fun shouldShowStartupPrompt(
+        eligible: Boolean,
+        releaseKey: String?,
+        dismissedStartupKey: String?,
+    ): Boolean = eligible && !releaseKey.isNullOrEmpty() && releaseKey != dismissedStartupKey
 
     /** A release read earlier and kept on the device for offline use. */
     data class CachedCandidate(val release: ReleaseInfo)

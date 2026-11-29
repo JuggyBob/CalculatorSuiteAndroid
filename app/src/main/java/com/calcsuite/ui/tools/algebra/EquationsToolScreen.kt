@@ -1,4 +1,6 @@
 package com.calcsuite.ui.tools.algebra
+import android.content.Context
+import androidx.annotation.StringRes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,7 +15,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.engine.algebra.EquationEngine
@@ -32,13 +37,18 @@ import com.calcsuite.ui.components.ResultCard
 import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.SelectField
-import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
+import com.calcsuite.ui.i18n.AlgebraDeviceExplanationProse
+import com.calcsuite.ui.i18n.localizedAlgebraNotes
 import com.calcsuite.ui.tools.ToolArgs
 import java.math.BigDecimal
 import com.calcsuite.ui.tools.prefill
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.SystemUiText
+import com.calcsuite.ui.i18n.localizedEngineError
+import com.calcsuite.ui.i18n.localizedSystemText
 
 private enum class EquationMode { Linear, Quadratic, System }
 
@@ -165,6 +175,7 @@ private data class EquationOutcome(
     val copyValue: String? = null,
     val caption: String? = null,
     val error: String? = null,
+    val errorL10n: EngineErrorMessage? = null,
     val rows: List<Pair<String, String>> = emptyList(),
     val steps: List<String> = emptyList(),
     /** The engine's own check of the answer. */
@@ -178,6 +189,7 @@ private data class EquationOutcome(
 fun EquationsToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
+    val context = LocalContext.current
 
     // The tool the problem came from decides the mode, so that a
     // problem handed over opens in the right form.
@@ -215,56 +227,72 @@ fun EquationsToolScreen(args: ToolArgs) {
     val variableName = variable.trim().ifBlank { "x" }
 
     val outcome: EquationOutcome = remember(
-        fmt, mode, equation, quadraticEquation, variable, a1, b1, c1, a2, b2, c2,
+        fmt, mode, equation, quadraticEquation, variable, a1, b1, c1, a2, b2, c2, context,
     ) {
         when (mode) {
             EquationMode.Linear -> {
                 val solved = EquationEngine.solveLinearEquation(equation, variableName)
                 when (solved) {
                     is CalcResult.Err -> EquationOutcome(
-                        "Linear equation",
+                        str(context, R.string.tools_algebra_equations_linear_equation),
                         error = solved.error.message,
+                        errorL10n = solved.error.l10n,
                         formula = "a·x + b = 0  →  x = −b ÷ a",
-                        explanation = "Move every term to the left, then divide by the coefficient of the variable.",
+                        explanation = str(context, R.string.tools_algebra_equations_explanation_linear_error),
                     )
                     is CalcResult.Ok -> {
                         val result = solved.value
                         when (result.kind) {
                             EquationKind.Identity -> EquationOutcome(
-                                "Linear equation",
-                                value = "Every value of $variableName",
-                                caption = "0 = 0 — the equation is an identity",
-                                rows = listOf("Standard form" to result.standardForm),
+                                str(context, R.string.tools_algebra_equations_linear_equation),
+                                value = str(context, 
+                                    R.string.tools_algebra_equations_every_value,
+                                    variableName,
+                                ),
+                                caption = str(context, R.string.tools_algebra_equations_caption_identity),
+                                rows = listOf(
+                                    str(context, R.string.tools_algebra_equations_row_standard_form) to result.standardForm,
+                                ),
                                 steps = result.steps,
                                 verification = result.verification,
                                 formula = "a·x + b = 0  →  x = −b ÷ a",
-                                explanation = "When the coefficient and the constant both vanish the equation is true for every value.",
+                                explanation = str(context, R.string.tools_algebra_equations_explanation_identity),
                             )
                             EquationKind.Contradiction -> EquationOutcome(
-                                "Linear equation",
-                                value = "No solution",
-                                caption = "The variable terms cancel, leaving a false statement",
-                                rows = listOf("Standard form" to result.standardForm),
+                                str(context, R.string.tools_algebra_equations_linear_equation),
+                                value = str(context, R.string.tools_algebra_no_solution),
+                                caption = str(context, R.string.tools_algebra_equations_caption_contradiction),
+                                rows = listOf(
+                                    str(context, R.string.tools_algebra_equations_row_standard_form) to result.standardForm,
+                                ),
                                 steps = result.steps,
                                 verification = result.verification,
                                 formula = "a·x + b = 0  →  x = −b ÷ a",
-                                explanation = "A contradiction has no solution: the two sides are parallel lines that never meet.",
+                                explanation = str(context, R.string.tools_algebra_equations_explanation_contradiction),
                             )
                             else -> {
                                 val root = result.root
                                 EquationOutcome(
-                                    label = "Solution",
-                                    value = if (root != null) "$variableName = ${num(root)}" else "No solution",
+                                    label = str(context, R.string.tools_algebra_solution),
+                                    value = if (root != null) {
+                                        str(context, 
+                                            R.string.tools_algebra_equations_solved_variable,
+                                            variableName,
+                                            num(root),
+                                        )
+                                    } else {
+                                        str(context, R.string.tools_algebra_no_solution)
+                                    },
                                     copyValue = root?.let { Num.formatForCopy(it) },
                                     rows = buildList {
-                                        add("Standard form" to result.standardForm)
-                                        add("Coefficient of $variableName" to num(result.coefficient))
-                                        add("Constant term" to num(result.constant))
+                                        add(str(context, R.string.tools_algebra_equations_row_standard_form) to result.standardForm)
+                                        add(str(context, R.string.tools_algebra_equations_row_coefficient, variableName) to num(result.coefficient))
+                                        add(str(context, R.string.tools_algebra_equations_row_constant) to num(result.constant))
                                     },
                                     steps = result.steps,
                                     verification = result.verification,
                                     formula = "a·x + b = 0  →  x = −b ÷ a",
-                                    explanation = "The solution is unique when the coefficient of the variable is not zero.",
+                                    explanation = str(context, R.string.tools_algebra_equations_explanation_linear_solution),
                                 )
                             }
                         }
@@ -276,56 +304,73 @@ fun EquationsToolScreen(args: ToolArgs) {
                 val solved = EquationEngine.solveQuadraticEquation(quadraticEquation, variableName)
                 when (solved) {
                     is CalcResult.Err -> EquationOutcome(
-                        "Quadratic equation",
+                        str(context, R.string.tools_algebra_equations_quadratic_equation),
                         error = solved.error.message,
+                        errorL10n = solved.error.l10n,
                         formula = "x = (−b ± √(b² − 4ac)) ÷ 2a",
-                        explanation = "The discriminant b² − 4ac decides how many real roots there are.",
+                        explanation = str(context, R.string.tools_algebra_equations_explanation_quadratic_error),
                     )
                     is CalcResult.Ok -> {
                         val result = solved.value
                         val value = when {
                             result.route == QuadraticRoute.Linear && result.kind == EquationKind.Identity ->
-                                "Every value of $variableName"
+                                str(context, R.string.tools_algebra_equations_every_value, variableName)
                             result.route == QuadraticRoute.Linear && result.kind == EquationKind.Contradiction ->
-                                "No solution"
+                                str(context, R.string.tools_algebra_no_solution)
                             result.realRoots.size == 2 ->
-                                "$variableName₁ = ${num(result.realRoots[0])}, $variableName₂ = ${num(result.realRoots[1])}"
+                                str(context, 
+                                    R.string.tools_algebra_equations_two_roots,
+                                    variableName,
+                                    num(result.realRoots[0]),
+                                    num(result.realRoots[1]),
+                                )
                             result.realRoots.size == 1 ->
-                                "$variableName = ${num(result.realRoots[0])}"
+                                str(context, 
+                                    R.string.tools_algebra_equations_solved_variable,
+                                    variableName,
+                                    num(result.realRoots[0]),
+                                )
                             result.complexRoots.size == 2 ->
-                                "No real roots; $variableName = ${result.complexRoots[0].text} or ${result.complexRoots[1].text}"
-                            else -> "No real solution"
+                                str(context, 
+                                    R.string.tools_algebra_equations_complex_roots,
+                                    variableName,
+                                    result.complexRoots[0].text,
+                                    result.complexRoots[1].text,
+                                )
+                            else -> str(context, R.string.tools_algebra_equations_no_real_solution)
                         }
                         EquationOutcome(
-                            label = "Roots",
+                            label = str(context, R.string.tools_algebra_roots),
                             value = value,
                             copyValue = result.realRoots.joinToString(", ") { Num.formatForCopy(it) }
                                 .ifBlank { result.complexRoots.joinToString(", ") { it.text } },
                             caption = when {
                                 result.route == QuadraticRoute.Linear ->
-                                    "The x² coefficient is zero, so the equation is linear"
+                                    str(context, R.string.tools_algebra_equations_caption_linear_route)
                                 result.discriminant != null && result.discriminant.signum() > 0 && result.realRoots.size == 2 ->
-                                    "Δ > 0: two distinct real roots"
+                                    str(context, R.string.tools_algebra_equations_caption_two_roots)
                                 result.discriminant != null && result.discriminant.signum() == 0 ->
-                                    "Δ = 0: one double root"
-                                else -> "Δ < 0: no real roots, two complex conjugate roots"
+                                    str(context, R.string.tools_algebra_equations_caption_double_root)
+                                else -> str(context, R.string.tools_algebra_equations_caption_complex_roots)
                             },
                             rows = buildList {
-                                add("Standard form" to result.standardForm)
+                                add(str(context, R.string.tools_algebra_equations_row_standard_form) to result.standardForm)
                                 add("a, b, c" to "${num(result.a)}, ${num(result.b)}, ${num(result.c)}")
-                                result.discriminant?.let { add("Discriminant Δ = b² − 4ac" to num(it)) }
+                                result.discriminant?.let {
+                                    add(str(context, R.string.tools_algebra_equations_row_discriminant) to num(it))
+                                }
                                 result.realRoots.forEachIndexed { index, root ->
-                                    add("Real root ${index + 1}" to num(root))
+                                    add(str(context, R.string.tools_algebra_equations_row_real_root, index + 1) to num(root))
                                 }
                                 result.complexRoots.forEachIndexed { index, root ->
-                                    add("Complex root ${index + 1}" to root.text)
+                                    add(str(context, R.string.tools_algebra_equations_row_complex_root, index + 1) to root.text)
                                 }
                             },
                             steps = result.steps,
                             verification = result.verification,
                             notes = result.notes,
                             formula = "x = (−b ± √(b² − 4ac)) ÷ 2a",
-                            explanation = "Δ > 0 gives two real roots, Δ = 0 a double root, Δ < 0 two complex conjugates a ± bi.",
+                            explanation = str(context, R.string.tools_algebra_equations_explanation_quadratic),
                         )
                     }
                 }
@@ -337,10 +382,13 @@ fun EquationsToolScreen(args: ToolArgs) {
                 if (invalidIndex >= 0) {
                     val names = listOf("a₁", "b₁", "c₁", "a₂", "b₂", "c₂")
                     EquationOutcome(
-                        "2 × 2 system",
-                        error = "Enter a valid number for ${names[invalidIndex]}",
+                        str(context, R.string.tools_algebra_equations_system),
+                        error = str(context, 
+                            R.string.tools_algebra_equations_error_for_coefficient,
+                            names[invalidIndex],
+                        ),
                         formula = "D = a₁b₂ − a₂b₁",
-                        explanation = "Each equation is written as a·x + b·y = c.",
+                        explanation = str(context, R.string.tools_algebra_equations_explanation_system),
                     )
                 } else {
                     // The equations are written out as they were entered, so
@@ -352,44 +400,58 @@ fun EquationsToolScreen(args: ToolArgs) {
                     val solved = SystemSolver.solve(first, second, SystemMethod.valueOf(systemMethod))
                     when (solved) {
                         is CalcResult.Err -> EquationOutcome(
-                            "2 × 2 system",
+                            str(context, R.string.tools_algebra_equations_system),
                             error = solved.error.message,
+                            errorL10n = solved.error.l10n,
                             formula = systemFormula(SystemMethod.valueOf(systemMethod)),
-                            explanation = "Each equation is written as a·x + b·y = c.",
+                            explanation = str(context, R.string.tools_algebra_equations_explanation_system),
                         )
                         is CalcResult.Ok -> {
                             val result = solved.value
                             EquationOutcome(
-                                label = "2 × 2 system",
+                                label = str(context, R.string.tools_algebra_equations_system),
                                 value = if (result.solutions.isEmpty()) {
-                                    result.message
+                                    context.localizedSystemText(result.message, SystemUiText::status)
                                 } else {
                                     result.solutions.joinToString("; ") { (x, y) ->
                                         "x = ${num(x)}, y = ${num(y)}"
                                     }
                                 },
                                 copyValue = if (result.solutions.isEmpty()) {
-                                    result.message
+                                    context.localizedSystemText(result.message, SystemUiText::status)
                                 } else {
                                     result.solutions.joinToString("; ") { (x, y) ->
                                         "x = ${Num.formatForCopy(x)}, y = ${Num.formatForCopy(y)}"
                                     }
                                 },
-                                caption = result.message,
+                                caption = context.localizedSystemText(result.message, SystemUiText::status),
                                 rows = buildList {
-                                    add("Method" to result.method.label)
+                                    add(
+                                        str(context, R.string.tools_algebra_method) to
+                                            context.localizedSystemText(result.method.label, SystemUiText::methodLabel),
+                                    )
                                     result.solutions.forEachIndexed { index, (x, y) ->
-                                        add("Solution ${index + 1}" to "x = ${num(x)}, y = ${num(y)}")
+                                        add(
+                                            str(context, 
+                                                R.string.tools_algebra_equations_row_solution,
+                                                index + 1,
+                                            ) to "x = ${num(x)}, y = ${num(y)}",
+                                        )
                                     }
                                 },
                                 steps = result.steps,
                                 verification = result.verification.joinToString("\n"),
-                                notes = result.notes + (
-                                    "The methods that apply to this system: " +
-                                        result.available.joinToString(", ") { it.label }
-                                    ),
+                                notes = result.notes + str(context, 
+                                    R.string.tools_algebra_equations_note_methods,
+                                    result.available.joinToString(", ") {
+                                        context.localizedSystemText(it.label, SystemUiText::methodLabel)
+                                    },
+                                ),
                                 formula = systemFormula(result.method),
-                                explanation = result.method.description,
+                                explanation = context.localizedSystemText(
+                                    result.method.description,
+                                    SystemUiText::methodDescription,
+                                ),
                             )
                         }
                     }
@@ -411,31 +473,31 @@ fun EquationsToolScreen(args: ToolArgs) {
                 variable = "x"
                 a1 = "2"; b1 = "3"; c1 = "12"; a2 = "1"; b2 = "-1"; c2 = "1"
                 systemMethod = SystemMethod.Automatic.name
-            }) { Text("Reset") }
+            }) { Text(stringResource(R.string.tools_algebra_reset)) }
         },
     ) {
         SegmentedChoice(
             options = listOf(
-                EquationMode.Linear.name to "Linear",
-                EquationMode.Quadratic.name to "Quadratic",
-                EquationMode.System.name to "System 2×2",
+                EquationMode.Linear.name to stringResource(R.string.tools_algebra_equations_linear),
+                EquationMode.Quadratic.name to stringResource(R.string.tools_algebra_equations_quadratic),
+                EquationMode.System.name to stringResource(R.string.tools_algebra_equations_system_mode),
             ),
             selected = modeName,
             onSelect = { modeName = it },
-            label = "Mode",
+            label = stringResource(R.string.tools_algebra_mode),
         )
 
         when (mode) {
             EquationMode.Linear -> {
                 PlainField(
-                    label = "Equation",
+                    label = stringResource(R.string.tools_algebra_equation),
                     value = equation,
                     onValueChange = { equation = it },
                     placeholder = "2x + 4 = 10",
                     monospace = true,
                 )
                 PlainField(
-                    label = "Variable",
+                    label = stringResource(R.string.tools_algebra_variable),
                     value = variable,
                     onValueChange = { variable = it },
                     placeholder = "x",
@@ -444,14 +506,14 @@ fun EquationsToolScreen(args: ToolArgs) {
             }
             EquationMode.Quadratic -> {
                 PlainField(
-                    label = "Equation",
+                    label = stringResource(R.string.tools_algebra_equation),
                     value = quadraticEquation,
                     onValueChange = { quadraticEquation = it },
-                    placeholder = "x^2 - 3x + 2 = 0",
+                    placeholder = "sqr(x) - 3x + 2 = 0",
                     monospace = true,
                 )
                 PlainField(
-                    label = "Variable",
+                    label = stringResource(R.string.tools_algebra_variable),
                     value = variable,
                     onValueChange = { variable = it },
                     placeholder = "x",
@@ -468,7 +530,7 @@ fun EquationsToolScreen(args: ToolArgs) {
                     Triple(c2, { text: String -> c2 = text }, "c₂"),
                 )
                 Text(
-                    "First equation: a₁x + b₁y = c₁   ·   Second equation: a₂x + b₂y = c₂",
+                    stringResource(R.string.tools_algebra_equations_system_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -477,34 +539,51 @@ fun EquationsToolScreen(args: ToolArgs) {
                         label = name,
                         value = value,
                         onValueChange = setter,
-                        error = if (Num.parseOrNull(value) == null) "Enter a valid number" else null,
+                        error = if (Num.parseOrNull(value) == null) stringResource(R.string.tools_algebra_error_valid_number) else null,
                     )
                 }
                 SelectField(
-                    label = "Method",
-                    options = SystemMethod.entries.map { Option(it, it.label) },
+                    label = stringResource(R.string.tools_algebra_method),
+                    options = SystemMethod.entries.map {
+                        Option(it, context.localizedSystemText(it.label, SystemUiText::methodLabel))
+                    },
                     selected = SystemMethod.valueOf(systemMethod),
                     onSelect = { systemMethod = it.name },
                 )
-                InfoNote(SystemMethod.valueOf(systemMethod).description)
+                InfoNote(
+                    context.localizedSystemText(
+                        SystemMethod.valueOf(systemMethod).description,
+                        SystemUiText::methodDescription,
+                    ),
+                )
             }
         }
 
+        val savedTitle = when (mode) {
+            EquationMode.Linear -> stringResource(
+                R.string.tools_algebra_equations_saved_linear,
+                equation,
+            )
+            EquationMode.Quadratic -> stringResource(
+                R.string.tools_algebra_equations_saved_quadratic,
+                quadraticEquation,
+            )
+            EquationMode.System -> stringResource(
+                R.string.tools_algebra_equations_saved_system,
+                a1, b1, c1, a2, b2, c2,
+            )
+        }
         ResultCard(
             label = outcome.label,
             value = outcome.value,
             caption = outcome.caption,
-            error = outcome.error,
+            error = localizedEngineError(outcome.errorL10n, outcome.error),
             onCopy = { copy(it, outcome.label) },
             copyValue = outcome.copyValue,
             onSave = outcome.value?.let { value ->
                 {
                     args.onRecord.record(
-                        when (mode) {
-                            EquationMode.Linear -> "linear: $equation"
-                            EquationMode.Quadratic -> "quadratic: $quadraticEquation"
-                            EquationMode.System -> "system: $a1 x + $b1 y = $c1 ; $a2 x + $b2 y = $c2"
-                        },
+                        savedTitle,
                         value,
                         // The values are kept, so that the saved calculation
                         // opens this tool with the same problem in it.
@@ -531,7 +610,7 @@ fun EquationsToolScreen(args: ToolArgs) {
             }
         }
 
-        outcome.notes.forEach { InfoNote(it) }
+        localizedAlgebraNotes(outcome.notes, AlgebraDeviceExplanationProse::equations).forEach { InfoNote(it) }
 
         // The explanation of the mathematics, in the same expandable
         // sections the newer tools use, with the working that actually ran.
@@ -542,21 +621,30 @@ fun EquationsToolScreen(args: ToolArgs) {
                 symbols = equationSymbols(mode),
                 conditions = equationConditions(mode),
                 method = equationMethod(mode),
-                steps = outcome.steps,
+                steps = localizedAlgebraNotes(outcome.steps, AlgebraDeviceExplanationProse::equations),
                 interpretation = equationInterpretation(mode, outcome),
-                verification = outcome.verification,
+                verification = outcome.verification?.let {
+                    localizedAlgebraNotes(it.lines(), AlgebraDeviceExplanationProse::equations)
+                        .joinToString("\n")
+                },
                 limitations = equationLimitations(mode),
+                l10n = AlgebraExplanationL10n.equations(mode.name, systemMethod),
             ),
         )
 
-        ExpandablePanel(title = "Syntax help") {
-            Text("Numbers: decimals with . or , (2.5 or 2,5)", style = MaterialTheme.typography.bodySmall)
-            Text("Variable: one letter or word, default x — you can type t, n, price …", style = MaterialTheme.typography.bodySmall)
-            Text("Operators: +  −  × or *  ÷ or /  ^ (exponent 0, 1 or 2)", style = MaterialTheme.typography.bodySmall)
-            Text("Implicit multiplication: 2x, 3(x+1), x(x−1) all work", style = MaterialTheme.typography.bodySmall)
-            Text("Fractions: 1/2 x + 3 = 4 uses an exact half as the coefficient", style = MaterialTheme.typography.bodySmall)
-            Text("Equations need one = sign; both sides may contain the variable", style = MaterialTheme.typography.bodySmall)
-            Text("Systems: type the six coefficients a₁, b₁, c₁, a₂, b₂, c₂ of a·x + b·y = c", style = MaterialTheme.typography.bodySmall)
+        ExpandablePanel(title = stringResource(R.string.tools_algebra_syntax_help)) {
+            Text(stringResource(R.string.tools_algebra_equations_syntax_numbers), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.tools_algebra_equations_syntax_variable), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.tools_algebra_equations_syntax_operators), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.tools_algebra_equations_syntax_implicit), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.tools_algebra_equations_syntax_fractions), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.tools_algebra_equations_syntax_equals), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.tools_algebra_equations_syntax_systems), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.tools_algebra_equations_syntax_functions), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
+
+
+private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
+    if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

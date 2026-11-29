@@ -109,6 +109,12 @@ class InequalitySolverTest {
         assertEquals("(−∞, −2) ∪ (2, 5)", r.solution.toIntervalNotation())
     }
 
+    @Test fun systemIntersectionUsesTheStricterEqualUpperEndpoint() {
+        val r = solve("x <= 1\nx < 1", InequalityMode.SYSTEM)
+        assertEquals("(−∞, 1)", r.solution.toIntervalNotation())
+        assertFalse(r.solution.contains(1.0))
+    }
+
     @Test fun systemWithNoSolution() {
         // x > 5 and x < 0 cannot both hold.
         val r = solve("x > 5\nx < 0", InequalityMode.SYSTEM)
@@ -157,6 +163,16 @@ class InequalitySolverTest {
         assertTrue(r.solution.contains(1.4))
         assertFalse(r.solution.contains(1.5))
         assertFalse("the endpoints are excluded", r.solution.contains(-1.4142135623730951))
+    }
+
+    @Test fun aNegativeLeadingQuadraticHasCorrectRadicalIntervalLabels() {
+        // -x² + 2 ≥ 0  ⟺  x² ≤ 2.
+        val r = solve("-x^2 + 2 >= 0")
+        assertEquals("[−√2, √2]", r.solution.toIntervalNotation())
+        assertEquals(listOf("−√2", "√2"), r.criticalPoints.map { it.display })
+        assertTrue(r.solution.contains(-1.4))
+        assertTrue(r.solution.contains(1.4))
+        assertFalse(r.solution.contains(1.5))
     }
 
     @Test fun aCubicWithNoRationalRootIsApproximate() {
@@ -295,6 +311,72 @@ class InequalitySolverTest {
     }
 
     // ------------------------------------------------------- regression cases
+
+    @Test fun anAbsoluteValueTautologyKeepsRationalDomainHoles() {
+        // |1/x| ≥ 0 is true wherever 1/x is defined, not at x = 0.
+        val r = solve("abs(1/x) >= 0")
+        assertEquals("(−∞, 0) ∪ (0, ∞)", r.solution.toIntervalNotation())
+        assertFalse(r.solution.contains(0.0))
+        assertTrue(r.solution.contains(-1.0))
+        assertTrue(r.solution.contains(1.0))
+        assertTrue(r.criticalPoints.single().isPole)
+    }
+
+    @Test fun anAbsoluteValueTautologyKeepsNumericDomainIntervals() {
+        val r = solve("abs(ln(x)) >= 0")
+        assertEquals("(≈0, ∞)", r.solution.toIntervalNotation())
+        assertFalse(r.solution.contains(0.0))
+        assertTrue(r.solution.contains(0.5))
+    }
+
+    @Test fun logarithmInequalityUsesADefinedSampleAndItsDomainEdge() {
+        // ln(x) < 1  ⟺  0 < x < e.
+        val r = solve("ln(x) < 1")
+        assertEquals("(≈0, ≈2.7182818285)", r.solution.toIntervalNotation())
+        assertFalse(r.solution.contains(0.0))
+        assertTrue(r.solution.contains(1.0))
+        assertTrue(r.solution.contains(Math.E - 1e-9))
+        assertFalse(r.solution.contains(Math.E + 1e-9))
+        assertFalse(r.solution.contains(3.0))
+    }
+
+    @Test fun squareRootInequalityExcludesNegativeInputsAndIncludesZero() {
+        // sqrt(x) < 2  ⟺  0 ≤ x < 4. (The audit's “[0, 2)” was a typo.)
+        val r = solve("sqrt(x) < 2")
+        assertEquals("[≈0, ≈4)", r.solution.toIntervalNotation())
+        assertFalse(r.solution.contains(-1.0))
+        assertTrue(r.solution.contains(0.0))
+        assertTrue(r.solution.contains(3.9))
+        assertFalse(r.solution.contains(4.0))
+    }
+
+    @Test fun aRootBeyondTheFixedScanRangeIsAnExplicitFailure() {
+        val message = failure("ln(x) < 1000")
+        assertTrue("the limited range must be reported: $message", message.contains("range"))
+    }
+
+    @Test fun malformedFunctionArityIsRejectedAndEvaluationReturnsNaN() {
+        assertTrue(failure("x + sin() < 1").contains("one argument"))
+        assertTrue(
+            NumericEval.eval(IExpr.Call("sin", emptyList()), mapOf("x" to 0.0)).isNaN(),
+        )
+        assertTrue(
+            NumericEval.eval(
+                IExpr.Call("sin", listOf(IExpr.Num(Rat.ZERO), IExpr.Num(Rat.ONE))),
+                mapOf("x" to 0.0),
+            ).isNaN(),
+        )
+    }
+
+    @Test fun aNegativePowerDoesNotRestoreTheBaseDomainHole() {
+        // (1/(x − 2))⁻¹ = x − 2 wherever the original base is defined.
+        val r = solve("(1/(x-2))^-1 <= 0")
+        assertEquals("(−∞, 2)", r.solution.toIntervalNotation())
+        assertFalse(r.solution.contains(2.0))
+        assertTrue(r.solution.contains(1.0))
+        assertFalse(r.solution.contains(3.0))
+        assertTrue(r.criticalPoints.single().isPole)
+    }
 
     @Test fun anAlwaysTrueAbsoluteValueGivesTheWholeLine() {
         assertEquals("(−∞, ∞)", notation("|x| >= 0"))

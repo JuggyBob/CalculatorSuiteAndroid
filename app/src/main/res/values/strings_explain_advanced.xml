@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) prose for Advanced Mathematics explanations, keyed by the
+    stable names carried in AdvancedExplanationL10n. Formula notation, symbols,
+    variable names and numeric literals are never translated. Translation
+    agents add the same keys under values-<locale>. Dynamic values arrive as
+    explicit positional arguments (%1$s, %2$d, ...) so they can be reordered.
+-->
+<resources>
+    <!-- Functional analysis: norms and inner products -->
+    <string name="explain_advanced_functional_norms_definition">An inner product is a way of multiplying two vectors that also tells you their angle. The norm comes from it, and the distance between two points comes from the norm.</string>
+    <string name="explain_advanced_functional_norms_condition_0">The vectors have to have the same number of components.</string>
+    <string name="explain_advanced_functional_norms_condition_1">The angle is only defined when neither vector is the zero vector.</string>
+    <string name="explain_advanced_functional_norms_method">The inner product is the sum of the products of the components, and everything else follows from it.</string>
+    <string name="explain_advanced_functional_norms_step_vectors">u = (%1$s) and v = (%2$s).</string>
+    <string name="explain_advanced_functional_norms_step_inner">Their inner product is %1$s.</string>
+    <string name="explain_advanced_functional_norms_step_norms">Their norms are %1$s and %2$s.</string>
+    <string name="explain_advanced_functional_norms_interpretation">An inner product of zero means the two vectors are perpendicular, which is the property that makes an orthonormal basis so useful.</string>
+    <string name="explain_advanced_functional_norms_limitations">This is the real inner product on a finite-dimensional space. The inner product on a function space is an integral instead of a sum, and that is explained further down.</string>
+
+    <!-- Functional analysis: projection and least squares -->
+    <string name="explain_advanced_functional_projection_definition">The orthogonal projection of a vector onto a subspace is the point of that subspace nearest to it. The nearest point is the one whose difference from the vector is perpendicular to the subspace.</string>
+    <string name="explain_advanced_functional_projection_condition_0">The basis has to span the subspace, and Gram–Schmidt turns it into an orthonormal one.</string>
+    <string name="explain_advanced_functional_projection_method">Gram–Schmidt orthonormalises the basis, and the projection is then the sum of the components of u along each orthonormal vector.</string>
+    <string name="explain_advanced_functional_projection_step_orthonormal">The basis was orthonormalised by Gram–Schmidt.</string>
+    <string name="explain_advanced_functional_projection_step_projection">The projection is (%1$s).</string>
+    <string name="explain_advanced_functional_projection_step_residual">The residual is (%1$s), which is perpendicular to the subspace.</string>
+    <string name="explain_advanced_functional_projection_interpretation">The projection is the part of u that lies in the subspace, and the residual is the part that does not. The same idea gives the least-squares fit of a straight line to some points.</string>
+    <string name="explain_advanced_functional_projection_verification">The residual was checked to be perpendicular to the basis, which is the property that makes the projection the nearest point.</string>
+    <string name="explain_advanced_functional_projection_limitations">Everything here is finite-dimensional. The same ideas hold in infinite dimensions, but a projection onto an infinite-dimensional subspace needs the subspace to be closed, and that is not something this tool can check.</string>
+
+    <!-- Functional analysis: operators and eigenvalues -->
+    <string name="explain_advanced_functional_operator_definition">An eigenvector is a direction that an operator does not turn away from: it only scales it. The factor is the eigenvalue.</string>
+    <string name="explain_advanced_functional_operator_condition_0">The matrix has to be square for it to have eigenvalues.</string>
+    <string name="explain_advanced_functional_operator_condition_1">A symmetric matrix has real eigenvalues and an orthonormal set of eigenvectors; that is the case the tool computes most exactly.</string>
+    <string name="explain_advanced_functional_operator_method">A symmetric matrix is handled with the Jacobi rotation method, which is both stable and accurate. Any other matrix has its characteristic polynomial formed and its roots found.</string>
+    <string name="explain_advanced_functional_operator_step_characteristic">The characteristic polynomial was formed and its roots found.</string>
+    <string name="explain_advanced_functional_operator_step_eigenvalues">The eigenvalues are %1$s.</string>
+    <string name="explain_advanced_functional_operator_interpretation">The eigenvectors give the directions in which the operator does no turning, and the eigenvalues say how much it stretches each of them.</string>
+    <string name="explain_advanced_functional_operator_limitations">For a matrix that is not symmetric the eigenvalues are found numerically and may be complex. The eigenvectors are the null space of A − λI, computed numerically, so they are only as good as the root that was found.</string>
+
+    <!-- Functional analysis: infinite-dimensional concepts -->
+    <string name="explain_advanced_functional_concepts_definition">A Banach space is a normed space that is complete: every Cauchy sequence of its points converges to a point of the space. A Hilbert space is a Banach space whose norm comes from an inner product, so it has a notion of angle as well as of size.</string>
+    <string name="explain_advanced_functional_concepts_condition_0">Completeness is a property of the whole space, not of one element, and it cannot be checked by a finite computation.</string>
+    <string name="explain_advanced_functional_concepts_method">The concepts are stated rather than computed. The finite examples above are the same ideas in a setting where the arithmetic is exact.</string>
+    <string name="explain_advanced_functional_concepts_step_finite">The finite-dimensional example computes ⟨u, v⟩ as a sum.</string>
+    <string name="explain_advanced_functional_concepts_step_function_space">The function-space version computes it as an integral, which needs the functions to be square-integrable.</string>
+    <string name="explain_advanced_functional_concepts_interpretation">The Fourier series is exactly this: the trigonometric functions form an orthonormal system in L², and the coefficients are the inner products of the function with each of them.</string>
+    <string name="explain_advanced_functional_concepts_limitations">Nothing here computes with an infinite-dimensional space. A finite matrix is a model of an operator, not an operator on a function space, and a theorem about the one does not carry over to the other without work.</string>
+
+    <!-- Functional analysis: FormulaCard body -->
+    <string name="explain_advanced_functional_formula_body">Functional analysis studies spaces of functions by giving them a geometry: a norm measures size and an inner product measures angle. The tool does the arithmetic for finite examples, where the answers are exact.</string>
+
+    <!-- Measure theory: sets and measures -->
+    <string name="explain_advanced_measure_sets_definition">A measure assigns a number to a set that says how big it is. Here the measure is the length, so a set of measure 3 is three units long.</string>
+    <string name="explain_advanced_measure_sets_condition_0">The measure implemented here is the length of a finite union of intervals. It is not a general measure on all the sets there are.</string>
+    <string name="explain_advanced_measure_sets_condition_1">An unbounded interval has infinite measure.</string>
+    <string name="explain_advanced_measure_sets_method">The sets are stored as sorted, disjoint intervals, and the measure is the total of their lengths.</string>
+    <string name="explain_advanced_measure_sets_step_first">The first set is %1$s with measure %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_second">The second set is %1$s with measure %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_overlap">They overlap in a set of measure %1$s.</string>
+    <string name="explain_advanced_measure_sets_step_union">So the union has measure %1$s.</string>
+    <string name="explain_advanced_measure_sets_interpretation">The union is smaller than the sum of the two measures by exactly the measure of the overlap. That is the correction the inclusion–exclusion formula makes.</string>
+    <string name="explain_advanced_measure_sets_verification">The measure of the union was computed from the merged intervals and agrees with the sum of the measures less the overlap.</string>
+    <string name="explain_advanced_measure_sets_limitations">Only finite unions of intervals are handled. The measure of a set that is not made of intervals is not computed here, and the tool says so rather than guessing.</string>
+
+    <!-- Measure theory: countable additivity -->
+    <string name="explain_advanced_measure_additivity_definition">A measure is countably additive when the measure of a union of disjoint sets is the sum of their measures — and the sum can be an infinite one.</string>
+    <string name="explain_advanced_measure_additivity_condition_0">The sets have to be disjoint; otherwise the overlaps are counted twice.</string>
+    <string name="explain_advanced_measure_additivity_condition_1">The series has to converge for the sum to be a number.</string>
+    <string name="explain_advanced_measure_additivity_method">The intervals of lengths ½, ¼, ⅛, … are laid side by side inside [0, 1], and the total of their lengths is compared with the sum of the series.</string>
+    <string name="explain_advanced_measure_additivity_step_partial_sums">The partial sums of the series are %1$s …</string>
+    <string name="explain_advanced_measure_additivity_step_limit">They approach %1$s.</string>
+    <string name="explain_advanced_measure_additivity_step_intervals">The twelve intervals that are laid side by side have a total length of %1$s.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">The intervals do not overlap, so their measures add up, and the total is the limit of the partial sums. That is countable additivity at work.</string>
+    <string name="explain_advanced_measure_additivity_verification">The total length of the intervals and the limit of the partial sums agree to the digits shown.</string>
+    <string name="explain_advanced_measure_additivity_limitations">This is one particular example. The general statement needs a measure on a whole class of sets, which is not built here.</string>
+
+    <!-- Measure theory: lower and upper sums -->
+    <string name="explain_advanced_measure_integrals_definition">The Riemann integral is the limit of the sums of the function over a partition. The lower and upper sums are the two extremes, and the integral exists exactly when they come together.</string>
+    <string name="explain_advanced_measure_integrals_condition_0">The function has to be bounded on the interval.</string>
+    <string name="explain_advanced_measure_integrals_condition_1">The lower and upper sums have to approach the same number as the partition is refined.</string>
+    <string name="explain_advanced_measure_integrals_method">Each subinterval is sampled, and its minimum and maximum are taken to form the lower and upper sums.</string>
+    <string name="explain_advanced_measure_integrals_step_sums">With %1$d subintervals the lower sum is %2$s and the upper sum is %3$s.</string>
+    <string name="explain_advanced_measure_integrals_step_gap">The gap is %1$s.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">The ruler function is the standard example of a function whose lower and upper sums agree even though it is discontinuous at every rational point. The integral is 0.</string>
+    <string name="explain_advanced_measure_integrals_verification">The two sums were computed independently and their gap is reported.</string>
+    <string name="explain_advanced_measure_integrals_limitations">The sums are computed with a finite number of samples, so the test is numerical. A function whose lower and upper sums never come together — the indicator of the rationals, for instance — has no Riemann integral, and the tool reports the gap rather than an integral.</string>
+
+    <!-- Measure theory: null sets -->
+    <string name="explain_advanced_measure_null_sets_definition">Two functions are equal almost everywhere when they differ only on a set of measure zero. Such a set is a null set.</string>
+    <string name="explain_advanced_measure_null_sets_condition_0">The set of difference has to have measure zero.</string>
+    <string name="explain_advanced_measure_null_sets_condition_1">A countable set always has measure zero.</string>
+    <string name="explain_advanced_measure_null_sets_method">The function that spikes at a few points is integrated with Riemann sums, and the result is compared with the integral of the zero function.</string>
+    <string name="explain_advanced_measure_null_sets_step_spikes">The function is 1 at %1$d point(s) and 0 elsewhere.</string>
+    <string name="explain_advanced_measure_null_sets_step_upper">Its upper sum is %1$s.</string>
+    <string name="explain_advanced_measure_null_sets_step_zero">The integral of the zero function is 0, so the two are equal almost everywhere.</string>
+    <string name="explain_advanced_measure_null_sets_interpretation">A finite number of points cannot change an integral, so the spikes make no difference to the value. That is what almost-everywhere equality means.</string>
+    <string name="explain_advanced_measure_null_sets_verification">The upper sum is the measure of the set where the function is 1, which is zero because that set is finite.</string>
+    <string name="explain_advanced_measure_null_sets_limitations">The example covers a finite set of points. A countable but infinite set also has measure zero, and the same reasoning applies, but the tool does not compute with such a set here.</string>
+
+    <!-- Measure theory: FormulaCard body -->
+    <string name="explain_advanced_measure_formula_body">A measure says how much of a set there is. The measure used here is length, which is exact for a finite union of intervals. Countable additivity and the two integrals are explored with worked examples.</string>
+
+    <!-- Topology: open sets in the reals -->
+    <string name="explain_advanced_topology_open_sets_definition">A topology on a set is a family of open sets that contains the empty set and the whole set, and is closed under unions and finite intersections. On the real line with the usual topology, an open set is one that contains a small interval around each of its points.</string>
+    <string name="explain_advanced_topology_open_sets_condition_0">Every property here is relative to the topology of the space. On a different space the same set can have different properties.</string>
+    <string name="explain_advanced_topology_open_sets_condition_1">A set is compact in ℝ exactly when it is closed and bounded, by the Heine–Borel theorem.</string>
+    <string name="explain_advanced_topology_open_sets_method">The set is stored as a union of intervals, and the interior, closure and boundary are read off from the ends of those intervals.</string>
+    <string name="explain_advanced_topology_open_sets_step_set">The set is %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_interior">Its interior is %1$s and its closure is %2$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_boundary">Its boundary is therefore %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_interpretation">The interior is the part that is firmly inside, the closure is the part the set gathers at, and the boundary is where the two meet.</string>
+    <string name="explain_advanced_topology_open_sets_verification">The boundary was computed as the closure less the interior, and drawn on the line to check.</string>
+    <string name="explain_advanced_topology_open_sets_limitations">Only sets that are unions of intervals are handled. A set such as the rationals has a very different interior and closure, and the tool does not attempt those.</string>
+
+    <!-- Topology: finite spaces -->
+    <string name="explain_advanced_topology_finite_definition">A finite topological space is described by giving, for each point, the smallest open set that contains it. Every open set is a union of those.</string>
+    <string name="explain_advanced_topology_finite_condition_0">The neighbourhoods have to be consistent: if a point is in the neighbourhood of another, that neighbourhood is contained in its own.</string>
+    <string name="explain_advanced_topology_finite_method">Every union of the smallest neighbourhoods is formed, and the duplicates are removed. That family is the topology.</string>
+    <string name="explain_advanced_topology_finite_step_points">The space has %1$d points.</string>
+    <string name="explain_advanced_topology_finite_step_open_sets">There are %1$d open sets, and they are listed above.</string>
+    <string name="explain_advanced_topology_finite_interpretation">A space is connected when it cannot be split into two non-empty open parts. A finite space with a single point is always connected.</string>
+    <string name="explain_advanced_topology_finite_verification">The open sets were formed by union and the list was checked to contain the empty set and the whole space.</string>
+    <string name="explain_advanced_topology_finite_limitations">This is a genuine finite topology, but the examples are small. Nothing here says anything about an infinite space.</string>
+
+    <!-- Topology: regions in the plane -->
+    <string name="explain_advanced_topology_plane_definition">In the plane with the usual topology, an open set contains a small disc around each of its points. A closed set contains all its limit points.</string>
+    <string name="explain_advanced_topology_plane_condition_0">The properties are relative to the usual topology on the plane.</string>
+    <string name="explain_advanced_topology_plane_method">The region is stored as its centre, its radius and its shape, and the properties follow from that description.</string>
+    <string name="explain_advanced_topology_plane_step_region">The region is %1$s.</string>
+    <string name="explain_advanced_topology_plane_step_area">Its area is %1$s.</string>
+    <string name="explain_advanced_topology_plane_interpretation">The whole plane is both open and closed; a disc is open but not closed, because its edge is a limit point of it.</string>
+    <string name="explain_advanced_topology_plane_verification">The boundary is drawn around the region, and it is the part of the closure that is not in the interior.</string>
+    <string name="explain_advanced_topology_plane_limitations">Only a disc, a square, a half plane and the whole plane are handled. An arbitrary region would need its own description.</string>
+
+    <!-- Topology: homeomorphisms -->
+    <string name="explain_advanced_topology_shapes_definition">A homeomorphism is a continuous map with a continuous inverse. Two spaces are homeomorphic when such a map joins them, and then they are the same space up to shape.</string>
+    <string name="explain_advanced_topology_shapes_condition_0">A homeomorphism preserves the topological properties: connectedness, compactness, the number of holes.</string>
+    <string name="explain_advanced_topology_shapes_condition_1">It does not preserve the metric properties: distances and angles.</string>
+    <string name="explain_advanced_topology_shapes_method">The examples are given with their maps and their inverses, and the property that they preserve is named.</string>
+    <string name="explain_advanced_topology_shapes_step_line_interval">The real line and the open interval are joined by a map that can be undone continuously.</string>
+    <string name="explain_advanced_topology_shapes_step_square_disc">A square and a disc are joined by stretching the square out.</string>
+    <string name="explain_advanced_topology_shapes_interpretation">A circle and a square look nothing alike, but you can stretch one into the other without tearing it, so they are the same space as far as topology is concerned.</string>
+    <string name="explain_advanced_topology_shapes_limitations">The maps are given, not searched for. Deciding whether two arbitrary spaces are homeomorphic is a deep question that this tool does not attempt.</string>
+
+    <!-- Topology: FormulaCard body -->
+    <string name="explain_advanced_topology_formula_body">Topology is about which sets are open, and what that says about the shape of a space. The tool computes the properties of the examples and shows the sets on the line or in the plane.</string>
+    <!-- The prose line in the FormulaCard formula and the variable meanings.
+         Set notation is an argument, so only the words are translated. -->
+    <string name="explain_advanced_topology_formula_open_condition">A is open when every point of %1$s has a neighbourhood inside %1$s</string>
+    <string name="explain_advanced_topology_formula_var_interior">the interior: the points with a whole neighbourhood inside %1$s</string>
+    <string name="explain_advanced_topology_formula_var_closure">the closure: %1$s together with its limit points</string>
+    <string name="explain_advanced_topology_formula_var_boundary">the boundary: the closure less the interior</string>
+
+    <!-- Device-scoped A/C: homeomorphism examples and FormulaCard variable meanings -->
+    <string name="explain_advanced_topology_example_0_name">The real line and the open interval</string>
+    <string name="explain_advanced_topology_example_1_name">The real line and the open interval, by another formula</string>
+    <string name="explain_advanced_topology_example_0_note">The two spaces look different, but the map is continuous with a continuous inverse, so they are the same space up to shape.</string>
+    <string name="explain_advanced_topology_example_1_note">There are many such maps. What matters is that they can be undone continuously, not what the formula looks like.</string>
+    <string name="explain_advanced_topology_example_2_name">A circle and a square</string>
+    <string name="explain_advanced_topology_example_2_from">the unit circle</string>
+    <string name="explain_advanced_topology_example_2_to">the square [−1, 1]²</string>
+    <string name="explain_advanced_topology_example_2_note">A square and a disc are the same space up to shape: you can stretch one continuously into the other and back.</string>
+    <string name="explain_advanced_measure_var_m">the measure, the length of a set</string>
+    <string name="explain_advanced_measure_var_e">a sequence of sets whose measures add up</string>
+    <string name="explain_advanced_measure_var_ul">the upper and lower Riemann sums of a function</string>
+    <string name="explain_advanced_functional_var_inner">the inner product, which measures the angle between two vectors</string>
+    <string name="explain_advanced_functional_var_norm">the norm, the length of a vector</string>
+    <string name="explain_advanced_functional_var_op">an operator, a matrix acting on a vector</string>
+
+    <!-- Explanation "Formula" rows. Notation stays literal; the connective
+         prose is the translatable part of each line. -->
+    <string name="explain_advanced_functional_projection_formula">proj = Σ ⟨u, eᵢ⟩·eᵢ,  where the eᵢ are orthonormal</string>
+    <string name="explain_advanced_functional_operator_formula">Av = λv   with   v ≠ 0</string>
+    <string name="explain_advanced_functional_concepts_formula">‖f‖² = ∫ |f|²   and   ⟨f, g⟩ = ∫ f·ḡ</string>
+    <string name="explain_advanced_measure_additivity_formula">m(⋃ₙ₌₁^∞ Eₙ) = Σₙ₌₁^∞ m(Eₙ),  when the Eₙ are disjoint</string>
+    <string name="explain_advanced_measure_integrals_formula">L(P) ≤ ∫ f ≤ U(P)   for every partition P</string>
+    <string name="explain_advanced_measure_null_sets_formula">f = g  almost everywhere   when   m({x : f(x) ≠ g(x)}) = 0</string>
+    <string name="explain_advanced_topology_finite_formula">A set is open  ⇔  it is a union of the smallest neighbourhoods</string>
+    <string name="explain_advanced_topology_plane_formula">U is open  ⇔  every point of U has a disc inside U</string>
+    <string name="explain_advanced_topology_shapes_formula">f is a homeomorphism  ⇔  f and f⁻¹ are both continuous</string>
+
+    <!-- Engine-rendered plane-region text: the shape names and the four
+         description templates. Numbers and set notation are arguments. -->
+    <string name="explain_advanced_topology_shape_rectangle">Rectangle</string>
+    <string name="explain_advanced_topology_shape_disc">Disc</string>
+    <string name="explain_advanced_topology_shape_half_plane">Half plane</string>
+    <string name="explain_advanced_topology_shape_whole_plane">The whole plane</string>
+    <string name="explain_advanced_topology_region_square">the square [%1$s, %2$s] × [%3$s, %4$s]</string>
+    <string name="explain_advanced_topology_region_disc">the disc of radius %1$s about (%2$s, %3$s)</string>
+    <string name="explain_advanced_topology_region_half_plane">the half plane %1$s</string>
+    <string name="explain_advanced_topology_region_whole_plane">the whole plane</string>
+</resources>

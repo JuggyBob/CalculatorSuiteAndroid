@@ -1,7 +1,11 @@
 package com.calcsuite.engine.algebra.inequality
 
+import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.core.Rat
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 import com.calcsuite.core.formatNumber
+
+import kotlin.math.abs
 
 /** A point on the plane. */
 data class PlanePoint(val x: Double, val y: Double) {
@@ -61,19 +65,27 @@ data class HalfPlane(
 /**
  * Solves a system of linear inequalities in two variables.
  *
- * Each inequality is rewritten as a half-plane, and the feasible region is the
- * overlap of all of them. The region is computed by clipping a bounding box
- * with each half-plane, which is exact for a convex region and always
- * agrees with the shading on the plot.
+ * Each inequality is rewritten as a half-plane. Mathematical feasibility is
+ * decided exactly by elimination, independently of the plotting viewport. The
+ * returned polygon is only a clipped representation for drawing an unbounded
+ * region; it is never used to decide whether the system has a solution.
  */
 object LinearSystem2D {
 
     /** A linear form `a·x + b·y + c`. */
     private data class Linear(val a: Rat, val b: Rat, val c: Rat)
 
+    /** `a·x + b·y <= c`, or `< c` when strict. */
+    private data class Constraint(val a: Rat, val b: Rat, val c: Rat, val strict: Boolean)
+
+    private data class Limit(val value: Rat, val strict: Boolean)
+
     fun solve(relation: Rel, variables: List<String>): InequalityResult {
         if (variables.size < 2) {
-            return InequalityResult.Failed("A two-variable system needs two variables, for example x and y")
+            return InequalityResult.Failed(
+                "A two-variable system needs two variables, for example x and y",
+                EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_TWO_VARS_NEED_TWO),
+            )
         }
         val x = variables[0]
         val y = variables[1]
@@ -82,10 +94,14 @@ object LinearSystem2D {
         if (containsOr(relation)) {
             return InequalityResult.Failed(
                 "This mode cannot draw an \"or\" between inequalities. Solve each inequality separately.",
+                EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_CANNOT_DRAW_OR),
             )
         }
         val parts = flatten(relation)
-        if (parts.isEmpty()) return InequalityResult.Failed("Enter at least one inequality")
+        if (parts.isEmpty()) return InequalityResult.Failed(
+            "Enter at least one inequality",
+            EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_ENTER_AT_LEAST_ONE),
+        )
 
         val planes = mutableListOf<HalfPlane>()
         for (part in parts) {
@@ -95,6 +111,7 @@ object LinearSystem2D {
                 return InequalityResult.Failed(
                     "This system can only be solved when every inequality is linear in $x and $y. " +
                         "A term such as $x^2 or $x·$y makes the feasible region curved, which this tool does not draw.",
+                    EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_SYSTEM_NOT_LINEAR, listOf(x, y)),
                 )
             }
             val sign = when (part.op) {
@@ -106,6 +123,7 @@ object LinearSystem2D {
                 return InequalityResult.Failed(
                     "An equality in a two-variable system describes a line rather than a region, " +
                         "so there is no feasible area to shade.",
+                    EngineErrorMessage(EngineErrorKeysAlgebra.INEQUALITY_EQUALITY_NO_REGION),
                 )
             }
             planes.add(
@@ -135,8 +153,12 @@ object LinearSystem2D {
         }
         steps.add("Shade the required side of every boundary and keep the region where all of them overlap.")
 
-        val region = feasibleRegion(planes)
-        if (region.isEmpty()) {
+        val constraints = planes.map { it.toConstraint() }
+        val witness = feasiblePoint(constraints)
+        val feasible = witness != null
+        val unbounded = feasible && isUnbounded(constraints)
+        val region = if (witness == null) emptyList() else feasibleRegion(planes, witness)
+        if (!feasible) {
             steps.add("The shaded sides do not overlap anywhere, so the system has no solution.")
         } else {
             val vertices = region.joinToString(", ") { it.toString() }
@@ -147,6 +169,8 @@ object LinearSystem2D {
             PlaneSystem(
                 halfPlanes = planes,
                 region = region,
+                feasible = feasible,
+                unbounded = unbounded,
                 steps = steps,
                 principle = "Each linear inequality is one side of a line, and the solution of the system is " +
                     "where all those sides overlap. Testing one point on each side of a line tells you which " +
@@ -241,19 +265,138 @@ object LinearSystem2D {
     /** The value of the half-plane's form at a point, and whether the point is on the required side. */
     private fun testPoint(plane: HalfPlane, x: Double, y: Double): Pair<Double, Boolean> {
         val value = plane.value(x, y)
-        val onSide = if (plane.sign > 0) value >= 0 else value <= 0
+        val onSide = plane.satisfiedBy(x, y)
         return Pair(value, onSide)
     }
 
+    private fun HalfPlane.toConstraint(): Constraint = if (sign > 0) {
+        Constraint(-a, -b, c, strict)
+    } else {
+        Constraint(a, b, -c, strict)
+    }
+
     /**
-     * The overlap of every half-plane, computed by clipping a bounding box.
+     * Exact Fourier–Motzkin elimination in two variables.
      *
-     * The box is far larger than any sensible view, so the result is the true
-     * feasible region except where it is genuinely unbounded — in which case the
-     * plot shows the box edge and the explanation says the region is unbounded.
+     * It returns a rational witness whenever the half-planes overlap, including
+     * for unbounded systems and for strict constraints. No viewport participates
+     * in this decision.
      */
-    private fun feasibleRegion(planes: List<HalfPlane>): List<PlanePoint> {
-        val bound = 40.0
+    private fun feasiblePoint(constraints: List<Constraint>): Pair<Rat, Rat>? {
+        val inX = mutableListOf<Constraint>()
+        for (constraint in constraints) {
+            if (constraint.b.signum() == 0) {
+                inX.add(Constraint(constraint.a, Rat.ZERO, constraint.c, constraint.strict))
+            }
+        }
+        val lowers = constraints.filter { it.b.signum() < 0 }
+        val uppers = constraints.filter { it.b.signum() > 0 }
+        for (lower in lowers) {
+            for (upper in uppers) {
+                inX.add(
+                    Constraint(
+                        a = upper.b * lower.a - lower.b * upper.a,
+                        b = Rat.ZERO,
+                        c = upper.b * lower.c - lower.b * upper.c,
+                        strict = lower.strict || upper.strict,
+                    ),
+                )
+            }
+        }
+        val x = oneDimensionalPoint(inX) ?: return null
+        val y = yAt(constraints, x) ?: return null
+        return x to y
+    }
+
+    /** Finds a point satisfying one-dimensional constraints `a*x <= c` (or `< c`). */
+    private fun oneDimensionalPoint(constraints: List<Constraint>): Rat? {
+        var lower: Limit? = null
+        var upper: Limit? = null
+        for (constraint in constraints) {
+            if (constraint.a.signum() == 0) {
+                if (!constantSatisfied(constraint.c, constraint.strict)) return null
+                continue
+            }
+            val bound = Limit(constraint.c / constraint.a, constraint.strict)
+            if (constraint.a.signum() > 0) {
+                upper = tighterUpper(upper, bound)
+            } else {
+                lower = tighterLower(lower, bound)
+            }
+        }
+        return intervalPoint(lower, upper)
+    }
+
+    private fun yAt(constraints: List<Constraint>, x: Rat): Rat? {
+        var lower: Limit? = null
+        var upper: Limit? = null
+        for (constraint in constraints) {
+            if (constraint.b.signum() == 0) {
+                val remainder = constraint.c - constraint.a * x
+                if (!constantSatisfied(remainder, constraint.strict)) return null
+            } else {
+                val bound = Limit((constraint.c - constraint.a * x) / constraint.b, constraint.strict)
+                if (constraint.b.signum() > 0) upper = tighterUpper(upper, bound)
+                else lower = tighterLower(lower, bound)
+            }
+        }
+        return intervalPoint(lower, upper)
+    }
+
+    private fun tighterLower(current: Limit?, candidate: Limit): Limit = when {
+        current == null -> candidate
+        candidate.value > current.value -> candidate
+        candidate.value < current.value -> current
+        candidate.strict && !current.strict -> candidate
+        else -> current
+    }
+
+    private fun tighterUpper(current: Limit?, candidate: Limit): Limit = when {
+        current == null -> candidate
+        candidate.value < current.value -> candidate
+        candidate.value > current.value -> current
+        candidate.strict && !current.strict -> candidate
+        else -> current
+    }
+
+    private fun intervalPoint(lower: Limit?, upper: Limit?): Rat? = when {
+        lower != null && upper != null -> when {
+            lower.value < upper.value -> (lower.value + upper.value) / Rat.of(2L)
+            lower.value > upper.value -> null
+            !lower.strict && !upper.strict -> lower.value
+            else -> null
+        }
+        lower != null -> lower.value + Rat.ONE
+        upper != null -> upper.value - Rat.ONE
+        else -> Rat.ZERO
+    }
+
+    private fun constantSatisfied(c: Rat, strict: Boolean): Boolean =
+        if (strict) c.signum() > 0 else c.signum() >= 0
+
+    /** A nonzero recession direction exists iff one coordinate can be scaled to ±1. */
+    private fun isUnbounded(constraints: List<Constraint>): Boolean {
+        val homogeneous = constraints.map { Constraint(it.a, it.b, Rat.ZERO, false) }
+        val normalizations = listOf(
+            Constraint(Rat.of(-1L), Rat.ZERO, Rat.of(-1L), false),
+            Constraint(Rat.ONE, Rat.ZERO, Rat.of(-1L), false),
+            Constraint(Rat.ZERO, Rat.of(-1L), Rat.of(-1L), false),
+            Constraint(Rat.ZERO, Rat.ONE, Rat.of(-1L), false),
+        )
+        return normalizations.any { feasiblePoint(homogeneous + it) != null }
+    }
+
+    /**
+     * A plotting polygon for a system already proved feasible.
+     *
+     * The box is enlarged around an exact witness so a feasible half-plane such
+     * as x > 100 cannot be mistaken for empty merely because it misses [-40,40]².
+     */
+    private fun feasibleRegion(planes: List<HalfPlane>, witness: Pair<Rat, Rat>): List<PlanePoint> {
+        val witnessX = witness.first.toDouble()
+        val witnessY = witness.second.toDouble()
+        if (!witnessX.isFinite() || !witnessY.isFinite()) return emptyList()
+        val bound = maxOf(40.0, abs(witnessX) + 40.0, abs(witnessY) + 40.0)
         var polygon = listOf(
             PlanePoint(-bound, -bound),
             PlanePoint(bound, -bound),
@@ -263,7 +406,9 @@ object LinearSystem2D {
         for (plane in planes) {
             polygon = clip(polygon, plane) ?: return emptyList()
         }
-        return polygon
+        // Exact feasibility is authoritative. This fallback only protects the
+        // plot representation from a floating-point clipping miss at the witness.
+        return polygon.ifEmpty { listOf(PlanePoint(witnessX, witnessY)) }
     }
 
     /** Sutherland–Hodgman clipping of a polygon by one half-plane. */

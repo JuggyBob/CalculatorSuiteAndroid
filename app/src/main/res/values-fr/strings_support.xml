@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_intro">Si Calc Suite vous aide, le moyen le plus simple de le soutenir est de vous abonner aux deux chaînes. Cela ne coûte rien et contribue à faire vivre le projet.</string>
+
+    <!-- Star on GitHub card -->
+    <string name="support_github_title">Mettre une étoile sur GitHub</string>
+    <string name="support_github_body">Si Calc Suite vous plaît, mettez une étoile au projet sur GitHub. Cela aide d\'autres personnes à le découvrir et me motive à continuer.</string>
+    <string name="support_github_button">Mettre une étoile sur le dépôt GitHub</string>
+    <!-- Content description for the whole tappable card. -->
+    <string name="support_github_card_cd">Ouvrir le dépôt Calc Suite sur GitHub pour mettre une étoile au projet</string>
+</resources>

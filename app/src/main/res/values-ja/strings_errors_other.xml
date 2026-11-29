@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    その他のエンジンのエラーメッセージ（日本語）。
+    キーは英語版と同一です。%1$s などのプレースホルダーは変更しないでください。
+-->
+<resources>
+    <string name="error_other_mileage_trip_distance_not_positive">走行距離はゼロより大きくしてください。</string>
+    <string name="error_other_mileage_fuel_used_not_positive">使用燃料はゼロより大きくしてください。</string>
+    <string name="error_other_mileage_price_negative">価格は負の値にできません。</string>
+    <string name="error_other_mileage_odometer_negative">距離計の表示値は負の値にできません。</string>
+    <string name="error_other_mileage_end_odometer_less_than_start">終了時の距離計の表示値は開始時より小さくできません。</string>
+
+    <string name="error_other_ohms_quantity_negative">%1$s は負の値にできません。</string>
+    <string name="error_other_ohms_provide_two_quantities">電圧、電流、抵抗、電力のうち、ちょうど 2 つを指定してください。</string>
+    <string name="error_other_ohms_values_not_combinable">指定された値を組み合わせることができません。</string>
+    <string name="error_other_ohms_provided_value_mismatch">指定された %1$s（%2$s %3$s）は、%4$s と %5$s から求められる値（%6$s %7$s）と一致しません。</string>
+    <string name="error_other_ohms_zero_voltage_zero_current_undetermined">電圧がゼロで電流もゼロの場合、抵抗と電力は確定しません。</string>
+    <string name="error_other_ohms_zero_current_nonzero_voltage_infinite_resistance">電流がゼロで電圧がゼロ以外の場合、抵抗は無限大になりますが、この理想モデルでは扱えません。</string>
+    <string name="error_other_ohms_zero_voltage_zero_resistance_undetermined">電圧がゼロで抵抗もゼロの場合、電流と電力は確定しません。</string>
+    <string name="error_other_ohms_zero_resistance_nonzero_voltage_not_physical">抵抗がゼロで電圧がゼロ以外の場合、物理的に妥当な理想回路の解ではありません。</string>
+    <string name="error_other_ohms_zero_voltage_zero_power_undetermined">電圧がゼロで電力もゼロの場合、電流と抵抗は確定しません。</string>
+    <string name="error_other_ohms_nonzero_power_zero_voltage_not_physical">電力がゼロ以外で電圧がゼロの場合、物理的に妥当な理想回路の解ではありません。</string>
+    <string name="error_other_ohms_zero_power_nonzero_voltage_infinite_resistance">電力がゼロで電圧がゼロ以外の場合、抵抗は無限大になりますが、この理想モデルでは扱えません。</string>
+    <string name="error_other_ohms_zero_current_zero_power_undetermined">電流がゼロで電力もゼロの場合、電圧と抵抗は確定しません。</string>
+    <string name="error_other_ohms_nonzero_power_zero_current_not_physical">電力がゼロ以外で電流がゼロの場合、物理的に妥当な理想回路の解ではありません。</string>
+    <string name="error_other_ohms_zero_power_zero_resistance_undetermined">電力がゼロで抵抗もゼロの場合、電圧と電流は確定しません。</string>
+    <string name="error_other_ohms_nonzero_power_zero_resistance_not_physical">電力がゼロ以外で抵抗がゼロの場合、物理的に妥当な理想回路の解ではありません。</string>
+</resources>

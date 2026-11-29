@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) source strings for the calculus tools. Formula notation,
+    unit symbols, tool ids, routes and engine messages are deliberately not
+    part of this file.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate,MissingTranslation">
+    <!-- Shared across the calculus tools -->
+    <string name="tools_calculus_collapse_tool_cd">收起工具</string>
+    <string name="tools_calculus_expand_tool_cd">展开工具</string>
+    <string name="tools_calculus_operation_has_own_tool">微积分类别中有专门针对该运算的工具。</string>
+    <string name="tools_calculus_conventions_help_title">约定 &amp; 帮助</string>
+    <string name="tools_calculus_how_computed_title">计算方式</string>
+    <string name="tools_calculus_worked_examples_title">计算示例</string>
+    <string name="tools_calculus_terms_title">项</string>
+    <string name="tools_calculus_function_title">函数</string>
+    <string name="tools_calculus_the_function_title">该函数</string>
+    <string name="tools_calculus_operation_title">运算</string>
+    <string name="tools_calculus_order_label">阶数</string>
+    <string name="tools_calculus_method_label">方法</string>
+    <string name="tools_calculus_reset_view">重置视图</string>
+    <string name="tools_calculus_working">计算中…</string>
+    <string name="tools_calculus_solving">求解中…</string>
+    <string name="tools_calculus_recalculating">重新计算中…</string>
+    <string name="tools_calculus_yes">是</string>
+    <string name="tools_calculus_no">否</string>
+    <string name="tools_calculus_nothing">无</string>
+    <string name="tools_calculus_from_t_label">起始 t</string>
+    <string name="tools_calculus_to_t_label">结束 t</string>
+
+    <!-- Shared calculus calculator -->
+    <string name="tools_calculus_function_label">f(%1$s) =</string>
+    <string name="tools_calculus_enter_function_of">请输入关于 %1$s 的函数。</string>
+    <string name="tools_calculus_checks_at_point_title">在某点的检验</string>
+    <string name="tools_calculus_variable_equals_label">%1$s =</string>
+    <string name="tools_calculus_function_at_point">f(%1$s) 在 %2$s 处</string>
+    <string name="tools_calculus_derivative_at_point">f′(%1$s) 在 %2$s 处</string>
+    <string name="tools_calculus_central_difference_check">中心差分检验</string>
+    <string name="tools_calculus_check_agrees">  ——一致</string>
+    <string name="tools_calculus_check_differs">  ——不一致，该表达式在此处可能不可导</string>
+    <string name="tools_calculus_numeric_check_note">数值检验会对原函数进行数值求导，因此是对符号答案的验证，而非重复计算。</string>
+    <string name="tools_calculus_partial_derivatives_title">偏导数</string>
+    <string name="tools_calculus_partial_note">求偏导数时，将求导变量以外的所有变量视为常数。</string>
+    <string name="tools_calculus_second_variable_label">第二个变量</string>
+    <string name="tools_calculus_partial_example_note">对于 f(x, y) = x^2·y^3，偏导数为 ∂f/∂x = 2x·y^3、∂f/∂y = 3x^2·y^2，且 ∂²f/∂y∂x = 6x·y^2。</string>
+    <string name="tools_calculus_derivative_formula_explanation">导数是切线的斜率。通过和、积、商、幂与链式法则进行符号求导，因此给出的答案是精确的。</string>
+    <string name="tools_calculus_derivative_symbol_d_dx">对 x 求导</string>
+    <string name="tools_calculus_derivative_symbol_partial">偏导数——其余变量保持不变</string>
+    <string name="tools_calculus_differentiate_wrt_label">求导变量</string>
+    <string name="tools_calculus_integral_formula_explanation">定积分是曲线与坐标轴之间的有向面积。若不存在初等原函数，不定积分面板会明确说明而不作猜测，定积分面板则改用数值积分。</string>
+    <string name="tools_calculus_antiderivative_exact">原函数——精确求得</string>
+    <string name="tools_calculus_definite_integral_title">定积分</string>
+    <string name="tools_calculus_lower_limit_a_label">积分下限 a</string>
+    <string name="tools_calculus_upper_limit_b_label">积分上限 b</string>
+    <string name="tools_calculus_limit_formula_explanation">若直接代入有定义且连续，极限即为该值。否则从所选方向进行数值求解；若两侧结果不一致，则极限不存在，并如实报告。</string>
+    <string name="tools_calculus_approaches_label">%1$s 趋近于</string>
+    <string name="tools_calculus_limit_placeholder">数字，或 Infinity / -Infinity</string>
+    <string name="tools_calculus_approach_label">趋近方向</string>
+    <string name="tools_calculus_side_both">双侧</string>
+    <string name="tools_calculus_side_right">从右侧</string>
+    <string name="tools_calculus_side_left">从左侧</string>
+    <string name="tools_calculus_series_formula_explanation">等比级数仅在公比绝对值小于 1 时收敛。其他通项则给出部分和。</string>
+    <string name="tools_calculus_first_index_label">首项下标 k =</string>
+    <string name="tools_calculus_last_index_label">末项下标 k =</string>
+    <string name="tools_calculus_both_indices_whole">两个下标都必须是整数。</string>
+    <string name="tools_calculus_convergence_test_title">收敛性判别</string>
+    <string name="tools_calculus_known_series_title">已知收敛级数</string>
+    <string name="tools_calculus_diverges_harmonic">发散（调和级数）</string>
+    <string name="tools_calculus_diverges_terms">发散（通项不趋于零）</string>
+    <string name="tools_calculus_taylor_formula_explanation">在 a = 0 处的泰勒级数即麦克劳林级数。每个系数是中心点处的 n 阶导数除以 n!。</string>
+    <string name="tools_calculus_centre_a_label">中心 a</string>
+    <string name="tools_calculus_order_placeholder">0 到 12</string>
+    <string name="tools_calculus_sum_product_formula_explanation">求和符号将各项相加，求积符号将各项相乘。每一项都在给定范围内的每个整数下标处求值。</string>
+    <string name="tools_calculus_from_k_label">从 k =</string>
+    <string name="tools_calculus_to_k_label">到 k =</string>
+    <string name="tools_calculus_limits_whole_numbers">上下限必须是整数。</string>
+    <string name="tools_calculus_factors_evaluated_title">已求值的因子</string>
+    <string name="tools_calculus_factorial_example_value">120  （即 5!）</string>
+    <string name="tools_calculus_roots_formula_explanation">在区间内扫描符号变化，并用二分法细化每个括号区间，该方法必定收敛。也会找出仅接触坐标轴而不变号的根。</string>
+    <string name="tools_calculus_search_from_label">搜索起点</string>
+    <string name="tools_calculus_search_to_label">搜索终点</string>
+    <string name="tools_calculus_none_in_interval">[%1$s, %2$s] 内无解</string>
+    <plurals name="tools_calculus_root_count">
+        <item quantity="other">%1$d 个根，位于 [%2$s, %3$s]</item>
+    </plurals>
+    <string name="tools_calculus_none_in_interval_short">此区间内无解</string>
+    <string name="tools_calculus_extrema_formula_explanation">二阶导数为负表示局部极大值，为正表示局部极小值。</string>
+    <string name="tools_calculus_interval_from_label">区间起点</string>
+    <string name="tools_calculus_interval_to_label">区间终点</string>
+    <string name="tools_calculus_stationary_point_row">x = %1$s    f(x) = %2$s    %3$s</string>
+    <plurals name="tools_calculus_point_count">
+        <item quantity="other">%1$d 个点</item>
+    </plurals>
+    <string name="tools_calculus_view_title">视图</string>
+    <string name="tools_calculus_f_shown">已显示 f</string>
+    <string name="tools_calculus_f_hidden">已隐藏 f</string>
+    <string name="tools_calculus_derivative_shown">已显示 f′</string>
+    <string name="tools_calculus_derivative_hidden">已隐藏 f′</string>
+    <string name="tools_calculus_area_shown">已显示面积</string>
+    <string name="tools_calculus_area_hidden">已隐藏面积</string>
+    <string name="tools_calculus_hide_derivative">隐藏 f′</string>
+    <string name="tools_calculus_show_derivative">显示 f′</string>
+    <string name="tools_calculus_hide_area">隐藏面积</string>
+    <string name="tools_calculus_show_area">显示面积</string>
+    <string name="tools_calculus_area_from_a_label">面积起点 a</string>
+    <string name="tools_calculus_area_to_b_label">面积终点 b</string>
+    <string name="tools_calculus_shade_area_from_a_label">着色区域起点 a</string>
+    <string name="tools_calculus_shade_area_to_b_label">着色区域终点 b</string>
+    <string name="tools_calculus_graph_title">图像</string>
+    <string name="tools_calculus_graph_gesture_note">拖动可平移，双指以触摸点为中心缩放，点击“重置视图”可恢复初始状态。</string>
+    <string name="tools_calculus_graph_legend_note">虚线曲线为 f′；阴影部分是 a 到 b 之间 f 曲线下的面积。</string>
+    <string name="tools_calculus_enter_function_to_plot">请输入要绘制的函数。</string>
+
+    <!-- Symbols and syntax help -->
+    <string name="tools_calculus_help_symbols_title">符号</string>
+    <string name="tools_calculus_help_syntax_title">输入语法</string>
+    <string name="tools_calculus_help_operations_title">各运算的作用</string>
+    <string name="tools_calculus_help_symbol_derivative">f 对 x 的导数。</string>
+    <string name="tools_calculus_help_symbol_second_derivative">二阶导数。</string>
+    <string name="tools_calculus_help_symbol_partial">对 y 的偏导数。</string>
+    <string name="tools_calculus_help_symbol_indefinite_integral">不定积分；答案包含 + C。</string>
+    <string name="tools_calculus_help_symbol_definite_integral">从 a 到 b 的定积分——有向面积。</string>
+    <string name="tools_calculus_help_symbol_limit">x 趋近于 a 时的极限。</string>
+    <string name="tools_calculus_help_symbol_summation">求和：将 k = a 到 b 的每一项相加。</string>
+    <string name="tools_calculus_help_symbol_product">求积：将 k = a 到 b 的每一项相乘。</string>
+    <string name="tools_calculus_help_symbol_differential_equation">微分方程；只需输入右侧表达式。</string>
+    <string name="tools_calculus_help_symbol_power">幂：x^2、e^x。右结合，因此 2^3^2 = 2^9。</string>
+    <string name="tools_calculus_help_symbol_implicit_multiplication">隐式乘法。</string>
+    <string name="tools_calculus_help_symbol_adjacent_function">数字紧邻函数表示相乘。</string>
+    <string name="tools_calculus_help_symbol_constants">常数；π 也可用 p 表示。</string>
+    <string name="tools_calculus_help_symbol_radians">角度使用弧度，与科学计算器一致。</string>
+    <string name="tools_calculus_help_symbol_inverse_trig">反三角函数。</string>
+    <string name="tools_calculus_help_symbol_logarithms">自然对数、以 10 为底和以 2 为底的对数，以及 e^x。</string>
+    <string name="tools_calculus_help_symbol_roots">平方根、立方根、n 次方根。</string>
+    <string name="tools_calculus_help_symbol_power_aliases">幂辅助函数：sqr(x) 和 square(x) 求平方，cube(x) 求立方，pow(x, y) 求 x 的 y 次幂。</string>
+    <string name="tools_calculus_help_symbol_root_aliases">方根：cbrt(x) 为立方根；root(x, n) 和 nroot(x, n) 为 n 次根，被开方数写在前面。</string>
+    <string name="tools_calculus_help_symbol_rounding">符号与取整辅助函数。</string>
+    <string name="tools_calculus_help_symbol_factorial">阶乘，例如 5! = 120。</string>
+    <string name="tools_calculus_help_symbol_min_max">双参数的最小值与最大值。</string>
+    <string name="tools_calculus_help_op_derivative">使用和、积、商、幂与链式法则进行精确符号求导。选择任意变量即可得到偏导数。</string>
+    <string name="tools_calculus_help_op_indefinite_integral">对多项式、1/x、e^x、sin、cos 及其和给出精确结果。若不存在初等原函数，会明确说明而不臆造。</string>
+    <string name="tools_calculus_help_op_definite_integral">自适应辛普森细化，精度约为 10^12 分之一。</string>
+    <string name="tools_calculus_help_op_limit">函数连续时直接代入；否则用数值极限，两侧不一致时报告求解失败。</string>
+    <string name="tools_calculus_help_op_series">等比级数用比值判别法，其他通项给出部分和。</string>
+    <string name="tools_calculus_help_op_taylor">反复进行符号求导，阶数为 0 到 12。</string>
+    <string name="tools_calculus_help_op_roots">扫描符号变化，再将每个括号区间二分至 1e-12。</string>
+    <string name="tools_calculus_help_op_extrema">求解 f′(x) = 0，并用 f″(x) 判定每个点的类型。</string>
+    <string name="tools_calculus_help_op_ode">经典四阶龙格-库塔积分法。</string>
+    <string name="tools_calculus_help_op_graph">绘制 f，并按需绘制 f′ 和曲线下的面积。</string>
+    <string name="tools_calculus_help_example_power_rule">3x^2——幂法则。</string>
+    <string name="tools_calculus_help_example_chain_rule">cos(x^2)·2x——链式法则。</string>
+    <string name="tools_calculus_help_example_product_rule">sin(x) + x·cos(x)——乘积法则。</string>
+    <string name="tools_calculus_help_example_exact_integral">x^3 ÷ 3 + C——精确值。</string>
+    <string name="tools_calculus_help_example_log_integral">ln(x) + C——精确值。</string>
+    <string name="tools_calculus_help_example_half_wave">2——一个半波下的面积。</string>
+    <string name="tools_calculus_help_example_indeterminate">1——0 ÷ 0 型未定式。</string>
+    <string name="tools_calculus_help_example_sum_fifty_five">55.</string>
+    <string name="tools_calculus_help_example_product_one_twenty">120，即 5!。</string>
+    <string name="tools_calculus_help_example_roots">-2 和 2。</string>
+    <string name="tools_calculus_help_example_extrema">在 x = 2 处取得局部极小值，此时 f(2) = -4。</string>
+    <string name="tools_calculus_help_example_ode">y(2) ≈ 7.389，即 e² 的值。</string>
+    <string name="tools_calculus_help_exact_note">符号结果是精确的。数值计算的结果会用 ≈ 标注。</string>
+    <string name="tools_calculus_help_graph_note">图像始终沿 x 轴绘制，因此请用 x 作为自变量。求偏导数时，请修改“求导变量”字段。</string>
+
+    <!-- Chart content descriptions -->
+    <string name="tools_calculus_graph_cd_prefix">%1$s 的图像</string>
+    <string name="tools_calculus_graph_cd_derivative"> 及其导数</string>
+    <string name="tools_calculus_graph_cd_area">，%1$s 到 %2$s 的阴影面积</string>
+    <string name="tools_calculus_graph_cd_range">。x 从 %1$s 到 %2$s</string>
+    <string name="tools_calculus_complex_plane_cd_centre">复平面，中心为 %1$s 和 %2$s</string>
+    <string name="tools_calculus_complex_plane_cd_span">，每侧范围为 %1$s。 </string>
+    <plurals name="tools_calculus_complex_plane_cd_points">
+        <item quantity="other">已标记 %1$d 个点。</item>
+    </plurals>
+    <string name="tools_calculus_surface_cd_prefix">%1$s 的三维图像。拖动可旋转曲面，向下拖动可倾斜，双指可缩放。</string>
+    <string name="tools_calculus_ode_graph_cd_prefix">微分方程的斜率场</string>
+    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <plurals name="tools_calculus_ode_graph_cd_curves">
+        <item quantity="other">。显示 %1$d 条解曲线</item>
+    </plurals>
+    <string name="tools_calculus_ode_graph_cd_hint">。拖动可平移，双指可缩放。</string>
+
+    <!-- Complex Analysis -->
+    <string name="tools_calculus_complex_what_to_do_label">可执行操作</string>
+    <string name="tools_calculus_complex_mode_calculator">计算器</string>
+    <string name="tools_calculus_complex_mode_function">函数</string>
+    <string name="tools_calculus_complex_mode_contour">围道</string>
+    <string name="tools_calculus_complex_mode_residue">留数</string>
+    <string name="tools_calculus_complex_formula_explanation">复数是平面上的一个点。模是它到原点的距离，辐角是它与实轴的夹角，两者共同给出极坐标形式。</string>
+    <string name="tools_calculus_complex_symbol_parts">实部与虚部</string>
+    <string name="tools_calculus_complex_symbol_modulus">模，即到原点的距离</string>
+    <string name="tools_calculus_complex_symbol_argument">辐角，即角度，取值为 (−π, π]</string>
+    <string name="tools_calculus_complex_two_numbers_title">两个复数</string>
+    <string name="tools_calculus_complex_real_a_label">a（实部）</string>
+    <string name="tools_calculus_complex_imag_a_label">a（虚部）</string>
+    <string name="tools_calculus_complex_real_b_label">b（实部）</string>
+    <string name="tools_calculus_complex_imag_b_label">b（虚部）</string>
+    <string name="tools_calculus_complex_operation_label">运算</string>
+    <string name="tools_calculus_complex_exponent_label">指数</string>
+    <string name="tools_calculus_complex_division_undefined">b 为零，因此除法无定义。</string>
+    <string name="tools_calculus_complex_real_part_label">实部</string>
+    <string name="tools_calculus_complex_imaginary_part_label">虚部</string>
+    <string name="tools_calculus_complex_modulus_label">模</string>
+    <string name="tools_calculus_complex_argument_label">辐角</string>
+    <string name="tools_calculus_complex_polar_form_label">极坐标形式</string>
+    <string name="tools_calculus_complex_conjugate_label">共轭</string>
+    <string name="tools_calculus_complex_powers_roots_title">幂与方根</string>
+    <string name="tools_calculus_complex_principal_square_root_label">主平方根</string>
+    <plurals name="tools_calculus_complex_all_nth_roots">
+        <item quantity="other">全部 %1$d 次方根</item>
+    </plurals>
+    <string name="tools_calculus_complex_principal_log_label">a 的主对数</string>
+    <string name="tools_calculus_complex_real_part_of_z_label">z 的实部</string>
+    <string name="tools_calculus_complex_imaginary_part_of_z_label">z 的虚部</string>
+    <string name="tools_calculus_complex_function_note">请用 z 作为复变量，例如 z^2、1/z 或 exp(z)。</string>
+    <string name="tools_calculus_complex_cauchy_residual_label">柯西-黎曼残差</string>
+    <string name="tools_calculus_complex_plane_title">复平面</string>
+    <string name="tools_calculus_complex_plane_note">薄荷色曲线是单位圆在该函数下的像。移动图像可查看同一像的另一部分；函数本身不变。</string>
+    <string name="tools_calculus_complex_function_contour_title">函数与围道</string>
+    <string name="tools_calculus_complex_contour_note">围道以参数形式给出。逆时针单位圆为 x(t) = cos t，y(t) = sin t，t 从 0 到 2π。</string>
+    <string name="tools_calculus_complex_contour_caption">沿围道逆时针方向</string>
+    <string name="tools_calculus_complex_contour_title">围道</string>
+    <string name="tools_calculus_complex_function_point_title">函数与点</string>
+    <string name="tools_calculus_complex_real_part_z0_label">z₀ 的实部</string>
+    <string name="tools_calculus_complex_imaginary_part_z0_label">z₀ 的虚部</string>
+    <string name="tools_calculus_complex_point_label">该点</string>
+    <string name="tools_calculus_complex_residue_caption">留数 = %1$s</string>
+    <string name="tools_calculus_complex_order_of_pole_label">极点的阶数</string>
+
+    <!-- Fourier Analysis -->
+    <string name="tools_calculus_fourier_input_label">输入</string>
+    <string name="tools_calculus_fourier_mode_series">级数</string>
+    <string name="tools_calculus_fourier_mode_samples">采样</string>
+    <string name="tools_calculus_fourier_formula_explanation">傅里叶级数将周期函数写成波的叠加。每个系数表示该频率上的成分占比，项数越多，近似越精确。</string>
+    <string name="tools_calculus_fourier_symbol_period">函数的周期</string>
+    <string name="tools_calculus_fourier_symbol_harmonics">保留的谐波数</string>
+    <string name="tools_calculus_fourier_symbol_coefficients">余弦与正弦系数</string>
+    <string name="tools_calculus_fourier_variable_label">变量</string>
+    <string name="tools_calculus_fourier_period_label">周期 T</string>
+    <string name="tools_calculus_fourier_harmonics_label">谐波</string>
+    <string name="tools_calculus_fourier_harmonics_limit">最多使用 %1$d 个谐波；%2$d 个计算耗时过长。</string>
+    <string name="tools_calculus_fourier_periodic_note">函数必须具有周期性，级数才会收敛于该函数。非周期函数仍可在单个区间上逼近，但结果仅在该区间内有效，并会明确标注。</string>
+    <string name="tools_calculus_fourier_samples_title">采样值</string>
+    <string name="tools_calculus_fourier_sample_values_label">按顺序排列的采样值</string>
+    <string name="tools_calculus_fourier_length_of_record_label">记录长度</string>
+    <plurals name="tools_calculus_fourier_samples_limit">
+        <item quantity="other">共有 %1$d 个采样值。变换最多使用 %2$d 个。</item>
+    </plurals>
+    <string name="tools_calculus_fourier_samples_finite_error">采样值必须是有限数。</string>
+    <string name="tools_calculus_fourier_samples_note">请按测量顺序给出采样值，时间间隔均匀。记录长度是采样覆盖的时间。最多接受 %1$d 个采样值。</string>
+    <string name="tools_calculus_fourier_series_label">傅里叶级数</string>
+    <plurals name="tools_calculus_fourier_harmonics_caption">
+        <item quantity="other">N = %1$d 个谐波，T = %2$s</item>
+    </plurals>
+    <string name="tools_calculus_fourier_constant_term_label">常数项 a₀/2</string>
+    <string name="tools_calculus_fourier_difference_label">与函数的差值</string>
+    <string name="tools_calculus_fourier_discrete_transform_label">离散变换</string>
+    <plurals name="tools_calculus_fourier_bins_caption">
+        <item quantity="other">%1$d 个频点，间隔 %2$s</item>
+    </plurals>
+    <string name="tools_calculus_fourier_strongest_prefix">最强的谐波为 %1$s</string>
+    <string name="tools_calculus_fourier_bin_at">频点 %1$d，位于 %2$s</string>
+    <string name="tools_calculus_fourier_none">无</string>
+    <string name="tools_calculus_fourier_bins_title">频点</string>
+    <string name="tools_calculus_fourier_bin_row_label">频点 %1$d  ·  f = %2$s</string>
+    <string name="tools_calculus_fourier_amplitude_phase">幅值 %1$s   相位 %2$s</string>
+    <plurals name="tools_calculus_fourier_more_bins">
+        <item quantity="other">…另有 %1$d 个。</item>
+    </plurals>
+    <string name="tools_calculus_fourier_function_approx_title">函数及其近似</string>
+    <string name="tools_calculus_fourier_fewer_harmonics">减少谐波</string>
+    <string name="tools_calculus_fourier_more_harmonics">增加谐波</string>
+    <string name="tools_calculus_fourier_function_curve_note">薄荷色曲线为原函数，琥珀色曲线为截断级数。增加谐波会使两者更接近，但在跳变附近级数会过冲——即吉布斯现象。</string>
+    <string name="tools_calculus_fourier_samples_spectrum_title">采样值与频谱</string>
+    <string name="tools_calculus_fourier_samples_graph_note">左图为测量得到的信号；右图为变换后各频率的幅值。</string>
+
+    <!-- Multivariable Calculus -->
+    <string name="tools_calculus_multivariable_formula_explanation">多元函数可从三个角度理解：偏导数描述函数沿各个变量的变化，梯度将这些偏导数整合起来，海森矩阵描述曲面的弯曲程度。</string>
+    <string name="tools_calculus_multivariable_symbol_partial">对 x 的偏导数，y 保持不变</string>
+    <string name="tools_calculus_multivariable_symbol_gradient">梯度，即由偏导数组成的向量</string>
+    <string name="tools_calculus_multivariable_symbol_hessian">海森矩阵，即由二阶偏导数组成的矩阵</string>
+    <string name="tools_calculus_multivariable_examples">示例：  x^2 + 3xy + y^2   ·   x^2 + y^2 + z^2   ·   sin(x)·cos(y)   ·   x·exp(y)</string>
+    <string name="tools_calculus_multivariable_variables_label">变量</string>
+    <string name="tools_calculus_multivariable_point_label">点</string>
+    <string name="tools_calculus_multivariable_partial_title">偏导数</string>
+    <string name="tools_calculus_operation_partial_derivative">偏导数</string>
+    <string name="tools_calculus_operation_gradient">梯度</string>
+    <string name="tools_calculus_operation_directional_derivative">方向导数</string>
+    <string name="tools_calculus_operation_jacobian">雅可比矩阵</string>
+    <string name="tools_calculus_operation_hessian">海森矩阵</string>
+    <string name="tools_calculus_operation_divergence">散度</string>
+    <string name="tools_calculus_operation_curl">旋度</string>
+    <string name="tools_calculus_operation_laplacian">拉普拉斯算子</string>
+    <string name="tools_calculus_operation_critical_points">临界点</string>
+    <string name="tools_calculus_operation_double_integral">二重积分</string>
+    <string name="tools_calculus_operation_triple_integral">三重积分</string>
+    <string name="tools_calculus_operation_line_integral">线积分</string>
+    <string name="tools_calculus_multivariable_second_variable_mixed_label">第二个变量（用于混合偏导）</string>
+    <string name="tools_calculus_multivariable_direction_title">方向</string>
+    <string name="tools_calculus_multivariable_direction_vector_label">方向向量</string>
+    <string name="tools_calculus_multivariable_normalised_checked">已归一化 ✓</string>
+    <string name="tools_calculus_multivariable_normalise">归一化</string>
+    <string name="tools_calculus_multivariable_as_given_checked">按输入值 ✓</string>
+    <string name="tools_calculus_multivariable_use_as_given">按输入值使用</string>
+    <string name="tools_calculus_multivariable_normalise_note">归一化方向给出每单位距离的变化率；按输入值使用时，则给出该向量每单位的变化率。</string>
+    <string name="tools_calculus_multivariable_vector_field_title">向量场</string>
+    <string name="tools_calculus_multivariable_components_label">各分量，每行一个</string>
+    <string name="tools_calculus_multivariable_components_note">请按变量的顺序为每个分量给出一个表达式。</string>
+    <string name="tools_calculus_multivariable_bounds_title">边界</string>
+    <string name="tools_calculus_multivariable_bounds_label">边界，每个变量先下限后上限</string>
+    <string name="tools_calculus_multivariable_curve_title">曲线</string>
+    <string name="tools_calculus_multivariable_region_title">搜索区域</string>
+    <string name="tools_calculus_multivariable_region_bounds_label">区域边界</string>
+    <string name="tools_calculus_multivariable_region_note">区域外的临界点不会被找到，因此请选择包含目标临界点的区域。</string>
+    <string name="tools_calculus_multivariable_surface_title">曲面与梯度</string>
+    <string name="tools_calculus_multivariable_surface_note">拖动可旋转曲面，双指可缩放。颜色表示高度。</string>
+    <string name="tools_calculus_multivariable_gradient_field_note">函数的等高线，在采样点处绘出梯度，并标出临界点。</string>
+
+    <!-- Differential Equations -->
+    <string name="tools_calculus_ode_condition_unreadable">无法读取条件。请写成 y(0) = 3 的形式。</string>
+    <string name="tools_calculus_ode_formula_explanation">微分方程描述 y 的变化率与 x 及 y 本身的关系。工具会读取方程，判断其阶数，以及是否为线性、可分离变量或常系数形式，然后选择适用于该类型的方法，并展示求解过程。</string>
+    <string name="tools_calculus_ode_symbol_dy_dx">dy/dx——y 对 x 的变化率</string>
+    <string name="tools_calculus_ode_symbol_second">d²y/dx²——二阶导数</string>
+    <string name="tools_calculus_ode_symbol_rhs">右侧表达式，可包含 x 和 y</string>
+    <string name="tools_calculus_ode_equation_title">方程</string>
+    <string name="tools_calculus_ode_equation_label">微分方程</string>
+    <string name="tools_calculus_ode_notation_note">导数可写成 dy/dx、y′ 或 y″。左边可以是导数的和，例如 y″ − 3y′ + 2y；右边可包含 x 和 y。</string>
+    <string name="tools_calculus_ode_examples">示例：  dy/dx = 2y   ·   y′ + y = x   ·   y″ − 3y′ + 2y = 0   ·   dy/dx = x·y</string>
+    <string name="tools_calculus_ode_how_label">求解方式</string>
+    <string name="tools_calculus_ode_mode_symbolic">%1$s：工具判断方程的阶数和类型，并在可能的情况下给出闭式解。</string>
+    <string name="tools_calculus_ode_mode_initial">%1$s：求解方程，并根据给定条件确定常数。</string>
+    <string name="tools_calculus_ode_mode_numerical">%1$s：从起点逐步推进求解，不给出闭式解。</string>
+    <string name="tools_calculus_ode_initial_condition_title">初始条件</string>
+    <string name="tools_calculus_ode_starting_value_title">起始值</string>
+    <string name="tools_calculus_ode_condition_label">条件</string>
+    <string name="tools_calculus_ode_second_condition_label">第二个条件（用于 %1$s 方程）</string>
+    <!-- 注入到已翻译标签和结果行中的阶数词；中文直接用简洁的“几阶”。 -->
+    <string name="tools_calculus_order_first">一阶</string>
+    <string name="tools_calculus_order_second">二阶</string>
+    <string name="tools_calculus_order_third">三阶</string>
+    <string name="tools_calculus_order_fourth">四阶</string>
+    <string name="tools_calculus_order_nth">%1$d 阶</string>
+    <string name="tools_calculus_ode_condition_note_initial">一阶方程需要一个条件；二阶方程需要 y 和 y′ 各一个条件。条件缺失或相互矛盾时，工具不会强行给出特解。</string>
+    <string name="tools_calculus_ode_condition_note_numerical">数值方法从该点开始逐步推进。所得解是近似值，而非精确答案。</string>
+    <string name="tools_calculus_ode_numerical_settings_title">数值设置</string>
+    <string name="tools_calculus_ode_from_x_label">起始 x</string>
+    <string name="tools_calculus_ode_to_x_label">结束 x</string>
+    <string name="tools_calculus_ode_step_size_label">步长</string>
+    <string name="tools_calculus_ode_no_closed_form_title">无闭式解</string>
+    <string name="tools_calculus_ode_method_applies_label">适用的方法</string>
+    <string name="tools_calculus_ode_solution_label">解</string>
+    <string name="tools_calculus_ode_general_solution_label">通解</string>
+    <string name="tools_calculus_ode_numerical_solution_label">数值解</string>
+    <string name="tools_calculus_ode_section_classification">方程与分类</string>
+    <string name="tools_calculus_ode_section_why_method">为何采用该方法</string>
+    <string name="tools_calculus_ode_section_derivation">分步推导</string>
+    <string name="tools_calculus_ode_section_conditions">代入条件</string>
+    <string name="tools_calculus_ode_section_verification">验证</string>
+    <string name="tools_calculus_ode_section_interpretation">解读</string>
+    <string name="tools_calculus_ode_section_assumptions">假设与局限性</string>
+    <string name="tools_calculus_ode_linear_in_y_label">关于 y 线性</string>
+    <string name="tools_calculus_ode_forcing_term_label">非齐次项</string>
+    <string name="tools_calculus_ode_forcing_none">无——该方程为齐次方程</string>
+    <string name="tools_calculus_ode_forcing_present">有</string>
+    <string name="tools_calculus_ode_separable_label">可分离变量</string>
+    <string name="tools_calculus_ode_first_order_linear_label">一阶线性</string>
+    <string name="tools_calculus_ode_constant_coefficients_label">常系数</string>
+    <string name="tools_calculus_ode_method_chosen">工具选择了 %1$s。</string>
+    <string name="tools_calculus_ode_separated_form_label">分离形式</string>
+    <string name="tools_calculus_residual_label">残差</string>
+    <string name="tools_calculus_ode_verification_unavailable">该答案无法自动检验，因为其形式无法代回原方程。上方的推导即为得出该答案的过程。</string>
+    <string name="tools_calculus_ode_verification_holds">将答案代回方程后等式成立。</string>
+    <string name="tools_calculus_ode_verification_fails">将答案代回方程后两边不一致，请谨慎对待该结果。</string>
+    <string name="tools_calculus_ode_slope_field_title">斜率场与解</string>
+    <string name="tools_calculus_ode_hide_field">隐藏斜率场</string>
+    <string name="tools_calculus_ode_show_field">显示斜率场</string>
+    <string name="tools_calculus_ode_field_note">斜率场直接根据方程绘制，因此始终与输入内容一致。当能确定唯一曲线时也会绘制解曲线：给定条件以确定常数，或使用数值方法。</string>
+    <string name="tools_calculus_ode_numerical_values_title">数值结果</string>
+    <string name="tools_calculus_ode_numerical_summary">%1$s，从 x = %2$s 到 x = %3$s，步长为 %4$s。</string>
+    <string name="tools_calculus_ode_curve_label">该解</string>
+    <string name="tools_calculus_ode_numerical_curve_label">数值解</string>
+
+    <!-- ODE 模式与方法、数值方法的静态界面名称。引擎枚举保留英文原文供测试与说明正文使用，仅翻译这些显示文案。 -->
+    <string name="tools_calculus_ode_mode_tab_symbolic">符号解</string>
+    <string name="tools_calculus_ode_mode_tab_initial">初值</string>
+    <string name="tools_calculus_ode_mode_tab_numerical">数值解</string>
+    <string name="tools_calculus_ode_mode_full_symbolic">符号解法</string>
+    <string name="tools_calculus_ode_mode_full_initial">初值问题</string>
+    <string name="tools_calculus_ode_mode_full_numerical">数值解法</string>
+    <string name="tools_calculus_ode_method_separable">可分离变量方程</string>
+    <string name="tools_calculus_ode_method_first_order_linear">一阶线性方程</string>
+    <string name="tools_calculus_ode_method_constant_coefficient">常系数线性方程</string>
+    <string name="tools_calculus_ode_method_exact">恰当方程</string>
+    <string name="tools_calculus_ode_method_homogeneous">一阶齐次方程</string>
+    <string name="tools_calculus_ode_method_numerical">数值近似</string>
+    <string name="tools_calculus_ode_numerical_method_euler">欧拉法</string>
+    <string name="tools_calculus_ode_numerical_method_heun">改进欧拉法（休恩法）</string>
+    <string name="tools_calculus_ode_numerical_method_rk4">四阶龙格–库塔法（RK4）</string>
+    <string name="tools_calculus_ode_numerical_method_desc_euler">每一步取当前点处的斜率，再沿直线推进。</string>
+    <string name="tools_calculus_ode_numerical_method_desc_heun">先用欧拉法预测，再用预测点处的斜率校正。</string>
+    <string name="tools_calculus_ode_numerical_method_desc_rk4">每步综合四个斜率估计，在相同计算量下精度高得多。</string>
+
+    <!-- Partial Differential Equations -->
+    <string name="tools_calculus_pde_formula_explanation">偏微分方程描述一个量随多个变量同时变化的方式。工具用有限差分法求解所支持的方程，并明确说明答案是数值近似。</string>
+    <string name="tools_calculus_pde_symbol_diffusivity">扩散系数，即热量扩散的快慢</string>
+    <string name="tools_calculus_pde_symbol_speed">波速</string>
+    <string name="tools_calculus_pde_symbol_quantity">所建模的量，例如温度</string>
+    <string name="tools_calculus_pde_equation_label">方程</string>
+    <string name="tools_calculus_pde_problem_title">问题</string>
+    <string name="tools_calculus_pde_classification_title">分类</string>
+    <string name="tools_calculus_pde_equation_is_label">该方程为</string>
+    <string name="tools_calculus_pde_classification_note">分类依据方程二阶部分的判别式 B² − 4AC。假定方程含两个变量，且最高阶部分非退化。</string>
+    <string name="tools_calculus_pde_rod_title">细杆</string>
+    <string name="tools_calculus_pde_length_label">长度</string>
+    <string name="tools_calculus_pde_initial_condition_label">初始条件 u(x, 0)</string>
+    <string name="tools_calculus_pde_initial_velocity_label">初始速度 u_t(x, 0)</string>
+    <string name="tools_calculus_pde_wave_note">波动方程对时间是二阶的，因此除位移外还需要速度。若波从静止开始，请将其设为零。</string>
+    <string name="tools_calculus_pde_left_end_label">左端的 u</string>
+    <string name="tools_calculus_pde_right_end_label">右端的 u</string>
+    <string name="tools_calculus_pde_space_points_label">空间方向的点数</string>
+    <string name="tools_calculus_pde_time_steps_label">时间方向的步数</string>
+    <string name="tools_calculus_pde_time_to_reach_label">求解到的时间</string>
+    <string name="tools_calculus_pde_diffusivity_label">扩散系数 α</string>
+    <string name="tools_calculus_pde_speed_label">波速 c</string>
+    <string name="tools_calculus_pde_square_title">正方形区域</string>
+    <string name="tools_calculus_pde_side_size_label">边长</string>
+    <string name="tools_calculus_pde_boundary_values_label">边界值</string>
+    <string name="tools_calculus_pde_source_label">源项 f(x, y)</string>
+    <string name="tools_calculus_pde_grid_points_label">每条边上的点数</string>
+    <string name="tools_calculus_pde_max_sweeps_label">最大迭代次数</string>
+    <string name="tools_calculus_pde_solution_label">解</string>
+    <string name="tools_calculus_pde_last_time_value">最后时刻的 u 为 %1$s</string>
+    <string name="tools_calculus_pde_stability_number_label">稳定数</string>
+    <string name="tools_calculus_pde_limit_is_label">极限为</string>
+    <string name="tools_calculus_pde_stable_label">稳定</string>
+    <string name="tools_calculus_pde_unstable_value">否——数值会发散</string>
+    <string name="tools_calculus_pde_over_space_time_title">随空间与时间的变化</string>
+    <string name="tools_calculus_pde_space_time_caption">横轴为 x，从 0 到 %1$s；纵轴为时间，从 0 到 %2$s。颜色表示 u 的值。</string>
+    <string name="tools_calculus_pde_steady_state_label">稳态</string>
+    <string name="tools_calculus_pde_steady_state_value">数值范围为 %1$s 到 %2$s</string>
+    <string name="tools_calculus_pde_sweeps_used_label">已用迭代次数</string>
+    <string name="tools_calculus_pde_flat_note">场中各值的差异不到百分之一，因此图像只有一种颜色。边界为常数时，拉普拉斯方程正是如此：稳态处处等于该值。请将边界设为变化的表达式，例如 sin(pi*x) 或 x，以查看场的变化。</string>
+    <string name="tools_calculus_pde_field_title">场</string>
+    <string name="tools_calculus_pde_field_caption">颜色表示 u 的值。横轴为 x，纵轴为 y，范围均为 0 到 %1$s。</string>
+
+    <string name="tools_calculus_series_ratio_example">2  （公比 0.5）</string>
+
+    <!-- Example values kept out of translation jobs -->
+
+    <!-- 补充：示例占位值保持原文，其余为结果标签 -->
+    <string name="tools_calculus_ode_classification_summary">这是一个 %1$s 微分方程%2$s%3$s%4$s</string>
+    <string name="tools_calculus_ode_classification_linear">，对 y 线性</string>
+    <string name="tools_calculus_ode_classification_no_forcing">，且无非齐次项</string>
+    <string name="tools_calculus_ode_classification_not_linear">。y 出现在右端，因此方程对 y 不是线性的。</string>
+    <string name="tools_calculus_ode_classification_period">。</string>
+    <string name="tools_calculus_undefined">未定义</string>
+    <string name="tools_calculus_series_result_label">级数 ∑，从 k = %1$s 起，项为 %2$s</string>
+    <string name="tools_calculus_series_history_label">级数 ∑，从 k = %1$s 起，项为 %2$s</string>
+    <string name="tools_calculus_taylor_result_label">%1$s 在 %2$s 处的泰勒级数 = %3$s</string>
+    <string name="tools_calculus_roots_result_label">%1$s = 0 的根</string>
+    <string name="tools_calculus_stationary_points_result_label">%1$s 在 [%2$s, %3$s] 上的驻点</string>
+    <string name="tools_calculus_roots_formula">在区间 [a, b] 上求 f(x) = 0</string>
+</resources>

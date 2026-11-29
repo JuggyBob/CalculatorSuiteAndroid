@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_intro">如果 Calc Suite 对你有帮助，最简单的支持方式就是订阅这两个频道。这无需任何费用，还能帮助项目持续运行。</string>
+
+    <!-- Star on GitHub card -->
+    <string name="support_github_title">在 GitHub 上给项目加星</string>
+    <string name="support_github_body">如果你喜欢 Calc Suite，请在 GitHub 上给项目加个星标。这能让更多人发现它，也激励我继续开发。</string>
+    <string name="support_github_button">在 GitHub 上给仓库加星标</string>
+    <!-- Content description for the whole tappable card. -->
+    <string name="support_github_card_cd">打开 GitHub 上的 Calc Suite 仓库，为项目加星标</string>
+</resources>

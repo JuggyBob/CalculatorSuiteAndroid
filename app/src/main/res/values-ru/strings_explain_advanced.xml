@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к инструментам высшей математики. Ключи совпадают
+    с исходным файлом values/strings_explain_advanced.xml. Формулы, обозначения,
+    имена переменных, числа и аргументы (%1$s, %2$d, ...) не переводятся.
+-->
+<resources>
+    <!-- Функциональный анализ: нормы и скалярные произведения -->
+    <string name="explain_advanced_functional_norms_definition">Скалярное произведение — это способ умножения двух векторов, который одновременно сообщает и угол между ними. Норма получается из него, а расстояние между двумя точками — из нормы.</string>
+    <string name="explain_advanced_functional_norms_condition_0">У векторов должно быть одинаковое число компонент.</string>
+    <string name="explain_advanced_functional_norms_condition_1">Угол определён только если ни один из векторов не является нулевым.</string>
+    <string name="explain_advanced_functional_norms_method">Скалярное произведение — это сумма произведений компонент; всё остальное следует из него.</string>
+    <string name="explain_advanced_functional_norms_step_vectors">u = (%1$s), v = (%2$s).</string>
+    <string name="explain_advanced_functional_norms_step_inner">Их скалярное произведение равно %1$s.</string>
+    <string name="explain_advanced_functional_norms_step_norms">Их нормы равны %1$s и %2$s.</string>
+    <string name="explain_advanced_functional_norms_interpretation">Нулевое скалярное произведение означает, что векторы перпендикулярны; именно это свойство делает ортонормированный базис таким полезным.</string>
+    <string name="explain_advanced_functional_norms_limitations">Здесь рассматривается вещественное скалярное произведение в конечномерном пространстве. В пространстве функций скалярное произведение — это интеграл вместо суммы; это объясняется ниже.</string>
+
+    <!-- Функциональный анализ: проекция и метод наименьших квадратов -->
+    <string name="explain_advanced_functional_projection_definition">Ортогональная проекция вектора на подпространство — это ближайшая к нему точка этого подпространства. Ближайшая точка — та, у которой разность с вектором перпендикулярна подпространству.</string>
+    <string name="explain_advanced_functional_projection_condition_0">Базис должен порождать подпространство; метод Грама — Шмидта превращает его в ортонормированный.</string>
+    <string name="explain_advanced_functional_projection_method">Метод Грама — Шмидта ортонормирует базис, после чего проекция — это сумма компонент u вдоль каждого ортонормированного вектора.</string>
+    <string name="explain_advanced_functional_projection_step_orthonormal">Базис ортонормирован методом Грама — Шмидта.</string>
+    <string name="explain_advanced_functional_projection_step_projection">Проекция: (%1$s).</string>
+    <string name="explain_advanced_functional_projection_step_residual">Остаток: (%1$s), он перпендикулярен подпространству.</string>
+    <string name="explain_advanced_functional_projection_interpretation">Проекция — это часть u, лежащая в подпространстве, а остаток — часть, которая в нём не лежит. Та же идея даёт аппроксимацию прямой методом наименьших квадратов по набору точек.</string>
+    <string name="explain_advanced_functional_projection_verification">Проверено, что остаток перпендикулярен базису; именно это свойство делает проекцию ближайшей точкой.</string>
+    <string name="explain_advanced_functional_projection_limitations">Всё здесь конечномерно. Те же идеи верны в бесконечной размерности, но проекция на бесконечномерное подпространство требует, чтобы подпространство было замкнутым, а это инструмент проверить не может.</string>
+
+    <!-- Функциональный анализ: операторы и собственные значения -->
+    <string name="explain_advanced_functional_operator_definition">Собственный вектор — это направление, от которого оператор не отклоняет вектор: он лишь растягивает его. Множитель называется собственным значением.</string>
+    <string name="explain_advanced_functional_operator_condition_0">Чтобы у матрицы были собственные значения, она должна быть квадратной.</string>
+    <string name="explain_advanced_functional_operator_condition_1">Симметричная матрица имеет вещественные собственные значения и ортонормированный набор собственных векторов; именно этот случай инструмент вычисляет наиболее точно.</string>
+    <string name="explain_advanced_functional_operator_method">Симметричная матрица обрабатывается методом вращений Жакоби, который устойчив и точен. Для любой другой матрицы строится характеристический многочлен и находятся его корни.</string>
+    <string name="explain_advanced_functional_operator_step_characteristic">Характеристический многочлен построен, его корни найдены.</string>
+    <string name="explain_advanced_functional_operator_step_eigenvalues">Собственные значения: %1$s.</string>
+    <string name="explain_advanced_functional_operator_interpretation">Собственные векторы задают направления, в которых оператор не поворачивает, а собственные значения показывают, во сколько раз он каждое из них растягивает.</string>
+    <string name="explain_advanced_functional_operator_limitations">Для несимметричной матрицы собственные значения находятся численно и могут быть комплексными. Собственные векторы — это ядро A − λI, вычисленное численно, поэтому они настолько хороши, насколько хорош найденный корень.</string>
+
+    <!-- Функциональный анализ: бесконечномерные понятия -->
+    <string name="explain_advanced_functional_concepts_definition">Банахово пространство — это нормированное пространство, полное: каждая последовательность Коши его точек сходится к точке этого пространства. Гильбертово пространство — банахово пространство, норма которого происходит из скалярного произведения, поэтому в нём есть и понятие угла, и понятие величины.</string>
+    <string name="explain_advanced_functional_concepts_condition_0">Полнота — свойство всего пространства, а не одного элемента, и её нельзя проверить конечным вычислением.</string>
+    <string name="explain_advanced_functional_concepts_method">Понятия формулируются, а не вычисляются. Конечные примеры выше — те же идеи в обстановке, где арифметика точна.</string>
+    <string name="explain_advanced_functional_concepts_step_finite">В конечномерном примере ⟨u, v⟩ вычисляется как сумма.</string>
+    <string name="explain_advanced_functional_concepts_step_function_space">В варианте для пространства функций оно вычисляется как интеграл, для чего функции должны быть квадратично интегрируемыми.</string>
+    <string name="explain_advanced_functional_concepts_interpretation">Ряд Фурье — это в точности оно: тригонометрические функции образуют ортонормированную систему в L², а коэффициенты — скалярные произведения функции с каждой из них.</string>
+    <string name="explain_advanced_functional_concepts_limitations">Ничего здесь не вычисляется в бесконечномерном пространстве. Конечная матрица — модель оператора, а не оператор на пространстве функций, и теорема об одном не переносится автоматически на другое без дополнительной работы.</string>
+
+    <!-- Функциональный анализ: тело карточки формул -->
+    <string name="explain_advanced_functional_formula_body">Функциональный анализ изучает пространства функций, наделяя их геометрией: норма измеряет величину, а скалярное произведение — угол. Инструмент выполняет вычисления для конечных примеров, где ответы точны.</string>
+
+    <!-- Теория меры: множества и меры -->
+    <string name="explain_advanced_measure_sets_definition">Мера приписывает множеству число, показывающее, насколько оно велико. Здесь мера — это длина, поэтому множество меры 3 имеет длину три единицы.</string>
+    <string name="explain_advanced_measure_sets_condition_0">Реализованная здесь мера — длина конечного объединения интервалов. Это не общая мера на всех возможных множествах.</string>
+    <string name="explain_advanced_measure_sets_condition_1">Неограниченный интервал имеет бесконечную меру.</string>
+    <string name="explain_advanced_measure_sets_method">Множества хранятся как отсортированные непересекающиеся интервалы, а мера — это сумма их длин.</string>
+    <string name="explain_advanced_measure_sets_step_first">Первое множество: %1$s, его мера %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_second">Второе множество: %1$s, его мера %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_overlap">Они пересекаются в множестве меры %1$s.</string>
+    <string name="explain_advanced_measure_sets_step_union">Значит, мера объединения равна %1$s.</string>
+    <string name="explain_advanced_measure_sets_interpretation">Мера объединения меньше суммы двух мер ровно на меру пересечения. Именно эту поправку вносит формула включений-исключений.</string>
+    <string name="explain_advanced_measure_sets_verification">Мера объединения вычислена по объединённым интервалам и совпадает с суммой мер за вычетом пересечения.</string>
+    <string name="explain_advanced_measure_sets_limitations">Обрабатываются только конечные объединения интервалов. Мера множества, не состоящего из интервалов, здесь не вычисляется, и инструмент сообщает об этом, а не угадывает.</string>
+
+    <!-- Теория меры: счётная аддитивность -->
+    <string name="explain_advanced_measure_additivity_definition">Мера счётно-аддитивна, если мера объединения непересекающихся множеств равна сумме их мер — и эта сумма может быть бесконечной.</string>
+    <string name="explain_advanced_measure_additivity_condition_0">Множества должны быть непересекающимися, иначе пересечения учитываются дважды.</string>
+    <string name="explain_advanced_measure_additivity_condition_1">Ряд должен сходиться, чтобы сумма была числом.</string>
+    <string name="explain_advanced_measure_additivity_method">Интервалы длин ½, ¼, ⅛, … укладываются вплотную внутри [0, 1], и сумма их длин сравнивается с суммой ряда.</string>
+    <string name="explain_advanced_measure_additivity_step_partial_sums">Частичные суммы ряда: %1$s …</string>
+    <string name="explain_advanced_measure_additivity_step_limit">Они стремятся к %1$s.</string>
+    <string name="explain_advanced_measure_additivity_step_intervals">Двенадцать уложенных вплотную интервалов имеют общую длину %1$s.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">Интервалы не перекрываются, поэтому их меры складываются, а сумма равна пределу частичных сумм. Это счётная аддитивность в действии.</string>
+    <string name="explain_advanced_measure_additivity_verification">Суммарная длина интервалов и предел частичных сумм совпадают с показанной точностью.</string>
+    <string name="explain_advanced_measure_additivity_limitations">Это один частный пример. Общее утверждение требует меры на целом классе множеств, что здесь не построено.</string>
+
+    <!-- Теория меры: нижние и верхние суммы -->
+    <string name="explain_advanced_measure_integrals_definition">Интеграл Римана — это предел сумм функции по разбиению. Нижняя и верхняя суммы — два крайних значения, и интеграл существует тогда и только тогда, когда они сходятся.</string>
+    <string name="explain_advanced_measure_integrals_condition_0">Функция должна быть ограничена на интервале.</string>
+    <string name="explain_advanced_measure_integrals_condition_1">При измельчении разбиения нижняя и верхняя суммы должны стремиться к одному числу.</string>
+    <string name="explain_advanced_measure_integrals_method">В каждом подынтервале берётся выборка, определяются её минимум и максимум, из которых складываются нижняя и верхняя суммы.</string>
+    <string name="explain_advanced_measure_integrals_step_sums">При числе подынтервалов %1$d нижняя сумма равна %2$s, а верхняя — %3$s.</string>
+    <string name="explain_advanced_measure_integrals_step_gap">Разность равна %1$s.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">Функция-линейка — стандартный пример функции, у которой нижняя и верхняя суммы совпадают, хотя она разрывна в каждой рациональной точке. Интеграл равен 0.</string>
+    <string name="explain_advanced_measure_integrals_verification">Обе суммы вычислены независимо, и их разность указана.</string>
+    <string name="explain_advanced_measure_integrals_limitations">Суммы вычисляются по конечному числу отсчётов, поэтому проверка численная. У функции, нижняя и верхняя суммы которой никогда не сходятся — например, у индикатора рациональных чисел, — нет интеграла Римана, и инструмент вместо интеграла сообщает о разности.</string>
+
+    <!-- Теория меры: нулевые множества -->
+    <string name="explain_advanced_measure_null_sets_definition">Две функции равны почти всюду, если они различаются только на множестве меры нуль. Такое множество называется нулевым.</string>
+    <string name="explain_advanced_measure_null_sets_condition_0">Множество, на котором функции различаются, должно иметь меру нуль.</string>
+    <string name="explain_advanced_measure_null_sets_condition_1">Счётное множество всегда имеет меру нуль.</string>
+    <string name="explain_advanced_measure_null_sets_method">Функция с пиками в нескольких точках интегрируется римановскими суммами, и результат сравнивается с интегралом нулевой функции.</string>
+    <string name="explain_advanced_measure_null_sets_step_spikes">Число точек, где функция равна 1: %1$d; в остальных точках она равна 0.</string>
+    <string name="explain_advanced_measure_null_sets_step_upper">Её верхняя сумма равна %1$s.</string>
+    <string name="explain_advanced_measure_null_sets_step_zero">Интеграл нулевой функции равен 0, значит, эти две функции равны почти всюду.</string>
+    <string name="explain_advanced_measure_null_sets_interpretation">Конечное число точек не может изменить интеграл, поэтому пики не влияют на значение. Это и означает равенство почти всюду.</string>
+    <string name="explain_advanced_measure_null_sets_verification">Верхняя сумма — это мера множества, где функция равна 1, а она нулевая, поскольку это множество конечно.</string>
+    <string name="explain_advanced_measure_null_sets_limitations">Пример описывает конечное множество точек. Счётное, но бесконечное множество тоже имеет меру нуль и те же рассуждения применимы, но инструмент здесь с таким множеством не работает.</string>
+
+    <!-- Теория меры: тело карточки формул -->
+    <string name="explain_advanced_measure_formula_body">Мера показывает, сколько в множестве содержится. Используемая здесь мера — длина, точная для конечного объединения интервалов. Счётная аддитивность и нижняя с верхней суммы разбираются на примерах.</string>
+
+    <!-- Топология: открытые множества на вещественной прямой -->
+    <string name="explain_advanced_topology_open_sets_definition">Топология на множестве — это семейство открытых множеств, содержащее пустое множество и всё множество и замкнутое относительно объединений и конечных пересечений. На вещественной прямой с обычной топологией открыто множество, которое содержит малый интервал вокруг каждой своей точки.</string>
+    <string name="explain_advanced_topology_open_sets_condition_0">Все свойства здесь относятся к топологии пространства. На другом пространстве то же множество может обладать другими свойствами.</string>
+    <string name="explain_advanced_topology_open_sets_condition_1">Множество в ℝ компактно тогда и только тогда, когда оно замкнуто и ограничено, по теореме Гейне — Бореля.</string>
+    <string name="explain_advanced_topology_open_sets_method">Множество хранится как объединение интервалов, а внутренность, замыкание и граница считываются с концов этих интервалов.</string>
+    <string name="explain_advanced_topology_open_sets_step_set">Множество: %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_interior">Его внутренность: %1$s, замыкание: %2$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_boundary">Следовательно, его граница: %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_interpretation">Внутренность — часть, надёжно лежащая внутри, замыкание — то, что множество собирает вокруг себя, а граница — место, где они встречаются.</string>
+    <string name="explain_advanced_topology_open_sets_verification">Граница вычислена как замыкание без внутренности и показана на прямой для проверки.</string>
+    <string name="explain_advanced_topology_open_sets_limitations">Обрабатываются только множества, являющиеся объединениями интервалов. У такого множества, как рациональные числа, внутренность и замыкание совсем другие, и инструмент их не рассматривает.</string>
+
+    <!-- Топология: конечные пространства -->
+    <string name="explain_advanced_topology_finite_definition">Конечное топологическое пространство задаётся указанием для каждой точки наименьшего открытого множества, её содержащего. Любое открытое множество — объединение таких множеств.</string>
+    <string name="explain_advanced_topology_finite_condition_0">Окрестности должны быть согласованы: если одна точка лежит в окрестности другой, то окрестность первой содержится в окрестности второй.</string>
+    <string name="explain_advanced_topology_finite_method">Формируются все объединения наименьших окрестностей, и дубликаты удаляются. Полученное семейство и есть топология.</string>
+    <string name="explain_advanced_topology_finite_step_points">Число точек пространства: %1$d.</string>
+    <string name="explain_advanced_topology_finite_step_open_sets">Открытых множеств: %1$d, они перечислены выше.</string>
+    <string name="explain_advanced_topology_finite_interpretation">Пространство связно, если его нельзя разбить на две непустые открытые части. Конечное пространство с единственной точкой всегда связно.</string>
+    <string name="explain_advanced_topology_finite_verification">Открытые множества образованы объединениями, и проверено, что список содержит пустое множество и всё пространство.</string>
+    <string name="explain_advanced_topology_finite_limitations">Это настоящая конечная топология, но примеры невелики. Ничего здесь не говорит о бесконечном пространстве.</string>
+
+    <!-- Топология: области на плоскости -->
+    <string name="explain_advanced_topology_plane_definition">На плоскости с обычной топологией открытое множество содержит малый диск вокруг каждой своей точки. Замкнутое множество содержит все свои предельные точки.</string>
+    <string name="explain_advanced_topology_plane_condition_0">Свойства относятся к обычной топологии плоскости.</string>
+    <string name="explain_advanced_topology_plane_method">Область хранится через её центр, радиус и форму, а свойства следуют из этого описания.</string>
+    <string name="explain_advanced_topology_plane_step_region">Область: %1$s.</string>
+    <string name="explain_advanced_topology_plane_step_area">Её площадь равна %1$s.</string>
+    <string name="explain_advanced_topology_plane_interpretation">Вся плоскость одновременно открыта и замкнута; диск открыт, но не замкнут, потому что его граница — предельная точка для него.</string>
+    <string name="explain_advanced_topology_plane_verification">Граница нарисована вокруг области; это часть замыкания, не входящая во внутренность.</string>
+    <string name="explain_advanced_topology_plane_limitations">Обрабатываются только диск, квадрат, полуплоскость и вся плоскость. Произвольная область потребовала бы своего описания.</string>
+
+    <!-- Топология: гомеоморфизмы -->
+    <string name="explain_advanced_topology_shapes_definition">Гомеоморфизм — это непрерывное отображение с непрерывным обратным. Два пространства гомеоморфны, если их связывает такое отображение; тогда это одно и то же пространство с точки зрения формы.</string>
+    <string name="explain_advanced_topology_shapes_condition_0">Гомеоморфизм сохраняет топологические свойства: связность, компактность, число дыр.</string>
+    <string name="explain_advanced_topology_shapes_condition_1">Он не сохраняет метрические свойства: расстояния и углы.</string>
+    <string name="explain_advanced_topology_shapes_method">Примеры приведены вместе с отображениями и обратными к ним, и названо свойство, которое они сохраняют.</string>
+    <string name="explain_advanced_topology_shapes_step_line_interval">Вещественная прямая и открытый интервал связаны отображением, которое можно непрерывно обратить вспять.</string>
+    <string name="explain_advanced_topology_shapes_step_square_disc">Квадрат и диск связаны растяжением квадрата.</string>
+    <string name="explain_advanced_topology_shapes_interpretation">Окружность и квадрат выглядят совершенно по-разному, но одну можно растянуть в другую без разрыва, так что с точки зрения топологии это одно и то же пространство.</string>
+    <string name="explain_advanced_topology_shapes_limitations">Отображения приведены, а не найдены. Решить, гомеоморфны ли два произвольных пространства, — глубокий вопрос, который инструмент не решает.</string>
+
+    <!-- Топология: тело карточки формул -->
+    <string name="explain_advanced_topology_formula_body">Топология изучает, какие множества открыты и что это говорит о форме пространства. Инструмент вычисляет свойства примеров и показывает множества на прямой или на плоскости.</string>
+    <!-- Текстовая строка формулы в карточке и значения переменных.
+         Обозначение множества — аргумент, поэтому переводятся только слова. -->
+    <string name="explain_advanced_topology_formula_open_condition">A открыто, когда каждая точка %1$s имеет окрестность внутри %1$s</string>
+    <string name="explain_advanced_topology_formula_var_interior">внутренность: точки, имеющие окрестность, целиком лежащую внутри %1$s</string>
+    <string name="explain_advanced_topology_formula_var_closure">замыкание: %1$s вместе с его предельными точками</string>
+    <string name="explain_advanced_topology_formula_var_boundary">граница: замыкание без внутренности</string>
+    <!-- Устройство A/C: примеры гомеоморфизмов и значения переменных карточки формул -->
+    <string name="explain_advanced_topology_example_0_name">Вещественная прямая и открытый интервал</string>
+    <string name="explain_advanced_topology_example_1_name">Вещественная прямая и открытый интервал, по другой формуле</string>
+    <string name="explain_advanced_topology_example_0_note">Эти два пространства выглядят по-разному, но отображение непрерывно и имеет непрерывное обратное, поэтому с точностью до формы это одно и то же пространство.</string>
+    <string name="explain_advanced_topology_example_1_note">Таких отображений много. Важно то, что их можно непрерывно обратить вспять, а не то, как выглядит формула.</string>
+    <string name="explain_advanced_topology_example_2_name">Окружность и квадрат</string>
+    <string name="explain_advanced_topology_example_2_from">единичная окружность</string>
+    <string name="explain_advanced_topology_example_2_to">квадрат [−1, 1]²</string>
+    <string name="explain_advanced_topology_example_2_note">Квадрат и диск — одно и то же пространство с точностью до формы: можно непрерывно превратить одно в другое и обратно.</string>
+    <string name="explain_advanced_measure_var_m">мера, длина множества</string>
+    <string name="explain_advanced_measure_var_e">последовательность множеств, меры которых складываются</string>
+    <string name="explain_advanced_measure_var_ul">верхняя и нижняя суммы Римана функции</string>
+    <string name="explain_advanced_functional_var_inner">скалярное произведение, которое измеряет угол между двумя векторами</string>
+    <string name="explain_advanced_functional_var_norm">норма, длина вектора</string>
+    <string name="explain_advanced_functional_var_op">оператор, матрица, действующая на вектор</string>
+
+    <!-- Строки формул в карточке: обозначения остаются без перевода, переводятся только слова. -->
+    <string name="explain_advanced_functional_projection_formula">proj = Σ ⟨u, eᵢ⟩·eᵢ,  где eᵢ ортонормированы</string>
+    <string name="explain_advanced_functional_operator_formula">Av = λv   при   v ≠ 0</string>
+    <string name="explain_advanced_functional_concepts_formula">‖f‖² = ∫ |f|²   и   ⟨f, g⟩ = ∫ f·ḡ</string>
+    <string name="explain_advanced_measure_additivity_formula">m(⋃ₙ₌₁^∞ Eₙ) = Σₙ₌₁^∞ m(Eₙ),  когда Eₙ не пересекаются</string>
+    <string name="explain_advanced_measure_integrals_formula">L(P) ≤ ∫ f ≤ U(P)   для любого разбиения P</string>
+    <string name="explain_advanced_measure_null_sets_formula">f = g  почти всюду   когда   m({x : f(x) ≠ g(x)}) = 0</string>
+    <string name="explain_advanced_topology_finite_formula">Множество открыто  ⇔  оно является объединением наименьших окрестностей</string>
+    <string name="explain_advanced_topology_plane_formula">U открыто  ⇔  каждая точка U имеет диск внутри U</string>
+    <string name="explain_advanced_topology_shapes_formula">f — гомеоморфизм  ⇔  f и f⁻¹ оба непрерывны</string>
+
+    <!-- Текст областей на плоскости, создаваемый движком: числа и обозначения — аргументы. -->
+    <string name="explain_advanced_topology_shape_rectangle">Прямоугольник</string>
+    <string name="explain_advanced_topology_shape_disc">Диск</string>
+    <string name="explain_advanced_topology_shape_half_plane">Полуплоскость</string>
+    <string name="explain_advanced_topology_shape_whole_plane">Вся плоскость</string>
+    <string name="explain_advanced_topology_region_square">квадрат [%1$s, %2$s] × [%3$s, %4$s]</string>
+    <string name="explain_advanced_topology_region_disc">диск радиуса %1$s с центром (%2$s, %3$s)</string>
+    <string name="explain_advanced_topology_region_half_plane">полуплоскость %1$s</string>
+    <string name="explain_advanced_topology_region_whole_plane">вся плоскость</string>
+</resources>

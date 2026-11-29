@@ -19,7 +19,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.engine.calculus.ode.NumericalMethod
@@ -33,7 +35,8 @@ import com.calcsuite.engine.calculus.ode.OdeResult
 import com.calcsuite.engine.calculus.ode.OdeSolution
 import com.calcsuite.engine.calculus.ode.SolveMode
 import com.calcsuite.ui.components.ErrorNotice
-import com.calcsuite.ui.components.ExpandablePanel
+import com.calcsuite.ui.components.ExplainerCard
+import com.calcsuite.ui.components.ExplainerEntry
 import com.calcsuite.ui.components.FormulaCard
 import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.NumberField
@@ -44,6 +47,17 @@ import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
+import com.calcsuite.ui.i18n.odeMethodLabel
+import com.calcsuite.ui.i18n.odeModeFullLabel
+import com.calcsuite.ui.i18n.odeModeLabel
+import com.calcsuite.ui.i18n.odeNumericalMethodDescription
+import com.calcsuite.ui.i18n.odeNumericalMethodLabel
+import com.calcsuite.ui.i18n.odeOrderText
+import com.calcsuite.ui.i18n.odeClassificationSummary
+import com.calcsuite.ui.i18n.DeviceExplanationProse
+import com.calcsuite.ui.i18n.localizedDeviceNotes
+import com.calcsuite.ui.i18n.localizedDeviceString
+import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.tools.ToolArgs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -62,7 +76,7 @@ import com.calcsuite.ui.tools.prefill
 @Composable
 fun OdeToolScreen(args: ToolArgs) {
     ToolScaffold(
-        title = "Differential Equations",
+        title = args.tool.title,
         subtitle = args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
@@ -108,6 +122,7 @@ fun OdeToolContent(args: ToolArgs) {
     }
 
     // The conditions, with a message when they cannot be read.
+    val conditionUnreadable = stringResource(R.string.tools_calculus_ode_condition_unreadable)
     val firstCondition = remember(condition, parsed) {
         OdeConditionParser.parse(condition, parsed?.dependent ?: "y")
     }
@@ -117,9 +132,9 @@ fun OdeToolContent(args: ToolArgs) {
     val conditionProblem = remember(condition, secondCondition, parsed) {
         if (condition.isBlank() || parsed == null) null
         else if (firstCondition == null && secondCondition.isNotBlank()) {
-            "The condition could not be read. Write it as y(0) = 3."
+            conditionUnreadable
         } else if (firstCondition == null) {
-            "The condition could not be read. Write it as y(0) = 3."
+            conditionUnreadable
         } else {
             null
         }
@@ -132,13 +147,22 @@ fun OdeToolContent(args: ToolArgs) {
         else listOfNotNull(firstCondition, secondConditionParsed)
     }
 
+    // Numerical controls are read strictly: a malformed value must be shown as
+    // a validation error, not silently replaced by a default that would solve a
+    // different problem from the one on screen.
+    val fromValue = CalculusInputValidation.finiteDouble(from)
+    val toValue = CalculusInputValidation.finiteDouble(to)
+    val stepValue = CalculusInputValidation.finiteDouble(step)
+    val numericalInvalid = fromValue == null || toValue == null || stepValue == null
+    val fieldsInvalid = mode == SolveMode.NUMERICAL && numericalInvalid
+
     val request = remember(
         equation,
         mode,
         conditions,
-        from,
-        to,
-        step,
+        fromValue,
+        toValue,
+        stepValue,
         method,
     ) {
         OdeRequest(
@@ -146,9 +170,9 @@ fun OdeToolContent(args: ToolArgs) {
             mode = mode,
             conditions = conditions,
             numerical = NumericalSettings(
-                from = from.trim().toDoubleOrNull() ?: 0.0,
-                to = to.trim().toDoubleOrNull() ?: 4.0,
-                step = step.trim().toDoubleOrNull() ?: 0.1,
+                from = fromValue ?: 0.0,
+                to = toValue ?: 4.0,
+                step = stepValue ?: 0.1,
                 method = method,
             ),
         )
@@ -158,7 +182,12 @@ fun OdeToolContent(args: ToolArgs) {
     // before it, so a stale answer can never replace a fresh one.
     var result by remember { mutableStateOf<OdeResult?>(null) }
     var running by remember { mutableStateOf(false) }
-    LaunchedEffect(request) {
+    LaunchedEffect(request, fieldsInvalid) {
+        if (fieldsInvalid) {
+            result = null
+            running = false
+            return@LaunchedEffect
+        }
         running = true
         val solved = withContext(Dispatchers.Default) { OdeSolver(request) }
         result = solved
@@ -167,58 +196,56 @@ fun OdeToolContent(args: ToolArgs) {
 
     FormulaCard(
         formula = "y′ = f(x, y)\naₙ·y⁽ⁿ⁾ + … + a₁·y′ + a₀·y = f(x, y, y′)",
-        explanation = "A differential equation relates the rate of change of y to x and y " +
-            "itself. The tool reads the equation, works out its order and whether it is " +
-            "linear, separable or of constant-coefficient form, and then chooses a method " +
-            "that is known to work for that shape — and shows the working.",
+        explanation = stringResource(R.string.tools_calculus_ode_formula_explanation),
         variables = listOf(
-            "y′" to "dy/dx — the rate of change of y with respect to x",
-            "y″" to "d²y/dx² — the second derivative",
-            "f(x, y)" to "the right-hand side, which may mention x and y",
+            "y′" to stringResource(R.string.tools_calculus_ode_symbol_dy_dx),
+            "y″" to stringResource(R.string.tools_calculus_ode_symbol_second),
+            "f(x, y)" to stringResource(R.string.tools_calculus_ode_symbol_rhs),
         ),
     )
 
-    SectionCard(title = "Equation") {
+    SectionCard(title = stringResource(R.string.tools_calculus_ode_equation_title)) {
         PlainField(
-            label = "Differential equation",
+            label = stringResource(R.string.tools_calculus_ode_equation_label),
             value = equation,
             onValueChange = { equation = it },
             monospace = true,
-            placeholder = "dy/dx = 2y",
+            placeholder = stringResource(R.string.tools_calculus_ode_placeholder_equation),
         )
         InfoNote(
-            "Write the derivative as dy/dx, y′ or y″. The left-hand side may be a sum of " +
-                "derivatives, such as y″ − 3y′ + 2y, and the right-hand side may mention " +
-                "x and y.",
+            stringResource(R.string.tools_calculus_ode_notation_note),
         )
         Text(
-            "Examples:  dy/dx = 2y   ·   y′ + y = x   ·   y″ − 3y′ + 2y = 0   ·   dy/dx = x·y",
+            stringResource(R.string.tools_calculus_ode_examples),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         parsed?.let {
             ResultRow(
-                label = "Order",
-                value = OdeConditionParser.orderText(it.order),
+                label = stringResource(R.string.tools_calculus_order_label),
+                value = odeOrderText(it.order),
                 emphasis = false,
             )
         }
     }
 
     SegmentedChoice(
-        options = SolveMode.entries.map { it to it.label },
+        options = SolveMode.entries.map { it to odeModeLabel(it) },
         selected = mode,
         onSelect = { modeName = it.name },
-        label = "How to solve it",
+        label = stringResource(R.string.tools_calculus_ode_how_label),
     )
     Text(
-        mode.fullLabel + when (mode) {
-            SolveMode.SYMBOLIC -> ": the tool works out the order and the shape of the " +
-                "equation, and solves it in closed form where it can."
-            SolveMode.INITIAL_VALUE -> ": the equation is solved and the constants are " +
-                "fixed by the conditions you give."
-            SolveMode.NUMERICAL -> ": the solution is stepped forward from the starting " +
-                "point, without a closed form."
+        when (mode) {
+            SolveMode.SYMBOLIC -> stringResource(
+                R.string.tools_calculus_ode_mode_symbolic, odeModeFullLabel(mode),
+            )
+            SolveMode.INITIAL_VALUE -> stringResource(
+                R.string.tools_calculus_ode_mode_initial, odeModeFullLabel(mode),
+            )
+            SolveMode.NUMERICAL -> stringResource(
+                R.string.tools_calculus_ode_mode_numerical, odeModeFullLabel(mode),
+            )
         },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -226,70 +253,77 @@ fun OdeToolContent(args: ToolArgs) {
 
     if (mode != SolveMode.SYMBOLIC) {
         SectionCard(
-            title = if (mode == SolveMode.INITIAL_VALUE) "Initial condition" else "Starting value",
+            title = if (mode == SolveMode.INITIAL_VALUE) {
+                stringResource(R.string.tools_calculus_ode_initial_condition_title)
+            } else {
+                stringResource(R.string.tools_calculus_ode_starting_value_title)
+            },
         ) {
             PlainField(
-                label = "Condition",
+                label = stringResource(R.string.tools_calculus_ode_condition_label),
                 value = condition,
                 onValueChange = { condition = it },
                 monospace = true,
-                placeholder = "y(0) = 3",
+                placeholder = stringResource(R.string.tools_calculus_ode_placeholder_condition),
             )
             if (parsed != null && parsed.order >= 2) {
                 PlainField(
-                    label = "Second condition (for a ${OdeConditionParser.orderText(parsed.order)} equation)",
+                    label = stringResource(
+                    R.string.tools_calculus_ode_second_condition_label,
+                    odeOrderText(parsed.order),
+                ),
                     value = secondCondition,
                     onValueChange = { secondCondition = it },
                     monospace = true,
-                    placeholder = "y′(0) = 1",
+                    placeholder = stringResource(R.string.tools_calculus_ode_placeholder_second_condition),
                 )
             }
             conditionProblem?.let { ErrorNotice(it) }
             InfoNote(
                 if (mode == SolveMode.INITIAL_VALUE) {
-                    "A first-order equation needs one condition; a second-order equation " +
-                        "needs one for y and one for y′. The tool will not force a particular " +
-                        "solution when the conditions are missing or contradict each other."
+                    stringResource(R.string.tools_calculus_ode_condition_note_initial)
                 } else {
-                    "The numerical method starts from this point and steps forward. The " +
-                        "solution that comes out is an approximation, not an exact answer."
+                    stringResource(R.string.tools_calculus_ode_condition_note_numerical)
                 },
             )
         }
     }
 
     if (mode == SolveMode.NUMERICAL) {
-        SectionCard(title = "Numerical settings") {
+        SectionCard(title = stringResource(R.string.tools_calculus_ode_numerical_settings_title)) {
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 NumberField(
-                    label = "From x",
+                    label = stringResource(R.string.tools_calculus_ode_from_x_label),
                     value = from,
                     onValueChange = { from = it },
                     modifier = Modifier.weight(1f),
+                    error = if (fromValue == null) stringResource(R.string.common_invalid_number) else null,
                 )
                 NumberField(
-                    label = "To x",
+                    label = stringResource(R.string.tools_calculus_ode_to_x_label),
                     value = to,
                     onValueChange = { to = it },
                     modifier = Modifier.weight(1f),
+                    error = if (toValue == null) stringResource(R.string.common_invalid_number) else null,
                 )
             }
             NumberField(
-                label = "Step size",
+                label = stringResource(R.string.tools_calculus_ode_step_size_label),
                 value = step,
                 onValueChange = { step = it },
+                error = if (stepValue == null) stringResource(R.string.common_invalid_number) else null,
             )
             SegmentedChoice(
-                options = NumericalMethod.entries.map { it to it.label },
+                options = NumericalMethod.entries.map { it to odeNumericalMethodLabel(it) },
                 selected = method,
                 onSelect = { methodName = it.name },
-                label = "Method",
+                label = stringResource(R.string.tools_calculus_method_label),
             )
             Text(
-                method.description,
+                odeNumericalMethodDescription(method),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -300,20 +334,30 @@ fun OdeToolContent(args: ToolArgs) {
 
     when (val current = result) {
         null -> if (running) {
-            InfoNote("Solving…")
+            InfoNote(stringResource(R.string.tools_calculus_solving))
         }
-        is OdeResult.Invalid -> ErrorNotice(current.message)
+        is OdeResult.Invalid -> ErrorNotice(
+            localizedEngineError(current.l10n, current.message)
+                ?: localizedDeviceString(current.message, DeviceExplanationProse::ode),
+        )
         is OdeResult.Unsupported -> {
-            SectionCard(title = "No closed form") {
+            SectionCard(title = stringResource(R.string.tools_calculus_ode_no_closed_form_title)) {
                 Text(
-                    current.failure.message,
+                    localizedDeviceString(
+                        current.failure.message, DeviceExplanationProse::ode,
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 current.failure.suggestedMethod?.let {
-                    ResultRow(label = "Method that would apply", value = it.label)
+                    ResultRow(
+                    label = stringResource(R.string.tools_calculus_ode_method_applies_label),
+                    value = odeMethodLabel(it),
+                )
                 }
-                current.failure.suggestion?.let {
-                    InfoNote(it)
+                current.failure.suggestion?.let { suggestion ->
+                    InfoNote(
+                        localizedDeviceString(suggestion, DeviceExplanationProse::ode),
+                    )
                 }
             }
         }
@@ -357,20 +401,21 @@ private fun OdeAnswer(
     onToggleField: () -> Unit,
     parsed: com.calcsuite.engine.calculus.ode.ParsedOde?,
 ) {
+    val numerical = solution.numerical
     val headline = solution.particularSolution
         ?: solution.generalSolution
-        ?: solution.numerical?.let {
+        ?: numerical?.let {
             "y(${formatShort(it.to)}) ≈ ${formatShort(it.points.lastOrNull()?.y)}"
         }
 
     ResultCard(
         label = when {
-            solution.particularSolution != null -> "Solution"
-            solution.generalSolution != null -> "General solution"
-            else -> "Numerical solution"
+            solution.particularSolution != null -> stringResource(R.string.tools_calculus_ode_solution_label)
+            solution.generalSolution != null -> stringResource(R.string.tools_calculus_ode_general_solution_label)
+            else -> stringResource(R.string.tools_calculus_ode_numerical_solution_label)
         },
         value = headline,
-        caption = solution.method.label,
+        caption = odeMethodLabel(solution.method),
         approx = false,
         onCopy = {
                     args.onRecord.record(
@@ -382,122 +427,190 @@ private fun OdeAnswer(
         copyValue = headline,
     )
 
-    // The classification of the equation.
-    ExpandablePanel(title = "Equation and classification") {
-        Text(
-            solution.equation,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-        )
-        Text(
-            solution.classification.summary,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        ResultRow(label = "Order", value = OdeConditionParser.orderText(solution.classification.order))
-        ResultRow(
-            label = "Linear in y",
-            value = if (solution.classification.isLinear) "yes" else "no",
-        )
-        ResultRow(
-            label = "Forcing term",
-            value = if (solution.classification.isHomogeneous) "none — the equation is homogeneous" else "present",
-        )
-        if (solution.classification.separable != null) {
-            ResultRow(label = "Separable", value = "yes")
-        }
-        if (solution.classification.isFirstOrderLinear) {
-            ResultRow(label = "First-order linear", value = "yes")
-        }
-        if (solution.classification.hasConstantCoefficients) {
-            ResultRow(label = "Constant coefficients", value = "yes")
-        }
-    }
+    val classificationTitle = stringResource(R.string.tools_calculus_ode_section_classification)
+    val whyMethodTitle = stringResource(R.string.tools_calculus_ode_section_why_method)
+    val derivationTitle = stringResource(R.string.tools_calculus_ode_section_derivation)
+    val conditionsTitle = stringResource(R.string.tools_calculus_ode_section_conditions)
+    val verificationTitle = stringResource(R.string.tools_calculus_ode_section_verification)
+    val interpretationTitle = stringResource(R.string.tools_calculus_ode_section_interpretation)
+    val assumptionsTitle = stringResource(R.string.tools_calculus_ode_section_assumptions)
 
-    // Why the method applies.
-    ExpandablePanel(title = "Why this method") {
-        Text(
-            "The tool chose ${solution.method.label}.",
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        Text(
-            solution.method.assumption,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (solution.classification.separable != null) {
-            ResultRow(
-                label = "Separated form",
-                value = "y′ = f(x)·g(y)",
-            )
-        }
-    }
+    ExplainerCard(
+        entries = buildList {
+            // The classification of the equation.
+            add(ExplainerEntry(classificationTitle) {
+                Text(
+                    solution.equation,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    odeClassificationSummary(solution.classification),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                ResultRow(
+                    label = stringResource(R.string.tools_calculus_order_label),
+                    value = odeOrderText(solution.classification.order),
+                )
+                ResultRow(
+                    label = stringResource(R.string.tools_calculus_ode_linear_in_y_label),
+                    value = if (solution.classification.isLinear) {
+                        stringResource(R.string.tools_calculus_yes)
+                    } else {
+                        stringResource(R.string.tools_calculus_no)
+                    },
+                )
+                ResultRow(
+                    label = stringResource(R.string.tools_calculus_ode_forcing_term_label),
+                    value = if (solution.classification.isHomogeneous) {
+                        stringResource(R.string.tools_calculus_ode_forcing_none)
+                    } else {
+                        stringResource(R.string.tools_calculus_ode_forcing_present)
+                    },
+                )
+                if (solution.classification.separable != null) {
+                    ResultRow(
+                        label = stringResource(R.string.tools_calculus_ode_separable_label),
+                        value = stringResource(R.string.tools_calculus_yes),
+                    )
+                }
+                if (solution.classification.isFirstOrderLinear) {
+                    ResultRow(
+                        label = stringResource(R.string.tools_calculus_ode_first_order_linear_label),
+                        value = stringResource(R.string.tools_calculus_yes),
+                    )
+                }
+                if (solution.classification.hasConstantCoefficients) {
+                    ResultRow(
+                        label = stringResource(R.string.tools_calculus_ode_constant_coefficients_label),
+                        value = stringResource(R.string.tools_calculus_yes),
+                    )
+                }
+            })
 
-    // The derivation.
-    ExpandablePanel(title = "Step-by-step derivation") {
-        StepsCard(steps = solution.steps)
-    }
+            // Why the method applies.
+            add(ExplainerEntry(whyMethodTitle) {
+                Text(
+                    stringResource(
+                        R.string.tools_calculus_ode_method_chosen, odeMethodLabel(solution.method),
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text(
+                    localizedDeviceString(
+                        solution.method.assumption, DeviceExplanationProse::ode,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (solution.classification.separable != null) {
+                    ResultRow(
+                        label = stringResource(R.string.tools_calculus_ode_separated_form_label),
+                        value = "y′ = f(x)·g(y)",
+                    )
+                }
+            })
 
-    // The conditions.
-    if (solution.constants.isNotEmpty()) {
-        ExpandablePanel(title = "Applying the conditions") {
-            for ((name, value) in solution.constants) {
-                ResultRow(label = name, value = value, emphasis = true)
+            // The derivation.
+            add(ExplainerEntry(derivationTitle) {
+                StepsCard(
+                    steps = localizedDeviceNotes(solution.steps, DeviceExplanationProse::ode),
+                )
+            })
+
+            // The conditions.
+            if (solution.constants.isNotEmpty()) {
+                add(ExplainerEntry(conditionsTitle) {
+                    for ((name, value) in solution.constants) {
+                        ResultRow(label = name, value = value, emphasis = true)
+                    }
+                })
             }
-        }
-    }
 
-    // The verification.
-    ExpandablePanel(title = "Verification") {
-        val verification = solution.verification
-        if (verification == null) {
-            Text(
-                "This answer could not be checked automatically, because it is given in a form " +
-                    "that cannot be substituted back into the equation. The derivation above " +
-                    "is the working that produced it.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        } else {
-            Text(
-                if (verification.verified) {
-                    "The answer was substituted back into the equation and it holds."
+            // The verification.
+            add(ExplainerEntry(verificationTitle) {
+                val verification = solution.verification
+                if (verification == null) {
+                    Text(
+                        stringResource(R.string.tools_calculus_ode_verification_unavailable),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 } else {
-                    "The answer was substituted back into the equation and the two sides did " +
-                        "not agree, so treat the result with care."
-                },
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Text(
-                verification.what,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            verification.detail?.let {
-                ResultRow(label = "Residual", value = it)
-            }
-        }
-    }
+                    Text(
+                        if (verification.verified) {
+                            stringResource(R.string.tools_calculus_ode_verification_holds)
+                        } else {
+                            stringResource(R.string.tools_calculus_ode_verification_fails)
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        localizedDeviceString(verification.what, DeviceExplanationProse::ode),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    verification.detail?.let { detail ->
+                        ResultRow(
+                            label = stringResource(R.string.tools_calculus_residual_label),
+                            value = localizedDeviceString(detail, DeviceExplanationProse::ode),
+                        )
+                    }
+                }
+            })
 
-    // What the answer means.
-    ExpandablePanel(title = "Interpretation") {
-        Text(solution.interpretation, style = MaterialTheme.typography.bodyMedium)
-    }
+            // What the answer means.
+            add(ExplainerEntry(interpretationTitle) {
+                Text(
+                    localizedDeviceString(
+                        solution.interpretation, DeviceExplanationProse::ode,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            })
 
-    // The assumptions and the limits.
-    ExpandablePanel(title = "Assumptions and limits") {
-        for (assumption in solution.assumptions) {
-            Text("• $assumption", style = MaterialTheme.typography.bodyMedium)
-        }
-        solution.limitation?.let {
-            InfoNote(it)
-        }
-    }
+            // The assumptions and the limits.
+            add(ExplainerEntry(assumptionsTitle) {
+                // Resolve the method name in composition; the resolver lambda
+                // below is a plain Kotlin function, not a composable one.
+                val numericalMethodLabel = numerical?.let {
+                    odeNumericalMethodLabel(it.method)
+                }
+                val localizedAssumptions = localizedDeviceNotes(solution.assumptions) { english ->
+                    DeviceExplanationProse.ode(english)?.let { text ->
+                        // The numerical method name is a UI label with its own
+                        // resource, so keep it localised even inside this note.
+                        if (text.key == "explain_calculus_ode_numerical_assumption_method" &&
+                            numericalMethodLabel != null
+                        ) {
+                            text.copy(
+                                args = listOf(
+                                    numericalMethodLabel, text.args[1],
+                                ),
+                            )
+                        } else {
+                            text
+                        }
+                    }
+                }
+                for (assumption in localizedAssumptions) {
+                    Text("• $assumption", style = MaterialTheme.typography.bodyMedium)
+                }
+                solution.limitation?.let { limitation ->
+                    InfoNote(
+                        localizedDeviceString(limitation, DeviceExplanationProse::ode),
+                    )
+                }
+            })
+        },
+    )
 
     // ------------------------------------------------------------- the graph
 
-    val numerical = solution.numerical
     val accent = MaterialTheme.colorScheme.primary
     val second = MaterialTheme.colorScheme.tertiary
+    val solutionCurveLabel = stringResource(R.string.tools_calculus_ode_curve_label)
+    val numericalCurveLabel = stringResource(R.string.tools_calculus_ode_numerical_curve_label)
     // The picture is fitted to the solution that was computed, so that the
     // curve is seen over the whole interval it was worked out for. The user
     // can still drag and pinch it afterwards.
@@ -514,7 +627,10 @@ private fun OdeAnswer(
                 centreX = (from + to) / 2,
                 span = (to - from).coerceAtLeast(0.001),
             )
-            val sampled = buildCurves(solution, null, parsed, interval, accent, second)
+            val sampled = buildCurves(
+                solution, null, parsed, interval, accent, second,
+                solutionCurveLabel, numericalCurveLabel,
+            )
                 .flatMap { it.pieces }
                 .flatten()
             PlotViewport.fitting(sampled)
@@ -527,10 +643,13 @@ private fun OdeAnswer(
         if (numerical != null) onViewChange(fitted)
     }
     val curves = remember(solution, view, accent, second) {
-        buildCurves(solution, numerical, parsed, view, accent, second)
+        buildCurves(
+            solution, numerical, parsed, view, accent, second,
+            solutionCurveLabel, numericalCurveLabel,
+        )
     }
 
-    SectionCard(title = "Slope field and solution") {
+    SectionCard(title = stringResource(R.string.tools_calculus_ode_slope_field_title)) {
         OdeGraph(
             rhs = parsed?.normalisedRhs,
             xName = parsed?.independent ?: "x",
@@ -552,18 +671,18 @@ private fun OdeAnswer(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             TextButton(onClick = onToggleField) {
-                Text(if (showField) "Hide slope field" else "Show slope field")
+                Text(
+                if (showField) stringResource(R.string.tools_calculus_ode_hide_field)
+                else stringResource(R.string.tools_calculus_ode_show_field),
+            )
             }
             TextButton(onClick = { onViewChange(fitted) }) {
-                Text("Reset view")
+                Text(stringResource(R.string.tools_calculus_reset_view))
             }
         }
         if (curves.isEmpty()) {
             InfoNote(
-                "The slope field is drawn from the equation itself, so it is always tied to " +
-                    "what you typed. A solution curve is drawn as well once there is a single " +
-                    "curve to draw: give a condition to fix the constant, or run the " +
-                    "numerical method.",
+                stringResource(R.string.tools_calculus_ode_field_note),
             )
         }
     }
@@ -571,19 +690,26 @@ private fun OdeAnswer(
     // --------------------------------------------------- the numerical table
 
     if (numerical != null) {
-        SectionCard(title = "Numerical values") {
+        SectionCard(title = stringResource(R.string.tools_calculus_ode_numerical_values_title)) {
             Text(
-                "${numerical.method.label} from x = ${formatValue(numerical.from)} to " +
-                    "x = ${formatValue(numerical.to)} with a step of ${formatValue(numerical.step)}.",
+                stringResource(
+                    R.string.tools_calculus_ode_numerical_summary,
+                    odeNumericalMethodLabel(numerical.method),
+                    formatValue(numerical.from),
+                    formatValue(numerical.to),
+                    formatValue(numerical.step),
+                ),
                 style = MaterialTheme.typography.bodyMedium,
             )
             NumericalTable(numerical)
-            numerical.errorIndicator?.let {
-                InfoNote(it)
+            numerical.errorIndicator?.let { indicator ->
+                InfoNote(
+                    localizedDeviceString(indicator, DeviceExplanationProse::ode),
+                )
             }
-            numerical.comparison?.let {
+            numerical.comparison?.let { comparison ->
                 Text(
-                    it,
+                    localizedDeviceString(comparison, DeviceExplanationProse::ode),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -603,6 +729,8 @@ private fun buildCurves(
     view: PlotViewport,
     accent: Color,
     second: Color,
+    solutionLabel: String,
+    numericalLabel: String,
 ): List<OdeCurve> {
     val curves = mutableListOf<OdeCurve>()
     val x = parsed?.independent ?: "x"
@@ -630,7 +758,7 @@ private fun buildCurves(
                 OdeCurve(
                     pieces = pieces,
                     color = accent,
-                    label = "the solution",
+                    label = solutionLabel,
                 ),
             )
         }
@@ -643,7 +771,7 @@ private fun buildCurves(
                 OdeCurve(
                     pieces = listOf(points),
                     color = second,
-                    label = "the numerical solution",
+                    label = numericalLabel,
                     dashed = true,
                 ),
             )
@@ -693,9 +821,10 @@ private fun NumericalTable(numerical: NumericalResult) {
 }
 
 /** A number written with at most six decimals, for a headline. */
+@Composable
 private fun formatShort(value: Double?): String {
     if (value == null) return "—"
-    if (value.isNaN()) return "undefined"
+    if (value.isNaN()) return stringResource(R.string.tools_calculus_undefined)
     if (value.isInfinite()) return if (value > 0) "∞" else "−∞"
     if (value == kotlin.math.floor(value) && abs(value) < 1e15) return value.toLong().toString()
     var text = String.format(java.util.Locale.ROOT, "%.6f", value)
@@ -704,9 +833,10 @@ private fun formatShort(value: Double?): String {
 }
 
 /** A number written the way the rest of the app writes them. */
+@Composable
 private fun formatValue(value: Double?): String {
     if (value == null) return "—"
-    if (value.isNaN()) return "undefined"
+    if (value.isNaN()) return stringResource(R.string.tools_calculus_undefined)
     if (value.isInfinite()) return if (value > 0) "∞" else "−∞"
     if (value == kotlin.math.floor(value) && abs(value) < 1e15) return value.toLong().toString()
     var text = String.format(java.util.Locale.ROOT, "%.8f", value)

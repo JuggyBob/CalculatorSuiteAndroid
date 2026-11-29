@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) - testi delle schede di spiegazione per i calcoli elettrici.
+    Formule, simboli delle unità, identificativi dei componenti, prefissi SI e
+    notazione restano invariati: arrivano come argomenti posizionali
+    (%1$s, %2$s, ...) e vanno mantenuti tali. Le voci non traducibili non
+    vengono ripetute qui.
+-->
+<resources>
+    <string name="explain_electrical_common_meaning">%1$s: %2$s</string>
+    <string name="explain_electrical_common_check_title">Controlla la risposta</string>
+    <string name="explain_electrical_common_check_difference">la differenza è %1$s</string>
+    <string name="explain_electrical_common_check_powers">Le potenze si sommano e danno la potenza della sorgente</string>
+    <string name="explain_electrical_common_step_source_current">La corrente che eroga la sorgente</string>
+    <string name="explain_electrical_common_step_used_next">Questo si usa nel passaggio successivo.</string>
+    <string name="explain_electrical_common_step_power_heat_voltage">La potenza che trasforma in calore è P = V² ÷ R = %1$s W.</string>
+    <string name="explain_electrical_common_step_power_heat_current">La potenza che trasforma in calore è P = I² × R = %1$s W.</string>
+    <string name="explain_electrical_common_step_current_branch">La corrente che attraversa %1$s</string>
+    <string name="explain_electrical_common_step_final_voltage_63" formatted="false">= 63 % della tensione finale</string>
+    <string name="explain_electrical_common_step_final_voltage_99" formatted="false">= 99 % della tensione finale</string>
+    <string name="explain_electrical_ohms_explanation">La legge di Ohm mette in relazione tensione, corrente e resistenza; la legge della potenza le combina. Inserisci due grandezze qualsiasi e le altre due si ricavano da queste relazioni. I prefissi SI (µ, m, k, M) si applicano prima del calcolo, quindi 5 kΩ viene passato come 5000 Ω.</string>
+    <string name="explain_electrical_ohms_assumption_0">Circuito ideale in corrente continua: la legge di Ohm (V = I·R) e la legge della potenza (P = V·I) descrivono tutto il circuito.</string>
+    <string name="explain_electrical_ohms_assumption_1">Nessuna impedenza in corrente alternata, nessuna resistenza che dipende dalla temperatura e nessun dispositivo non lineare (diodi, transistor).</string>
+    <string name="explain_electrical_ohms_assumption_2">Tutte le grandezze sono valori positivi; quando serve una radice quadrata, si prende quella principale (positiva).</string>
+    <string name="explain_electrical_ohms_note_match">Il %1$s inserito corrisponde al valore ricavato da %2$s e %3$s entro la tolleranza relativa di 1e-6.</string>
+    <string name="explain_electrical_ohms_note_base">Tutte e quattro le grandezze vengono restituite nelle unità di base SI: volt, ampere, ohm e watt.</string>
+    <string name="explain_electrical_series_title">Resistori in serie</string>
+    <string name="explain_electrical_series_row_total_resistance">Resistenza totale</string>
+    <string name="explain_electrical_series_row_current">Corrente</string>
+    <string name="explain_electrical_series_row_drop">Caduta di tensione su %1$s</string>
+    <string name="explain_electrical_series_row_power">Potenza in %1$s</string>
+    <string name="explain_electrical_series_row_total_power">Potenza totale</string>
+    <string name="explain_electrical_series_var_0">la tensione della sorgente</string>
+    <string name="explain_electrical_series_var_1">la corrente che scorre nel circuito</string>
+    <string name="explain_electrical_series_var_2">la resistenza totale</string>
+    <string name="explain_electrical_series_step_resistances_add">Le resistenze si sommano</string>
+    <string name="explain_electrical_series_step_resistances_add_note">La stessa corrente passa in ogni componente, perché non ha altro posto dove andare.</string>
+    <string name="explain_electrical_series_step_current">La corrente che scorre nel circuito</string>
+    <string name="explain_electrical_series_step_power">La potenza assorbita da tutto il circuito</string>
+    <string name="explain_electrical_series_why">I componenti sono in serie perché la stessa corrente passa in ciascuno di essi: le loro resistenze si sommano e le cadute di tensione si sommano fino a raggiungere quella della sorgente.</string>
+    <string name="explain_electrical_series_check_drops">Le cadute di tensione si sommano fino alla tensione della sorgente</string>
+    <string name="explain_electrical_parallel_title">Resistori in parallelo</string>
+    <string name="explain_electrical_parallel_row_combined">Resistenza equivalente</string>
+    <string name="explain_electrical_parallel_row_current">Corrente totale</string>
+    <string name="explain_electrical_parallel_row_branch_current">Corrente in %1$s</string>
+    <string name="explain_electrical_parallel_row_power">Potenza in %1$s</string>
+    <string name="explain_electrical_parallel_row_total_power">Potenza totale</string>
+    <string name="explain_electrical_parallel_var_0">la tensione della sorgente</string>
+    <string name="explain_electrical_parallel_var_1">la corrente totale</string>
+    <string name="explain_electrical_parallel_var_2">la resistenza equivalente</string>
+    <string name="explain_electrical_parallel_step_conductances">Le conduttanze si sommano</string>
+    <string name="explain_electrical_parallel_step_conductances_note">La resistenza del gruppo è il reciproco di quella somma.</string>
+    <string name="explain_electrical_parallel_step_combined">La resistenza del gruppo</string>
+    <string name="explain_electrical_parallel_why">I componenti sono in parallelo perché ogni ramo è collegato agli stessi due punti: ciascuno ha ai capi tutta la tensione della sorgente e le correnti dei rami si sommano.</string>
+    <string name="explain_electrical_parallel_check_branches">Le correnti dei rami si sommano fino alla corrente totale</string>
+    <string name="explain_electrical_mixed_title">Una parte in serie e una in parallelo</string>
+    <string name="explain_electrical_mixed_row_parallel">Parte in parallelo</string>
+    <string name="explain_electrical_mixed_row_total_resistance">Resistenza totale</string>
+    <string name="explain_electrical_mixed_row_total_current">Corrente totale</string>
+    <string name="explain_electrical_mixed_row_drop">Caduta di tensione su %1$s</string>
+    <string name="explain_electrical_mixed_row_parallel_voltage">Tensione ai capi della parte in parallelo</string>
+    <string name="explain_electrical_mixed_row_branch_current">Corrente in %1$s</string>
+    <string name="explain_electrical_mixed_row_total_power">Potenza totale</string>
+    <string name="explain_electrical_mixed_var_0">la tensione della sorgente</string>
+    <string name="explain_electrical_mixed_var_1">la corrente totale</string>
+    <string name="explain_electrical_mixed_var_2">la resistenza totale</string>
+    <string name="explain_electrical_mixed_step_parallel_first">La parte in parallelo si riduce per prima</string>
+    <string name="explain_electrical_mixed_step_parallel_first_note">I componenti in parallelo condividono la stessa tensione.</string>
+    <string name="explain_electrical_mixed_step_series_added">La parte in serie si aggiunge poi a quella.</string>
+    <string name="explain_electrical_mixed_step_series_added_note">La corrente nella parte in serie è quella di tutto il circuito, poi si divide tra i rami.</string>
+    <string name="explain_electrical_mixed_step_series_current">La corrente nella parte in serie</string>
+    <string name="explain_electrical_mixed_step_series_drop">La caduta di tensione sulla parte in serie</string>
+    <string name="explain_electrical_mixed_step_series_drop_note">Quello che resta della tensione della sorgente è ai capi della parte in parallelo.</string>
+    <string name="explain_electrical_mixed_step_parallel_voltage">La tensione ai capi della parte in parallelo</string>
+    <string name="explain_electrical_mixed_why">La corrente passa in %1$s e poi si divide tra i rami, quindi la parte in serie si aggiunge alla parte in parallelo già ridotta.</string>
+    <string name="explain_electrical_mixed_check_branches">Le correnti dei rami si sommano alla corrente nella parte in serie</string>
+    <string name="explain_electrical_mixed_check_drops">Le cadute di tensione si sommano fino alla tensione della sorgente</string>
+    <string name="explain_electrical_divider_title">Partitore di tensione</string>
+    <string name="explain_electrical_divider_row_current">Corrente</string>
+    <string name="explain_electrical_divider_row_first_drop">Caduta di tensione sul primo resistore</string>
+    <string name="explain_electrical_divider_row_total_resistance">Resistenza totale</string>
+    <string name="explain_electrical_divider_var_0">la tensione in ingresso</string>
+    <string name="explain_electrical_divider_var_1">la tensione in uscita</string>
+    <string name="explain_electrical_divider_var_2">il resistore sopra l\'uscita</string>
+    <string name="explain_electrical_divider_var_3">il resistore sotto l\'uscita</string>
+    <string name="explain_electrical_divider_step_current">La corrente che scorre nel partitore</string>
+    <string name="explain_electrical_divider_step_output">La tensione in uscita, ai capi del secondo resistore</string>
+    <string name="explain_electrical_divider_why">I due resistori sono in serie, quindi la stessa corrente passa in entrambi e l\'uscita è la parte della tensione in ingresso che cade sul secondo. La formula presume che non si prelevi corrente dall\'uscita: un carico sull\'uscita cambia il risultato.</string>
+    <string name="explain_electrical_divider_check_drops">Le due cadute di tensione si sommano fino alla tensione in ingresso</string>
+    <string name="explain_electrical_current_title">Partitore di corrente</string>
+    <string name="explain_electrical_current_row_first">Corrente nel primo ramo</string>
+    <string name="explain_electrical_current_row_second">Corrente nel secondo ramo</string>
+    <string name="explain_electrical_current_row_combined">Resistenza equivalente</string>
+    <string name="explain_electrical_current_var_0">la corrente totale</string>
+    <string name="explain_electrical_current_var_1">la corrente nel primo ramo</string>
+    <string name="explain_electrical_current_var_2">la resistenza del primo ramo</string>
+    <string name="explain_electrical_current_var_3">la resistenza del secondo ramo</string>
+    <string name="explain_electrical_current_step_combined">La resistenza equivalente dei due rami</string>
+    <string name="explain_electrical_current_step_first">La corrente che scorre nel primo ramo</string>
+    <string name="explain_electrical_current_step_first_note">Il ramo con la resistenza minore si prende la parte più grande della corrente.</string>
+    <string name="explain_electrical_current_step_second">La corrente che scorre nel secondo ramo</string>
+    <string name="explain_electrical_current_why">I due rami sono in parallelo, quindi entrambi hanno la stessa tensione ai capi, e la resistenza minore si prende la parte più grande della corrente.</string>
+    <string name="explain_electrical_current_check_branches">Le correnti dei rami si sommano fino alla corrente totale</string>
+    <string name="explain_electrical_network_title">Una rete in serie e parallelo</string>
+    <string name="explain_electrical_network_row_total_resistance">Resistenza totale</string>
+    <string name="explain_electrical_network_row_current">Corrente</string>
+    <string name="explain_electrical_network_row_total_power">Potenza totale</string>
+    <string name="explain_electrical_network_row_parts">Componenti</string>
+    <string name="explain_electrical_network_var_0">la resistenza di tutta la rete</string>
+    <string name="explain_electrical_network_var_1">la tensione della sorgente</string>
+    <string name="explain_electrical_network_step_built">La rete così come è costruita</string>
+    <string name="explain_electrical_network_step_final">Questa è la resistenza di tutta la rete.</string>
+    <string name="explain_electrical_network_step_reduction_series">%1$s sono in serie</string>
+    <string name="explain_electrical_network_step_reduction_parallel">%1$s sono in parallelo</string>
+    <string name="explain_electrical_network_check_reductions">Le riduzioni portano al risultato</string>
+    <string name="explain_electrical_network_check_parts">la rete ha %1$s resistori</string>
+    <string name="explain_electrical_network_why">La rete si riduce partendo dall\'interno: prima si combina il gruppo più piccolo e lo si sostituisce con la resistenza equivalente, e così via finché resta una sola resistenza.</string>
+    <string name="explain_electrical_convert_title">Conversione di unità</string>
+    <string name="explain_electrical_convert_row_given">Così come data</string>
+    <string name="explain_electrical_convert_row_base">Nell\'unità di base</string>
+    <string name="explain_electrical_convert_row_prefix">Con il nuovo prefisso</string>
+    <string name="explain_electrical_convert_var_0">il numero così com\'è stato dato</string>
+    <string name="explain_electrical_convert_var_1">la potenza di dieci che il prefisso rappresenta</string>
+    <string name="explain_electrical_convert_step_base">Il valore nella sua unità di base</string>
+    <string name="explain_electrical_convert_step_new_prefix">Lo stesso valore con il nuovo prefisso</string>
+    <string name="explain_electrical_convert_why">Ogni prefisso è una potenza di dieci, quindi il valore in sé non cambia mai: cambia solo il modo in cui è scritto. Il risolutore tiene sempre il valore nell\'unità di base, perciò è solo un cambio di scrittura, non del numero.</string>
+    <string name="explain_electrical_convert_check_back">Tornando indietro si ottiene il valore originale</string>
+    <string name="explain_electrical_colour_title">Codice colore dei resistori</string>
+    <string name="explain_electrical_colour_row_bands">Bande</string>
+    <string name="explain_electrical_colour_row_value">Valore</string>
+    <string name="explain_electrical_colour_row_tolerance">Tolleranza</string>
+    <string name="explain_electrical_colour_row_range">Intervallo</string>
+    <string name="explain_electrical_colour_var_0">la resistenza</string>
+    <string name="explain_electrical_colour_var_1">la potenza di dieci della banda del moltiplicatore</string>
+    <string name="explain_electrical_colour_step_digits">Le prime due bande danno le cifre</string>
+    <string name="explain_electrical_colour_step_multiplier">La terza banda è il moltiplicatore</string>
+    <string name="explain_electrical_colour_step_multiplier_note">La banda del moltiplicatore è %1$s.</string>
+    <string name="explain_electrical_colour_step_tolerance">La banda della tolleranza</string>
+    <string name="explain_electrical_colour_step_range">= da %1$s Ω a %2$s Ω</string>
+    <string name="explain_electrical_colour_why">Le bande si leggono da sinistra a destra. Le prime due danno le cifre, la terza la potenza di dieci per cui si moltiplicano e l\'ultima, se c\'è, dice di quanto il resistore reale può scostarsi dal valore indicato dalla banda.</string>
+    <string name="explain_electrical_colour_check_tolerance">Il valore rientra nella tolleranza</string>
+    <string name="explain_electrical_colour_write_title">Codice colore dei resistori</string>
+    <string name="explain_electrical_colour_write_var_0">la resistenza</string>
+    <string name="explain_electrical_colour_write_row_closest">Valore standard più vicino</string>
+    <string name="explain_electrical_colour_write_step_digits">Le cifre vengono scritte</string>
+    <string name="explain_electrical_colour_write_step_multiplier">Il moltiplicatore viene scritto</string>
+    <string name="explain_electrical_colour_write_step_multiplier_note">La banda del moltiplicatore è %1$s.</string>
+    <string name="explain_electrical_colour_write_why">Un resistore è marcato con le due cifre del suo valore e la potenza di dieci per cui si moltiplicano, così si può leggere il valore senza scrivere un numero con molti zeri.</string>
+    <string name="explain_electrical_colour_write_check_back">Rileggendo le bande si ottiene lo stesso valore</string>
+    <string name="explain_electrical_capacitor_title">Un condensatore</string>
+    <string name="explain_electrical_capacitor_row_charge">Carica</string>
+    <string name="explain_electrical_capacitor_row_energy">Energia</string>
+    <string name="explain_electrical_capacitor_row_time_constant">Costante di tempo</string>
+    <string name="explain_electrical_capacitor_row_one_tau">Una costante di tempo</string>
+    <string name="explain_electrical_capacitor_row_five_tau">Cinque costanti di tempo</string>
+    <string name="explain_electrical_capacitor_var_0">la capacità</string>
+    <string name="explain_electrical_capacitor_var_1">la tensione ai suoi capi</string>
+    <string name="explain_electrical_capacitor_var_2">la carica che immagazzina</string>
+    <string name="explain_electrical_capacitor_step_charge">La carica immagazzinata nel condensatore</string>
+    <string name="explain_electrical_capacitor_step_energy">L\'energia immagazzinata al suo interno</string>
+    <string name="explain_electrical_capacitor_step_energy_note">L\'energia è nel campo elettrico tra le armature. Si rilascia quando il condensatore si scarica.</string>
+    <string name="explain_electrical_capacitor_step_charging">Il tempo che impiega a caricarsi</string>
+    <string name="explain_electrical_capacitor_step_charging_note" formatted="false">Dopo una costante di tempo il condensatore ha raggiunto il 63 % della tensione di alimentazione, e dopo cinque ci arriva con uno scarto dell\'1 %.</string>
+    <string name="explain_electrical_capacitor_why">Un condensatore immagazzina carica su due armature con un isolante in mezzo. La carica che accumula è la capacità per la tensione, e l\'energia nel campo cresce con il quadrato della tensione: per questo raddoppiando la tensione si immagazzina quattro volte l\'energia.</string>
+    <string name="explain_electrical_capacitor_check_voltage">La tensione dopo una costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rc_title">Un circuito RC</string>
+    <string name="explain_electrical_timeconstant_rc_row_tau">Costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rc_row_one">Dopo 1 τ</string>
+    <string name="explain_electrical_timeconstant_rc_row_five">Dopo 5 τ</string>
+    <string name="explain_electrical_timeconstant_rc_var_0">la costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rc_var_1">la resistenza</string>
+    <string name="explain_electrical_timeconstant_rc_var_2">la capacità</string>
+    <string name="explain_electrical_timeconstant_rc_step_tau">La costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rc_step_one">Dopo una costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rc_step_five">Dopo cinque costanti di tempo</string>
+    <string name="explain_electrical_timeconstant_rc_check_curve" formatted="false">La curva è al 63 % dopo una costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rl_title">Un circuito RL</string>
+    <string name="explain_electrical_timeconstant_rl_row_tau">Costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rl_row_one">Dopo 1 τ</string>
+    <string name="explain_electrical_timeconstant_rl_row_five">Dopo 5 τ</string>
+    <string name="explain_electrical_timeconstant_rl_var_0">la costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rl_var_1">la resistenza</string>
+    <string name="explain_electrical_timeconstant_rl_var_2">l\'induttanza</string>
+    <string name="explain_electrical_timeconstant_rl_step_tau">La costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rl_step_one">Dopo una costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rl_step_five">Dopo cinque costanti di tempo</string>
+    <string name="explain_electrical_timeconstant_rl_check_curve" formatted="false">La curva è al 63 % dopo una costante di tempo</string>
+    <string name="explain_electrical_timeconstant_rc_why">La costante di tempo dice quanto in fretta un condensatore si carica attraverso una resistenza. Più grandi sono la resistenza o la capacità, più tempo ci vuole.</string>
+    <string name="explain_electrical_timeconstant_rl_why">La costante di tempo dice quanto in fretta si stabilisce la corrente in un induttore. Più grande è l\'induttanza, più tempo ci vuole; più grande è la resistenza, più in fretta si stabilizza.</string>
+    <string name="explain_electrical_ac_title">Un circuito a corrente alternata</string>
+    <string name="explain_electrical_ac_row_angular">Frequenza angolare</string>
+    <string name="explain_electrical_ac_row_inductive">Reattanza induttiva</string>
+    <string name="explain_electrical_ac_row_capacitive">Reattanza capacitiva</string>
+    <string name="explain_electrical_ac_row_impedance">Impedenza</string>
+    <string name="explain_electrical_ac_row_current">Corrente</string>
+    <string name="explain_electrical_ac_row_phase">Fase</string>
+    <string name="explain_electrical_ac_row_power_factor">Fattore di potenza</string>
+    <string name="explain_electrical_ac_row_real_power">Potenza reale</string>
+    <string name="explain_electrical_ac_row_reactive_power">Potenza reattiva</string>
+    <string name="explain_electrical_ac_row_peak_voltage">Tensione di picco</string>
+    <string name="explain_electrical_ac_var_0">la frequenza</string>
+    <string name="explain_electrical_ac_var_1">la tensione RMS</string>
+    <string name="explain_electrical_ac_var_2">la resistenza</string>
+    <string name="explain_electrical_ac_var_3">l\'impedenza</string>
+    <string name="explain_electrical_ac_var_4">la fase tra la tensione e la corrente</string>
+    <string name="explain_electrical_ac_step_angular">La frequenza angolare</string>
+    <string name="explain_electrical_ac_step_inductive">La reattanza induttiva</string>
+    <string name="explain_electrical_ac_step_inductive_note">Un induttore si oppone a un cambiamento della corrente, quindi si comporta come una resistenza di questo valore.</string>
+    <string name="explain_electrical_ac_step_capacitive">La reattanza capacitiva</string>
+    <string name="explain_electrical_ac_step_capacitive_note">Un condensatore si oppone a un cambiamento della tensione, quindi si comporta come una resistenza di questo valore.</string>
+    <string name="explain_electrical_ac_step_impedance">L\'impedenza del circuito</string>
+    <string name="explain_electrical_ac_step_current">La corrente assorbita dal circuito</string>
+    <string name="explain_electrical_ac_step_phase">La fase della corrente</string>
+    <string name="explain_electrical_ac_step_phase_lags">La corrente è in ritardo rispetto alla tensione, perché il circuito è più induttivo che capacitivo.</string>
+    <string name="explain_electrical_ac_step_phase_leads">La corrente è in anticipo sulla tensione, perché il circuito è più capacitivo che induttivo.</string>
+    <string name="explain_electrical_ac_why">Una tensione alternata si esprime con il suo valore RMS, quello che legge un normale misuratore. La resistenza e le reattanze non si sommano direttamente, ma si sommano i loro quadrati: così si ottiene l\'impedenza, che per l\'entità della corrente si comporta come una resistenza.</string>
+    <string name="explain_electrical_ac_check_impedance">L\'impedenza si ricava dalla resistenza e dalla reattanza</string>
+    <string name="explain_electrical_ac_check_real_power">La potenza reale non può superare il totale</string>
+    <string name="explain_electrical_circuit_meaning">La sorgente vede %1$s Ω, quindi eroga %2$s A e %3$s W.</string>
+    <string name="explain_electrical_circuit_meaning_multi">La sorgente eroga %1$s A e %2$s W. Il circuito ha più di una sorgente, quindi non è definita una singola resistenza equivalente.</string>
+    <string name="explain_electrical_circuit_var_0">la tensione della sorgente</string>
+    <string name="explain_electrical_circuit_var_1">la corrente che eroga la sorgente</string>
+    <string name="explain_electrical_circuit_var_2">la resistenza vista dalla sorgente</string>
+    <string name="explain_electrical_circuit_step_reduction_series">%1$s sono in serie</string>
+    <string name="explain_electrical_circuit_step_reduction_parallel">%1$s sono in parallelo</string>
+    <string name="explain_electrical_circuit_step_reduction_note">Questo si usa nel passaggio successivo.</string>
+    <string name="explain_electrical_circuit_step_current_series_note">Questa corrente passa in ogni componente del tratto in serie.</string>
+    <string name="explain_electrical_circuit_step_nodal">Le tensioni si trovano con l\'analisi nodale</string>
+    <string name="explain_electrical_circuit_step_nodal_result">la tensione di ogni punto rispetto alla massa</string>
+    <string name="explain_electrical_circuit_step_nodal_note">La corrente di ogni componente segue poi dalla sua tensione e dalla sua resistenza.</string>
+    <string name="explain_electrical_circuit_step_current_branches_note">Questa è la corrente che si divide tra i rami.</string>
+    <string name="explain_electrical_circuit_why_reduced">I componenti di questo circuito si possono ridurre una coppia alla volta: quelli in serie hanno la stessa corrente, quindi le loro resistenze si sommano, e quelli in parallelo hanno la stessa tensione ai capi, quindi si sommano le conduttanze.</string>
+    <string name="explain_electrical_circuit_why_nodal">Questo circuito ha rami che non si possono ridurre con le regole di serie e parallelo, perché ridurli cambierebbe il modo in cui i rami si dividono la corrente. Le tensioni si trovano invece con l\'analisi nodale: un\'equazione per il bilancio della corrente in ogni punto che non sia la massa, insieme alla tensione di ogni sorgente.</string>
+    <string name="explain_electrical_circuit_check_current">La corrente si bilancia in ogni punto</string>
+    <string name="explain_electrical_circuit_check_current_note">È la legge di Kirchhoff delle correnti, controllata direttamente sul circuito.</string>
+    <string name="explain_electrical_circuit_check_power">La potenza fornita dalla sorgente è quella assorbita dai componenti</string>
+    <string name="explain_electrical_circuit_check_drops">Le cadute di tensione si sommano fino alla tensione della sorgente</string>
+    <string name="explain_electrical_circuit_check_drops_note">È la legge di Kirchhoff delle tensioni intorno alla maglia.</string>
+    <string name="explain_electrical_validator_parts_limit">Questo circuito ha più di %1$d componenti. Dividilo in circuiti più piccoli.</string>
+    <string name="explain_electrical_validator_wires_limit">Questo circuito ha più di %1$d fili. Dividilo in circuiti più piccoli.</string>
+    <string name="explain_electrical_validator_wire_broken">Un filo non termina su un terminale.</string>
+    <string name="explain_electrical_validator_dangling">%1$s non è collegato a niente da una parte.</string>
+    <string name="explain_electrical_validator_no_ground">Il circuito non è collegato a massa.</string>
+    <string name="explain_electrical_validator_no_resistance">%1$s non ha ancora una resistenza.</string>
+    <string name="explain_electrical_validator_no_voltage">%1$s non ha ancora una tensione.</string>
+    <string name="explain_electrical_validator_no_current">%1$s non ha ancora una corrente.</string>
+    <string name="explain_electrical_validator_resistance_positive">La resistenza di %1$s deve essere maggiore di zero.</string>
+    <string name="explain_electrical_validator_needs_ground">Il circuito ha bisogno di un collegamento a massa. Aggiungilo così le tensioni hanno un riferimento.</string>
+    <string name="explain_electrical_validator_resistance_number">La resistenza di %1$s deve essere un numero positivo.</string>
+    <string name="explain_electrical_validator_voltage_number">La tensione di %1$s deve essere un numero.</string>
+    <string name="explain_electrical_validator_current_number">La corrente di %1$s deve essere un numero.</string>
+    <string name="explain_electrical_validator_short_circuited">%1$s è in cortocircuito: le sue due estremità sono collegate da un filo, quindi non può mantenere %2$s V.</string>
+    <string name="explain_electrical_validator_nothing_to_solve">Il circuito non ha niente da calcolare. Aggiungi una sorgente e un componente da calcolare.</string>
+    <string name="explain_electrical_validator_unsolvable">Il circuito non si può risolvere così com\'è. Le cause più comuni sono una parte non collegata a massa oppure due sorgenti che si contrastano a vicenda.</string>
+    <string name="explain_electrical_example_battery_title">Una batteria e un resistore</string>
+    <string name="explain_electrical_example_battery_teaching">Il circuito più semplice che ci sia. Tutta la tensione della sorgente è ai capi del resistore, quindi la legge di Ohm dà la corrente.</string>
+    <string name="explain_electrical_example_series_title">Due resistori in serie</string>
+    <string name="explain_electrical_example_series_teaching">La stessa corrente passa in entrambi i resistori, quindi le loro resistenze si sommano e le cadute di tensione arrivano a quella della sorgente.</string>
+    <string name="explain_electrical_example_parallel_title">Due resistori in parallelo</string>
+    <string name="explain_electrical_example_parallel_teaching">Ogni ramo ha ai capi tutta la tensione della sorgente e le correnti dei rami si sommano alla corrente erogata dalla sorgente.</string>
+    <string name="explain_electrical_example_mixed_title">Un resistore e una coppia in parallelo</string>
+    <string name="explain_electrical_example_mixed_teaching">La corrente passa nel primo resistore e poi si divide tra i due rami, quindi prima si riduce la coppia in parallelo e poi si aggiunge il resistore in serie.</string>
+    <string name="explain_electrical_example_switch_title">Un interruttore nel circuito</string>
+    <string name="explain_electrical_example_switch_teaching">Se apri l\'interruttore il ramo è interrotto, quindi non passa corrente e tutta la tensione della sorgente si trova ai capi dell\'interruttore. Se lo chiudi, la corrente è la stessa che ci sarebbe senza interruttore.</string>
+    <string name="explain_electrical_example_branches_title">Tre rami in parallelo</string>
+    <string name="explain_electrical_example_branches_teaching">Ogni ramo ha la tensione della sorgente ai capi, quindi ciascuno assorbe la sua corrente e le tre si sommano.</string>
+    <string name="explain_electrical_example_divider_title">Un partitore di tensione</string>
+    <string name="explain_electrical_example_divider_teaching">Due resistori in serie ai capi della sorgente. L\'uscita è la parte della tensione della sorgente che cade sul secondo.</string>
+
+    <!-- Formule dei controlli, del codice a colori e delle righe RC -->
+    <string name="explain_electrical_series_check_drops_formula">Σ V cadute = V della sorgente</string>
+    <string name="explain_electrical_common_check_powers_formula">Σ P = P della sorgente</string>
+    <string name="explain_electrical_colour_resistance_formula">R = (prima cifra × 10 + seconda cifra) × 10ⁿ</string>
+    <string name="explain_electrical_common_rc_value_row">%1$s %% di %2$s V</string>
+    <string name="explain_electrical_common_and_substitution">%1$s %2$s %3$s</string>
+    <string name="explain_electrical_parallel_check_branches_formula">Σ I %1$s = I %2$s</string>
+    <string name="explain_electrical_error_third_band_multiplier">La terza banda è il moltiplicatore.</string>
+    <string name="explain_electrical_colour_write_step_digits_formula">cifre = le prime due cifre di R</string>
+    <string name="explain_electrical_colour_write_step_digits_result">= %1$s - %2$s</string>
+
+    <!-- Righe dei risultati della calcolatrice: il connettivo e la descrizione del valore finale sono traducibili. -->
+    <string name="explain_electrical_colour_row_range_value">%1$s Ω a %2$s Ω</string>
+    <string name="explain_electrical_timeconstant_row_final_63" formatted="false">63 % del valore finale</string>
+    <string name="explain_electrical_timeconstant_row_final_99" formatted="false">99 % del valore finale</string>
+    <!-- Controllo della rete con conteggio; il conteggio è un argomento posizionale %1$d. -->
+    <plurals name="explain_electrical_network_check_parts_count">
+        <item quantity="one">la rete ha %1$d resistore</item>
+        <item quantity="other">la rete ha %1$d resistori</item>
+        <item quantity="many">la rete ha %1$d resistori</item>
+    </plurals>
+</resources>

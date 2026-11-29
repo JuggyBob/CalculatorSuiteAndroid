@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Testi di benvenuto al primo avvio. Simboli, formule ed esempi di ricerca
+    inglesi restano invariati, come nel file inglese.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
+    <!-- Navigazione ed etichette per lettori di schermo -->
+    <string name="onboarding_skip">Salta</string>
+    <string name="onboarding_previous">Precedente</string>
+    <string name="onboarding_next">Avanti</string>
+    <string name="onboarding_get_started">Inizia</string>
+    <string name="onboarding_page_indicator">Pagina %1$d di %2$d</string>
+
+    <!-- Pagina 1: benvenuto -->
+    <string name="onboarding_page1_eyebrow">Benvenuto</string>
+    <string name="onboarding_page1_title">Tutte le calcolatrici in un\'unica app</string>
+    <string name="onboarding_page1_body">Operazioni rapide quando ti servono, più %1$d strumenti pensati per i compiti che la tastiera del telefono non riesce a fare.</string>
+    <string name="onboarding_page1_bullet_preview">Una calcolatrice veloce per tutti i giorni, con anteprima in tempo reale</string>
+    <string name="onboarding_page1_bullet_tools">%1$d strumenti specializzati che puoi cercare per nome o parola chiave</string>
+    <string name="onboarding_page1_bullet_history">Cronologia salvata, così ritrovi il lavoro di ieri</string>
+    <!-- Il badge "=" è pura notazione e non viene tradotto. -->
+
+    <!-- Pagina 2: organizzazione -->
+    <string name="onboarding_page2_eyebrow">Organizzato</string>
+    <plurals name="onboarding_page2_title">
+        <item quantity="one">%1$d categoria</item>
+        <item quantity="many">%1$d categorie</item>
+        <item quantity="other">%1$d categorie</item>
+    </plurals>
+    <string name="onboarding_page2_body">Tutto sta in una categoria e la ricerca lo trova da quello che ricordi — %1$s.</string>
+    <!-- Esempi di ricerca: termini che trovano strumenti nell'indice localizzato. -->
+    <string name="onboarding_search_examples_terms">“prestito”, “kcal”, “ottale”, “mancia”</string>
+    <string name="onboarding_page2_category_bullet">%1$s — %2$s</string>
+    <plurals name="onboarding_category_tool_count">
+        <item quantity="one">%1$d strumento</item>
+        <item quantity="many">%1$d strumenti</item>
+        <item quantity="other">%1$d strumenti</item>
+    </plurals>
+
+    <!-- Pagina 3: area di lavoro per l'analisi matematica -->
+    <string name="onboarding_page3_eyebrow">Matematica</string>
+    <string name="onboarding_page3_title">Un laboratorio completo di analisi matematica</string>
+    <string name="onboarding_page3_body">Derivate simboliche, antiderivate, limiti, serie e sviluppi di Taylor — ognuno mostra i passaggi, non solo il risultato.</string>
+    <string name="onboarding_page3_bullet_differentiation">Derivazione simbolica e numerica, derivate parziali incluse</string>
+    <string name="onboarding_page3_bullet_integration">Integrali indefiniti e definiti, con risultati esatti</string>
+    <string name="onboarding_page3_bullet_series">Limiti, serie infinite e convergenza, notazione %1$s e %2$s</string>
+    <string name="onboarding_page3_bullet_taylor">Sviluppi di Taylor e Maclaurin, radici ed estremi</string>
+    <string name="onboarding_page3_bullet_graph">Un grafico interattivo che puoi ingrandire e spostare, con %1$s e aree</string>
+
+    <!-- Pagina 4: personalizzazione -->
+    <string name="onboarding_page4_eyebrow">A modo tuo</string>
+    <string name="onboarding_page4_title">Personalizzalo</string>
+    <string name="onboarding_page4_body">Scegli come scrivere i numeri, quanta precisione vedere e se l\'app segue il tema di sistema.</string>
+    <string name="onboarding_page4_bullet_separator">Separatore delle migliaia: automatico, virgola, punto, spazio o apostrofo</string>
+    <string name="onboarding_page4_bullet_precision">Precisione del risultato da 3 a 15 cifre significative</string>
+    <string name="onboarding_page4_bullet_angle">Gradi, radianti o gradianti come impostazione predefinita</string>
+    <string name="onboarding_page4_bullet_theme">Chiaro, scuro o i colori dello sfondo</string>
+    <string name="onboarding_page4_bullet_privacy">I calcoli restano sul tuo dispositivo</string>
+</resources>

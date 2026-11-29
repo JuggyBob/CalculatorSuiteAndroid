@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (en-GB) source strings for the calculus tools. Formula notation,
+    unit symbols, tool ids, routes and engine messages are deliberately not
+    part of this file.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate,MissingTranslation">
+    <!-- Shared across the calculus tools -->
+    <string name="tools_calculus_collapse_tool_cd">Réduire l\'outil</string>
+    <string name="tools_calculus_expand_tool_cd">Développer l\'outil</string>
+    <string name="tools_calculus_operation_has_own_tool">Cette opération dispose de son propre outil dans la catégorie Calcul différentiel.</string>
+    <string name="tools_calculus_conventions_help_title">Conventions et aide</string>
+    <string name="tools_calculus_how_computed_title">Comment ce résultat a été calculé</string>
+    <string name="tools_calculus_worked_examples_title">Exemples détaillés</string>
+    <string name="tools_calculus_terms_title">Termes</string>
+    <string name="tools_calculus_function_title">Fonction</string>
+    <string name="tools_calculus_the_function_title">La fonction</string>
+    <string name="tools_calculus_operation_title">Opération</string>
+    <string name="tools_calculus_order_label">Ordre</string>
+    <string name="tools_calculus_method_label">Méthode</string>
+    <string name="tools_calculus_reset_view">Réinitialiser la vue</string>
+    <string name="tools_calculus_working">Calcul en cours…</string>
+    <string name="tools_calculus_solving">Résolution en cours…</string>
+    <string name="tools_calculus_recalculating">Nouveau calcul en cours…</string>
+    <string name="tools_calculus_yes">oui</string>
+    <string name="tools_calculus_no">non</string>
+    <string name="tools_calculus_nothing">rien</string>
+    <string name="tools_calculus_from_t_label">De t</string>
+    <string name="tools_calculus_to_t_label">À t</string>
+
+    <!-- Shared calculus calculator -->
+    <string name="tools_calculus_function_label">f(%1$s) =</string>
+    <string name="tools_calculus_enter_function_of">Saisissez une fonction de %1$s.</string>
+    <string name="tools_calculus_checks_at_point_title">Vérifications en un point</string>
+    <string name="tools_calculus_variable_equals_label">%1$s =</string>
+    <string name="tools_calculus_function_at_point">f(%1$s) en %2$s</string>
+    <string name="tools_calculus_derivative_at_point">f′(%1$s) en %2$s</string>
+    <string name="tools_calculus_central_difference_check">Vérification par différence centrée</string>
+    <string name="tools_calculus_check_agrees">  — concordent</string>
+    <string name="tools_calculus_check_differs">  — diffèrent, l\'expression n\'est peut-être pas dérivable ici</string>
+    <string name="tools_calculus_numeric_check_note">La vérification numérique dérive la fonction d\'origine numériquement : elle confirme donc la réponse symbolique plutôt que de la répéter.</string>
+    <string name="tools_calculus_partial_derivatives_title">Dérivées partielles</string>
+    <string name="tools_calculus_partial_note">Une dérivée partielle traite toutes les variables comme des constantes, sauf celle par rapport à laquelle on dérive.</string>
+    <string name="tools_calculus_second_variable_label">Deuxième variable</string>
+    <string name="tools_calculus_partial_example_note">Pour f(x, y) = x^2·y^3, les dérivées sont ∂f/∂x = 2x·y^3, ∂f/∂y = 3x^2·y^2 et ∂²f/∂y∂x = 6x·y^2.</string>
+    <string name="tools_calculus_derivative_formula_explanation">La dérivée est la pente de la tangente. Elle est calculée symboliquement avec les règles de somme, de produit, de quotient, de puissance et de composition, si bien que la réponse affichée est exacte.</string>
+    <string name="tools_calculus_derivative_symbol_d_dx">Dériver par rapport à x</string>
+    <string name="tools_calculus_derivative_symbol_partial">Dérivée partielle — les autres variables sont maintenues constantes</string>
+    <string name="tools_calculus_differentiate_wrt_label">Dériver par rapport à</string>
+    <string name="tools_calculus_integral_formula_explanation">L\'intégrale définie est l\'aire signée entre la courbe et l\'axe. Lorsqu\'il n\'existe pas d\'antidérivée élémentaire, le volet indéfini l\'indique au lieu de la deviner, et le volet défini repasse à l\'intégration numérique.</string>
+    <string name="tools_calculus_antiderivative_exact">Antidérivée — trouvée exactement</string>
+    <string name="tools_calculus_definite_integral_title">Intégrale définie</string>
+    <string name="tools_calculus_lower_limit_a_label">Borne inférieure a</string>
+    <string name="tools_calculus_upper_limit_b_label">Borne supérieure b</string>
+    <string name="tools_calculus_limit_formula_explanation">Si la substitution directe est définie et continue, la limite est cette valeur. Sinon, elle est calculée numériquement du côté choisi ; lorsque les deux côtés ne concordent pas, la limite n\'existe pas et cela est signalé.</string>
+    <string name="tools_calculus_approaches_label">%1$s tend vers</string>
+    <string name="tools_calculus_limit_placeholder">un nombre, ou Infini / -Infini</string>
+    <string name="tools_calculus_approach_label">Approche</string>
+    <string name="tools_calculus_side_both">Des deux côtés</string>
+    <string name="tools_calculus_side_right">Par la droite</string>
+    <string name="tools_calculus_side_left">Par la gauche</string>
+    <string name="tools_calculus_series_formula_explanation">Une série géométrique converge exactement lorsque la valeur absolue de la raison est inférieure à un. Pour tout autre terme, la série est donnée avec sa somme partielle.</string>
+    <string name="tools_calculus_first_index_label">Premier indice k =</string>
+    <string name="tools_calculus_last_index_label">Dernier indice k =</string>
+    <string name="tools_calculus_both_indices_whole">Les deux indices doivent être des nombres entiers.</string>
+    <string name="tools_calculus_convergence_test_title">Test de convergence</string>
+    <string name="tools_calculus_known_series_title">Séries convergentes connues</string>
+    <string name="tools_calculus_diverges_harmonic">Divergente (harmonique)</string>
+    <string name="tools_calculus_diverges_terms">Divergente (les termes ne tendent pas vers zéro)</string>
+    <string name="tools_calculus_taylor_formula_explanation">La série de Taylor en a = 0 est la série de Maclaurin. Chaque coefficient est la n-ième dérivée au centre divisée par n!.</string>
+    <string name="tools_calculus_centre_a_label">Centre a</string>
+    <string name="tools_calculus_order_placeholder">0 à 12</string>
+    <string name="tools_calculus_sum_product_formula_explanation">La somme additionne tous les termes, le produit les multiplie. Chaque terme est évalué pour chaque indice entier de l\'intervalle indiqué.</string>
+    <string name="tools_calculus_from_k_label">De k =</string>
+    <string name="tools_calculus_to_k_label">À k =</string>
+    <string name="tools_calculus_limits_whole_numbers">Les bornes doivent être des nombres entiers.</string>
+    <string name="tools_calculus_factors_evaluated_title">Facteurs évalués</string>
+    <string name="tools_calculus_factorial_example_value">120  (soit 5!)</string>
+    <string name="tools_calculus_roots_formula_explanation">L\'intervalle est parcouru à la recherche de changements de signe, puis chaque encadrement est affiné par dichotomie, qui converge toujours. Les racines qui touchent l\'axe sans changer de signe sont également trouvées.</string>
+    <string name="tools_calculus_search_from_label">Chercher de</string>
+    <string name="tools_calculus_search_to_label">Chercher à</string>
+    <string name="tools_calculus_none_in_interval">aucune dans [%1$s, %2$s]</string>
+    <plurals name="tools_calculus_root_count">
+        <item quantity="one">%1$d racine dans [%2$s, %3$s]</item>
+        <item quantity="other">%1$d racines dans [%2$s, %3$s]</item>
+        <item quantity="many">%1$d racines dans [%2$s, %3$s]</item>
+    </plurals>
+    <string name="tools_calculus_none_in_interval_short">aucune dans cet intervalle</string>
+    <string name="tools_calculus_extrema_formula_explanation">Une dérivée seconde négative indique un maximum local, positive un minimum local.</string>
+    <string name="tools_calculus_interval_from_label">Intervalle de</string>
+    <string name="tools_calculus_interval_to_label">Intervalle à</string>
+    <string name="tools_calculus_stationary_point_row">x = %1$s    f(x) = %2$s    %3$s</string>
+    <plurals name="tools_calculus_point_count">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+        <item quantity="many">%1$d points</item>
+    </plurals>
+    <string name="tools_calculus_view_title">Affichage</string>
+    <string name="tools_calculus_f_shown">f affichée</string>
+    <string name="tools_calculus_f_hidden">f masquée</string>
+    <string name="tools_calculus_derivative_shown">f′ affichée</string>
+    <string name="tools_calculus_derivative_hidden">f′ masquée</string>
+    <string name="tools_calculus_area_shown">aire affichée</string>
+    <string name="tools_calculus_area_hidden">aire masquée</string>
+    <string name="tools_calculus_hide_derivative">Masquer f′</string>
+    <string name="tools_calculus_show_derivative">Afficher f′</string>
+    <string name="tools_calculus_hide_area">Masquer l\'aire</string>
+    <string name="tools_calculus_show_area">Afficher l\'aire</string>
+    <string name="tools_calculus_area_from_a_label">Aire de a</string>
+    <string name="tools_calculus_area_to_b_label">Aire à b</string>
+    <string name="tools_calculus_shade_area_from_a_label">Ombrer l\'aire à partir de a</string>
+    <string name="tools_calculus_shade_area_to_b_label">Ombrer l\'aire jusqu\'à b</string>
+    <string name="tools_calculus_graph_title">Graphique</string>
+    <string name="tools_calculus_graph_gesture_note">Faites glisser pour déplacer, pincez pour zoomer autour du point touché, et Réinitialiser la vue pour recommencer.</string>
+    <string name="tools_calculus_graph_legend_note">La courbe en pointillés est f′ ; la bande ombrée est l\'aire sous f de a à b.</string>
+    <string name="tools_calculus_enter_function_to_plot">Saisissez une fonction à tracer.</string>
+
+    <!-- Symbols and syntax help -->
+    <string name="tools_calculus_help_symbols_title">Symboles</string>
+    <string name="tools_calculus_help_syntax_title">Syntaxe de saisie</string>
+    <string name="tools_calculus_help_operations_title">Rôle de chaque opération</string>
+    <string name="tools_calculus_help_symbol_derivative">Dérivée de f par rapport à x.</string>
+    <string name="tools_calculus_help_symbol_second_derivative">Dérivée seconde.</string>
+    <string name="tools_calculus_help_symbol_partial">Dérivée partielle par rapport à y.</string>
+    <string name="tools_calculus_help_symbol_indefinite_integral">Intégrale indéfinie ; la réponse comprend + C.</string>
+    <string name="tools_calculus_help_symbol_definite_integral">Intégrale définie de a à b — l\'aire signée.</string>
+    <string name="tools_calculus_help_symbol_limit">Limite lorsque x tend vers a.</string>
+    <string name="tools_calculus_help_symbol_summation">Somme : additionnez tous les termes de k = a à b.</string>
+    <string name="tools_calculus_help_symbol_product">Produit : multipliez tous les termes de k = a à b.</string>
+    <string name="tools_calculus_help_symbol_differential_equation">Équation différentielle ; ne saisissez que le membre de droite.</string>
+    <string name="tools_calculus_help_symbol_power">Puissance : x^2, e^x. Associative à droite, donc 2^3^2 = 2^9.</string>
+    <string name="tools_calculus_help_symbol_implicit_multiplication">Multiplication implicite.</string>
+    <string name="tools_calculus_help_symbol_adjacent_function">Un nombre à côté d\'une fonction est un produit.</string>
+    <string name="tools_calculus_help_symbol_constants">Constantes ; p est également accepté pour π.</string>
+    <string name="tools_calculus_help_symbol_radians">Les angles sont en radians, comme dans la calculatrice scientifique.</string>
+    <string name="tools_calculus_help_symbol_inverse_trig">Fonctions trigonométriques inverses.</string>
+    <string name="tools_calculus_help_symbol_logarithms">Logarithmes népérien, en base 10 et en base 2, et e^x.</string>
+    <string name="tools_calculus_help_symbol_roots">Racine carrée, racine cubique, n-ième racine.</string>
+    <string name="tools_calculus_help_symbol_power_aliases">Fonctions de puissance : sqr(x) et square(x) élèvent une valeur au carré, cube(x) au cube, et pow(x, y) élève x à y.</string>
+    <string name="tools_calculus_help_symbol_root_aliases">Racines : cbrt(x) est la racine cubique ; root(x, n) et nroot(x, n) sont des racines n-ièmes, la valeur étant écrite en premier.</string>
+    <string name="tools_calculus_help_symbol_rounding">Fonctions de signe et d\'arrondi.</string>
+    <string name="tools_calculus_help_symbol_factorial">Factorielle, donc 5! = 120.</string>
+    <string name="tools_calculus_help_symbol_min_max">Minimum et maximum à deux arguments.</string>
+    <string name="tools_calculus_help_op_derivative">Dérivation symbolique exacte avec les règles de somme, de produit, de quotient, de puissance et de composition. Choisissez une variable pour obtenir une dérivée partielle.</string>
+    <string name="tools_calculus_help_op_indefinite_integral">Exact pour les polynômes, 1/x, e^x, sin, cos et leurs sommes. Lorsqu\'il n\'existe pas d\'antidérivée élémentaire, l\'outil le signale au lieu d\'en inventer une.</string>
+    <string name="tools_calculus_help_op_definite_integral">Raffinement adaptatif de Simpson, précis à environ 1 pour 10^12.</string>
+    <string name="tools_calculus_help_op_limit">Substitution directe lorsque la fonction est continue, sinon limite numérique qui signale un échec si les deux côtés ne concordent pas.</string>
+    <string name="tools_calculus_help_op_series">Test du rapport pour les séries géométriques, sommes partielles pour tout autre terme.</string>
+    <string name="tools_calculus_help_op_taylor">Dérivations symboliques répétées, ordre 0 à 12.</string>
+    <string name="tools_calculus_help_op_roots">Recherche des changements de signe, puis dichotomie de chaque encadrement jusqu\'à 1e-12.</string>
+    <string name="tools_calculus_help_op_extrema">Résout f′(x) = 0 et classe chaque point avec f″(x).</string>
+    <string name="tools_calculus_help_op_ode">Intégration classique de Runge–Kutta d\'ordre quatre.</string>
+    <string name="tools_calculus_help_op_graph">Trace f et, sur demande, f′ ainsi que l\'aire sous la courbe.</string>
+    <string name="tools_calculus_help_example_power_rule">3x^2 — la règle de puissance.</string>
+    <string name="tools_calculus_help_example_chain_rule">cos(x^2)·2x — la règle de composition.</string>
+    <string name="tools_calculus_help_example_product_rule">sin(x) + x·cos(x) — la règle du produit.</string>
+    <string name="tools_calculus_help_example_exact_integral">x^3 ÷ 3 + C — exact.</string>
+    <string name="tools_calculus_help_example_log_integral">ln(x) + C — exact.</string>
+    <string name="tools_calculus_help_example_half_wave">2 — l\'aire sous une demi-onde.</string>
+    <string name="tools_calculus_help_example_indeterminate">1 — une forme indéterminée 0 ÷ 0.</string>
+    <string name="tools_calculus_help_example_sum_fifty_five">55.</string>
+    <string name="tools_calculus_help_example_product_one_twenty">120, soit 5!.</string>
+    <string name="tools_calculus_help_example_roots">-2 et 2.</string>
+    <string name="tools_calculus_help_example_extrema">Minimum local en x = 2 où f(2) = -4.</string>
+    <string name="tools_calculus_help_example_ode">y(2) ≈ 7.389, la valeur de e².</string>
+    <string name="tools_calculus_help_exact_note">Les résultats symboliques sont exacts. Tout ce qui est calculé numériquement est signalé par ≈.</string>
+    <string name="tools_calculus_help_graph_note">Le graphique trace toujours selon x : utilisez x comme variable indépendante. Pour une dérivée partielle, modifiez le champ « dériver par rapport à ».</string>
+
+    <!-- Chart content descriptions -->
+    <string name="tools_calculus_graph_cd_prefix">Graphique de %1$s</string>
+    <string name="tools_calculus_graph_cd_derivative"> et de sa dérivée</string>
+    <string name="tools_calculus_graph_cd_area">, aire ombrée de %1$s à %2$s</string>
+    <string name="tools_calculus_graph_cd_range">. x de %1$s à %2$s</string>
+    <string name="tools_calculus_complex_plane_cd_centre">Le plan complexe, centré en %1$s et %2$s</string>
+    <string name="tools_calculus_complex_plane_cd_span">, s\'étendant de %1$s de chaque côté. </string>
+    <plurals name="tools_calculus_complex_plane_cd_points">
+        <item quantity="one">%1$d point est marqué.</item>
+        <item quantity="other">%1$d points sont marqués.</item>
+        <item quantity="many">%1$d points sont marqués.</item>
+    </plurals>
+    <string name="tools_calculus_surface_cd_prefix">Représentation tridimensionnelle de %1$s. Faites glisser pour faire tourner la surface, glissez vers le bas pour l\'incliner et pincez pour zoomer.</string>
+    <string name="tools_calculus_ode_graph_cd_prefix">Le champ de pentes de l\'équation différentielle</string>
+    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <plurals name="tools_calculus_ode_graph_cd_curves">
+        <item quantity="one">. Affichage de %1$d courbe solution</item>
+        <item quantity="other">. Affichage de %1$d courbes solutions</item>
+        <item quantity="many">. Affichage de %1$d courbes solutions</item>
+    </plurals>
+    <string name="tools_calculus_ode_graph_cd_hint">. Faites glisser pour déplacer et pincez pour zoomer.</string>
+
+    <!-- Complex Analysis -->
+    <string name="tools_calculus_complex_what_to_do_label">Que faire</string>
+    <string name="tools_calculus_complex_mode_calculator">Calculatrice</string>
+    <string name="tools_calculus_complex_mode_function">Fonction</string>
+    <string name="tools_calculus_complex_mode_contour">Contour</string>
+    <string name="tools_calculus_complex_mode_residue">Résidu</string>
+    <string name="tools_calculus_complex_formula_explanation">Un nombre complexe est un point du plan. Le module est sa distance à l\'origine et l\'argument est l\'angle qu\'il forme avec l\'axe réel ; ensemble, ils donnent la forme polaire.</string>
+    <string name="tools_calculus_complex_symbol_parts">les parties réelle et imaginaire</string>
+    <string name="tools_calculus_complex_symbol_modulus">le module, la distance à l\'origine</string>
+    <string name="tools_calculus_complex_symbol_argument">l\'argument, l\'angle, pris dans (−π, π]</string>
+    <string name="tools_calculus_complex_two_numbers_title">Deux nombres complexes</string>
+    <string name="tools_calculus_complex_real_a_label">a (réel)</string>
+    <string name="tools_calculus_complex_imag_a_label">a (imaginaire)</string>
+    <string name="tools_calculus_complex_real_b_label">b (réel)</string>
+    <string name="tools_calculus_complex_imag_b_label">b (imaginaire)</string>
+    <string name="tools_calculus_complex_operation_label">Opération</string>
+    <string name="tools_calculus_complex_exponent_label">Exposant</string>
+    <string name="tools_calculus_complex_division_undefined">b vaut zéro, donc la division n\'est pas définie.</string>
+    <string name="tools_calculus_complex_real_part_label">Partie réelle</string>
+    <string name="tools_calculus_complex_imaginary_part_label">Partie imaginaire</string>
+    <string name="tools_calculus_complex_modulus_label">Module</string>
+    <string name="tools_calculus_complex_argument_label">Argument</string>
+    <string name="tools_calculus_complex_polar_form_label">Forme polaire</string>
+    <string name="tools_calculus_complex_conjugate_label">Conjugué</string>
+    <string name="tools_calculus_complex_powers_roots_title">Les puissances et les racines</string>
+    <string name="tools_calculus_complex_principal_square_root_label">La racine carrée principale</string>
+    <plurals name="tools_calculus_complex_all_nth_roots">
+        <item quantity="one">Toutes les racines %1$d-ièmes</item>
+        <item quantity="other">Toutes les racines %1$d-ièmes</item>
+        <item quantity="many">Toutes les racines %1$d-ièmes</item>
+    </plurals>
+    <string name="tools_calculus_complex_principal_log_label">Le logarithme principal de a</string>
+    <string name="tools_calculus_complex_real_part_of_z_label">Partie réelle de z</string>
+    <string name="tools_calculus_complex_imaginary_part_of_z_label">Partie imaginaire de z</string>
+    <string name="tools_calculus_complex_function_note">Utilisez z comme variable complexe, par exemple z^2, 1/z ou exp(z).</string>
+    <string name="tools_calculus_complex_cauchy_residual_label">Résidu de Cauchy–Riemann</string>
+    <string name="tools_calculus_complex_plane_title">Le plan complexe</string>
+    <string name="tools_calculus_complex_plane_note">La courbe vert menthe est l\'image du cercle unité par la fonction. Déplacer l\'image montre une autre partie de la même image ; la fonction elle-même ne change pas.</string>
+    <string name="tools_calculus_complex_function_contour_title">La fonction et le contour</string>
+    <string name="tools_calculus_complex_contour_note">Le contour est donné paramétriquement. Le cercle unité parcouru dans le sens antihoraire est x(t) = cos t, y(t) = sin t, pour t de 0 à 2π.</string>
+    <string name="tools_calculus_complex_contour_caption">autour du contour, dans le sens antihoraire</string>
+    <string name="tools_calculus_complex_contour_title">Le contour</string>
+    <string name="tools_calculus_complex_function_point_title">La fonction et le point</string>
+    <string name="tools_calculus_complex_real_part_z0_label">Partie réelle de z₀</string>
+    <string name="tools_calculus_complex_imaginary_part_z0_label">Partie imaginaire de z₀</string>
+    <string name="tools_calculus_complex_point_label">Le point</string>
+    <string name="tools_calculus_complex_residue_caption">résidu = %1$s</string>
+    <string name="tools_calculus_complex_order_of_pole_label">Ordre du pôle</string>
+
+    <!-- Fourier Analysis -->
+    <string name="tools_calculus_fourier_input_label">Entrée</string>
+    <string name="tools_calculus_fourier_mode_series">Série</string>
+    <string name="tools_calculus_fourier_mode_samples">Échantillons</string>
+    <string name="tools_calculus_fourier_formula_explanation">Une série de Fourier écrit une fonction périodique comme une somme d\'ondes. Chaque coefficient mesure la part de la fonction à cette fréquence, et en ajouter davantage rapproche l\'approximation.</string>
+    <string name="tools_calculus_fourier_symbol_period">la période de la fonction</string>
+    <string name="tools_calculus_fourier_symbol_harmonics">le nombre d\'harmoniques conservées</string>
+    <string name="tools_calculus_fourier_symbol_coefficients">les coefficients des cosinus et des sinus</string>
+    <string name="tools_calculus_fourier_variable_label">Variable</string>
+    <string name="tools_calculus_fourier_period_label">Période T</string>
+    <string name="tools_calculus_fourier_harmonics_label">Harmoniques</string>
+    <string name="tools_calculus_fourier_harmonics_limit">Utilisez au plus %1$d harmoniques ; %2$d prendrait trop de temps à calculer.</string>
+    <string name="tools_calculus_fourier_periodic_note">Une fonction doit être périodique pour que la série converge vers elle. Une fonction non périodique peut tout de même être approchée sur un intervalle, mais le résultat n\'est alors une approximation que sur cet intervalle, et il est signalé comme tel.</string>
+    <string name="tools_calculus_fourier_samples_title">Les échantillons</string>
+    <string name="tools_calculus_fourier_sample_values_label">Valeurs des échantillons, dans l\'ordre</string>
+    <string name="tools_calculus_fourier_length_of_record_label">Durée de l\'enregistrement</string>
+    <plurals name="tools_calculus_fourier_samples_limit">
+        <item quantity="one">Il y a %1$d échantillon. Utilisez-en au plus %2$d pour la transformée.</item>
+        <item quantity="other">Il y a %1$d échantillons. Utilisez-en au plus %2$d pour la transformée.</item>
+        <item quantity="many">Il y a %1$d échantillons. Utilisez-en au plus %2$d pour la transformée.</item>
+    </plurals>
+    <string name="tools_calculus_fourier_samples_finite_error">Les échantillons doivent être des nombres finis.</string>
+    <string name="tools_calculus_fourier_samples_note">Saisissez les valeurs dans leur ordre de mesure, régulièrement espacées dans le temps. La durée de l\'enregistrement est le temps couvert par les échantillons. Au plus %1$d échantillons sont acceptés.</string>
+    <string name="tools_calculus_fourier_series_label">Série de Fourier</string>
+    <plurals name="tools_calculus_fourier_harmonics_caption">
+        <item quantity="one">N = %1$d harmonique, T = %2$s</item>
+        <item quantity="other">N = %1$d harmoniques, T = %2$s</item>
+        <item quantity="many">N = %1$d harmoniques, T = %2$s</item>
+    </plurals>
+    <string name="tools_calculus_fourier_constant_term_label">Terme constant a₀/2</string>
+    <string name="tools_calculus_fourier_difference_label">Écart avec la fonction</string>
+    <string name="tools_calculus_fourier_discrete_transform_label">Transformée discrète</string>
+    <plurals name="tools_calculus_fourier_bins_caption">
+        <item quantity="one">%1$d canal, espacement %2$s</item>
+        <item quantity="other">%1$d canaux, espacement %2$s</item>
+        <item quantity="many">%1$d canaux, espacement %2$s</item>
+    </plurals>
+    <string name="tools_calculus_fourier_strongest_prefix">L\'harmonique la plus forte est %1$s</string>
+    <string name="tools_calculus_fourier_bin_at">canal %1$d à %2$s</string>
+    <string name="tools_calculus_fourier_none">aucun</string>
+    <string name="tools_calculus_fourier_bins_title">Les canaux</string>
+    <string name="tools_calculus_fourier_bin_row_label">canal %1$d  ·  f = %2$s</string>
+    <string name="tools_calculus_fourier_amplitude_phase">amplitude %1$s   phase %2$s</string>
+    <plurals name="tools_calculus_fourier_more_bins">
+        <item quantity="one">…et %1$d autre.</item>
+        <item quantity="other">…et %1$d autres.</item>
+        <item quantity="many">…et %1$d autres.</item>
+    </plurals>
+    <string name="tools_calculus_fourier_function_approx_title">La fonction et son approximation</string>
+    <string name="tools_calculus_fourier_fewer_harmonics">Moins d\'harmoniques</string>
+    <string name="tools_calculus_fourier_more_harmonics">Plus d\'harmoniques</string>
+    <string name="tools_calculus_fourier_function_curve_note">La courbe vert menthe est la fonction et la courbe ambre est la série tronquée. Ajouter une harmonique les rapproche, sauf près d\'un saut où la série dépasse la cible : le phénomène de Gibbs.</string>
+    <string name="tools_calculus_fourier_samples_spectrum_title">Les échantillons et le spectre</string>
+    <string name="tools_calculus_fourier_samples_graph_note">L\'image de gauche montre le signal tel qu\'il a été mesuré ; celle de droite montre l\'amplitude de chaque fréquence dans la transformée.</string>
+
+    <!-- Multivariable Calculus -->
+    <string name="tools_calculus_multivariable_formula_explanation">Une fonction de plusieurs variables peut être lue dans trois directions à la fois : les dérivées partielles indiquent comment elle varie selon chaque variable, le gradient les rassemble et la hessienne décrit la courbure de la surface.</string>
+    <string name="tools_calculus_multivariable_symbol_partial">la dérivée partielle par rapport à x, en maintenant y constant</string>
+    <string name="tools_calculus_multivariable_symbol_gradient">le gradient, le vecteur des dérivées partielles</string>
+    <string name="tools_calculus_multivariable_symbol_hessian">la hessienne, la matrice des dérivées partielles secondes</string>
+    <string name="tools_calculus_multivariable_examples">Exemples :  x^2 + 3xy + y^2   ·   x^2 + y^2 + z^2   ·   sin(x)·cos(y)   ·   x·exp(y)</string>
+    <string name="tools_calculus_multivariable_variables_label">Variables</string>
+    <string name="tools_calculus_multivariable_point_label">Point</string>
+    <string name="tools_calculus_multivariable_partial_title">Dérivée partielle</string>
+    <string name="tools_calculus_operation_partial_derivative">Dérivée partielle</string>
+    <string name="tools_calculus_operation_gradient">Gradient</string>
+    <string name="tools_calculus_operation_directional_derivative">Dérivée directionnelle</string>
+    <string name="tools_calculus_operation_jacobian">Jacobien</string>
+    <string name="tools_calculus_operation_hessian">Hessien</string>
+    <string name="tools_calculus_operation_divergence">Divergence</string>
+    <string name="tools_calculus_operation_curl">Rotationnel</string>
+    <string name="tools_calculus_operation_laplacian">Laplacien</string>
+    <string name="tools_calculus_operation_critical_points">Points critiques</string>
+    <string name="tools_calculus_operation_double_integral">Intégrale double</string>
+    <string name="tools_calculus_operation_triple_integral">Intégrale triple</string>
+    <string name="tools_calculus_operation_line_integral">Intégrale curviligne</string>
+    <string name="tools_calculus_multivariable_second_variable_mixed_label">Deuxième variable (pour une dérivée mixte)</string>
+    <string name="tools_calculus_multivariable_direction_title">Direction</string>
+    <string name="tools_calculus_multivariable_direction_vector_label">Vecteur de direction</string>
+    <string name="tools_calculus_multivariable_normalised_checked">Normalisé ✓</string>
+    <string name="tools_calculus_multivariable_normalise">Normaliser</string>
+    <string name="tools_calculus_multivariable_as_given_checked">Tel quel ✓</string>
+    <string name="tools_calculus_multivariable_use_as_given">Utiliser tel quel</string>
+    <string name="tools_calculus_multivariable_normalise_note">Une direction normalisée donne le taux de variation par unité de distance ; utilisée telle quelle, elle donne le taux de variation par unité de ce vecteur.</string>
+    <string name="tools_calculus_multivariable_vector_field_title">Champ de vecteurs</string>
+    <string name="tools_calculus_multivariable_components_label">Composantes, une par ligne</string>
+    <string name="tools_calculus_multivariable_components_note">Saisissez une expression par composante, dans l\'ordre des variables.</string>
+    <string name="tools_calculus_multivariable_bounds_title">Bornes</string>
+    <string name="tools_calculus_multivariable_bounds_label">Bornes, basse puis haute pour chaque variable</string>
+    <string name="tools_calculus_multivariable_curve_title">Courbe</string>
+    <string name="tools_calculus_multivariable_region_title">Région de recherche</string>
+    <string name="tools_calculus_multivariable_region_bounds_label">Bornes de la région</string>
+    <string name="tools_calculus_multivariable_region_note">Un point critique hors de la région n\'est pas trouvé : la région doit donc être choisie pour contenir ceux que vous cherchez.</string>
+    <string name="tools_calculus_multivariable_surface_title">Surface et gradient</string>
+    <string name="tools_calculus_multivariable_surface_note">Faites glisser pour faire tourner la surface et pincez pour zoomer. Les couleurs indiquent la hauteur.</string>
+    <string name="tools_calculus_multivariable_gradient_field_note">Les courbes de niveau de la fonction, avec le gradient tracé aux points d\'échantillonnage et les éventuels points critiques signalés.</string>
+
+    <!-- Differential Equations -->
+    <string name="tools_calculus_ode_condition_unreadable">La condition n\'a pas pu être lue. Écrivez-la sous la forme y(0) = 3.</string>
+    <string name="tools_calculus_ode_formula_explanation">Une équation différentielle relie le taux de variation de y à x et à y lui-même. L\'outil lit l\'équation, détermine son ordre et si elle est linéaire, séparable ou à coefficients constants, puis choisit une méthode éprouvée pour cette forme — et montre le travail.</string>
+    <string name="tools_calculus_ode_symbol_dy_dx">dy/dx — le taux de variation de y par rapport à x</string>
+    <string name="tools_calculus_ode_symbol_second">d²y/dx² — la dérivée seconde</string>
+    <string name="tools_calculus_ode_symbol_rhs">le membre de droite, qui peut faire intervenir x et y</string>
+    <string name="tools_calculus_ode_equation_title">Équation</string>
+    <string name="tools_calculus_ode_equation_label">Équation différentielle</string>
+    <string name="tools_calculus_ode_notation_note">Écrivez la dérivée sous la forme dy/dx, y′ ou y″. Le membre de gauche peut être une somme de dérivées, comme y″ − 3y′ + 2y, et le membre de droite peut faire intervenir x et y.</string>
+    <string name="tools_calculus_ode_examples">Exemples :  dy/dx = 2y   ·   y′ + y = x   ·   y″ − 3y′ + 2y = 0   ·   dy/dx = x·y</string>
+    <string name="tools_calculus_ode_how_label">Comment la résoudre</string>
+    <string name="tools_calculus_ode_mode_symbolic">%1$s : l\'outil détermine l\'ordre et la forme de l\'équation, et la résout sous forme close lorsqu\'il le peut.</string>
+    <string name="tools_calculus_ode_mode_initial">%1$s : l\'équation est résolue et les constantes sont fixées par les conditions que vous donnez.</string>
+    <string name="tools_calculus_ode_mode_numerical">%1$s : la solution est prolongée pas à pas depuis le point de départ, sans forme close.</string>
+    <string name="tools_calculus_ode_initial_condition_title">Condition initiale</string>
+    <string name="tools_calculus_ode_starting_value_title">Valeur initiale</string>
+    <string name="tools_calculus_ode_condition_label">Condition</string>
+    <string name="tools_calculus_ode_second_condition_label">Deuxième condition (pour une équation %1$s)</string>
+    <!-- Order words injected into the translated labels above and the result rows. -->
+    <string name="tools_calculus_order_first">du premier ordre</string>
+    <string name="tools_calculus_order_second">du second ordre</string>
+    <string name="tools_calculus_order_third">du troisième ordre</string>
+    <string name="tools_calculus_order_fourth">du quatrième ordre</string>
+    <string name="tools_calculus_order_nth">d\'ordre %1$d</string>
+    <string name="tools_calculus_ode_condition_note_initial">Une équation du premier ordre nécessite une condition ; une équation du second ordre en demande une pour y et une pour y′. L\'outil n\'imposera pas de solution particulière si les conditions manquent ou se contredisent.</string>
+    <string name="tools_calculus_ode_condition_note_numerical">La méthode numérique part de ce point et avance pas à pas. La solution obtenue est une approximation, pas une réponse exacte.</string>
+    <string name="tools_calculus_ode_numerical_settings_title">Paramètres numériques</string>
+    <string name="tools_calculus_ode_from_x_label">De x</string>
+    <string name="tools_calculus_ode_to_x_label">À x</string>
+    <string name="tools_calculus_ode_step_size_label">Pas</string>
+    <string name="tools_calculus_ode_no_closed_form_title">Pas de forme close</string>
+    <string name="tools_calculus_ode_method_applies_label">Méthode applicable</string>
+    <string name="tools_calculus_ode_solution_label">Solution</string>
+    <string name="tools_calculus_ode_general_solution_label">Solution générale</string>
+    <string name="tools_calculus_ode_numerical_solution_label">Solution numérique</string>
+    <string name="tools_calculus_ode_section_classification">Équation et classification</string>
+    <string name="tools_calculus_ode_section_why_method">Pourquoi cette méthode</string>
+    <string name="tools_calculus_ode_section_derivation">Dérivation pas à pas</string>
+    <string name="tools_calculus_ode_section_conditions">Application des conditions</string>
+    <string name="tools_calculus_ode_section_verification">Vérification</string>
+    <string name="tools_calculus_ode_section_interpretation">Interprétation</string>
+    <string name="tools_calculus_ode_section_assumptions">Hypothèses et limites</string>
+    <string name="tools_calculus_ode_linear_in_y_label">Linéaire en y</string>
+    <string name="tools_calculus_ode_forcing_term_label">Terme de forçage</string>
+    <string name="tools_calculus_ode_forcing_none">aucun — l\'équation est homogène</string>
+    <string name="tools_calculus_ode_forcing_present">présent</string>
+    <string name="tools_calculus_ode_separable_label">Séparable</string>
+    <string name="tools_calculus_ode_first_order_linear_label">Linéaire du premier ordre</string>
+    <string name="tools_calculus_ode_constant_coefficients_label">Coefficients constants</string>
+    <string name="tools_calculus_ode_method_chosen">L\'outil a choisi %1$s.</string>
+    <string name="tools_calculus_ode_separated_form_label">Forme séparée</string>
+    <string name="tools_calculus_residual_label">Résidu</string>
+    <string name="tools_calculus_ode_verification_unavailable">Cette réponse n\'a pas pu être vérifiée automatiquement, car elle est donnée sous une forme qui ne peut pas être substitée dans l\'équation. La dérivation ci-dessus montre le travail qui l\'a produite.</string>
+    <string name="tools_calculus_ode_verification_holds">La réponse a été substitée dans l\'équation et elle est vérifiée.</string>
+    <string name="tools_calculus_ode_verification_fails">La réponse a été substitée dans l\'équation et les deux membres ne concordent pas : examinez le résultat avec prudence.</string>
+    <string name="tools_calculus_ode_slope_field_title">Champ de pentes et solution</string>
+    <string name="tools_calculus_ode_hide_field">Masquer le champ de pentes</string>
+    <string name="tools_calculus_ode_show_field">Afficher le champ de pentes</string>
+    <string name="tools_calculus_ode_field_note">Le champ de pentes est tracé à partir de l\'équation elle-même : il est donc toujours lié à ce que vous avez saisi. Une courbe solution est également tracée dès qu\'il n\'y a qu\'une courbe à afficher : donnez une condition pour fixer la constante, ou lancez la méthode numérique.</string>
+    <string name="tools_calculus_ode_numerical_values_title">Valeurs numériques</string>
+    <string name="tools_calculus_ode_numerical_summary">%1$s de x = %2$s à x = %3$s avec un pas de %4$s.</string>
+    <string name="tools_calculus_ode_curve_label">la solution</string>
+    <string name="tools_calculus_ode_numerical_curve_label">la solution numérique</string>
+
+    <!-- Static UI names for the ODE modes and methods. The engine enums keep
+         their canonical English text for tests and explanation bodies; only
+         these display strings are translated. -->
+    <string name="tools_calculus_ode_mode_tab_symbolic">Symbolique</string>
+    <string name="tools_calculus_ode_mode_tab_initial">Valeur initiale</string>
+    <string name="tools_calculus_ode_mode_tab_numerical">Numérique</string>
+    <string name="tools_calculus_ode_mode_full_symbolic">Solution symbolique</string>
+    <string name="tools_calculus_ode_mode_full_initial">Problème de valeur initiale</string>
+    <string name="tools_calculus_ode_mode_full_numerical">Solution numérique</string>
+    <string name="tools_calculus_ode_method_separable">Équations séparables</string>
+    <string name="tools_calculus_ode_method_first_order_linear">Équations linéaires du premier ordre</string>
+    <string name="tools_calculus_ode_method_constant_coefficient">Équations linéaires à coefficients constants</string>
+    <string name="tools_calculus_ode_method_exact">Équations exactes</string>
+    <string name="tools_calculus_ode_method_homogeneous">Équations homogènes du premier ordre</string>
+    <string name="tools_calculus_ode_method_numerical">Approximation numérique</string>
+    <string name="tools_calculus_ode_numerical_method_euler">Méthode d\'Euler</string>
+    <string name="tools_calculus_ode_numerical_method_heun">Méthode de Heun (Euler amélioré)</string>
+    <string name="tools_calculus_ode_numerical_method_rk4">Runge–Kutta classique (RK4)</string>
+    <string name="tools_calculus_ode_numerical_method_desc_euler">Chaque pas prend la pente au point courant et avance en ligne droite.</string>
+    <string name="tools_calculus_ode_numerical_method_desc_heun">Prédire avec Euler, puis corriger à l\'aide de la pente au point prédit.</string>
+    <string name="tools_calculus_ode_numerical_method_desc_rk4">Combine quatre estimations de la pente par pas, ce qui est bien plus précis pour le même travail.</string>
+
+    <!-- Partial Differential Equations -->
+    <string name="tools_calculus_pde_formula_explanation">Une équation aux dérivées partielles décrit comment une quantité varie selon plusieurs variables à la fois. L\'outil résout les équations qu\'il prend en charge par différences finies et indique clairement que la réponse est une approximation numérique.</string>
+    <string name="tools_calculus_pde_symbol_diffusivity">la diffusivité, la vitesse à laquelle la chaleur se propage</string>
+    <string name="tools_calculus_pde_symbol_speed">la vitesse de l\'onde</string>
+    <string name="tools_calculus_pde_symbol_quantity">la quantité modélisée, comme la température</string>
+    <string name="tools_calculus_pde_equation_label">L\'équation</string>
+    <string name="tools_calculus_pde_problem_title">Le problème</string>
+    <string name="tools_calculus_pde_classification_title">Classification</string>
+    <string name="tools_calculus_pde_equation_is_label">L\'équation est</string>
+    <string name="tools_calculus_pde_classification_note">La classification utilise le discriminant B² − 4AC de la partie du second ordre de l\'équation. Elle suppose que l\'équation porte sur deux variables et que la partie d\'ordre supérieur n\'est pas dégénérée.</string>
+    <string name="tools_calculus_pde_rod_title">La tige</string>
+    <string name="tools_calculus_pde_length_label">Longueur</string>
+    <string name="tools_calculus_pde_initial_condition_label">Condition initiale u(x, 0)</string>
+    <string name="tools_calculus_pde_initial_velocity_label">Vitesse initiale u_t(x, 0)</string>
+    <string name="tools_calculus_pde_wave_note">L\'équation des ondes est du second ordre en temps : elle nécessite la vitesse en plus du déplacement. Laissez-la à zéro pour une onde qui part du repos.</string>
+    <string name="tools_calculus_pde_left_end_label">u à l\'extrémité gauche</string>
+    <string name="tools_calculus_pde_right_end_label">u à l\'extrémité droite</string>
+    <string name="tools_calculus_pde_space_points_label">Nombre de points dans l\'espace</string>
+    <string name="tools_calculus_pde_time_steps_label">Nombre de pas en temps</string>
+    <string name="tools_calculus_pde_time_to_reach_label">Temps à atteindre</string>
+    <string name="tools_calculus_pde_diffusivity_label">Diffusivité α</string>
+    <string name="tools_calculus_pde_speed_label">Vitesse c</string>
+    <string name="tools_calculus_pde_square_title">Le carré</string>
+    <string name="tools_calculus_pde_side_size_label">Taille du côté</string>
+    <string name="tools_calculus_pde_boundary_values_label">Valeurs aux bords</string>
+    <string name="tools_calculus_pde_source_label">La source f(x, y)</string>
+    <string name="tools_calculus_pde_grid_points_label">Points sur chaque côté</string>
+    <string name="tools_calculus_pde_max_sweeps_label">Balayages maximum</string>
+    <string name="tools_calculus_pde_solution_label">La solution</string>
+    <string name="tools_calculus_pde_last_time_value">u au dernier instant vaut %1$s</string>
+    <string name="tools_calculus_pde_stability_number_label">Nombre de stabilité</string>
+    <string name="tools_calculus_pde_limit_is_label">La limite est</string>
+    <string name="tools_calculus_pde_stable_label">Stable</string>
+    <string name="tools_calculus_pde_unstable_value">non — les valeurs vont exploser</string>
+    <string name="tools_calculus_pde_over_space_time_title">Selon l\'espace et le temps</string>
+    <string name="tools_calculus_pde_space_time_caption">L\'axe horizontal est x, de 0 à %1$s, et l\'axe vertical est le temps, de 0 à %2$s. La couleur représente la valeur de u.</string>
+    <string name="tools_calculus_pde_steady_state_label">Le régime permanent</string>
+    <string name="tools_calculus_pde_steady_state_value">les valeurs vont de %1$s à %2$s</string>
+    <string name="tools_calculus_pde_sweeps_used_label">Balayages utilisés</string>
+    <string name="tools_calculus_pde_flat_note">Toutes les valeurs du champ sont identiques à une fraction de pourcentage près, donc l\'image est d\'une seule couleur. C\'est ce que donne l\'équation de Laplace lorsque le bord est constant : le régime permanent est cette même valeur partout. Donnez au bord une expression qui varie, comme sin(pi*x) ou x, pour voir le champ changer.</string>
+    <string name="tools_calculus_pde_field_title">Le champ</string>
+    <string name="tools_calculus_pde_field_caption">La couleur représente la valeur de u. L\'axe horizontal est x et l\'axe vertical est y, tous deux de 0 à %1$s.</string>
+
+    <string name="tools_calculus_series_ratio_example">2  (raison 0.5)</string>
+
+    <!-- Example values kept out of translation jobs -->
+    <!-- Audit fix : exemples non traduisibles, classification EDO et libellés de résultats -->
+    <string name="tools_calculus_ode_classification_summary">Il s\'agit d\'une équation différentielle %1$s%2$s%3$s%4$s</string>
+    <string name="tools_calculus_ode_classification_linear">, linéaire en y</string>
+    <string name="tools_calculus_ode_classification_no_forcing">, sans terme source</string>
+    <string name="tools_calculus_ode_classification_not_linear">. y apparaît dans le membre de droite, donc l\'équation n\'est pas linéaire en y.</string>
+    <string name="tools_calculus_ode_classification_period">.</string>
+    <string name="tools_calculus_undefined">indéfini</string>
+    <string name="tools_calculus_series_result_label">Série ∑ de k = %1$s, terme %2$s</string>
+    <string name="tools_calculus_series_history_label">série ∑ de k = %1$s, terme %2$s</string>
+    <string name="tools_calculus_taylor_result_label">Série de Taylor de %1$s autour de %2$s = %3$s</string>
+    <string name="tools_calculus_roots_result_label">Racines de %1$s = 0</string>
+    <string name="tools_calculus_stationary_points_result_label">Points stationnaires de %1$s sur [%2$s, %3$s]</string>
+    <string name="tools_calculus_roots_formula">Résoudre f(x) = 0 sur [a, b]</string>
+</resources>

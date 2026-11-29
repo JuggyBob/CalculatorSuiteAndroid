@@ -1,5 +1,7 @@
 package com.calcsuite.engine.advanced
 
+import com.calcsuite.engine.calculus.CalculusFunctions
+import com.calcsuite.engine.calculus.Constants
 import com.calcsuite.engine.calculus.Node
 import kotlin.math.abs
 
@@ -38,13 +40,10 @@ object ComplexEvaluator {
         if (depth > MAX_DEPTH) return null
         val value = when (node) {
             is Node.Num -> ComplexNum(node.value, 0.0)
-            is Node.Const -> when (node.name.lowercase()) {
-                "pi" -> ComplexNum(Math.PI, 0.0)
-                "e" -> ComplexNum(Math.E, 0.0)
-                "tau" -> ComplexNum(2 * Math.PI, 0.0)
-                "phi" -> ComplexNum((1 + Math.sqrt(5.0)) / 2, 0.0)
-                else -> null
-            }
+            // The parser keeps the spelling the user typed, so π/τ/φ need to
+            // resolve through the same constant table as pi/tau/phi (and `p`,
+            // which the parser normalises to "pi" before it gets here).
+            is Node.Const -> Constants.value(node.name)?.let { ComplexNum(it, 0.0) }
             is Node.Var -> environment[node.name.lowercase()]
             is Node.Neg -> eval(node.a, environment, depth + 1)?.let { -it }
             is Node.Add -> {
@@ -70,15 +69,25 @@ object ComplexEvaluator {
             is Node.Pow -> {
                 val a = eval(node.a, environment, depth + 1) ?: return null
                 val b = eval(node.b, environment, depth + 1) ?: return null
-                if (b.im == 0.0 && b.re == Math.rint(b.re) && Math.abs(b.re) <= 1024) {
-                    a.pow(b.re.toInt())
+                if (b.im == 0.0 && b.re == Math.rint(b.re)) {
+                    if (b.re < Int.MIN_VALUE.toDouble() || b.re > Int.MAX_VALUE.toDouble()) return null
+                    val exponent = b.re.toInt()
+                    if (!ComplexNum.isValidPowerExponent(exponent)) return null
+                    a.pow(exponent)
                 } else {
                     a.pow(b)
                 }
             }
             is Node.Fun -> {
-                val args = node.args.map { eval(it, environment, depth + 1) ?: return null }
-                apply(node.name, args)
+                // sqr/square/cube/pow are powers and nroot is root; normalise
+                // before dispatch so code-built trees behave like parsed ones.
+                val normalised = CalculusFunctions.rewrite(node)
+                if (normalised !== node) {
+                    eval(normalised, environment, depth + 1)
+                } else {
+                    val args = node.args.map { eval(it, environment, depth + 1) ?: return null }
+                    apply(node.name, args)
+                }
             }
         }
         // exp of a large number, ln(0), an overflowing power or a division by
@@ -110,6 +119,22 @@ object ComplexEvaluator {
             // smallest in absolute value, so it lies between −π/3 and π/3.
             z.roots(3).minByOrNull { abs(it.argument) }
         }
+        "root", "nroot" -> args.firstOrNull()?.let { z ->
+            args.getOrNull(1)?.let { k ->
+                when {
+                    k.im == 0.0 && k.re == Math.rint(k.re) &&
+                        k.re in 1.0..ComplexNum.MAX_ROOTS.toDouble() ->
+                        z.roots(k.re.toInt()).minByOrNull { abs(it.argument) }
+                    k.im == 0.0 && k.re != 0.0 -> z.pow(ComplexNum(1.0 / k.re, 0.0))
+                    else -> null
+                }
+            }
+        }
+        // Defensive support for callers that use apply() directly; parsed
+        // calls arrive as Node.Pow after CalculusFunctions.rewrite.
+        "sqr", "square" -> args.firstOrNull()?.let { it * it }
+        "cube" -> args.firstOrNull()?.let { it * it * it }
+        "pow" -> args.firstOrNull()?.let { z -> args.getOrNull(1)?.let { z.pow(it) } }
         "abs" -> args.firstOrNull()?.let { ComplexNum(it.modulus, 0.0) }
         "sign" -> args.firstOrNull()?.let {
             if (it.modulus < 1e-15) ComplexNum(0.0, 0.0) else it / ComplexNum(it.modulus, 0.0)

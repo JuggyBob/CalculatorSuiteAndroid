@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    目录、类别、搜索和工具承载页面的界面文本。
+    工具标题、描述和类别标签位于 strings_catalog.xml。
+-->
+<resources>
+    <!-- 工具目录 -->
+    <string name="screen_tools_title">工具</string>
+    <string name="screen_tools_search_placeholder">搜索工具</string>
+    <string name="screen_tools_clear_search_cd">清除搜索</string>
+    <string name="screen_tools_favourites_title">收藏</string>
+    <string name="screen_tools_recent_title">最近使用</string>
+    <string name="screen_tools_scientific_title">科学计算器</string>
+    <string name="screen_tools_scientific_description">完整的科学键盘，支持三角函数、幂、对数和常数</string>
+    <string name="screen_tools_categories_title">类别</string>
+    <string name="screen_tools_ai_title">AI 解题助手</string>
+    <!-- 箭头是记号而非正文，不参与翻译。 -->
+    <string name="screen_tools_ai_description">拍照 %1$s 匹配合适的工具</string>
+    <string name="screen_tools_no_results">未找到匹配“%1$s”的工具</string>
+    <string name="screen_tools_no_results_hint">试试工具名称、同义词或类别</string>
+    <plurals name="screen_tools_tool_count">
+        <item quantity="other">%1$d 个工具</item>
+    </plurals>
+
+    <!-- 类别页面 -->
+    <string name="screen_category_back_cd">返回</string>
+    <string name="screen_category_favourite_cd">收藏</string>
+    <plurals name="screen_category_tool_count">
+        <item quantity="other">%1$d 个工具</item>
+    </plurals>
+
+    <!-- 搜索页面 -->
+    <string name="screen_search_title">搜索</string>
+    <string name="screen_search_back_cd">返回</string>
+    <string name="screen_search_clear_cd">清除</string>
+    <!-- 搜索示例：采用本地化标题、描述和类别中确实出现的词，单位符号保留原文。 -->
+    <string name="screen_search_examples_terms">“百分比”, “十六进制”, “mpg”, “BMI”, “电路” …</string>
+    <string name="screen_search_no_results">未找到匹配“%1$s”的工具</string>
+    <string name="screen_search_no_results_hint">试试 %1$s</string>
+    <string name="screen_search_related_title">也在 %1$s 中</string>
+    <string name="screen_search_favourite_cd">收藏</string>
+    <plurals name="screen_search_placeholder">
+        <item quantity="other">搜索 %1$d 个工具</item>
+    </plurals>
+
+    <!-- 工具承载页面：工具不可用时的兜底提示 -->
+    <string name="screen_tools_unavailable_title">工具不可用</string>
+    <string name="screen_tools_unavailable_subtitle">此计算使用了当前版本不包含的工具</string>
+    <string name="screen_tools_unavailable_body">此版本的应用中没有名为 \"%1$s\" 的工具。</string>
+    <string name="screen_tools_unavailable_history_note">计算记录仍保留在历史记录中。</string>
+    <string name="screen_tools_unavailable_dispatch_body">此版本中未注册 \"%1$s\" 对应的页面。</string>
+    <!-- 补充：箭头为记号，不参与翻译（与 values/ 一致） -->
+</resources>

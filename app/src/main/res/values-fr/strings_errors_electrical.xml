@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Messages d\'erreur du moteur électrique (valeurs canoniques fr-FR).
+     Les clés et les arguments positionnels sont identiques à ceux du fichier
+     values/strings_errors_electrical.xml ; seules les valeurs sont traduites.
+-->
+<resources>
+    <string name="error_electrical_extras_value_negative">La valeur ne peut pas être négative.</string>
+    <string name="error_electrical_extras_bands_min_three">Une résistance doit comporter au moins trois bandes.</string>
+    <string name="error_electrical_extras_bands_first_two_digits">Les deux premières bandes doivent être les chiffres.</string>
+    <string name="error_electrical_extras_bands_third_multiplier">La troisième bande est le multiplicateur.</string>
+    <string name="error_electrical_extras_resistance_positive">La résistance doit être supérieure à zéro.</string>
+    <string name="error_electrical_extras_bands_multiplier_unavailable">Cette valeur nécessite un multiplicateur que les bandes standard ne proposent pas.</string>
+    <string name="error_electrical_extras_capacitance_positive">La capacité doit être supérieure à zéro.</string>
+    <string name="error_electrical_extras_voltage_negative">La tension ne peut pas être négative.</string>
+    <string name="error_electrical_extras_both_values_positive">Les deux valeurs doivent être supérieures à zéro.</string>
+    <string name="error_electrical_extras_timeconstant_kind">Le type de circuit doit être RC ou RL.</string>
+    <string name="error_electrical_extras_ac_frequency_positive">La fréquence doit être supérieure à zéro.</string>
+    <string name="error_electrical_extras_ac_inductance_negative">L\'inductance ne peut pas être négative.</string>
+
+    <string name="error_electrical_calculators_add_resistor">Ajoutez au moins une résistance.</string>
+    <string name="error_electrical_component_resistance_positive">La résistance de %1$s doit être supérieure à zéro.</string>
+    <string name="error_electrical_calculators_series_resistance_positive">La résistance en série doit être supérieure à zéro.</string>
+    <string name="error_electrical_calculators_add_parallel_resistor">Ajoutez au moins une résistance à la partie en parallèle.</string>
+    <string name="error_electrical_calculators_both_resistances_positive">Les deux résistances doivent être supérieures à zéro.</string>
+    <string name="error_electrical_calculators_finite_numbers">Les valeurs doivent être des nombres finis.</string>
+    <string name="error_electrical_calculators_network_resistance_positive">Chaque partie doit avoir une résistance supérieure à zéro.</string>
+
+    <string name="error_electrical_circuit_parts_limit">Ce circuit comporte plus de %1$s composants. Divisez-le en circuits plus petits.</string>
+    <string name="error_electrical_circuit_wires_limit">Ce circuit comporte plus de %1$s fils. Divisez-le en circuits plus petits.</string>
+    <string name="error_electrical_circuit_needs_ground">Le circuit doit avoir une masse. Ajoutez-en une pour que les tensions aient une référence.</string>
+    <string name="error_electrical_circuit_resistance_number">La résistance de %1$s doit être un nombre positif.</string>
+    <string name="error_electrical_circuit_voltage_number">La tension de %1$s doit être un nombre.</string>
+    <string name="error_electrical_circuit_current_number">Le courant de %1$s doit être un nombre.</string>
+    <string name="error_electrical_circuit_short_circuited">%1$s est court-circuité : ses deux extrémités sont reliées par un fil ; il ne peut donc pas maintenir %2$s V.</string>
+    <string name="error_electrical_circuit_nothing_to_solve">Le circuit ne contient rien à calculer. Ajoutez une source et un composant à étudier.</string>
+    <string name="error_electrical_circuit_unsolvable">Le circuit ne peut pas être calculé en l\'état. Les causes les plus fréquentes sont qu\'une partie du circuit n\'est pas reliée à la masse ou que deux sources s\'opposent.</string>
+
+    <string name="error_electrical_validator_circuit_empty">Le circuit est vide.</string>
+    <string name="error_electrical_validator_wire_broken">Un fil ne se termine pas sur une borne.</string>
+    <string name="error_electrical_validator_dangling">%1$s n\'est relié à rien d\'un côté.</string>
+    <string name="error_electrical_validator_no_ground">Le circuit n\'a pas de masse.</string>
+    <string name="error_electrical_validator_no_resistance">%1$s n\'a pas encore de résistance.</string>
+    <string name="error_electrical_validator_no_voltage">%1$s n\'a pas encore de tension.</string>
+    <string name="error_electrical_validator_no_current">%1$s n\'a pas encore de courant.</string>
+
+    <!-- Clés de la phase 3 : traductions françaises. -->
+    <string name="error_electrical_circuit_capacitance_number">La capacité de %1$s doit être un nombre positif.</string>
+    <string name="error_electrical_circuit_inductance_number">L\'inductance de %1$s doit être un nombre positif.</string>
+    <string name="error_electrical_circuit_ideal_short_inconsistent">%1$s a ses deux bornes dans le même nœud : le courant de sa branche en court-circuit idéal est indéfini.</string>
+    <string name="error_electrical_circuit_numeric_overflow">Les valeurs du circuit sont trop grandes ou trop petites pour être calculées de façon fiable.</string>
+    <string name="error_electrical_circuit_integrity_invalid">La structure du circuit n\'est pas valide : %1$s</string>
+    <string name="error_electrical_component_capacitance_positive">La capacité de %1$s doit être supérieure à zéro.</string>
+    <string name="error_electrical_component_inductance_positive">L\'inductance de %1$s doit être supérieure à zéro.</string>
+    <string name="error_electrical_component_power_rating_finite">La puissance nominale de %1$s doit être un nombre fini.</string>
+    <string name="error_electrical_component_power_rating_nonnegative">La puissance nominale de %1$s ne peut pas être négative.</string>
+    <string name="error_electrical_circuit_component_id_required">Un composant a un identifiant vide.</string>
+    <string name="error_electrical_circuit_wire_id_required">Un fil a un identifiant vide.</string>
+    <string name="error_electrical_circuit_duplicate_id">L\'identifiant %1$s est utilisé plusieurs fois.</string>
+    <string name="error_electrical_circuit_non_finite_position">%1$s a une coordonnée %2$s non finie.</string>
+    <string name="error_electrical_circuit_non_finite_rotation">%1$s a une rotation non finie.</string>
+    <string name="error_electrical_circuit_rotation_out_of_range">%1$s a une rotation en dehors de [0, 360).</string>
+    <string name="error_electrical_circuit_same_endpoint">Un fil ne peut pas avoir la même borne aux deux extrémités.</string>
+    <string name="error_electrical_circuit_route_point_limit">Le tracé d\'un fil comporte plus de %1$s points.</string>
+    <string name="error_electrical_circuit_total_route_point_limit">Le circuit comporte plus de %1$s points de tracé.</string>
+    <string name="error_electrical_circuit_route_too_short">Le tracé d\'un fil doit comporter au moins deux points.</string>
+    <string name="error_electrical_circuit_route_non_finite">Le point de tracé %1$s n\'est pas fini.</string>
+    <string name="error_electrical_circuit_route_duplicate_point">Le tracé d\'un fil contient des points consécutifs identiques.</string>
+    <string name="error_electrical_circuit_manual_route_not_orthogonal">Un tracé de fil manuel doit être orthogonal.</string>
+    <string name="error_electrical_validator_no_capacitance">%1$s n\'a pas encore de capacité.</string>
+    <string name="error_electrical_validator_no_inductance">%1$s n\'a pas encore d\'inductance.</string>
+    <string name="error_electrical_validator_ammeter_series">%1$s est câblé en parallèle. Un ampèremètre doit être branché en série.</string>
+    <string name="error_electrical_validator_voltmeter_parallel">%1$s n\'est pas branché en parallèle avec la tension à mesurer.</string>
+</resources>

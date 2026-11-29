@@ -6,6 +6,9 @@ import com.calcsuite.core.err
 import com.calcsuite.core.ok
 import java.math.BigDecimal
 import java.math.BigInteger
+import com.calcsuite.core.errLocalized
+import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 enum class SelectionKind { Combination, Permutation }
 
@@ -85,7 +88,7 @@ object CombinatoricsEngine {
         val complement = n.subtract(k)
         if (k > complement) k = complement
         if (k > BigInteger.valueOf(MAX_ITERATIONS.toLong())) {
-            return err(ErrorKind.Unavailable, "The selection is too large to compute here")
+            return errLocalized(ErrorKind.Unavailable, "The selection is too large to compute here", EngineErrorKeysAlgebra.COMBINATORICS_SELECTION_TOO_LARGE)
         }
         var result = ONE
         var index = ONE
@@ -95,9 +98,11 @@ object CombinatoricsEngine {
             val numerator = offset.add(index)
             log10 += log10Approx(numerator) - log10Approx(index)
             if (tooManyDigits(log10)) {
-                return err(
+                return errLocalized(
                     ErrorKind.Unavailable,
                     "The exact selection has more than $MAX_RESULT_DIGITS digits, so it cannot be shown here",
+                    EngineErrorKeysAlgebra.COMBINATORICS_EXACT_SELECTION_TOO_MANY_DIGITS,
+                    MAX_RESULT_DIGITS,
                 )
             }
             result = result.multiply(numerator).divide(index)
@@ -110,7 +115,7 @@ object CombinatoricsEngine {
     fun nPr(n: BigInteger, r: BigInteger): CalcResult<BigInteger> {
         validate(n, r)?.let { return CalcResult.Err(it) }
         if (r > BigInteger.valueOf(MAX_ITERATIONS.toLong())) {
-            return err(ErrorKind.Unavailable, "The arrangement is too large to compute here")
+            return errLocalized(ErrorKind.Unavailable, "The arrangement is too large to compute here", EngineErrorKeysAlgebra.COMBINATORICS_ARRANGEMENT_TOO_LARGE)
         }
         var result = ONE
         var index = ZERO
@@ -119,9 +124,11 @@ object CombinatoricsEngine {
             val factor = n.subtract(index)
             log10 += log10Approx(factor)
             if (tooManyDigits(log10)) {
-                return err(
+                return errLocalized(
                     ErrorKind.Unavailable,
                     "The exact arrangement has more than $MAX_RESULT_DIGITS digits, so it cannot be shown here",
+                    EngineErrorKeysAlgebra.COMBINATORICS_EXACT_ARRANGEMENT_TOO_MANY_DIGITS,
+                    MAX_RESULT_DIGITS,
                 )
             }
             result = result.multiply(factor)
@@ -131,9 +138,9 @@ object CombinatoricsEngine {
     }
 
     fun factorial(n: BigInteger): CalcResult<BigInteger> {
-        if (n.signum() < 0) return err(ErrorKind.InvalidInput, "n must not be negative")
+        if (n.signum() < 0) return errLocalized(ErrorKind.InvalidInput, "n must not be negative", EngineErrorKeysAlgebra.COMBINATORICS_N_NEGATIVE)
         if (n > BigInteger.valueOf(100_000L)) {
-            return err(ErrorKind.Unavailable, "Factorials above 100 000! are too large for this tool")
+            return errLocalized(ErrorKind.Unavailable, "Factorials above 100 000! are too large for this tool", EngineErrorKeysAlgebra.COMBINATORICS_FACTORIAL_TOO_LARGE)
         }
         var result = ONE
         var index = BigInteger.valueOf(2L)
@@ -198,9 +205,21 @@ object CombinatoricsEngine {
     }
 
     private fun validate(n: BigInteger, r: BigInteger): com.calcsuite.core.CalcError? {
-        if (n.signum() < 0) return com.calcsuite.core.CalcError(ErrorKind.InvalidInput, "n must not be negative")
-        if (r.signum() < 0) return com.calcsuite.core.CalcError(ErrorKind.InvalidInput, "r must not be negative")
-        if (r > n) return com.calcsuite.core.CalcError(ErrorKind.InvalidInput, "r must not exceed n")
+        if (n.signum() < 0) return com.calcsuite.core.CalcError(
+            ErrorKind.InvalidInput,
+            "n must not be negative",
+            EngineErrorMessage(EngineErrorKeysAlgebra.COMBINATORICS_N_NEGATIVE),
+        )
+        if (r.signum() < 0) return com.calcsuite.core.CalcError(
+            ErrorKind.InvalidInput,
+            "r must not be negative",
+            EngineErrorMessage(EngineErrorKeysAlgebra.COMBINATORICS_R_NEGATIVE),
+        )
+        if (r > n) return com.calcsuite.core.CalcError(
+            ErrorKind.InvalidInput,
+            "r must not exceed n",
+            EngineErrorMessage(EngineErrorKeysAlgebra.COMBINATORICS_R_EXCEEDS_N),
+        )
         return null
     }
 
@@ -273,14 +292,14 @@ object CombinatoricsEngine {
      * with success probability [p]: C(n, k) · pᵏ · (1 − p)^(n−k).
      */
     fun probabilityOfExactlySuccesses(n: BigInteger, k: BigInteger, p: BigDecimal): CalcResult<ProbabilityResult> {
-        if (n.signum() < 0) return err(ErrorKind.InvalidInput, "n must not be negative")
-        if (k.signum() < 0) return err(ErrorKind.InvalidInput, "k must not be negative")
-        if (k > n) return err(ErrorKind.InvalidInput, "k must not exceed n")
+        if (n.signum() < 0) return errLocalized(ErrorKind.InvalidInput, "n must not be negative", EngineErrorKeysAlgebra.COMBINATORICS_N_NEGATIVE)
+        if (k.signum() < 0) return errLocalized(ErrorKind.InvalidInput, "k must not be negative", EngineErrorKeysAlgebra.COMBINATORICS_K_NEGATIVE)
+        if (k > n) return errLocalized(ErrorKind.InvalidInput, "k must not exceed n", EngineErrorKeysAlgebra.COMBINATORICS_K_EXCEEDS_N)
         if (p.signum() < 0 || p > BigDecimal.ONE) {
-            return err(ErrorKind.Domain, "The probability must be between 0 and 1")
+            return errLocalized(ErrorKind.Domain, "The probability must be between 0 and 1", EngineErrorKeysAlgebra.COMBINATORICS_PROBABILITY_OUT_OF_RANGE)
         }
         if (n > BigInteger.valueOf(100_000L)) {
-            return err(ErrorKind.Unavailable, "n is too large for this probability calculation")
+            return errLocalized(ErrorKind.Unavailable, "n is too large for this probability calculation", EngineErrorKeysAlgebra.COMBINATORICS_N_TOO_LARGE_FOR_PROBABILITY)
         }
         val computed = nCr(n, k)
         val choices = when (computed) {
@@ -318,15 +337,15 @@ object CombinatoricsEngine {
         draws: BigInteger,
         exactFavorable: BigInteger,
     ): CalcResult<ProbabilityResult> {
-        if (total.signum() < 0) return err(ErrorKind.InvalidInput, "The population must not be negative")
+        if (total.signum() < 0) return errLocalized(ErrorKind.InvalidInput, "The population must not be negative", EngineErrorKeysAlgebra.COMBINATORICS_POPULATION_NEGATIVE)
         if (favorable.signum() < 0 || favorable > total) {
-            return err(ErrorKind.InvalidInput, "The number of special items must be between 0 and the population")
+            return errLocalized(ErrorKind.InvalidInput, "The number of special items must be between 0 and the population", EngineErrorKeysAlgebra.COMBINATORICS_SPECIAL_ITEMS_OUT_OF_RANGE)
         }
         if (draws.signum() < 0 || draws > total) {
-            return err(ErrorKind.InvalidInput, "The number of drawn items must be between 0 and the population")
+            return errLocalized(ErrorKind.InvalidInput, "The number of drawn items must be between 0 and the population", EngineErrorKeysAlgebra.COMBINATORICS_DRAWN_ITEMS_OUT_OF_RANGE)
         }
         if (exactFavorable.signum() < 0 || exactFavorable > draws || exactFavorable > favorable) {
-            return err(ErrorKind.InvalidInput, "The matches must be between 0 and min(drawn, special)")
+            return errLocalized(ErrorKind.InvalidInput, "The matches must be between 0 and min(drawn, special)", EngineErrorKeysAlgebra.COMBINATORICS_MATCHES_OUT_OF_RANGE)
         }
         val failures = draws.subtract(exactFavorable)
         val missPool = total.subtract(favorable)

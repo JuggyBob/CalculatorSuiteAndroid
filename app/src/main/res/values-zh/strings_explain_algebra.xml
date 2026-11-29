@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    代数解释文本的简体中文（zh）版本，键名与 ExplanationL10n 中使用的
+    稳定名称一致。公式记号、符号、变量名和数值字面量一律不翻译。
+    动态值以显式位置参数（%1$s、%2$d 等）传入，可按需调整顺序。
+-->
+<resources>
+    <!-- 百分比：求百分比 -->
+    <string name="explain_algebra_percentage_percent_of_definition" formatted="false">百分数是分母为 100 的分数。取一个值的 p%，就是把这个值分成 100 等份并取其中的 p 份。</string>
+    <string name="explain_algebra_percentage_percent_of_condition_0" formatted="false">两个数都必须输入；工具把百分数当作普通数字读取，因此 15 表示 15%。</string>
+    <string name="explain_algebra_percentage_percent_of_condition_1">该值可以是零或负数：乘以百分数对任意值都有定义。</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_0">取百分比的数值</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_1" formatted="false">百分数，例如 15% 中的 15</string>
+    <string name="explain_algebra_percentage_percent_of_symbol_2" formatted="false">该值中 p% 所取出的部分</string>
+    <string name="explain_algebra_percentage_percent_of_method">百分数除以 100，再按应用的计算精度乘以该值。计算过程会显示分数形式和乘法。</string>
+    <string name="explain_algebra_percentage_percent_of_interpretation" formatted="false">结果是该值中百分数所指的那一部分。例如，200 的 15% 是 30。</string>
+    <string name="explain_algebra_percentage_percent_of_verification">屏幕上在结果旁显示化为分数的百分数和基准值，因此可以直接核对乘法。</string>
+    <string name="explain_algebra_percentage_percent_of_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。本模式只求一个值的普通百分比；“增加 15%”之类的表述应使用变化或求原始值。</string>
+
+    <!-- 百分比：求整体 -->
+    <string name="explain_algebra_percentage_find_whole_definition">求整体是百分比的逆运算：已知部分值及其所占百分比，反推出它来自的原始数值。</string>
+    <string name="explain_algebra_percentage_find_whole_condition_0" formatted="false">百分数不得为零。屏幕会报告“部分值不可能占某个值的 0%，因此整体无定义”，且不给出结果。</string>
+    <string name="explain_algebra_percentage_find_whole_condition_1">部分值和百分数都必须以数字形式输入。</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_0">整体中已知的部分</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_1">该部分所占的百分比</string>
+    <string name="explain_algebra_percentage_find_whole_symbol_2">待求的原始数值</string>
+    <string name="explain_algebra_percentage_find_whole_method">屏幕将 part = whole × p ÷ 100 变形为 whole = part × 100 ÷ p，并按应用的计算精度进行除法运算。</string>
+    <string name="explain_algebra_percentage_find_whole_interpretation" formatted="false">结果是该部分值来自的原始数值。占比为 25% 的部分值 50，对应的整体是 200。</string>
+    <string name="explain_algebra_percentage_find_whole_verification">屏幕将百分数显示为分数；用求得的整体乘以该分数，即可还原输入的部分值。</string>
+    <string name="explain_algebra_percentage_find_whole_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。零百分比没有对应的整体，会被拒绝。本模式不拒绝负数，其符号含义由读者自行判断。</string>
+
+    <!-- 百分比：求百分之几 -->
+    <string name="explain_algebra_percentage_what_percent_definition">本模式把一个值表示为参考值的份额，并换算为以 100 为基准。</string>
+    <string name="explain_algebra_percentage_what_percent_condition_0">参考值不得为零。PercentageEngine 会报告“参考值为零，因此无法求其百分比”。</string>
+    <string name="explain_algebra_percentage_what_percent_condition_1">部分值和整体值都必须以数字形式输入。</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_0">待表示的数值</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_1">参考值</string>
+    <string name="explain_algebra_percentage_what_percent_symbol_2">以每百份之几表示的份额</string>
+    <string name="explain_algebra_percentage_what_percent_method">PercentageEngine 用部分值除以参考值，再按应用的计算精度乘以 100。</string>
+    <string name="explain_algebra_percentage_what_percent_interpretation" formatted="false">结果表示部分值占整体的每百份之几。当部分值大于参考值时，结果可能超过 100%。</string>
+    <string name="explain_algebra_percentage_what_percent_verification">屏幕在结果旁显示比值 part ÷ whole 和分数 part / whole，便于核对乘以 100 的换算。</string>
+    <string name="explain_algebra_percentage_what_percent_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。参考值不得为零，输入的数字按精确值处理——不考虑其舍入误差。</string>
+
+    <!-- 百分比：变化 -->
+    <string name="explain_algebra_percentage_change_definition">百分比变化把两个值之间的差与起始值比较，并将比较结果换算为以 100 为基准。</string>
+    <string name="explain_algebra_percentage_change_condition_0">起始值不得为零。PercentageEngine 会报告“起始值为零，因此百分比变化无定义”。</string>
+    <string name="explain_algebra_percentage_change_condition_1">起始值和最终值都必须输入。</string>
+    <string name="explain_algebra_percentage_change_symbol_0">变化前的值</string>
+    <string name="explain_algebra_percentage_change_symbol_1">变化后的值</string>
+    <string name="explain_algebra_percentage_change_symbol_2">以起始值为基准的带符号变化量</string>
+    <string name="explain_algebra_percentage_change_method">PercentageEngine.percentIncrease 用最终值减去起始值，再除以起始值并乘以 100。结果为正表示增加，为负表示减少。</string>
+    <string name="explain_algebra_percentage_change_interpretation">结果的大小是相对于起始值（而非最终值）的变化量。屏幕还会标明变化方向。</string>
+    <string name="explain_algebra_percentage_change_verification">屏幕显示绝对变化量和比值 end ÷ start；用 1 减去该比值再乘以 100，即可还原百分比。</string>
+    <string name="explain_algebra_percentage_change_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。起始值不得为零。允许负数，但此时结果的符号取决于两个值的符号，解读时需谨慎。</string>
+
+    <!-- 百分比：求原始值 -->
+    <string name="explain_algebra_percentage_original_definition">本模式撤销百分比的增加或减少，求出变化之前的值。</string>
+    <string name="explain_algebra_percentage_original_condition_0" formatted="false">恰好减少 100% 无法撤销。PercentageEngine.recoverOriginal 会报告“恰好减少 100% 后什么都不剩，因此无法求出原始值”。</string>
+    <string name="explain_algebra_percentage_original_condition_1">开关决定乘数的符号：加号表示增加，减号表示减少。</string>
+    <string name="explain_algebra_percentage_original_symbol_0">变化后的值</string>
+    <string name="explain_algebra_percentage_original_symbol_1">增加或减少的百分比</string>
+    <string name="explain_algebra_percentage_original_symbol_2">变化前的值</string>
+    <string name="explain_algebra_percentage_original_method">屏幕根据开关构造乘数 1 + p ÷ 100 或 1 − p ÷ 100，再按应用的计算精度用最终值除以该乘数。</string>
+    <string name="explain_algebra_percentage_original_interpretation">结果是这样一个值：经过所选的百分比变化后，恰好得到输入的最终值。</string>
+    <string name="explain_algebra_percentage_original_verification">屏幕上的“验证：原始值 × 乘数”一行把求出的值再乘以乘数，因此可直接与最终值比较。</string>
+    <string name="explain_algebra_percentage_original_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。本模式只撤销一次百分比变化；连续多次变化应使用连续变化模式。减少 100% 没有可求的原始值。</string>
+
+    <!-- 百分比：连续变化 -->
+    <string name="explain_algebra_percentage_successive_definition">连续百分比变化依次作用，每次都作用于上一次的结果，因此是复合计算而非简单相加。</string>
+    <string name="explain_algebra_percentage_successive_condition_0">至少需要一次变化。列表为空时，PercentageEngine 会报告“请输入至少一次百分比变化”。</string>
+    <string name="explain_algebra_percentage_successive_condition_1">起始值不得为零。PercentageEngine 会报告“起始值为零，因此百分比变化无定义”。</string>
+    <string name="explain_algebra_percentage_successive_condition_2">各次变化以数字形式输入，用逗号、分号或换行分隔。</string>
+    <string name="explain_algebra_percentage_successive_symbol_0">起始值</string>
+    <string name="explain_algebra_percentage_successive_symbol_1">每个带符号的百分比，正数表示上升，负数表示下降</string>
+    <string name="explain_algebra_percentage_successive_symbol_2">经过所有变化后的值</string>
+    <string name="explain_algebra_percentage_successive_method">PercentageEngine 依次用基数乘以每个因子 1 + changeᵢ ÷ 100，并给出最终值和实际百分比变化。</string>
+    <string name="explain_algebra_percentage_successive_interpretation">每次变化都作用于当前值，因此实际变化不等于各百分比之和。屏幕会同时显示简单相加的结果以供比较。</string>
+    <string name="explain_algebra_percentage_successive_verification">屏幕列出每次变化后的当前值，并将各百分比的简单相加与实际变化并列显示，以便看出复合效果。</string>
+    <string name="explain_algebra_percentage_successive_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。列表只按普通数字解析，且起始值不得为零。负百分比表示减少。</string>
+
+    <!-- 百分比：百分点 -->
+    <string name="explain_algebra_percentage_points_definition">百分点是直接比较两个百分比的单位：它就是两者之间的普通差值。</string>
+    <string name="explain_algebra_percentage_points_condition_0">两项输入都必须是百分比；屏幕按普通数字读取它们。</string>
+    <string name="explain_algebra_percentage_points_condition_1" formatted="false">前一个百分比可以为零。此时屏幕显示相对变化为 0%，而不进行除以零的运算。</string>
+    <string name="explain_algebra_percentage_points_symbol_0">后一个百分比</string>
+    <string name="explain_algebra_percentage_points_symbol_1">前一个百分比</string>
+    <string name="explain_algebra_percentage_points_symbol_2">两者之间的直接差值</string>
+    <string name="explain_algebra_percentage_points_method">PercentageEngine.percentagePoints 用第一个百分比减去第二个。屏幕还显示反向差值以及相对于前一个百分比的变化。</string>
+    <string name="explain_algebra_percentage_points_interpretation" formatted="false">从 5% 增至 7% 是 +2 个百分点。相对变化用该差值除以前一个百分比，因此同样的差值在这里是 +40%。</string>
+    <string name="explain_algebra_percentage_points_verification">屏幕显示反向差值和相对变化，因此可交叉核对差值的方向和大小。</string>
+    <string name="explain_algebra_percentage_points_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。本模式比较百分比之间彼此的差异，而不是某个值的变化；后者应使用变化模式。</string>
+
+    <!-- 百分比：相对差 -->
+    <string name="explain_algebra_percentage_relative_definition">相对百分比差以两个值的平均值为基准衡量其差距，因此交换两个值会得到相同的结果。</string>
+    <string name="explain_algebra_percentage_relative_condition_0">两个值不能同时为零。PercentageEngine 会报告“两个值都为零，因此相对差无定义”。</string>
+    <string name="explain_algebra_percentage_relative_condition_1">两个值不能相互抵消。当它们的平均值为零时，PercentageEngine 会报告“两个值相互抵消，因此相对差无定义”。</string>
+    <string name="explain_algebra_percentage_relative_symbol_0">第一个值</string>
+    <string name="explain_algebra_percentage_relative_symbol_1">第二个值</string>
+    <string name="explain_algebra_percentage_relative_symbol_2">(a + b) ÷ 2，衡量差值的参考值</string>
+    <string name="explain_algebra_percentage_relative_method">PercentageEngine 取绝对差，除以平均值的绝对值，再乘以 100。</string>
+    <string name="explain_algebra_percentage_relative_interpretation">结果是该差值占两个值平均值的百分比。它没有方向，因为平均值对两个值一视同仁。</string>
+    <string name="explain_algebra_percentage_relative_verification">屏幕显示绝对差和用作参考的平均值，因此可核对除法运算。</string>
+    <string name="explain_algebra_percentage_relative_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。两个值均为零或恰好相互抵消的组合会被拒绝，且该检查不设任何数值容差。</string>
+
+    <!-- 百分比：通用回退 -->
+    <string name="explain_algebra_percentage_general_definition">百分比运算把份额写成以 100 为基准的数字，可以是求一个值的百分比，也可以在该尺度下比较两个值。</string>
+    <string name="explain_algebra_percentage_general_condition_0">百分比工具必须指定八种模式之一；无法识别的模式会回退到这个通用形式。</string>
+    <string name="explain_algebra_percentage_general_symbol_0">待比较的数值</string>
+    <string name="explain_algebra_percentage_general_symbol_1">作为参考的数值</string>
+    <string name="explain_algebra_percentage_general_symbol_2">以每百份之几表示的份额</string>
+    <string name="explain_algebra_percentage_general_method">屏幕用部分值除以参考值，再按应用的计算精度乘以 100。</string>
+    <string name="explain_algebra_percentage_general_interpretation">无论输入什么值，结果都以每百份之几表示份额。</string>
+    <string name="explain_algebra_percentage_general_verification">屏幕给出的计算过程原样显示，因此可据此核对运算。</string>
+    <string name="explain_algebra_percentage_general_limitations" formatted="false">支持八种百分比形式：求百分比、求整体、求 %、变化、求原始值、连续变化、百分点和相对差。无法识别的模式会显示此通用公式，而不是特定模式的公式。</string>
+
+    <!-- 平均值：算术平均值 -->
+    <string name="explain_algebra_average_mean_definition">算术平均值是数据集的总和在各值之间平均分配的结果。</string>
+    <string name="explain_algebra_average_mean_condition_0">至少需要输入一个数字。数据集为空时，AverageEngine.parseDataset 会报告“请输入至少一个数字”。</string>
+    <string name="explain_algebra_average_mean_condition_1">数字之间用逗号、分号或换行分隔；数字内部的空格表示千位分组（1 234 = 1234）。</string>
+    <string name="explain_algebra_average_mean_symbol_0">所有值之和</string>
+    <string name="explain_algebra_average_mean_symbol_1">值的个数</string>
+    <string name="explain_algebra_average_mean_symbol_2">平均分配后的值</string>
+    <string name="explain_algebra_average_mean_method">AverageEngine 将所有值相加，再按应用的计算精度用总和除以个数。</string>
+    <string name="explain_algebra_average_mean_interpretation">平均值是把总和均分后每个成员所对应的值。单个极端值可能使其大幅偏移。</string>
+    <string name="explain_algebra_average_mean_verification">屏幕的“数据摘要”显示得出平均值所用的总和与个数，因此可核对除法运算。</string>
+    <string name="explain_algebra_average_mean_limitations">支持五种平均值：算术平均值、加权平均值、中位数、众数和几何平均值。本模式读取简单的数字列表；不解析表达式，也不对数据进行分组。</string>
+
+    <!-- 平均值：加权平均值 -->
+    <string name="explain_algebra_average_weighted_definition">加权平均值让每个值按指定的权重贡献，而不是等量贡献。</string>
+    <string name="explain_algebra_average_weighted_condition_0">每个值都必须对应一个权重。当两者数量不一致时，屏幕会报告给出了多少个值和多少个权重。</string>
+    <string name="explain_algebra_average_weighted_condition_1">权重不得为负数。AverageEngine.weightedMean 会报告“权重不得为负数”，并指出对应的值。</string>
+    <string name="explain_algebra_average_weighted_condition_2">权重之和不得为零。AverageEngine 会报告“权重之和为零，因此加权平均值无定义”。</string>
+    <string name="explain_algebra_average_weighted_symbol_0">数据集中的一个值</string>
+    <string name="explain_algebra_average_weighted_symbol_1">该值对应的权重</string>
+    <string name="explain_algebra_average_weighted_symbol_2">权重总和</string>
+    <string name="explain_algebra_average_weighted_method">AverageEngine 将每个值乘以其权重，把乘积相加，再除以权重总和。屏幕会把每个乘积单独列一行。</string>
+    <string name="explain_algebra_average_weighted_interpretation">权重较大的值会把平均值拉向自己。权重为零则该值完全不参与平均。</string>
+    <string name="explain_algebra_average_weighted_verification">屏幕在结果旁列出每个值的“值 × 权重”和权重总和，因此可逐项核对除法运算。</string>
+    <string name="explain_algebra_average_weighted_limitations">支持五种平均值：算术平均值、加权平均值、中位数、众数和几何平均值。权重必须非负，且不能全为零。只通过除以权重总和来对它们进行缩放。</string>
+
+    <!-- 平均值：中位数（与众数条目共用一个条件） -->
+    <string name="explain_algebra_average_median_definition">中位数是数据排序后位于中间的值。</string>
+    <string name="explain_algebra_common_at_least_one_number">至少需要输入一个数字；空集会被拒绝。</string>
+    <string name="explain_algebra_average_median_condition_1">当个数为偶数时，取中间两个值的平均值，屏幕会标明所用的这一对值。</string>
+    <string name="explain_algebra_average_median_symbol_0">按顺序排列的值</string>
+    <string name="explain_algebra_average_median_symbol_1">值的个数</string>
+    <string name="explain_algebra_average_median_symbol_2">n 为偶数时取平均的那一对值</string>
+    <string name="explain_algebra_average_median_method">AverageEngine 对值排序后取中间值；当个数为偶数时，取中间两个值的平均值。</string>
+    <string name="explain_algebra_average_median_interpretation">一半的值小于或等于中位数，另一半大于或等于它，因此极端值对它的影响不如对平均值那么大。</string>
+    <string name="explain_algebra_average_median_verification">屏幕显示排序后的列表，并说明取的是中间值还是中间两个值的平均值。</string>
+    <string name="explain_algebra_average_median_limitations">支持五种平均值：算术平均值、加权平均值、中位数、众数和几何平均值。中位数只利用值的顺序：它不关心其他值距离中间有多远。</string>
+
+    <!-- 平均值：众数 -->
+    <string name="explain_algebra_average_mode_definition">众数是数据集中出现次数最多的值。</string>
+    <string name="explain_algebra_average_mode_condition_1">当每个值都恰好出现一次时，屏幕会报告“每个值都只出现一次，因此没有众数”。多个值可以并列最高频。</string>
+    <string name="explain_algebra_average_mode_symbol_0">某个值出现的次数</string>
+    <string name="explain_algebra_average_mode_symbol_1">所有具有最高频的值</string>
+    <string name="explain_algebra_average_mode_method">AverageEngine 统计每个值出现的次数，并返回所有次数最高的值。</string>
+    <string name="explain_algebra_average_mode_interpretation">只有一个众数时，它表示最常见的值。多个众数表示数据有多个峰值；没有众数则表示所有值都不相同。</string>
+    <string name="explain_algebra_average_mode_verification">计算过程说明胜出的一个或多个值出现的次数，“数据摘要”也会列出众数。</string>
+    <string name="explain_algebra_average_mode_limitations">支持五种平均值：算术平均值、加权平均值、中位数、众数和几何平均值。解析后按精确值比较，因此接近但不相等的数字不会被归为一组。</string>
+
+    <!-- 平均值：几何平均值 -->
+    <string name="explain_algebra_average_geometric_definition">几何平均值是 n 个正数值乘积的 n 次方根，用于增长率和比率。</string>
+    <string name="explain_algebra_average_geometric_condition_0">每个值都必须严格为正。AverageEngine.geometricMean 会报告“几何平均值只接受正值”，并在输入零或负数时指出该值。</string>
+    <string name="explain_algebra_average_geometric_condition_1">至少需要输入一个数字；空集会被拒绝。</string>
+    <string name="explain_algebra_average_geometric_symbol_0">严格为正的值</string>
+    <string name="explain_algebra_average_geometric_symbol_1">值的个数</string>
+    <string name="explain_algebra_average_geometric_symbol_2">所有值相乘的乘积</string>
+    <string name="explain_algebra_average_geometric_method">AverageEngine 将各值相乘并开 n 次方。只有一个值时，原样返回该值。</string>
+    <string name="explain_algebra_average_geometric_interpretation">几何平均值是典型的乘法因子。对于正值，它不会大于算术平均值。</string>
+    <string name="explain_algebra_average_geometric_verification">屏幕显示乘积和所开的方根；当方根不精确时，会把结果标记为近似值。</string>
+    <string name="explain_algebra_average_geometric_limitations">支持五种平均值：算术平均值、加权平均值、中位数、众数和几何平均值。零和负值会被拒绝。不精确的方根按应用的精度显示，并标记为近似值。</string>
+
+    <!-- 平均值：通用回退 -->
+    <string name="explain_algebra_average_general_definition">平均值是用一个值代表整个数据集。工具提供了多种选取方式。</string>
+    <string name="explain_algebra_average_general_condition_0">平均值工具必须指定五种模式之一；无法识别的模式会回退到算术平均值。</string>
+    <string name="explain_algebra_average_general_symbol_0">所有值之和</string>
+    <string name="explain_algebra_average_general_symbol_1">值的个数</string>
+    <string name="explain_algebra_average_general_method">屏幕把输入的值相加，再按应用的计算精度除以个数。</string>
+    <string name="explain_algebra_average_general_interpretation">结果是用一个数字代表输入的数据。</string>
+    <string name="explain_algebra_average_general_verification">屏幕给出的计算过程原样显示，因此可据此核对运算。</string>
+    <string name="explain_algebra_average_general_limitations">支持五种平均值：算术平均值、加权平均值、中位数、众数和几何平均值。无法识别的模式会显示算术平均值公式，而不是特定模式的公式。</string>
+
+    <!-- 比例：正比 -->
+    <string name="explain_algebra_proportion_direct_definition">正比关系表示两个比相等，即 a/b = c/d。四个值中有三个即可确定第四个。</string>
+    <string name="explain_algebra_proportion_direct_definition_target">正比关系表示两个比相等，即 a/b = c/d。四个值中有三个即可确定第四个。求解 %1$s。</string>
+    <string name="explain_algebra_proportion_direct_condition_0">需要给出四个值中的三个。提供的值不足时，ProportionEngine 会报告已给出多少个。</string>
+    <string name="explain_algebra_proportion_direct_condition_1">除法所需的那个位置不得为零。引擎会报告该位置为零，无法通过除法求出未知数。</string>
+    <string name="explain_algebra_proportion_direct_symbol_0">第一组，a 比 b</string>
+    <string name="explain_algebra_proportion_direct_symbol_1">第二组，c 比 d</string>
+    <string name="explain_algebra_proportion_direct_symbol_2">a × d 与 b × c，两者必须相等</string>
+    <string name="explain_algebra_proportion_direct_method">ProportionEngine 进行交叉相乘，通过除法解出未知位置，再把结果代回比例式。</string>
+    <string name="explain_algebra_proportion_direct_interpretation">第四个值就是使两个比保持相等的值，因此两组按同一比例缩放。</string>
+    <string name="explain_algebra_proportion_direct_interpretation_target">第四个值就是使两个比保持相等的值，因此两组按同一比例缩放。求解 %1$s。</string>
+    <string name="explain_algebra_proportion_direct_verification">存在解时，屏幕会显示 ProportionEngine 的“验证”行，在代入结果后比较两个交叉乘积。</string>
+    <string name="explain_algebra_proportion_direct_limitations">支持两种形式：正比 a/b = c/d 和反比 a·b = c·d。四个位置中只能有一个未知。作为除数的位置为零会被拒绝；不处理比例方程组。</string>
+
+    <!-- 比例：反比 -->
+    <string name="explain_algebra_proportion_inverse_definition">反比关系使两个配对量的乘积保持不变：一个增大时，另一个减小。</string>
+    <string name="explain_algebra_proportion_inverse_definition_target">反比关系使两个配对量的乘积保持不变：一个增大时，另一个减小。求解 %1$s。</string>
+    <string name="explain_algebra_proportion_inverse_condition_0">需要四个值中的三个；否则引擎会报告已给出多少个。</string>
+    <string name="explain_algebra_proportion_inverse_condition_1">未知数在其乘积中的配对量不得为零。引擎会报告配对量为零，无法通过除法求出未知数。</string>
+    <string name="explain_algebra_proportion_inverse_symbol_0">第一组配对量</string>
+    <string name="explain_algebra_proportion_inverse_symbol_1">第二组配对量</string>
+    <string name="explain_algebra_proportion_inverse_symbol_2">a × b，等于 c × d</string>
+    <string name="explain_algebra_proportion_inverse_method">ProportionEngine 先算出已知的乘积，用配对量作除数解出未知数，再检查两个乘积是否相等。</string>
+    <string name="explain_algebra_proportion_inverse_interpretation">答案是使两个乘积相等的配对值，因此一个量增大时，另一个量相应减小。</string>
+    <string name="explain_algebra_proportion_inverse_interpretation_target">答案是使两个乘积相等的配对值，因此一个量增大时，另一个量相应减小。求解 %1$s。</string>
+    <string name="explain_algebra_proportion_inverse_verification">存在解时，屏幕会显示 ProportionEngine 的“验证”行，在代入结果后比较两个乘积。</string>
+    <string name="explain_algebra_proportion_inverse_limitations">支持两种形式：正比 a/b = c/d 和反比 a·b = c·d。四个位置中只能有一个未知。未知数乘积中的配对量为零会被拒绝；不处理乘积不恒定的其他关系。</string>
+
+    <!-- 比：化简 -->
+    <string name="explain_algebra_ratio_simplify_definition">化简比时，把每一项都除以各项的最大公约数，得到比值相同的最小整数。</string>
+    <string name="explain_algebra_ratio_simplify_condition_0">RatioEngine.parse 需要至少两项，用“:”分隔。</string>
+    <string name="explain_algebra_ratio_simplify_condition_1">各项必须大于零：负数会被拒绝并报告“比各项不得为负数”，零会报告“比各项必须大于零”。</string>
+    <string name="explain_algebra_ratio_simplify_condition_2">小数位数超过 30 位的项无法精确化简，会被拒绝。</string>
+    <string name="explain_algebra_ratio_simplify_symbol_0">输入的各项</string>
+    <string name="explain_algebra_ratio_simplify_symbol_1">各项的最大公约数</string>
+    <string name="explain_algebra_ratio_simplify_symbol_2">比值相同的最小整数</string>
+    <string name="explain_algebra_ratio_simplify_method">RatioEngine 乘以十的幂消去小数，求出整数各项的最大公约数，再把各项都除以它。</string>
+    <string name="explain_algebra_ratio_simplify_interpretation">化简后的各项是与输入项比值相同的最小整数。</string>
+    <string name="explain_algebra_ratio_simplify_verification">计算过程显示缩放后的整数、它们的最大公约数和除法运算，因此可用乘法还原来核对结果。</string>
+    <string name="explain_algebra_ratio_simplify_limitations">支持六种比的形式：化简、缩放、分配总数、求未知部分、合并和比较。各项必须为正，且小数位数不超过 30 位才能精确化简。可识别 3/4 之类的分数。</string>
+
+    <!-- 比：缩放 -->
+    <string name="explain_algebra_ratio_scale_definition">缩放比时，把每一项都乘以同一个正数因子，得到等比的比。</string>
+    <string name="explain_algebra_ratio_positive_terms">各项必须大于零；RatioEngine 拒绝负数和零。</string>
+    <string name="explain_algebra_ratio_scale_condition_1">缩放倍数必须大于零。RatioEngine.scale 会报告“缩放倍数必须大于零”。</string>
+    <string name="explain_algebra_ratio_scale_symbol_0">输入的各项</string>
+    <string name="explain_algebra_ratio_scale_symbol_1">缩放倍数</string>
+    <string name="explain_algebra_ratio_scale_symbol_2">相乘后的各项</string>
+    <string name="explain_algebra_ratio_scale_method">RatioEngine 把每一项乘以该倍数。屏幕还显示 ×10 和 ÷10 的形式以及最简形式，以便比较。</string>
+    <string name="explain_algebra_ratio_scale_interpretation">缩放后的比各项不同但关系不变，因为每一项都按同一倍数增大或缩小。</string>
+    <string name="explain_algebra_ratio_scale_verification">屏幕显示 ×10 和 ÷10 的等价形式以及最简形式，因此可把某项还原来核对等价性。</string>
+    <string name="explain_algebra_ratio_scale_limitations">支持六种比的形式：化简、缩放、分配总数、求未知部分、合并和比较。倍数和每一项都必须为正；小于或等于零的倍数会被拒绝。</string>
+
+    <!-- 比：分配总数 -->
+    <string name="explain_algebra_ratio_split_definition">按比分配总数时，每一项获得与其大小成比例的份额。</string>
+    <string name="explain_algebra_ratio_split_condition_0">总数不得为负数。RatioEngine.splitTotal 会报告“总数不得为负数”。</string>
+    <string name="explain_algebra_ratio_split_condition_2">小数位数必须在 0 到 12 之间。屏幕会报告“小数位数必须在 0 到 12 之间”。</string>
+    <string name="explain_algebra_ratio_split_symbol_0">待分配的总数</string>
+    <string name="explain_algebra_ratio_split_symbol_1">决定某一份额的项</string>
+    <string name="explain_algebra_ratio_split_symbol_2">分配给该项的数额</string>
+    <string name="explain_algebra_ratio_split_symbol_3">为份额选择的精度</string>
+    <string name="explain_algebra_ratio_split_method">RatioEngine 先算出精确份额，把每一项向下舍入到指定的小数位数，再把余额按每次一个单位分配给余数最大的项。</string>
+    <string name="explain_algebra_ratio_split_interpretation">每份份额与对应项占总数的比例一致。当按所选精度无法精确分配时，屏幕会说明哪些份额获得了余额。</string>
+    <string name="explain_algebra_ratio_split_verification">屏幕显示各份额之和，并说明分配是否精确、分配了多少余数，或在该精度下有多少无法表示。</string>
+    <string name="explain_algebra_ratio_split_limitations">支持六种比的形式：化简、缩放、分配总数、求未知部分、合并和比较。总数必须非负，各项必须为正，小数位数必须在 0 到 12 之间。舍入采用最大余数法，而非银行家舍入法。</string>
+
+    <!-- 比：求未知部分 -->
+    <string name="explain_algebra_ratio_unknown_part_definition">已知按比分配中的一份时，可以求出一个比单位的值，再用于任何其他项。</string>
+    <string name="explain_algebra_ratio_unknown_part_condition_1">已知份额必须大于零。RatioEngine 会报告“已知份额必须大于零”。</string>
+    <string name="explain_algebra_ratio_unknown_part_condition_2">项序号必须在 1 到项数之间，且两项不能相同。任一检查失败时引擎都会提示，包括“请选择两个不同的项”。</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_0">输入的份额</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_1">它对应的项序号（从 1 开始）</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_2">待求的项序号（从 1 开始）</string>
+    <string name="explain_algebra_ratio_unknown_part_symbol_3">一个比单位的值</string>
+    <string name="explain_algebra_ratio_unknown_part_method">RatioEngine 用已知份额除以其项序号得到一个比单位，再把该单位乘以待求项的序号。</string>
+    <string name="explain_algebra_ratio_unknown_part_interpretation">答案是所选对应的份额，前提是同一比单位适用于每一项。</string>
+    <string name="explain_algebra_ratio_unknown_part_verification">屏幕显示引擎的检查结果，确认已知份额与算出的份额保持输入的比例。</string>
+    <string name="explain_algebra_ratio_unknown_part_limitations">支持六种比的形式：化简、缩放、分配总数、求未知部分、合并和比较。项序号从 1 开始，且必须指定两个不同的项；已知份额必须为正。</string>
+
+    <!-- 比：合并 -->
+    <string name="explain_algebra_ratio_combine_definition">把两个具有公共连接量的比合并，可得到贯穿所有量的连锁比。</string>
+    <string name="explain_algebra_ratio_combine_condition_0">两个比的各项都必须为正；负数和零会被拒绝。</string>
+    <string name="explain_algebra_ratio_combine_condition_1">连接项必须表示同一个量。屏幕会提示合并需要一个公共连接量。</string>
+    <string name="explain_algebra_ratio_combine_condition_2">小数位数超过 30 位的项无法精确化简，且合并前会先化简两个比。</string>
+    <string name="explain_algebra_ratio_combine_symbol_0">第一个比</string>
+    <string name="explain_algebra_ratio_combine_symbol_1">第二个比</string>
+    <string name="explain_algebra_ratio_combine_symbol_2">第一个比的末项和第二个比的首项</string>
+    <string name="explain_algebra_ratio_combine_method">RatioEngine 先化简两个比，再按连接项的最小公倍数重新缩放使其相等，然后合并并约去公约数。</string>
+    <string name="explain_algebra_ratio_combine_interpretation">连锁比把所有量放到同一尺度上，连接量只出现一次。</string>
+    <string name="explain_algebra_ratio_combine_verification">计算过程显示两个缩放后的比以及连接值，因此可逐项核对合并结果。</string>
+    <string name="explain_algebra_ratio_combine_limitations">支持六种比的形式：化简、缩放、分配总数、求未知部分、合并和比较。只提供由两个比构成的链：第一个比的末项连接第二个比的首项。不处理更长的链或互不相关的连接项。</string>
+
+    <!-- 比：比较 -->
+    <string name="explain_algebra_ratio_compare_definition">比较两个比，就是判断两个分数中哪个更大。</string>
+    <string name="explain_algebra_ratio_compare_condition_0">两个比都必须恰好有两项。RatioEngine 会报告“比较需要两项的比，例如 2 : 3 和 4 : 6”。</string>
+    <string name="explain_algebra_ratio_compare_symbol_0">第一个比，按 a ÷ b 读取</string>
+    <string name="explain_algebra_ratio_compare_symbol_1">第二个比，按 c ÷ d 读取</string>
+    <string name="explain_algebra_ratio_compare_symbol_2">a × d 与 c × b，用于判定大小</string>
+    <string name="explain_algebra_ratio_compare_method">RatioEngine 精确比较交叉乘积。显示的小数值仅为展示而四舍五入至 12 位有效数字。</string>
+    <string name="explain_algebra_ratio_compare_interpretation">判定结果说明哪个比更小、相等或更大。小数值有助于直观看出大小，但判定不依赖于它们。</string>
+    <string name="explain_algebra_ratio_compare_verification">计算过程显示两个交叉乘积，并说明比较是精确的、不设容差；屏幕上的注释也作同样说明。</string>
+    <string name="explain_algebra_ratio_compare_limitations">支持六种比的形式：化简、缩放、分配总数、求未知部分、合并和比较。只能比较两项的比，且判定不使用数值容差。</string>
+
+    <!-- 比：通用回退 -->
+    <string name="explain_algebra_ratio_general_definition">比通过除法比较数量。工具可以化简、缩放、分配、求未知项、合并或比较比。</string>
+    <string name="explain_algebra_ratio_general_condition_0">比工具必须指定六种模式之一；无法识别的模式会回退到化简。</string>
+    <string name="explain_algebra_ratio_general_symbol_0">比的各项</string>
+    <string name="explain_algebra_ratio_general_symbol_1">各项的最大公约数</string>
+    <string name="explain_algebra_ratio_general_method">各项按正数读取，计算过程采用引擎的化简方法。</string>
+    <string name="explain_algebra_ratio_general_interpretation">结果与输入的比保持相同的关系。</string>
+    <string name="explain_algebra_ratio_general_verification">屏幕给出的计算过程原样显示，因此可据此核对运算。</string>
+    <string name="explain_algebra_ratio_general_limitations">支持六种比的形式：化简、缩放、分配总数、求未知部分、合并和比较。无法识别的模式会显示化简公式，而不是特定模式的公式。</string>
+
+    <!-- 最大公因数 / 最小公倍数 -->
+    <string name="explain_algebra_gcf_lcm_definition">最大公因数是能整除集合中所有值的最大整数。最小公倍数是能被所有值整除的最小正整数。这两个概念通常针对两个或更多正整数而言。</string>
+    <string name="explain_algebra_gcf_lcm_condition_0">经典定义使用两个或更多正整数；本工具接受一个或多个整数，并把单个值同时作为它自己的因数和倍数返回。</string>
+    <string name="explain_algebra_gcf_lcm_condition_1">负值按其绝对值处理，因此两个结果都不会是负数。</string>
+    <string name="explain_algebra_gcf_lcm_condition_2">按照惯例，零会使最小公倍数为零；求最大公因数时会跳过零；只含零的集合没有最大公因数。</string>
+    <string name="explain_algebra_gcf_lcm_condition_3">只有在非零值不超过四个且每个值不超过 18 位时，才会尝试质因数分解。</string>
+    <string name="explain_algebra_gcf_lcm_symbol_0">其中一个值；负值按其绝对值读取</string>
+    <string name="explain_algebra_gcf_lcm_symbol_1">最大公因数，也称最大公约数</string>
+    <string name="explain_algebra_gcf_lcm_symbol_2">最小公倍数；按惯例 lcm(x, 0) = 0</string>
+    <string name="explain_algebra_gcf_lcm_symbol_3">各绝对值的乘积</string>
+    <string name="explain_algebra_gcf_lcm_method">欧几里得算法用余数替换较大的值，直到余数为零，最后一个非零余数就是因数。超过两个值时，每次折入一个值进行两两运算。可以做质因数分解时，最大公因数取各质数公共幂次的最小指数，最小公倍数取所有质数幂次的最大指数。</string>
+    <string name="explain_algebra_gcf_lcm_step_0">把每个值替换为其绝对值，求最大公因数时把零放到一边</string>
+    <string name="explain_algebra_gcf_lcm_step_1">对两个值使用欧几里得算法，再把结果依次与其余值合并</string>
+    <string name="explain_algebra_gcf_lcm_step_2">按 lcm(a, b) = |a × b| ÷ gcd(a, b) 求最小公倍数，同样每次折入一个值</string>
+    <string name="explain_algebra_gcf_lcm_interpretation_zero">%1$s 是能整除所有非零值的最大数。由于其中包含零，最小公倍数为 0；这是工具的约定，并非一个正的倍数。</string>
+    <string name="explain_algebra_gcf_lcm_interpretation">%1$s 是能整除所有值的最大数，%2$s 是能被每个值整除的最小数。</string>
+    <string name="explain_algebra_gcf_lcm_interpretation_none">所求的两个量分别是输入值的最大公约数和最小公倍数。</string>
+    <string name="explain_algebra_gcf_lcm_verification_none">对于两个值，可用恒等式 gcd × lcm = |a × b| 来核对。对于更多值，会检查所报因数能否整除每个值，以及所报倍数能否被每个值整除。</string>
+    <string name="explain_algebra_gcf_lcm_verification_pair">对于两个值，适用恒等式 gcd × lcm = |a × b|：%1$s × %2$s = %3$s，且 %4$s × %5$s = %6$s。</string>
+    <string name="explain_algebra_gcf_lcm_verification_check">乘积恒等式只适用于两个值。对于这 %1$d 个非零值，检查的是每个值都能被 %2$s 整除，且都能整除 %3$s。</string>
+    <string name="explain_algebra_gcf_lcm_verification_failed">乘积恒等式只适用于两个值，而简单的整除检查未能确认此结果。</string>
+    <string name="explain_algebra_gcf_lcm_limitations">两个结果都使用精确的 BigInteger 运算，因此即使输入很大也保持精确。质因数幂的视角有限：只对不超过 18 位的最多四个值尝试分解，其余情况跳过。只读取整数，不读取分数和小数。</string>
+
+    <!-- 组合数学：概率 -->
+    <string name="explain_algebra_combinations_probability_definition">概率模式采用超几何模型：总体 N 个物品中有 K 个特殊项，不放回地抽取 n 个，结果就是其中恰好有 k 个特殊项的概率。每个 n 项子集出现的可能性相同。</string>
+    <string name="explain_algebra_combinations_probability_symbol_0">总体的大小</string>
+    <string name="explain_algebra_combinations_probability_symbol_1">总体中特殊项的个数</string>
+    <string name="explain_algebra_combinations_probability_symbol_2">抽取的物品数</string>
+    <string name="explain_algebra_combinations_probability_symbol_3">抽中物品中恰好匹配个数</string>
+    <string name="explain_algebra_combinations_probability_symbol_4">从 a 中选 b 个的方法数</string>
+    <string name="explain_algebra_combinations_probability_method">用有利选法数 C(K, k) · C(N − K, n − k) 除以所有选法数 C(N, n)。每个计数都是精确的 BigInteger，除法在计算上下文中进行。</string>
+    <string name="explain_algebra_combinations_probability_step_0">统计有利的抽取：C(K, k) · C(N − K, n − k)</string>
+    <string name="explain_algebra_combinations_probability_step_1">统计所有可能的抽取：C(N, n)</string>
+    <string name="explain_algebra_combinations_probability_step_2">用有利计数除以总数，得到概率</string>
+    <string name="explain_algebra_combinations_probability_interpretation">结果是不放回抽取 n 次时恰好匹配 k 个的概率；当概率大于零时，“概率为”一行显示其倒数。这不是二项模型：二项概率 C(n, k) · p^k · (1 − p)^(n − k) 假设每次试验独立、概率 p 恒定且有放回，而这里每次抽取都会改变池子。</string>
+    <string name="explain_algebra_combinations_probability_verification">在求比值之前，有利计数和总计数分别按精确整数算出。结果介于 0 和 1 之间，“概率为”一栏的数字是该比值的倒数。</string>
+
+    <!-- 组合数学：排列 -->
+    <string name="explain_algebra_combinations_permutation_definition">排列是从 n 个物品中取出 r 个的安排，顺序很重要：同样的 r 个物品按不同顺序算作不同的安排。每个物品最多使用一次；工具没有可重复模式。</string>
+    <string name="explain_algebra_combinations_symbol_0">物品池的大小</string>
+    <string name="explain_algebra_combinations_symbol_1">选取的物品数</string>
+    <string name="explain_algebra_combinations_symbol_2">阶乘，即从 1 到该数的所有整数之积</string>
+    <string name="explain_algebra_combinations_symbol_3">组合，其中顺序不重要</string>
+    <string name="explain_algebra_combinations_symbol_4">排列，其中顺序很重要</string>
+    <string name="explain_algebra_combinations_permutation_method">计数按 r 个递减因子的精确乘积计算，从 n 一直乘到 n − r + 1。不会实际计算 n 的阶乘。</string>
+    <string name="explain_algebra_combinations_permutation_step_0">列出 P(n, r) = n! ÷ (n − r)!</string>
+    <string name="explain_algebra_combinations_permutation_step_1">相乘递减因子 n × (n − 1) × … × (n − r + 1)</string>
+    <string name="explain_algebra_combinations_permutation_step_2">把每种顺序分别计数，因为顺序很重要</string>
+    <string name="explain_algebra_combinations_permutation_interpretation">结果是有序安排的数量，此处为 %1$s。这里顺序很重要，因此同样的 r 个物品按不同顺序会分别计数。对于相同的 n 和 r，有 P(n, r) = C(n, r) × r!，这就是该计数大于组合计数的原因。</string>
+    <string name="explain_algebra_combinations_permutation_interpretation_none">结果是有序安排的数量。这里顺序很重要，因此同样的 r 个物品按不同顺序会分别计数。对于相同的 n 和 r，有 P(n, r) = C(n, r) × r!，这就是该计数大于组合计数的原因。</string>
+
+    <!-- 组合数学：组合 -->
+    <string name="explain_algebra_combinations_combination_definition">组合是从 n 个物品中选出 r 个，顺序不重要：(a, b) 和 (b, a) 是同一种选择。每个物品最多使用一次；工具没有可重复模式。</string>
+    <string name="explain_algebra_combinations_combination_method">计数按 min(r, n − r) 个因子的精确乘积计算，每一步后都做精确除法，因此不会实际计算 n 的阶乘。</string>
+    <string name="explain_algebra_combinations_combination_step_0">列出 C(n, r) = n! ÷ (r! · (n − r)!)</string>
+    <string name="explain_algebra_combinations_combination_step_1">约去阶乘，化为 r 个因子的乘积除以 r!</string>
+    <string name="explain_algebra_combinations_combination_step_2">每个集合只计一次，因为顺序不重要</string>
+    <string name="explain_algebra_combinations_combination_interpretation">结果是由 r 个物品组成的不同集合的数量，此处为 %1$s。这里顺序不重要，因此 (a, b) 和 (b, a) 是同一种选择，只计一次。</string>
+    <string name="explain_algebra_combinations_combination_interpretation_none">结果是由 r 个物品组成的不同集合的数量。这里顺序不重要，因此 (a, b) 和 (b, a) 是同一种选择，只计一次。</string>
+    <string name="explain_algebra_combinations_selection_verification">两个计数由 P(n, r) = C(n, r) × r! 关联。对相同的 n 和 r 比较 nCr 与 nPr 模式，可检查是否已乘上 r! 因子：排列的计数更大。</string>
+    <string name="explain_algebra_combinations_condition_0">n 和 r 必须是整数，且满足 n ≥ r ≥ 0。</string>
+    <string name="explain_algebra_combinations_condition_1">在概率模式下，0 ≤ K ≤ N、0 ≤ n ≤ N 且 0 ≤ k ≤ min(K, n)。</string>
+    <string name="explain_algebra_combinations_condition_2">二项计算中的成功概率 p 必须介于 0 和 1 之间；这里显示的概率是两个计数之比，同样介于 0 和 1 之间。</string>
+    <string name="explain_algebra_combinations_condition_3">选择和抽取都是不放回的；每个物品最多使用一次。</string>
+    <string name="explain_algebra_combinations_limitations">计数是精确整数，但打印出来的值可能有数千位。组合最多计算 min(r, n − r) 个因子，排列最多 r 个，并设有 1 000 000 步的保护上限；超过 100 000! 的阶乘以及 n 大于 100 000 的概率计算会被拒绝。概率显示时四舍五入至 %1$d 位有效数字。本屏幕不计算可重复计数和二项有放回模型。</string>
+
+    <!-- 质数 -->
+    <string name="explain_algebra_prime_definition">质数是大于 1 且恰有两个因数（1 和它本身）的整数。合数还有别的因数。数字 1 既不是质数也不是合数，小于 2 的数都不是质数。</string>
+    <string name="explain_algebra_prime_condition_0">接受任意整数；负数、0 和 1 都会报告为不是质数。</string>
+    <string name="explain_algebra_prime_condition_1">试除法用筛法得到的 1000 以内的质数进行；更大的候选数交给 Miller-Rabin 检测。</string>
+    <string name="explain_algebra_prime_condition_2">在 3 317 044 064 679 887 385 961 981 以下，十二个固定底数 2、3、5、7、11、13、17、19、23、29、31 和 37 可以给出证明。超过该值时，40 个固定底数只能给出强可能质数，而非证明。</string>
+    <string name="explain_algebra_prime_condition_3">本屏幕只对不超过 20 位的值显示质因数分解；引擎本身拒绝超过 27 位的值。</string>
+    <string name="explain_algebra_prime_symbol_0">待检测的整数</string>
+    <string name="explain_algebra_prime_symbol_1">Miller-Rabin 检测所用的 n − 1 的奇数部分</string>
+    <string name="explain_algebra_prime_symbol_2">2 整除 n − 1 的次数</string>
+    <string name="explain_algebra_prime_symbol_3">Miller-Rabin 底数；在 3.3 × 10^24 以下，十二个固定底数可证明结果</string>
+    <string name="explain_algebra_prime_symbol_4">确定判定时为真，强可能质数时为假</string>
+    <string name="explain_algebra_prime_method">较小的候选数与筛出的质数逐一比对，并被 1000 以内的每个质数试除。对于较大的候选数，把 n − 1 写成 2^s · d（d 为奇数），再用模幂运算检测每个底数；只要有一个证据即可证明该数是合数。显示质因数分解时，先重复小质数试除，再用 Pollard rho 方法并做精确校验。</string>
+    <string name="explain_algebra_prime_step_0">质数恰有两个因数：1 和它本身</string>
+    <string name="explain_algebra_prime_step_1">先用 1000 以内的质数试除</string>
+    <string name="explain_algebra_prime_step_2">再在 n − 1 的奇数部分上检测 Miller-Rabin 证据</string>
+    <string name="explain_algebra_prime_step_number">检测的数字：%1$s</string>
+    <string name="explain_algebra_prime_step_below_two">小于 2 的值不符合质数的定义</string>
+    <string name="explain_algebra_prime_step_small">较小的候选数与 1000 以内的质数比对</string>
+    <string name="explain_algebra_prime_step_composite">找到一个因数或 Miller-Rabin 证据即可证明该数是合数</string>
+    <string name="explain_algebra_prime_step_proven">确定性底数未找到证据，这可证明 3.3 × 10^24 以下的数是质数</string>
+    <string name="explain_algebra_prime_step_probable">40 个固定 Miller-Rabin 底数未找到证据，因此这是强可能质数</string>
+    <string name="explain_algebra_prime_step_powers">找到的质数幂：%1$s</string>
+    <string name="explain_algebra_prime_step_factorisation">质因数分解：%1$s</string>
+    <string name="explain_algebra_prime_interpretation_none">判定为质数表示恰有两个因数；判定为合数表示找到了其他因数。</string>
+    <string name="explain_algebra_prime_verification_ok">把所报的质因数相乘并与输入值比较；只有该检查通过时才显示 %1$s。</string>
+    <string name="explain_algebra_prime_verification_err">不显示质因数分解：%1$s。质数判定与之无关。</string>
+    <string name="explain_algebra_prime_verification_none">引擎先把所报质因数相乘，核对乘积与输入值一致后才显示它们。</string>
+    <string name="explain_algebra_prime_limitations">只有在 3 317 044 064 679 887 385 961 981 以下判定才是精确的，此时十二个固定 Miller-Rabin 底数可以证明结果。更大的输入使用 40 个固定 Miller-Rabin 底数，因此那里判定为质数只表示强可能质数（暂无已知反例），并非证明。质因数分解的限制更多：本屏幕只对不超过 20 位的值尝试分解，引擎拒绝超过 27 位的值，因此大的半素数可能无法分解。最接近的质数使用相同的质数检测。</string>
+
+    <!-- 随机数 -->
+    <string name="explain_algebra_random_decimal_definition">小数抽取从所选小数位数对应的数值网格中取一个点；每个网格点的机会相同。这不是从连续区间中抽取。设置种子会使 java.util.Random 可复现；安全选项改用 java.security.SecureRandom 并忽略种子。</string>
+    <string name="explain_algebra_random_integer_definition">均匀整数抽取使范围内每个整数的机会相同；启用奇数或偶数筛选后，机会在该范围内同奇偶性的值之间均匀分布。设置种子会使 java.util.Random 可复现；安全选项改用 java.security.SecureRandom 并忽略种子。</string>
+    <string name="explain_algebra_random_symbol_0">范围的下界和上界（均含端点）</string>
+    <string name="explain_algebra_random_symbol_1">按域的大小进行的均匀整数抽取</string>
+    <string name="explain_algebra_random_symbol_2">小数位数，从 0 到 12</string>
+    <string name="explain_algebra_random_symbol_3">使 java.util.Random 重复同一列表的整数</string>
+    <string name="explain_algebra_random_symbol_4">不放回抽取，因此每个值最多出现一次</string>
+    <string name="explain_algebra_random_condition_0">个数必须是 1 到 1000 的整数，且两个端点都包含在内。如果最小值大于最大值，会交换上下界并显示提示。</string>
+    <string name="explain_algebra_random_condition_1">要求值不重复时，域中至少要有与个数相同数量的值；奇数或偶数筛选后，范围内至少还要剩下一个值。</string>
+    <string name="explain_algebra_random_condition_2">小数位数必须在 0 到 12 之间，且范围内至少包含一个网格点。</string>
+    <string name="explain_algebra_random_condition_3">种子必须是能用 Long 表示的整数；安全选项会忽略种子。</string>
+    <string name="explain_algebra_random_method">按域的大小取随机位，丢弃域外的候选值，因此被接受的值是均匀的。不重复的整数抽取在池子不超过 20 000 个值时打乱整个池子，否则抽取到集合中并设有尝试次数上限。小数抽取先在网格上取一个未缩放的整数，再应用所选的小数位数。</string>
+    <string name="explain_algebra_random_step_action">记录的操作：%1$s</string>
+    <string name="explain_algebra_random_step_summary">本次运行的摘要：%1$s</string>
+    <string name="explain_algebra_random_step_empty">点击“生成”，从所选范围中抽取数值</string>
+    <string name="explain_algebra_random_interpretation">列表是按所选规则抽取的一个样本，摘要行显示其最小值、最大值、总和以及不同值的个数。机会均等描述的是规则，并不保证短列表看起来分布均匀。</string>
+    <string name="explain_algebra_random_interpretation_run">列表是按所选规则抽取的一个样本，摘要行显示本次运行的最小值、最大值、总和以及不同值的个数。机会均等描述的是规则，并不保证短列表看起来分布均匀。</string>
+    <string name="explain_algebra_random_interpretation_unique">列表是按所选规则抽取的一个样本，摘要行显示其最小值、最大值、总和以及不同值的个数。机会均等描述的是规则，并不保证短列表看起来分布均匀；这里每个值都不重复。</string>
+    <string name="explain_algebra_random_interpretation_run_unique">列表是按所选规则抽取的一个样本，摘要行显示本次运行的最小值、最大值、总和以及不同值的个数。机会均等描述的是规则，并不保证短列表看起来分布均匀；这里每个值都不重复。</string>
+    <string name="explain_algebra_random_verification_secure">任何种子都无法复现安全列表：java.security.SecureRandom 会忽略种子，因此再次点击“生成”会得到新的列表。仍可根据范围核对最小值和最大值。</string>
+    <string name="explain_algebra_random_verification_seeded">保持相同的模式、范围、个数、奇偶性、不重复选项和种子，再次点击“生成”即可复现列表：java.util.Random 是确定性的，因此会得到相同的值。生成说明会记录所用的种子。</string>
+    <string name="explain_algebra_random_verification_unseeded">没有固定种子，因此再次点击“生成”会得到新的 java.util.Random 抽取结果。输入种子即可使列表可复现。</string>
+    <string name="explain_algebra_random_limitations">这些是统计样本，并非随机性的证明，短列表可能看起来不均匀。无论是否设置种子，java.util.Random 都不是密码学安全的；只有安全选项使用 java.security.SecureRandom。一次最多生成 1000 个值。在很大的域上做不重复抽取设有尝试次数上限，可能失败；小数值是固定网格上的点，而不是连续值。</string>
+
+    <!-- 方程：线性 -->
+    <string name="explain_algebra_equations_linear_definition">解方程就是求出使等式两边相等的未知数的值。线性方程中未知数只有一次幂，因此有一个解，或者无解。</string>
+    <string name="explain_algebra_equations_linear_condition_0">未知数的系数不得为零。如果为零，该方程就不是线性的，工具会如实说明，而不是除以零。</string>
+    <string name="explain_algebra_equations_linear_symbol_0">未知数的系数</string>
+    <string name="explain_algebra_equations_linear_symbol_1">左边的常数项</string>
+    <string name="explain_algebra_equations_linear_symbol_2">右边的常数项</string>
+    <string name="explain_algebra_equations_linear_method">把两边化为标准形式 ax + b = c，再用精确分数解出未知数。</string>
+    <string name="explain_algebra_equations_linear_interpretation">该值就是使两边相等的值；验证时会把它代回方程，以表明确实如此。</string>
+    <string name="explain_algebra_equations_linear_limitations">只支持一个未知数的一次方程。不解析未知数出现在乘积中或等式两边的方程。</string>
+
+    <!-- 方程：二次 -->
+    <string name="explain_algebra_equations_quadratic_definition">二次方程中未知数的最高次数为二。方程化为标准形式 ax² + bx + c = 0，再由判别式求出答案。</string>
+    <string name="explain_algebra_equations_quadratic_condition_0">二次项系数不得为零；否则该方程为线性方程，并按线性方程求解。</string>
+    <string name="explain_algebra_equations_quadratic_condition_1">判别式决定根的个数：两个、一个二重根，或没有实根。</string>
+    <string name="explain_algebra_equations_quadratic_symbol_0">未知数平方项的系数</string>
+    <string name="explain_algebra_equations_quadratic_symbol_1">未知数的系数</string>
+    <string name="explain_algebra_equations_quadratic_symbol_2">常数项</string>
+    <string name="explain_algebra_equations_quadratic_symbol_3">判别式 b² − 4ac，用于判断根的个数</string>
+    <string name="explain_algebra_equations_quadratic_method">把方程化为标准形式 ax² + bx + c = 0，计算判别式，再由此求根。判别式为负时，根以复数形式给出。</string>
+    <string name="explain_algebra_equations_quadratic_interpretation">根是抛物线与横轴的交点。判别式为负表示抛物线不与横轴相交。</string>
+    <string name="explain_algebra_equations_quadratic_limitations">只支持一个未知数的二次方程。不解析更高次的方程及其方程组。</string>
+
+    <!-- 方程：方程组 -->
+    <string name="explain_algebra_equations_system_definition">两个未知数的二元方程组一起求解。两个方程对应平面上的直线，答案就是它们的交点。</string>
+    <string name="explain_algebra_equations_system_condition_0">行列式不得为零。如果为零，两条直线平行或重合，工具会如实报告，而不是给出一个点。</string>
+    <string name="explain_algebra_equations_system_symbol_0">第一个方程的系数</string>
+    <string name="explain_algebra_equations_system_symbol_1">第二个方程的系数</string>
+    <string name="explain_algebra_equations_system_symbol_2">行列式 a₁b₂ − a₂b₁，不得为零</string>
+    <string name="explain_algebra_equations_system_method">用所选方法联立求解两个方程，全程使用精确分数。每种方法都会显示其计算过程。</string>
+    <string name="explain_algebra_equations_system_formula_automatic">根据输入的方程自动选择方法</string>
+    <string name="explain_algebra_equations_system_formula_substitution">将一个方程变形后代入另一个方程，得到一元方程</string>
+    <string name="explain_algebra_equations_system_formula_elimination">把两个方程合并，使其中一个未知数消去</string>
+    <string name="explain_algebra_equations_system_formula_comparison">把两个方程都写成同一未知数单独在一边的形式，再令它们相等</string>
+    <string name="explain_algebra_equations_system_interpretation">该点就是两条直线的交点；验证时会把它代回两个方程。</string>
+    <string name="explain_algebra_equations_system_limitations">只支持两个未知数的两个线性方程。不解析三个方程或二次方程组。</string>
+
+    <!-- 复数形式：explain_algebra_random_draw_count -->
+    <plurals name="explain_algebra_random_draw_count">
+        <item quantity="other">已抽取 %1$d 个值；前几个是 %2$s</item>
+    </plurals>
+
+
+    <!-- 设备限定 B：引擎生成的线性方程与化简比步骤 -->
+    <string name="explain_algebra_equations_linear_step_0">把所有项移到左边：%1$s</string>
+    <string name="explain_algebra_equations_linear_step_1">分离出 %1$s 项：%2$s</string>
+    <string name="explain_algebra_equations_linear_step_2">两边同除以 %1$s：%2$s</string>
+    <string name="explain_algebra_equations_linear_check">代回检验：左边 %1$s，右边 %2$s —— 该根满足方程</string>
+    <string name="explain_algebra_ratio_simplify_step_0">各项已是整数：%1$s</string>
+    <string name="explain_algebra_ratio_simplify_step_1">%1$s 的最大公约数是 %2$s</string>
+    <string name="explain_algebra_ratio_simplify_step_2">各项同除以 %1$s：%2$s</string>
+
+    <!-- 补充：素性与比例判定 -->
+    <string name="explain_algebra_prime_verdict_digit_limit">该数超过 %1$d 位，无法在此检验其素性</string>
+    <string name="explain_algebra_prime_verdict_negative">负数不是素数；素数大于 1</string>
+    <string name="explain_algebra_prime_verdict_zero">0 不是素数：所有整数都能整除它</string>
+    <string name="explain_algebra_prime_verdict_one">1 既不是素数也不是合数：素数恰有两个因数</string>
+    <string name="explain_algebra_prime_verdict_prime">%1$s 是素数</string>
+    <string name="explain_algebra_prime_verdict_composite_divisor">%1$s 是合数：它能被 %2$s 整除</string>
+    <string name="explain_algebra_prime_verdict_composite_witness">%1$s 是合数：%2$s 是 Miller-Rabin 的非素性见证</string>
+    <string name="explain_algebra_prime_verdict_proven">%1$s 是素数（已证明：确定性 Miller-Rabin 基在 3.3 × 10^24 以下完全准确）</string>
+    <string name="explain_algebra_prime_verdict_probable">%1$s 通过了 40 轮固定基的 Miller-Rabin 检验，是强概率素数 —— 尚无已知反例</string>
+    <string name="explain_algebra_proportion_verdict_exact">两个交叉乘积都是 %1$s —— 该比例精确成立</string>
+    <string name="explain_algebra_proportion_verdict_agree">两个交叉乘积在 34 位有效数字上一致（%1$s ≈ %2$s）</string>
+    <string name="explain_algebra_proportion_verdict_differ">交叉乘积不同：%1$s 与 %2$s</string>
+
+    <!-- 补充：线性方程求解分支 -->
+    <string name="explain_algebra_equations_linear_step_identity_same">两边化简后得到同一个表达式，因此方程恒成立。</string>
+    <string name="explain_algebra_equations_linear_step_identity_every">%1$s 的任意值都是解（无穷多个）。</string>
+    <string name="explain_algebra_equations_linear_step_contradiction_cancel">%1$s 项相互抵消，剩下 %2$s = 0。</string>
+    <string name="explain_algebra_equations_linear_step_contradiction_false">该命题不成立，因此 %1$s 的任何值都不能满足方程。</string>
+    <string name="explain_algebra_equations_linear_check_identity">没有可代入的单个值——任意数都成立。</string>
+    <string name="explain_algebra_equations_linear_check_contradiction">矛盾式 %1$s = 0 无解。</string>
+    <string name="explain_algebra_equations_linear_check_rounded">代入后得到 %1$s 与 %2$s；该根是舍入值。</string>
+
+    <!-- 补充：二次方程求解步骤 -->
+    <string name="explain_algebra_equations_quadratic_step_standard_form">标准形式：%1$s</string>
+    <string name="explain_algebra_equations_quadratic_step_coefficients">确定 a = %1$s、b = %2$s、c = %3$s</string>
+    <string name="explain_algebra_equations_quadratic_step_discriminant">判别式 Δ = b² − 4ac = %1$s² − 4 × %2$s × %3$s = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_two_real_roots">Δ &gt; 0 → 两个不同的实根</string>
+    <string name="explain_algebra_equations_quadratic_step_real_formula">%1$s = (−b ± √Δ) ÷ 2a = (%2$s ± %3$s) ÷ %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_real_values">%1$s₁ = %2$s, %3$s₂ = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_step_double_root">Δ = 0 → 一个二重根</string>
+    <string name="explain_algebra_equations_quadratic_step_double_value">%1$s = −b ÷ 2a = %2$s</string>
+    <string name="explain_algebra_equations_quadratic_step_no_real_root">Δ &lt; 0 → 无实根</string>
+    <string name="explain_algebra_equations_quadratic_step_complex_roots">复根：%1$s = −b ÷ 2a ± (√(−Δ) ÷ |2a|)i = %2$s ± %3$si</string>
+    <string name="explain_algebra_equations_quadratic_note_double_root">两个根重合：抛物线在 %1$s 轴上的一点与它相切。</string>
+    <string name="explain_algebra_equations_quadratic_note_complex_approximate">复根为近似值：平方根是无理数（34 位有效数字）。</string>
+    <string name="explain_algebra_equations_quadratic_note_real_approximate">实根为近似值（34 位有效数字）；显示的值已舍入。</string>
+    <string name="explain_algebra_equations_quadratic_check_real">代入 %1$s = %2$s 得到 %3$s ≈ 0</string>
+    <string name="explain_algebra_equations_quadratic_check_no_real">不存在满足方程的实数 %1$s。</string>
+
+    <!-- 补充：二次方程模式的线性回退 -->
+    <string name="explain_algebra_equations_quadratic_linear_step_fallback">² 项系数为零，因此该方程为线性方程：%1$s</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_identity">两边完全相同：%1$s 的任意值都是解。</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_contradiction">%1$s 项相互抵消，剩下 %2$s = 0，该式不成立。</string>
+    <string name="explain_algebra_equations_quadratic_linear_step_value">%1$s = −(%2$s) ÷ %3$s = %4$s</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_identity">任意值都满足该方程。</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_contradiction">没有值满足该方程。</string>
+    <string name="explain_algebra_equations_quadratic_linear_check_value">代入 %1$s = %2$s 得到 0</string>
+    <string name="explain_algebra_equations_quadratic_linear_note_fallback">二次公式要求 a ≠ 0；该方程已按线性方程求解。</string>
+
+    <!-- 补充：二元方程组的求解步骤 -->
+    <string name="explain_algebra_equations_system_step_equations">方程组：%1$s 和 %2$s</string>
+    <string name="explain_algebra_equations_system_step_coefficients">写为 a₁%1$s + b₁%2$s = c₁ 和 a₂%3$s + b₂%4$s = c₂：%5$s</string>
+    <string name="explain_algebra_equations_system_step_coefficients_short">写为 a₁%1$s + b₁%2$s = c₁ 和 a₂%3$s + b₂%4$s = c₂</string>
+    <string name="explain_algebra_equations_system_step_determinant">行列式 D = a₁b₂ − a₂b₁ = %1$s × %2$s − %3$s × %4$s = %5$s</string>
+    <string name="explain_algebra_equations_system_step_determinant_zero">D = 0，因此两个方程相关或矛盾。</string>
+    <string name="explain_algebra_equations_system_step_same_line">包括常数项在内，两行成比例，因此两个方程表示同一条直线：直线上的每个点都是解。</string>
+    <string name="explain_algebra_equations_system_step_contradiction">两个方程相互矛盾（某行全为零但常数项非零，或两条直线平行），因此无解。</string>
+    <string name="explain_algebra_equations_system_step_unique">D ≠ 0，因此两条直线只相交一次：恰有一个解。</string>
+    <string name="explain_algebra_equations_system_step_x">%1$s = (c₁b₂ − c₂b₁) ÷ D = %2$s</string>
+    <string name="explain_algebra_equations_system_step_y">%1$s = (a₁c₂ − a₂c₁) ÷ D = %2$s</string>
+    <string name="explain_algebra_equations_system_check_agree">验证 %1$s = %2$s, %3$s = %4$s：第一个方程得到 %5$s，第二个得到 %6$s，两边均相等。</string>
+    <string name="explain_algebra_equations_system_check_rounded">验证 %1$s = %2$s, %3$s = %4$s：第一个方程得到 %5$s，第二个得到 %6$s，数值不同，因此该根是舍入值。</string>
+    <string name="explain_algebra_equations_system_step_substitution_unavailable">两个方程都无法单独解出 %1$s，因此代入法不能解出该方程组。</string>
+    <string name="explain_algebra_equations_system_note_substitution_unavailable">当一个方程可以写成用另一个未知数表示某个未知数时，此求解器才能处理该方程组。</string>
+    <string name="explain_algebra_equations_system_step_solve_for_y_first">取第一个方程，解出 %1$s：%2$s</string>
+    <string name="explain_algebra_equations_system_step_solve_for_y_second">取第二个方程，解出 %1$s：%2$s</string>
+    <string name="explain_algebra_equations_system_step_substitute_first">把它代入第一个方程，使只剩下 %1$s。</string>
+    <string name="explain_algebra_equations_system_step_substitute_second">把它代入第二个方程，使只剩下 %1$s。</string>
+    <string name="explain_algebra_equations_system_step_substitution_degree">代入后得到次数高于 2 的多项式，此求解器无法处理。</string>
+    <string name="explain_algebra_equations_system_note_substitution_degree">所得多项式的次数过高。</string>
+    <string name="explain_algebra_equations_system_step_result">得到：%1$s = 0</string>
+    <string name="explain_algebra_equations_system_step_no_cancel">两个未知数都无法消去。</string>
+    <string name="explain_algebra_equations_system_step_multiply_first">将第一个方程乘以 %1$s，使 %2$s 项相同。</string>
+    <string name="explain_algebra_equations_system_step_subtract_second">用第一个方程减去第二个方程：%1$s 项抵消，剩下 %2$s = 0。</string>
+    <string name="explain_algebra_equations_system_step_subtract_not_one_unknown">两式相减后不能只剩下一个未知数。</string>
+    <string name="explain_algebra_equations_system_note_use_substitution">使用代入法：当一个方程可以写成用另一个未知数表示某个未知数时，该方法可以解出此方程组。</string>
+    <string name="explain_algebra_equations_system_step_subtract_first_from_second">用第一个方程减去第二个方程。</string>
+    <string name="explain_algebra_equations_system_step_leaves">剩下：%1$s = 0</string>
+    <string name="explain_algebra_equations_system_step_comparison_unavailable">其中一个方程无法写成 %1$s 单独在一边的形式。</string>
+    <string name="explain_algebra_equations_system_step_comparison_first">第一个方程给出 %1$s = %2$s</string>
+    <string name="explain_algebra_equations_system_step_comparison_second">第二个方程给出 %1$s = %2$s</string>
+    <string name="explain_algebra_equations_system_step_equate">令两者相等，因为它们是同一个 %1$s。</string>
+    <string name="explain_algebra_equations_system_step_quadratic_one">这是一个二次方程：判别式为 %1$s，因此有 %2$d 个实根。</string>
+    <string name="explain_algebra_equations_system_step_quadratic_many">这是一个二次方程：判别式为 %1$s，因此有 %2$d 个实根。</string>
+    <string name="explain_algebra_equations_system_step_linear">这是关于 %1$s 的一次方程。</string>
+    <string name="explain_algebra_equations_system_step_constant_false">除了 %1$s = 0 外全部抵消，而该式对任意 %2$s 都不成立。</string>
+    <string name="explain_algebra_equations_system_step_everything_cancels">全部抵消，因此两个方程表达的是同一件事。</string>
+    <string name="explain_algebra_equations_system_step_no_real_root">它没有实根，因此该方程组没有实数解。</string>
+    <string name="explain_algebra_equations_system_note_no_real_root">所得多项式没有实根。</string>
+    <string name="explain_algebra_equations_system_step_y_undetermined">两个方程都不含 %1$s，因此 %2$s 无法确定。</string>
+    <string name="explain_algebra_equations_system_note_y_free">简化后方程的每个根都适用于任意 %1$s。</string>
+    <string name="explain_algebra_equations_system_step_solution_pair">%1$s = %2$s 时，%3$s = %4$s</string>
+
+    <!-- 补充：比的计算步骤 -->
+    <string name="explain_algebra_ratio_simplify_step_decimals">将每一项乘以 10^%1$d 以消去小数：%2$s</string>
+    <string name="explain_algebra_ratio_scale_step_multiply">将 %1$s 的每一项乘以 %2$s</string>
+    <string name="explain_algebra_ratio_scale_step_equivalent">等比：%1$s</string>
+    <string name="explain_algebra_ratio_split_step_sum">比各项之和：%1$s = %2$s</string>
+    <string name="explain_algebra_ratio_split_step_share">份额 %1$d = %2$s × %3$s ÷ %4$s = %5$s</string>
+    <string name="explain_algebra_ratio_split_step_round">将每份向下舍入到 %1$d 位小数，并逐 %3$s 分配 %2$s 的余额。</string>
+    <string name="explain_algebra_ratio_split_step_shares">各份额：%1$s</string>
+    <string name="explain_algebra_ratio_unknown_step_ratio">比：%1$s</string>
+    <string name="explain_algebra_ratio_unknown_step_unit">一个比单位 = %1$s ÷ %2$s = %3$s</string>
+    <string name="explain_algebra_ratio_unknown_step_term">第 %1$d 项 = %2$s × %3$s = %4$s</string>
+    <string name="explain_algebra_ratio_unknown_verification">%1$s : %2$s 保持比 %3$s</string>
+    <string name="explain_algebra_ratio_combine_step_simplify">化简两个比：%1$s 和 %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_link">连接项为 %1$s 和 %2$s；它们的最小公倍数为 %3$s。</string>
+    <string name="explain_algebra_ratio_combine_step_rescale">重新缩放：%1$s 和 %2$s</string>
+    <string name="explain_algebra_ratio_combine_step_merge">通过公共项合并：%1$s</string>
+    <string name="explain_algebra_ratio_combine_step_divisor">除以公约数 %1$s：%2$s</string>
+    <string name="explain_algebra_ratio_combine_step_result">合并后的比：%1$s</string>
+    <string name="explain_algebra_ratio_compare_detail_less">%1$s 小于 %2$s（%3$s 与 %4$s）</string>
+    <string name="explain_algebra_ratio_compare_detail_equal">%1$s 等于 %2$s（%3$s 与 %4$s）</string>
+    <string name="explain_algebra_ratio_compare_detail_greater">%1$s 大于 %2$s（%3$s 与 %4$s）</string>
+    <string name="explain_algebra_ratio_compare_step_fractions">将数值按分数比较：%1$s/%2$s 和 %3$s/%4$s</string>
+    <string name="explain_algebra_ratio_compare_step_cross">交叉相乘：%1$s × %2$s = %3$s，且 %4$s × %5$s = %6$s</string>
+    <string name="explain_algebra_ratio_compare_step_exact">比较是精确的（不设容差）；显示的小数值已为展示而舍入。</string>
+
+    <!-- 补充：随机数生成说明 -->
+    <string name="explain_algebra_random_note_bounds_swapped">最小值大于最大值，因此两个边界已交换。</string>
+    <string name="explain_algebra_random_note_unique_pool_any">全部 %1$d 个值均不重复（从含 %2$s 个值的池中抽取）。</string>
+    <string name="explain_algebra_random_note_unique_pool_even">全部 %1$d 个值均不重复（从含 %2$s 个偶数的池中抽取）。</string>
+    <string name="explain_algebra_random_note_unique_pool_odd">全部 %1$d 个值均不重复（从含 %2$s 个奇数的池中抽取）。</string>
+    <string name="explain_algebra_random_note_unique">全部 %1$d 个值均不重复。</string>
+    <string name="explain_algebra_random_note_endpoints">两个端点都包含在内：可能出现 %1$s 和 %2$s。</string>
+    <string name="explain_algebra_random_note_decimals">数值恰好保留 %1$d 位小数，且两个端点都包含在内。</string>
+    <string name="explain_algebra_random_note_secure">数值来自 java.security.SecureRandom（密码学强度高）；种子被忽略。</string>
+    <string name="explain_algebra_random_note_seeded">已使用种子 %1$s：相同的规则可复现此列表（java.util.Random 不是密码学安全的）。</string>
+    <string name="explain_algebra_random_note_unseeded">java.util.Random 不是密码学安全的；敏感用途请开启安全选项。</string>
+</resources>

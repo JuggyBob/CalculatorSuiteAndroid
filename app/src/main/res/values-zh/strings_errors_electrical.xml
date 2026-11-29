@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    电气引擎错误消息的简体中文（zh）版本。位置参数（%1$s、%2$s）与英文源文件
+    逐一对应；元件编号、单位（V）和电路类型记号（RC、RL）保持原样。
+-->
+<resources>
+    <string name="error_electrical_extras_value_negative">该值不能为负数。</string>
+    <string name="error_electrical_extras_bands_min_three">电阻至少需要三个色环。</string>
+    <string name="error_electrical_extras_bands_first_two_digits">前两个色环必须表示数字。</string>
+    <string name="error_electrical_extras_bands_third_multiplier">第三个色环表示倍率。</string>
+    <string name="error_electrical_extras_resistance_positive">电阻必须大于零。</string>
+    <string name="error_electrical_extras_bands_multiplier_unavailable">该数值需要标准色环没有的倍率。</string>
+    <string name="error_electrical_extras_capacitance_positive">电容必须大于零。</string>
+    <string name="error_electrical_extras_voltage_negative">电压不能为负数。</string>
+    <string name="error_electrical_extras_both_values_positive">两个值都必须大于零。</string>
+    <string name="error_electrical_extras_timeconstant_kind">电路类型必须是 RC 或 RL。</string>
+    <string name="error_electrical_extras_ac_frequency_positive">频率必须大于零。</string>
+    <string name="error_electrical_extras_ac_inductance_negative">电感不能为负数。</string>
+
+    <string name="error_electrical_calculators_add_resistor">请至少添加一个电阻。</string>
+    <string name="error_electrical_component_resistance_positive">%1$s 的电阻必须大于零。</string>
+    <string name="error_electrical_calculators_series_resistance_positive">串联电阻必须大于零。</string>
+    <string name="error_electrical_calculators_add_parallel_resistor">请在并联部分至少添加一个电阻。</string>
+    <string name="error_electrical_calculators_both_resistances_positive">两个电阻都必须大于零。</string>
+    <string name="error_electrical_calculators_finite_numbers">这些值必须是有限数值。</string>
+    <string name="error_electrical_calculators_network_resistance_positive">每一部分的电阻都必须大于零。</string>
+
+    <string name="error_electrical_circuit_parts_limit">该电路的元件超过 %1$s 个。请拆分成更小的电路。</string>
+    <string name="error_electrical_circuit_wires_limit">该电路的导线超过 %1$s 根。请拆分成更小的电路。</string>
+    <string name="error_electrical_circuit_needs_ground">电路需要接地。请添加一个接地点，使电压有参考基准。</string>
+    <string name="error_electrical_circuit_resistance_number">%1$s 的电阻必须是正数。</string>
+    <string name="error_electrical_circuit_voltage_number">%1$s 的电压必须是数值。</string>
+    <string name="error_electrical_circuit_current_number">%1$s 的电流必须是数值。</string>
+    <string name="error_electrical_circuit_short_circuited">%1$s 被短路：其两端由导线直接相连，因此无法保持 %2$s V。</string>
+    <string name="error_electrical_circuit_nothing_to_solve">电路中没有可求解的内容。请添加一个电源和一个待求元件。</string>
+    <string name="error_electrical_circuit_unsolvable">该电路目前无法求解。最常见的原因是有一部分未接地，或者两个电源相互冲突。</string>
+
+    <string name="error_electrical_validator_circuit_empty">电路为空。</string>
+    <string name="error_electrical_validator_wire_broken">有一根导线未连接到接线端。</string>
+    <string name="error_electrical_validator_dangling">%1$s 的一侧未连接到任何元件。</string>
+    <string name="error_electrical_validator_no_ground">电路没有接地。</string>
+    <string name="error_electrical_validator_no_resistance">%1$s 尚未设置电阻。</string>
+    <string name="error_electrical_validator_no_voltage">%1$s 尚未设置电压。</string>
+    <string name="error_electrical_validator_no_current">%1$s 尚未设置电流。</string>
+
+    <!-- Phase 3 各键的中文翻译 -->
+    <string name="error_electrical_circuit_capacitance_number">%1$s 的电容必须是正数。</string>
+    <string name="error_electrical_circuit_inductance_number">%1$s 的电感必须是正数。</string>
+    <string name="error_electrical_circuit_ideal_short_inconsistent">%1$s 的两个接线端位于同一节点，因此其理想短路的支路电流未定义。</string>
+    <string name="error_electrical_circuit_numeric_overflow">电路数值过大或过小，无法可靠求解。</string>
+    <string name="error_electrical_circuit_integrity_invalid">电路结构无效：%1$s</string>
+    <string name="error_electrical_component_capacitance_positive">%1$s 的电容必须大于零。</string>
+    <string name="error_electrical_component_inductance_positive">%1$s 的电感必须大于零。</string>
+    <string name="error_electrical_component_power_rating_finite">%1$s 的额定功率必须是有限数值。</string>
+    <string name="error_electrical_component_power_rating_nonnegative">%1$s 的额定功率不能为负数。</string>
+    <string name="error_electrical_circuit_component_id_required">有元件的 id 为空。</string>
+    <string name="error_electrical_circuit_wire_id_required">有导线的 id 为空。</string>
+    <string name="error_electrical_circuit_duplicate_id">id %1$s 被多次使用。</string>
+    <string name="error_electrical_circuit_non_finite_position">%1$s 的 %2$s 坐标不是有限数值。</string>
+    <string name="error_electrical_circuit_non_finite_rotation">%1$s 的旋转角度不是有限数值。</string>
+    <string name="error_electrical_circuit_rotation_out_of_range">%1$s 的旋转角度超出 [0, 360) 范围。</string>
+    <string name="error_electrical_circuit_same_endpoint">导线两端不能是同一个接线端。</string>
+    <string name="error_electrical_circuit_route_point_limit">导线路径的点数超过 %1$s 个。</string>
+    <string name="error_electrical_circuit_total_route_point_limit">电路的路径点数超过 %1$s 个。</string>
+    <string name="error_electrical_circuit_route_too_short">导线路径至少需要两个点。</string>
+    <string name="error_electrical_circuit_route_non_finite">路径点 %1$s 不是有限数值。</string>
+    <string name="error_electrical_circuit_route_duplicate_point">导线路径包含连续重复的点。</string>
+    <string name="error_electrical_circuit_manual_route_not_orthogonal">手动导线路径必须正交。</string>
+    <string name="error_electrical_validator_no_capacitance">%1$s 尚未设置电容。</string>
+    <string name="error_electrical_validator_no_inductance">%1$s 尚未设置电感。</string>
+    <string name="error_electrical_validator_ammeter_series">%1$s 被并联连接。电流表必须串联接入。</string>
+    <string name="error_electrical_validator_voltmeter_parallel">%1$s 未与待测电压并联。</string>
+</resources>

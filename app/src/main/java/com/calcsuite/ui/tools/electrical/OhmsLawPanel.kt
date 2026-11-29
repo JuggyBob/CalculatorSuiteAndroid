@@ -18,10 +18,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.Num
 import com.calcsuite.core.map
@@ -36,6 +38,10 @@ import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.rememberFmt
+import com.calcsuite.ui.i18n.localizedOtherError
+import com.calcsuite.ui.i18n.localizedOtherText
+import com.calcsuite.ui.i18n.localizedQuantity
+import com.calcsuite.ui.i18n.localizedText
 import com.calcsuite.ui.tools.ToolArgs
 import java.math.BigDecimal
 
@@ -83,15 +89,17 @@ fun OhmsLawPanel(args: ToolArgs) {
     }
     val result = (computed as? CalcResult.Ok)?.value
     val error = when {
-        q1 == q2 -> "Choose two different quantities"
-        value1.isNotBlank() && Num.parseOrNull(value1) == null -> "The first value is not a valid number"
-        value2.isNotBlank() && Num.parseOrNull(value2) == null -> "The second value is not a valid number"
+        q1 == q2 -> stringResource(R.string.tools_electrical_ohms_error_same)
+        value1.isNotBlank() && Num.parseOrNull(value1) == null -> stringResource(R.string.tools_electrical_ohms_error_first)
+        value2.isNotBlank() && Num.parseOrNull(value2) == null -> stringResource(R.string.tools_electrical_ohms_error_second)
         else -> (computed as? CalcResult.Err)?.error?.message
     }
+    // Additive carrier from the Other-category engine; English `error` is the fallback.
+    val errorL10n = (computed as? CalcResult.Err)?.error?.l10n
 
-    SectionCard(title = "Known quantities (exactly two)") {
+    SectionCard(title = stringResource(R.string.tools_electrical_ohms_known_title)) {
         QuantityPicker(
-            label = "First known quantity",
+            label = stringResource(R.string.tools_electrical_ohms_first_known),
             quantity = q1,
             onQuantity = { q1 = it },
             value = value1,
@@ -101,7 +109,7 @@ fun OhmsLawPanel(args: ToolArgs) {
         )
         Spacer(Modifier.height(4.dp))
         QuantityPicker(
-            label = "Second known quantity",
+            label = stringResource(R.string.tools_electrical_ohms_second_known),
             quantity = q2,
             onQuantity = { q2 = it },
             value = value2,
@@ -113,20 +121,29 @@ fun OhmsLawPanel(args: ToolArgs) {
 
     CircuitDiagram(result)
 
+    val recordLabel = stringResource(
+        R.string.tools_electrical_ohms_record_label,
+        localizedQuantity(q1),
+        si1?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) } ?: "",
+        unitSymbol(q1),
+        localizedQuantity(q2),
+        si2?.let { fmt.num(it, precision = maxOf(fmt.precision, 10)) } ?: "",
+        unitSymbol(q2),
+    )
+
     ResultCard(
-        label = "Derived values",
+        label = stringResource(R.string.tools_electrical_ohms_derived_label),
         value = result?.let { r ->
             derivedQuantities(q1, q2).joinToString(" · ") { q ->
                 "${q.symbol} = ${fmt.num(valueOf(r, q), precision = maxOf(fmt.precision, 10))} ${unitSymbol(q)}"
             }
         },
         caption = result?.let { r -> r.formulas.joinToString("   ·   ") },
-        error = error,
+        error = localizedOtherError(errorL10n, error),
         onSave = if (result != null && si1 != null && si2 != null) {
             {
                 args.onRecord(
-                    "Ohm's law: ${q1.label} ${fmt.num(si1, precision = maxOf(fmt.precision, 10))} ${unitSymbol(q1)}, " +
-                        "${q2.label} ${fmt.num(si2, precision = maxOf(fmt.precision, 10))} ${unitSymbol(q2)}",
+                    recordLabel,
                     Quantity.entries.joinToString(", ") { q ->
                         "${q.symbol} = ${fmt.num(valueOf(result, q), precision = maxOf(fmt.precision, 10))} ${unitSymbol(q)}"
                     },
@@ -139,54 +156,67 @@ fun OhmsLawPanel(args: ToolArgs) {
 
     if (result != null) {
         ResultRow(
-            label = "Voltage V",
+            label = stringResource(R.string.tools_electrical_ohms_row_voltage),
             value = fmt.num(result.voltage, precision = maxOf(fmt.precision, 10)),
             unit = "V",
         )
         ResultRow(
-            label = "Current I",
+            label = stringResource(R.string.tools_electrical_ohms_row_current),
             value = fmt.num(result.current, precision = maxOf(fmt.precision, 10)),
             unit = "A",
         )
         ResultRow(
-            label = "Resistance R",
+            label = stringResource(R.string.tools_electrical_ohms_row_resistance),
             value = fmt.num(result.resistance, precision = maxOf(fmt.precision, 10)),
             unit = "Ω",
         )
         ResultRow(
-            label = "Power P",
+            label = stringResource(R.string.tools_electrical_ohms_row_power),
             value = fmt.num(result.power, precision = maxOf(fmt.precision, 10)),
             unit = "W",
             emphasis = true,
         )
-        SectionCard(title = "Assumptions") {
-            result.assumptions.forEach { assumption ->
+        SectionCard(title = stringResource(R.string.tools_electrical_ohms_assumptions_title)) {
+            result.assumptions.forEachIndexed { index, assumption ->
                 Text(
-                    "• $assumption",
+                    "• " + (
+                        localizedText(
+                            ElectricalExplanationL10n.ohmsAssumption(index),
+                            assumption,
+                        ) ?: assumption
+                        ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-        result.notes.forEach { InfoNote(it) }
+        result.notes.forEach { note ->
+            InfoNote(
+                localizedOtherText(ElectricalExplanationL10n.ohmsNote(note), note) ?: note,
+            )
+        }
     }
 
+    val ohmsExplanation = "Ohm's law relates voltage, current and resistance; the power law " +
+        "combines them. Enter any two quantities and the other two are solved from these " +
+        "relationships. SI prefixes (µ, m, k, M) are applied before the engine runs, so " +
+        "5 kΩ is passed as 5000 Ω."
     FormulaCard(
         formula = "V = I × R\nP = V × I = I² × R = V² ÷ R",
-        explanation = "Ohm's law relates voltage, current and resistance; the power law " +
-            "combines them. Enter any two quantities and the other two are solved from these " +
-            "relationships. SI prefixes (µ, m, k, M) are applied before the engine runs, so " +
-            "5 kΩ is passed as 5000 Ω.",
+        explanation = localizedText(
+            ElectricalExplanationL10n.ohmsExplanation(),
+            ohmsExplanation,
+        ) ?: ohmsExplanation,
         variables = listOf(
-            "V" to "voltage in volts",
-            "I" to "current in amperes",
-            "R" to "resistance in ohms",
-            "P" to "power in watts",
+            "V" to stringResource(R.string.tools_electrical_ohms_var_voltage),
+            "I" to stringResource(R.string.tools_electrical_ohms_var_current),
+            "R" to stringResource(R.string.tools_electrical_ohms_var_resistance),
+            "P" to stringResource(R.string.tools_electrical_ohms_var_power),
         ),
     )
 
     if (result == null) {
-        InfoNote("Enter two known quantities (for example 12 V and 6 Ω) to see the solution.")
+        InfoNote(stringResource(R.string.tools_electrical_ohms_enter_two))
     }
 }
 
@@ -212,23 +242,27 @@ private fun QuantityPicker(
     onPrefix: (String) -> Unit,
 ) {
     SegmentedChoice(
-        options = Quantity.entries.map { it to it.label },
+        options = Quantity.entries.map { it to localizedQuantity(it) },
         selected = quantity,
         onSelect = onQuantity,
         label = label,
     )
     NumberField(
-        label = "Value (${unitSymbol(quantity)})",
+        label = stringResource(R.string.tools_electrical_ohms_value_label, unitSymbol(quantity)),
         value = value,
         onValueChange = onValue,
         placeholder = if (quantity == Quantity.RESISTANCE) "6" else "12",
-        error = if (value.isNotBlank() && Num.parseOrNull(value) == null) "Enter a valid number" else null,
+        error = if (value.isNotBlank() && Num.parseOrNull(value) == null) {
+            stringResource(R.string.tools_electrical_enter_valid_number)
+        } else {
+            null
+        },
     )
     SegmentedChoice(
         options = siPrefixes.map { it.id to it.shortLabel },
         selected = prefixId,
         onSelect = onPrefix,
-        label = "SI prefix",
+        label = stringResource(R.string.tools_electrical_si_prefix),
     )
 }
 

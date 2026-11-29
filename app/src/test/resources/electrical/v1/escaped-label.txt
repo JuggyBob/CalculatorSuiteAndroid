@@ -1,0 +1,4 @@
+v1
+c|R\|1|RESISTOR|R\|1\\line\nnext|10|20|2|220|||true|0.25
+c|R2|RESISTOR|R2|100|20|0|100|||true|
+w|w\|1|R\|1|1|R2|0

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Русские пояснения к электрическим инструментам. Ключи совпадают с исходным
+    файлом values/strings_explain_electrical.xml. Формулы, единицы измерения,
+    обозначения, имена компонентов и аргументы (%1$s, %1$d, %) не переводятся;
+    %% сохраняется в точности как в исходнике.
+-->
+<resources>
+    <string name="explain_electrical_common_meaning">%1$s: %2$s</string>
+    <string name="explain_electrical_common_check_title">Проверьте ответ</string>
+    <string name="explain_electrical_common_check_difference">разница составляет %1$s</string>
+    <string name="explain_electrical_common_check_powers">Мощности в сумме дают мощность источника</string>
+    <string name="explain_electrical_common_step_source_current">Ток, который отдаёт источник</string>
+    <string name="explain_electrical_common_step_used_next">Это используется на следующем шаге.</string>
+    <string name="explain_electrical_common_step_power_heat_voltage">Мощность, которую он превращает в тепло, равна P = V² ÷ R = %1$s W.</string>
+    <string name="explain_electrical_common_step_power_heat_current">Мощность, которую он превращает в тепло, равна P = I² × R = %1$s W.</string>
+    <string name="explain_electrical_common_step_current_branch">Ток через %1$s</string>
+    <string name="explain_electrical_common_step_final_voltage_63" formatted="false">= 63 % от конечного напряжения</string>
+    <string name="explain_electrical_common_step_final_voltage_99" formatted="false">= 99 % от конечного напряжения</string>
+    <string name="explain_electrical_ohms_explanation">Закон Ома связывает напряжение, ток и сопротивление; закон мощности объединяет их. Введите любые две величины, и две другие будут найдены из этих соотношений. Приставки СИ (µ, m, k, M) применяются до начала расчёта, поэтому 5 kΩ передаётся как 5000 Ω.</string>
+    <string name="explain_electrical_ohms_assumption_0">Идеальная цепь постоянного тока: закон Ома (V = I·R) и закон мощности (P = V·I) описывают всю цепь.</string>
+    <string name="explain_electrical_ohms_assumption_1">Импеданс переменного тока, температурная зависимость сопротивления и нелинейные элементы (диоды, транзисторы) не учитываются.</string>
+    <string name="explain_electrical_ohms_assumption_2">Все величины — положительные модули; там, где требуется извлечь квадратный корень, берётся главный (положительный) корень.</string>
+    <string name="explain_electrical_ohms_note_match">Заданное значение %1$s совпадает со значением, которое следует из %2$s и %3$s, в пределах относительной погрешности 1e-6.</string>
+    <string name="explain_electrical_ohms_note_base">Все четыре величины возвращаются в основных единицах СИ: вольтах, амперах, омах и ваттах.</string>
+    <string name="explain_electrical_series_title">Резисторы последовательно</string>
+    <string name="explain_electrical_series_row_total_resistance">Общее сопротивление</string>
+    <string name="explain_electrical_series_row_current">Ток</string>
+    <string name="explain_electrical_series_row_drop">Падение напряжения на %1$s</string>
+    <string name="explain_electrical_series_row_power">Мощность в %1$s</string>
+    <string name="explain_electrical_series_row_total_power">Общая мощность</string>
+    <string name="explain_electrical_series_var_0">напряжение источника</string>
+    <string name="explain_electrical_series_var_1">ток в цепи</string>
+    <string name="explain_electrical_series_var_2">общее сопротивление</string>
+    <string name="explain_electrical_series_step_resistances_add">Сопротивления складываются</string>
+    <string name="explain_electrical_series_step_resistances_add_note">Один и тот же ток проходит через все элементы, потому что ответвлений нет.</string>
+    <string name="explain_electrical_series_step_current">Ток в цепи</string>
+    <string name="explain_electrical_series_step_power">Мощность, потребляемая всей цепью</string>
+    <string name="explain_electrical_series_why">Элементы соединены последовательно, потому что через каждый из них течёт один и тот же ток; поэтому их сопротивления складываются, а падения напряжения в сумме равны напряжению источника.</string>
+    <string name="explain_electrical_series_check_drops">Падения напряжения в сумме равны напряжению источника</string>
+    <string name="explain_electrical_parallel_title">Резисторы параллельно</string>
+    <string name="explain_electrical_parallel_row_combined">Эквивалентное сопротивление</string>
+    <string name="explain_electrical_parallel_row_current">Общий ток</string>
+    <string name="explain_electrical_parallel_row_branch_current">Ток в %1$s</string>
+    <string name="explain_electrical_parallel_row_power">Мощность в %1$s</string>
+    <string name="explain_electrical_parallel_row_total_power">Общая мощность</string>
+    <string name="explain_electrical_parallel_var_0">напряжение источника</string>
+    <string name="explain_electrical_parallel_var_1">общий ток</string>
+    <string name="explain_electrical_parallel_var_2">эквивалентное сопротивление</string>
+    <string name="explain_electrical_parallel_step_conductances">Проводимости складываются</string>
+    <string name="explain_electrical_parallel_step_conductances_note">Сопротивление соединения — величина, обратная сумме проводимостей.</string>
+    <string name="explain_electrical_parallel_step_combined">Сопротивление соединения</string>
+    <string name="explain_electrical_parallel_why">Элементы соединены параллельно, потому что каждая ветвь подключена к одним и тем же двум точкам; поэтому на каждой ветви всё напряжение источника, а токи ветвей складываются.</string>
+    <string name="explain_electrical_parallel_check_branches">Токи ветвей в сумме дают общий ток</string>
+    <string name="explain_electrical_mixed_title">Последовательный и параллельный участки цепи</string>
+    <string name="explain_electrical_mixed_row_parallel">Параллельный участок</string>
+    <string name="explain_electrical_mixed_row_total_resistance">Общее сопротивление</string>
+    <string name="explain_electrical_mixed_row_total_current">Общий ток</string>
+    <string name="explain_electrical_mixed_row_drop">Падение напряжения на %1$s</string>
+    <string name="explain_electrical_mixed_row_parallel_voltage">Напряжение на параллельном участке</string>
+    <string name="explain_electrical_mixed_row_branch_current">Ток в %1$s</string>
+    <string name="explain_electrical_mixed_row_total_power">Общая мощность</string>
+    <string name="explain_electrical_mixed_var_0">напряжение источника</string>
+    <string name="explain_electrical_mixed_var_1">общий ток</string>
+    <string name="explain_electrical_mixed_var_2">общее сопротивление</string>
+    <string name="explain_electrical_mixed_step_parallel_first">Параллельный участок преобразуют первым</string>
+    <string name="explain_electrical_mixed_step_parallel_first_note">На элементах, соединённых параллельно, одинаковое напряжение.</string>
+    <string name="explain_electrical_mixed_step_series_added">Затем к нему добавляют последовательный участок</string>
+    <string name="explain_electrical_mixed_step_series_added_note">Ток через последовательный участок — это ток всей цепи, после чего он разделяется между ветвями.</string>
+    <string name="explain_electrical_mixed_step_series_current">Ток через последовательный участок</string>
+    <string name="explain_electrical_mixed_step_series_drop">Падение напряжения на последовательном участке</string>
+    <string name="explain_electrical_mixed_step_series_drop_note">Оставшаяся часть напряжения источника приходится на параллельный участок.</string>
+    <string name="explain_electrical_mixed_step_parallel_voltage">Напряжение на параллельном участке</string>
+    <string name="explain_electrical_mixed_why">Ток проходит через %1$s, а затем делится между ветвями, поэтому последовательный участок добавляют к преобразованному параллельному.</string>
+    <string name="explain_electrical_mixed_check_branches">Токи ветвей в сумме дают ток в последовательном участке</string>
+    <string name="explain_electrical_mixed_check_drops">Падения напряжения в сумме равны напряжению источника</string>
+    <string name="explain_electrical_divider_title">Делитель напряжения</string>
+    <string name="explain_electrical_divider_row_current">Ток</string>
+    <string name="explain_electrical_divider_row_first_drop">Падение напряжения на первом резисторе</string>
+    <string name="explain_electrical_divider_row_total_resistance">Общее сопротивление</string>
+    <string name="explain_electrical_divider_var_0">входное напряжение</string>
+    <string name="explain_electrical_divider_var_1">выходное напряжение</string>
+    <string name="explain_electrical_divider_var_2">резистор над точкой выхода</string>
+    <string name="explain_electrical_divider_var_3">резистор под точкой выхода</string>
+    <string name="explain_electrical_divider_step_current">Ток через делитель</string>
+    <string name="explain_electrical_divider_step_output">Выходное напряжение — напряжение на втором резисторе</string>
+    <string name="explain_electrical_divider_why">Два резистора соединены последовательно, поэтому через оба течёт один и тот же ток, а выходное напряжение — это часть входного напряжения, приходящаяся на второй резистор. Формула предполагает, что от выхода ничего не потребляется; подключённая к выходу нагрузка изменит результат.</string>
+    <string name="explain_electrical_divider_check_drops">Два падения напряжения в сумме дают входное напряжение</string>
+    <string name="explain_electrical_current_title">Делитель тока</string>
+    <string name="explain_electrical_current_row_first">Ток в первой ветви</string>
+    <string name="explain_electrical_current_row_second">Ток во второй ветви</string>
+    <string name="explain_electrical_current_row_combined">Эквивалентное сопротивление</string>
+    <string name="explain_electrical_current_var_0">общий ток</string>
+    <string name="explain_electrical_current_var_1">ток в первой ветви</string>
+    <string name="explain_electrical_current_var_2">сопротивление первой ветви</string>
+    <string name="explain_electrical_current_var_3">сопротивление второй ветви</string>
+    <string name="explain_electrical_current_step_combined">Эквивалентное сопротивление двух ветвей</string>
+    <string name="explain_electrical_current_step_first">Ток через первую ветвь</string>
+    <string name="explain_electrical_current_step_first_note">Ветвь с меньшим сопротивлением получает большую часть тока.</string>
+    <string name="explain_electrical_current_step_second">Ток через вторую ветвь</string>
+    <string name="explain_electrical_current_why">Две ветви соединены параллельно, поэтому на обеих одинаковое напряжение, а ветвь с меньшим сопротивлением получает большую часть тока.</string>
+    <string name="explain_electrical_current_check_branches">Токи ветвей в сумме дают общий ток</string>
+    <string name="explain_electrical_network_title">Цепь с последовательным и параллельным соединениями</string>
+    <string name="explain_electrical_network_row_total_resistance">Общее сопротивление</string>
+    <string name="explain_electrical_network_row_current">Ток</string>
+    <string name="explain_electrical_network_row_total_power">Общая мощность</string>
+    <string name="explain_electrical_network_row_parts">Элементы</string>
+    <string name="explain_electrical_network_var_0">сопротивление всей цепи</string>
+    <string name="explain_electrical_network_var_1">напряжение источника</string>
+    <string name="explain_electrical_network_step_built">Цепь в том виде, как она собрана</string>
+    <string name="explain_electrical_network_step_final">Это сопротивление всей цепи.</string>
+    <string name="explain_electrical_network_step_reduction_series">%1$s соединены последовательно</string>
+    <string name="explain_electrical_network_step_reduction_parallel">%1$s соединены параллельно</string>
+    <string name="explain_electrical_network_check_reductions">Преобразования приводят к ответу</string>
+    <string name="explain_electrical_network_check_parts">в цепи %1$s резисторов</string>
+    <string name="explain_electrical_network_why">Цепь упрощают изнутри наружу: сначала объединяют самую маленькую группу и заменяют её получившимся сопротивлением, и так далее, пока не останется одно сопротивление.</string>
+    <string name="explain_electrical_convert_title">Преобразование единиц</string>
+    <string name="explain_electrical_convert_row_given">Как задано</string>
+    <string name="explain_electrical_convert_row_base">В основной единице</string>
+    <string name="explain_electrical_convert_row_prefix">С новой приставкой</string>
+    <string name="explain_electrical_convert_var_0">число в том виде, как оно задано</string>
+    <string name="explain_electrical_convert_var_1">степень десяти, которую означает приставка</string>
+    <string name="explain_electrical_convert_step_base">Значение в основной единице</string>
+    <string name="explain_electrical_convert_step_new_prefix">То же значение с новой приставкой</string>
+    <string name="explain_electrical_convert_why">Каждая приставка — это степень десяти, поэтому само значение никогда не меняется - меняется только способ записи. Решатель всегда хранит значение в основной единице, так что здесь меняется только запись, но не число.</string>
+    <string name="explain_electrical_convert_check_back">Обратный переход даёт исходное значение</string>
+    <string name="explain_electrical_colour_title">Цветовой код резистора</string>
+    <string name="explain_electrical_colour_row_bands">Полосы</string>
+    <string name="explain_electrical_colour_row_value">Значение</string>
+    <string name="explain_electrical_colour_row_tolerance">Допуск</string>
+    <string name="explain_electrical_colour_row_range">Диапазон</string>
+    <string name="explain_electrical_colour_var_0">сопротивление</string>
+    <string name="explain_electrical_colour_var_1">степень десяти полосы множителя</string>
+    <string name="explain_electrical_colour_step_digits">Первые две полосы дают цифры</string>
+    <string name="explain_electrical_colour_step_multiplier">Третья полоса — множитель</string>
+    <string name="explain_electrical_colour_step_multiplier_note">Полоса множителя — %1$s.</string>
+    <string name="explain_electrical_colour_step_tolerance">Полоса допуска</string>
+    <string name="explain_electrical_colour_step_range">= от %1$s Ω до %2$s Ω</string>
+    <string name="explain_electrical_colour_why">Полосы читают слева направо. Первые две дают цифры, третья — степень десяти, на которую они умножаются, а последняя, если она есть, указывает возможное отклонение реального резистора от значения на полосах.</string>
+    <string name="explain_electrical_colour_check_tolerance">Значение находится в пределах допуска</string>
+    <string name="explain_electrical_colour_write_title">Цветовой код резистора</string>
+    <string name="explain_electrical_colour_write_var_0">сопротивление</string>
+    <string name="explain_electrical_colour_write_row_closest">Ближайшее стандартное значение</string>
+    <string name="explain_electrical_colour_write_step_digits">Записываем цифры</string>
+    <string name="explain_electrical_colour_write_step_multiplier">Записываем множитель</string>
+    <string name="explain_electrical_colour_write_step_multiplier_note">Полоса множителя — %1$s.</string>
+    <string name="explain_electrical_colour_write_why">На резисторе указывают две цифры его значения и степень десяти, на которую они умножаются, чтобы можно было прочитать значение, не выписывая число с множеством нулей.</string>
+    <string name="explain_electrical_colour_write_check_back">Обратное чтение полос даёт то же значение</string>
+    <string name="explain_electrical_capacitor_title">Конденсатор</string>
+    <string name="explain_electrical_capacitor_row_charge">Заряд</string>
+    <string name="explain_electrical_capacitor_row_energy">Энергия</string>
+    <string name="explain_electrical_capacitor_row_time_constant">Постоянная времени</string>
+    <string name="explain_electrical_capacitor_row_one_tau">Одна постоянная времени</string>
+    <string name="explain_electrical_capacitor_row_five_tau">Пять постоянных времени</string>
+    <string name="explain_electrical_capacitor_var_0">ёмкость</string>
+    <string name="explain_electrical_capacitor_var_1">напряжение на нём</string>
+    <string name="explain_electrical_capacitor_var_2">заряд, который он хранит</string>
+    <string name="explain_electrical_capacitor_step_charge">Заряд, хранящийся в конденсаторе</string>
+    <string name="explain_electrical_capacitor_step_energy">Энергия, запасённая в нём</string>
+    <string name="explain_electrical_capacitor_step_energy_note">Энергия находится в электрическом поле между пластинами. Она высвобождается при разряде конденсатора.</string>
+    <string name="explain_electrical_capacitor_step_charging">Время, необходимое для зарядки</string>
+    <string name="explain_electrical_capacitor_step_charging_note" formatted="false">За одну постоянную времени конденсатор достигает 63 % напряжения источника, а за пять — с точностью до 1 %.</string>
+    <string name="explain_electrical_capacitor_why">Конденсатор хранит заряд на двух пластинах с изолятором между ними. Принимаемый им заряд равен ёмкости, умноженной на напряжение, а энергия в поле растёт с квадратом напряжения, поэтому при удвоении напряжения запасённая энергия увеличивается в четыре раза.</string>
+    <string name="explain_electrical_capacitor_check_voltage">Напряжение после одной постоянной времени</string>
+    <string name="explain_electrical_timeconstant_rc_title">RC-цепь</string>
+    <string name="explain_electrical_timeconstant_rc_row_tau">Постоянная времени</string>
+    <string name="explain_electrical_timeconstant_rc_row_one">После 1 τ</string>
+    <string name="explain_electrical_timeconstant_rc_row_five">После 5 τ</string>
+    <string name="explain_electrical_timeconstant_rc_var_0">постоянная времени</string>
+    <string name="explain_electrical_timeconstant_rc_var_1">сопротивление</string>
+    <string name="explain_electrical_timeconstant_rc_var_2">ёмкость</string>
+    <string name="explain_electrical_timeconstant_rc_step_tau">Постоянная времени</string>
+    <string name="explain_electrical_timeconstant_rc_step_one">После одной постоянной времени</string>
+    <string name="explain_electrical_timeconstant_rc_step_five">После пяти постоянных времени</string>
+    <string name="explain_electrical_timeconstant_rc_check_curve" formatted="false">Кривая доходит до 63 % за одну постоянную времени</string>
+    <string name="explain_electrical_timeconstant_rl_title">RL-цепь</string>
+    <string name="explain_electrical_timeconstant_rl_row_tau">Постоянная времени</string>
+    <string name="explain_electrical_timeconstant_rl_row_one">После 1 τ</string>
+    <string name="explain_electrical_timeconstant_rl_row_five">После 5 τ</string>
+    <string name="explain_electrical_timeconstant_rl_var_0">постоянная времени</string>
+    <string name="explain_electrical_timeconstant_rl_var_1">сопротивление</string>
+    <string name="explain_electrical_timeconstant_rl_var_2">индуктивность</string>
+    <string name="explain_electrical_timeconstant_rl_step_tau">Постоянная времени</string>
+    <string name="explain_electrical_timeconstant_rl_step_one">После одной постоянной времени</string>
+    <string name="explain_electrical_timeconstant_rl_step_five">После пяти постоянных времени</string>
+    <string name="explain_electrical_timeconstant_rl_check_curve" formatted="false">Кривая доходит до 63 % за одну постоянную времени</string>
+    <string name="explain_electrical_timeconstant_rc_why">Постоянная времени показывает, как быстро конденсатор заряжается через сопротивление. Чем больше сопротивление или ёмкость, тем дольше это занимает.</string>
+    <string name="explain_electrical_timeconstant_rl_why">Постоянная времени показывает, как быстро нарастает ток в катушке индуктивности. Чем больше индуктивность, тем дольше это занимает; чем больше сопротивление, тем быстрее процесс завершается.</string>
+    <string name="explain_electrical_ac_title">Цепь переменного тока</string>
+    <string name="explain_electrical_ac_row_angular">Круговая частота</string>
+    <string name="explain_electrical_ac_row_inductive">Индуктивное реактивное сопротивление</string>
+    <string name="explain_electrical_ac_row_capacitive">Ёмкостное реактивное сопротивление</string>
+    <string name="explain_electrical_ac_row_impedance">Импеданс</string>
+    <string name="explain_electrical_ac_row_current">Ток</string>
+    <string name="explain_electrical_ac_row_phase">Фазовый сдвиг</string>
+    <string name="explain_electrical_ac_row_power_factor">Коэффициент мощности</string>
+    <string name="explain_electrical_ac_row_real_power">Активная мощность</string>
+    <string name="explain_electrical_ac_row_reactive_power">Реактивная мощность</string>
+    <string name="explain_electrical_ac_row_peak_voltage">Амплитудное напряжение</string>
+    <string name="explain_electrical_ac_var_0">частота</string>
+    <string name="explain_electrical_ac_var_1">среднеквадратическое напряжение</string>
+    <string name="explain_electrical_ac_var_2">сопротивление</string>
+    <string name="explain_electrical_ac_var_3">импеданс</string>
+    <string name="explain_electrical_ac_var_4">сдвиг фазы между напряжением и током</string>
+    <string name="explain_electrical_ac_step_angular">Круговая частота</string>
+    <string name="explain_electrical_ac_step_inductive">Индуктивное реактивное сопротивление</string>
+    <string name="explain_electrical_ac_step_inductive_note">Катушка индуктивности противодействует изменению тока, поэтому она ведёт себя как сопротивление такой величины.</string>
+    <string name="explain_electrical_ac_step_capacitive">Ёмкостное реактивное сопротивление</string>
+    <string name="explain_electrical_ac_step_capacitive_note">Конденсатор противодействует изменению напряжения, поэтому он ведёт себя как сопротивление такой величины.</string>
+    <string name="explain_electrical_ac_step_impedance">Импеданс цепи</string>
+    <string name="explain_electrical_ac_step_current">Ток, потребляемый цепью</string>
+    <string name="explain_electrical_ac_step_phase">Фазовый сдвиг тока</string>
+    <string name="explain_electrical_ac_step_phase_lags">Ток отстаёт от напряжения, потому что в цепи индуктивность преобладает над ёмкостью.</string>
+    <string name="explain_electrical_ac_step_phase_leads">Ток опережает напряжение, потому что в цепи ёмкость преобладает над индуктивностью.</string>
+    <string name="explain_electrical_ac_why">Переменное напряжение задаётся среднеквадратическим значением, которое показывает обычный прибор. Сопротивление и реактивные сопротивления складываются не напрямую, а в квадрате; так получается импеданс, который для величины тока играет роль сопротивления.</string>
+    <string name="explain_electrical_ac_check_impedance">Импеданс вычисляется из сопротивления и реактивного сопротивления</string>
+    <string name="explain_electrical_ac_check_real_power">Активная мощность не может превышать полную</string>
+    <string name="explain_electrical_circuit_meaning">Для источника сопротивление составляет %1$s Ω, поэтому он отдаёт %2$s A и %3$s W.</string>
+    <string name="explain_electrical_circuit_meaning_multi">Источник отдаёт %1$s A и %2$s W. В цепи более одного источника, поэтому единое эквивалентное сопротивление не определено.</string>
+    <string name="explain_electrical_circuit_var_0">напряжение источника</string>
+    <string name="explain_electrical_circuit_var_1">ток, который отдаёт источник</string>
+    <string name="explain_electrical_circuit_var_2">сопротивление, которое видит источник</string>
+    <string name="explain_electrical_circuit_step_reduction_series">%1$s соединены последовательно</string>
+    <string name="explain_electrical_circuit_step_reduction_parallel">%1$s соединены параллельно</string>
+    <string name="explain_electrical_circuit_step_reduction_note">Это используется на следующем шаге.</string>
+    <string name="explain_electrical_circuit_step_current_series_note">Этот ток проходит через все элементы последовательного участка.</string>
+    <string name="explain_electrical_circuit_step_nodal">Напряжения находят методом узлового анализа</string>
+    <string name="explain_electrical_circuit_step_nodal_result">напряжение каждой точки относительно земли</string>
+    <string name="explain_electrical_circuit_step_nodal_note">Ток в каждом элементе затем определяется его напряжением и сопротивлением.</string>
+    <string name="explain_electrical_circuit_step_current_branches_note">Это ток, который распределяется между ветвями.</string>
+    <string name="explain_electrical_circuit_why_reduced">Элементы этой цепи можно упрощать по одной паре за раз: через последовательно соединённые элементы течёт один и тот же ток, поэтому их сопротивления складываются, а на параллельно соединённых элементах одинаковое напряжение, поэтому складываются их проводимости.</string>
+    <string name="explain_electrical_circuit_why_nodal">В этой цепи есть ветви, которые нельзя упростить по правилам последовательного и параллельного соединения, поскольку такое упрощение изменило бы распределение тока между ветвями. Вместо этого напряжения находят методом узлового анализа: по одному уравнению баланса тока для каждой точки, не являющейся землёй, вместе с напряжением каждого источника.</string>
+    <string name="explain_electrical_circuit_check_current">Баланс токов выполняется в каждой точке</string>
+    <string name="explain_electrical_circuit_check_current_note">Это первый закон Кирхгофа, проверенный на самой цепи.</string>
+    <string name="explain_electrical_circuit_check_power">Мощность, которую отдаёт источник, равна мощности, потребляемой элементами</string>
+    <string name="explain_electrical_circuit_check_drops">Падения напряжения в сумме равны напряжению источника</string>
+    <string name="explain_electrical_circuit_check_drops_note">Это второй закон Кирхгофа для контура.</string>
+    <string name="explain_electrical_validator_parts_limit">В этой цепи больше %1$d элементов. Разбейте её на более мелкие цепи.</string>
+    <string name="explain_electrical_validator_wires_limit">В этой цепи больше %1$d проводов. Разбейте её на более мелкие цепи.</string>
+    <string name="explain_electrical_validator_wire_broken">Провод не оканчивается на клемме.</string>
+    <string name="explain_electrical_validator_dangling">С одной стороны %1$s ни к чему не подключён.</string>
+    <string name="explain_electrical_validator_no_ground">В цепи нет земли.</string>
+    <string name="explain_electrical_validator_no_resistance">Для %1$s ещё не задано сопротивление.</string>
+    <string name="explain_electrical_validator_no_voltage">Для %1$s ещё не задано напряжение.</string>
+    <string name="explain_electrical_validator_no_current">Для %1$s ещё не задан ток.</string>
+    <string name="explain_electrical_validator_resistance_positive">Сопротивление %1$s должно быть больше нуля.</string>
+    <string name="explain_electrical_validator_needs_ground">В цепи нужна земля. Добавьте её, чтобы напряжения имели точку отсчёта.</string>
+    <string name="explain_electrical_validator_resistance_number">Сопротивление %1$s должно быть положительным числом.</string>
+    <string name="explain_electrical_validator_voltage_number">Напряжение %1$s должно быть числом.</string>
+    <string name="explain_electrical_validator_current_number">Ток %1$s должен быть числом.</string>
+    <string name="explain_electrical_validator_short_circuited">%1$s закорочен: его концы соединены проводом, поэтому он не может удерживать %2$s V.</string>
+    <string name="explain_electrical_validator_nothing_to_solve">В цепи нечего решать. Добавьте источник и элемент для расчёта.</string>
+    <string name="explain_electrical_validator_unsolvable">Цепь в текущем виде нельзя рассчитать. Чаще всего это потому, что часть цепи не соединена с землёй или что два источника противоречат друг другу.</string>
+    <string name="explain_electrical_example_battery_title">Батарея и резистор</string>
+    <string name="explain_electrical_example_battery_teaching">Самая простая цепь. Всё напряжение источника приходится на резистор, поэтому ток находится по закону Ома.</string>
+    <string name="explain_electrical_example_series_title">Два резистора последовательно</string>
+    <string name="explain_electrical_example_series_teaching">Через оба резистора течёт один и тот же ток, поэтому их сопротивления складываются, а падения напряжения в сумме равны напряжению источника.</string>
+    <string name="explain_electrical_example_parallel_title">Два резистора параллельно</string>
+    <string name="explain_electrical_example_parallel_teaching">На каждой ветви всё напряжение источника, а токи ветвей в сумме дают ток, который отдаёт источник.</string>
+    <string name="explain_electrical_example_mixed_title">Резистор и пара параллельных резисторов</string>
+    <string name="explain_electrical_example_mixed_teaching">Ток проходит через первый резистор, затем делится между двумя ветвями, поэтому сначала упрощают параллельную пару, а затем добавляют к ней последовательный резистор.</string>
+    <string name="explain_electrical_example_switch_title">Выключатель в цепи</string>
+    <string name="explain_electrical_example_switch_teaching">Если выключатель разомкнут, ветвь прервана: тока нет, и всё напряжение источника приходится на выключатель. Если его замкнуть, ток будет таким же, как без выключателя.</string>
+    <string name="explain_electrical_example_branches_title">Три параллельные ветви</string>
+    <string name="explain_electrical_example_branches_teaching">На каждой ветви напряжение источника, поэтому каждая ветвь берёт свой ток, и три тока складываются.</string>
+    <string name="explain_electrical_example_divider_title">Делитель напряжения</string>
+    <string name="explain_electrical_example_divider_teaching">Два резистора последовательно подключены к источнику. Выходное напряжение — это часть напряжения источника, которая приходится на второй резистор.</string>
+    <!-- Устройство B/C/D: формулы проверок, формула цветового кода и строки RC -->
+    <string name="explain_electrical_series_check_drops_formula">Σ падений V = V источника</string>
+    <string name="explain_electrical_common_check_powers_formula">Σ P = P источника</string>
+    <string name="explain_electrical_colour_resistance_formula">R = (первая цифра × 10 + вторая цифра) × 10ⁿ</string>
+    <string name="explain_electrical_common_rc_value_row">%1$s %% от %2$s V</string>
+    <string name="explain_electrical_common_and_substitution">%1$s %2$s %3$s</string>
+    <string name="explain_electrical_parallel_check_branches_formula">Σ I %1$s = I %2$s</string>
+    <string name="explain_electrical_error_third_band_multiplier">Третья полоса — множитель.</string>
+    <string name="explain_electrical_colour_write_step_digits_formula">цифры = первые две цифры R</string>
+    <string name="explain_electrical_colour_write_step_digits_result">= %1$s – %2$s</string>
+    <!-- Строки результатов калькуляторов и счётчик элементов цепи -->
+    <string name="explain_electrical_colour_row_range_value">от %1$s Ω до %2$s Ω</string>
+    <string name="explain_electrical_timeconstant_row_final_63" formatted="false">63 % от конечного значения</string>
+    <string name="explain_electrical_timeconstant_row_final_99" formatted="false">99 % от конечного значения</string>
+    <plurals name="explain_electrical_network_check_parts_count">
+        <item quantity="one">в цепи %1$d резистор</item>
+        <item quantity="few">в цепи %1$d резистора</item>
+        <item quantity="many">в цепи %1$d резисторов</item>
+        <item quantity="other">в цепи %1$d резистора</item>
+    </plurals>
+</resources>

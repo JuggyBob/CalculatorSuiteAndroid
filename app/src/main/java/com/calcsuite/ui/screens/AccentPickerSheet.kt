@@ -4,7 +4,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +23,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,9 +32,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.calcsuite.R
 import com.calcsuite.ui.components.clickableRow
 import com.calcsuite.ui.theme.fromHsl
 import com.calcsuite.ui.theme.colourToHex
@@ -60,12 +61,18 @@ fun AccentPickerSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val start = initial.toHsl()
-    var hue by remember { mutableStateOf(start.hue) }
-    var saturation by remember { mutableStateOf(start.saturation) }
-    var brightness by remember { mutableStateOf(start.lightness) }
-    var hex by remember { mutableStateOf(colourToHex(initial)) }
-    var hexError by remember { mutableStateOf<String?>(null) }
+    // Unsaved picker input survives the Activity recreation a language change
+    // performs. Only simple values are saved; the colour itself is derived.
+    var hue by rememberSaveable { mutableStateOf(start.hue) }
+    var saturation by rememberSaveable { mutableStateOf(start.saturation) }
+    var brightness by rememberSaveable { mutableStateOf(start.lightness) }
+    var hex by rememberSaveable { mutableStateOf(colourToHex(initial)) }
+    var hexError by rememberSaveable { mutableStateOf<String?>(null) }
 
+    // Resolved during composition: onValueChange is a plain callback, not a
+    // composable, so it can only store the already-resolved message.
+    val invalidHexMessage = stringResource(R.string.accent_invalid_hex)
+    val chosenColourCd = stringResource(R.string.accent_chosen_cd)
     val chosen = fromHsl(hue, saturation, brightness)
 
     ModalBottomSheet(
@@ -80,7 +87,10 @@ fun AccentPickerSheet(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("Custom accent colour", style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(R.string.accent_picker_title),
+                style = MaterialTheme.typography.titleSmall,
+            )
 
             // The preview and the value.
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -88,7 +98,7 @@ fun AccentPickerSheet(
                     Modifier
                         .size(44.dp)
                         .background(chosen, MaterialTheme.shapes.small)
-                        .semantics { contentDescription = "The chosen colour" },
+                        .semantics { contentDescription = chosenColourCd },
                 )
                 Text(
                     colourToHex(chosen),
@@ -116,7 +126,7 @@ fun AccentPickerSheet(
 
             // The hue.
             Column {
-                Text("Hue", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.accent_hue), style = MaterialTheme.typography.labelLarge)
                 Slider(
                     value = hue,
                     onValueChange = {
@@ -135,7 +145,7 @@ fun AccentPickerSheet(
                     hex = it
                     val parsed = parseColour(it)
                     if (parsed == null) {
-                        hexError = "That is not a colour. Use #RRGGBB."
+                        hexError = invalidHexMessage
                     } else {
                         hexError = null
                         val hsl = parsed.toHsl()
@@ -144,7 +154,8 @@ fun AccentPickerSheet(
                         brightness = hsl.lightness
                     }
                 },
-                label = { Text("Hexadecimal") },
+                label = { Text(stringResource(R.string.accent_hexadecimal)) },
+                // A format specimen, not a translatable sentence.
                 placeholder = { Text("#1B6B4B") },
                 singleLine = true,
                 isError = hexError != null,
@@ -156,12 +167,12 @@ fun AccentPickerSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.pref_cancel)) }
                 androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                 Button(
                     onClick = { onApply(chosen) },
                     enabled = hexError == null,
-                ) { Text("Use this colour") }
+                ) { Text(stringResource(R.string.accent_use_this_colour)) }
             }
         }
     }
@@ -181,6 +192,7 @@ private fun ColourSquare(
     onChange: (Float, Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colourPickerCd = stringResource(R.string.accent_picker_cd)
     Box(
         modifier
             .clipToBounds()
@@ -204,7 +216,7 @@ private fun ColourSquare(
                     )
                 }
             })
-            .semantics { contentDescription = "The colour picker" },
+            .semantics { contentDescription = colourPickerCd },
     ) {
         Canvas(Modifier.fillMaxWidth().height(200.dp)) {
             drawSaturationSquare(hue, brightness)

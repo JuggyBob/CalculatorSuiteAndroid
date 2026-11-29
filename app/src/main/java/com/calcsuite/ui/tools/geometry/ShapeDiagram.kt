@@ -33,6 +33,7 @@ internal fun ShapeDiagram(
     polygonMode: PolygonMode,
     values: Map<String, String>,
     unit: String,
+    angleUnit: String = "°",
     modifier: Modifier = Modifier,
 ) {
     val measurer = rememberTextMeasurer()
@@ -44,7 +45,7 @@ internal fun ShapeDiagram(
         guide = MaterialTheme.colorScheme.outline,
     )
     Canvas(modifier.fillMaxWidth().height(196.dp)) {
-        val ctx = DiagramCtx(palette, measurer, unit, values)
+        val ctx = DiagramCtx(palette, measurer, unit, values, angleUnit)
         when (kind) {
             ShapeKind.SQUARE -> drawSquare(ctx)
             ShapeKind.RECTANGLE -> drawRectangle(ctx)
@@ -146,7 +147,7 @@ private fun DrawScope.drawTriangleAngle(ctx: DiagramCtx) {
     val bisector = ((up - vertex) / (up - vertex).getDistance() + (across - vertex) / (across - vertex).getDistance())
     centeredLabel(
         ctx,
-        ctx.text("C", "angle"),
+        ctx.angleText("C", "angle"),
         vertex + bisector / bisector.getDistance() * (arcRadius + dpScaled(16f)),
         ctx.palette.accent,
     )
@@ -217,7 +218,7 @@ private fun DrawScope.drawRhombusSideAngle(ctx: DiagramCtx) {
     fillAndStroke(ctx, shapePath(listOf(top, right, bottom, left)))
     label(ctx, ctx.text("a", "side"), (top + right) / 2f, LabelSide.RIGHT)
     angleArc(right, top, bottom, f.width * 0.08f, ctx.palette.accent)
-    label(ctx, ctx.text("θ", "angle"), right + Offset(-f.width * 0.09f, 0f), LabelSide.LEFT, ctx.palette.accent)
+    label(ctx, ctx.angleText("θ", "angle"), right + Offset(-f.width * 0.09f, 0f), LabelSide.LEFT, ctx.palette.accent)
 }
 
 private fun DrawScope.drawTrapezoid(ctx: DiagramCtx) {

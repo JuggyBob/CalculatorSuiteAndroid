@@ -5,6 +5,8 @@ import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.err
 import com.calcsuite.core.ok
 import java.math.BigDecimal
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 
 /** Deepest expression nesting accepted by the equation parser. */
 private const val MAX_NESTING_DEPTH = 128
@@ -38,7 +40,9 @@ object SystemSolver {
     ): CalcResult<SystemAnswer> = try {
         solveImpl(equation1, equation2, method, variableX, variableY)
     } catch (_: StackOverflowError) {
-        err(ErrorKind.Syntax, "The equation is nested too deeply")
+        errLocalized(
+            ErrorKind.Syntax, "The equation is nested too deeply", EngineErrorKeysAlgebra.SYSTEM_NESTED_TOO_DEEPLY,
+        )
     }
 
     private fun solveImpl(
@@ -50,16 +54,20 @@ object SystemSolver {
     ): CalcResult<SystemAnswer> {
         val first = when (val parsed = parseEquation(equation1, variableX, variableY)) {
             is CalcResult.Ok -> parsed.value
-            is CalcResult.Err -> return err(
+            is CalcResult.Err -> return errLocalized(
                 ErrorKind.Syntax,
                 "The first equation could not be read: ${parsed.error.message}",
+                EngineErrorKeysAlgebra.SYSTEM_FIRST_EQUATION_UNREADABLE,
+                parsed.error.message,
             )
         }
         val second = when (val parsed = parseEquation(equation2, variableX, variableY)) {
             is CalcResult.Ok -> parsed.value
-            is CalcResult.Err -> return err(
+            is CalcResult.Err -> return errLocalized(
                 ErrorKind.Syntax,
                 "The second equation could not be read: ${parsed.error.message}",
+                EngineErrorKeysAlgebra.SYSTEM_SECOND_EQUATION_UNREADABLE,
+                parsed.error.message,
             )
         }
 
@@ -74,16 +82,21 @@ object SystemSolver {
             else -> method
         }
         if (chosen != SystemMethod.Automatic && chosen !in available) {
-            return err(
+            val availableText = available.joinToString(", ") { it.label }
+            return errLocalized(
                 ErrorKind.Domain,
                 "${chosen.label} does not apply to this system. " +
                     "The methods that do are: " +
-                    available.joinToString(", ") { it.label },
+                    availableText,
+                EngineErrorKeysAlgebra.SYSTEM_METHOD_NOT_APPLICABLE,
+                chosen.label, availableText,
             )
         }
 
         return when (chosen) {
-            SystemMethod.Automatic -> err(ErrorKind.Domain, "No method was chosen.")
+            SystemMethod.Automatic -> errLocalized(
+                ErrorKind.Domain, "No method was chosen.", EngineErrorKeysAlgebra.SYSTEM_NO_METHOD_CHOSEN,
+            )
             SystemMethod.Cramer -> cramer(
                 first, second, equation1, equation2, available, variableX, variableY,
             )
@@ -297,7 +310,11 @@ object SystemSolver {
         // y = (the rest) ÷ (the coefficient of y), with the sign moved over.
         val rest = solved.minus(BivariatePolynomial(y = solved.y)).negate()
         val yInX = rest.divide(solved.y).valueOrNull()
-            ?: return err(ErrorKind.Domain, "That equation cannot be solved for $variableY")
+            ?: return errLocalized(
+            ErrorKind.Domain,
+            "That equation cannot be solved for $variableY",
+            EngineErrorKeysAlgebra.SYSTEM_EQUATION_NOT_SOLVABLE_FOR_Y, variableY,
+        )
         steps.add(
             "Take the $solvedName equation and solve it for $variableY: " +
                 "$variableY = ${yInX.format(variableX, variableY)}",
@@ -392,16 +409,20 @@ object SystemSolver {
                     "${if (useY) variableY else variableX} terms are the same",
             )
             val scaled = first.multiply(BivariatePolynomial(constant = factor)).valueOrNull()
-                ?: return err(ErrorKind.Domain, "That system is not one the solver reaches")
+                ?: return errLocalized(
+                ErrorKind.Domain, "That system is not one the solver reaches",
+                EngineErrorKeysAlgebra.SYSTEM_NOT_REACHED,
+            )
             val combined = scaled - second
-            val polynomial = combined.withoutY()
+            val eliminatedX = !useY
+            val polynomial = if (eliminatedX) combined.withoutX() else combined.withoutY()
             steps.add(
-                "Subtract the second equation: the ${if (useY) variableY else variableX} " +
+                "Subtract the second equation: the ${if (eliminatedX) variableX else variableY} " +
                     "terms cancel, leaving ${polynomial.format(variableX, variableY)} = 0",
             )
             return finishPolynomial(
                 polynomial, steps, first, second, equation1, equation2, available,
-                SystemMethod.Elimination, variableX, variableY,
+                SystemMethod.Elimination, variableX, variableY, eliminatedX = eliminatedX,
             )
         }
 
@@ -475,10 +496,18 @@ object SystemSolver {
         }
         val firstY = first.minus(BivariatePolynomial(y = first.y)).negate()
             .divide(first.y).valueOrNull()
-            ?: return err(ErrorKind.Domain, "That equation cannot be solved for $variableY")
+            ?: return errLocalized(
+            ErrorKind.Domain,
+            "That equation cannot be solved for $variableY",
+            EngineErrorKeysAlgebra.SYSTEM_EQUATION_NOT_SOLVABLE_FOR_Y, variableY,
+        )
         val secondY = second.minus(BivariatePolynomial(y = second.y)).negate()
             .divide(second.y).valueOrNull()
-            ?: return err(ErrorKind.Domain, "That equation cannot be solved for $variableY")
+            ?: return errLocalized(
+            ErrorKind.Domain,
+            "That equation cannot be solved for $variableY",
+            EngineErrorKeysAlgebra.SYSTEM_EQUATION_NOT_SOLVABLE_FOR_Y, variableY,
+        )
         steps.add(
             "The first equation gives $variableY = ${firstY.format(variableX, variableY)}",
         )
@@ -510,15 +539,23 @@ object SystemSolver {
         method: SystemMethod,
         variableX: String,
         variableY: String,
+        eliminatedX: Boolean = false,
     ): CalcResult<SystemAnswer> {
+        val solvedVariable = if (eliminatedX) variableY else variableX
+        val otherVariable = if (eliminatedX) variableX else variableY
+        val quadraticCoefficient = if (eliminatedX) polynomial.y2 else polynomial.x2
+        val linearCoefficient = if (eliminatedX) polynomial.y else polynomial.x
         val roots: List<BigDecimal>
         when {
-            polynomial.x2.signum() != 0 -> {
+            quadraticCoefficient.signum() != 0 -> {
                 val solvedQuadratic = EquationEngine.solveQuadratic(
-                    polynomial.x2, polynomial.x, polynomial.constant,
+                    quadraticCoefficient, linearCoefficient, polynomial.constant, solvedVariable,
                 )
                 val value = solvedQuadratic.valueOrNull()
-                    ?: return err(ErrorKind.Domain, "That polynomial could not be solved")
+                    ?: return errLocalized(
+                    ErrorKind.Domain, "That polynomial could not be solved",
+                    EngineErrorKeysAlgebra.SYSTEM_POLYNOMIAL_NOT_SOLVED,
+                )
                 steps.add(
                     "It is a quadratic: the discriminant is " +
                         "${plain(value.discriminant ?: BigDecimal.ZERO)}, so " +
@@ -527,9 +564,9 @@ object SystemSolver {
                 )
                 roots = value.realRoots
             }
-            polynomial.x.signum() != 0 -> {
-                steps.add("It is a linear equation in $variableX")
-                roots = listOf(polynomial.constant.negate().divide(polynomial.x, CTX))
+            linearCoefficient.signum() != 0 -> {
+                steps.add("It is a linear equation in $solvedVariable")
+                roots = listOf(polynomial.constant.negate().divide(linearCoefficient, CTX))
             }
             else -> {
                 if (polynomial.constant.signum() != 0) {
@@ -537,7 +574,7 @@ object SystemSolver {
                     // left: the reduced equation is false for every x.
                     steps.add(
                         "Everything cancels except ${plain(polynomial.constant)} = 0, " +
-                            "which is false for every $variableX",
+                            "which is false for every $solvedVariable",
                     )
                     return ok(
                         SystemAnswer(
@@ -588,11 +625,23 @@ object SystemSolver {
                 ),
             )
         }
-        // The second unknown comes from the equation that is linear in it. If
-        // neither equation mentions it, it is free and must not be divided by.
-        val linear = if (first.y.signum() != 0) first else if (second.y.signum() != 0) second else null
+        // Recover the other unknown from an original equation that is linear in
+        // it. The reduced polynomial may be in y when x was eliminated.
+        val linear = if (eliminatedX) {
+            when {
+                first.x.signum() != 0 -> first
+                second.x.signum() != 0 -> second
+                else -> null
+            }
+        } else {
+            when {
+                first.y.signum() != 0 -> first
+                second.y.signum() != 0 -> second
+                else -> null
+            }
+        }
         if (linear == null) {
-            steps.add("Neither equation contains $variableY, so $variableY is not determined")
+            steps.add("Neither equation contains $otherVariable, so $otherVariable is not determined")
             return ok(
                 SystemAnswer(
                     method = method,
@@ -601,20 +650,31 @@ object SystemSolver {
                     solutions = emptyList(),
                     steps = steps,
                     verification = emptyList(),
-                    notes = listOf("Each root of the reduced equation works for every $variableY"),
-                    message = "Infinitely many solutions ($variableY is not determined)",
+                    notes = listOf("Each root of the reduced equation works for every $otherVariable"),
+                    message = "Infinitely many solutions ($otherVariable is not determined)",
                     equation1 = equation1,
                     equation2 = equation2,
                 ),
             )
         }
-        val numerator = linear.minus(BivariatePolynomial(y = linear.y)).negate()
+        val coefficient = if (eliminatedX) linear.x else linear.y
+        val removedTerm = if (eliminatedX) {
+            BivariatePolynomial(x = coefficient)
+        } else {
+            BivariatePolynomial(y = coefficient)
+        }
+        val numerator = linear.minus(removedTerm).negate()
         val solutions = mutableListOf<Pair<BigDecimal, BigDecimal>>()
         for (root in roots) {
-            val y = numerator.evaluate(root, BigDecimal.ZERO)
-                .divide(linear.y, CTX)
-            solutions.add(root to y)
-            steps.add("$variableX = ${plain(round(root))} gives $variableY = ${plain(round(y))}")
+            if (eliminatedX) {
+                val x = numerator.evaluate(BigDecimal.ZERO, root).divide(coefficient, CTX)
+                solutions.add(x to root)
+                steps.add("$variableY = ${plain(round(root))} gives $variableX = ${plain(round(x))}")
+            } else {
+                val y = numerator.evaluate(root, BigDecimal.ZERO).divide(coefficient, CTX)
+                solutions.add(root to y)
+                steps.add("$variableX = ${plain(round(root))} gives $variableY = ${plain(round(y))}")
+            }
         }
         val verification = verify(first, second, solutions, variableX, variableY)
         steps.addAll(verification)
@@ -674,6 +734,10 @@ object SystemSolver {
     private fun BivariatePolynomial.withoutY(): BivariatePolynomial =
         BivariatePolynomial(x2 = x2, x = x, constant = constant)
 
+    /** The polynomial with the first unknown taken out. */
+    private fun BivariatePolynomial.withoutX(): BivariatePolynomial =
+        BivariatePolynomial(y2 = y2, y = y, constant = constant)
+
     /**
      * Reads an equation into a polynomial: the left side minus the right.
      */
@@ -684,7 +748,9 @@ object SystemSolver {
     ): CalcResult<BivariatePolynomial> {
         val parts = text.split('=')
         if (parts.size != 2) {
-            return err(ErrorKind.Syntax, "Include one \"=\" sign")
+            return errLocalized(
+            ErrorKind.Syntax, "Include one \"=\" sign", EngineErrorKeysAlgebra.SYSTEM_INCLUDE_ONE_EQUALS,
+        )
         }
         return try {
             val left = BivariateParser(
@@ -699,9 +765,20 @@ object SystemSolver {
             ).parse()
             ok(left - right)
         } catch (failure: EqParseException) {
-            err(ErrorKind.Syntax, failure.message ?: "The equation could not be read")
+            if (failure.errorKey == null) {
+                err(ErrorKind.Syntax, failure.message ?: "The equation could not be read")
+            } else {
+                errLocalized(
+                    ErrorKind.Syntax,
+                    failure.message ?: "The equation could not be read",
+                    failure.errorKey,
+                    *failure.errorArgs.toTypedArray(),
+                )
+            }
         } catch (_: StackOverflowError) {
-            err(ErrorKind.Syntax, "The equation is nested too deeply")
+            errLocalized(
+            ErrorKind.Syntax, "The equation is nested too deeply", EngineErrorKeysAlgebra.SYSTEM_NESTED_TOO_DEEPLY,
+        )
         }
     }
 
@@ -736,7 +813,7 @@ internal class BivariateParser(
     private inline fun <T> deeper(block: () -> T): T {
         nestingDepth++
         if (nestingDepth > MAX_NESTING_DEPTH) {
-            throw EqParseException("The equation is nested too deeply")
+            throw EqParseException("The equation is nested too deeply", errorKey = EngineErrorKeysAlgebra.COMMON_EXPRESSION_NESTED_TOO_DEEPLY)
         }
         return try {
             block()
@@ -750,9 +827,9 @@ internal class BivariateParser(
     private fun advance(): EqToken = tokens[position++]
 
     fun parse(): BivariatePolynomial {
-        if (peek() == EqToken.End) throw EqParseException("The expression is empty")
+        if (peek() == EqToken.End) throw EqParseException("The expression is empty", errorKey = EngineErrorKeysAlgebra.COMMON_EXPRESSION_EMPTY)
         val result = parseSum()
-        if (peek() != EqToken.End) throw EqParseException("There is more in the expression")
+        if (peek() != EqToken.End) throw EqParseException("There is more in the expression", errorKey = EngineErrorKeysAlgebra.SYSTEM_MORE_IN_EXPRESSION)
         return result
     }
 
@@ -785,7 +862,7 @@ internal class BivariateParser(
                     advance()
                     val right = parsePower()
                     if (!right.isConstant) {
-                        throw EqParseException("Only a number can be divided by")
+                        throw EqParseException("Only a number can be divided by", errorKey = EngineErrorKeysAlgebra.SYSTEM_ONLY_NUMBER_DIVIDED_BY)
                     }
                     result = divideOrFail(result, right.constant)
                 }
@@ -812,14 +889,14 @@ internal class BivariateParser(
             advance()
             val exponent = when (val token = advance()) {
                 is EqToken.Number -> token.text.toIntOrNull()
-                    ?: throw EqParseException("The exponent is not a whole number")
-                else -> throw EqParseException("The exponent is not a number")
+                    ?: throw EqParseException("The exponent is not a whole number", errorKey = EngineErrorKeysAlgebra.SYSTEM_EXPONENT_NOT_WHOLE_NUMBER)
+                else -> throw EqParseException("The exponent is not a number", errorKey = EngineErrorKeysAlgebra.SYSTEM_EXPONENT_NOT_NUMBER)
             }
             return when (exponent) {
                 0 -> BivariatePolynomial(constant = BigDecimal.ONE)
                 1 -> base
                 2 -> multiplyOrFail(base, base)
-                else -> throw EqParseException("Only exponents 0, 1 and 2 are supported")
+                else -> throw EqParseException("Only exponents 0, 1 and 2 are supported", errorKey = EngineErrorKeysAlgebra.COMMON_EXPONENTS_ONLY_0_1_2)
             }
         }
         return base
@@ -829,23 +906,23 @@ internal class BivariateParser(
         return when (val token = advance()) {
             is EqToken.Number -> {
                 val value = token.text.replace(",", "").toBigDecimalOrNull()
-                    ?: throw EqParseException("\"${token.text}\" is not a number")
+                    ?: throw EqParseException("\"${token.text}\" is not a number", errorKey = EngineErrorKeysAlgebra.SYSTEM_NUMBER_NOT_NUMBER, errorArgs = listOf(token.text))
                 BivariatePolynomial(constant = value)
             }
             is EqToken.Name -> when (token.text) {
                 variableX -> BivariatePolynomial(x = BigDecimal.ONE)
                 variableY -> BivariatePolynomial(y = BigDecimal.ONE)
-                else -> throw EqParseException("\"${token.text}\" is not an unknown")
+                else -> throw EqParseException("\"${token.text}\" is not an unknown", errorKey = EngineErrorKeysAlgebra.SYSTEM_NAME_NOT_UNKNOWN, errorArgs = listOf(token.text))
             }
             is EqToken.Plus -> deeper { parseFactor() }
             is EqToken.Minus -> deeper { parseFactor() }.negate()
             is EqToken.LParen -> {
                 val result = deeper { parseSum() }
-                if (peek() !is EqToken.RParen) throw EqParseException("A bracket is not closed")
+                if (peek() !is EqToken.RParen) throw EqParseException("A bracket is not closed", errorKey = EngineErrorKeysAlgebra.SYSTEM_BRACKET_NOT_CLOSED)
                 advance()
                 result
             }
-            else -> throw EqParseException("The expression is not complete")
+            else -> throw EqParseException("The expression is not complete", errorKey = EngineErrorKeysAlgebra.SYSTEM_EXPRESSION_NOT_COMPLETE)
         }
     }
 
@@ -853,11 +930,11 @@ internal class BivariateParser(
         left: BivariatePolynomial,
         right: BivariatePolynomial,
     ): BivariatePolynomial = left.multiply(right).valueOrNull()
-        ?: throw EqParseException("That expression is of too high a degree")
+        ?: throw EqParseException("That expression is of too high a degree", errorKey = EngineErrorKeysAlgebra.SYSTEM_EXPRESSION_TOO_HIGH_DEGREE)
 
     private fun divideOrFail(
         left: BivariatePolynomial,
         divisor: BigDecimal,
     ): BivariatePolynomial = left.divide(divisor).valueOrNull()
-        ?: throw EqParseException("Division by zero")
+        ?: throw EqParseException("Division by zero", errorKey = EngineErrorKeysAlgebra.COMMON_DIVISION_BY_ZERO)
 }

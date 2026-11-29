@@ -1,0 +1,262 @@
+package com.calcsuite.data
+
+import android.content.Context
+import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.Locale
+import java.util.UUID
+
+/** A named, immutable-by-id snapshot of one circuit. */
+data class CircuitPreset(
+    val id: String,
+    val toolId: String,
+    val name: String,
+    /** Circuit codec v2 text (an older v1 payload is read but never rewritten here). */
+    val encoded: String,
+    val createdAt: Long,
+    val updatedAt: Long,
+)
+
+/**
+ * Reading stored presets distinguishes no presets from a damaged document, and
+ * also reports individual records that had to be skipped. Treat damage as an
+ * empty list would let the next write silently erase recoverable data.
+ */
+sealed interface PresetDecode {
+    data class Valid(val presets: List<CircuitPreset>, val skipped: Int) : PresetDecode
+    data object Empty : PresetDecode
+    data object Corrupt : PresetDecode
+}
+
+/** Failures a preset operation can report to the UI. */
+enum class PresetError { SIZE, COUNT, IO, DECODE }
+
+/** Result of one committed preset write. */
+sealed interface PresetWriteResult {
+    data object Saved : PresetWriteResult
+    data class Failed(val error: PresetError) : PresetWriteResult
+}
+
+/**
+ * Persists named circuit snapshots as a JSON array inside the shared
+ * `calcsuite` DataStore. Array position is display order: index 0 is the most
+ * recently saved or renamed preset. Identity is always the generated [id], so
+ * a rename or an overwrite can never create a duplicate record.
+ */
+class CircuitPresetRepository(context: Context) {
+
+    private val store = context.appDataStore
+
+    /** Presets belonging to one tool, newest-updated first. */
+    fun presets(toolId: String): Flow<List<CircuitPreset>> = store.data.map { prefs ->
+        when (val decoded = PresetDocument.decodeChecked(prefs[KEY_PRESETS] ?: "")) {
+            is PresetDecode.Valid -> decoded.presets.filter { it.toolId == toolId }
+            else -> emptyList()
+        }
+    }.catch { e ->
+        if (e is CancellationException) throw e
+        emit(emptyList())
+    }
+
+    /** True when the stored document is unreadable or lost some records. */
+    val corrupt: Flow<Boolean> = store.data.map { prefs ->
+        when (val decoded = PresetDocument.decodeChecked(prefs[KEY_PRESETS] ?: "")) {
+            is PresetDecode.Valid -> decoded.skipped > 0
+            is PresetDecode.Corrupt -> true
+            PresetDecode.Empty -> false
+        }
+    }.catch { e ->
+        if (e is CancellationException) throw e
+        emit(false)
+    }
+
+    /**
+     * Save a new preset or overwrite the one with the same (case-insensitive)
+     * name. An overwrite keeps the original id and creation time and moves the
+     * row to the front.
+     */
+    suspend fun saveAs(toolId: String, name: String, encoded: String, now: Long): PresetWriteResult =
+        write { prefs, current ->
+            val normalized = PresetNames.normalize(name)
+            val key = normalized.lowercase(Locale.ROOT)
+            val existing = current.indexOfFirst {
+                it.toolId == toolId && it.name.lowercase(Locale.ROOT) == key
+            }
+            if (existing >= 0) {
+                val old = current[existing]
+                listOf(old.copy(name = normalized, encoded = encoded, updatedAt = now)) +
+                    current.filterIndexed { i, _ -> i != existing }
+            } else {
+                listOf(
+                    CircuitPreset(
+                        id = UUID.randomUUID().toString(),
+                        toolId = toolId,
+                        name = normalized,
+                        encoded = encoded,
+                        createdAt = now,
+                        updatedAt = now,
+                    ),
+                ) + current
+            }
+        }
+
+    /** Rename in place by id, keeping the circuit and both original times. */
+    suspend fun rename(id: String, name: String, now: Long): PresetWriteResult =
+        write { _, current ->
+            val index = current.indexOfFirst { it.id == id }
+            if (index < 0) {
+                current
+            } else {
+                val old = current[index]
+                listOf(old.copy(name = PresetNames.normalize(name), updatedAt = now)) +
+                    current.filterIndexed { i, _ -> i != index }
+            }
+        }
+
+    /** Remove one record by id. Other records keep their order. */
+    suspend fun remove(id: String): PresetWriteResult =
+        write { _, current -> current.filterNot { it.id == id } }
+
+    /** Test/setup helper: forget every preset and any quarantined copy. */
+    suspend fun clear() = store.edit { prefs ->
+        prefs.remove(KEY_PRESETS)
+        prefs.remove(KEY_PRESETS_BACKUP)
+    }
+
+    /** Discards the quarantined copy after the person has been warned. */
+    suspend fun discardBackup() = store.edit { prefs -> prefs.remove(KEY_PRESETS_BACKUP) }
+
+    /**
+     * One atomic read-modify-write. Callers serialize these with a Mutex so a
+     * save and a rename issued in quick succession cannot interleave at the
+     * flow level. Cancellation is always rethrown; other failures are visible.
+     */
+    private suspend fun write(
+        transform: (MutablePreferences, List<CircuitPreset>) -> List<CircuitPreset>,
+    ): PresetWriteResult = try {
+        var result: PresetWriteResult = PresetWriteResult.Failed(PresetError.IO)
+        store.edit { prefs ->
+            val raw = prefs[KEY_PRESETS] ?: ""
+            val decoded = PresetDocument.decodeChecked(raw)
+            if (decoded is PresetDecode.Corrupt) quarantine(prefs, raw)
+            val current = (decoded as? PresetDecode.Valid)?.presets.orEmpty()
+            val updated = transform(prefs, current)
+            if (updated.size > PresetLimits.MAX_PRESETS) {
+                result = PresetWriteResult.Failed(PresetError.COUNT)
+                return@edit
+            }
+            val json = PresetDocument.encode(updated)
+            if (!PresetLimits.jsonWithinLimit(json)) {
+                result = PresetWriteResult.Failed(PresetError.SIZE)
+                return@edit
+            }
+            prefs[KEY_PRESETS] = json
+            result = PresetWriteResult.Saved
+        }
+        result
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        PresetWriteResult.Failed(PresetError.IO)
+    }
+
+    private fun quarantine(prefs: MutablePreferences, raw: String) {
+        PresetDocument.quarantineRaw(raw)?.let { prefs[KEY_PRESETS_BACKUP] = it }
+    }
+
+    companion object {
+        private val KEY_PRESETS = stringPreferencesKey("circuit_presets_v1")
+        private val KEY_PRESETS_BACKUP = stringPreferencesKey("circuit_presets_v1_corrupt_backup")
+    }
+}
+
+/** JSON document codec and validation for presets. Pure JVM code. */
+object PresetDocument {
+
+    /** Field names are the full property names so a backup stays readable. */
+    fun encode(presets: List<CircuitPreset>): String {
+        val array = JSONArray()
+        presets.forEach { p ->
+            array.put(
+                JSONObject().apply {
+                    put("id", p.id)
+                    put("toolId", p.toolId)
+                    put("name", p.name)
+                    put("encoded", p.encoded)
+                    put("createdAt", p.createdAt)
+                    put("updatedAt", p.updatedAt)
+                },
+            )
+        }
+        return array.toString()
+    }
+
+    /**
+     * Read stored presets, keeping an empty list separate from a document that
+     * could not be decoded. A bad record is skipped (and counted) rather than
+     * poisoning the rest of the list; a bad document is reported as corrupt.
+     * A corrupt `encoded` is deliberately not checked here: it is checked when
+     * the preset is opened, so a codec regression cannot erase the row.
+     */
+    fun decodeChecked(json: String): PresetDecode {
+        if (json.isBlank()) return PresetDecode.Empty
+        if (!PresetLimits.jsonWithinLimit(json)) return PresetDecode.Corrupt
+        return try {
+            val array = JSONArray(json)
+            val presets = ArrayList<CircuitPreset>(minOf(array.length(), PresetLimits.MAX_PRESETS))
+            val ids = HashSet<String>()
+            var skipped = 0
+            for (i in 0 until array.length()) {
+                if (presets.size >= PresetLimits.MAX_PRESETS) {
+                    skipped++
+                    continue
+                }
+                val obj = array.optJSONObject(i)
+                val preset = if (obj == null) null else readPreset(obj)
+                if (preset == null || !ids.add(preset.id)) {
+                    skipped++
+                    continue
+                }
+                presets.add(preset)
+            }
+            PresetDecode.Valid(presets, skipped)
+            // Deeply nested JSON can exhaust the stack; that is unreadable too.
+        } catch (_: StackOverflowError) {
+            PresetDecode.Corrupt
+        } catch (_: Exception) {
+            PresetDecode.Corrupt
+        }
+    }
+
+    /** A raw document worth keeping, or null when it is blank or too large. */
+    fun quarantineRaw(raw: String): String? =
+        raw.takeIf { it.isNotBlank() && it.length <= PresetLimits.MAX_BACKUP_RAW_LENGTH }
+
+    /** Only well-formed records survive; null means skip this one. */
+    private fun readPreset(obj: JSONObject): CircuitPreset? {
+        val id = obj.optString("id")
+        if (id.isBlank() || id.length > 128) return null
+        val toolId = obj.optString("toolId")
+        if (!CircuitLimits.isValidToolId(toolId)) return null
+        val name = PresetNames.normalize(obj.optString("name"))
+        if (name.isEmpty() || name.length > PresetLimits.MAX_NAME_LENGTH) return null
+        if (name.any { Character.isISOControl(it) }) return null
+        val encoded = obj.optString("encoded")
+        if (encoded.isBlank() || !PresetLimits.encodedWithinLimit(encoded)) return null
+        val createdAt = obj.optLong("createdAt", -1L)
+        val updatedAt = obj.optLong("updatedAt", -1L)
+        if (createdAt !in 1L..MAX_PLAUSIBLE_TIMESTAMP) return null
+        if (updatedAt !in 1L..MAX_PLAUSIBLE_TIMESTAMP) return null
+        return CircuitPreset(id, toolId, name, encoded, createdAt, updatedAt)
+    }
+
+    /** Roughly year 5138; anything beyond this is a damaged timestamp. */
+    private const val MAX_PLAUSIBLE_TIMESTAMP = 100_000_000_000_000L
+}

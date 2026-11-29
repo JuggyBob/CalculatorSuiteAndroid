@@ -94,6 +94,24 @@ class FourierRobustnessTest {
         )
     }
 
+    @Test fun theRecordIntervalMustBeFiniteAndPositive() {
+        val samples = doubleArrayOf(1.0, 0.0, -1.0, 0.0)
+        assertNull(FourierEngine.transformOrNull(samples, 0.0))
+        assertNull(FourierEngine.transformOrNull(samples, -1.0))
+        assertNull(FourierEngine.transformOrNull(samples, Double.POSITIVE_INFINITY))
+        assertThrows(IllegalArgumentException::class.java) {
+            FourierEngine.transform(samples, 0.0)
+        }
+    }
+
+    @Test fun upperHalfBinsAreNegativeFrequencies() {
+        val even = FourierEngine.transform(doubleArrayOf(1.0, 0.0, -1.0, 0.0), 2.0)
+        assertEquals(-0.5, even.bins[3].frequency, 1e-12)
+        val odd = FourierEngine.transform(DoubleArray(5) { 0.0 }, 1.0)
+        assertEquals(-2.0, odd.bins[3].frequency, 1e-12)
+        assertEquals(-1.0, odd.bins[4].frequency, 1e-12)
+    }
+
     @Test fun theLegacyThrowingOverloadsStillThrowForBadInput() {
         assertThrows(IllegalArgumentException::class.java) {
             FourierEngine.transform(DoubleArray(FourierEngine.MAX_SAMPLES + 1))

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared finance strings -->
+    <string name="tools_finance_error_valid_number">Введите корректное число</string>
+    <string name="tools_finance_error_valid_amount">Введите корректную сумму</string>
+    <string name="tools_finance_error_valid_rate">Введите корректную ставку</string>
+    <string name="tools_finance_error_valid_percentage">Введите корректный процент</string>
+    <string name="tools_finance_error_whole_number">Введите целое число</string>
+    <string name="tools_finance_error_amount_negative">Сумма не должна быть отрицательной</string>
+    <string name="tools_finance_error_rate_negative">Ставка не должна быть отрицательной</string>
+    <string name="tools_finance_principal">Основная сумма</string>
+    <string name="tools_finance_interest_label">Проценты</string>
+    <string name="tools_finance_annual_interest_rate">Годовая процентная ставка</string>
+    <string name="tools_finance_total">Итого</string>
+    <string name="tools_finance_breakdown">Разбивка</string>
+    <string name="tools_finance_all">Все</string>
+    <string name="tools_finance_unit_years">лет</string>
+    <string name="tools_finance_unit_months">месяцев</string>
+    <string name="tools_finance_duration_years">Годы</string>
+    <string name="tools_finance_duration_months">Месяцы</string>
+
+    <!-- Currency converter -->
+    <string name="tools_finance_currency_error_rates_unavailable">Курсы пока недоступны — нажмите «Обновить», чтобы загрузить их</string>
+    <string name="tools_finance_currency_from">Из</string>
+    <string name="tools_finance_currency_to">В</string>
+    <string name="tools_finance_currency_search_placeholder">Поиск по коду, названию или символу</string>
+    <string name="tools_finance_currency_swap_cd">Поменять валюты местами</string>
+    <string name="tools_finance_currency_amount">Сумма</string>
+    <string name="tools_finance_currency_converted_amount">Сконвертированная сумма</string>
+    <plurals name="tools_finance_currency_settled_to">
+        <item quantity="one">Округлено до %1$d знака после запятой для %2$s</item>
+        <item quantity="few">Округлено до %1$d знаков после запятой для %2$s</item>
+        <item quantity="many">Округлено до %1$d знаков после запятой для %2$s</item>
+        <item quantity="other">Округлено до %1$d знака после запятой для %2$s</item>
+    </plurals>
+    <string name="tools_finance_currency_rate_label">1 %1$s =</string>
+    <string name="tools_finance_currency_rate">Курс</string>
+    <string name="tools_finance_currency_full_precision_rate">Курс с полной точностью</string>
+    <string name="tools_finance_currency_rate_data">Данные о курсе</string>
+    <string name="tools_finance_currency_last_updated">Последнее обновление</string>
+    <string name="tools_finance_currency_fetched">Загружено</string>
+    <string name="tools_finance_currency_provider_update">Обновление у поставщика</string>
+    <string name="tools_finance_currency_source">Источник</string>
+    <string name="tools_finance_currency_rates_stale">Курсы от %1$s — нажмите «Обновить» для актуальных курсов</string>
+    <string name="tools_finance_currency_cached_rates">Показаны сохранённые курсы, загруженные %1$s.</string>
+    <string name="tools_finance_currency_no_cached_rates">Сохранённых курсов пока нет. Нажмите «Обновить», чтобы загрузить справочные курсы (нужен интернет).</string>
+    <string name="tools_finance_currency_refreshing">Обновление…</string>
+    <string name="tools_finance_currency_refresh">Обновить</string>
+    <string name="tools_finance_currency_keeping_rates">Во время загрузки показываются текущие курсы…</string>
+    <string name="tools_finance_currency_reference_rates_note">Это справочные курсы, публикуемые ежедневно только для информации. Банки, карты и службы переводов добавляют свою маржу и комиссии, поэтому фактический курс будет отличаться.</string>
+
+    <!-- Interest -->
+    <string name="tools_finance_error_principal_required">Введите основную сумму</string>
+    <string name="tools_finance_error_principal_negative">Основная сумма не должна быть отрицательной</string>
+    <string name="tools_finance_error_rate_required">Введите процентную ставку</string>
+    <string name="tools_finance_error_duration_required">Введите длительность</string>
+    <string name="tools_finance_error_duration_negative">Длительность не должна быть отрицательной</string>
+    <string name="tools_finance_error_contribution_negative">Взнос не должен быть отрицательным</string>
+    <string name="tools_finance_interest_type">Тип начисления процентов</string>
+    <string name="tools_finance_interest_duration">Длительность</string>
+    <string name="tools_finance_interest_duration_unit">Единица длительности</string>
+    <string name="tools_finance_interest_compounding">Капитализация процентов</string>
+    <string name="tools_finance_interest_regular_contributions">Регулярные взносы</string>
+    <string name="tools_finance_interest_contribution_amount">Размер взноса</string>
+    <string name="tools_finance_interest_contribution_frequency">Частота взносов</string>
+    <string name="tools_finance_interest_timing_end">В конце периода</string>
+    <string name="tools_finance_interest_timing_beginning">В начале</string>
+    <string name="tools_finance_interest_contribution_timing">Время взноса</string>
+    <string name="tools_finance_interest_timing_note">Взносы в начале периода приносят проценты за один дополнительный период (аннуитет авансом).</string>
+    <string name="tools_finance_interest_final_amount">Итоговая сумма</string>
+    <string name="tools_finance_interest_caption_simple">Простые проценты: линейный рост без капитализации</string>
+    <string name="tools_finance_interest_caption_compound">%1$s, капитализация: %2$s</string>
+    <string name="tools_finance_interest_caption_compound_contrib">%1$s, капитализация: %2$s плюс регулярные взносы</string>
+    <string name="tools_finance_interest_summary">Сводка</string>
+    <string name="tools_finance_interest_earned">Начисленные проценты</string>
+    <string name="tools_finance_interest_total_contributed">Всего взносов</string>
+    <string name="tools_finance_interest_ear">EAR / APY</string>
+    <string name="tools_finance_interest_compounding_periods">Периоды капитализации</string>
+    <string name="tools_finance_interest_approx_note">≈ Непрерывная капитализация или дробное число периодов не имеет точного десятичного значения; последний шаг выполняется с двойной точностью. Целые периоды остаются точными.</string>
+    <string name="tools_finance_interest_comparison_title">Простые и сложные проценты (без взносов)</string>
+    <string name="tools_finance_interest_simple_interest">Простые проценты</string>
+    <string name="tools_finance_interest_compound_interest">Сложные проценты</string>
+    <string name="tools_finance_interest_difference">Разница</string>
+    <string name="tools_finance_interest_growth_title">Рост с течением времени</string>
+    <string name="tools_finance_interest_growth_with_contrib_title">Рост с течением времени (со взносами)</string>
+    <plurals name="tools_finance_interest_after_years">
+        <item quantity="one">Через %1$d год</item>
+        <item quantity="few">Через %1$d года</item>
+        <item quantity="many">Через %1$d лет</item>
+        <item quantity="other">Через %1$d года</item>
+    </plurals>
+    <string name="tools_finance_interest_note">Проценты капитализируются с двадцатиразрядной десятичной арифметикой; правила начисления процентов и налоги в вашем банке могут отличаться, инфляция не учитывается.</string>
+    <string name="tools_finance_interest_saved_simple">%1$s под %2$s%% на %3$s %4$s, простые</string>
+    <string name="tools_finance_interest_saved_compound">%1$s под %2$s%% на %3$s %4$s, %5$s</string>
+
+    <!-- Loan -->
+    <string name="tools_finance_loan_monthly">Ежемесячно</string>
+    <string name="tools_finance_loan_semi_monthly">Дважды в месяц</string>
+    <string name="tools_finance_loan_bi_weekly">Раз в две недели</string>
+    <string name="tools_finance_loan_weekly">Еженедельно</string>
+    <string name="tools_finance_loan_quarterly">Ежеквартально</string>
+    <string name="tools_finance_loan_semi_annual">Раз в полгода</string>
+    <string name="tools_finance_loan_annual">Ежегодно</string>
+    <string name="tools_finance_loan_custom">Своя…</string>
+    <string name="tools_finance_unit_per_month">в месяц</string>
+    <string name="tools_finance_unit_twice_a_month">дважды в месяц</string>
+    <string name="tools_finance_unit_every_2_weeks">каждые 2 недели</string>
+    <string name="tools_finance_unit_per_week">в неделю</string>
+    <string name="tools_finance_unit_per_quarter">в квартал</string>
+    <string name="tools_finance_unit_per_half_year">каждые полгода</string>
+    <string name="tools_finance_unit_per_year">в год</string>
+    <string name="tools_finance_unit_per_period">за период</string>
+    <string name="tools_finance_loan_error_amount_required">Введите сумму кредита</string>
+    <string name="tools_finance_loan_error_principal_positive">Основная сумма должна быть больше нуля</string>
+    <string name="tools_finance_loan_error_rate_required">Введите годовую процентную ставку</string>
+    <string name="tools_finance_loan_error_rate_negative">Процентная ставка не должна быть отрицательной</string>
+    <string name="tools_finance_loan_error_term_required">Введите срок</string>
+    <string name="tools_finance_loan_error_valid_years">Введите корректное число лет</string>
+    <string name="tools_finance_loan_error_term_positive">Срок должен быть больше нуля</string>
+    <string name="tools_finance_loan_error_payments_required">Введите количество платежей</string>
+    <string name="tools_finance_loan_error_at_least_one_payment">По кредиту должен быть хотя бы один платёж</string>
+    <string name="tools_finance_loan_error_ppy_required">Введите количество платежей в год</string>
+    <string name="tools_finance_loan_error_ppy_range">От 1 до 366</string>
+    <string name="tools_finance_loan_error_extra_negative">Дополнительный платёж не должен быть отрицательным</string>
+    <string name="tools_finance_loan_error_oneoff_negative">Разовый дополнительный платёж не должен быть отрицательным</string>
+    <string name="tools_finance_loan_error_min_one">Должно быть не меньше 1</string>
+    <string name="tools_finance_loan_amount">Сумма кредита</string>
+    <string name="tools_finance_loan_payment_frequency">Частота платежей</string>
+    <string name="tools_finance_loan_payments_per_year">Платежей в год</string>
+    <string name="tools_finance_loan_term_years">Срок в годах</string>
+    <string name="tools_finance_loan_no_of_payments">Число платежей</string>
+    <string name="tools_finance_loan_term">Срок кредита</string>
+    <string name="tools_finance_loan_term_field">Срок</string>
+    <string name="tools_finance_loan_number_of_payments">Количество платежей</string>
+    <string name="tools_finance_loan_extra_payments">Дополнительные платежи</string>
+    <string name="tools_finance_loan_extra_per_payment">Доплата к каждому платежу</string>
+    <string name="tools_finance_loan_oneoff_extra">Разовый дополнительный платёж</string>
+    <string name="tools_finance_loan_oneoff_period">Дополнительный платёж в периоде</string>
+    <string name="tools_finance_loan_scheduled_payment">Плановый платёж</string>
+    <string name="tools_finance_loan_payment_clipboard_label">Платёж</string>
+    <string name="tools_finance_loan_payoff_caption">Погашение за %1$s (%2$d платежей); последний взнос компенсирует округление до центов</string>
+    <string name="tools_finance_loan_totals">Итоги по кредиту</string>
+    <string name="tools_finance_loan_total_paid">Всего выплачено</string>
+    <string name="tools_finance_loan_total_interest">Всего процентов</string>
+    <string name="tools_finance_loan_payoff_time">Время погашения</string>
+    <string name="tools_finance_loan_contractual_payments">Платежи по договору</string>
+    <string name="tools_finance_loan_zero_interest_value" formatted="false">Нет — ставка 0%</string>
+    <string name="tools_finance_loan_final_payment">Последний платёж</string>
+    <string name="tools_finance_loan_extra_effect_title">Влияние дополнительных платежей</string>
+    <string name="tools_finance_loan_interest_saved">Сэкономленные проценты</string>
+    <string name="tools_finance_loan_payoff_shortened">Срок погашения сокращён на</string>
+    <string name="tools_finance_loan_shortened_value">%1$s (%2$d платежей)</string>
+    <string name="tools_finance_loan_without_extras">Без дополнительных платежей</string>
+    <string name="tools_finance_loan_total_interest_unit">всего процентов</string>
+    <string name="tools_finance_loan_step_rate">i = %1$s%% ÷ 100 ÷ %2$d = %3$s за период</string>
+    <string name="tools_finance_loan_step_payments">n = %1$d платежей</string>
+    <string name="tools_finance_loan_step_payment">платёж = P × i ÷ (1 − (1 + i)^−n) = %1$s %2$s</string>
+    <plurals name="tools_finance_loan_schedule_title">
+        <item quantity="one">График амортизации (показана %1$d строка)</item>
+        <item quantity="few">График амортизации (показаны %1$d строки)</item>
+        <item quantity="many">График амортизации (показано %1$d строк)</item>
+        <item quantity="other">График амортизации (показано %1$d строки)</item>
+    </plurals>
+    <string name="tools_finance_loan_show_periods">Показывать периоды</string>
+    <string name="tools_finance_loan_period">Период %1$d</string>
+    <string name="tools_finance_loan_schedule_detail">проц. %1$s · остаток %2$s</string>
+    <string name="tools_finance_loan_saved_base">%1$s под %2$s%% · %3$s · %4$d платежей</string>
+    <string name="tools_finance_loan_saved_extras">%1$s под %2$s%% · %3$s · %4$d платежей с дополнительными платежами</string>
+
+    <!-- Sales tax -->
+    <string name="tools_finance_tax_error_amount_required">Введите сумму</string>
+    <string name="tools_finance_tax_error_rate_required">Введите ставку налога</string>
+    <string name="tools_finance_tax_error_rate_blank">Введите ставку</string>
+    <string name="tools_finance_tax_default_state">Штат</string>
+    <string name="tools_finance_tax_default_city">Город</string>
+    <string name="tools_finance_tax_net_amount">Сумма без налога (до налогообложения)</string>
+    <string name="tools_finance_tax_gross_amount">Сумма с налогом</string>
+    <string name="tools_finance_tax_gross_short">С налогом</string>
+    <string name="tools_finance_tax_net_short">Без налога</string>
+    <string name="tools_finance_tax_add">Добавить налог</string>
+    <string name="tools_finance_tax_extract">Выделить налог</string>
+    <string name="tools_finance_tax_question">Что вы хотите сделать?</string>
+    <string name="tools_finance_tax_split_rate">Разделить ставку на компоненты</string>
+    <string name="tools_finance_tax_split_description">Ставки штата, города и округа — каждая применяется к одной и той же сумме без налога</string>
+    <string name="tools_finance_tax_rate">Ставка налога</string>
+    <string name="tools_finance_tax_components">Компоненты налога</string>
+    <string name="tools_finance_tax_component_name">Название</string>
+    <string name="tools_finance_tax_component_rate">Ставка</string>
+    <string name="tools_finance_tax_remove_component_cd">Удалить компонент %1$d</string>
+    <string name="tools_finance_tax_add_component">Добавить компонент</string>
+    <string name="tools_finance_tax_exact_caption">Точное значение — строки чека ниже округлены до целых центов</string>
+    <string name="tools_finance_tax_exact_caption_components">Точное значение — строки компонентов ниже округлены до целых центов</string>
+    <string name="tools_finance_tax_receipt">Чек</string>
+    <string name="tools_finance_tax_net">Без налога</string>
+    <string name="tools_finance_tax_tax">Налог</string>
+    <string name="tools_finance_tax_rate_applied">Применённая ставка</string>
+    <string name="tools_finance_tax_tax_exact">Налог (точно)</string>
+    <string name="tools_finance_tax_component_row_label">%1$s (%2$s%%)</string>
+    <string name="tools_finance_tax_total_tax">Всего налога</string>
+    <string name="tools_finance_tax_combined_rate">Суммарная ставка</string>
+    <string name="tools_finance_tax_extract_note">При выделении введённая сумма считается включающей налог, и чистая сумма вычисляется как net = gross ÷ (1 + rate): налог уже включён в цену.</string>
+    <string name="tools_finance_tax_disclaimer_note">Правила налогообложения, льготы и округление различаются по странам и магазинам; инструмент выполняет только расчёты и не является налоговой консультацией.</string>
+    <string name="tools_finance_tax_saved_single">%1$s по ставке %2$s%% %3$s</string>
+    <string name="tools_finance_tax_saved_added">добавлен налог</string>
+    <string name="tools_finance_tax_saved_extracted">выделен налог</string>
+    <string name="tools_finance_tax_saved_multiple">%1$s с %2$d компонентами налога %3$s</string>
+    <string name="tools_finance_tax_saved_multiple_added">добавлен</string>
+    <string name="tools_finance_tax_saved_multiple_extracted">выделен</string>
+
+    <!-- Tip -->
+    <string name="tools_finance_tip_error_bill_required">Введите сумму счёта</string>
+    <string name="tools_finance_tip_error_bill_negative">Сумма счёта не должна быть отрицательной</string>
+    <string name="tools_finance_tip_error_tax_negative">Налог не должен быть отрицательным</string>
+    <string name="tools_finance_tip_error_tip_negative">Процент чаевых не должен быть отрицательным</string>
+    <string name="tools_finance_tip_error_people_required">Введите количество человек</string>
+    <string name="tools_finance_tip_error_min_people">Нужен хотя бы один человек</string>
+    <plurals name="tools_finance_tip_error_max_people">
+        <item quantity="one">Не более %1$d человека</item>
+        <item quantity="few">Не более %1$d человек</item>
+        <item quantity="many">Не более %1$d человек</item>
+        <item quantity="other">Не более %1$d человека</item>
+    </plurals>
+    <string name="tools_finance_tip_bill">Счёт (до налога)</string>
+    <string name="tools_finance_tip_tax">Налог (необязательно)</string>
+    <string name="tools_finance_tip_tip">Чаевые</string>
+    <string name="tools_finance_tip_preset">%1$s%%</string>
+    <string name="tools_finance_tip_split_between">Разделить между</string>
+    <string name="tools_finance_tip_on_pre_tax">Чаевые от суммы до налога</string>
+    <string name="tools_finance_tip_pre_tax_description">Выкл.: процент чаевых применяется к сумме счёта + налог</string>
+    <string name="tools_finance_tip_round_total">Округлять итоговую сумму</string>
+    <string name="tools_finance_tip_total_to_pay">Итого к оплате</string>
+    <string name="tools_finance_tip_rounded_caption">Без округления %1$s → после округления %2$s; разницу компенсируют чаевые</string>
+    <string name="tools_finance_tip_caption">Чаевые компенсируют округление до центов; доли ниже складываются точно</string>
+    <string name="tools_finance_tip_bill_row">Счёт</string>
+    <string name="tools_finance_tip_tip_row">Чаевые (%1$s%%)</string>
+    <string name="tools_finance_tip_applied_to">Чаевые от</string>
+    <string name="tools_finance_tip_unit_pre_tax">(до налога)</string>
+    <string name="tools_finance_tip_unit_bill_tax">(счёт + налог)</string>
+    <string name="tools_finance_tip_rounding_adjustment">Корректировка округления</string>
+    <string name="tools_finance_tip_even_split">Поровну</string>
+    <string name="tools_finance_tip_uneven_pill">%1$d из %2$d платят на один цент больше</string>
+    <string name="tools_finance_tip_split_title">Разделить на %1$d</string>
+    <string name="tools_finance_tip_per_person">На человека</string>
+    <string name="tools_finance_tip_tip_per_person">Чаевые на человека</string>
+    <string name="tools_finance_tip_person_row">Человек %1$d — чаевые %2$s</string>
+    <string name="tools_finance_tip_person_clipboard_label">Человек %1$d</string>
+    <string name="tools_finance_tip_note">Практика чаевых различается по странам и заведениям; процент — это ваш выбор, а калькулятор только считает.</string>
+    <string name="tools_finance_tip_saved">%1$s счёт, чаевые %2$s%%, разделено на %3$d человека</string>
+
+    <!-- Unit price -->
+    <string name="tools_finance_unit_price_error_price">Введите корректную цену</string>
+    <string name="tools_finance_unit_price_error_quantity">Введите корректное количество</string>
+    <string name="tools_finance_unit_price_product">Товар %1$d</string>
+    <string name="tools_finance_unit_price_compare_by">Сравнивать цены по</string>
+    <string name="tools_finance_unit_price_dimension_note">Сравнивайте только товары с одной величиной: масса (за kg), объём (за L), количество (за штуку) или длина (за m).</string>
+    <string name="tools_finance_unit_price_name">Название (необязательно)</string>
+    <string name="tools_finance_unit_price_name_placeholder">например, мука</string>
+    <string name="tools_finance_unit_price_remove_cd">Удалить товар %1$d</string>
+    <string name="tools_finance_unit_price_price">Цена</string>
+    <string name="tools_finance_unit_price_quantity">Количество</string>
+    <string name="tools_finance_unit_price_unit">Единица</string>
+    <string name="tools_finance_unit_price_discount">Скидка (необязательно)</string>
+    <string name="tools_finance_unit_price_add_product">Добавить товар</string>
+    <string name="tools_finance_unit_price_empty">Введите цену и количество хотя бы для одного товара.</string>
+    <string name="tools_finance_unit_price_best_value">Самая выгодная</string>
+    <string name="tools_finance_unit_price_clipboard_label">Цена за единицу</string>
+    <string name="tools_finance_unit_price_per_base">за %1$s</string>
+    <string name="tools_finance_unit_price_best_caption">%1$s: %2$s за %3$s %4$s = %5$s %6$s</string>
+    <plurals name="tools_finance_unit_price_saved_title">
+        <item quantity="one">%1$d товар сравнен по %2$s</item>
+        <item quantity="few">%1$d товара сравнены по %2$s</item>
+        <item quantity="many">%1$d товаров сравнены по %2$s</item>
+        <item quantity="other">%1$d товара сравнено по %2$s</item>
+    </plurals>
+    <string name="tools_finance_unit_price_saved_best">Лучшее: %1$s по %2$s за %3$s</string>
+    <string name="tools_finance_unit_price_cheapest">Самое дешёвое: %1$s</string>
+    <plurals name="tools_finance_unit_price_comparable_count">
+        <item quantity="one">%1$d подходящий товар</item>
+        <item quantity="few">%1$d подходящих товара</item>
+        <item quantity="many">%1$d подходящих товаров</item>
+        <item quantity="other">%1$d подходящего товара</item>
+    </plurals>
+    <string name="tools_finance_unit_price_row_label">#%1$d %2$s — %3$s за %4$s %5$s</string>
+    <string name="tools_finance_unit_price_row_label_discount">#%1$d %2$s — %3$s за %4$s %5$s (после скидки %6$s%%)</string>
+    <string name="tools_finance_unit_price_discount_note">Скидки применяются к цене до приведения к единице, и сравнение всегда использует цену за единицу — большая упаковка не всегда дешевле.</string>
+    <!-- Устройство D: токены режима процентов и частоты капитализации -->
+    <string name="tools_finance_interest_mode_simple">Простые</string>
+    <string name="tools_finance_interest_mode_compound">Сложные</string>
+    <string name="tools_finance_frequency_annual">Ежегодно</string>
+    <string name="tools_finance_frequency_semiannual">Раз в полгода</string>
+    <string name="tools_finance_frequency_quarterly">Ежеквартально</string>
+    <string name="tools_finance_frequency_monthly">Ежемесячно</string>
+    <string name="tools_finance_frequency_weekly">Еженедельно</string>
+    <string name="tools_finance_frequency_daily">Ежедневно</string>
+    <string name="tools_finance_frequency_continuous">Непрерывно</string>
+    <!-- Величины и единицы цены за единицу, слова формул и подписи округления -->
+    <string name="tools_finance_dimension_mass">Масса</string>
+    <string name="tools_finance_dimension_volume">Объём</string>
+    <string name="tools_finance_dimension_count">Количество</string>
+    <string name="tools_finance_dimension_length">Длина</string>
+    <string name="tools_finance_unit_grams">Граммы</string>
+    <string name="tools_finance_unit_kilograms">Килограммы</string>
+    <string name="tools_finance_unit_ounces">Унции</string>
+    <string name="tools_finance_unit_pounds">Фунты</string>
+    <string name="tools_finance_unit_millilitres">Миллилитры</string>
+    <string name="tools_finance_unit_litres">Литры</string>
+    <string name="tools_finance_unit_fluid_ounces_us">Американские жидкостные унции</string>
+    <string name="tools_finance_unit_cups_metric">Метрические чашки (250 mL)</string>
+    <string name="tools_finance_unit_items">Штуки</string>
+    <string name="tools_finance_unit_packs">Упаковки</string>
+    <string name="tools_finance_unit_millimetres">Миллиметры</string>
+    <string name="tools_finance_unit_centimetres">Сантиметры</string>
+    <string name="tools_finance_unit_metres">Метры</string>
+    <string name="tools_finance_unit_inches">Дюймы</string>
+    <string name="tools_finance_unit_feet">Футы</string>
+    <string name="tools_finance_token_payment">платёж</string>
+    <string name="tools_finance_token_net">сумма без налога</string>
+    <string name="tools_finance_token_gross">сумма с налогом</string>
+    <string name="tools_finance_token_rate">ставка</string>
+    <string name="tools_finance_currency_source_label">open.er-api.com (%1$s)</string>
+    <string name="tools_finance_currency_provider_reference_rates">справочные курсы</string>
+    <string name="tools_finance_loan_step_payment_localized">%1$s = P × i ÷ (1 − (1 + i)^−n) = %2$s %3$s</string>
+    <string name="tools_finance_tax_extract_note_localized">При выделении введённая сумма считается включающей налог, и чистая сумма вычисляется как %1$s = %2$s ÷ (1 + %3$s): налог уже включён в цену.</string>
+    <string name="tools_finance_tip_rounding_none">Без округления</string>
+    <string name="tools_finance_tip_rounding_nearest_005">До ближайшего 0.05</string>
+    <string name="tools_finance_tip_rounding_nearest_100">До ближайшего 1.00</string>
+</resources>

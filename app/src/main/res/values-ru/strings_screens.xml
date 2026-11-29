@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tools catalogue -->
+    <string name="screen_tools_title">Инструменты</string>
+    <string name="screen_tools_search_placeholder">Поиск инструментов</string>
+    <string name="screen_tools_clear_search_cd">Очистить поиск</string>
+    <string name="screen_tools_favourites_title">Избранное</string>
+    <string name="screen_tools_recent_title">Недавние</string>
+    <string name="screen_tools_scientific_title">Научный калькулятор</string>
+    <string name="screen_tools_scientific_description">Полная научная клавиатура с тригонометрией, степенями, логарифмами и константами</string>
+    <string name="screen_tools_categories_title">Категории</string>
+    <string name="screen_tools_ai_title">Решатель задач с ИИ</string>
+    <string name="screen_tools_ai_description">Фото %1$s подходящий инструмент</string>
+    <string name="screen_tools_no_results">Инструменты не найдены по запросу «%1$s»</string>
+    <string name="screen_tools_no_results_hint">Попробуйте название инструмента, синоним или категорию</string>
+    <plurals name="screen_tools_tool_count">
+        <item quantity="one">%1$d инструмент</item>
+        <item quantity="few">%1$d инструмента</item>
+        <item quantity="many">%1$d инструментов</item>
+        <item quantity="other">%1$d инструмента</item>
+    </plurals>
+
+    <!-- Category screen -->
+    <string name="screen_category_back_cd">Назад</string>
+    <string name="screen_category_favourite_cd">Избранное</string>
+    <plurals name="screen_category_tool_count">
+        <item quantity="one">%1$d инструмент</item>
+        <item quantity="few">%1$d инструмента</item>
+        <item quantity="many">%1$d инструментов</item>
+        <item quantity="other">%1$d инструмента</item>
+    </plurals>
+
+    <!-- Search screen -->
+    <string name="screen_search_title">Поиск</string>
+    <string name="screen_search_back_cd">Назад</string>
+    <string name="screen_search_clear_cd">Очистить</string>
+    <string name="screen_search_examples_terms">“процент”, “шестнадцатеричная”, “mpg”, “ИМТ”, “электрические” …</string>
+    <string name="screen_search_no_results">Инструменты не найдены по запросу «%1$s»</string>
+    <string name="screen_search_no_results_hint">Попробуйте %1$s</string>
+    <string name="screen_search_related_title">Также в %1$s</string>
+    <string name="screen_search_favourite_cd">Избранное</string>
+    <plurals name="screen_search_placeholder">
+        <item quantity="one">Поиск: %1$d инструмент</item>
+        <item quantity="few">Поиск: %1$d инструмента</item>
+        <item quantity="many">Поиск: %1$d инструментов</item>
+        <item quantity="other">Поиск: %1$d инструмента</item>
+    </plurals>
+
+    <!-- Tool host: defensive "tool unavailable" fallbacks -->
+    <string name="screen_tools_unavailable_title">Инструмент недоступен</string>
+    <string name="screen_tools_unavailable_subtitle">Это вычисление выполнено инструментом, которого нет в этой версии</string>
+    <string name="screen_tools_unavailable_body">В этой версии приложения нет инструмента \"%1$s\".</string>
+    <string name="screen_tools_unavailable_history_note">Само вычисление осталось в вашей истории.</string>
+    <string name="screen_tools_unavailable_dispatch_body">Для \"%1$s\" в этой сборке не зарегистрирован экран.</string>
+    <!-- Стрелка — обозначение, а не текст: переносится дословно -->
+</resources>

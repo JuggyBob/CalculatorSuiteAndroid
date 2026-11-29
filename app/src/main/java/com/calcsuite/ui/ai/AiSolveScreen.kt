@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
@@ -25,6 +26,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,8 +35,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import com.calcsuite.R
 import com.calcsuite.ai.AiImage
 import com.calcsuite.ai.tool.AiInterpretationStatus
 import com.calcsuite.ai.tool.AiToolInput
@@ -50,6 +56,8 @@ import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.StepsCard
 import com.calcsuite.ui.components.ToolScaffold
+import com.calcsuite.ui.i18n.AiUiText
+import com.calcsuite.ui.i18n.localizedAiRuntimeMessage
 
 /**
  * The screen where a photograph of a mathematical problem becomes an answer.
@@ -90,26 +98,27 @@ fun AiSolveScreen(
     ) { uri -> uri?.let { viewModel.setImage(it) } }
 
     ToolScaffold(
-        title = "AI problem solver",
-        subtitle = "Read a problem from a picture",
+        title = stringResource(R.string.ai_solve_title),
+        subtitle = stringResource(R.string.ai_solve_subtitle),
         onBack = onBack,
         actions = {
             IconButton(onClick = onOpenSettings) {
-                Icon(Icons.Filled.Settings, contentDescription = "AI settings")
+                Icon(
+                    Icons.Filled.Settings,
+                    contentDescription = stringResource(R.string.ai_settings_title),
+                )
             }
         },
     ) {
         if (!configured) {
-            SectionCard(title = "The AI feature is not set up yet") {
+            SectionCard(title = stringResource(R.string.ai_setup_title)) {
                 Text(
-                    "Choose a provider, enter the model you want and paste the key, " +
-                        "and the app can read a photograph of a mathematical problem " +
-                        "and work it out with Calculator Suite's own engines.",
+                    stringResource(R.string.ai_setup_description),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 ActionButton(
-                    text = "Set up the AI feature",
+                    text = stringResource(R.string.ai_setup_action),
                     onClick = onOpenSettings,
                     emphasised = true,
                     modifier = Modifier.padding(top = 4.dp),
@@ -118,18 +127,16 @@ fun AiSolveScreen(
             return@ToolScaffold
         }
 
-        SectionCard(title = "The problem") {
+        SectionCard(title = stringResource(R.string.ai_problem_title)) {
             Text(
-                "Photograph the problem, or pick a picture of it. The app reads the " +
-                    "question and passes it to the right Calculator Suite tool, " +
-                    "which does the mathematics itself.",
+                stringResource(R.string.ai_problem_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             // The two actions are one above the other, so that each label
             // has the whole width of the card and neither has to wrap.
             ActionButton(
-                text = "Take a photo",
+                text = stringResource(R.string.ai_take_photo),
                 onClick = {
                     val uri = AiCameraUri.create(context)
                     pendingCameraUri = uri
@@ -142,7 +149,7 @@ fun AiSolveScreen(
                     .padding(top = 8.dp),
             )
             ActionButton(
-                text = "Pick a picture",
+                text = stringResource(R.string.ai_pick_picture),
                 onClick = {
                     gallery.launch(
                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
@@ -155,10 +162,10 @@ fun AiSolveScreen(
             )
         }
 
-        state.error?.let { ErrorNotice(it) }
+        state.error?.let { ErrorNotice(localizedAiRuntimeMessage(it)) }
 
         state.image?.let { image ->
-            SectionCard(title = "The picture") {
+            SectionCard(title = stringResource(R.string.ai_picture_title)) {
                 PicturePreview(image)
                 ActionRow(
                     Modifier
@@ -166,12 +173,12 @@ fun AiSolveScreen(
                         .padding(top = 8.dp),
                 ) {
                     ActionButton(
-                        text = "Choose another",
+                        text = stringResource(R.string.ai_choose_another),
                         onClick = { viewModel.clearImage() },
                         modifier = Modifier.weight(1f),
                     )
                     ActionButton(
-                        text = "Read the problem",
+                        text = stringResource(R.string.ai_read_problem),
                         onClick = { viewModel.analyse() },
                         enabled = !state.working,
                         emphasised = true,
@@ -182,12 +189,11 @@ fun AiSolveScreen(
         }
 
         if (state.working) {
-            SectionCard(title = "Reading the problem") {
+            SectionCard(title = stringResource(R.string.ai_reading_title)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.padding(end = 12.dp))
                     Text(
-                        "The model is reading the picture. The answer is worked out by " +
-                            "Calculator Suite itself.",
+                        stringResource(R.string.ai_reading_description),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -196,30 +202,31 @@ fun AiSolveScreen(
         }
 
         state.interpretation?.let { interpretation ->
-            SectionCard(title = "What the model read") {
-                ResultRow(label = "The problem", value = interpretation.recognizedProblem)
+            SectionCard(title = stringResource(R.string.ai_interpretation_title)) {
+                ResultRow(
+                    label = stringResource(R.string.ai_problem_title),
+                    value = interpretation.recognizedProblem,
+                )
                 interpretation.toolId?.let { id ->
-                    ResultRow(label = "The tool", value = id)
+                    ResultRow(label = stringResource(R.string.ai_tool_label), value = id)
                 }
                 if (interpretation.status == AiInterpretationStatus.AMBIGUOUS) {
                     InfoNote(
                         interpretation.clarification
-                            ?: "The picture is not clear enough to be sure of the problem. " +
-                            "Try a closer picture, or type the problem into the tool itself.",
+                            ?: stringResource(R.string.ai_ambiguous_fallback),
                     )
                 }
                 if (interpretation.status == AiInterpretationStatus.UNSUPPORTED) {
                     InfoNote(
                         interpretation.clarification
-                            ?: "No Calculator Suite tool can work this problem out. " +
-                            "It can be done by hand in the tool that suits it.",
+                            ?: stringResource(R.string.ai_unsupported_fallback),
                     )
                 }
                 if (interpretation.status == AiInterpretationStatus.READY &&
                     interpretation.toolId != null
                 ) {
                     ActionButton(
-                        text = "Correct the inputs",
+                        text = stringResource(R.string.ai_correct_inputs),
                         onClick = { correcting = interpretation },
                         modifier = Modifier.padding(top = 4.dp),
                     )
@@ -234,21 +241,23 @@ fun AiSolveScreen(
         }
 
         state.outcome?.let { outcome ->
-            SectionCard(title = "The solution") {
+            val headline = AiUiText.outcomeText(outcome.headlineKey, outcome.headline)
+            val method = AiUiText.outcomeText(outcome.methodKey, outcome.method)
+            SectionCard(title = stringResource(R.string.ai_solution_title)) {
                 if (outcome.steps.isNotEmpty()) {
                     StepsCard(
                         steps = outcome.steps,
-                        title = "Step by step",
+                        title = stringResource(R.string.ai_step_by_step),
                         nested = true,
                         modifier = Modifier.padding(bottom = 4.dp),
                     )
                 }
                 ResultCard(
-                    label = "The answer",
-                    value = outcome.headline,
+                    label = stringResource(R.string.ai_answer_label),
+                    value = headline,
                     approx = outcome.approximate,
-                    caption = outcome.method.ifBlank { null },
-                    onCopy = { onCopy(outcome.headline) },
+                    caption = method.ifBlank { null },
+                    onCopy = { onCopy(headline) },
                     nested = true,
                 )
                 if (outcome.expression.isNotBlank() &&
@@ -256,7 +265,7 @@ fun AiSolveScreen(
                 ) {
                     Column {
                         Text(
-                            "The engine's own form",
+                            stringResource(R.string.ai_engine_form),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -269,13 +278,13 @@ fun AiSolveScreen(
                         .padding(top = 8.dp),
                 ) {
                     ActionButton(
-                        text = "Copy the answer",
-                        onClick = { onCopy(outcome.headline) },
+                        text = stringResource(R.string.ai_copy_answer),
+                        onClick = { onCopy(headline) },
                         icon = Icons.Filled.ContentCopy,
                         modifier = Modifier.weight(1f),
                     )
                     ActionButton(
-                        text = "Solve again",
+                        text = stringResource(R.string.ai_solve_again),
                         onClick = { viewModel.analyse() },
                         icon = Icons.Filled.Refresh,
                         enabled = !state.working,
@@ -291,7 +300,7 @@ fun AiSolveScreen(
                 }
                 if (confirmed != null && destination != null) {
                     ActionButton(
-                        text = "Open in the calculator",
+                        text = stringResource(R.string.ai_open_in_calculator),
                         onClick = { onOpenTool(destination.toolId, destination.values) },
                         icon = Icons.Filled.OpenInNew,
                         modifier = Modifier
@@ -300,7 +309,7 @@ fun AiSolveScreen(
                     )
                 } else if (confirmed != null) {
                     InfoNote(
-                        "There is no tool in this version that can open this answer.",
+                        stringResource(R.string.ai_no_tool_for_answer),
                     )
                 }
             }
@@ -331,12 +340,12 @@ private fun ConfirmedProblem(confirmed: AiToolInput) {
     val spec = AiToolRegistry.byId(confirmed.toolId)
     val rows = spec?.let { confirmed.meaningfulArguments(it) } ?: emptyList()
     if (rows.isEmpty() && spec == null) return
-    SectionCard(title = "The problem submitted") {
+    SectionCard(title = stringResource(R.string.ai_problem_submitted_title)) {
         spec?.let {
-            ResultRow(label = "The tool", value = it.title)
+            ResultRow(label = stringResource(R.string.ai_tool_label), value = AiUiText.toolTitle(it))
         }
         for ((name, value) in rows) {
-            ResultRow(label = name, value = value)
+            ResultRow(label = AiUiText.argumentLabel(name), value = value)
         }
     }
 }
@@ -346,21 +355,44 @@ private fun ConfirmedProblem(confirmed: AiToolInput) {
  */
 @Composable
 private fun PicturePreview(image: AiImage) {
-    val bitmap = remember(image) { image.bytes.toBitmap() }
-    if (bitmap == null) {
-        InfoNote("The picture could not be shown, but it will still be sent.")
-        return
+    var bitmap by remember(image) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var decoding by remember(image) { mutableStateOf(true) }
+    // Decoding a camera JPEG used to happen during composition on the UI
+    // thread. Move it to IO and keep only the sampled preview bitmap.
+    LaunchedEffect(image) {
+        decoding = true
+        bitmap = withContext(Dispatchers.IO) { image.bytes.decodePreview() }
+        decoding = false
     }
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .aspectRatio(bitmap.width.toFloat() / bitmap.height.toFloat().coerceAtLeast(1f)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Image(
-            bitmap = bitmap.asImageBitmap(),
-            contentDescription = "The picture of the mathematical problem",
-            modifier = Modifier.fillMaxWidth(),
-        )
+    val preview = bitmap
+    when {
+        preview != null -> {
+            // Guard both dimensions: a zero width used to make aspectRatio(0).
+            val ratio = preview.width.coerceAtLeast(1).toFloat() /
+                preview.height.coerceAtLeast(1).toFloat()
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(ratio),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    bitmap = preview.asImageBitmap(),
+                    contentDescription = stringResource(R.string.ai_picture_cd),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+        decoding -> {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 120.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                CircularProgressIndicator()
+            }
+        }
+        else -> InfoNote(stringResource(R.string.ai_picture_unavailable))
     }
 }

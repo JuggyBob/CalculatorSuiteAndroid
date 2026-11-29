@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    高等数学の解説カード用日本語テキスト。キー、数式、記号、変数名は英語版と同じです。
+     動的な値は位置指定の引数（%1$s、%2$d、...）で渡されるため、日本語の語順に合わせて並べ替えています。
+-->
+<resources>
+    <!-- 関数解析：ノルムと内積 -->
+    <string name="explain_advanced_functional_norms_definition">内積は 2 つのベクトルを掛け合わせる方法で、同時にそれらの角度も示します。ノルムは内積から得られ、2 点間の距離はノルムから得られます。</string>
+    <string name="explain_advanced_functional_norms_condition_0">ベクトルの成分数は同じでなければなりません。</string>
+    <string name="explain_advanced_functional_norms_condition_1">角度は、どちらのベクトルも零ベクトルでない場合にのみ定義されます。</string>
+    <string name="explain_advanced_functional_norms_method">内積は成分の積の和で、その他はすべてそこから導かれます。</string>
+    <string name="explain_advanced_functional_norms_step_vectors">u = (%1$s)、v = (%2$s) です。</string>
+    <string name="explain_advanced_functional_norms_step_inner">それらの内積は %1$s です。</string>
+    <string name="explain_advanced_functional_norms_step_norms">ノルムは %1$s と %2$s です。</string>
+    <string name="explain_advanced_functional_norms_interpretation">内積が 0 ということは 2 つのベクトルが直交することを意味し、正規直交基底が役立つ理由です。</string>
+    <string name="explain_advanced_functional_norms_limitations">これは有限次元空間における実数の内積です。関数空間の内積は和ではなく積分であり、後で説明します。</string>
+
+    <!-- 関数解析：射影と最小二乗 -->
+    <string name="explain_advanced_functional_projection_definition">ベクトルの部分空間への直交投影とは、その部分空間の中で最も近い点です。最も近い点は、ベクトルとの差が部分空間に直交する点です。</string>
+    <string name="explain_advanced_functional_projection_condition_0">基底は部分空間を張る必要があります。グラム・シュミット法で正規直交基底にできます。</string>
+    <string name="explain_advanced_functional_projection_method">グラム・シュミット法で基底を正規直交化し、投影は u の各正規直交ベクトル方向の成分の和になります。</string>
+    <string name="explain_advanced_functional_projection_step_orthonormal">基底はグラム・シュミット法で正規直交化されました。</string>
+    <string name="explain_advanced_functional_projection_step_projection">投影は (%1$s) です。</string>
+    <string name="explain_advanced_functional_projection_step_residual">残差は (%1$s) で、部分空間に直交しています。</string>
+    <string name="explain_advanced_functional_projection_interpretation">投影は u のうち部分空間に含まれる部分、残差は含まれない部分です。同じ考え方で、点の集合に対する直線の最小二乗近似も得られます。</string>
+    <string name="explain_advanced_functional_projection_verification">残差が基底に直交することを確認しました。これは投影が最も近い点となる性質です。</string>
+    <string name="explain_advanced_functional_projection_limitations">ここではすべて有限次元です。同じ考え方は無限次元でも成り立ちますが、無限次元の部分空間への投影には部分空間が閉じていることが必要で、このツールでは確認できません。</string>
+
+    <!-- 関数解析：演算子と固有値 -->
+    <string name="explain_advanced_functional_operator_definition">固有ベクトルとは、演算子が向きを変えない方向のことです。演算子はその方向を引き伸ばすだけです。その倍率が固有値です。</string>
+    <string name="explain_advanced_functional_operator_condition_0">固有値を持つには行列が正方行列でなければなりません。</string>
+    <string name="explain_advanced_functional_operator_condition_1">対称行列は実数の固有値と正規直交な固有ベクトルの集合を持ちます。この場合がツールの計算で最も正確です。</string>
+    <string name="explain_advanced_functional_operator_method">対称行列にはヤコビ回転法を使います。これは安定して正確です。それ以外の行列では特性多項式を作ってその根を求めます。</string>
+    <string name="explain_advanced_functional_operator_step_characteristic">特性多項式を作り、その根を求めました。</string>
+    <string name="explain_advanced_functional_operator_step_eigenvalues">固有値は %1$s です。</string>
+    <string name="explain_advanced_functional_operator_interpretation">固有ベクトルは演算子が向きを変えない方向を表し、固有値はそれぞれがどれだけ引き伸ばされるかを表します。</string>
+    <string name="explain_advanced_functional_operator_limitations">対称でない行列では固有値を数値的に求めるため、複素数になることがあります。固有ベクトルは A − λI の零空間を数値的に計算したものなので、求まった根の精度に依存します。</string>
+
+    <!-- 関数解析：無限次元の概念 -->
+    <string name="explain_advanced_functional_concepts_definition">バナッハ空間とは完備なノルム空間のことで、点のコーシー列はすべて空間内の点に収束します。ヒルベルト空間とはノルムが内積から来るバナッハ空間で、大きさだけでなく角度の概念も持っています。</string>
+    <string name="explain_advanced_functional_concepts_condition_0">完備性は 1 つの要素ではなく空間全体の性質であり、有限の計算では確認できません。</string>
+    <string name="explain_advanced_functional_concepts_method">これらの概念は計算ではなく記述されます。上記の有限次の例は、計算が厳密な設定での同じ考え方です。</string>
+    <string name="explain_advanced_functional_concepts_step_finite">有限次元の例では ⟨u, v⟩ を和として計算します。</string>
+    <string name="explain_advanced_functional_concepts_step_function_space">関数空間版では積分として計算し、関数が二乗可積分であることが必要です。</string>
+    <string name="explain_advanced_functional_concepts_interpretation">フーリエ級数はまさにこれです。三角関数は L² において正規直交系を形成し、係数は関数と各三角関数の内積です。</string>
+    <string name="explain_advanced_functional_concepts_limitations">ここでは無限次元空間で計算することはありません。有限行列は演算子のモデルであり、関数空間上の演算子ではありません。一方についての定理は、手作業なしでは他方に引き継がれません。</string>
+
+    <!-- 関数解析：数式カードの本文 -->
+    <string name="explain_advanced_functional_formula_body">関数解析は、関数空間に幾何学を与えることで研究します。ノルムは大きさを測り、内積は角度を測ります。このツールは有限の例の計算を行い、答えは厳密です。</string>
+
+    <!-- 測度論：集合と測度 -->
+    <string name="explain_advanced_measure_sets_definition">測度は、集合の大きさを表す数を割り当てます。ここでの測度は長さで、測度 3 の集合は 3 単位の長さです。</string>
+    <string name="explain_advanced_measure_sets_condition_0">ここで実装されている測度は、有限個の区間の和集合の長さです。すべての集合に対する一般の測度ではありません。</string>
+    <string name="explain_advanced_measure_sets_condition_1">非有界な区間の測度は無限大です。</string>
+    <string name="explain_advanced_measure_sets_method">集合はソート済みの互いに素な区間として保存され、測度はそれらの長さの合計です。</string>
+    <string name="explain_advanced_measure_sets_step_first">1 つ目の集合は %1$s で、測度は %2$s です。</string>
+    <string name="explain_advanced_measure_sets_step_second">2 つ目の集合は %1$s で、測度は %2$s です。</string>
+    <string name="explain_advanced_measure_sets_step_overlap">それらの重なりは測度 %1$s の集合です。</string>
+    <string name="explain_advanced_measure_sets_step_union">したがって和集合の測度は %1$s です。</string>
+    <string name="explain_advanced_measure_sets_interpretation">和集合は、2 つの測度の和より重なりの測度だけ小さくなります。これが包含排除の公式による補正です。</string>
+    <string name="explain_advanced_measure_sets_verification">和集合の測度は統合された区間から計算され、測度の和から重なりを引いた値と一致しました。</string>
+    <string name="explain_advanced_measure_sets_limitations">扱うのは有限個の区間の和集合だけです。区間で構成されていない集合の測度はここでは計算せず、推測せずにその旨を表示します。</string>
+
+    <!-- 測度論：可算加法性 -->
+    <string name="explain_advanced_measure_additivity_definition">測度は、互いに素な集合の和集合の測度がそれらの測度の和に等しいとき、可算加法的です。和は無限の和になることもあります。</string>
+    <string name="explain_advanced_measure_additivity_condition_0">集合は互いに素でなければなりません。そうでなければ重なりが 2 回数えられます。</string>
+    <string name="explain_advanced_measure_additivity_condition_1">和が数値になるには、級数が収束しなければなりません。</string>
+    <string name="explain_advanced_measure_additivity_method">長さ ½、¼、⅛、… の区間を [0, 1] の中に並べ、それらの長さの合計を級数の和と比較します。</string>
+    <string name="explain_advanced_measure_additivity_step_partial_sums">級数の部分和は %1$s … です。</string>
+    <string name="explain_advanced_measure_additivity_step_limit">それらは %1$s に近づきます。</string>
+    <string name="explain_advanced_measure_additivity_step_intervals">並べられた 12 個の区間の長さの合計は %1$s です。</string>
+    <string name="explain_advanced_measure_additivity_interpretation">区間は重ならないため測度が足し合わされ、合計は部分和の極限になります。これが可算加法性の働きです。</string>
+    <string name="explain_advanced_measure_additivity_verification">区間の長さの合計と部分和の極限は、表示された桁まで一致します。</string>
+    <string name="explain_advanced_measure_additivity_limitations">これは 1 つの特定の例です。一般的な命題には集合全体のクラス上の測度が必要ですが、ここでは構築されていません。</string>
+
+    <!-- 測度論：下限和と上限和 -->
+    <string name="explain_advanced_measure_integrals_definition">リーマン積分は、区分による関数の和の極限です。下限和と上限和は 2 つの極端な値で、この 2 つが一致したときに限り積分が存在します。</string>
+    <string name="explain_advanced_measure_integrals_condition_0">関数は区間上で有界でなければなりません。</string>
+    <string name="explain_advanced_measure_integrals_condition_1">区分を細かくするにつれて、下限和と上限和は同じ数に近づかなければなりません。</string>
+    <string name="explain_advanced_measure_integrals_method">各小区間をサンプリングし、その最小値と最大値から下限和と上限和を作ります。</string>
+    <string name="explain_advanced_measure_integrals_step_sums">小区間が %1$d 個のとき、下限和は %2$s、上限和は %3$s です。</string>
+    <string name="explain_advanced_measure_integrals_step_gap">差は %1$s です。</string>
+    <string name="explain_advanced_measure_integrals_interpretation">ものさし関数は、すべての有理点で不連続であるにもかかわらず下限和と上限和が一致する関数の標準的な例です。積分は 0 です。</string>
+    <string name="explain_advanced_measure_integrals_verification">2 つの和は独立に計算され、その差が表示されます。</string>
+    <string name="explain_advanced_measure_integrals_limitations">和は有限個のサンプルで計算されるため、確認は数値的です。下限和と上限和が決して一致しない関数（たとえば有理数の指示関数）にはリーマン積分がなく、ツールは積分ではなく差を表示します。</string>
+
+    <!-- 測度論：零集合 -->
+    <string name="explain_advanced_measure_null_sets_definition">2 つの関数は、測度 0 の集合上でだけ異なる場合、ほとんど至る所で等しいといいます。そのような集合を零集合と呼びます。</string>
+    <string name="explain_advanced_measure_null_sets_condition_0">差がある集合の測度は 0 でなければなりません。</string>
+    <string name="explain_advanced_measure_null_sets_condition_1">可算集合の測度は常に 0 です。</string>
+    <string name="explain_advanced_measure_null_sets_method">いくつかの点でとがる関数をリーマン和で積分し、零関数の積分と比較します。</string>
+    <string name="explain_advanced_measure_null_sets_step_spikes">関数は %1$d 個の点で 1、それ以外では 0 です。</string>
+    <string name="explain_advanced_measure_null_sets_step_upper">上限和は %1$s です。</string>
+    <string name="explain_advanced_measure_null_sets_step_zero">零関数の積分は 0 なので、2 つはほとんど至る所で等しいといえます。</string>
+    <string name="explain_advanced_measure_null_sets_interpretation">有限個の点では積分を変えることができないため、とがりは値に影響しません。これがほとんど至る所での一致の意味です。</string>
+    <string name="explain_advanced_measure_null_sets_verification">上限和は関数が 1 になる集合の測度で、その集合が有限なので 0 になります。</string>
+    <string name="explain_advanced_measure_null_sets_limitations">この例は有限個の点を扱います。可算だが無限の集合も測度 0 で、同じ論理が成り立ちますが、このツールではそのような集合で計算はしません。</string>
+
+    <!-- 測度論：数式カードの本文 -->
+    <string name="explain_advanced_measure_formula_body">測度は、集合がどれだけあるかを表します。ここで使う測度は長さで、有限個の区間の和集合に対して厳密です。可算加法性と 2 つの積分を、具体例で調べます。</string>
+
+    <!-- 位相：実数上の開集合 -->
+    <string name="explain_advanced_topology_open_sets_definition">集合上の位相とは、空集合と集合全体を含み、和集合と有限個の交叉に対して閉じている開集合の族です。通常の位相を持つ実数直線では、開集合とは各点のまわりに小さな区間を含む集合のことです。</string>
+    <string name="explain_advanced_topology_open_sets_condition_0">ここでの性質はすべて、空間の位相に対する相対的なものです。別の空間では、同じ集合が異なる性質を持つことがあります。</string>
+    <string name="explain_advanced_topology_open_sets_condition_1">ハイネ・ボレルの定理により、ℝ において集合がコンパクトであるのは、それが閉じていて有界なとき、ちょうどそのときです。</string>
+    <string name="explain_advanced_topology_open_sets_method">集合は区間の和集合として保存され、内部、閉包、境界はそれらの区間の端から読み取られます。</string>
+    <string name="explain_advanced_topology_open_sets_step_set">集合は %1$s です。</string>
+    <string name="explain_advanced_topology_open_sets_step_interior">内部は %1$s、閉包は %2$s です。</string>
+    <string name="explain_advanced_topology_open_sets_step_boundary">したがって境界は %1$s です。</string>
+    <string name="explain_advanced_topology_open_sets_interpretation">内部はしっかり内側にある部分、閉包は集合が集まる部分、境界はその 2 つが出会う場所です。</string>
+    <string name="explain_advanced_topology_open_sets_verification">境界は閉包から内部を引いて計算され、直線に描いて確認しました。</string>
+    <string name="explain_advanced_topology_open_sets_limitations">扱うのは区間の和集合である集合だけです。有理数のような集合は内部と閉包が大きく異なりますが、このツールでは扱いません。</string>
+
+    <!-- 位相：有限空間 -->
+    <string name="explain_advanced_topology_finite_definition">有限位相空間は、各点についてその点を含む最小の開集合を与えることで記述されます。すべての開集合はそれらの和集合です。</string>
+    <string name="explain_advanced_topology_finite_condition_0">近傍は整合していなければなりません。ある点が別の点の近傍に含まれるなら、その点の近傍はもう一方の点の近傍に含まれます。</string>
+    <string name="explain_advanced_topology_finite_method">最小の近傍のすべての和集合を作り、重複を取り除きます。その族が位相です。</string>
+    <string name="explain_advanced_topology_finite_step_points">空間には %1$d 個の点があります。</string>
+    <string name="explain_advanced_topology_finite_step_open_sets">開集合は %1$d 個あり、上に一覧されています。</string>
+    <string name="explain_advanced_topology_finite_interpretation">空間が連結であるとは、2 つの空でない開集合に分けられないことをいいます。1 点だけの有限空間は常に連結です。</string>
+    <string name="explain_advanced_topology_finite_verification">開集合は和集合から作られ、その一覧に空集合と空間全体が含まれることを確認しました。</string>
+    <string name="explain_advanced_topology_finite_limitations">これは本物の有限位相ですが、例は小さいものです。ここでは無限空間については何も述べていません。</string>
+
+    <!-- 位相：平面上の領域 -->
+    <string name="explain_advanced_topology_plane_definition">通常の位相を持つ平面では、開集合は各点のまわりに小さな円板を含みます。閉集合はすべての極限点を含みます。</string>
+    <string name="explain_advanced_topology_plane_condition_0">これらの性質は平面の通常の位相に対するものです。</string>
+    <string name="explain_advanced_topology_plane_method">領域は中心、半径、形として保存され、性質はその記述から導かれます。</string>
+    <string name="explain_advanced_topology_plane_step_region">領域は %1$s です。</string>
+    <string name="explain_advanced_topology_plane_step_area">面積は %1$s です。</string>
+    <string name="explain_advanced_topology_plane_interpretation">平面全体は開集合でも閉集合でもあります。円板は開集合ですが、縁が極限点なので閉集合ではありません。</string>
+    <string name="explain_advanced_topology_plane_verification">境界は領域のまわりに描かれ、閉包のうち内部に含まれない部分です。</string>
+    <string name="explain_advanced_topology_plane_limitations">扱うのは円板、正方形、半平面、平面全体だけです。任意の領域には独自の記述が必要です。</string>
+
+    <!-- 位相：同相写像 -->
+    <string name="explain_advanced_topology_shapes_definition">同相写像とは、連続な逆写像を持つ連続な写像のことです。そのような写像で 2 つの空間が結ばれるとき、それらは同相であり、形の違いを除けば同じ空間です。</string>
+    <string name="explain_advanced_topology_shapes_condition_0">同相写像は位相的性質を保存します。連結性、コンパクト性、穴の数です。</string>
+    <string name="explain_advanced_topology_shapes_condition_1">距離や角度のような計量的性質は保存しません。</string>
+    <string name="explain_advanced_topology_shapes_method">例には写像とその逆写像が示され、保存される性質が明示されます。</string>
+    <string name="explain_advanced_topology_shapes_step_line_interval">実数直線と開区間は、連続的に元に戻せる写像で結ばれています。</string>
+    <string name="explain_advanced_topology_shapes_step_square_disc">正方形と円板は、正方形を引き伸ばすことで結ばれています。</string>
+    <string name="explain_advanced_topology_shapes_interpretation">円と正方形は見た目がまったく異なりますが、引き裂かずに一方を他方に変形できるため、位相の観点からは同じ空間です。</string>
+    <string name="explain_advanced_topology_shapes_limitations">写像は与えられており、探索されるわけではありません。任意の 2 つの空間が同相かどうかを判定するのは深い問題で、このツールでは扱いません。</string>
+
+    <!-- 位相：数式カードの本文 -->
+    <string name="explain_advanced_topology_formula_body">位相は、どの集合が開集合か、またそれが空間の形について何を意味するかを扱います。このツールは例の性質を計算し、直線上または平面上の集合を表示します。</string>
+    <!-- 数式カードの数式行と変数の意味。
+         集合の表記は引数なので、語句のみ翻訳します。 -->
+    <string name="explain_advanced_topology_formula_open_condition">%1$s のすべての点が %1$s の内部に近傍を持つとき、A は開集合です。</string>
+    <string name="explain_advanced_topology_formula_var_interior">内部：近傍全体が %1$s に含まれる点</string>
+    <string name="explain_advanced_topology_formula_var_closure">閉包：%1$s とその極限点</string>
+    <string name="explain_advanced_topology_formula_var_boundary">境界：閉包から内部を引いたもの</string>
+
+    <!-- デバイス固有 A/C：同相写像の例と数式カードの変数の意味 -->
+    <string name="explain_advanced_topology_example_0_name">実数直線と開区間</string>
+    <string name="explain_advanced_topology_example_1_name">実数直線と開区間（別の式による）</string>
+    <string name="explain_advanced_topology_example_0_note">2 つの空間は見た目が異なりますが、写像とその逆写像が連続なので、形を除けば同じ空間です。</string>
+    <string name="explain_advanced_topology_example_1_note">そのような写像は多くあります。重要なのは式の形ではなく、連続的に元に戻せることです。</string>
+    <string name="explain_advanced_topology_example_2_name">円と正方形</string>
+    <string name="explain_advanced_topology_example_2_from">単位円</string>
+    <string name="explain_advanced_topology_example_2_to">正方形 [−1, 1]²</string>
+    <string name="explain_advanced_topology_example_2_note">正方形と円板は形を除けば同じ空間です。一方を連続的に他方に変形し、元に戻すことができます。</string>
+    <string name="explain_advanced_measure_var_m">測度、集合の長さ</string>
+    <string name="explain_advanced_measure_var_e">測度が足し合わされる集合の列</string>
+    <string name="explain_advanced_measure_var_ul">関数の上限リーマン和と下限リーマン和</string>
+    <string name="explain_advanced_functional_var_inner">2 つのベクトルの間の角を測る内積</string>
+    <string name="explain_advanced_functional_var_norm">ノルム、ベクトルの長さ</string>
+    <string name="explain_advanced_functional_var_op">演算子、ベクトルに作用する行列</string>
+
+    <!-- 監査修正：英語版とのキー差を解消する追加キー -->
+    <string name="explain_advanced_functional_projection_formula">proj = Σ ⟨u, eᵢ⟩·eᵢ。ここで eᵢ は正規直交しています。</string>
+    <string name="explain_advanced_functional_operator_formula">Av = λv、ただし v ≠ 0 です。</string>
+    <string name="explain_advanced_functional_concepts_formula">‖f‖² = ∫ |f|²、および ⟨f, g⟩ = ∫ f·ḡ です。</string>
+    <string name="explain_advanced_measure_additivity_formula">m(⋃ₙ₌₁^∞ Eₙ) = Σₙ₌₁^∞ m(Eₙ)。ただし Eₙ は互いに素です。</string>
+    <string name="explain_advanced_measure_integrals_formula">すべての分割 P について L(P) ≤ ∫ f ≤ U(P) です。</string>
+    <string name="explain_advanced_measure_null_sets_formula">m({x : f(x) ≠ g(x)}) = 0 ならば、f = g はほぼいたるところで成り立ちます。</string>
+    <string name="explain_advanced_topology_finite_formula">集合が開集合であることは、それが最小の近傍の和集合であることと同値です。</string>
+    <string name="explain_advanced_topology_plane_formula">U が開集合であることは、U のすべての点が U に含まれる円板を持つことと同値です。</string>
+    <string name="explain_advanced_topology_shapes_formula">f が同相写像であることは、f と f⁻¹ がともに連続であることと同値です。</string>
+    <string name="explain_advanced_topology_shape_rectangle">長方形</string>
+    <string name="explain_advanced_topology_shape_disc">円板</string>
+    <string name="explain_advanced_topology_shape_half_plane">半平面</string>
+    <string name="explain_advanced_topology_shape_whole_plane">平面全体</string>
+    <string name="explain_advanced_topology_region_square">[%1$s, %2$s] × [%3$s, %4$s] の正方形</string>
+    <string name="explain_advanced_topology_region_disc">(%2$s, %3$s) を中心とする半径 %1$s の円板</string>
+    <string name="explain_advanced_topology_region_half_plane">半平面 %1$s</string>
+    <string name="explain_advanced_topology_region_whole_plane">平面全体</string>
+</resources>

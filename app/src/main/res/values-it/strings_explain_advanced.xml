@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italiano (it) — testi delle schede di spiegazione di matematica avanzata.
+    Le chiavi sono le stesse del file inglese. Notazione matematica, simboli,
+    nomi di variabili e valori numerici non vengono tradotti. I valori dinamici
+    arrivano come argomenti posizionali (%1$s, %2$d, ...) e vanno mantenuti tali.
+-->
+<resources>
+    <!-- Analisi funzionale: norme e prodotti scalari -->
+    <string name="explain_advanced_functional_norms_definition">Un prodotto scalare è un modo di moltiplicare due vettori che dice anche il loro angolo. Da esso deriva la norma, e dalla norma deriva la distanza tra due punti.</string>
+    <string name="explain_advanced_functional_norms_condition_0">I vettori devono avere lo stesso numero di componenti.</string>
+    <string name="explain_advanced_functional_norms_condition_1">L\'angolo è definito solo quando nessuno dei due vettori è il vettore nullo.</string>
+    <string name="explain_advanced_functional_norms_method">Il prodotto scalare è la somma dei prodotti delle componenti, e tutto il resto ne deriva.</string>
+    <string name="explain_advanced_functional_norms_step_vectors">u = (%1$s) e v = (%2$s).</string>
+    <string name="explain_advanced_functional_norms_step_inner">Il loro prodotto scalare è %1$s.</string>
+    <string name="explain_advanced_functional_norms_step_norms">Le loro norme sono %1$s e %2$s.</string>
+    <string name="explain_advanced_functional_norms_interpretation">Un prodotto scalare zero significa che i due vettori sono perpendicolari, che è la proprietà che rende così utile una base ortonormale.</string>
+    <string name="explain_advanced_functional_norms_limitations">Questo è il prodotto scalare reale su uno spazio finito-dimensionale. Il prodotto scalare su uno spazio di funzioni è un integrale invece di una somma, e viene spiegato più avanti.</string>
+
+    <!-- Analisi funzionale: proiezione e minimi quadrati -->
+    <string name="explain_advanced_functional_projection_definition">La proiezione ortogonale di un vettore su un sottospazio è il punto di quel sottospazio più vicino a esso. Il punto più vicino è quello la cui differenza dal vettore è perpendicolare al sottospazio.</string>
+    <string name="explain_advanced_functional_projection_condition_0">La base deve generare il sottospazio, e Gram–Schmidt la trasforma in una base ortonormale.</string>
+    <string name="explain_advanced_functional_projection_method">Gram–Schmidt ortonormalizza la base, e la proiezione è poi la somma delle componenti di u lungo ogni vettore ortonormale.</string>
+    <string name="explain_advanced_functional_projection_step_orthonormal">La base è stata ortonormalizzata con Gram–Schmidt.</string>
+    <string name="explain_advanced_functional_projection_step_projection">La proiezione è (%1$s).</string>
+    <string name="explain_advanced_functional_projection_step_residual">Il residuo è (%1$s), che è perpendicolare al sottospazio.</string>
+    <string name="explain_advanced_functional_projection_interpretation">La proiezione è la parte di u che sta nel sottospazio, e il residuo è la parte che non vi sta. La stessa idea dà l\'approssimazione ai minimi quadrati di una retta a partire da alcuni punti.</string>
+    <string name="explain_advanced_functional_projection_verification">È stato verificato che il residuo è perpendicolare alla base, che è la proprietà che rende la proiezione il punto più vicino.</string>
+    <string name="explain_advanced_functional_projection_limitations">Tutto qui è finito-dimensionale. Le stesse idee valgono in dimensione infinita, ma una proiezione su un sottospazio di dimensione infinita richiede che il sottospazio sia chiuso, e questo non è qualcosa che lo strumento può verificare.</string>
+
+    <!-- Analisi funzionale: operatori e autovalori -->
+    <string name="explain_advanced_functional_operator_definition">Un autovettore è una direzione che un operatore non allontana da sé: la scala soltanto. Il fattore è l\'autovalore.</string>
+    <string name="explain_advanced_functional_operator_condition_0">La matrice deve essere quadrata per avere autovalori.</string>
+    <string name="explain_advanced_functional_operator_condition_1">Una matrice simmetrica ha autovalori reali e un insieme ortonormale di autovettori; è il caso che lo strumento calcola con la massima precisione.</string>
+    <string name="explain_advanced_functional_operator_method">Una matrice simmetrica viene trattata con il metodo delle rotazioni di Jacobi, che è stabile e preciso. Qualsiasi altra matrice ha il suo polinomio caratteristico formato e le sue radici calcolate.</string>
+    <string name="explain_advanced_functional_operator_step_characteristic">Il polinomio caratteristico è stato formato e ne sono state trovate le radici.</string>
+    <string name="explain_advanced_functional_operator_step_eigenvalues">Gli autovalori sono %1$s.</string>
+    <string name="explain_advanced_functional_operator_interpretation">Gli autovettori danno le direzioni in cui l\'operatore non ruota, e gli autovalori dicono quanto le dilata.</string>
+    <string name="explain_advanced_functional_operator_limitations">Per una matrice non simmetrica gli autovalori si trovano numericamente e possono essere complessi. Gli autovettori sono il nucleo di A − λI, calcolato numericamente, quindi sono buoni quanto la radice trovata.</string>
+
+    <!-- Analisi funzionale: concetti di dimensione infinita -->
+    <string name="explain_advanced_functional_concepts_definition">Uno spazio di Banach è uno spazio normato completo: ogni successione di Cauchy dei suoi punti converge a un punto dello spazio. Uno spazio di Hilbert è uno spazio di Banach la cui norma deriva da un prodotto scalare, quindi ha una nozione di angolo oltre che di grandezza.</string>
+    <string name="explain_advanced_functional_concepts_condition_0">La completezza è una proprietà dell\'intero spazio, non di un singolo elemento, e non può essere verificata con un calcolo finito.</string>
+    <string name="explain_advanced_functional_concepts_method">I concetti vengono enunciati piuttosto che calcolati. Gli esempi finiti qui sopra sono le stesse idee in un contesto in cui l\'aritmetica è esatta.</string>
+    <string name="explain_advanced_functional_concepts_step_finite">L\'esempio finito-dimensionale calcola ⟨u, v⟩ come somma.</string>
+    <string name="explain_advanced_functional_concepts_step_function_space">La versione nello spazio di funzioni lo calcola come integrale, il che richiede che le funzioni siano di quadrato integrabile.</string>
+    <string name="explain_advanced_functional_concepts_interpretation">La serie di Fourier è esattamente questo: le funzioni trigonometriche formano un sistema ortonormale in L², e i coefficienti sono i prodotti scalari della funzione con ciascuna di esse.</string>
+    <string name="explain_advanced_functional_concepts_limitations">Qui non si calcola nulla con uno spazio di dimensione infinita. Una matrice finita è un modello di un operatore, non un operatore su uno spazio di funzioni, e un teorema sull\'uno non si trasferisce all\'altro senza lavoro.</string>
+
+    <!-- Analisi funzionale: corpo della scheda formula -->
+    <string name="explain_advanced_functional_formula_body">L\'analisi funzionale studia spazi di funzioni attribuendo loro una geometria: una norma misura la grandezza e un prodotto scalare misura l\'angolo. Lo strumento fa i calcoli per esempi finiti, in cui le risposte sono esatte.</string>
+
+    <!-- Teoria della misura: insiemi e misure -->
+    <string name="explain_advanced_measure_sets_definition">Una misura assegna a un insieme un numero che dice quanto è grande. Qui la misura è la lunghezza, quindi un insieme di misura 3 è lungo tre unità.</string>
+    <string name="explain_advanced_measure_sets_condition_0">La misura implementata qui è la lunghezza di un\'unione finita di intervalli. Non è una misura generale su tutti gli insiemi possibili.</string>
+    <string name="explain_advanced_measure_sets_condition_1">Un intervallo illimitato ha misura infinita.</string>
+    <string name="explain_advanced_measure_sets_method">Gli insiemi vengono memorizzati come intervalli ordinati e disgiunti, e la misura è la somma delle loro lunghezze.</string>
+    <string name="explain_advanced_measure_sets_step_first">Il primo insieme è %1$s con misura %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_second">Il secondo insieme è %1$s con misura %2$s.</string>
+    <string name="explain_advanced_measure_sets_step_overlap">Si sovrappongono in un insieme di misura %1$s.</string>
+    <string name="explain_advanced_measure_sets_step_union">Quindi l\'unione ha misura %1$s.</string>
+    <string name="explain_advanced_measure_sets_interpretation">L\'unione è più piccola della somma delle due misure esattamente della misura della sovrapposizione. È la correzione che fa la formula di inclusione–esclusione.</string>
+    <string name="explain_advanced_measure_sets_verification">La misura dell\'unione è stata calcolata dagli intervalli uniti e concorda con la somma delle misure meno la sovrapposizione.</string>
+    <string name="explain_advanced_measure_sets_limitations">Vengono gestite solo unioni finite di intervalli. La misura di un insieme non costituito da intervalli non viene calcolata qui, e lo strumento lo segnala invece di indovinare.</string>
+
+    <!-- Teoria della misura: additività numerabile -->
+    <string name="explain_advanced_measure_additivity_definition">Una misura è numerabilmente additiva quando la misura di un\'unione di insiemi disgiunti è la somma delle loro misure — e la somma può essere infinita.</string>
+    <string name="explain_advanced_measure_additivity_condition_0">Gli insiemi devono essere disgiunti; altrimenti le sovrapposizioni vengono contate due volte.</string>
+    <string name="explain_advanced_measure_additivity_condition_1">La serie deve convergere perché la somma sia un numero.</string>
+    <string name="explain_advanced_measure_additivity_method">Gli intervalli di lunghezze ½, ¼, ⅛, … vengono affiancati dentro [0, 1], e il totale delle loro lunghezze viene confrontato con la somma della serie.</string>
+    <string name="explain_advanced_measure_additivity_step_partial_sums">Le somme parziali della serie sono %1$s …</string>
+    <string name="explain_advanced_measure_additivity_step_limit">Tendono a %1$s.</string>
+    <string name="explain_advanced_measure_additivity_step_intervals">I dodici intervalli affiancati hanno una lunghezza totale di %1$s.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">Gli intervalli non si sovrappongono, quindi le loro misure si sommano, e il totale è il limite delle somme parziali. È l\'additività numerabile all\'opera.</string>
+    <string name="explain_advanced_measure_additivity_verification">La lunghezza totale degli intervalli e il limite delle somme parziali concordano alle cifre mostrate.</string>
+    <string name="explain_advanced_measure_additivity_limitations">Questo è un esempio particolare. L\'affermazione generale richiede una misura su un\'intera classe di insiemi, che non viene costruita qui.</string>
+
+    <!-- Teoria della misura: somme inferiore e superiore -->
+    <string name="explain_advanced_measure_integrals_definition">L\'integrale di Riemann è il limite delle somme della funzione su una partizione. Le somme inferiore e superiore sono i due estremi, e l\'integrale esiste esattamente quando si riuniscono.</string>
+    <string name="explain_advanced_measure_integrals_condition_0">La funzione deve essere limitata sull\'intervallo.</string>
+    <string name="explain_advanced_measure_integrals_condition_1">Le somme inferiore e superiore devono tendere allo stesso numero al raffinarsi della partizione.</string>
+    <string name="explain_advanced_measure_integrals_method">Ogni sottointervallo viene campionato, e se ne prendono il minimo e il massimo per formare le somme inferiore e superiore.</string>
+    <string name="explain_advanced_measure_integrals_step_sums">Con %1$d sottointervalli la somma inferiore è %2$s e quella superiore è %3$s.</string>
+    <string name="explain_advanced_measure_integrals_step_gap">Lo scarto è %1$s.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">La funzione di Thomae è l\'esempio classico di una funzione le cui somme inferiore e superiore concordano anche se è discontinua in ogni punto razionale. L\'integrale è 0.</string>
+    <string name="explain_advanced_measure_integrals_verification">Le due somme sono state calcolate indipendentemente e ne viene riportato lo scarto.</string>
+    <string name="explain_advanced_measure_integrals_limitations">Le somme vengono calcolate con un numero finito di campioni, quindi il test è numerico. Una funzione le cui somme inferiore e superiore non si riuniscono mai — per esempio l\'indicatore dei razionali — non ha integrale di Riemann, e lo strumento riporta lo scarto invece di un integrale.</string>
+
+    <!-- Teoria della misura: insiemi nulli -->
+    <string name="explain_advanced_measure_null_sets_definition">Due funzioni sono uguali quasi ovunque quando differiscono solo su un insieme di misura zero. Un tale insieme è un insieme nullo.</string>
+    <string name="explain_advanced_measure_null_sets_condition_0">L\'insieme di differenza deve avere misura zero.</string>
+    <string name="explain_advanced_measure_null_sets_condition_1">Un insieme numerabile ha sempre misura zero.</string>
+    <string name="explain_advanced_measure_null_sets_method">La funzione che ha picchi in pochi punti viene integrata con somme di Riemann, e il risultato viene confrontato con l\'integrale della funzione zero.</string>
+    <string name="explain_advanced_measure_null_sets_step_spikes">La funzione vale 1 in %1$d punto(i) e 0 altrove.</string>
+    <string name="explain_advanced_measure_null_sets_step_upper">La sua somma superiore è %1$s.</string>
+    <string name="explain_advanced_measure_null_sets_step_zero">L\'integrale della funzione zero è 0, quindi le due sono uguali quasi ovunque.</string>
+    <string name="explain_advanced_measure_null_sets_interpretation">Un numero finito di punti non può cambiare un integrale, quindi i picchi non fanno differenza al valore. È questo che significa l\'uguaglianza quasi ovunque.</string>
+    <string name="explain_advanced_measure_null_sets_verification">La somma superiore è la misura dell\'insieme in cui la funzione vale 1, che è zero perché quell\'insieme è finito.</string>
+    <string name="explain_advanced_measure_null_sets_limitations">L\'esempio copre un insieme finito di punti. Anche un insieme numerabile ma infinito ha misura zero, e lo stesso ragionamento si applica, ma qui lo strumento non calcola con un tale insieme.</string>
+
+    <!-- Teoria della misura: corpo della scheda formula -->
+    <string name="explain_advanced_measure_formula_body">Una misura dice quanto di un insieme c\'è. La misura usata qui è la lunghezza, che è esatta per un\'unione finita di intervalli. L\'additività numerabile e i due integrali vengono esplorati con esempi svolti.</string>
+
+    <!-- Topologia: insiemi aperti nei reali -->
+    <string name="explain_advanced_topology_open_sets_definition">Una topologia su un insieme è una famiglia di insiemi aperti che contiene l\'insieme vuoto e l\'insieme intero, ed è chiusa rispetto alle unioni e alle intersezioni finite. Sulla retta reale con la topologia usuale, un insieme aperto è quello che contiene un piccolo intervallo attorno a ciascuno dei suoi punti.</string>
+    <string name="explain_advanced_topology_open_sets_condition_0">Ogni proprietà qui è relativa alla topologia dello spazio. Su uno spazio diverso lo stesso insieme può avere proprietà diverse.</string>
+    <string name="explain_advanced_topology_open_sets_condition_1">Un insieme è compatto in ℝ esattamente quando è chiuso e limitato, per il teorema di Heine–Borel.</string>
+    <string name="explain_advanced_topology_open_sets_method">L\'insieme viene memorizzato come unione di intervalli, e interno, chiusura e frontiera si leggono dagli estremi di quegli intervalli.</string>
+    <string name="explain_advanced_topology_open_sets_step_set">L\'insieme è %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_interior">Il suo interno è %1$s e la sua chiusura è %2$s.</string>
+    <string name="explain_advanced_topology_open_sets_step_boundary">Quindi la sua frontiera è %1$s.</string>
+    <string name="explain_advanced_topology_open_sets_interpretation">L\'interno è la parte che sta saldamente dentro, la chiusura è la parte che l\'insieme raccoglie, e la frontiera è dove le due si incontrano.</string>
+    <string name="explain_advanced_topology_open_sets_verification">La frontiera è stata calcolata come la chiusura meno l\'interno, e disegnata sulla retta per controllarla.</string>
+    <string name="explain_advanced_topology_open_sets_limitations">Vengono gestiti solo insiemi che sono unioni di intervalli. Un insieme come i razionali ha un interno e una chiusura molto diversi, e lo strumento non li affronta.</string>
+
+    <!-- Topologia: spazi finiti -->
+    <string name="explain_advanced_topology_finite_definition">Uno spazio topologico finito si descrive assegnando, per ogni punto, il più piccolo insieme aperto che lo contiene. Ogni insieme aperto è un\'unione di questi.</string>
+    <string name="explain_advanced_topology_finite_condition_0">I vicinati devono essere coerenti: se un punto sta nel vicinato di un altro, quel vicinato è contenuto nel suo.</string>
+    <string name="explain_advanced_topology_finite_method">Si forma ogni unione dei vicinati più piccoli e si eliminano i duplicati. Quella famiglia è la topologia.</string>
+    <string name="explain_advanced_topology_finite_step_points">Lo spazio ha %1$d punti.</string>
+    <string name="explain_advanced_topology_finite_step_open_sets">Ci sono %1$d insiemi aperti, e sono elencati qui sopra.</string>
+    <string name="explain_advanced_topology_finite_interpretation">Uno spazio è connesso quando non può essere diviso in due parti aperte non vuote. Uno spazio finito con un solo punto è sempre connesso.</string>
+    <string name="explain_advanced_topology_finite_verification">Gli insiemi aperti sono stati formati per unione e si è controllato che l\'elenco contenga l\'insieme vuoto e lo spazio intero.</string>
+    <string name="explain_advanced_topology_finite_limitations">Questa è una topologia finita autentica, ma gli esempi sono piccoli. Qui non si dice nulla su uno spazio infinito.</string>
+
+    <!-- Topologia: regioni nel piano -->
+    <string name="explain_advanced_topology_plane_definition">Nel piano con la topologia usuale, un insieme aperto contiene un piccolo disco attorno a ciascuno dei suoi punti. Un insieme chiuso contiene tutti i suoi punti limite.</string>
+    <string name="explain_advanced_topology_plane_condition_0">Le proprietà sono relative alla topologia usuale sul piano.</string>
+    <string name="explain_advanced_topology_plane_method">La regione viene memorizzata come centro, raggio e forma, e le proprietà derivano da questa descrizione.</string>
+    <string name="explain_advanced_topology_plane_step_region">La regione è %1$s.</string>
+    <string name="explain_advanced_topology_plane_step_area">La sua area è %1$s.</string>
+    <string name="explain_advanced_topology_plane_interpretation">L\'intero piano è sia aperto sia chiuso; un disco è aperto ma non chiuso, perché il suo bordo è un punto limite per esso.</string>
+    <string name="explain_advanced_topology_plane_verification">La frontiera viene disegnata attorno alla regione, ed è la parte della chiusura che non è nell\'interno.</string>
+    <string name="explain_advanced_topology_plane_limitations">Vengono gestiti solo un disco, un quadrato, un semipiano e l\'intero piano. Una regione arbitraria richiederebbe una propria descrizione.</string>
+
+    <!-- Topologia: omeomorfismi -->
+    <string name="explain_advanced_topology_shapes_definition">Un omeomorfismo è un\'applicazione continua con inversa continua. Due spazi sono omeomorfi quando li unisce tale applicazione, e allora sono lo stesso spazio a meno di forma.</string>
+    <string name="explain_advanced_topology_shapes_condition_0">Un omeomorfismo preserva le proprietà topologiche: connessione, compattezza, numero di buchi.</string>
+    <string name="explain_advanced_topology_shapes_condition_1">Non preserva le proprietà metriche: distanze e angoli.</string>
+    <string name="explain_advanced_topology_shapes_method">Gli esempi sono dati con le loro applicazioni e le loro inverse, e viene indicata la proprietà che preservano.</string>
+    <string name="explain_advanced_topology_shapes_step_line_interval">La retta reale e l\'intervallo aperto sono uniti da un\'applicazione con inversa continua.</string>
+    <string name="explain_advanced_topology_shapes_step_square_disc">Un quadrato e un disco sono uniti allungando il quadrato.</string>
+    <string name="explain_advanced_topology_shapes_interpretation">Un cerchio e un quadrato non si assomigliano affatto, ma puoi allungarne uno nell\'altro senza strapparlo, quindi sono lo stesso spazio per quanto riguarda la topologia.</string>
+    <string name="explain_advanced_topology_shapes_limitations">Le applicazioni sono date, non cercate. Decidere se due spazi arbitrari sono omeomorfi è una questione profonda che questo strumento non affronta.</string>
+
+    <!-- Topologia: corpo della scheda formula -->
+    <string name="explain_advanced_topology_formula_body">La topologia riguarda quali insiemi sono aperti, e cosa questo dice sulla forma di uno spazio. Lo strumento calcola le proprietà degli esempi e mostra gli insiemi sulla retta o nel piano.</string>
+    <!-- La riga di prosa nella formula della scheda e il significato delle variabili.
+         La notazione degli insiemi è un argomento, quindi vengono tradotte solo le parole. -->
+    <string name="explain_advanced_topology_formula_open_condition">A è aperto quando ogni punto di %1$s ha un vicinato contenuto in %1$s</string>
+    <string name="explain_advanced_topology_formula_var_interior">l\'interno: i punti con un vicinato interamente contenuto in %1$s</string>
+    <string name="explain_advanced_topology_formula_var_closure">la chiusura: %1$s insieme ai suoi punti limite</string>
+    <string name="explain_advanced_topology_formula_var_boundary">la frontiera: la chiusura meno l\'interno</string>
+
+    <!-- Esempi di omeomorfismo e significati delle variabili nelle schede formula -->
+    <string name="explain_advanced_topology_example_0_name">La retta reale e l\'intervallo aperto</string>
+    <string name="explain_advanced_topology_example_1_name">La retta reale e l\'intervallo aperto, con un\'altra formula</string>
+    <string name="explain_advanced_topology_example_0_note">I due spazi sembrano diversi, ma l\'applicazione è continua con inversa continua, quindi sono lo stesso spazio a meno di forma.</string>
+    <string name="explain_advanced_topology_example_1_note">Ci sono molte applicazioni di questo tipo. Ciò che conta è che possano essere annullate con continuità, non l\'aspetto della formula.</string>
+    <string name="explain_advanced_topology_example_2_name">Una circonferenza e un quadrato</string>
+    <string name="explain_advanced_topology_example_2_from">la circonferenza unitaria</string>
+    <string name="explain_advanced_topology_example_2_to">il quadrato [−1, 1]²</string>
+    <string name="explain_advanced_topology_example_2_note">Un quadrato e un disco sono lo stesso spazio a meno di forma: puoi allungare uno nell\'altro e viceversa.</string>
+    <string name="explain_advanced_measure_var_m">la misura, la lunghezza di un insieme</string>
+    <string name="explain_advanced_measure_var_e">una successione di insiemi le cui misure si sommano</string>
+    <string name="explain_advanced_measure_var_ul">le somme superiore e inferiore di Riemann di una funzione</string>
+    <string name="explain_advanced_functional_var_inner">il prodotto scalare, che misura l\'angolo tra due vettori</string>
+    <string name="explain_advanced_functional_var_norm">la norma, la lunghezza di un vettore</string>
+    <string name="explain_advanced_functional_var_op">un operatore, una matrice che agisce su un vettore</string>
+    <string name="explain_advanced_functional_projection_formula">proj = Σ ⟨u, eᵢ⟩·eᵢ,  dove gli eᵢ sono ortonormali</string>
+    <string name="explain_advanced_functional_operator_formula">Av = λv   con   v ≠ 0</string>
+    <string name="explain_advanced_functional_concepts_formula">‖f‖² = ∫ |f|²   e   ⟨f, g⟩ = ∫ f·ḡ</string>
+    <string name="explain_advanced_measure_additivity_formula">m(⋃ₙ₌₁^∞ Eₙ) = Σₙ₌₁^∞ m(Eₙ),  quando gli Eₙ sono disgiunti</string>
+    <string name="explain_advanced_measure_integrals_formula">L(P) ≤ ∫ f ≤ U(P)   per ogni partizione P</string>
+    <string name="explain_advanced_measure_null_sets_formula">f = g  quasi ovunque   quando   m({x : f(x) ≠ g(x)}) = 0</string>
+    <string name="explain_advanced_topology_finite_formula">Un insieme è aperto  ⇔  è un\'unione dei vicinati più piccoli</string>
+    <string name="explain_advanced_topology_plane_formula">U è aperto  ⇔  ogni punto di U ha un disco dentro U</string>
+    <string name="explain_advanced_topology_shapes_formula">f è un omeomorfismo  ⇔  f e f⁻¹ sono entrambi continui</string>
+    <string name="explain_advanced_topology_shape_rectangle">Rettangolo</string>
+    <string name="explain_advanced_topology_shape_disc">Disco</string>
+    <string name="explain_advanced_topology_shape_half_plane">Semipiano</string>
+    <string name="explain_advanced_topology_shape_whole_plane">L\'intero piano</string>
+    <string name="explain_advanced_topology_region_square">il quadrato [%1$s, %2$s] × [%3$s, %4$s]</string>
+    <string name="explain_advanced_topology_region_disc">il disco di raggio %1$s centrato in (%2$s, %3$s)</string>
+    <string name="explain_advanced_topology_region_half_plane">il semipiano %1$s</string>
+    <string name="explain_advanced_topology_region_whole_plane">l\'intero piano</string>
+</resources>
