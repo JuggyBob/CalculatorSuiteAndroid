@@ -433,12 +433,14 @@ object ShapeEngine {
         val area = side.multiply(side, CTX).multiply(sin, CTX)
         val perimeter = side.multiply(FOUR, CTX)
         val height = side.multiply(sin, CTX)
+        // The diagonal joining the two θ vertices is 2a·cos(θ/2) = a√(2 + 2cos θ);
+        // the other is 2a·sin(θ/2) = a√(2 − 2cos θ).
         val diagonalAcrossTheta = side.multiply(
-            GeometryMath.sqrt(TWO.subtract(TWO.multiply(cos, CTX), CTX)),
+            GeometryMath.sqrt(TWO.add(TWO.multiply(cos, CTX), CTX)),
             CTX,
         )
         val diagonalAcrossOther = side.multiply(
-            GeometryMath.sqrt(TWO.add(TWO.multiply(cos, CTX), CTX)),
+            GeometryMath.sqrt(TWO.subtract(TWO.multiply(cos, CTX), CTX)),
             CTX,
         )
         return ok(
@@ -456,8 +458,8 @@ object ShapeEngine {
                     "Area = a²·sin θ = ${n(side)}² × sin ${n(angleDeg)}° = ${n(area)}",
                     "Perimeter = 4a = 4 × ${n(side)} = ${n(perimeter)}",
                     "Height = a·sin θ = ${n(side)} × sin ${n(angleDeg)}° ≈ ${n(height)}",
-                    "Diagonal across the θ vertices = a√(2 − 2cos θ) ≈ ${n(diagonalAcrossTheta)}",
-                    "Diagonal across the other vertices = a√(2 + 2cos θ) ≈ ${n(diagonalAcrossOther)}",
+                    "Diagonal across the θ vertices = a√(2 + 2cos θ) ≈ ${n(diagonalAcrossTheta)}",
+                    "Diagonal across the other vertices = a√(2 − 2cos θ) ≈ ${n(diagonalAcrossOther)}",
                 ),
                 validation = listOf(
                     "The two diagonals satisfy p² + q² = 4a² for the given side a.",

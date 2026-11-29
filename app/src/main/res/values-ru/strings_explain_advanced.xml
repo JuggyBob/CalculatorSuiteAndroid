@@ -66,12 +66,12 @@
     <string name="explain_advanced_measure_additivity_definition">Мера счётно-аддитивна, если мера объединения непересекающихся множеств равна сумме их мер — и эта сумма может быть бесконечной.</string>
     <string name="explain_advanced_measure_additivity_condition_0">Множества должны быть непересекающимися, иначе пересечения учитываются дважды.</string>
     <string name="explain_advanced_measure_additivity_condition_1">Ряд должен сходиться, чтобы сумма была числом.</string>
-    <string name="explain_advanced_measure_additivity_method">Интервалы длин ½, ¼, ⅛, … укладываются вплотную внутри [0, 1], и сумма их длин сравнивается с суммой ряда.</string>
+    <string name="explain_advanced_measure_additivity_method">Каждый интервал начинается там, где заканчивается предыдущий, и его длина равна длине предыдущего интервала, умноженной на введённый знаменатель. Сумма их длин сравнивается с суммой ряда.</string>
     <string name="explain_advanced_measure_additivity_step_partial_sums">Частичные суммы ряда: %1$s …</string>
     <string name="explain_advanced_measure_additivity_step_limit">Они стремятся к %1$s.</string>
     <string name="explain_advanced_measure_additivity_step_intervals">Двенадцать уложенных вплотную интервалов имеют общую длину %1$s.</string>
-    <string name="explain_advanced_measure_additivity_interpretation">Интервалы не перекрываются, поэтому их меры складываются, а сумма равна пределу частичных сумм. Это счётная аддитивность в действии.</string>
-    <string name="explain_advanced_measure_additivity_verification">Суммарная длина интервалов и предел частичных сумм совпадают с показанной точностью.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">Интервалы не перекрываются, поэтому их меры складываются, и при добавлении новых интервалов их сумма приближается к пределу частичных сумм. Это счётная аддитивность в действии.</string>
+    <string name="explain_advanced_measure_additivity_verification">Показанная суммарная длина равна сумме первых двенадцати членов, то есть соответствующей частичной сумме ряда.</string>
     <string name="explain_advanced_measure_additivity_limitations">Это один частный пример. Общее утверждение требует меры на целом классе множеств, что здесь не построено.</string>
 
     <!-- Теория меры: нижние и верхние суммы -->
@@ -81,7 +81,7 @@
     <string name="explain_advanced_measure_integrals_method">В каждом подынтервале берётся выборка, определяются её минимум и максимум, из которых складываются нижняя и верхняя суммы.</string>
     <string name="explain_advanced_measure_integrals_step_sums">При числе подынтервалов %1$d нижняя сумма равна %2$s, а верхняя — %3$s.</string>
     <string name="explain_advanced_measure_integrals_step_gap">Разность равна %1$s.</string>
-    <string name="explain_advanced_measure_integrals_interpretation">Функция-линейка — стандартный пример функции, у которой нижняя и верхняя суммы совпадают, хотя она разрывна в каждой рациональной точке. Интеграл равен 0.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">Положительная разность для одного конечного разбиения ещё не решает вопрос: выбирается лишь конечное число точек, а интегрируемость определяется пределом сумм при измельчении разбиения. Функция-линейка показывает почему: она разрывна в каждой рациональной точке, но её верхние суммы стремятся к 0 при измельчении, и интеграл равен 0.</string>
     <string name="explain_advanced_measure_integrals_verification">Обе суммы вычислены независимо, и их разность указана.</string>
     <string name="explain_advanced_measure_integrals_limitations">Суммы вычисляются по конечному числу отсчётов, поэтому проверка численная. У функции, нижняя и верхняя суммы которой никогда не сходятся — например, у индикатора рациональных чисел, — нет интеграла Римана, и инструмент вместо интеграла сообщает о разности.</string>
 

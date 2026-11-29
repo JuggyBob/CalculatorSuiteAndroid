@@ -475,6 +475,17 @@
     <string name="explain_calculus_ode_constant_step_conditions_adjusted">После вычитания производных частного решения условия дают %1$s уравнений для %2$s постоянных; после решения получаем %3$s.</string>
     <string name="explain_calculus_ode_exact_step_write">Записываем его как M dx + N dy = 0, где M = %1$s, N = %2$s,</string>
     <string name="explain_calculus_ode_exact_step_solution">решение: ∫M dx + ∫N dy = C, то есть %1$s + %2$s = C.</string>
+    <string name="explain_calculus_ode_exact_step_standard">Нормальная форма: %1$s·y′ + %2$s·y = F, поэтому M = a0·y − F = %3$s, а N = a1 = %4$s.</string>
+    <string name="explain_calculus_ode_exact_step_partials">Смешанные производные совпадают, ∂M/∂y = ∂N/∂x, значит уравнение точное и существует потенциал Φ, для которого ∂Φ/∂x = M и ∂Φ/∂y = N.</string>
+    <string name="explain_calculus_ode_exact_step_potential">N не содержит y, поэтому Φ = %1$s·y + q(x).</string>
+    <string name="explain_calculus_ode_exact_step_q">При подстановке y = 0 в F остаётся %1$s, значит q(x) = −∫F(x,0) dx = %2$s.</string>
+    <string name="explain_calculus_ode_exact_step_levels">Линии уровня: %1$s·y + (%2$s) = C, то есть %3$s.</string>
+    <string name="explain_calculus_ode_exact_step_using">Используя y(%1$s) = %2$s: C = N(x₀)·y₀ + q(x₀) = %3$s = %4$s.</string>
+    <string name="explain_calculus_ode_exact_assumption_potential">Уравнение точное, поэтому обе части являются частными производными некоторого потенциала.</string>
+    <string name="explain_calculus_ode_exact_assumption_linear">Коэффициент производной не содержит y, поэтому потенциал линейно зависит от y.</string>
+    <string name="explain_calculus_ode_exact_limitation_arbitrary">Частное решение не получено, поэтому постоянная остаётся произвольной.</string>
+    <string name="explain_calculus_ode_exact_verification_what">Потенциал был продифференцирован и сравнен с M и N.</string>
+    <string name="explain_calculus_ode_exact_verification_detail">Наибольшая невязка потенциала: %1$s</string>
     <string name="explain_calculus_ode_homogeneous_step_substitute">Подставим y = v·x, тогда y′ = v + x·dv/dx и уравнение принимает вид x·dv/dx = %1$s·v + %2$s − v.</string>
     <string name="explain_calculus_ode_homogeneous_step_separating">После разделения: dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x.</string>
     <string name="explain_calculus_ode_homogeneous_step_integrate">Интегрирование и решение относительно y даёт %1$s.</string>

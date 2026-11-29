@@ -150,9 +150,11 @@ class OdeExplanationL10nTest {
 
     @Test
     fun exactAndHomogeneousBranchesRoundTrip() {
-        // M + N·y′ = 0 with M = y − x and N = x: ∂M/∂y = ∂N/∂x = 1.
-        val exact = solve(OdeRequest("x*y' + x*y = y"), OdeMethod.EXACT)
-        assertTrue(exact.steps.any { it.startsWith("The equation is exact") })
+        // x·y′ + 2y = y + x gives M = a0·y − F = 2y − (y + x) = y − x and
+        // N = x, so ∂M/∂y = ∂N/∂x = 1. The y on the right keeps this off the
+        // first-order-linear path so the EXACT branch is really exercised.
+        val exact = solve(OdeRequest("x*y' + 2y = y + x"), OdeMethod.EXACT)
+        assertTrue(exact.steps.any { it.startsWith("The standard form is") })
         assertTrue(exact.limitation != null)
 
         // y′ = 2(y/x) + 3: homogeneous, but the additive constant keeps it out

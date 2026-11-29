@@ -73,12 +73,22 @@ private object TrigTable {
                 MathContext(40),
             )
         }
-        val nearest = kExact.setScale(0, RoundingMode.HALF_UP)
-        val diff = kExact.subtract(nearest).abs()
-        val tolerance = BigDecimal("1e-12").multiply(maxOf(BigDecimal.ONE, kExact.abs()))
+        // Reduce modulo the 24-step period in BigDecimal space *before* any
+        // Int conversion: toInt() wraps modulo 2^32 for |k| > Int.MAX_VALUE,
+        // which would silently index the wrong entry of the table. BigDecimal
+        // remainder keeps the sign of the dividend, so normalise to 0..24.
+        val period = BigDecimal(24)
+        val reduced = kExact.remainder(period).let {
+            if (it.signum() < 0) it.add(period) else it
+        }
+        val nearest = reduced.setScale(0, RoundingMode.HALF_UP)
+        val diff = reduced.subtract(nearest).abs()
+        // Check the *reduced* angle: an unbounded relative tolerance would
+        // certify a slightly-off huge angle as an exact table value.
+        val tolerance = BigDecimal("1e-12").multiply(maxOf(BigDecimal.ONE, reduced.abs()))
         if (diff > tolerance) return null
-        val k = nearest.toInt()
-        return ((k % 24) + 24) % 24
+        val k = nearest.toInt() // 0..24, so the conversion cannot overflow
+        return if (k == 24) 0 else k
     }
 
     fun sin(k: Int): BigDecimal = SINS[k]

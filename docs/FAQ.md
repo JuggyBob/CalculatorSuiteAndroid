@@ -19,11 +19,11 @@ Because the APK is not from the Play Store, Android shows a "blocked by Play Pro
 Each release includes a `.sha256` file.
 
 ```bash
-sha256sum CalculatorSuite-v4.0.0.apk
-# compare the output with the contents of CalculatorSuite-v4.0.0.apk.sha256
+sha256sum CalculatorSuite-v4.0.1.apk
+# compare the output with the contents of CalculatorSuite-v4.0.1.apk.sha256
 ```
 
-The APK is signed with a release key, so Android also verifies its integrity during installation. 4.0.0 uses the same signing key as 3.1.0 and 3.0.3 (certificate 55071A…), so it installs in place over an existing version.
+The APK is signed with a release key, so Android also verifies its integrity during installation. 4.0.1 uses the same signing key as 4.0.0, 3.1.0 and 3.0.3 (certificate 55071A…), so it installs in place over an existing version.
 
 ### Can I install it on more than one device?
 

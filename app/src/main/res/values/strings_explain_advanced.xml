@@ -68,12 +68,12 @@
     <string name="explain_advanced_measure_additivity_definition">A measure is countably additive when the measure of a union of disjoint sets is the sum of their measures — and the sum can be an infinite one.</string>
     <string name="explain_advanced_measure_additivity_condition_0">The sets have to be disjoint; otherwise the overlaps are counted twice.</string>
     <string name="explain_advanced_measure_additivity_condition_1">The series has to converge for the sum to be a number.</string>
-    <string name="explain_advanced_measure_additivity_method">The intervals of lengths ½, ¼, ⅛, … are laid side by side inside [0, 1], and the total of their lengths is compared with the sum of the series.</string>
+    <string name="explain_advanced_measure_additivity_method">Each interval starts where the previous one ended and is the entered ratio times as long as the one before it. The total of their lengths is compared with the sum of the series.</string>
     <string name="explain_advanced_measure_additivity_step_partial_sums">The partial sums of the series are %1$s …</string>
     <string name="explain_advanced_measure_additivity_step_limit">They approach %1$s.</string>
     <string name="explain_advanced_measure_additivity_step_intervals">The twelve intervals that are laid side by side have a total length of %1$s.</string>
-    <string name="explain_advanced_measure_additivity_interpretation">The intervals do not overlap, so their measures add up, and the total is the limit of the partial sums. That is countable additivity at work.</string>
-    <string name="explain_advanced_measure_additivity_verification">The total length of the intervals and the limit of the partial sums agree to the digits shown.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">The intervals do not overlap, so their measures add up, and as more intervals are added their total approaches the limit of the partial sums. That is countable additivity at work.</string>
+    <string name="explain_advanced_measure_additivity_verification">The total length shown is the sum of the first twelve terms, that is, the matching partial sum of the series.</string>
     <string name="explain_advanced_measure_additivity_limitations">This is one particular example. The general statement needs a measure on a whole class of sets, which is not built here.</string>
 
     <!-- Measure theory: lower and upper sums -->
@@ -83,7 +83,7 @@
     <string name="explain_advanced_measure_integrals_method">Each subinterval is sampled, and its minimum and maximum are taken to form the lower and upper sums.</string>
     <string name="explain_advanced_measure_integrals_step_sums">With %1$d subintervals the lower sum is %2$s and the upper sum is %3$s.</string>
     <string name="explain_advanced_measure_integrals_step_gap">The gap is %1$s.</string>
-    <string name="explain_advanced_measure_integrals_interpretation">The ruler function is the standard example of a function whose lower and upper sums agree even though it is discontinuous at every rational point. The integral is 0.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">A positive gap in one finite partition is not a verdict: only finitely many points were sampled, and integrability is decided by the limit of the sums as the partition is refined. The ruler function shows why — it is discontinuous at every rational point, yet its upper sums shrink to 0 under refinement and its integral is 0.</string>
     <string name="explain_advanced_measure_integrals_verification">The two sums were computed independently and their gap is reported.</string>
     <string name="explain_advanced_measure_integrals_limitations">The sums are computed with a finite number of samples, so the test is numerical. A function whose lower and upper sums never come together — the indicator of the rationals, for instance — has no Riemann integral, and the tool reports the gap rather than an integral.</string>
 

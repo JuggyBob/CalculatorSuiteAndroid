@@ -479,6 +479,17 @@
     <string name="explain_calculus_ode_constant_step_conditions_adjusted">After subtracting the particular solution\'s derivatives, the conditions give %1$s equation(s) for %2$s constant(s), solved to give %3$s.</string>
     <string name="explain_calculus_ode_exact_step_write">Writing it as M dx + N dy = 0 with M = %1$s and N = %2$s,</string>
     <string name="explain_calculus_ode_exact_step_solution">the solution is ∫M dx + ∫N dy = C, that is %1$s + %2$s = C.</string>
+    <string name="explain_calculus_ode_exact_step_standard">The standard form is %1$s·y′ + %2$s·y = F, so M = a0·y − F = %3$s and N = a1 = %4$s.</string>
+    <string name="explain_calculus_ode_exact_step_partials">The mixed partials agree, ∂M/∂y = ∂N/∂x, so the equation is exact and a potential Φ with ∂Φ/∂x = M and ∂Φ/∂y = N exists.</string>
+    <string name="explain_calculus_ode_exact_step_potential">N contains no y, so Φ = %1$s·y + q(x).</string>
+    <string name="explain_calculus_ode_exact_step_q">Putting y = 0 in F leaves %1$s, so q(x) = −∫F(x,0) dx = %2$s.</string>
+    <string name="explain_calculus_ode_exact_step_levels">The level curves are %1$s·y + (%2$s) = C, hence %3$s.</string>
+    <string name="explain_calculus_ode_exact_step_using">Using y(%1$s) = %2$s: C = N(x₀)·y₀ + q(x₀) = %3$s = %4$s.</string>
+    <string name="explain_calculus_ode_exact_assumption_potential">The equation is exact, so the two sides are the partial derivatives of a potential.</string>
+    <string name="explain_calculus_ode_exact_assumption_linear">The derivative coefficient contains no y, so the potential is linear in y.</string>
+    <string name="explain_calculus_ode_exact_limitation_arbitrary">No particular solution was produced, so the constant stays arbitrary.</string>
+    <string name="explain_calculus_ode_exact_verification_what">The potential was differentiated and compared with M and N.</string>
+    <string name="explain_calculus_ode_exact_verification_detail">Largest potential residual: %1$s</string>
     <string name="explain_calculus_ode_homogeneous_step_substitute">Substitute y = v·x, so y′ = v + x·dv/dx and the equation becomes x·dv/dx = %1$s·v + %2$s − v.</string>
     <string name="explain_calculus_ode_homogeneous_step_separating">Separating gives dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x.</string>
     <string name="explain_calculus_ode_homogeneous_step_integrate">Integrating and solving for y gives %1$s.</string>

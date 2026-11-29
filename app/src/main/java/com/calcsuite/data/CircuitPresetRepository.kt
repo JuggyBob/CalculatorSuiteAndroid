@@ -136,7 +136,11 @@ class CircuitPresetRepository(context: Context) {
     /**
      * One atomic read-modify-write. Callers serialize these with a Mutex so a
      * save and a rename issued in quick succession cannot interleave at the
-     * flow level. Cancellation is always rethrown; other failures are visible.
+     * flow level. A document that was corrupt or lost records on decode is
+     * copied to the backup key inside this transaction, before the main key can
+     * be replaced, so data the readable list no longer holds stays recoverable.
+     * The transformed list must pass [PresetWriteAdmission] before the key is
+     * written. Cancellation is always rethrown; other failures are visible.
      */
     private suspend fun write(
         transform: (MutablePreferences, List<CircuitPreset>) -> List<CircuitPreset>,
@@ -145,19 +149,15 @@ class CircuitPresetRepository(context: Context) {
         store.edit { prefs ->
             val raw = prefs[KEY_PRESETS] ?: ""
             val decoded = PresetDocument.decodeChecked(raw)
-            if (decoded is PresetDecode.Corrupt) quarantine(prefs, raw)
+            PresetDocument.quarantineFor(decoded, raw)?.let { prefs[KEY_PRESETS_BACKUP] = it }
             val current = (decoded as? PresetDecode.Valid)?.presets.orEmpty()
             val updated = transform(prefs, current)
-            if (updated.size > PresetLimits.MAX_PRESETS) {
-                result = PresetWriteResult.Failed(PresetError.COUNT)
+            val admissionError = PresetWriteAdmission.errorFor(updated)
+            if (admissionError != null) {
+                result = PresetWriteResult.Failed(admissionError)
                 return@edit
             }
-            val json = PresetDocument.encode(updated)
-            if (!PresetLimits.jsonWithinLimit(json)) {
-                result = PresetWriteResult.Failed(PresetError.SIZE)
-                return@edit
-            }
-            prefs[KEY_PRESETS] = json
+            prefs[KEY_PRESETS] = PresetDocument.encode(updated)
             result = PresetWriteResult.Saved
         }
         result
@@ -167,13 +167,28 @@ class CircuitPresetRepository(context: Context) {
         PresetWriteResult.Failed(PresetError.IO)
     }
 
-    private fun quarantine(prefs: MutablePreferences, raw: String) {
-        PresetDocument.quarantineRaw(raw)?.let { prefs[KEY_PRESETS_BACKUP] = it }
-    }
-
     companion object {
         private val KEY_PRESETS = stringPreferencesKey("circuit_presets_v1")
         private val KEY_PRESETS_BACKUP = stringPreferencesKey("circuit_presets_v1_corrupt_backup")
+    }
+}
+
+/**
+ * Pure admission gate for a candidate preset list. Every repository write
+ * (save, overwrite, rename, delete) passes through this inside the DataStore
+ * transaction, so no caller can persist a row that
+ * `PresetDocument.readPreset` would later skip. Keeping it pure lets JVM unit
+ * tests exercise the boundary without an Android context.
+ */
+object PresetWriteAdmission {
+    /** The first reason [presets] cannot be stored, or null when it is safe. */
+    fun errorFor(presets: List<CircuitPreset>): PresetError? {
+        if (presets.size > PresetLimits.MAX_PRESETS) return PresetError.COUNT
+        // An oversized circuit is skipped on read (skipped++), so admitting it
+        // here would report success for a preset that silently disappears.
+        if (presets.any { !PresetLimits.encodedWithinLimit(it.encoded) }) return PresetError.SIZE
+        if (!PresetLimits.jsonWithinLimit(PresetDocument.encode(presets))) return PresetError.SIZE
+        return null
     }
 }
 
@@ -238,6 +253,24 @@ object PresetDocument {
     /** A raw document worth keeping, or null when it is blank or too large. */
     fun quarantineRaw(raw: String): String? =
         raw.takeIf { it.isNotBlank() && it.length <= PresetLimits.MAX_BACKUP_RAW_LENGTH }
+
+    /**
+     * Whether a decoded document must be copied to the backup key before a
+     * write can replace it. A decode that skipped a record is as damaged as a
+     * wholly corrupt one: the raw text still holds a row the readable list no
+     * longer contains (for example an oversized preset written by 4.0.0).
+     * A healthy decode needs no copy, so repeated writes cannot overwrite an
+     * earlier backup with a cleaned document.
+     */
+    fun needsQuarantine(decoded: PresetDecode): Boolean = when (decoded) {
+        PresetDecode.Corrupt -> true
+        is PresetDecode.Valid -> decoded.skipped > 0
+        PresetDecode.Empty -> false
+    }
+
+    /** The backup copy a write must commit, or null when the document is healthy. */
+    fun quarantineFor(decoded: PresetDecode, raw: String): String? =
+        quarantineRaw(raw).takeIf { needsQuarantine(decoded) }
 
     /** Only well-formed records survive; null means skip this one. */
     private fun readPreset(obj: JSONObject): CircuitPreset? {

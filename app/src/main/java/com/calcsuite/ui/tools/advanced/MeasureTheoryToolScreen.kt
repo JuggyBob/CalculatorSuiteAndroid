@@ -228,8 +228,14 @@ private fun SetsSection(args: ToolArgs) {
 private fun AdditivitySection() {
     var ratio by rememberSaveable { mutableStateOf("0.5") }
     val r = ratio.trim().toDoubleOrNull() ?: 0.5
-    val series = MeasureEngine.geometricSum(0.5, r, 20)
-    val intervals = remember(r) { MeasureEngine.geometricIntervals(12) }
+    val first = 0.5
+    val intervalTerms = 12
+    val series = MeasureEngine.geometricSum(first, r, 20)
+    // The rows must model the same series as the displayed sum and limit;
+    // a fixed ratio of ½ here would contradict any other value of r.
+    val intervals = remember(r) {
+        MeasureEngine.geometricIntervals(intervalTerms, first, r)
+    }
     val set = RealSet.fromIntervals(intervals)
     val total = set.measure
 
@@ -272,9 +278,9 @@ private fun AdditivitySection() {
                 "The sets have to be disjoint; otherwise the overlaps are counted twice.",
                 "The series has to converge for the sum to be a number.",
             ),
-            method = "The intervals of lengths ½, ¼, ⅛, … are laid side by side inside " +
-                "[0, 1], and the total of their lengths is compared with the sum of the " +
-                "series.",
+            method = "Each interval starts where the previous one ended and is the " +
+                "entered ratio times as long as the one before it. The total of their " +
+                "lengths is compared with the sum of the series.",
             steps = listOf(
                 "The partial sums of the series are " +
                     series.partialSums.take(5).joinToString(", ") { formatReal(it) } + " …",
@@ -282,11 +288,11 @@ private fun AdditivitySection() {
                 "The twelve intervals that are laid side by side have a total length of " +
                     formatReal(total) + ".",
             ),
-            interpretation = "The intervals do not overlap, so their measures add up, and " +
-                "the total is the limit of the partial sums. That is countable " +
-                "additivity at work.",
-            verification = "The total length of the intervals and the limit of the " +
-                "partial sums agree to the digits shown.",
+            interpretation = "The intervals do not overlap, so their measures add up, " +
+                "and as more intervals are added their total approaches the limit of " +
+                "the partial sums. That is countable additivity at work.",
+            verification = "The total length shown is the sum of the first twelve " +
+                "terms, that is, the matching partial sum of the series.",
             limitations = "This is one particular example. The general statement needs " +
                 "a measure on a whole class of sets, which is not built here.",
             l10n = AdvancedExplanationL10n.measureAdditivity(
@@ -358,6 +364,10 @@ private fun IntegralsSection() {
         label = stringResource(R.string.tools_advanced_measure_result_gap),
         value = formatReal(sums.upper - sums.lower),
     )
+    // A positive gap in one finite partition is not evidence of
+    // non-integrability: the true lower and upper sums are limits over all
+    // partitions, and they can come together even though this one partition
+    // does not show it. The verdict wording says exactly that.
     ResultRow(
         label = stringResource(R.string.tools_advanced_measure_result_integral_exists),
         value = stringResource(
@@ -385,9 +395,12 @@ private fun IntegralsSection() {
                     formatReal(sums.upper) + ".",
                 "The gap is " + formatReal(sums.upper - sums.lower) + ".",
             ),
-            interpretation = "The ruler function is the standard example of a function " +
-                "whose lower and upper sums agree even though it is discontinuous " +
-                "at every rational point. The integral is 0.",
+            interpretation = "A positive gap in one finite partition is not a verdict: " +
+                "only finitely many points were sampled, and integrability is decided " +
+                "by the limit of the sums as the partition is refined. The ruler " +
+                "function shows why — it is discontinuous at every rational point, " +
+                "yet its upper sums shrink to 0 under refinement and its integral " +
+                "is 0.",
             verification = "The two sums were computed independently and their gap is " +
                 "reported.",
             limitations = "The sums are computed with a finite number of samples, so " +

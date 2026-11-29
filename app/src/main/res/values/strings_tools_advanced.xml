@@ -73,7 +73,7 @@
     <string name="tools_advanced_measure_section_series">The series</string>
     <string name="tools_advanced_measure_label_ratio">The ratio</string>
     <string name="tools_advanced_measure_result_series_sum">The sum of the series</string>
-    <string name="tools_advanced_measure_series_caption">½ + ¼ + ⅛ + … with a ratio of %1$s</string>
+    <string name="tools_advanced_measure_series_caption">A geometric series with ratio %1$s</string>
     <string name="tools_advanced_measure_result_partial_sums">The partial sums</string>
     <string name="tools_advanced_measure_result_total_length">The total length of the intervals</string>
     <string name="tools_advanced_measure_result_set_measure">The measure of the set they fill</string>
@@ -92,7 +92,7 @@
     <string name="tools_advanced_measure_result_gap">The gap between them</string>
     <string name="tools_advanced_measure_result_integral_exists">The integral exists</string>
     <string name="tools_advanced_measure_value_sums_agree">yes — the sums agree</string>
-    <string name="tools_advanced_measure_value_not_from_sums">not from these sums</string>
+    <string name="tools_advanced_measure_value_not_from_sums">not decided by one finite partition</string>
     <string name="tools_advanced_measure_section_spikes">A function that differs at a few points</string>
     <string name="tools_advanced_measure_label_where_differs">Where it differs from zero</string>
     <string name="tools_advanced_measure_note_spikes">Give the points where the function is 1; everywhere else it is 0.</string>

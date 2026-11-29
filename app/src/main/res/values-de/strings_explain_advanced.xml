@@ -69,12 +69,12 @@
     <string name="explain_advanced_measure_additivity_definition">Ein Maß ist abzählbar additiv, wenn das Maß einer Vereinigung disjunkter Mengen die Summe ihrer Maße ist — und die Summe kann unendlich sein.</string>
     <string name="explain_advanced_measure_additivity_condition_0">Die Mengen müssen disjunkt sein, sonst werden die Überschneidungen doppelt gezählt.</string>
     <string name="explain_advanced_measure_additivity_condition_1">Die Reihe muss konvergieren, damit die Summe eine Zahl ist.</string>
-    <string name="explain_advanced_measure_additivity_method">Die Intervalle der Längen ½, ¼, ⅛, … werden nebeneinander in [0, 1] gelegt, und die Summe ihrer Längen wird mit der Summe der Reihe verglichen.</string>
+    <string name="explain_advanced_measure_additivity_method">Jedes Intervall beginnt dort, wo das vorherige endete, und ist das eingegebene Verhältnis mal so lang wie das davor. Die Summe ihrer Längen wird mit der Summe der Reihe verglichen.</string>
     <string name="explain_advanced_measure_additivity_step_partial_sums">Die Partialsummen der Reihe sind %1$s …</string>
     <string name="explain_advanced_measure_additivity_step_limit">Sie nähern sich %1$s.</string>
     <string name="explain_advanced_measure_additivity_step_intervals">Die zwölf nebeneinander gelegten Intervalle haben eine Gesamtlänge von %1$s.</string>
-    <string name="explain_advanced_measure_additivity_interpretation">Die Intervalle überlappen sich nicht, daher addieren sich ihre Maße, und die Gesamtsumme ist der Grenzwert der Partialsummen. Das ist abzählbare Additivität in Wirkung.</string>
-    <string name="explain_advanced_measure_additivity_verification">Die Gesamtlänge der Intervalle und der Grenzwert der Partialsummen stimmen in den angezeigten Ziffern überein.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">Die Intervalle überlappen sich nicht, daher addieren sich ihre Maße, und mit mehr Intervallen nähert sich ihre Gesamtsumme dem Grenzwert der Partialsummen. Das ist abzählbare Additivität in Wirkung.</string>
+    <string name="explain_advanced_measure_additivity_verification">Die angezeigte Gesamtlänge ist die Summe der ersten zwölf Terme, also die entsprechende Partialsumme der Reihe.</string>
     <string name="explain_advanced_measure_additivity_limitations">Dies ist ein besonderes Beispiel. Die allgemeine Aussage erfordert ein Maß auf einer ganzen Klasse von Mengen, was hier nicht konstruiert wird.</string>
 
     <!-- Maßtheorie: untere und obere Summen -->
@@ -84,7 +84,7 @@
     <string name="explain_advanced_measure_integrals_method">Jedes Teilintervall wird abgetastet, und sein Minimum und Maximum werden zur Bildung der unteren und oberen Summe verwendet.</string>
     <string name="explain_advanced_measure_integrals_step_sums">Bei %1$d Teilintervallen ist die untere Summe %2$s und die obere Summe %3$s.</string>
     <string name="explain_advanced_measure_integrals_step_gap">Die Lücke beträgt %1$s.</string>
-    <string name="explain_advanced_measure_integrals_interpretation">Die Fingerhutfunktion (Thomae-Funktion) ist das Standardbeispiel einer Funktion, deren untere und obere Summe übereinstimmen, obwohl sie an jeder rationalen Stelle unstetig ist. Das Integral ist 0.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">Eine positive Lücke in einer einzigen endlichen Zerlegung ist kein Urteil: es werden nur endlich viele Punkte abgetastet, und die Integrierbarkeit wird durch den Grenzwert der Summen bei Verfeinerung der Zerlegung entschieden. Die Fingerhutfunktion (Thomae-Funktion) zeigt, warum: Sie ist an jeder rationalen Stelle unstetig, aber ihre oberen Summen streben bei Verfeinerung gegen 0, und das Integral ist 0.</string>
     <string name="explain_advanced_measure_integrals_verification">Die beiden Summen wurden unabhängig berechnet und ihre Lücke wird gemeldet.</string>
     <string name="explain_advanced_measure_integrals_limitations">Die Summen werden mit endlich vielen Abtastwerten berechnet, daher ist die Prüfung numerisch. Eine Funktion, deren untere und obere Summe nie zusammenfallen — etwa die Indikatorfunktion der rationalen Zahlen —, hat kein Riemann-Integral, und das Werkzeug meldet die Lücke statt eines Integrals.</string>
 

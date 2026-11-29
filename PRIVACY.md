@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last reviewed: 29 November 2026 — Applies to Calculator Suite 4.0.0**
+**Last reviewed: 29 November 2026 — Applies to Calculator Suite 4.0.1**
 
 The short version: Calculator Suite does not collect, transmit, sell or share personal data. It has no accounts, no analytics, no advertising and no tracking. Everything you do in the app stays on your device, apart from three narrow, documented network paths: currency exchange rates, the optional AI problem solver and the update check.
 
@@ -53,7 +53,7 @@ You can erase all of it at any time with **Settings → History and data → Cle
 
 ### Android backups
 
-Android's system backup may include app data if you have device backup enabled. That backup is handled by Android and your device manufacturer, under Google's terms — not by this project. Since 3.1.0 (and still in 4.0.0) the app opts out for its own data: `backup_rules.xml` (Android 11 and below) and `data_extraction_rules.xml` (Android 12 and above) exclude the whole DataStore directory from cloud backup and device-to-device transfer. That covers calculation history, settings, cached rates, the AI configuration and the update-check cache, so none of them are backed up.
+Android's system backup may include app data if you have device backup enabled. That backup is handled by Android and your device manufacturer, under Google's terms — not by this project. Since 3.1.0 (and still in 4.0.1) the app opts out for its own data: `backup_rules.xml` (Android 11 and below) and `data_extraction_rules.xml` (Android 12 and above) exclude the whole DataStore directory from cloud backup and device-to-device transfer. That covers calculation history, settings, cached rates, the AI configuration and the update-check cache, so none of them are backed up.
 
 ## 4. Network activity
 

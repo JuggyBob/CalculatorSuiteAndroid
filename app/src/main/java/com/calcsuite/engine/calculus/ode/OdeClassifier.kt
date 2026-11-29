@@ -3,6 +3,7 @@ package com.calcsuite.engine.calculus.ode
 import com.calcsuite.engine.calculus.DifferentiationEngine
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.engine.calculus.NodePrinter
+import com.calcsuite.engine.calculus.Simplifier
 import kotlin.math.abs
 
 /**
@@ -122,14 +123,19 @@ object OdeClassifier {
     /**
      * Detects the exact form M(x,y) + N(x,y)·y′ = 0.
      *
-     * The equation is exact when the mixed partials agree, ∂M/∂y = ∂N/∂x.
+     * The engine's standard form is a1·y′ + a0·y = F(x,y), with the `y` factor
+     * of the a0 term kept explicitly. Moving everything to one side therefore
+     * gives M = a0·y − F and N = a1 (an absent a0 means zero). The equation is
+     * exact when the mixed partials agree, ∂M/∂y = ∂N/∂x. The parser keeps the
+     * derivative coefficient free of y, so N depends on x alone, while F may
+     * still depend on y and give M its y dependence.
      */
     fun detectExact(ode: ParsedOde): Boolean {
         if (ode.order != 1) return false
-        val a0 = ode.coefficient(0) ?: return false
+        val a0 = ode.coefficient(0) ?: Node.Num(0.0)
         val a1 = ode.coefficient(1) ?: return false
-        val m = OdeParser.subtractTerms(ode.rhs, a0)          // M
-        val n = a1                                                // N
+        val m = OdeParser.subtractTerms(Node.Mul(a0, Node.Var(ode.dependent)), ode.rhs)
+        val n = a1
         val dmDy = partial(m, ode.dependent)
         val dnDx = partial(n, ode.independent)
         if (dmDy == null || dnDx == null) return false
@@ -175,11 +181,13 @@ object OdeClassifier {
 
     /** True when two trees are the same up to simplification. */
     fun treesEqual(a: Node, b: Node): Boolean {
-        val pa = NodePrinter.print(DifferentiationEngine.differentiate(a, "x").valueOrNull() ?: a)
-        val pb = NodePrinter.print(DifferentiationEngine.differentiate(b, "x").valueOrNull() ?: b)
-        if (pa == pb) return true
+        if (NodePrinter.print(Simplifier.simplify(a)) == NodePrinter.print(Simplifier.simplify(b))) {
+            return true
+        }
         // Compare numerically at a few points, which catches the cases where the
-        // printed forms differ but the functions do not.
+        // printed forms differ but the functions do not (2x and x + x). Comparing
+        // derivatives alone would also call 2x + 1 and 2x + 3 equal, so the
+        // sample check is required here.
         return numericallyEqual(a, b)
     }
 

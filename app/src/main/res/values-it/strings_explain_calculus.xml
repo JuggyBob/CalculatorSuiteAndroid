@@ -473,6 +473,17 @@
     <string name="explain_calculus_ode_constant_step_conditions_adjusted">Dopo aver sottratto le derivate della soluzione particolare, le condizioni danno %1$s equazioni per %2$s costanti, risolte ottenendo %3$s.</string>
     <string name="explain_calculus_ode_exact_step_write">Scrivendola come M dx + N dy = 0 con M = %1$s e N = %2$s,</string>
     <string name="explain_calculus_ode_exact_step_solution">la soluzione è ∫M dx + ∫N dy = C, cioè %1$s + %2$s = C.</string>
+    <string name="explain_calculus_ode_exact_step_standard">La forma normale è %1$s·y′ + %2$s·y = F, quindi M = a0·y − F = %3$s e N = a1 = %4$s.</string>
+    <string name="explain_calculus_ode_exact_step_partials">Le derivate miste coincidono, ∂M/∂y = ∂N/∂x, quindi l\'equazione è esatta ed esiste un potenziale Φ con ∂Φ/∂x = M e ∂Φ/∂y = N.</string>
+    <string name="explain_calculus_ode_exact_step_potential">N non contiene y, quindi Φ = %1$s·y + q(x).</string>
+    <string name="explain_calculus_ode_exact_step_q">Ponendo y = 0 in F rimane %1$s, quindi q(x) = −∫F(x,0) dx = %2$s.</string>
+    <string name="explain_calculus_ode_exact_step_levels">Le curve di livello sono %1$s·y + (%2$s) = C, quindi %3$s.</string>
+    <string name="explain_calculus_ode_exact_step_using">Con y(%1$s) = %2$s: C = N(x₀)·y₀ + q(x₀) = %3$s = %4$s.</string>
+    <string name="explain_calculus_ode_exact_assumption_potential">L\'equazione è esatta, quindi i due membri sono le derivate parziali di un potenziale.</string>
+    <string name="explain_calculus_ode_exact_assumption_linear">Il coefficiente della derivata non contiene y, quindi il potenziale è lineare in y.</string>
+    <string name="explain_calculus_ode_exact_limitation_arbitrary">Non è stata prodotta alcuna soluzione particolare, quindi la costante rimane arbitraria.</string>
+    <string name="explain_calculus_ode_exact_verification_what">Il potenziale è stato derivato e confrontato con M e N.</string>
+    <string name="explain_calculus_ode_exact_verification_detail">Massimo residuo del potenziale: %1$s</string>
     <string name="explain_calculus_ode_homogeneous_step_substitute">Poni y = v·x, quindi y′ = v + x·dv/dx e l\'equazione diventa x·dv/dx = %1$s·v + %2$s − v.</string>
     <string name="explain_calculus_ode_homogeneous_step_separating">Separando si ottiene dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x.</string>
     <string name="explain_calculus_ode_homogeneous_step_integrate">Integrando e risolvendo per y si ottiene %1$s.</string>

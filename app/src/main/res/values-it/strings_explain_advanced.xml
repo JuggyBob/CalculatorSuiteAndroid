@@ -67,12 +67,12 @@
     <string name="explain_advanced_measure_additivity_definition">Una misura è numerabilmente additiva quando la misura di un\'unione di insiemi disgiunti è la somma delle loro misure — e la somma può essere infinita.</string>
     <string name="explain_advanced_measure_additivity_condition_0">Gli insiemi devono essere disgiunti; altrimenti le sovrapposizioni vengono contate due volte.</string>
     <string name="explain_advanced_measure_additivity_condition_1">La serie deve convergere perché la somma sia un numero.</string>
-    <string name="explain_advanced_measure_additivity_method">Gli intervalli di lunghezze ½, ¼, ⅛, … vengono affiancati dentro [0, 1], e il totale delle loro lunghezze viene confrontato con la somma della serie.</string>
+    <string name="explain_advanced_measure_additivity_method">Ogni intervallo inizia dove finisce quello precedente ed è lungo quanto quello precedente moltiplicato per il rapporto inserito. Il totale delle loro lunghezze viene confrontato con la somma della serie.</string>
     <string name="explain_advanced_measure_additivity_step_partial_sums">Le somme parziali della serie sono %1$s …</string>
     <string name="explain_advanced_measure_additivity_step_limit">Tendono a %1$s.</string>
     <string name="explain_advanced_measure_additivity_step_intervals">I dodici intervalli affiancati hanno una lunghezza totale di %1$s.</string>
-    <string name="explain_advanced_measure_additivity_interpretation">Gli intervalli non si sovrappongono, quindi le loro misure si sommano, e il totale è il limite delle somme parziali. È l\'additività numerabile all\'opera.</string>
-    <string name="explain_advanced_measure_additivity_verification">La lunghezza totale degli intervalli e il limite delle somme parziali concordano alle cifre mostrate.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">Gli intervalli non si sovrappongono, quindi le loro misure si sommano, e aggiungendo altri intervalli il totale si avvicina al limite delle somme parziali. È l\'additività numerabile all\'opera.</string>
+    <string name="explain_advanced_measure_additivity_verification">La lunghezza totale mostrata è la somma dei primi dodici termini, cioè la somma parziale corrispondente della serie.</string>
     <string name="explain_advanced_measure_additivity_limitations">Questo è un esempio particolare. L\'affermazione generale richiede una misura su un\'intera classe di insiemi, che non viene costruita qui.</string>
 
     <!-- Teoria della misura: somme inferiore e superiore -->
@@ -82,7 +82,7 @@
     <string name="explain_advanced_measure_integrals_method">Ogni sottointervallo viene campionato, e se ne prendono il minimo e il massimo per formare le somme inferiore e superiore.</string>
     <string name="explain_advanced_measure_integrals_step_sums">Con %1$d sottointervalli la somma inferiore è %2$s e quella superiore è %3$s.</string>
     <string name="explain_advanced_measure_integrals_step_gap">Lo scarto è %1$s.</string>
-    <string name="explain_advanced_measure_integrals_interpretation">La funzione di Thomae è l\'esempio classico di una funzione le cui somme inferiore e superiore concordano anche se è discontinua in ogni punto razionale. L\'integrale è 0.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">Uno scarto positivo in una sola partizione finita non è una conclusione: vengono campionati solo finiti punti, e l\'integrabilità è decisa dal limite delle somme al raffinarsi della partizione. La funzione di Thomae mostra perché: è discontinua in ogni punto razionale, ma le sue somme superiori tendono a 0 con il raffinamento e l\'integrale è 0.</string>
     <string name="explain_advanced_measure_integrals_verification">Le due somme sono state calcolate indipendentemente e ne viene riportato lo scarto.</string>
     <string name="explain_advanced_measure_integrals_limitations">Le somme vengono calcolate con un numero finito di campioni, quindi il test è numerico. Una funzione le cui somme inferiore e superiore non si riuniscono mai — per esempio l\'indicatore dei razionali — non ha integrale di Riemann, e lo strumento riporta lo scarto invece di un integrale.</string>
 

@@ -273,7 +273,7 @@ Locked to portrait twice over: `android:screenOrientation="portrait"` in the man
 
 ## Testing
 
-2,417 JUnit 4 tests, all JVM — no emulator, no instrumentation, no Robolectric. That is possible precisely because engines are pure Kotlin. Lint reports 0 errors, 0 MissingTranslation, 0 ExtraTranslation and 120 warnings.
+2,454 JUnit 4 tests, all JVM — no emulator, no instrumentation, no Robolectric. That is possible precisely because engines are pure Kotlin. Lint reports 0 errors, 0 MissingTranslation, 0 ExtraTranslation and 120 warnings.
 
 ```
 app/src/test/java/com/calcsuite/engine/

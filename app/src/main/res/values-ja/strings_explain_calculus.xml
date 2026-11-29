@@ -472,6 +472,17 @@
     <string name="explain_calculus_ode_constant_step_conditions_adjusted">特解の導関数を差し引いた後、条件から %2$s 個の定数に対する %1$s 個の方程式が得られ、解くと %3$s となります。</string>
     <string name="explain_calculus_ode_exact_step_write">M dx + N dy = 0 と書き、M = %1$s、N = %2$s とすると、</string>
     <string name="explain_calculus_ode_exact_step_solution">解は ∫M dx + ∫N dy = C、つまり %1$s + %2$s = C です。</string>
+    <string name="explain_calculus_ode_exact_step_standard">標準形は %1$s·y′ + %2$s·y = F です。したがって M = a0·y − F = %3$s、N = a1 = %4$s です。</string>
+    <string name="explain_calculus_ode_exact_step_partials">混合偏微分係数は一致し、∂M/∂y = ∂N/∂x です。したがって方程式は完全微分可能で、∂Φ/∂x = M、∂Φ/∂y = N を満たすポテンシャル Φ が存在します。</string>
+    <string name="explain_calculus_ode_exact_step_potential">N に y は含まれないので、Φ = %1$s·y + q(x) です。</string>
+    <string name="explain_calculus_ode_exact_step_q">F に y = 0 を代入すると %1$s が残り、q(x) = −∫F(x,0) dx = %2$s です。</string>
+    <string name="explain_calculus_ode_exact_step_levels">水準曲線は %1$s·y + (%2$s) = C、つまり %3$s です。</string>
+    <string name="explain_calculus_ode_exact_step_using">y(%1$s) = %2$s を使うと、C = N(x₀)·y₀ + q(x₀) = %3$s = %4$s です。</string>
+    <string name="explain_calculus_ode_exact_assumption_potential">方程式は完全微分可能なので、両辺はあるポテンシャルの偏微分係数です。</string>
+    <string name="explain_calculus_ode_exact_assumption_linear">導関数の係数に y は含まれないため、ポテンシャルは y について線形です。</string>
+    <string name="explain_calculus_ode_exact_limitation_arbitrary">特解が得られなかったため、定数は任意のままです。</string>
+    <string name="explain_calculus_ode_exact_verification_what">ポテンシャルを微分し、M および N と比較しました。</string>
+    <string name="explain_calculus_ode_exact_verification_detail">ポテンシャルの最大残差: %1$s</string>
     <string name="explain_calculus_ode_homogeneous_step_substitute">y = v·x とおくと、y′ = v + x·dv/dx なので、方程式は x·dv/dx = %1$s·v + %2$s − v になります。</string>
     <string name="explain_calculus_ode_homogeneous_step_separating">変数を分離すると dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x です。</string>
     <string name="explain_calculus_ode_homogeneous_step_integrate">積分して y について解くと %1$s となります。</string>

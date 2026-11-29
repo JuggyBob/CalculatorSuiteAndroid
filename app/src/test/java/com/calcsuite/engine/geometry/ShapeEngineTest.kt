@@ -187,17 +187,69 @@ class ShapeEngineTest {
         val square = okValue(ShapeEngine.rhombusFromSideAngle(bd("5"), bd("90")))
         exact("25", square.primary!!, "area")
         exact("20", quantity(square, "Perimeter (unit)"), "perimeter")
-        assertClose(bd("5").multiply(sqrt2), quantity(square, "Diagonal across θ vertices (unit)"), 1e-9, "diagonal θ")
+        val squareDiagonal = bd("5").multiply(sqrt2)
+        assertClose(squareDiagonal, quantity(square, "Diagonal across θ vertices (unit)"), 1e-9, "diagonal θ")
+        assertClose(squareDiagonal, quantity(square, "Diagonal across other vertices (unit)"), 1e-9, "diagonal other")
         val expected = BigDecimal.valueOf(kotlin.math.sin(Math.toRadians(60.0)))
         val sixty = okValue(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("60")))
         assertClose(expected, sixty.primary!!, 1e-9, "area at 60°")
-        assertClose(bd("1"), quantity(sixty, "Diagonal across θ vertices (unit)"), 1e-9, "60° diagonal")
-        assertClose(sqrt3, quantity(sixty, "Diagonal across other vertices (unit)"), 1e-9, "120° diagonal")
-        assertTrue(sixty.steps.any { it.contains("a√(2 − 2cos θ)") })
+        assertClose(sqrt3, quantity(sixty, "Diagonal across θ vertices (unit)"), 1e-9, "60° diagonal")
+        assertClose(bd("1"), quantity(sixty, "Diagonal across other vertices (unit)"), 1e-9, "120° diagonal")
+        assertTrue(sixty.steps.any { it.contains("Diagonal across the θ vertices = a√(2 + 2cos θ)") })
+        assertTrue(sixty.steps.any { it.contains("Diagonal across the other vertices = a√(2 − 2cos θ)") })
 
         val obtuse = okValue(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("120")))
-        assertClose(sqrt3, quantity(obtuse, "Diagonal across θ vertices (unit)"), 1e-9, "120° diagonal")
-        assertClose(bd("1"), quantity(obtuse, "Diagonal across other vertices (unit)"), 1e-9, "60° diagonal")
+        assertClose(bd("1"), quantity(obtuse, "Diagonal across θ vertices (unit)"), 1e-9, "120° diagonal")
+        assertClose(sqrt3, quantity(obtuse, "Diagonal across other vertices (unit)"), 1e-9, "60° diagonal")
+    }
+
+    @Test fun rhombusDiagonalHalfAngleIdentities() {
+        // Degree input path (the engine) vs. radian half-angle identities:
+        // dθ = 2a·cos(θ/2) = a√(2+2cosθ), dOther = 2a·sin(θ/2) = a√(2−2cosθ).
+        val side = bd("3")
+        for (degrees in listOf("30", "60", "90", "120", "150")) {
+            val theta = bd(degrees)
+            val result = okValue(ShapeEngine.rhombusFromSideAngle(side, theta))
+            val half = GeometryMath.radians(theta.divide(bd("2"), GeometryMath.CTX))
+            val twoA = side.multiply(bd("2"), GeometryMath.CTX)
+            val expectedTheta = twoA.multiply(GeometryMath.cosRadians(half), GeometryMath.CTX)
+            val expectedOther = twoA.multiply(GeometryMath.sinRadians(half), GeometryMath.CTX)
+            assertClose(expectedTheta, quantity(result, "Diagonal across θ vertices (unit)"), 1e-9, "θ diagonal at $degrees°")
+            assertClose(expectedOther, quantity(result, "Diagonal across other vertices (unit)"), 1e-9, "other diagonal at $degrees°")
+        }
+    }
+
+    @Test fun rhombusDiagonalsRoundTrip() {
+        // Independent check through the separate rhombusFromDiagonals routine:
+        // feeding back (dθ, dOther) must recover side a and the angle θ at the dθ vertices.
+        val sixty = okValue(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("60")))
+        val dTheta = quantity(sixty, "Diagonal across θ vertices (unit)")
+        val dOther = quantity(sixty, "Diagonal across other vertices (unit)")
+        val back = okValue(ShapeEngine.rhombusFromDiagonals(dTheta, dOther))
+        assertClose(bd("1"), quantity(back, "Side (unit)"), 1e-9, "round-trip side")
+        assertClose(bd("60"), quantity(back, "Angle at diagonal p vertices (°)"), 1e-9, "round-trip angle")
+    }
+
+    @Test fun rhombusAngleEdges() {
+        // 90° is the symmetric case: both diagonals are a√2.
+        val square = okValue(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("90")))
+        assertClose(sqrt2, quantity(square, "Diagonal across θ vertices (unit)"), 1e-9, "90° θ diagonal")
+        assertClose(sqrt2, quantity(square, "Diagonal across other vertices (unit)"), 1e-9, "90° other diagonal")
+
+        // 0° and 180° are degenerate and rejected; no NaN or division by zero.
+        rejected(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("0")), ErrorKind.Domain, "0°")
+        rejected(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("180")), ErrorKind.Domain, "180°")
+
+        // Near-degenerate in-range angles stay finite and satisfy p² + q² = 4a².
+        for (degrees in listOf("0.000001", "179.999999")) {
+            val r = okValue(ShapeEngine.rhombusFromSideAngle(bd("1"), bd(degrees)))
+            val p = quantity(r, "Diagonal across θ vertices (unit)")
+            val q = quantity(r, "Diagonal across other vertices (unit)")
+            assertTrue("$degrees° θ diagonal must be non-negative", p.signum() >= 0)
+            assertTrue("$degrees° other diagonal must be non-negative", q.signum() >= 0)
+            val sumSquares = p.multiply(p).add(q.multiply(q))
+            assertClose(bd("4"), sumSquares, 1e-9, "$degrees° p² + q²")
+        }
     }
 
     @Test fun rhombusRejects() {

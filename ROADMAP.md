@@ -2,7 +2,7 @@
 
 This document separates three things that are easy to conflate:
 
-1. **Implemented and verified** — shipping through 4.0.0 (`versionCode = 9`).
+1. **Implemented and verified** — shipping through 4.0.1 (`versionCode = 10`).
 2. **Outstanding work** — known gaps or defects, verified to exist, not yet fixed.
 3. **Possible future ideas** — plausible, not committed to, not scheduled.
 
@@ -54,7 +54,7 @@ Nothing in sections 2 or 3 is on a timeline. Section 2 is a list of facts about 
 
 ### Quality
 
-- **2,417 JVM unit tests, 0 failures**; Lint: 0 errors, 0 MissingTranslation, 0 ExtraTranslation, 120 warnings. The shipped 3.1.0 release APK was built and verified (versionCode 8, certificate 55071A…); 4.0.0 raises the version code to 9 and keeps that signing key.
+- **2,454 JVM unit tests, 0 failures, 0 skipped**; Lint: 0 errors, 0 MissingTranslation, 0 ExtraTranslation, 120 warnings. The shipped 3.1.0 release APK was built and verified (versionCode 8, certificate 55071A…); 4.0.1 raises the version code to 10 and keeps that signing key.
 - Every engine is pure Kotlin with no Android dependencies, which is what makes the whole suite testable without an emulator.
 - The AI feature keeps its transport behind an interface, so the whole path from the picture to the answer is testable with a mocked provider and no key.
 
@@ -64,7 +64,7 @@ Nothing in sections 2 or 3 is on a timeline. Section 2 is a list of facts about 
 
 These are real, confirmed by reading the code. They are documented rather than hidden.
 
-**What 4.0.0 changed here.** The shell is now three pages behind a liquid-glass dock (Calculator, Tools, Settings); Settings has five pages including Support. The interface ships in seven languages and offers 63 fonts. The scientific `fx` layer is animated and carries the `ⁿ√` root key and `Ans`, backed by a shared function catalogue; Electrical gained a full-screen editor, five new components, automatic/manual wire routing and 24 saved presets; Electrical, Converters, Finance and Scientific explanations share one accordion card. Verification is 2,417 JVM tests with 0 failures and Lint at 0 errors, 0 MissingTranslation, 0 ExtraTranslation and 120 warnings. The items below that describe localisation as missing or the circuit builder as embedded on its document page are no longer true. The stock-Android light-system white splash remains a platform limitation.
+**What 4.0.0 changed here.** The shell is now three pages behind a liquid-glass dock (Calculator, Tools, Settings); Settings has five pages including Support. The interface ships in seven languages and offers 63 fonts. The scientific `fx` layer is animated and carries the `ⁿ√` root key and `Ans`, backed by a shared function catalogue; Electrical gained a full-screen editor, five new components, automatic/manual wire routing and 24 saved presets; Electrical, Converters, Finance and Scientific explanations share one accordion card. Verification is now 2,454 JVM tests with 0 failures, 0 skipped and Lint at 0 errors, 0 MissingTranslation, 0 ExtraTranslation and 120 warnings. The items below that describe localisation as missing or the circuit builder as embedded on its document page are no longer true. The stock-Android light-system white splash remains a platform limitation.
 
 **What 3.1.0 changed here.** The catalogue now spans nine categories, with eight analysis panels across 17 tools and smoother partial-differential-equation field rendering. Settings is a hub of four pages with leading icons, there are four themes including Amoled, and fullscreen expansion animates over 200 ms. The update check runs on start after onboarding, at most every three hours, network-aware with a cached fallback and release notes from `releases/latest`; network use is currency rates, the optional AI provider and that check, with permissions `INTERNET`, `ACCESS_NETWORK_STATE` and `REQUEST_INSTALL_PACKAGES`. Verification is 1779 JVM tests with 0 failures and Lint at 0 errors, 35 warnings and 8 hints. On stock Android in light system mode the pre-app splash is still white (~1.2 s) before an Amoled UI; MIUI launches dark. Most items below remain open; the ODE variable binding, the Algebra dispatcher comment and the fuel comment constants were fixed in 3.1 and have been removed from this list.
 
@@ -147,7 +147,7 @@ Not commitments. Ordered roughly by how much they would improve the app.
 
 ### Engineering
 
-- Instrumentation (Espresso/Compose UI) tests for a handful of critical flows, to complement the 2,417 JVM tests.
+- Instrumentation (Espresso/Compose UI) tests for a handful of critical flows, to complement the 2,454 JVM tests.
 - A screenshot-testing baseline, so UI regressions are caught automatically.
 - Reproducibility of the release build — currently signed with a locally held key.
 
@@ -157,5 +157,5 @@ Not commitments. Ordered roughly by how much they would improve the app.
 
 - **Never regress correctness.** A wrong number is a worse bug than a missing feature.
 - **Keep the offline guarantee.** Any new feature must not require the network, with the possible exception of clearly-labelled reference data such as exchange rates.
-- **Keep engines pure.** It is what makes 2,417 tests possible without an emulator, and it should stay that way.
+- **Keep engines pure.** It is what makes 2,454 tests possible without an emulator, and it should stay that way.
 - **Keep documentation honest.** If a tool cannot do something its description implies, fix one or the other. Section 2 of this document exists because that promise has to be kept in both directions.

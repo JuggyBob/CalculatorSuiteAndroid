@@ -6,6 +6,39 @@ This project uses a plain, human-written changelog. **Version 1.0.0 was the firs
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) for the version number.
 
+## [4.0.1] - 2026-11-29
+
+A patch release on top of 4.0.0: eight high-severity correctness fixes plus one follow-on, with no visual redesign and no screenshot refresh. `versionName = 4.0.1`, `versionCode = 10`, `minSdk 26`, `targetSdk 36`. The catalogue is unchanged at **66 tools across 9 categories**.
+
+### Added
+
+- No new tools, screens, permissions or assets in this patch — it is correctness-only.
+
+### Changed
+
+- **Exact-ODE explanations in all seven locales.** The localized prose now matches the corrected solver (the follow-on to the ODE fix).
+- **No visual redesign and no screenshot refresh.** The curated 4.0.0 gallery is carried over unchanged and remains the current capture set.
+
+### Fixed
+
+- **Electrical editor disposal.** Disposing the editor before an asynchronous restore finishes no longer clears the saved circuit.
+- **Oversized circuit presets.** They are rejected before save with the existing localized size error; legacy oversized saves are quarantined before being overwritten.
+- **Rhombus diagonals.** The diagonal at the θ vertex is now `2a·cos(θ/2)`.
+- **Exact first-order ODE detection and solving.** The wrong potential has been replaced and false positives are no longer reported as exact.
+- **Ruler/Thomae measure theory.** The verdict and its prose now agree in every locale: the function is *not decided by one finite partition*.
+- **Countable-additivity interval rows.** They now use the same ratio as the series.
+- **Huge-angle exact trigonometry.** Period reduction is done in `BigDecimal`, so a large angle no longer wraps through `Int`.
+- **AI ODE tool inputs.** `initialValue`, `initialPoint` and `variable` are honoured and validated instead of being ignored.
+
+### Security
+
+- No new network paths, permissions or credential handling: the three documented network paths and the keystore-encrypted AI key are unchanged. The preset size guard and quarantine also keep oversized or corrupt local documents from overwriting good saves.
+
+### Verification
+
+- **2,454 JVM unit tests, 0 failures, 0 skipped** — the release gate for 4.0.1.
+- No visual redesign or screenshot refresh: every gallery image still resolves to the unchanged 4.0.0 capture set.
+
 ## [4.0.0] — 2026-11-29
 
 A major release that rebuilds the shell around a three-page dock, adds seven languages and a searchable 63-font picker, rebuilds the electrical editor and adds circuit presets, gives the calculator a working `fx` layer and shared function names, and brings every explanation into one accordion card. `versionName = 4.0.0`, `versionCode = 9`, `minSdk 26`, `targetSdk 36`. The app still offers **66 tools across 9 categories**.
@@ -46,7 +79,7 @@ A major release that rebuilds the shell around a three-page dock, adds seven lan
 
 ### Verification
 
-- **2,417 JVM unit tests, 0 failures** — the latest documented gate (2026-11-29).
+- **2,417 JVM unit tests, 0 failures** — the gate for 4.0.0 (2026-11-29); see 4.0.1 above for the current 2,454-test gate.
 - Android Lint: **0 errors, 120 warnings, 0 MissingTranslation, 0 ExtraTranslation.**
 - Device checks on a physical Poco X4 GT (Android 14) covered the three-page dock and auto-hide, 63 fonts with search and immediate apply, all seven languages, localized explanation cards and search chips, the electrical editor and presets including v1 migration, the `fx` layer, `ⁿ√`/`Ans`, shared function aliases, and the Age fix. The app was restored to English / System sans / Light / Calculator after each run.
 - Documentation check: every gallery image resolves to a file in `docs/screenshots/` at 1080 × 2400, with no stale screenshot links left in the README; the light/green onboarding capture was deliberately excluded from the themed gallery.
@@ -498,6 +531,7 @@ Documented in full in [ROADMAP.md](ROADMAP.md) and [docs/CALCULUS_GUIDE.md](docs
 - `assembleDebug` and the signed release build both succeed.
 - On-device checks covering onboarding (first launch, navigation, skip, finish, restart persistence), the separator setting (all five styles, live update, persistence), portrait lock across 13 destinations, light and dark themes, and 14 assertions on the two calculus fixes.
 
+[4.0.1]: https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/tag/v4.0.1
 [4.0.0]: https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/tag/v4.0.0
 [3.1.0]: https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/tag/v3.1.0
 [3.0.3]: https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/tag/v3.0.3

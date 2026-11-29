@@ -68,12 +68,12 @@
     <string name="explain_advanced_measure_additivity_definition">Une mesure est dénombrablement additive lorsque la mesure d\'une réunion d\'ensembles disjoints est la somme de leurs mesures — et cette somme peut être infinie.</string>
     <string name="explain_advanced_measure_additivity_condition_0">Les ensembles doivent être disjoints, sinon les recouvrements sont comptés deux fois.</string>
     <string name="explain_advanced_measure_additivity_condition_1">La série doit converger pour que la somme soit un nombre.</string>
-    <string name="explain_advanced_measure_additivity_method">Les intervalles de longueurs ½, ¼, ⅛, … sont placés côte à côte dans [0, 1], et le total de leurs longueurs est comparé à la somme de la série.</string>
+    <string name="explain_advanced_measure_additivity_method">Chaque intervalle commence là où le précédent s\'arrête et est aussi long que le précédent multiplié par le rapport saisi. Le total de leurs longueurs est comparé à la somme de la série.</string>
     <string name="explain_advanced_measure_additivity_step_partial_sums">Les sommes partielles de la série sont %1$s …</string>
     <string name="explain_advanced_measure_additivity_step_limit">Elles tendent vers %1$s.</string>
     <string name="explain_advanced_measure_additivity_step_intervals">Les douze intervalles placés côte à côte ont une longueur totale de %1$s.</string>
-    <string name="explain_advanced_measure_additivity_interpretation">Les intervalles ne se recouvrent pas : leurs mesures s\'additionnent donc, et le total est la limite des sommes partielles. C\'est l\'additivité dénombrable à l\'œuvre.</string>
-    <string name="explain_advanced_measure_additivity_verification">La longueur totale des intervalles et la limite des sommes partielles concordent aux chiffres affichés.</string>
+    <string name="explain_advanced_measure_additivity_interpretation">Les intervalles ne se recouvrent pas : leurs mesures s\'additionnent donc, et à mesure qu\'on ajoute des intervalles, leur total se rapproche de la limite des sommes partielles. C\'est l\'additivité dénombrable à l\'œuvre.</string>
+    <string name="explain_advanced_measure_additivity_verification">La longueur totale affichée est la somme des douze premiers termes, c\'est-à-dire la somme partielle correspondante de la série.</string>
     <string name="explain_advanced_measure_additivity_limitations">Il s\'agit d\'un exemple particulier. L\'énoncé général exigerait une mesure définie sur une classe entière d\'ensembles, ce qui n\'est pas construit ici.</string>
 
     <!-- Théorie de la mesure : sommes inférieure et supérieure -->
@@ -83,7 +83,7 @@
     <string name="explain_advanced_measure_integrals_method">Chaque sous-intervalle est échantillonné, et son minimum et son maximum servent à former les sommes inférieure et supérieure.</string>
     <string name="explain_advanced_measure_integrals_step_sums">Avec %1$d sous-intervalles, la somme inférieure vaut %2$s et la somme supérieure vaut %3$s.</string>
     <string name="explain_advanced_measure_integrals_step_gap">L\'écart vaut %1$s.</string>
-    <string name="explain_advanced_measure_integrals_interpretation">La fonction règle est l\'exemple classique d\'une fonction dont les sommes inférieure et supérieure coïncident alors qu\'elle est discontinue en tout point rationnel. L\'intégrale vaut 0.</string>
+    <string name="explain_advanced_measure_integrals_interpretation">Un écart positif dans une seule partition finie ne décide rien : seuls un nombre fini de points sont échantillonnés, et l\'intégrabilité est décidée par la limite des sommes lorsque la partition est raffinée. La fonction règle montre pourquoi : elle est discontinue en tout point rationnel, mais ses sommes supérieures tendent vers 0 lors du raffinement et l\'intégrale vaut 0.</string>
     <string name="explain_advanced_measure_integrals_verification">Les deux sommes ont été calculées indépendamment et leur écart est affiché.</string>
     <string name="explain_advanced_measure_integrals_limitations">Les sommes sont calculées avec un nombre fini d\'échantillons : le test est donc numérique. Une fonction dont les sommes inférieure et supérieure ne se rejoignent jamais — l\'indicateur des rationnels, par exemple — n\'a pas d\'intégrale de Riemann, et l\'outil affiche l\'écart plutôt qu\'une intégrale.</string>
 

@@ -48,6 +48,37 @@ class MeasureAndTopologyTest {
         assertTrue("the total should be close to 1", set.measure > 0.99)
     }
 
+    @Test fun theIntervalRowsUseTheSameRatioAsTheSeries() {
+        val first = 0.5
+        val ratio = 0.3
+        val terms = 12
+        val series = MeasureEngine.geometricSum(first, ratio, 20)
+        val intervals = MeasureEngine.geometricIntervals(terms, first, ratio)
+        val set = RealSet.fromIntervals(intervals)
+
+        // The rows describe the entered series, not the hard-coded ½ example.
+        assertEquals(first * ratio, intervals[1].length, 1e-12)
+        val defaultRows = MeasureEngine.geometricIntervals(terms)
+        assertTrue(
+            "the ratio must change the rows",
+            kotlin.math.abs(defaultRows[1].length - intervals[1].length) > 0.01,
+        )
+        // The displayed total is exactly the partial sum with the same number
+        // of terms, and for a convergent ratio it is just short of the limit.
+        assertEquals(series.partialSums[terms - 1], set.measure, 1e-12)
+        assertEquals(series.limit, set.measure, 1e-6)
+        assertTrue("the finite rows should stop short of the limit", set.measure < series.limit)
+    }
+
+    @Test fun theDefaultRatioKeepsTheOriginalRowsAndNumbers() {
+        val series = MeasureEngine.geometricSum(0.5, 0.5, 20)
+        val set = RealSet.fromIntervals(MeasureEngine.geometricIntervals(12))
+        assertEquals(1.0, series.limit, 1e-12)
+        assertEquals(0.999755859375, set.measure, 1e-12)
+        assertEquals(series.partialSums[11], set.measure, 1e-12)
+        assertEquals(0.25, MeasureEngine.geometricIntervals(12)[1].length, 1e-12)
+    }
+
     @Test fun theRiemannSumsComeTogetherForAContinuousFunction() {
         // The integral of sin from 0 to 1 is 1 − cos(1).
         val exact = 1.0 - kotlin.math.cos(1.0)
@@ -64,10 +95,10 @@ class MeasureAndTopologyTest {
         assertTrue("the fine sums should be close to the integral", fine.lower > exact - 0.01)
     }
 
-    @Test fun theRiemannSumsDoNotComeTogetherForTheRulerFunction() {
-        // The upper sums of the ruler function are large, but the lower sums
-        // are small; the gap narrows as the partition is refined, which is
-        // what makes the function integrable.
+    @Test fun theRulerFunctionHasAPositiveFiniteGapThatShrinksWithRefinement() {
+        // A single finite partition leaves a positive gap, so it cannot decide
+        // integrability on its own. What matters is that the gap shrinks as the
+        // partition is refined: the upper sums tend to 0 and the integral is 0.
         val ruler: (Double) -> Double = { x ->
             val fraction = x - kotlin.math.floor(x)
             if (fraction <= 1e-9) {
@@ -85,6 +116,11 @@ class MeasureAndTopologyTest {
         assertTrue(
             "the upper sums should fall (${coarse.upper} against ${fine.upper})",
             fine.upper < coarse.upper,
+        )
+        assertTrue(
+            "the gap should shrink (${coarse.upper - coarse.lower} against " +
+                "${fine.upper - fine.lower})",
+            (fine.upper - fine.lower) < (coarse.upper - coarse.lower),
         )
     }
 

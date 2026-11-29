@@ -73,7 +73,7 @@
     <string name="tools_advanced_measure_section_series">Die Reihe</string>
     <string name="tools_advanced_measure_label_ratio">Das Verhältnis</string>
     <string name="tools_advanced_measure_result_series_sum">Die Summe der Reihe</string>
-    <string name="tools_advanced_measure_series_caption">½ + ¼ + ⅛ + … mit einem Verhältnis von %1$s</string>
+    <string name="tools_advanced_measure_series_caption">Eine geometrische Reihe mit dem Verhältnis %1$s</string>
     <string name="tools_advanced_measure_result_partial_sums">Die Partialsummen</string>
     <string name="tools_advanced_measure_result_total_length">Die Gesamtlänge der Intervalle</string>
     <string name="tools_advanced_measure_result_set_measure">Das Maß der Menge, die sie ausfüllt</string>
@@ -92,7 +92,7 @@
     <string name="tools_advanced_measure_result_gap">Die Lücke zwischen ihnen</string>
     <string name="tools_advanced_measure_result_integral_exists">Das Integral existiert</string>
     <string name="tools_advanced_measure_value_sums_agree">ja — die Summen stimmen überein</string>
-    <string name="tools_advanced_measure_value_not_from_sums">nicht aus diesen Summen</string>
+    <string name="tools_advanced_measure_value_not_from_sums">nicht durch eine endliche Zerlegung entschieden</string>
     <string name="tools_advanced_measure_section_spikes">Eine Funktion, die sich an wenigen Punkten unterscheidet</string>
     <string name="tools_advanced_measure_label_where_differs">Wo sie von null abweicht</string>
     <string name="tools_advanced_measure_note_spikes">Geben Sie die Punkte an, an denen die Funktion 1 ist; überall sonst ist sie 0.</string>

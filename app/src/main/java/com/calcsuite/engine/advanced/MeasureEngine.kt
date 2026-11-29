@@ -160,20 +160,26 @@ object MeasureEngine {
     }
 
     /**
-     * The intervals of the geometric series, laid side by side inside
-     * `[0, 1]`.
+     * The intervals of a geometric series, laid side by side.
      *
-     * The nth interval has length `½ⁿ` and starts where the previous one
-     * ended, so they do not overlap and their total length is 1.
+     * The first interval has length `first`, and each one after it is `ratio`
+     * times as long as the previous one. Each starts where the previous one
+     * ended, so they do not overlap and their total length is the matching
+     * partial sum of the series. The defaults reproduce the `½, ¼, ⅛, …`
+     * example, whose total is just under 1.
      */
-    fun geometricIntervals(terms: Int = 12): List<Interval> {
+    fun geometricIntervals(
+        terms: Int = 12,
+        first: Double = 0.5,
+        ratio: Double = 0.5,
+    ): List<Interval> {
         val out = mutableListOf<Interval>()
         var cursor = 0.0
-        var length = 0.5
+        var length = first
         for (i in 0 until terms) {
             out.add(Interval.closed(cursor, cursor + length))
             cursor += length
-            length /= 2
+            length *= ratio
         }
         return out
     }

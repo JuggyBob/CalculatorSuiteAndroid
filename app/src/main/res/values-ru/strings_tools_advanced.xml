@@ -64,7 +64,7 @@
     <string name="tools_advanced_measure_section_series">Ряд</string>
     <string name="tools_advanced_measure_label_ratio">Знаменатель</string>
     <string name="tools_advanced_measure_result_series_sum">Сумма ряда</string>
-    <string name="tools_advanced_measure_series_caption">½ + ¼ + ⅛ + … со знаменателем %1$s</string>
+    <string name="tools_advanced_measure_series_caption">Геометрическая прогрессия со знаменателем %1$s</string>
     <string name="tools_advanced_measure_result_partial_sums">Частичные суммы</string>
     <string name="tools_advanced_measure_result_total_length">Суммарная длина интервалов</string>
     <string name="tools_advanced_measure_result_set_measure">Мера покрываемого ими множества</string>
@@ -85,7 +85,7 @@
     <string name="tools_advanced_measure_result_gap">Разница между ними</string>
     <string name="tools_advanced_measure_result_integral_exists">Интеграл существует</string>
     <string name="tools_advanced_measure_value_sums_agree">да — суммы совпадают</string>
-    <string name="tools_advanced_measure_value_not_from_sums">не следует из этих сумм</string>
+    <string name="tools_advanced_measure_value_not_from_sums">одним конечным разбиением не определяется</string>
     <string name="tools_advanced_measure_section_spikes">Функция, отличающаяся в нескольких точках</string>
     <string name="tools_advanced_measure_label_where_differs">Где она отлична от нуля</string>
     <string name="tools_advanced_measure_note_spikes">Укажите точки, в которых функция равна 1; всюду остальное она равна 0.</string>

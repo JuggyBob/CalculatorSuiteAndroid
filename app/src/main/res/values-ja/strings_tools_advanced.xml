@@ -75,7 +75,7 @@
     <string name="tools_advanced_measure_section_series">級数</string>
     <string name="tools_advanced_measure_label_ratio">比</string>
     <string name="tools_advanced_measure_result_series_sum">級数の和</string>
-    <string name="tools_advanced_measure_series_caption">½ + ¼ + ⅛ + …（比 %1$s）</string>
+    <string name="tools_advanced_measure_series_caption">比 %1$s の等比数列</string>
     <string name="tools_advanced_measure_result_partial_sums">部分和</string>
     <string name="tools_advanced_measure_result_total_length">区間の全長</string>
     <string name="tools_advanced_measure_result_set_measure">覆う集合の測度</string>
@@ -93,7 +93,7 @@
     <string name="tools_advanced_measure_result_gap">2 つの和の差</string>
     <string name="tools_advanced_measure_result_integral_exists">積分が存在します</string>
     <string name="tools_advanced_measure_value_sums_agree">はい。和は一致します</string>
-    <string name="tools_advanced_measure_value_not_from_sums">これらの和からは分かりません</string>
+    <string name="tools_advanced_measure_value_not_from_sums">1 つの有限な区分では判断できない</string>
     <string name="tools_advanced_measure_section_spikes">いくつかの点で値が異なる関数</string>
     <string name="tools_advanced_measure_label_where_differs">0 と異なる点</string>
     <string name="tools_advanced_measure_note_spikes">関数が 1 となる点を入力してください。それ以外の点では 0 です。</string>

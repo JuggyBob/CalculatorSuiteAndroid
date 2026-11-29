@@ -98,6 +98,18 @@ class AiToolRegistryTest {
         )
     }
 
+    @Test fun theOdeToolDescribesTheWholeInitialValueProblem() {
+        val spec = AiToolRegistry.byId("calculus.ode")!!
+        val defaults = spec.arguments.associate { it.name to it.defaultText }
+        assertEquals("x", defaults["variable"])
+        assertEquals("0", defaults["initialPoint"])
+        assertEquals("1", defaults["initialValue"])
+        assertTrue(
+            "the grammar must say the equation uses the declared variable",
+            spec.grammar.contains("variable"),
+        )
+    }
+
     @Test fun anArgumentThatIsNotANumberIsRefused() {
         val result = AiToolExecutor.run(
             "calculus.limit",

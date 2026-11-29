@@ -477,6 +477,17 @@
     <string name="explain_calculus_ode_constant_step_conditions_adjusted">Nach dem Abziehen der Ableitungen der partikulären Lösung ergeben die Bedingungen %1$s Gleichung(en) für %2$s Konstante(n), aufgelöst ergibt sich %3$s.</string>
     <string name="explain_calculus_ode_exact_step_write">Geschrieben als M dx + N dy = 0 mit M = %1$s und N = %2$s,</string>
     <string name="explain_calculus_ode_exact_step_solution">lautet die Lösung ∫M dx + ∫N dy = C, also %1$s + %2$s = C.</string>
+    <string name="explain_calculus_ode_exact_step_standard">Die Normalform lautet %1$s·y′ + %2$s·y = F, also M = a0·y − F = %3$s und N = a1 = %4$s.</string>
+    <string name="explain_calculus_ode_exact_step_partials">Die gemischten Ableitungen stimmen überein, ∂M/∂y = ∂N/∂x, daher ist die Gleichung exakt und es existiert ein Potential Φ mit ∂Φ/∂x = M und ∂Φ/∂y = N.</string>
+    <string name="explain_calculus_ode_exact_step_potential">N enthält kein y, also Φ = %1$s·y + q(x).</string>
+    <string name="explain_calculus_ode_exact_step_q">Setzt man y = 0 in F, bleibt %1$s übrig, also q(x) = −∫F(x,0) dx = %2$s.</string>
+    <string name="explain_calculus_ode_exact_step_levels">Die Niveaulinien sind %1$s·y + (%2$s) = C, also %3$s.</string>
+    <string name="explain_calculus_ode_exact_step_using">Aus y(%1$s) = %2$s: C = N(x₀)·y₀ + q(x₀) = %3$s = %4$s.</string>
+    <string name="explain_calculus_ode_exact_assumption_potential">Die Gleichung ist exakt, daher sind die beiden Seiten die partiellen Ableitungen eines Potentials.</string>
+    <string name="explain_calculus_ode_exact_assumption_linear">Der Koeffizient der Ableitung enthält kein y, daher ist das Potential linear in y.</string>
+    <string name="explain_calculus_ode_exact_limitation_arbitrary">Es wurde keine partikuläre Lösung erzeugt, daher bleibt die Konstante beliebig.</string>
+    <string name="explain_calculus_ode_exact_verification_what">Das Potential wurde abgeleitet und mit M und N verglichen.</string>
+    <string name="explain_calculus_ode_exact_verification_detail">Größtes Potentialresiduum: %1$s</string>
     <string name="explain_calculus_ode_homogeneous_step_substitute">Setzen Sie y = v·x, also y′ = v + x·dv/dx, und die Gleichung wird zu x·dv/dx = %1$s·v + %2$s − v.</string>
     <string name="explain_calculus_ode_homogeneous_step_separating">Trennen ergibt dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x.</string>
     <string name="explain_calculus_ode_homogeneous_step_integrate">Integration und Auflösen nach y ergibt %1$s.</string>

@@ -65,12 +65,12 @@
     <string name="explain_advanced_measure_additivity_definition">測度は、互いに素な集合の和集合の測度がそれらの測度の和に等しいとき、可算加法的です。和は無限の和になることもあります。</string>
     <string name="explain_advanced_measure_additivity_condition_0">集合は互いに素でなければなりません。そうでなければ重なりが 2 回数えられます。</string>
     <string name="explain_advanced_measure_additivity_condition_1">和が数値になるには、級数が収束しなければなりません。</string>
-    <string name="explain_advanced_measure_additivity_method">長さ ½、¼、⅛、… の区間を [0, 1] の中に並べ、それらの長さの合計を級数の和と比較します。</string>
+    <string name="explain_advanced_measure_additivity_method">各区間は直前の区間の終点から始まり、その長さは入力された比を掛けたものになります。それらの長さの合計を級数の和と比較します。</string>
     <string name="explain_advanced_measure_additivity_step_partial_sums">級数の部分和は %1$s … です。</string>
     <string name="explain_advanced_measure_additivity_step_limit">それらは %1$s に近づきます。</string>
     <string name="explain_advanced_measure_additivity_step_intervals">並べられた 12 個の区間の長さの合計は %1$s です。</string>
-    <string name="explain_advanced_measure_additivity_interpretation">区間は重ならないため測度が足し合わされ、合計は部分和の極限になります。これが可算加法性の働きです。</string>
-    <string name="explain_advanced_measure_additivity_verification">区間の長さの合計と部分和の極限は、表示された桁まで一致します。</string>
+    <string name="explain_advanced_measure_additivity_interpretation">区間は重ならないため測度が足し合わされ、区間を増やすほどその合計は部分和の極限に近づきます。これが可算加法性の働きです。</string>
+    <string name="explain_advanced_measure_additivity_verification">表示されている全長は最初の 12 項の和、つまり級数の対応する部分和です。</string>
     <string name="explain_advanced_measure_additivity_limitations">これは 1 つの特定の例です。一般的な命題には集合全体のクラス上の測度が必要ですが、ここでは構築されていません。</string>
 
     <!-- 測度論：下限和と上限和 -->
@@ -80,7 +80,7 @@
     <string name="explain_advanced_measure_integrals_method">各小区間をサンプリングし、その最小値と最大値から下限和と上限和を作ります。</string>
     <string name="explain_advanced_measure_integrals_step_sums">小区間が %1$d 個のとき、下限和は %2$s、上限和は %3$s です。</string>
     <string name="explain_advanced_measure_integrals_step_gap">差は %1$s です。</string>
-    <string name="explain_advanced_measure_integrals_interpretation">ものさし関数は、すべての有理点で不連続であるにもかかわらず下限和と上限和が一致する関数の標準的な例です。積分は 0 です。</string>
+    <string name="explain_advanced_measure_integrals_interpretation">1 つの有限な区分で正しい隙間が見えても、それだけで可積分性は決まりません。サンプリングされるのは有限個の点だけであり、可積分性は区分を細かくしたときの和の極限で決まります。ものさし関数がその例です。すべての有理点で不連続ですが、上限和は細かくするにつれて 0 に近づき、積分は 0 です。</string>
     <string name="explain_advanced_measure_integrals_verification">2 つの和は独立に計算され、その差が表示されます。</string>
     <string name="explain_advanced_measure_integrals_limitations">和は有限個のサンプルで計算されるため、確認は数値的です。下限和と上限和が決して一致しない関数（たとえば有理数の指示関数）にはリーマン積分がなく、ツールは積分ではなく差を表示します。</string>
 

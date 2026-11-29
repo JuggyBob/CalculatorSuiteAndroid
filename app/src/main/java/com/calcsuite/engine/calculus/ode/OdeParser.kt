@@ -55,8 +55,13 @@ object OdeParser {
 
     /**
      * Parses [text] into a [ParsedOde].
+     *
+     * When [independent] is given it is the independent variable the equation
+     * is written in; the parser then reads `dy/dt` for `t` instead of guessing
+     * the variable from the right-hand side. Leaving it out keeps the usual
+     * `x` notation and inference.
      */
-    fun parse(text: String): CalcResult<ParsedOde> {
+    fun parse(text: String, independent: String? = null): CalcResult<ParsedOde> {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) {
             return errLocalized(ErrorKind.InvalidInput, "Enter a differential equation.", EngineErrorKeysCalculus.ODE_ENTER_EQUATION)
@@ -67,7 +72,7 @@ object OdeParser {
             return errLocalized(ErrorKind.InvalidInput, "The equation is too long", EngineErrorKeysCalculus.ODE_EQUATION_TOO_LONG)
         }
         return try {
-            ok(parseChecked(trimmed))
+            ok(parseChecked(trimmed, independent))
         } catch (e: OdeParseException) {
             err(ErrorKind.Syntax, e.message ?: "The equation could not be read.")
         } catch (e: StackOverflowError) {
@@ -75,18 +80,23 @@ object OdeParser {
         }
     }
 
-    private fun parseChecked(text: String): ParsedOde {
+    private fun parseChecked(text: String, independent: String?): ParsedOde {
         val (leftText, rightText) = splitAtEquals(text)
         if (leftText.isBlank() || rightText.isBlank()) {
             throw OdeParseException("Write the equation with an equals sign, for example dy/dx = 2y.")
         }
 
-        val (leftRewritten, rightRewritten) = splitAtEquals(rewriteDerivatives(text))
+        val requested = independent?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+        val fractionPattern = fractionDerivative(requested)
+        val (leftRewritten, rightRewritten) = splitAtEquals(rewriteDerivatives(text, fractionPattern))
         val leftNode = parseExpression(leftRewritten, "the left-hand side")
         val rightNode = parseExpression(rightRewritten, "the right-hand side")
 
         val dependent = findDependentName(leftNode) ?: "y"
-        val independent = findIndependentVariable(leftNode, rightNode, dependent)
+        val name = requested ?: findIndependentVariable(leftNode, rightNode, dependent)
+        if (name.equals(dependent, ignoreCase = true)) {
+            throw OdeParseException("The independent variable must not be the dependent variable $dependent.")
+        }
 
         val terms = flattenSum(leftNode)
         val coefficients = mutableMapOf<Int, Node>()
@@ -145,13 +155,13 @@ object OdeParser {
 
         return ParsedOde(
             original = text,
-            independent = independent,
+            independent = name,
             dependent = dependent,
             order = order,
             coefficients = ordered,
             rhs = rhs,
             normalisedRhs = normalised,
-            display = renderEquation(text),
+            display = renderEquation(text, fractionPattern),
         )
     }
 
@@ -163,11 +173,25 @@ object OdeParser {
      * `dy/dx` becomes `yd1`, `y″` becomes `yd2`, and so on. The expression
      * parser then sees ordinary identifiers.
      */
-    fun rewriteDerivatives(text: String): String {
+    fun rewriteDerivatives(text: String): String = rewriteDerivatives(text, FRACTION_DERIVATIVE)
+
+    /**
+     * The fraction-derivative pattern for one independent variable. The normal
+     * `x` pattern is reused; a named variable is escaped before it goes into
+     * the regex so names such as `t` or `time` are read literally.
+     */
+    private fun fractionDerivative(independent: String?): Regex =
+        if (independent == null || independent.equals("x", ignoreCase = true)) {
+            FRACTION_DERIVATIVE
+        } else {
+            Regex("""d\s*(\d*)\s*y\s*/\s*d\s*${Regex.escape(independent)}(\s*)(\d*)""", RegexOption.IGNORE_CASE)
+        }
+
+    private fun rewriteDerivatives(text: String, fractionPattern: Regex): String {
         if (text.length > MAX_EQUATION_LENGTH) {
             throw OdeParseException("The equation is too long")
         }
-        var out = FRACTION_DERIVATIVE.replace(text) { match ->
+        var out = fractionPattern.replace(text) { match ->
             val first = checkedDerivativeOrder(match.groupValues[1])
             val second = checkedDerivativeOrder(match.groupValues[3])
             val order = maxOf(first, second, 1)
@@ -405,8 +429,8 @@ object OdeParser {
     private val DERIVATIVE_MARKS = listOf("", "′", "″", "‴", "⁗")
 
     /** Renders the equation for display, with the placeholders turned back into y. */
-    private fun renderEquation(text: String): String {
-        val rewritten = rewriteDerivatives(text)
+    private fun renderEquation(text: String, fractionPattern: Regex = FRACTION_DERIVATIVE): String {
+        val rewritten = rewriteDerivatives(text, fractionPattern)
         val (left, right) = splitAtEquals(rewritten)
         val leftText = restoreMarks(NodePrinter.print(parseExpression(left, "the left-hand side")))
         val rightText = restoreMarks(NodePrinter.print(parseExpression(right, "the right-hand side")))

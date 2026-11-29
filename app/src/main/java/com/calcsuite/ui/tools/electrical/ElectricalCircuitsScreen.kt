@@ -178,6 +178,9 @@ fun ElectricalCircuitsScreen(args: ToolArgs) {
         if (restored) controller.save(saved.editor.circuit, saved.editor.commitRevision)
     }
 
+    // The controller ignores this flush until the document has been restored
+    // or edited; otherwise an un-restored default circuit could clear the
+    // circuit saved by an earlier session.
     DisposableEffect(args.tool.id) {
         onDispose {
             scope.launch(start = CoroutineStart.UNDISPATCHED) {

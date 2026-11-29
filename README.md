@@ -9,7 +9,7 @@
 [![Target SDK](https://img.shields.io/badge/target%20SDK-36-green)](https://developer.android.com/about/versions/16)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-3DDC84?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![Tests](https://img.shields.io/badge/tests-2417%20passing-success)](docs/BUILDING.md)
+[![Tests](https://img.shields.io/badge/tests-2454%20passing-success)](docs/BUILDING.md)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-79589E)](LICENSE)
 
 </div>
@@ -91,15 +91,15 @@ Download the signed APK from the
 
 ```bash
 # Verify the download before installing
-sha256sum -c CalculatorSuite-v4.0.0.apk.sha256
+sha256sum -c CalculatorSuite-v4.0.1.apk.sha256
 
 # Install over USB
-adb install CalculatorSuite-v4.0.0.apk
+adb install CalculatorSuite-v4.0.1.apk
 ```
 
 **Requirements:** any phone or tablet running Android 8.0 (API 26) or newer, arm64-v8a or x86_64. It is a single signed APK, with nothing to sign up for. You will need to allow installation from your file manager the first time.
 
-The 4.0.0 APK uses the same release signing key as 3.1.0 (certificate SHA-256 `55071A23…9E02`), so it installs over 3.1.0 with settings and history intact.
+The 4.0.1 APK uses the same release signing key as 3.1.0 and 4.0.0 (certificate SHA-256 `55071A23…9E02`), so it installs over earlier releases with settings and history intact.
 
 ## Usage
 
@@ -121,7 +121,7 @@ You need **JDK 17 or newer** (JDK 21 is what CI uses) and an **Android SDK with 
 git clone https://github.com/JuggyBob/CalculatorSuiteAndroid.git
 cd CalculatorSuiteAndroid
 
-./gradlew :app:testDebugUnitTest   # 2417 JVM unit tests
+./gradlew :app:testDebugUnitTest   # 2454 JVM unit tests
 ./gradlew :app:lintDebug           # Android Lint
 ./gradlew :app:assembleDebug       # app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -142,7 +142,7 @@ Full instructions, build variants and troubleshooting are in [docs/BUILDING.md](
 | Dates | `java.time` |
 | Networking | `HttpURLConnection` + `org.json` (currency rates, the AI provider you choose, and the GitHub update check) |
 | Build | Gradle 8.13, Android Gradle Plugin 8.13.2, Kotlin Compose plugin |
-| Tests | JUnit 4 on the JVM — 2417 tests, 0 failures, no instrumentation required |
+| Tests | JUnit 4 on the JVM — 2,454 tests, 0 failures, 0 skipped, no instrumentation required |
 | Min / target SDK | 26 / 36 |
 
 See [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) for the full list with licences, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised.

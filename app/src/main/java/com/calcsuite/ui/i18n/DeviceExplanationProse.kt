@@ -89,6 +89,10 @@ object DeviceExplanationProse {
                 return key("explain_calculus_ode_constant_assumption_homogeneous_only")
             "The equation is exact, so the two sides can be integrated directly." ->
                 return key("explain_calculus_ode_exact_assumption")
+            "The equation is exact, so the two sides are the partial derivatives of a potential." ->
+                return key("explain_calculus_ode_exact_assumption_potential")
+            "The derivative coefficient contains no y, so the potential is linear in y." ->
+                return key("explain_calculus_ode_exact_assumption_linear")
             "The right-hand side depends only on y/x." ->
                 return key("explain_calculus_ode_homogeneous_assumption")
             "The solution is approximated, not solved exactly." ->
@@ -115,6 +119,11 @@ object DeviceExplanationProse {
                 return key("explain_calculus_ode_constant_step_conditions_failed")
             "The equation is exact: the mixed partials agree, so no integrating factor is needed." ->
                 return key("explain_calculus_ode_exact_step_intro")
+            "The mixed partials agree, ∂M/∂y = ∂N/∂x, so the equation is exact and " +
+                "a potential Φ with ∂Φ/∂x = M and ∂Φ/∂y = N exists." ->
+                return key("explain_calculus_ode_exact_step_partials")
+            "The potential was differentiated and compared with M and N." ->
+                return key("explain_calculus_ode_exact_verification_what")
             "The right-hand side depends only on the ratio y/x, so the equation is homogeneous." ->
                 return key("explain_calculus_ode_homogeneous_step_intro")
             "That gives x·dv/dx = 0, so v is constant and y = C·x." ->
@@ -157,6 +166,8 @@ object DeviceExplanationProse {
             "The constant is not determined unless a condition is given, and the condition would " +
                 "have to be applied to the implicit form." ->
                 return key("explain_calculus_ode_exact_limitation")
+            "No particular solution was produced, so the constant stays arbitrary." ->
+                return key("explain_calculus_ode_exact_limitation_arbitrary")
             "Every straight line through the origin is a solution." ->
                 return key("explain_calculus_ode_homogeneous_interpretation_lines")
             "The solution curves are the straight lines of a family whose shape is set by the " +
@@ -292,6 +303,40 @@ object DeviceExplanationProse {
             .matchEntire(english)?.let {
                 return key("explain_calculus_ode_exact_step_solution", it.groupValues[1], it.groupValues[2])
             }
+        // The corrected exact path builds the potential of a0·y − F = ... and
+        // then isolates y; its sentences carry the M, N and potential notation.
+        Regex("""^The standard form is (.+?)·y′ \+ (.+?)·y = F, so M = a0·y − F = (.+?) and N = a1 = (.+?)\.$""")
+            .matchEntire(english)?.let {
+                return key(
+                    "explain_calculus_ode_exact_step_standard",
+                    it.groupValues[1], it.groupValues[2], it.groupValues[3], it.groupValues[4],
+                )
+            }
+        Regex("""^N contains no y, so Φ = (.+?)·y \+ q\(x\)\.$""")
+            .matchEntire(english)?.let {
+                return key("explain_calculus_ode_exact_step_potential", it.groupValues[1])
+            }
+        Regex("""^Putting y = 0 in F leaves (.+?), so q\(x\) = −∫F\(x,0\) dx = (.+?)\.$""")
+            .matchEntire(english)?.let {
+                return key("explain_calculus_ode_exact_step_q", it.groupValues[1], it.groupValues[2])
+            }
+        Regex("""^The level curves are (.+?)·y \+ \((.+?)\) = C, hence (.+)\.$""")
+            .matchEntire(english)?.let {
+                return key(
+                    "explain_calculus_ode_exact_step_levels",
+                    it.groupValues[1], it.groupValues[2], it.groupValues[3],
+                )
+            }
+        Regex("""^Using y\(([^)]*)\) = (.+?): C = N\(x₀\)·y₀ \+ q\(x₀\) = (.+?) = (.+?)\.$""")
+            .matchEntire(english)?.let {
+                return key(
+                    "explain_calculus_ode_exact_step_using",
+                    it.groupValues[1], it.groupValues[2], it.groupValues[3], it.groupValues[4],
+                )
+            }
+        Regex("""^Largest potential residual: (.+)$""").matchEntire(english)?.let {
+            return key("explain_calculus_ode_exact_verification_detail", it.groupValues[1])
+        }
         Regex("""^Substitute y = v·x, so y′ = v \+ x·dv/dx and the equation becomes x·dv/dx = (.+?)·v \+ (.+?) − v\.$""")
             .matchEntire(english)?.let {
                 return key("explain_calculus_ode_homogeneous_step_substitute", it.groupValues[1], it.groupValues[2])

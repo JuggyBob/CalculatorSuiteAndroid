@@ -35,6 +35,7 @@ import com.calcsuite.engine.calculus.multivariable.MultivariableEngine
 import com.calcsuite.engine.calculus.multivariable.MultivariableOperations
 import com.calcsuite.engine.calculus.ode.NumericalMethod
 import com.calcsuite.engine.calculus.ode.NumericalSettings
+import com.calcsuite.engine.calculus.ode.OdeCondition
 import com.calcsuite.engine.calculus.ode.OdeRequest
 import com.calcsuite.engine.calculus.ode.OdeResult
 import com.calcsuite.engine.calculus.ode.OdeSolver
@@ -84,6 +85,9 @@ object AiToolExecutor {
 
     /** The longest text an argument may hold. */
     private const val MAX_ARGUMENT_LENGTH = 400
+
+    /** A variable name the equation parser can use. */
+    private val ODE_VARIABLE = Regex("[A-Za-z][A-Za-z0-9_]*")
 
     /**
      * Runs the tool with the given arguments.
@@ -396,12 +400,46 @@ object AiToolExecutor {
         if (equation.length > MAX_EXPRESSION_LENGTH) {
             return err(ErrorKind.InvalidInput, "The equation is too long.")
         }
+
+        // The variable and the initial value are part of the problem: a
+        // different starting value or a different variable gives a different
+        // solution. Neither may be quietly replaced by a default when the
+        // model has supplied one.
+        val variable = values.getValue("variable")
+        if (!ODE_VARIABLE.matches(variable)) {
+            return err(ErrorKind.InvalidInput, "\"$variable\" is not a variable name.")
+        }
+        if (variable.equals("y", ignoreCase = true)) {
+            return err(
+                ErrorKind.InvalidInput,
+                "The independent variable cannot be y, the dependent variable.",
+            )
+        }
+        val initialPointText = values.getValue("initialPoint")
+        val initialPoint = initialPointText.toDoubleOrNull()?.takeIf { it.isFinite() }
+            ?: return err(
+                ErrorKind.InvalidInput,
+                "The initial point \"$initialPointText\" is not a number.",
+            )
+        val initialValueText = values.getValue("initialValue")
+        val initialValue = initialValueText.toDoubleOrNull()?.takeIf { it.isFinite() }
+            ?: return err(
+                ErrorKind.InvalidInput,
+                "The initial value \"$initialValueText\" is not a number.",
+            )
+        val condition = OdeCondition(
+            order = 0,
+            at = initialPoint,
+            value = initialValue,
+            display = "y(${formatNumber(initialPoint)}) = ${formatNumber(initialValue)}",
+        )
         val request = OdeRequest(
             equation = equation,
             mode = SolveMode.NUMERICAL,
-            conditions = emptyList(),
+            conditions = listOf(condition),
+            variable = variable.lowercase(),
             numerical = NumericalSettings(
-                from = values["initialPoint"]?.toDoubleOrNull() ?: 0.0,
+                from = initialPoint,
                 to = 5.0,
                 step = 0.1,
                 method = NumericalMethod.RK4,

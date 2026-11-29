@@ -472,6 +472,17 @@
     <string name="explain_calculus_ode_constant_step_conditions_adjusted">减去特解的导数后，条件给出 %2$s 个常数的 %1$s 个方程，解得 %3$s。</string>
     <string name="explain_calculus_ode_exact_step_write">写成 M dx + N dy = 0，其中 M = %1$s，N = %2$s，</string>
     <string name="explain_calculus_ode_exact_step_solution">解为 ∫M dx + ∫N dy = C，即 %1$s + %2$s = C。</string>
+    <string name="explain_calculus_ode_exact_step_standard">标准形式为 %1$s·y′ + %2$s·y = F，因此 M = a0·y − F = %3$s，N = a1 = %4$s。</string>
+    <string name="explain_calculus_ode_exact_step_partials">混合偏导数一致，∂M/∂y = ∂N/∂x，因此该方程是恰当方程，且存在势函数 Φ 满足 ∂Φ/∂x = M 和 ∂Φ/∂y = N。</string>
+    <string name="explain_calculus_ode_exact_step_potential">N 不含 y，因此 Φ = %1$s·y + q(x)。</string>
+    <string name="explain_calculus_ode_exact_step_q">在 F 中令 y = 0，得到 %1$s，因此 q(x) = −∫F(x,0) dx = %2$s。</string>
+    <string name="explain_calculus_ode_exact_step_levels">等值线为 %1$s·y + (%2$s) = C，即 %3$s。</string>
+    <string name="explain_calculus_ode_exact_step_using">由 y(%1$s) = %2$s：C = N(x₀)·y₀ + q(x₀) = %3$s = %4$s。</string>
+    <string name="explain_calculus_ode_exact_assumption_potential">该方程是恰当方程，因此两边是某个势函数的偏导数。</string>
+    <string name="explain_calculus_ode_exact_assumption_linear">导数系数不含 y，因此势函数关于 y 是线性的。</string>
+    <string name="explain_calculus_ode_exact_limitation_arbitrary">未得到特解，因此常数保持任意。</string>
+    <string name="explain_calculus_ode_exact_verification_what">已对势函数求导，并与 M 和 N 比较。</string>
+    <string name="explain_calculus_ode_exact_verification_detail">势函数最大残差：%1$s</string>
     <string name="explain_calculus_ode_homogeneous_step_substitute">代入 y = v·x，则 y′ = v + x·dv/dx，方程变为 x·dv/dx = %1$s·v + %2$s − v。</string>
     <string name="explain_calculus_ode_homogeneous_step_separating">分离变量得 dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x。</string>
     <string name="explain_calculus_ode_homogeneous_step_integrate">积分并解出 y，得 %1$s。</string>

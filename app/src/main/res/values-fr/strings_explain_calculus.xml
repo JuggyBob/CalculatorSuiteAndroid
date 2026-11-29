@@ -475,6 +475,17 @@
     <string name="explain_calculus_ode_constant_step_conditions_adjusted">Après soustraction des dérivées de la solution particulière, les conditions donnent %1$s équation(s) pour %2$s constante(s), résolues pour donner %3$s.</string>
     <string name="explain_calculus_ode_exact_step_write">En l\'écrivant sous la forme M dx + N dy = 0 avec M = %1$s et N = %2$s,</string>
     <string name="explain_calculus_ode_exact_step_solution">la solution est ∫M dx + ∫N dy = C, soit %1$s + %2$s = C.</string>
+    <string name="explain_calculus_ode_exact_step_standard">La forme normale est %1$s·y′ + %2$s·y = F, donc M = a0·y − F = %3$s et N = a1 = %4$s.</string>
+    <string name="explain_calculus_ode_exact_step_partials">Les dérivées croisées coïncident, ∂M/∂y = ∂N/∂x, donc l\'équation est exacte et il existe un potentiel Φ tel que ∂Φ/∂x = M et ∂Φ/∂y = N.</string>
+    <string name="explain_calculus_ode_exact_step_potential">N ne contient pas y, donc Φ = %1$s·y + q(x).</string>
+    <string name="explain_calculus_ode_exact_step_q">En posant y = 0 dans F, il reste %1$s, donc q(x) = −∫F(x,0) dx = %2$s.</string>
+    <string name="explain_calculus_ode_exact_step_levels">Les courbes de niveau sont %1$s·y + (%2$s) = C, d\'où %3$s.</string>
+    <string name="explain_calculus_ode_exact_step_using">Avec y(%1$s) = %2$s : C = N(x₀)·y₀ + q(x₀) = %3$s = %4$s.</string>
+    <string name="explain_calculus_ode_exact_assumption_potential">L\'équation est exacte, donc les deux membres sont les dérivées partielles d\'un potentiel.</string>
+    <string name="explain_calculus_ode_exact_assumption_linear">Le coefficient de la dérivée ne contient pas y, donc le potentiel est linéaire en y.</string>
+    <string name="explain_calculus_ode_exact_limitation_arbitrary">Aucune solution particulière n\'a été produite, donc la constante reste arbitraire.</string>
+    <string name="explain_calculus_ode_exact_verification_what">Le potentiel a été dérivé et comparé à M et N.</string>
+    <string name="explain_calculus_ode_exact_verification_detail">Plus grand résidu du potentiel : %1$s</string>
     <string name="explain_calculus_ode_homogeneous_step_substitute">Posez y = v·x, donc y′ = v + x·dv/dx et l\'équation devient x·dv/dx = %1$s·v + %2$s − v.</string>
     <string name="explain_calculus_ode_homogeneous_step_separating">La séparation donne dv ÷ ((%1$s − 1)·v + %2$s) = dx ÷ x.</string>
     <string name="explain_calculus_ode_homogeneous_step_integrate">L\'intégration et la résolution pour y donnent %1$s.</string>

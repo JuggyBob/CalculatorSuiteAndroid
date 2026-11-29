@@ -10,6 +10,7 @@ import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.engine.calculus.IntegrationEngine
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.engine.calculus.NodePrinter
+import com.calcsuite.engine.calculus.Simplifier
 import com.calcsuite.engine.calculus.TOO_DEEP_MESSAGE
 import kotlin.math.abs
 import kotlin.math.exp
@@ -42,6 +43,8 @@ data class OdeRequest(
     val mode: SolveMode = SolveMode.SYMBOLIC,
     val conditions: List<OdeCondition> = emptyList(),
     val numerical: NumericalSettings = NumericalSettings(),
+    /** The independent variable when it is known; null means read it from the equation. */
+    val variable: String? = null,
 )
 
 /**
@@ -62,7 +65,7 @@ object OdeSolver {
     }
 
     private fun solveImpl(request: OdeRequest): OdeResult {
-        val parsed = OdeParser.parse(request.equation)
+        val parsed = OdeParser.parse(request.equation, request.variable)
         val ode = when (parsed) {
             is CalcResult.Ok -> parsed.value
             is CalcResult.Err -> return OdeResult.Invalid(parsed.error.message, parsed.error.l10n)
@@ -548,8 +551,12 @@ object OdeSolver {
     // --------------------------------------------------------- exact result
 
     /**
-     * The exact solution, for the case where the closed form is a sum of two
-     * single-variable integrals.
+     * Builds the potential of the exact form a1·y′ + a0·y = F.
+     *
+     * Moving everything to one side gives M = a0·y − F and N = a1. The parser
+     * keeps N free of y, so the y-coefficient of the potential is N itself and
+     * its value at y = 0 is −∫F(x,0) dx. Adding a full ∫N dy on top of ∫M dx
+     * would count the overlap twice and give a wrong potential.
      */
     private fun exactResult(
         request: OdeRequest,
@@ -558,38 +565,140 @@ object OdeSolver {
     ): OdeResult? {
         val x = ode.independent
         val y = ode.dependent
-        val a0 = ode.coefficient(0) ?: return null
+        val a0 = ode.coefficient(0) ?: Node.Num(0.0)
         val a1 = ode.coefficient(1) ?: return null
-        // M = a0, N = a1, and the solution is ∫M dx + ∫N dy = C.
-        val mIntegral = IntegrationEngine.antiderivative(a0, x) ?: return null
-        val nIntegral = IntegrationEngine.antiderivative(a1, y) ?: return null
+        if (OdeParser.containsVariable(a1, y)) return null
+
+        val m = Simplifier.simplify(OdeParser.subtractTerms(Node.Mul(a0, Node.Var(y)), ode.rhs))
+        val fAtZero = replaceVariable(ode.rhs, y, Node.Num(0.0))
+        val q = IntegrationEngine.antiderivative(Node.Neg(fAtZero), x)
+            ?.let { Simplifier.simplify(it) } ?: return null
+        val potential = OdeParser.addTerms(Node.Mul(a1, Node.Var(y)), q)
+
         val steps = mutableListOf<String>()
-        steps.add("The equation is exact: the mixed partials agree, so no integrating factor is needed.")
-        steps.add("Writing it as M dx + N dy = 0 with M = ${NodePrinter.print(a0)} and N = ${NodePrinter.print(a1)},")
         steps.add(
-            "the solution is ∫M dx + ∫N dy = C, that is " +
-                "${NodePrinter.print(mIntegral)} + ${NodePrinter.print(nIntegral)} = C.",
+            "The standard form is ${NodePrinter.print(a1)}·y′ + ${NodePrinter.print(a0)}·y = F, " +
+                "so M = a0·y − F = ${NodePrinter.print(m)} and N = a1 = ${NodePrinter.print(a1)}.",
         )
-        val general = "${NodePrinter.print(mIntegral)} + ${NodePrinter.print(nIntegral)} = C"
+        steps.add(
+            "The mixed partials agree, ∂M/∂y = ∂N/∂x, so the equation is exact and " +
+                "a potential Φ with ∂Φ/∂x = M and ∂Φ/∂y = N exists.",
+        )
+        steps.add("N contains no y, so Φ = ${NodePrinter.print(a1)}·y + q(x).")
+        steps.add(
+            "Putting y = 0 in F leaves ${NodePrinter.print(fAtZero)}, so " +
+                "q(x) = −∫F(x,0) dx = ${NodePrinter.print(q)}.",
+        )
+        val generalNode = Simplifier.simplify(
+            Node.Div(OdeParser.addTerms(Node.Var("C"), Node.Neg(q)), a1),
+        )
+        val general = "y = ${NodePrinter.print(generalNode)}"
+        steps.add(
+            "The level curves are ${NodePrinter.print(a1)}·y + (${NodePrinter.print(q)}) = C, " +
+                "hence $general.",
+        )
+
+        // Check the potential itself before using it: the classification can be
+        // right while an antiderivative is not, and nothing else would catch it.
+        val potentialVerification = verifyPotential(potential, m, a1, x, y) ?: return null
+        if (!potentialVerification.verified) return null
+
+        var particular: String? = null
+        var constantText: String? = null
+        var solutionNode: Node? = null
+        val condition = request.conditions.firstOrNull { it.order == 0 }
+        if (condition != null) {
+            val p0 = Evaluator.eval(a1, mapOf(x to condition.at)).valueOrNull()
+            val q0 = Evaluator.eval(q, mapOf(x to condition.at)).valueOrNull()
+            if (p0 != null && q0 != null && p0.isFinite() && q0.isFinite() && abs(p0) > 1e-14) {
+                val c = p0 * condition.value + q0
+                if (c.isFinite()) {
+                    constantText = formatNumber(c)
+                    solutionNode = Simplifier.simplify(
+                        Node.Div(OdeParser.addTerms(Node.Num(c), Node.Neg(q)), a1),
+                    )
+                    particular = "y = ${NodePrinter.print(solutionNode)}"
+                    steps.add(
+                        "Using y(${formatNumber(condition.at)}) = ${formatNumber(condition.value)}: " +
+                            "C = N(x₀)·y₀ + q(x₀) = ${formatNumber(p0)}·${formatNumber(condition.value)} " +
+                            "+ (${formatNumber(q0)}) = $constantText.",
+                    )
+                }
+            }
+        }
+
+        val verification = solutionNode
+            ?.let { verifyBySubstitution(ode, it, x, y, request.conditions) }
+            ?: potentialVerification
+        if (!verification.verified) return null
+
         return OdeResult.Solved(
             OdeSolution(
                 equation = ode.display,
                 method = OdeMethod.EXACT,
                 classification = classification,
                 generalSolution = general,
-                particularSolution = null,
-                constants = emptyList(),
+                particularSolution = particular,
+                constants = listOfNotNull(constantText?.let { "C" to it }),
                 steps = steps,
-                verification = null,
+                verification = verification,
                 interpretation = "The left-hand side is the derivative of a potential function, " +
                     "so the solution is a level curve of that potential.",
                 assumptions = listOf(
-                    "The equation is exact, so the two sides can be integrated directly.",
+                    "The equation is exact, so the two sides are the partial derivatives of a potential.",
+                    "The derivative coefficient contains no y, so the potential is linear in y.",
                 ),
                 numerical = null,
-                limitation = "The constant is not determined unless a condition is given, and the " +
-                    "condition would have to be applied to the implicit form.",
+                limitation = if (solutionNode == null) {
+                    "No particular solution was produced, so the constant stays arbitrary."
+                } else {
+                    null
+                },
+                solutionNode = solutionNode,
             ),
+        )
+    }
+
+    /** Replaces a variable everywhere in a tree, used to read F(x,0). */
+    private fun replaceVariable(node: Node, name: String, value: Node): Node = when (node) {
+        is Node.Num, is Node.Const -> node
+        is Node.Var -> if (node.name.equals(name, ignoreCase = true)) value else node
+        is Node.Neg -> Node.Neg(replaceVariable(node.a, name, value))
+        is Node.Add -> Node.Add(replaceVariable(node.a, name, value), replaceVariable(node.b, name, value))
+        is Node.Sub -> Node.Sub(replaceVariable(node.a, name, value), replaceVariable(node.b, name, value))
+        is Node.Mul -> Node.Mul(replaceVariable(node.a, name, value), replaceVariable(node.b, name, value))
+        is Node.Div -> Node.Div(replaceVariable(node.a, name, value), replaceVariable(node.b, name, value))
+        is Node.Pow -> Node.Pow(replaceVariable(node.a, name, value), replaceVariable(node.b, name, value))
+        is Node.Fun -> Node.Fun(node.name, node.args.map { replaceVariable(it, name, value) })
+    }
+
+    /** Differentiates the potential and compares it with M and N at sample points. */
+    private fun verifyPotential(
+        potential: Node,
+        m: Node,
+        n: Node,
+        x: String,
+        y: String,
+    ): OdeVerification? {
+        val px = OdeClassifier.partial(potential, x) ?: return null
+        val py = OdeClassifier.partial(potential, y) ?: return null
+        var worst = 0.0
+        var scale = 1.0
+        for (atX in listOf(0.37, 1.0, 2.0, -1.25)) {
+            for (atY in listOf(0.31, 0.9, 1.7, -0.6)) {
+                val env = mapOf(x to atX, y to atY)
+                val pxValue = Evaluator.eval(px, env).valueOrNull() ?: continue
+                val mValue = Evaluator.eval(m, env).valueOrNull() ?: continue
+                val pyValue = Evaluator.eval(py, env).valueOrNull() ?: continue
+                val nValue = Evaluator.eval(n, env).valueOrNull() ?: continue
+                worst = maxOf(worst, abs(pxValue - mValue), abs(pyValue - nValue))
+                scale = maxOf(scale, abs(pxValue), abs(mValue), abs(pyValue), abs(nValue))
+            }
+        }
+        return OdeVerification(
+            verified = worst <= 1e-9 * scale,
+            what = "The potential was differentiated and compared with M and N.",
+            detail = "Largest potential residual: ${formatNumber(worst)}",
         )
     }
 

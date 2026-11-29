@@ -73,7 +73,7 @@
     <string name="tools_advanced_measure_section_series">La série</string>
     <string name="tools_advanced_measure_label_ratio">La raison</string>
     <string name="tools_advanced_measure_result_series_sum">La somme de la série</string>
-    <string name="tools_advanced_measure_series_caption">½ + ¼ + ⅛ + … avec une raison de %1$s</string>
+    <string name="tools_advanced_measure_series_caption">Une série géométrique de raison %1$s</string>
     <string name="tools_advanced_measure_result_partial_sums">Les sommes partielles</string>
     <string name="tools_advanced_measure_result_total_length">La longueur totale des intervalles</string>
     <string name="tools_advanced_measure_result_set_measure">La mesure de l\'ensemble qu\'ils remplissent</string>
@@ -93,7 +93,7 @@
     <string name="tools_advanced_measure_result_gap">L\'écart entre elles</string>
     <string name="tools_advanced_measure_result_integral_exists">L\'intégrale existe</string>
     <string name="tools_advanced_measure_value_sums_agree">oui — les sommes concordent</string>
-    <string name="tools_advanced_measure_value_not_from_sums">pas d\'après ces sommes</string>
+    <string name="tools_advanced_measure_value_not_from_sums">pas décidé par une partition finie</string>
     <string name="tools_advanced_measure_section_spikes">Une fonction qui diffère en quelques points</string>
     <string name="tools_advanced_measure_label_where_differs">Là où elle diffère de zéro</string>
     <string name="tools_advanced_measure_note_spikes">Saisissez les points où la fonction vaut 1 ; partout ailleurs elle vaut 0.</string>

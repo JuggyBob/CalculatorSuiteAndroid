@@ -63,4 +63,4 @@ $RECYCLE.BIN/
 .kotlin/
 
 # Generated code-analysis reports (regenerate locally, never commit)
-scc-report.html
+scc-report*

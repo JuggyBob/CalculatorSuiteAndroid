@@ -66,12 +66,12 @@
     <string name="explain_advanced_measure_additivity_definition">当互不相交的集合之并的测度等于各集合测度之和时，称测度具有可数可加性——这个和可以是无穷和。</string>
     <string name="explain_advanced_measure_additivity_condition_0">各集合必须互不相交，否则重叠部分会被重复计算。</string>
     <string name="explain_advanced_measure_additivity_condition_1">级数必须收敛，其和才是一个数。</string>
-    <string name="explain_advanced_measure_additivity_method">把长度为 ½、¼、⅛、… 的区间依次首尾相接放入 [0, 1]，再把它们的长度之和与级数的和比较。</string>
+    <string name="explain_advanced_measure_additivity_method">每个区间从前一个区间的终点开始，其长度是前一个区间长度乘以输入公比。各区间长度之和与级数的和进行比较。</string>
     <string name="explain_advanced_measure_additivity_step_partial_sums">该级数的部分和为 %1$s …</string>
     <string name="explain_advanced_measure_additivity_step_limit">它们趋近 %1$s。</string>
     <string name="explain_advanced_measure_additivity_step_intervals">依次相接的十二个区间总长度为 %1$s。</string>
-    <string name="explain_advanced_measure_additivity_interpretation">这些区间互不重叠，因此测度可以相加，总和就是部分和的极限。这正是可数可加性的体现。</string>
-    <string name="explain_advanced_measure_additivity_verification">区间的总长度与部分和的极限在所显示的位数上一致。</string>
+    <string name="explain_advanced_measure_additivity_interpretation">这些区间互不重叠，因此测度可以相加；随着区间增多，其总和趋近部分和的极限。这正是可数可加性的体现。</string>
+    <string name="explain_advanced_measure_additivity_verification">显示的总长度是前十二项之和，即级数对应的部分和。</string>
     <string name="explain_advanced_measure_additivity_limitations">这只是一个具体例子。一般结论需要在整整一类集合上定义测度，这里并未构建这种测度。</string>
 
     <!-- 测度论：下和与上和 -->
@@ -81,7 +81,7 @@
     <string name="explain_advanced_measure_integrals_method">对每个子区间取样，取其最小值与最大值，构成下和与上和。</string>
     <string name="explain_advanced_measure_integrals_step_sums">在 %1$d 个子区间下，下和为 %2$s，上和为 %3$s。</string>
     <string name="explain_advanced_measure_integrals_step_gap">两者之差为 %1$s。</string>
-    <string name="explain_advanced_measure_integrals_interpretation">标尺函数是标准例子：它在每个有理点都不连续，但下和与上和仍然一致，积分为 0。</string>
+    <string name="explain_advanced_measure_integrals_interpretation">单个有限分割中出现正差距并不能判定可积性：只取样了有限个点，可积性由分割加细时和式的极限决定。标尺函数说明了这一点：它在每个有理点都不连续，但上和随分割加细趋于 0，积分为 0。</string>
     <string name="explain_advanced_measure_integrals_verification">两个和分别独立计算，并报告它们的差。</string>
     <string name="explain_advanced_measure_integrals_limitations">这些和用有限个取样点计算，因此是数值检验。下和与上和永不趋于一致的函数（例如有理数集的特征函数）没有黎曼积分，工具会报告两者之差，而不给出积分值。</string>
 

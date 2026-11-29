@@ -39,7 +39,7 @@ cd CalculatorSuiteAndroid
 ## Everyday commands
 
 ```bash
-# Run the 2,417 JVM unit tests
+# Run the 2,454 JVM unit tests
 ./gradlew :app:testDebugUnitTest
 
 # Run Android Lint
@@ -90,7 +90,7 @@ The release build is **not minified** (`isMinifyEnabled = false`) and `proguard-
 
 ### Producing a signed release
 
-The signed APKs published in the 1.0.0, 2.0.0, 3.0.0, 3.0.1, 3.0.2 and 3.0.3 releases were produced with a locally held key, and all of them were signed with the **same key**, so each release installs straight over the one before it. The 3.1.0 release APK is signed with that same key (certificate fingerprint beginning `55071A…`), so it also upgrades 3.0.3 in place. Version **4.0.0** (`versionCode = 9`) continues to use that key, so it upgrades 3.1.0 in place; confirm the fingerprint with `apksigner` before publishing.
+The signed APKs published in the 1.0.0, 2.0.0, 3.0.0, 3.0.1, 3.0.2 and 3.0.3 releases were produced with a locally held key, and all of them were signed with the **same key**, so each release installs straight over the one before it. The 3.1.0 release APK is signed with that same key (certificate fingerprint beginning `55071A…`), so it also upgrades 3.0.3 in place. Version **4.0.1** (`versionCode = 10`) continues to use that key, so it upgrades 4.0.0 and earlier releases in place; confirm the fingerprint with `apksigner` before publishing.
 
 The signing configuration is already in `app/build.gradle.kts`, and it is used only when the properties are present, so an ordinary checkout still builds an unsigned release and the continuous build is unaffected. Create a keystore and reference it from `~/.gradle/gradle.properties` (never from a file in the repository):
 
@@ -137,13 +137,13 @@ sha256sum app-release.apk          # Linux / macOS / Git Bash
 Get-FileHash app-release.apk -Algorithm SHA256   # PowerShell
 ```
 
-The published 3.0.1 APK verifies under **APK Signature Scheme v2** and reports `versionName='3.0.1'`, `versionCode='5'`, `minSdkVersion='26'`, `targetSdkVersion='36'`. The 3.1.0 APK was built and verified: it reports `versionName='3.1.0'`, `versionCode='8'`, `minSdkVersion='26'`, `targetSdkVersion='36'`; `apksigner verify --print-certs` shows the signer certificate with a fingerprint beginning `55071A…`, the same key as 3.0.3 and the releases before it. The 3.0.0, 2.0.0 and 1.0.0 APKs report that same signer, which is what lets each release upgrade any of them in place. For 4.0.0, `aapt2 dump badging` must report `versionName='4.0.0'` and `versionCode='9'`, and `apksigner` must still show the `55071A…` certificate.
+The published 3.0.1 APK verifies under **APK Signature Scheme v2** and reports `versionName='3.0.1'`, `versionCode='5'`, `minSdkVersion='26'`, `targetSdkVersion='36'`. The 3.1.0 APK was built and verified: it reports `versionName='3.1.0'`, `versionCode='8'`, `minSdkVersion='26'`, `targetSdkVersion='36'`; `apksigner verify --print-certs` shows the signer certificate with a fingerprint beginning `55071A…`, the same key as 3.0.3 and the releases before it. The 3.0.0, 2.0.0 and 1.0.0 APKs report that same signer, which is what lets each release upgrade any of them in place. For 4.0.1, `aapt2 dump badging` must report `versionName='4.0.1'` and `versionCode='10'`, and `apksigner` must still show the `55071A…` certificate.
 
 ## Publishing a release
 
 Release artifacts are built and signed locally; CI does not build, sign or publish a release. The steps are:
 
-1. Bump `versionName` and `versionCode` in `app/build.gradle.kts` (4.0.0 uses version code 9; 3.1.0 used 8). Keep the Internal and public build files in step.
+1. Bump `versionName` and `versionCode` in `app/build.gradle.kts` (4.0.1 uses version code 10; 4.0.0 used 9, 3.1.0 used 8). Keep the Internal and public build files in step.
 2. Run the checks and the debug build: `./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`.
 3. Build the signed APK with `./gradlew :app:assembleRelease`, using the release properties described above.
 4. Verify it with `aapt2 dump badging` and `apksigner verify --print-certs`, checking the package, the version, the SDK levels and the signer certificate.

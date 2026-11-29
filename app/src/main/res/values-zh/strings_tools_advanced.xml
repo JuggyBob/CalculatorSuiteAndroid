@@ -73,7 +73,7 @@
     <string name="tools_advanced_measure_section_series">级数</string>
     <string name="tools_advanced_measure_label_ratio">公比</string>
     <string name="tools_advanced_measure_result_series_sum">级数的和</string>
-    <string name="tools_advanced_measure_series_caption">½ + ¼ + ⅛ + …，公比为 %1$s</string>
+    <string name="tools_advanced_measure_series_caption">公比为 %1$s 的几何级数</string>
     <string name="tools_advanced_measure_result_partial_sums">部分和</string>
     <string name="tools_advanced_measure_result_total_length">各区间总长度</string>
     <string name="tools_advanced_measure_result_set_measure">所覆盖集合的测度</string>
@@ -91,7 +91,7 @@
     <string name="tools_advanced_measure_result_gap">两者之间的差</string>
     <string name="tools_advanced_measure_result_integral_exists">积分存在</string>
     <string name="tools_advanced_measure_value_sums_agree">是——两者相等</string>
-    <string name="tools_advanced_measure_value_not_from_sums">无法由这些和得出</string>
+    <string name="tools_advanced_measure_value_not_from_sums">单个有限分割无法判定</string>
     <string name="tools_advanced_measure_section_spikes">仅在少数点取值不同的函数</string>
     <string name="tools_advanced_measure_label_where_differs">非零点的集合</string>
     <string name="tools_advanced_measure_note_spikes">请给出函数取值为 1 的点，其余各点取值为 0。</string>
