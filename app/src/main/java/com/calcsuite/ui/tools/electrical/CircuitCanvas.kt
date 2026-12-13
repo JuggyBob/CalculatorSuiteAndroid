@@ -6,6 +6,8 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,12 +29,18 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.calcsuite.R
+import com.calcsuite.engine.electrical.Circuit
 import com.calcsuite.engine.electrical.CircuitComponent
 import com.calcsuite.engine.electrical.CircuitEditor as EngineCircuitEditor
 import com.calcsuite.engine.electrical.CircuitEditorState as EngineCircuitEditorState
@@ -46,6 +54,8 @@ import com.calcsuite.engine.electrical.WireRouteMaintenance
 import com.calcsuite.engine.electrical.WireRouteMode
 import com.calcsuite.engine.electrical.WireRouting
 import com.calcsuite.ui.components.rememberBackground
+import kotlin.math.hypot
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -60,6 +70,13 @@ fun CircuitCanvas(
     valueLabels: Map<String, String> = emptyMap(),
     showValues: Boolean = false,
     onComponentPlaced: (String) -> Unit = {},
+    /**
+     * Opens the editor sheet for a placed component. Invoked by the
+     * accessibility Edit action on that component's node (16-F9); the
+     * default keeps hosts that open the sheet from selection state working
+     * unchanged, with selection still applied.
+     */
+    onEditComponent: (String) -> Unit = {},
     onCanvasBounds: (Rect) -> Unit = {},
     fitRequest: Int = 0,
 ) {
@@ -67,12 +84,20 @@ fun CircuitCanvas(
     val current by rememberUpdatedState(state)
     val send by rememberUpdatedState(onState)
     val placedCallback by rememberUpdatedState(onComponentPlaced)
+    val editCallback by rememberUpdatedState(onEditComponent)
     val boundsCallback by rememberUpdatedState(onCanvasBounds)
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     val style = rememberCircuitRenderStyle()
     val measurer = rememberTextMeasurer()
     val description = stringResource(R.string.tools_electrical_circuit_canvas_cd)
+    // 16-F9 accessibility action labels for the per-component nodes below.
+    val editLabel = stringResource(R.string.tools_electrical_action_edit)
+    val moveLeftLabel = stringResource(R.string.tools_electrical_a11y_move_left)
+    val moveRightLabel = stringResource(R.string.tools_electrical_a11y_move_right)
+    val moveUpLabel = stringResource(R.string.tools_electrical_a11y_move_up)
+    val moveDownLabel = stringResource(R.string.tools_electrical_a11y_move_down)
+    val a11yMoveStep = CircuitGeometry.GRID
     val resolved = rememberBackground(state.circuit) { WireRouteMaintenance.resolveAll(state.circuit) }.orEmpty()
     val routes = remember(state.circuit, resolved, state.action) {
         routesForDisplay(
@@ -131,6 +156,31 @@ fun CircuitCanvas(
                 (latest.action as? EngineEditorAction.DraggingComponent)?.componentId == id
             ) {
                 send(withLatestView(result, latest))
+            }
+        }
+    }
+
+    /**
+     * One accessibility move step for [id] (16-F9): the same commit path as
+     * finishing a drag (recorded, snapped, rerouted off the main thread),
+     * guarded by the same revision check, then selecting the moved part.
+     */
+    fun moveComponentBy(base: EngineCircuitEditorState, id: String, dx: Double, dy: Double) {
+        val component = base.circuit.component(id) ?: return
+        val targetX = component.x + dx
+        val targetY = component.y + dy
+        scope.launch {
+            val result = withContext(Dispatchers.Default) {
+                EngineCircuitEditor.moveComponent(base, id, targetX, targetY)
+            }
+            val latest = current
+            if (latest.commitRevision == base.commitRevision && latest.circuit == base.circuit) {
+                send(
+                    withLatestView(
+                        result.copy(selected = EngineCircuitSelection.Component(id)),
+                        latest,
+                    ),
+                )
             }
         }
     }
@@ -220,14 +270,12 @@ fun CircuitCanvas(
                     val point = CircuitPoint(world.first, world.second)
                     var bestIndex = -1
                     var bestDistance = Double.POSITIVE_INFINITY
-                    var nearest = point
                     for (index in 1 until points.size) {
                         val candidate = WireRouting.nearestPointOnSegment(point, points[index - 1], points[index])
                         val distance = WireRouting.distance(point, candidate)
                         if (distance < bestDistance) {
                             bestDistance = distance
                             bestIndex = index - 1
-                            nearest = candidate
                         }
                     }
                     return bestIndex.takeIf { it >= 0 }?.let {
@@ -243,13 +291,15 @@ fun CircuitCanvas(
                     val startWorld = startTransform.world(down.position)
                     val (selectedComponentId, selectedWireId) = selectedIds(startState)
                     val hitBend = bendAt(startState, down.position)
-                    val hitTerminal = terminalAt(startState, down.position, terminalRadiusPx)
+                    val (hitTerminal, hitBodyComponent) = resolveCircuitTerminalHit(
+                        circuit = startState.circuit,
+                        x = startWorld.first,
+                        y = startWorld.second,
+                        radiusPx = terminalRadiusPx,
+                        zoom = startState.zoom,
+                    )
                     val hitWire = if (hitTerminal == null) wireAt(startState, down.position) else null
-                    val hitComponent = if (hitTerminal == null && hitWire == null) {
-                        CircuitGeometry.componentAt(startState.circuit, startWorld.first, startWorld.second)
-                    } else {
-                        null
-                    }
+                    val hitComponent = if (hitTerminal == null && hitWire == null) hitBodyComponent else null
 
                     var mode: GestureMode? = null
                     var moved = false
@@ -517,7 +567,161 @@ fun CircuitCanvas(
                 waypointPreview = waypoint?.let { Triple(it.wireId, it.pointIndex, it.cursor) },
             )
         }
+
+        // 16-F9: one focusable semantics node per placed component, laid
+        // over its drawn position. The canvas itself was a single node, so
+        // TalkBack users could not select, move or edit a part at all:
+        // every gesture needed raw touch coordinates. Activating a node
+        // selects the part and opens its editor (the host's sheet via
+        // onEditComponent); the custom actions nudge it one grid step in
+        // each direction, mirroring a drag. The nodes carry no pointer
+        // input, so touch drawing and gestures underneath are untouched.
+        // Parts whose centre is off-canvas get no node until panned back
+        // into view. Wires/bends have no nodes yet (see batch-J-misc.md).
+        if (canvasSize.width > 0 && canvasSize.height > 0) {
+            val a11yTransform = CanvasTransform(
+                centreX = state.viewCentreX,
+                centreY = state.viewCentreY,
+                zoom = state.zoom,
+                width = canvasSize.width.toFloat(),
+                height = canvasSize.height.toFloat(),
+            )
+            val nodeSizePx = with(density) { 48.dp.toPx() }
+            for (component in state.circuit.components) {
+                val centre = a11yTransform.screen(component.x, component.y)
+                val topLeft = circuitAccessibilityNodeCentre(
+                    centre.x,
+                    centre.y,
+                    canvasSize.width,
+                    canvasSize.height,
+                    nodeSizePx,
+                ) ?: continue
+                val kindLabel = stringResource(
+                    ComponentCatalog.metadata(component.kind).info.titleRes,
+                )
+                Box(
+                    Modifier
+                        .offset {
+                            IntOffset(
+                                topLeft.first.roundToInt(),
+                                topLeft.second.roundToInt(),
+                            )
+                        }
+                        .size(with(density) { 48.dp })
+                        .semantics {
+                            contentDescription = circuitComponentAccessibilityLabel(
+                                kindLabel,
+                                component.label,
+                            )
+                            selected =
+                                (state.selected as? EngineCircuitSelection.Component)?.id == component.id
+                            onClick(label = editLabel) {
+                                send(
+                                    EngineCircuitEditor.cancelAction(current).copy(
+                                        selected = EngineCircuitSelection.Component(component.id),
+                                    ),
+                                )
+                                editCallback(component.id)
+                                true
+                            }
+                            customActions = listOf(
+                                CustomAccessibilityAction(moveLeftLabel) {
+                                    moveComponentBy(current, component.id, -a11yMoveStep, 0.0)
+                                    true
+                                },
+                                CustomAccessibilityAction(moveRightLabel) {
+                                    moveComponentBy(current, component.id, a11yMoveStep, 0.0)
+                                    true
+                                },
+                                CustomAccessibilityAction(moveUpLabel) {
+                                    moveComponentBy(current, component.id, 0.0, a11yMoveStep)
+                                    true
+                                },
+                                CustomAccessibilityAction(moveDownLabel) {
+                                    moveComponentBy(current, component.id, 0.0, -a11yMoveStep)
+                                    true
+                                },
+                            )
+                        },
+                )
+            }
+        }
     }
+}
+
+/**
+ * 16-F9: the top-left corner (in canvas pixels) of a component's
+ * accessibility node, or null when the component's centre is off-canvas
+ * (no node is offered for a part that cannot be seen) or the geometry is
+ * degenerate. The node is a square of [nodeSizePx] centred on the part.
+ */
+fun circuitAccessibilityNodeCentre(
+    screenX: Float,
+    screenY: Float,
+    canvasWidth: Int,
+    canvasHeight: Int,
+    nodeSizePx: Float,
+): Pair<Float, Float>? {
+    if (canvasWidth <= 0 || canvasHeight <= 0) return null
+    if (!screenX.isFinite() || !screenY.isFinite() || !nodeSizePx.isFinite() || nodeSizePx <= 0f) {
+        return null
+    }
+    if (screenX < 0f || screenX > canvasWidth || screenY < 0f || screenY > canvasHeight) {
+        return null
+    }
+    return (screenX - nodeSizePx / 2f) to (screenY - nodeSizePx / 2f)
+}
+
+/**
+ * 16-F9: what a component's accessibility node announces: its kind, then
+ * the label the user gave it ("Resistor, R1"), or just the kind for a part
+ * with a blank label.
+ */
+fun circuitComponentAccessibilityLabel(kindLabel: String, componentLabel: String): String =
+    if (componentLabel.isBlank()) kindLabel else "$kindLabel, $componentLabel"
+
+/**
+ * Terminal radius in world units: the screen-space disc ([radiusPx] at the
+ * current [zoom], where zoom is world units per pixel) capped at half the
+ * spacing between a part's terminals ([CircuitGeometry.TERMINAL_OFFSET]).
+ * Uncapped, the disc reaches a part's centre once radiusPx * zoom exceeds
+ * that offset, and centre taps start wiring instead of selecting the part.
+ */
+fun terminalHitRadiusWorld(radiusPx: Float, zoom: Double): Double {
+    if (!radiusPx.isFinite() || radiusPx < 0f || !zoom.isFinite() || zoom <= 0.0) return 0.0
+    return minOf(radiusPx.toDouble() * zoom, CircuitGeometry.TERMINAL_OFFSET)
+}
+
+/**
+ * Radius around a terminal that still wins over its own part's body.
+ * Taps inside a part but farther than this from its terminal belong to the
+ * part; taps at or near the terminal itself still start wiring. Capping at
+ * a quarter of the terminal spacing keeps the centre on the part's side.
+ */
+fun nearTerminalRadiusWorld(radiusPx: Float, zoom: Double): Double =
+    minOf(terminalHitRadiusWorld(radiusPx, zoom), CircuitGeometry.TERMINAL_OFFSET / 2)
+
+/**
+ * Resolves a canvas down-hit between a terminal and a component body.
+ * Returns the winning terminal or the hit component (never both), or nulls.
+ * A terminal of a different part than the hit body keeps priority, as before.
+ */
+fun resolveCircuitTerminalHit(
+    circuit: Circuit,
+    x: Double,
+    y: Double,
+    radiusPx: Float,
+    zoom: Double,
+): Pair<TerminalRef?, CircuitComponent?> {
+    val body = CircuitGeometry.componentAt(circuit, x, y)
+    val radius = terminalHitRadiusWorld(radiusPx, zoom)
+    if (radius <= 0.0) return null to body
+    val terminal = CircuitGeometry.terminalAt(circuit, x, y, radius) ?: return null to body
+    if (body == null || body.id != terminal.componentId) return terminal to null
+    val anchor = CircuitGeometry.terminalPosition(body, terminal.index)
+    val nearTerminal =
+        hypot(x - anchor.first, y - anchor.second) <= nearTerminalRadiusWorld(radiusPx, zoom)
+    return if (nearTerminal) terminal to null else null to body
 }
 
 private enum class GestureMode { PAN, WIRE, COMPONENT, BEND }

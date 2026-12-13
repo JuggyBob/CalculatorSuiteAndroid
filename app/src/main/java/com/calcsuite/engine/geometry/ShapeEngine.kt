@@ -65,6 +65,7 @@ object ShapeEngine {
     private val THREE = BigDecimal("3")
     private val FOUR = BigDecimal("4")
     private val ONE_EIGHTY = BigDecimal("180")
+    private val NINETY = BigDecimal("90")
     private val THREE_SIXTY = BigDecimal("360")
 
     // ------------------------------------------------------------ source data
@@ -219,12 +220,13 @@ object ShapeEngine {
                         "√(${n(semi)} × ${n(semi.subtract(a, CTX))} × ${n(semi.subtract(b, CTX))} × " +
                         "${n(semi.subtract(c, CTX))}) = √${n(radicand)} = ${n(area)}",
                     "Perimeter = a + b + c = ${n(perimeter)}",
-                    "A = acos((b² + c² − a²)/(2bc)) ≈ ${n(angleA)}°",
-                    "B = acos((a² + c² − b²)/(2ac)) ≈ ${n(angleB)}°",
+                    "A = 2·atan(√((s − b)(s − c))/√(s(s − a))) ≈ ${n(angleA)}°",
+                    "B = 2·atan(√((s − a)(s − c))/√(s(s − b))) ≈ ${n(angleB)}°",
                     "C = 180° − A − B ≈ ${n(angleC)}°",
                 ),
                 validation = listOf(
-                    "The law of cosines is evaluated with inverse trigonometry, so the angles are " +
+                    "The angles use the stable half-angle form, then inverse trigonometry, so even " +
+                        "the tiny angles of needle-like triangles keep their accuracy; the values are " +
                         "approximate to about 15 significant digits.",
                 ),
             ),
@@ -279,13 +281,13 @@ object ShapeEngine {
                     "c = √(a² + b² − 2ab·cos C) = √(${n(a.multiply(a, CTX))} + ${n(b.multiply(b, CTX))} − " +
                         "2 × ${n(a)} × ${n(b)} × cos ${n(angleDeg)}°) ≈ ${n(c)}",
                     "Perimeter = a + b + c ≈ ${n(perimeter)}, so s ≈ ${n(semi)}",
-                    "A = acos((b² + c² − a²)/(2bc)) ≈ ${n(angleA)}°",
+                    "A = 2·atan(√((s − b)(s − c))/√(s(s − a))) ≈ ${n(angleA)}°",
                     "B = 180° − A − C ≈ ${n(angleB)}°",
                 ),
                 validation = listOf(
                     "C = ${n(angleDeg)}° is the angle between sides a and b.",
-                    "The third side follows from the law of cosines; the angles are approximate to " +
-                        "about 15 significant digits.",
+                    "The third side follows from the law of cosines; the angles use the stable " +
+                        "half-angle form and are approximate to about 15 significant digits.",
                 ),
             ),
         )
@@ -340,6 +342,8 @@ object ShapeEngine {
         val quantities = mutableListOf<Pair<String, BigDecimal>>()
         val unavailable = mutableListOf<String>()
         val notes = mutableListOf<String>()
+        var longerDiagonal: BigDecimal? = null
+        var shorterDiagonal: BigDecimal? = null
         if (side != null) {
             if (side.compareTo(height) < 0) {
                 return errLocalized(
@@ -352,23 +356,38 @@ object ShapeEngine {
             val perimeter = base.add(side, CTX).multiply(TWO, CTX)
             quantities += "Perimeter (unit)" to perimeter
             val acute = GeometryMath.asinDegrees(height.divide(side, CTX))
-            quantities += "Acute angle (°)" to acute
-            quantities += "Obtuse angle (°)" to ONE_EIGHTY.subtract(acute, CTX)
+            if (acute.compareTo(NINETY) == 0) {
+                quantities += "Right angle (°)" to acute
+            } else {
+                quantities += "Acute angle (°)" to acute
+                quantities += "Obtuse angle (°)" to ONE_EIGHTY.subtract(acute, CTX)
+            }
+            // With base, height and slanted side the parallelogram is fixed up to
+            // congruence: the horizontal reach x = √(a² − h²) gives both diagonals
+            // √((b ± x)² + h²) (leaning the other way only swaps the pair).
+            val reach = horizontalReach(side, height)
+            longerDiagonal = GeometryMath.hypot(base.add(reach, CTX), height)
+            shorterDiagonal = GeometryMath.hypot(base.subtract(reach, CTX), height)
+            quantities += "Longer diagonal (unit)" to longerDiagonal!!
+            quantities += "Shorter diagonal (unit)" to shorterDiagonal!!
             notes += "The angle follows from sin θ = height / slanted side = ${n(height)}/${n(side)} ≈ ${n(acute)}° " +
                 "(the display is rounded)."
         } else {
             unavailable += "Perimeter (unit)"
             unavailable += "Angles (°)"
-            notes += "The slanted side is needed for the perimeter and angles only; the area uses base and height alone."
+            unavailable += "Diagonals (unit)"
+            notes += "The slanted side is needed for the perimeter, angles and diagonals; the area uses base and height alone."
+            notes += "Without the slanted side the diagonals are not determined: they depend on how far the side leans."
         }
-        unavailable += "Diagonals (unit)"
-        notes += "The diagonals depend on which way the slanted side leans, which the inputs do not fix."
         val steps = listOf(
             "Area = b × h = ${n(base)} × ${n(height)} = ${n(area)}",
         ).toMutableList()
         if (side != null) {
             steps += "Perimeter = 2(b + a) = 2 × (${n(base)} + ${n(side)}) = ${n(base.add(side, CTX).multiply(TWO, CTX))}"
             steps += "sin θ = h/a = ${n(height)}/${n(side)} ⇒ θ ≈ ${n(GeometryMath.asinDegrees(height.divide(side, CTX)))}°"
+            val reach = horizontalReach(side, height)
+            steps += "Diagonals = √((b ± x)² + h²) with x = √(a² − h²) = ${n(reach)}: " +
+                "longer ≈ ${n(longerDiagonal!!)}, shorter ≈ ${n(shorterDiagonal!!)}"
         }
         return ok(
             ShapeResult(
@@ -451,7 +470,7 @@ object ShapeEngine {
                     "Height (unit)" to height,
                     "Diagonal across θ vertices (unit)" to diagonalAcrossTheta,
                     "Diagonal across other vertices (unit)" to diagonalAcrossOther,
-                    "Obtuse angle (180° − θ) (°)" to ONE_EIGHTY.subtract(angleDeg, CTX),
+                    "Other angle (180° − θ) (°)" to ONE_EIGHTY.subtract(angleDeg, CTX),
                 ),
                 unavailable = emptyList(),
                 steps = listOf(
@@ -503,8 +522,18 @@ object ShapeEngine {
         }
         if (leg1 != null && leg2 != null) {
             val baseDifference = baseA.subtract(baseB, CTX).abs()
-            val maximumReach = horizontalReach(leg1, height).add(horizontalReach(leg2, height), CTX)
-            if (baseDifference > maximumReach) {
+            val reach1 = horizontalReach(leg1, height)
+            val reach2 = horizontalReach(leg2, height)
+            val sumReach = reach1.add(reach2, CTX)
+            val diffReach = reach1.subtract(reach2, CTX).abs()
+            // Both legs given: the signed horizontal projections must combine to exactly
+            // the base difference, so |A − B| is x1 + x2 or |x1 − x2| (small relative
+            // tolerance for the irrational reaches), not merely at most x1 + x2.
+            val tolerance = baseDifference.max(sumReach).multiply(BigDecimal("1e-12"), CTX)
+                .add(BigDecimal("1e-24"), CTX)
+            val matches = baseDifference.subtract(sumReach, CTX).abs() <= tolerance ||
+                baseDifference.subtract(diffReach, CTX).abs() <= tolerance
+            if (!matches) {
                 return err(
                     ErrorKind.Inconsistent,
                     "The legs cannot span the difference between the bases at the given height",
@@ -642,13 +671,24 @@ object ShapeEngine {
         requirePositive(semiAxisB, "Semi-axis b")?.let { return it }
         val pi = GeometryMath.PI
         val area = semiAxisA.multiply(semiAxisB, CTX).multiply(pi, CTX)
-        val threeA = semiAxisA.multiply(THREE, CTX)
-        val threeB = semiAxisB.multiply(THREE, CTX)
-        val rootInside = threeA.add(semiAxisB, CTX).multiply(semiAxisA.add(threeB, CTX), CTX)
-        val rootPart = GeometryMath.sqrt(rootInside)
-        val perimeter = semiAxisA.add(semiAxisB, CTX).multiply(THREE, CTX)
-            .subtract(rootPart, CTX)
-            .multiply(pi, CTX)
+        // Ramanujan's second approximation (the one the localized FormulaCard
+        // describes): P ≈ π(a + b)[1 + 3h / (10 + √(4 − 3h))], h = ((a − b)/(a + b))².
+        val axisSum = semiAxisA.add(semiAxisB, CTX)
+        val axisDiff = semiAxisA.subtract(semiAxisB, CTX)
+        val diffRatio = axisDiff.divide(axisSum, CTX)
+        val h = diffRatio.multiply(diffRatio, CTX)
+        val threeH = h.multiply(THREE, CTX)
+        val correction = BigDecimal.ONE.add(
+            threeH.divide(
+                BigDecimal("10").add(
+                    GeometryMath.sqrt(BigDecimal("4").subtract(threeH, CTX)),
+                    CTX,
+                ),
+                CTX,
+            ),
+            CTX,
+        )
+        val perimeter = pi.multiply(axisSum, CTX).multiply(correction, CTX)
         val large = semiAxisA.max(semiAxisB)
         val small = semiAxisA.min(semiAxisB)
         val ratio = small.divide(large, CTX)
@@ -658,7 +698,7 @@ object ShapeEngine {
             notes += "Semi-axis a was smaller than b; the axes were used exactly as entered " +
                 "(the ellipse is the same shape, rotated)."
         }
-        // The Ramanujan approximation is already stated by the localized
+        // The Ramanujan second approximation is already stated by the localized
         // FormulaCard body (explain_geometry_shape_ellipse_explanation), so no
         // duplicate engine note is produced here.
         return ok(
@@ -671,9 +711,8 @@ object ShapeEngine {
                 unavailable = emptyList(),
                 steps = listOf(
                     "Area = πab = π × ${n(semiAxisA)} × ${n(semiAxisB)} ≈ ${n(area)}",
-                    "Perimeter ≈ π[3(a + b) − √((3a + b)(a + 3b))] = " +
-                        "π × (3 × ${n(semiAxisA.add(semiAxisB, CTX))} − √${n(rootInside)}) ≈ ${n(perimeter)}",
-                    "Eccentricity = √(1 − (b/a)²) with b/a = ${n(ratio)} ≈ ${n(eccentricity)}",
+                    "Perimeter ≈ π(a + b)[1 + 3h/(10 + √(4 − 3h))] with h = ${n(h)} ≈ ${n(perimeter)}",
+                    "Eccentricity = √(1 − (minor/major)²) with minor/major = ${n(ratio)} ≈ ${n(eccentricity)}",
                 ),
                 validation = notes,
             ),
@@ -787,10 +826,26 @@ object ShapeEngine {
     // ----------------------------------------------------------------- shared
 
     private fun angleOpposite(opposite: BigDecimal, sideB: BigDecimal, sideC: BigDecimal): BigDecimal {
-        val numerator = sideB.multiply(sideB, CTX).add(sideC.multiply(sideC, CTX), CTX)
-            .subtract(opposite.multiply(opposite, CTX), CTX)
-        val denominator = sideB.multiply(sideC, CTX).multiply(TWO, CTX)
-        return GeometryMath.acosDegrees(numerator.divide(denominator, CTX))
+        // Half-angle form A = 2·atan(√((s−b)(s−c)) / √(s(s−a))): unlike acos it keeps
+        // relative accuracy for tiny angles in needle-like triangles. s is computed at
+        // twice the working precision so (s − a) survives for near-degenerate sides.
+        // The atan2 is evaluated as atan(y/x), or 90° − atan(x/y) when y > x, so angles
+        // near 180° also keep their small deviation from the endpoint.
+        val wide = MathContext(CTX.precision * 2, CTX.roundingMode)
+        val s = opposite.add(sideB, wide).add(sideC, wide).divide(TWO, wide)
+        val y = GeometryMath.sqrt(
+            s.subtract(sideB, wide).multiply(s.subtract(sideC, wide), wide),
+            wide,
+        )
+        val x = GeometryMath.sqrt(s.multiply(s.subtract(opposite, wide), wide), wide)
+        if (y.signum() == 0) return BigDecimal.ZERO
+        if (x.signum() == 0) return ONE_EIGHTY
+        val halfAngle = if (y.compareTo(x) <= 0) {
+            GeometryMath.atanDegrees(y.divide(x, CTX))
+        } else {
+            NINETY.subtract(GeometryMath.atanDegrees(x.divide(y, CTX)), CTX)
+        }
+        return halfAngle.multiply(TWO, CTX)
     }
 
     private fun checkSideCount(sides: Int): CalcResult<ShapeResult>? =

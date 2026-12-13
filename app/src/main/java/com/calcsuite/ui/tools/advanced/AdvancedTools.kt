@@ -16,6 +16,7 @@ fun AdvancedTools(args: ToolArgs): Boolean {
         "advanced.measure" -> MeasureTheoryToolScreen(args)
         "advanced.topology" -> TopologyToolScreen(args)
         "advanced.functional" -> FunctionalAnalysisToolScreen(args)
+        "advanced.programmer" -> ProgrammerToolScreen(args)
         else -> return false
     }
     return true

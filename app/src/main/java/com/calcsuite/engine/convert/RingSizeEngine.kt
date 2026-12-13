@@ -15,8 +15,12 @@ import java.math.BigDecimal
  * to 13 in half steps (reference table, not a standard). Published
  * circumferences are rounded, so π × diameter can differ from the listed
  * circumference by up to about 0.2 mm; equivalents between systems are
- * approximate because national scales are not exactly aligned. The engine
- * never fabricates precision: an inexact match is flagged with its delta.
+ * approximate because national scales are not exactly aligned. The EU column
+ * is reproduced as published (nominal sizes, independently rounded), so it
+ * can differ from the listed circumference by up to about 0.7 mm (e.g. US 13:
+ * EU 69 against a 69.7 mm circumference). The published chart omits JP sizes
+ * 11, 13 and 21; those lookups fall back to the nearest row with a note. The
+ * engine never fabricates precision: an inexact match is flagged with its delta.
  */
 object RingSizeEngine {
 

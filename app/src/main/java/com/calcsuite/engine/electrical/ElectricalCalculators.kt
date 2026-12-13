@@ -74,7 +74,10 @@ object ElectricalCalculators {
         val total = values.sum()
         val current = if (total == 0.0) 0.0 else v / total
         val drops = values.map { it * current }
-        val powers = values.map { current * current * it }
+        // P = drop x I, not I-squared x R: I-squared overflows long before
+        // the true power does (e.g. I = 1e200 through 5e-101 ohm dissipates
+        // a finite 5e299 W).
+        val powers = drops.map { it * current }
         val totalPower = current * v
         val dropSum = drops.sum()
         val powerSum = powers.sum()
@@ -209,7 +212,9 @@ object ElectricalCalculators {
         val conductance = values.sumOf { 1.0 / it }
         val total = if (conductance == 0.0) 0.0 else 1.0 / conductance
         val currents = values.map { v / it }
-        val powers = values.map { v * v / it }
+        // P = V x branch current, not V-squared / R: V-squared overflows
+        // long before the true power does (1e200 V across 1e200 ohm is 1e200 W).
+        val powers = currents.map { v * it }
         val totalCurrent = currents.sum()
         val totalPower = v * totalCurrent
         val powerSum = powers.sum()

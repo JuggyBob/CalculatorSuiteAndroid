@@ -53,7 +53,7 @@ object CalculatorKeymap {
         ),
         listOf(
             key("pi", "π", "π"),
-            key("e", "e", "e"),
+            key("e", "e", "e", action = "euler"),
             key("x2", if (second) "x³" else "x²", if (second) "^3" else "^2"),
             key("xy", "xʸ", "^"),
             key("ln", if (second) "eˣ" else "ln", if (second) "exp(" else "ln("),
@@ -124,11 +124,98 @@ object CalculatorKeyLogic {
         return insert(text, position, position, snippet)
     }
 
-    /** Tap: `root(` with the caret at the end. Long press: `root(, n)` with the caret after `(`. */
+    /**
+     * Tap: `root()` with the caret after `(` (18-15: paired closing paren,
+     * so the natural type-value-then-`)` sequence works; `)` skips over the
+     * auto-inserted one). Long press: `root(, n)` with the caret after `(`.
+     */
     fun root(text: String, start: Int, end: Int, index: Int?): Edit {
-        val snippet = if (index == null) ROOT_PREFIX else "$ROOT_PREFIX, $index)"
+        val snippet = if (index == null) "$ROOT_PREFIX)" else "$ROOT_PREFIX, $index)"
         return insert(text, start, end, snippet, ROOT_PREFIX.length)
     }
+
+    /**
+     * 18-15: insert [snippet] over the selection, pairing a closing paren
+     * when the snippet opens one (`sin(` -> `sin()`, `(` -> `()`), with
+     * the caret left just after the opening paren.
+     */
+    fun pairedInsert(text: String, start: Int, end: Int, snippet: String): Edit =
+        if (snippet.endsWith("(")) {
+            insert(text, start, end, snippet + ")", snippet.length)
+        } else {
+            insert(text, start, end, snippet)
+        }
+
+    /**
+     * 18-15: the `)` key. When the caret sits immediately before an existing
+     * `)` (typically the auto-paired one) it just steps over it instead of
+     * inserting a second closing paren; otherwise it inserts `)` over the
+     * selection.
+     */
+    fun closeParen(text: String, start: Int, end: Int): Edit {
+        val from = start.coerceIn(0, text.length)
+        val to = end.coerceIn(from, text.length)
+        return if (from == to && text.getOrNull(from) == ')') {
+            Edit(text, from + 1)
+        } else {
+            insert(text, from, to, ")")
+        }
+    }
+
+    /**
+     * 18-3: backspace deletes the selection, or the single character left of
+     * the caret — never the last character of the whole string. Null when
+     * there is nothing to delete (collapsed caret at the start).
+     */
+    fun backspace(text: String, selStart: Int, selEnd: Int): Edit? {
+        val from = selStart.coerceIn(0, text.length)
+        val to = selEnd.coerceIn(from, text.length)
+        return when {
+            to > from -> Edit(text.removeRange(from, to), from)
+            from > 0 -> Edit(text.removeRange(from - 1, from), from - 1)
+            else -> null
+        }
+    }
+
+    /**
+     * 18-4: the decimal key, aware of the number token around the caret /
+     * selection on both sides. Returns null (dead press, rejected by the
+     * panel before haptics) when either side of the insertion point already
+     * belongs to a number containing `.`, or when the left neighbour ends a
+     * value (`)`, `%`, `!`, a letter/constant) so a "." would dangle.
+     * Inserts the engine syntax "." — expression numbers always use "."
+     * (see ExpressionEngine KDoc); a locale "," would tokenise as an
+     * argument separator, so the key face matches the inserted character.
+     */
+    fun decimal(text: String, selStart: Int, selEnd: Int): Edit? {
+        val from = selStart.coerceIn(0, text.length)
+        val to = selEnd.coerceIn(from, text.length)
+        val left = text.getOrNull(from - 1)
+        if (left != null && (left == ')' || left == '%' || left == '!' || left.isLetter())) return null
+        var l = from
+        while (l > 0 && (text[l - 1].isDigit() || text[l - 1] == '.')) l--
+        var r = to
+        while (r < text.length && (text[r].isDigit() || text[r] == '.')) r++
+        if (text.substring(l, from).contains('.') || text.substring(to, r).contains('.')) return null
+        return insert(text, from, to, ".", 1)
+    }
+
+    /**
+     * 18-12: snippet for the `e` (Euler) key given the character left of the
+     * insertion point. After a value-ending character an explicit `×` is
+     * inserted so `2` `e` `3` reads `2×e3` (2·e·3) instead of the
+     * scientific-notation token `2e3` = 2000. Typed `1e3` is unaffected.
+     */
+    fun eulerSnippet(left: Char?): String =
+        if (left != null && (left.isDigit() || left == '.' || left == ')' || left == '%' ||
+                left == '!' || left.isLetter())
+        ) "×e" else "e"
+
+    /** Keys whose insert differs in the 2nd layer; using one unlatches `2nd` (18-16). */
+    val SECOND_VARIANT_IDS: Set<String> = setOf("sin", "cos", "tan", "x2", "ln", "log", "sqrt")
+
+    fun shouldUnlatchSecond(keyId: String, secondIsOn: Boolean): Boolean =
+        secondIsOn && keyId in SECOND_VARIANT_IDS
 
     fun rootIndexSnippet(index: Int): String = "$ROOT_PREFIX, $index)"
 

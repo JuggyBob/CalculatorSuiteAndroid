@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -30,8 +31,11 @@ import androidx.compose.ui.unit.sp
 import com.calcsuite.R
 import com.calcsuite.engine.algebra.inequality.HalfPlane
 import com.calcsuite.engine.algebra.inequality.PlanePoint
+import java.math.BigDecimal
+import java.math.RoundingMode
+import java.text.NumberFormat
+import java.util.Locale
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
 /** The visible window of the coordinate plane. */
 data class PlaneView(
@@ -67,11 +71,16 @@ fun PlaneView(
     view: PlaneView = PlaneView.Default,
     onViewChange: (PlaneView) -> Unit = {},
     probe: PlanePoint? = null,
+    feasible: Boolean = region.isNotEmpty(),
+    unbounded: Boolean = false,
 ) {
     var liveView by remember { mutableStateOf(view) }
     if (view != liveView) liveView = view
     val measurer = rememberTextMeasurer()
-    val description = describePlane(halfPlanes, region)
+    // 20-F11: tick labels follow the composition locale, like the rest of
+    // the app's number formatting.
+    val tickLocale = LocalConfiguration.current.locales[0] ?: Locale.US
+    val description = describePlane(halfPlanes, region, feasible, unbounded)
 
     Box(
         modifier
@@ -107,9 +116,10 @@ fun PlaneView(
             fun yOf(value: Double): Float =
                 (height - ((value - liveView.yMin) / spanY) * height).toFloat()
 
-            // The grid.
-            val step = gridStep(spanX)
-            var gx = kotlin.math.ceil(liveView.xMin / step) * step
+            // The grid. Each axis gets its own step (20-F11).
+            val stepX = gridStep(spanX)
+            val stepY = gridStep(spanY)
+            var gx = kotlin.math.ceil(liveView.xMin / stepX) * stepX
             while (gx < liveView.xMax) {
                 val x = xOf(gx)
                 drawLine(
@@ -118,9 +128,9 @@ fun PlaneView(
                     end = Offset(x, height),
                     strokeWidth = 1f,
                 )
-                gx += step
+                gx += stepX
             }
-            var gy = kotlin.math.ceil(liveView.yMin / step) * step
+            var gy = kotlin.math.ceil(liveView.yMin / stepY) * stepY
             while (gy < liveView.yMax) {
                 val y = yOf(gy)
                 drawLine(
@@ -129,7 +139,7 @@ fun PlaneView(
                     end = Offset(width, y),
                     strokeWidth = 1f,
                 )
-                gy += step
+                gy += stepY
             }
 
             // The axes.
@@ -188,23 +198,23 @@ fun PlaneView(
 
             // Tick labels.
             val labelStyle = TextStyle(fontSize = 9.sp, color = labelColor.copy(alpha = 0.75f))
-            var tx = kotlin.math.ceil(liveView.xMin / step) * step
+            var tx = kotlin.math.ceil(liveView.xMin / stepX) * stepX
             while (tx < liveView.xMax) {
-                val label = measurer.measure(formatTick(tx), labelStyle)
+                val label = measurer.measure(formatTick(tx, stepX, tickLocale), labelStyle)
                 val x = xOf(tx) - label.size.width / 2f
                 if (x > -label.size.width && x < width) {
                     drawText(label, topLeft = Offset(x, height - label.size.height - 2f))
                 }
-                tx += step
+                tx += stepX
             }
-            var ty = kotlin.math.ceil(liveView.yMin / step) * step
+            var ty = kotlin.math.ceil(liveView.yMin / stepY) * stepY
             while (ty < liveView.yMax) {
-                val label = measurer.measure(formatTick(ty), labelStyle)
+                val label = measurer.measure(formatTick(ty, stepY, tickLocale), labelStyle)
                 val y = yOf(ty) - label.size.height / 2f
                 if (y > 0 && y < height) {
                     drawText(label, topLeft = Offset(2f, y))
                 }
-                ty += step
+                ty += stepY
             }
 
             // The probe point, when the user has asked about one.
@@ -247,7 +257,7 @@ private fun boundaryEnds(plane: HalfPlane, view: PlaneView): Pair<PlanePoint, Pl
 }
 
 /** A sensible grid spacing for a span. */
-private fun gridStep(span: Double): Double {
+internal fun gridStep(span: Double): Double {
     val raw = span / 8.0
     if (raw <= 0.0) return 1.0
     val magnitude = Math.pow(10.0, Math.floor(Math.log10(raw)))
@@ -261,30 +271,84 @@ private fun gridStep(span: Double): Double {
     return step * magnitude
 }
 
-/** Formats a tick label without a pointless trailing zero. */
-private fun formatTick(value: Double): String {
-    if (value == 0.0) return "0"
-    val rounded = value.roundToInt().toDouble()
-    return if (abs(value - rounded) < 1e-9) rounded.toInt().toString() else String.format("%.1f", value)
+/** Decimal places a tick at [step] needs (20-F11). */
+internal fun tickDecimals(step: Double): Int {
+    if (!step.isFinite() || step <= 0.0) return 0
+    return BigDecimal.valueOf(step).stripTrailingZeros().scale().coerceIn(0, 10)
+}
+
+/**
+ * Formats a tick label with the precision its step needs, in [locale]
+ * (20-F11): a 0.05 step labels 0.05 / 0.10, never duplicated one-decimal
+ * values, and -0 collapses to 0.
+ */
+internal fun formatTick(value: Double, step: Double, locale: Locale): String {
+    if (!value.isFinite()) return ""
+    val decimals = tickDecimals(step)
+    val scaled = BigDecimal.valueOf(value).setScale(decimals, RoundingMode.HALF_UP)
+    val shown = if (scaled.signum() == 0) 0.0 else value
+    val format = NumberFormat.getInstance(locale)
+    format.isGroupingUsed = false
+    format.minimumFractionDigits = decimals
+    format.maximumFractionDigits = decimals
+    return format.format(shown)
+}
+
+/**
+ * Corner count to report for a plane region (20-F04): only a feasible,
+ * bounded region with at least three polygon vertices has corners. An
+ * unbounded region's clipped polygon vertices are clipping-box corners,
+ * and a degenerate 1-2 point fallback has no corners to count.
+ */
+internal fun planeCornerCount(feasible: Boolean, unbounded: Boolean, regionSize: Int): Int? =
+    if (feasible && !unbounded && regionSize >= 3) regionSize else null
+
+/**
+ * Expands [current] just enough to include [points] (20-F04), or returns
+ * it unchanged when every point is already inside (or there are none).
+ */
+internal fun fitPlaneView(points: List<PlanePoint>, current: PlaneView): PlaneView {
+    val finite = points.filter { it.x.isFinite() && it.y.isFinite() }
+    if (finite.isEmpty()) return current
+    if (finite.all { it.x in current.xMin..current.xMax && it.y in current.yMin..current.yMax }) {
+        return current
+    }
+    val minX = minOf(current.xMin, finite.minOf { it.x })
+    val maxX = maxOf(current.xMax, finite.maxOf { it.x })
+    val minY = minOf(current.yMin, finite.minOf { it.y })
+    val maxY = maxOf(current.yMax, finite.maxOf { it.y })
+    val padX = maxOf((maxX - minX) * 0.2, 1.0)
+    val padY = maxOf((maxY - minY) * 0.2, 1.0)
+    return PlaneView(minX - padX, maxX + padX, minY - padY, maxY + padY)
 }
 
 /** A spoken description of the plane, for screen readers. */
 @Composable
-fun describePlane(halfPlanes: List<HalfPlane>, region: List<PlanePoint>): String {
+fun describePlane(
+    halfPlanes: List<HalfPlane>,
+    region: List<PlanePoint>,
+    feasible: Boolean = region.isNotEmpty(),
+    unbounded: Boolean = false,
+): String {
     val text = StringBuilder()
     text.append(pluralStringResource(R.plurals.tools_algebra_plane_boundary_count, halfPlanes.size, halfPlanes.size))
     text.append(' ')
-    if (region.isEmpty()) {
+    // 20-F04: same corner-count rule as the result card; a feasible but
+    // unbounded region is described without a (clipping-box) count.
+    val cornerCount = planeCornerCount(feasible, unbounded, region.size)
+    if (!feasible) {
         text.append(stringResource(R.string.tools_algebra_plane_no_overlap))
-    } else {
+    } else if (cornerCount != null) {
         val points = StringBuilder()
         for ((index, point) in region.withIndex()) {
             if (index > 0) points.append(", ")
             points.append(point)
         }
         text.append(
-            stringResource(R.string.tools_algebra_plane_region, region.size, points.toString()),
+            stringResource(R.string.tools_algebra_plane_region, cornerCount, points.toString()),
         )
+    } else {
+        text.append(stringResource(R.string.tools_algebra_inequality_clipped_caption))
     }
     return text.toString()
 }

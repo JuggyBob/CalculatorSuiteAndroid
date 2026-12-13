@@ -6,7 +6,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -33,6 +37,7 @@ import com.calcsuite.engine.electrical.WireRouteMode
 import com.calcsuite.engine.electrical.WireRouteResolver
 import com.calcsuite.engine.electrical.WireRouting
 import com.calcsuite.ui.components.InfoNote
+import com.calcsuite.ui.components.rememberBackground
 import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.SegmentedChoice
 import kotlinx.coroutines.Dispatchers
@@ -48,7 +53,13 @@ fun WireEditorSheet(
     onApply: (WireRoute?, Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val resolved = remember(wire.id, circuit) { WireRouteResolver.resolveWire(wire, circuit).orEmpty() }
+    // 16-F19: resolve off the main thread (was synchronous in composition,
+    // janking sheet opens on large boards). Until it lands the manual
+    // bend list starts empty and populates from this when the user
+    // switches to Manual, which is minutes later in practice.
+    val resolved = rememberBackground(wire.id to circuit) {
+        WireRouteResolver.resolveWire(wire, circuit).orEmpty()
+    }.orEmpty()
     val scope = rememberCoroutineScope()
     var routing by remember(wire.id) { mutableStateOf(false) }
     var mode by remember(wire.id) { mutableStateOf(wire.route?.mode ?: WireRouteMode.AUTO) }
@@ -114,6 +125,19 @@ fun WireEditorSheet(
                                 },
                                 modifier = Modifier.weight(1f),
                             )
+                            // 16-F19: per-bend delete (was dropLast only,
+                            // so a middle bend could not be removed).
+                            IconButton(
+                                onClick = {
+                                    waypoints = waypoints.filterIndexed { i, _ -> i != index }
+                                    errorRes = null
+                                },
+                            ) {
+                                Icon(
+                                    Icons.Filled.Close,
+                                    contentDescription = stringResource(R.string.tools_electrical_remove_bend),
+                                )
+                            }
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

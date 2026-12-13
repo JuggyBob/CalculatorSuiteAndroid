@@ -6,7 +6,7 @@
     <string name="update_check">Check</string>
     <string name="update_checking">Checking…</string>
     <string name="update_check_on_start">Check on start</string>
-    <string name="update_check_on_start_description">Look for a newer version every time the app starts.</string>
+    <string name="update_check_on_start_description" formatted="false">Look for a newer version when the app starts, at most once every three hours.</string>
     <string name="update_startup_title">Update available</string>
     <string name="update_startup_update">Update</string>
     <string name="update_startup_dont_show_again">Don\'t show again for this version</string>
@@ -36,7 +36,6 @@
     <string name="update_no_notes">This release has no notes.</string>
     <string name="update_release_page">Release page</string>
     <string name="update_download">Download</string>
-    <string name="update_download_install_now">Download &amp; install now</string>
     <string name="update_cancel">Cancel</string>
     <string name="update_install">Install</string>
     <string name="update_never_show_again">Never show again</string>
@@ -52,8 +51,6 @@
     <string name="update_status_no_package_unknown">A newer version is published, but it has no package that can be installed from here.</string>
 
     <!-- Problems reported by the updater -->
-    <string name="update_installer_unavailable">The installer could not be opened on this phone.</string>
-    <string name="update_settings_unavailable">The settings screen of the phone could not be opened.</string>
     <string name="update_version_unreadable">The version of the installed app could not be read.</string>
     <string name="update_download_failed">The download failed.</string>
     <string name="update_wrong_package">The downloaded file is for another app, so it was not opened.</string>

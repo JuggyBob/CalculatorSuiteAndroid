@@ -73,6 +73,7 @@
     <string name="error_algebra_prime_next_beyond_limit">The next prime is beyond the %1$s-digit search limit</string>
     <string name="error_algebra_proportion_three_values_needed">Three of the four values are needed; only %1$s given</string>
     <string name="error_algebra_proportion_divisor_zero">%1$s is zero, so %2$s cannot be found by division</string>
+    <string name="error_algebra_proportion_denominator_zero">%1$s is zero, so the proportion is undefined</string>
     <string name="error_algebra_random_count_at_least_one">Count must be at least 1</string>
     <string name="error_algebra_random_count_limit">At most %1$s values can be generated at once</string>
     <string name="error_algebra_random_no_even">There is no even number in the selected range</string>

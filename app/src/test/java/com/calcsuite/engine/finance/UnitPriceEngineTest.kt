@@ -35,7 +35,15 @@ class UnitPriceEngineTest {
         quantity: String,
         unit: PriceUnit,
         discount: String = "0",
-    ) = ProductInput(name, BigDecimal(price), BigDecimal(quantity), unit, BigDecimal(discount))
+        itemsPerPack: String? = null,
+    ) = ProductInput(
+        name,
+        BigDecimal(price),
+        BigDecimal(quantity),
+        unit,
+        BigDecimal(discount),
+        itemsPerPack?.let { BigDecimal(it) },
+    )
 
     @Test
     fun gramsVersusKilogramIsJudgedByUnitPriceNotPackagePrice() {
@@ -209,6 +217,89 @@ class UnitPriceEngineTest {
     fun fullDiscountIsRejected() {
         val result = UnitPriceEngine.normalise(product("Free", "1.00", "1", PriceUnit.KILOGRAM, discount = "100"))
         assertEquals(ErrorKind.InvalidInput, errorKind(result))
+    }
+
+    @Test
+    fun packWithItemsPerPackIsPricedPerItemAndCanWin() {
+        val comparison = ok(
+            UnitPriceEngine.compare(
+                Measure.COUNT,
+                listOf(
+                    product("Loose", "6.00", "6", PriceUnit.ITEM),
+                    product("Pack", "5.00", "1", PriceUnit.PACK, itemsPerPack = "6"),
+                ),
+            ),
+        )
+        // Loose: 6.00 / 6 items = 1.00 per item. Pack: 5.00 / (1 pack x 6)
+        // = 0.8333... per item, so the pack wins.
+        assertEquals("Pack", comparison.rows[0].product.name)
+        assertMoney("6", comparison.rows[0].quantityInBase, "pack quantity in items")
+        assertTrue(
+            "was ${comparison.rows[0].unitPrice}",
+            abs(comparison.rows[0].unitPrice.toDouble() - 5.0 / 6.0) < 1e-15,
+        )
+        assertMoney("1.00", comparison.rows[1].unitPrice, "loose per item")
+        assertEquals("Pack", comparison.best?.product?.name)
+    }
+
+    @Test
+    fun packWithoutItemsPerPackIsRejectedInsteadOfRankedAsOneItem() {
+        val comparison = ok(
+            UnitPriceEngine.compare(
+                Measure.COUNT,
+                listOf(
+                    product("Loose", "6.00", "6", PriceUnit.ITEM),
+                    product("Pack", "5.00", "1", PriceUnit.PACK),
+                ),
+            ),
+        )
+        assertEquals(1, comparison.rows.size)
+        assertEquals("Loose", comparison.rows.single().product.name)
+        assertEquals(1, comparison.rejected.size)
+        assertTrue(
+            "message was: ${comparison.rejected.single().message}",
+            comparison.rejected.single().message.contains("items per pack"),
+        )
+        val result = UnitPriceEngine.normalise(product("Pack", "5.00", "1", PriceUnit.PACK))
+        assertEquals(ErrorKind.InvalidInput, errorKind(result))
+    }
+
+    @Test
+    fun packWithNonPositiveItemsPerPackIsRejected() {
+        assertEquals(
+            ErrorKind.InvalidInput,
+            errorKind(
+                UnitPriceEngine.normalise(
+                    product("Pack", "5.00", "1", PriceUnit.PACK, itemsPerPack = "0"),
+                ),
+            ),
+        )
+        assertEquals(
+            ErrorKind.InvalidInput,
+            errorKind(
+                UnitPriceEngine.normalise(
+                    product("Pack", "5.00", "1", PriceUnit.PACK, itemsPerPack = "-6"),
+                ),
+            ),
+        )
+    }
+
+    @Test
+    fun packsWithDifferentContentsComparePerItem() {
+        val comparison = ok(
+            UnitPriceEngine.compare(
+                Measure.COUNT,
+                listOf(
+                    product("Six pack", "5.00", "1", PriceUnit.PACK, itemsPerPack = "6"),
+                    product("Twelve pack", "9.00", "1", PriceUnit.PACK, itemsPerPack = "12"),
+                ),
+            ),
+        )
+        // 5.00 / 6 = 0.8333... per item; 9.00 / 12 = 0.75 per item.
+        assertEquals("Twelve pack", comparison.rows[0].product.name)
+        assertMoney("0.75", comparison.rows[0].unitPrice, "twelve pack per item")
+        assertMoney("12", comparison.rows[0].quantityInBase, "twelve pack in items")
+        assertMoney("6", comparison.rows[1].quantityInBase, "six pack in items")
     }
 
     @Test

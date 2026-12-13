@@ -109,7 +109,15 @@ object OdeSolver {
             }
         }
 
-        // 2. First-order linear equations.
+        // 2. Exact equations. (Before linear: standardisation (08-7) makes
+        // some exact equations also classify as first-order linear, and the
+        // exact potential construction is the more specific method.)
+        if (classification.isExact && ode.order == 1) {
+            val exact = exactResult(request, ode, classification)
+            if (exact != null) return exact
+        }
+
+        // 3. First-order linear equations.
         if (classification.isFirstOrderLinear) {
             val linear = LinearFirstOrderSolver.solve(ode)
             if (linear != null) {
@@ -125,11 +133,6 @@ object OdeSolver {
             }
         }
 
-        // 4. Exact equations.
-        if (classification.isExact && ode.order == 1) {
-            val exact = exactResult(request, ode, classification)
-            if (exact != null) return exact
-        }
 
         // 5. Homogeneous first-order equations.
         if (classification.isHomogeneousFirstOrder && ode.order == 1) {
@@ -245,7 +248,12 @@ object OdeSolver {
                                     "."
                                 }),
                         )
+                        // 08-9: without a registered inversion the constant was
+                        // shown in the steps but no particular was emitted at
+                        // all. The implicit form with the constant inserted
+                        // is still the particular solution.
                         particular = inversion?.template?.replace("{C}", formatNumber(shown))
+                            ?: "${NodePrinter.print(separation.gIntegral)} = ${NodePrinter.print(separation.fIntegral)} + ${formatNumber(additive)}"
                         solutionNode = inversion?.node?.invoke(shown)
                     }
                 }
@@ -391,7 +399,7 @@ object OdeSolver {
         )
         steps.add(
             "Characteristic equation: " +
-                ConstantCoefficientSolver.renderPolynomial(result.characteristic) + " = 0",
+                ConstantCoefficientSolver.renderPolynomial(result.characteristic, "r") + " = 0",
         )
         steps.add(
             "Its roots are " + result.roots.joinToString(", ") {
@@ -684,6 +692,7 @@ object OdeSolver {
         val py = OdeClassifier.partial(potential, y) ?: return null
         var worst = 0.0
         var scale = 1.0
+        var compared = 0
         for (atX in listOf(0.37, 1.0, 2.0, -1.25)) {
             for (atY in listOf(0.31, 0.9, 1.7, -0.6)) {
                 val env = mapOf(x to atX, y to atY)
@@ -693,8 +702,13 @@ object OdeSolver {
                 val nValue = Evaluator.eval(n, env).valueOrNull() ?: continue
                 worst = maxOf(worst, abs(pxValue - mValue), abs(pyValue - nValue))
                 scale = maxOf(scale, abs(pxValue), abs(mValue), abs(pyValue), abs(nValue))
+                compared++
             }
         }
+        // 08-15: no evaluable sample point is not a pass. Returning null
+        // here is the existing "could not be checked" outcome, so the exact
+        // result is abandoned instead of claiming a verified potential.
+        if (compared == 0) return null
         return OdeVerification(
             verified = worst <= 1e-9 * scale,
             what = "The potential was differentiated and compared with M and N.",
@@ -706,7 +720,12 @@ object OdeSolver {
 
     /**
      * The solution of a homogeneous first-order equation, for the case where
-     * the right-hand side is linear in the ratio y/x.
+     * the right-hand side is linear in the ratio y/x: y' = a·(y/x) + b.
+     *
+     * Substituting y = v·x gives x·dv/dx = (a − 1)·v + b. For a ≠ 1 that
+     * separates; for a = 1 it gives v = b·ln|x| + C (08-5: this case used to
+     * return null even though it is elementary). An initial condition, when
+     * one is given, is applied to fix C instead of being dropped.
      */
     private fun homogeneousResult(
         request: OdeRequest,
@@ -715,53 +734,130 @@ object OdeSolver {
     ): OdeResult? {
         val x = ode.independent
         val y = ode.dependent
-        // The right-hand side has to be a·(y/x) + b.
-        val ratio = findRatio(ode.rhs, x, y) ?: return null
+        // The right-hand side has to be a·(y/x) + b. Use the normalised form
+        // y' = ... so a non-unit coefficient of y' does not distort a and b.
+        val ratio = findRatio(ode.normalisedRhs, x, y) ?: return null
         val a = ratio.first
         val b = ratio.second
         val steps = mutableListOf<String>()
         steps.add("The right-hand side depends only on the ratio y/x, so the equation is homogeneous.")
         steps.add("Substitute y = v·x, so y′ = v + x·dv/dx and the equation becomes x·dv/dx = ${formatNumber(a)}·v + ${formatNumber(b)} − v.")
-        if (abs(a - 1.0) < 1e-12) {
-            if (abs(b) < 1e-12) {
-                steps.add("That gives x·dv/dx = 0, so v is constant and y = C·x.")
-                return OdeResult.Solved(
-                    OdeSolution(
-                        equation = ode.display,
-                        method = OdeMethod.HOMOGENEOUS,
-                        classification = classification,
-                        generalSolution = "y = C·x",
-                        particularSolution = null,
-                        constants = emptyList(),
-                        steps = steps,
-                        verification = null,
-                        interpretation = "Every straight line through the origin is a solution.",
-                        assumptions = listOf("The right-hand side depends only on y/x."),
-                        numerical = null,
-                        limitation = null,
+        val isUnitSlope = abs(a - 1.0) < 1e-12
+        val general: String
+        val template: (Double) -> Node
+        val interpretation: String
+        if (isUnitSlope && abs(b) < 1e-12) {
+            steps.add("That gives x·dv/dx = 0, so v is constant and y = C·x.")
+            general = "y = C·x"
+            template = { c -> Node.Mul(Node.Num(c), Node.Var(x)) }
+            interpretation = "Every straight line through the origin is a solution."
+        } else if (isUnitSlope) {
+            general = if (abs(b - 1.0) < 1e-12) {
+                "y = x·(ln|x| + C)"
+            } else {
+                "y = x·(${formatNumber(b)}·ln|x| + C)"
+            }
+            template = { c ->
+                Node.Mul(
+                    Node.Var(x),
+                    OdeParser.addTerms(
+                        Node.Mul(
+                            Node.Num(b),
+                            Node.Fun("ln", listOf(Node.Fun("abs", listOf(Node.Var(x))))),
+                        ),
+                        Node.Num(c),
                     ),
                 )
             }
-            return null
+            steps.add("Integrating gives v = ${formatNumber(b)}·ln|x| + C, so $general.")
+            interpretation = "The solution curves are the straight lines of a family whose " +
+                "shape is set by the ratio in the equation."
+        } else {
+            steps.add("Separating gives dv ÷ ((${formatNumber(a)} − 1)·v + ${formatNumber(b)}) = dx ÷ x.")
+            general = "y = x·(C·x^${formatNumber(a - 1)} − ${formatNumber(b)}) ÷ ${formatNumber(a - 1)}"
+            template = { c ->
+                Node.Div(
+                    Node.Mul(
+                        Node.Var(x),
+                        OdeParser.subtractTerms(
+                            Node.Mul(Node.Num(c), Node.Pow(Node.Var(x), Node.Num(a - 1.0))),
+                            Node.Num(b),
+                        ),
+                    ),
+                    Node.Num(a - 1.0),
+                )
+            }
+            steps.add("Integrating and solving for y gives $general.")
+            interpretation = "The solution curves are the straight lines of a family whose " +
+                "shape is set by the ratio in the equation."
         }
-        steps.add("Separating gives dv ÷ ((${formatNumber(a)} − 1)·v + ${formatNumber(b)}) = dx ÷ x.")
-        val general = "y = x·(C·x^${formatNumber(a - 1)} − ${formatNumber(b)}) ÷ ${formatNumber(a - 1)}"
-        steps.add("Integrating and solving for y gives $general.")
+
+        // Apply an initial condition instead of dropping it (08-5). Each
+        // template above is affine in its constant: template(c) =
+        // template(0) + c·(template(1) − template(0)), so two evaluations at
+        // the condition point determine c.
+        var particular: String? = null
+        var constantText: String? = null
+        var solutionNode: Node? = null
+        val condition = request.conditions.firstOrNull { it.order == 0 }
+        if (condition != null) {
+            val baseValue = Evaluator.eval(template(0.0), mapOf(x to condition.at)).valueOrNull()
+            val unitValue = Evaluator.eval(template(1.0), mapOf(x to condition.at)).valueOrNull()
+            if (baseValue == null || unitValue == null) {
+                return OdeResult.Invalid(
+                    "The initial condition could not be applied because the homogeneous " +
+                        "solution is undefined at $x = ${formatNumber(condition.at)}.",
+                )
+            }
+            val coefficientOfC = unitValue - baseValue
+            if (!baseValue.isFinite() || !coefficientOfC.isFinite()) {
+                return OdeResult.Invalid("The initial-condition constant is not representable.")
+            }
+            val c = if (coefficientOfC == 0.0) {
+                if (condition.value != baseValue) {
+                    return OdeResult.Invalid(
+                        "No solution of this form satisfies " +
+                            "y(${formatNumber(condition.at)}) = ${formatNumber(condition.value)}.",
+                    )
+                }
+                0.0
+            } else {
+                (condition.value - baseValue) / coefficientOfC
+            }
+            if (!c.isFinite()) {
+                return OdeResult.Invalid("The initial-condition constant is not representable.")
+            }
+            constantText = formatNumber(c)
+            val nodeForCondition = template(c)
+            solutionNode = nodeForCondition
+            particular = "y = ${NodePrinter.print(Simplifier.simplify(nodeForCondition))}"
+            steps.add(
+                "Using y(${formatNumber(condition.at)}) = ${formatNumber(condition.value)} gives C = $constantText.",
+            )
+        }
+
+        val verification = verifyBySubstitution(ode, solutionNode, x, y, request.conditions)
+        if (verification?.verified == false) {
+            return OdeResult.Invalid(
+                "The computed solution did not satisfy the equation and initial conditions: ${verification.detail}",
+            )
+        }
+
         return OdeResult.Solved(
             OdeSolution(
                 equation = ode.display,
                 method = OdeMethod.HOMOGENEOUS,
                 classification = classification,
                 generalSolution = general,
-                particularSolution = null,
-                constants = emptyList(),
+                particularSolution = particular,
+                constants = listOfNotNull(constantText?.let { "C" to it }),
                 steps = steps,
-                verification = null,
-                interpretation = "The solution curves are the straight lines of a family whose " +
-                    "shape is set by the ratio in the equation.",
+                verification = verification,
+                interpretation = interpretation,
                 assumptions = listOf("The right-hand side depends only on y/x."),
                 numerical = null,
                 limitation = null,
+                solutionNode = solutionNode,
             ),
         )
     }
@@ -770,30 +866,73 @@ object OdeSolver {
      * Recognises a right-hand side of the form `a·(y/x) + b`.
      */
     private fun findRatio(node: Node, x: String, y: String): Pair<Double, Double>? {
-        // a·(y/x) + b, or a·(y/x).
-        if (node is Node.Add) {
-            val left = findRatio(node.a, x, y) ?: return null
-            val right = (node.b as? Node.Num)?.value ?: return null
-            return left.first to (left.second + right)
-        }
-        if (node is Node.Mul && node.a is Node.Num) {
-            val quotient = node.b
-            if (quotient is Node.Div &&
-                quotient.a is Node.Var && quotient.a.name.equals(y, ignoreCase = true) &&
-                quotient.b is Node.Var && quotient.b.name.equals(x, ignoreCase = true)
-            ) {
-                return node.a.value to 0.0
-            }
-        }
-        if (node is Node.Div &&
-            node.a is Node.Var && node.a.name.equals(y, ignoreCase = true) &&
-            node.b is Node.Var && node.b.name.equals(x, ignoreCase = true)
-        ) {
-            return 1.0 to 0.0
-        }
-        return null
-    }
+        fun isVar(candidate: Node, name: String): Boolean =
+            candidate is Node.Var && candidate.name.equals(name, ignoreCase = true)
 
+        // The coefficient a when a term is exactly a·(y/x), else null.
+        fun ratioCoefficient(term: Node): Double? {
+            if (term is Node.Div && isVar(term.a, y) && isVar(term.b, x)) return 1.0
+            if (term is Node.Neg) return ratioCoefficient(term.a)?.let { -it }
+            if (term is Node.Mul) {
+                val left = OdeParser.numericValue(term.a)
+                val rightFactor = term.b
+                if (left != null && rightFactor is Node.Div &&
+                    isVar(rightFactor.a, y) && isVar(rightFactor.b, x)
+                ) {
+                    return left
+                }
+                val right = OdeParser.numericValue(term.b)
+                val leftFactor = term.a
+                if (right != null && leftFactor is Node.Div &&
+                    isVar(leftFactor.a, y) && isVar(leftFactor.b, x)
+                ) {
+                    return right
+                }
+            }
+            if (term is Node.Div && isVar(term.b, x)) {
+                val numerator = term.a
+                if (numerator is Node.Mul) {
+                    val coefficient = OdeParser.numericValue(numerator.a)
+                    if (coefficient != null && isVar(numerator.b, y)) return coefficient
+                }
+            }
+            return null
+        }
+
+        return when (node) {
+            is Node.Add -> {
+                val leftCoefficient = ratioCoefficient(node.a)
+                val rightConstant = OdeParser.numericValue(node.b)
+                if (leftCoefficient != null && rightConstant != null) {
+                    leftCoefficient to rightConstant
+                } else {
+                    val rightCoefficient = ratioCoefficient(node.b)
+                    val leftConstant = OdeParser.numericValue(node.a)
+                    if (rightCoefficient != null && leftConstant != null) {
+                        rightCoefficient to leftConstant
+                    } else {
+                        null
+                    }
+                }
+            }
+            is Node.Sub -> {
+                val leftCoefficient = ratioCoefficient(node.a)
+                val rightConstant = OdeParser.numericValue(node.b)
+                if (leftCoefficient != null && rightConstant != null) {
+                    leftCoefficient to -rightConstant
+                } else {
+                    val rightCoefficient = ratioCoefficient(node.b)
+                    val leftConstant = OdeParser.numericValue(node.a)
+                    if (rightCoefficient != null && leftConstant != null) {
+                        -rightCoefficient to leftConstant
+                    } else {
+                        null
+                    }
+                }
+            }
+            else -> ratioCoefficient(node)?.let { it to 0.0 }
+        }
+    }
     // ------------------------------------------------------- numerical route
 
     private fun solveNumerically(
@@ -802,6 +941,16 @@ object OdeSolver {
         classification: OdeClassification,
         fallback: OdeFailure? = null,
     ): OdeResult {
+        // 08-1: the numerical stepper is first-order only. Refusing here keeps
+        // a higher-order equation (and its derivative conditions) from being
+        // silently stepped as y' = y⁽ⁿ⁾, in NUMERICAL mode and in the
+        // INITIAL_VALUE fallback alike.
+        if (ode.order != 1) {
+            return OdeResult.Invalid(
+                "The numerical stepper only integrates first-order equations, " +
+                    "but this equation has order ${ode.order}.",
+            )
+        }
         val condition = request.conditions.firstOrNull { it.order == 0 }
         val x0 = condition?.at ?: request.numerical.from
         val y0 = condition?.value ?: 0.0
@@ -943,10 +1092,18 @@ object OdeSolver {
         }
 
         if (checkedOde == 0 && conditions.isEmpty()) return null
-        val odeVerified = checkedOde == 0 || worstOde <= 1e-6 * odeScale
+        // 08-15: zero evaluable ODE samples is not a pass. Without this, a
+        // solution whose equation is undefined at every sample point (for
+        // example one mentioning an unbound parameter variable) counted as
+        // verified as long as the initial conditions checked out.
+        val odeVerified = checkedOde > 0 && worstOde <= 1e-6 * odeScale
         val conditionsVerified = worstCondition <= 1e-6 * conditionScale
         val detail = buildList {
-            if (checkedOde > 0) add("Largest ODE residual: ${formatNumber(worstOde)}")
+            if (checkedOde > 0) {
+                add("Largest ODE residual: ${formatNumber(worstOde)}")
+            } else {
+                add("No ODE sample point could be evaluated.")
+            }
             if (conditions.isNotEmpty()) add("Largest initial-condition residual: ${formatNumber(worstCondition)}")
         }.joinToString("; ")
         return OdeVerification(

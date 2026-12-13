@@ -79,6 +79,7 @@
     <string name="error_calculus_multi_give_two_bounds">Fornisci due coppie di limiti.</string>
     <string name="error_calculus_multi_give_three_bounds">Fornisci tre coppie di limiti.</string>
     <string name="error_calculus_multi_give_curve">Fornisci la curva come due funzioni del parametro t.</string>
+    <string name="error_calculus_multi_second_variable_unknown">La seconda variabile \"%1$s\" non è una delle variabili (%2$s).</string>
     <string name="error_calculus_ode_enter_equation">Inserisci un\'equazione differenziale.</string>
     <string name="error_calculus_ode_equation_too_long">L\'equazione è troppo lunga</string>
     <string name="error_calculus_complex_no_value_at_point">La funzione non ha alcun valore in quel punto.</string>
@@ -91,4 +92,5 @@
     <string name="error_calculus_pde_numbers_unacceptable_1d">I numeri non sono accettabili. Controlla la lunghezza, il numero di passi e il tempo.</string>
     <string name="error_calculus_pde_boundary_unreadable">I valori al bordo non sono stati letti.</string>
     <string name="error_calculus_pde_numbers_unacceptable_2d">I numeri non sono accettabili. Controlla la dimensione del quadrato e il numero di punti della griglia.</string>
+    <string name="error_calculus_pde_unstable_scheme">Lo schema esplicito è instabile per questi passi: %1$s supera il limite di stabilità %2$s. %3$s Ridurre il passo temporale utilizzando più passi temporali per lo stesso tempo finale e riprovare.</string>
 </resources>

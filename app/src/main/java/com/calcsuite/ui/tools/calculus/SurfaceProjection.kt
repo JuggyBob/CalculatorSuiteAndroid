@@ -54,6 +54,41 @@ object SurfaceProjection {
     }
 
     /**
+     * Normalises a domain point to the picture square (17-F12 / 29-23).
+     *
+     * Each axis is centred on its own window midpoint and both axes share
+     * one scale, the larger half-span, so the domain centre maps to the
+     * origin, a rectangular domain keeps its aspect ratio, and a symmetric
+     * square window (the current caller) is unchanged.
+     */
+    fun domainCoordinates(
+        x: Double,
+        y: Double,
+        xMin: Double,
+        xMax: Double,
+        yMin: Double,
+        yMax: Double,
+    ): Pair<Double, Double> {
+        val midX = (xMin + xMax) / 2.0
+        val midY = (yMin + yMax) / 2.0
+        val scale = maxOf((xMax - xMin) / 2.0, (yMax - yMin) / 2.0)
+            .takeIf { it.isFinite() && it > 0.0 } ?: 1.0
+        return ((x - midX) / scale) to ((y - midY) / scale)
+    }
+
+    /**
+     * The shade factor (0 = darkest, 1 = lightest) for a height (29-17).
+     *
+     * [w] is the height already scaled to the observed range, so it lies in
+     * [-0.5, 0.5]: the lowest points get 0 and the highest get 1. Colour
+     * follows height alone; depth is used only to order the painting.
+     */
+    fun heightShade(w: Double): Float {
+        if (!w.isFinite()) return 0.5f
+        return (w + 0.5).coerceIn(0.0, 1.0).toFloat()
+    }
+
+    /**
      * The turn that carries a drag of the given size.
      *
      * Dragging to the right turns the surface so that the part of it nearest

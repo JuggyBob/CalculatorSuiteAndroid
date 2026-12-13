@@ -285,4 +285,5 @@
         <item quantity="many">в цепи %1$d резисторов</item>
         <item quantity="other">в цепи %1$d резистора</item>
     </plurals>
+    <string name="explain_electrical_ac_step_phase_in_phase">Ток находится в фазе напряжения.</string>
 </resources>

@@ -129,7 +129,7 @@
     <string name="tools_advanced_topology_result_isolated_points">I suoi punti isolati</string>
     <string name="tools_advanced_topology_result_limit_points">I suoi punti limite</string>
     <string name="tools_advanced_topology_section_on_line">Sulla retta</string>
-    <string name="tools_advanced_topology_line_legend">La barra spessa è l\'insieme, i punti pieni sono l\'interno e gli anelli vuoti il bordo.</string>
+    <string name="tools_advanced_topology_line_legend">La barra spessa è l\'insieme. Un punto pieno è un estremo incluso, un anello vuoto è un estremo escluso.</string>
     <string name="tools_advanced_topology_label_point_neighbourhood">Punto: i punti nel suo più piccolo intorno aperto</string>
     <string name="tools_advanced_topology_note_finite_space_format">Fornisci ogni punto, un due punti e i punti del suo più piccolo intorno aperto, separati da punti e virgola. Sono accettati al massimo %1$d punti, perché ogni unione di intorni deve essere elencata.</string>
     <string name="tools_advanced_topology_error_too_many_points">Questo spazio ha %1$d punti. Rimuovine %2$d in modo che ne restino al massimo %3$d.</string>
@@ -146,8 +146,14 @@
     <string name="tools_advanced_topology_caption_plane">in ℝ², con la topologia usuale</string>
     <string name="tools_advanced_topology_result_area">La sua area</string>
     <string name="tools_advanced_topology_section_in_plane">Nel piano</string>
-    <string name="tools_advanced_topology_plane_legend">Il disco pieno è la regione e l\'anello attorno è il suo bordo.</string>
+    <string name="tools_advanced_topology_plane_legend">La forma piena è la regione. Un bordo continuo è un confine incluso, un bordo tratteggiato è un confine non incluso. Un semipiano riempie solo la sua metà.</string>
     <string name="tools_advanced_topology_label_from">Da</string>
     <string name="tools_advanced_topology_label_to">A</string>
     <string name="tools_advanced_topology_label_map">La mappa</string>
+    <string name="tools_advanced_programmer_expression">Espressione</string>
+    <string name="tools_advanced_programmer_base">Base</string>
+    <string name="tools_advanced_programmer_word_size">Dimensione parola</string>
+    <string name="tools_advanced_programmer_result_in">Risultato in %1$s</string>
+    <string name="tools_advanced_programmer_all_bases">Tutte le basi</string>
+    <string name="tools_advanced_programmer_signed_decimal">Decimale con segno</string>
 </resources>

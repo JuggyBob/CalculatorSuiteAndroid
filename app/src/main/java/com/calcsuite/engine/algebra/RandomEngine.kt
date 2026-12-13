@@ -156,7 +156,10 @@ object RandomEngine {
                 values.add(shift(rng.nextBigInteger(domainSize).add(domainMin)))
             }
         }
-        notes.add("Both endpoints are inclusive: $min and $max can appear")
+        // 03-7: name the attainable endpoints of the (possibly parity-
+        // filtered) domain, not the typed bounds: under Even the bound 1
+        // can never appear, under Odd the bound 10 cannot.
+        notes.add("Both endpoints are inclusive: ${shift(domainMin)} and ${shift(domainMax)} can appear")
         return ok(
             GenerationResult(
                 values = values,
@@ -210,7 +213,18 @@ object RandomEngine {
             val unscaled = rng.nextBigInteger(domainSize).add(low)
             values.add(BigDecimal(unscaled, scale))
         }
-        notes.add("Values carry exactly $scale decimal place(s) and both endpoints are inclusive")
+        // 03-7: the typed endpoints can appear only when they lie on the
+        // decimal grid; otherwise the attainable grid endpoints differ.
+        val minOnGrid = min.compareTo(BigDecimal(min.setScale(scale, RoundingMode.CEILING).unscaledValue(), scale)) == 0
+        val maxOnGrid = max.compareTo(BigDecimal(max.setScale(scale, RoundingMode.FLOOR).unscaledValue(), scale)) == 0
+        if (minOnGrid && maxOnGrid) {
+            notes.add("Values carry exactly $scale decimal place(s) and both endpoints are inclusive")
+        } else {
+            notes.add(
+                "Values carry exactly $scale decimal place(s); the bounds are inclusive and the attainable " +
+                    "endpoints are ${plain(BigDecimal(low, scale))} and ${plain(BigDecimal(high, scale))}",
+            )
+        }
         return ok(
             GenerationResult(
                 values = values,

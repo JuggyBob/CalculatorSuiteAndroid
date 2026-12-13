@@ -41,6 +41,20 @@ class LinearSystem2DTest {
         assertTrue(system.region.isEmpty())
     }
 
+    // 04-9: (1/(x-2))^0 is undefined at x = 2, so it is not the half-plane
+    // y + 1 > 0 and this mode must refuse it rather than shade through 2.
+    @Test fun aPowerZeroWithAHoleInItsBaseIsNotAHalfPlane() {
+        val result = InequalitySolver.solve("(1/(x-2))^0 + y > 0", InequalityMode.TWO_VARIABLE)
+        assertTrue("a base with a hole is not linear: $result", result is InequalityResult.Failed)
+    }
+
+    // 04-9 guard: a polynomial base is defined everywhere, so its zeroth
+    // power is the constant 1 and the half-plane stands.
+    @Test fun aPowerZeroOfAPolynomialBaseStaysAHalfPlane() {
+        val system = plane("(x^2)^0 + y > 0")
+        assertTrue(system.feasible)
+    }
+
     @Test fun aBoundedFeasibleRectangleIsNotReportedUnbounded() {
         val system = plane("x >= 0\nx <= 10\ny >= 0\ny <= 10")
         assertTrue(system.feasible)

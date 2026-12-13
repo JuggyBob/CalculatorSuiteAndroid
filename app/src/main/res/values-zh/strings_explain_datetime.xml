@@ -31,4 +31,7 @@
     <string name="explain_datetime_age_formula">精确年龄 = 两个日期之间已满的年、月、日\n总数 = 精确经过天数 / 周数 / 月数</string>
     <string name="explain_datetime_interval_formula">日历间隔 = 两个日期之间完整的年 / 月 / 日\n总经过量 = 精确天数 / 小时数 / 分钟数 / 秒数</string>
     <string name="explain_datetime_datemath_formula">日历：先加年/月，再加周/天/时间\n日/月钳制：min(日, 目标月份的最后一天)</string>
+    <string name="explain_datetime_month_end_note">月份按日历日计数：以 29、30 或 31 日开始的月份只有再次达到该日历日才算完成，因此 1 月 31 日到 2 月 28 日是 0 个完整月份（28 天）。</string>
+    <string name="explain_datetime_interval_note_dst">时间被视为无时区的本地时钟值，因此区间内的夏令时变化不适用（春季调整日按 24 小时而非 23 小时计）。</string>
+    <string name="explain_datetime_datemath_note_start_gap">开始本地时间 %1$s 在 %2$s 的春季跳变期间不存在；在计算流逝时间与固定时长比较时已向前解析。</string>
 </resources>

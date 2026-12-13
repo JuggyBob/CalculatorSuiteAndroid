@@ -278,24 +278,27 @@ private fun CircuitDiagram(result: OhmsResultView?) {
             .fillMaxWidth()
             .height(180.dp),
     ) {
-        Canvas(
-            Modifier
-                .fillMaxSize()
-                .padding(28.dp),
-        ) {
+        // 16-F15: inset the rectangle inside the unpadded canvas. Padding the
+        // Canvas modifier left the drawing at the padded origin while the
+        // symbols extend outside it, so peaks/plates/arrow tips clipped flat.
+        Canvas(Modifier.fillMaxSize()) {
             val stroke = 2.dp.toPx()
-            val top = 0f
-            val bottom = size.height
-            val left = 0f
+            val margin = 28.dp.toPx()
+            val top = margin
+            val bottom = size.height - margin
+            val left = margin
+            val right = size.width - margin
 
             drawRect(
                 color = lineColor,
+                topLeft = Offset(left, top),
+                size = androidx.compose.ui.geometry.Size(right - left, bottom - top),
                 style = Stroke(width = stroke),
             )
 
             // Resistor zig-zag on the top edge.
-            val zigWidth = size.width * 0.32f
-            val zigStart = size.width / 2 - zigWidth / 2
+            val zigWidth = (right - left) * 0.32f
+            val zigStart = (left + right) / 2 - zigWidth / 2
             val segments = 6
             val segmentWidth = zigWidth / segments
             val amplitude = 10.dp.toPx()
@@ -310,13 +313,13 @@ private fun CircuitDiagram(result: OhmsResultView?) {
             drawPath(resistor, lineColor, style = Stroke(width = stroke, cap = StrokeCap.Round))
 
             // Battery symbol on the left edge (long + short plate).
-            val midY = size.height / 2
+            val midY = (top + bottom) / 2
             drawLine(lineColor, Offset(left - 12.dp.toPx(), midY - 9.dp.toPx()), Offset(left + 12.dp.toPx(), midY - 9.dp.toPx()), stroke, StrokeCap.Round)
             drawLine(lineColor, Offset(left - 7.dp.toPx(), midY + 9.dp.toPx()), Offset(left + 7.dp.toPx(), midY + 9.dp.toPx()), stroke, StrokeCap.Round)
 
             // Current arrow on the bottom edge, pointing clockwise.
-            val arrowEnd = size.width * 0.78f
-            drawLine(lineColor, Offset(size.width * 0.30f, bottom), Offset(arrowEnd, bottom), stroke, StrokeCap.Round)
+            val arrowEnd = left + (right - left) * 0.78f
+            drawLine(lineColor, Offset(left + (right - left) * 0.30f, bottom), Offset(arrowEnd, bottom), stroke, StrokeCap.Round)
             drawLine(lineColor, Offset(arrowEnd - 9.dp.toPx(), bottom - 7.dp.toPx()), Offset(arrowEnd, bottom), stroke, StrokeCap.Round)
             drawLine(lineColor, Offset(arrowEnd - 9.dp.toPx(), bottom + 7.dp.toPx()), Offset(arrowEnd, bottom), stroke, StrokeCap.Round)
         }

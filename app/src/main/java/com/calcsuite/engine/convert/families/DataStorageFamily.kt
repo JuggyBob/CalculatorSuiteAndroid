@@ -25,6 +25,8 @@ val DataStorageFamily = UnitFamily(
         linear("kbit", "Kilobits", "kbit", pow10(3), "Bits"),
         linear("Mbit", "Megabits", "Mbit", pow10(6), "Bits"),
         linear("Gbit", "Gigabits", "Gbit", pow10(9), "Bits"),
+        linear("Tbit", "Terabits", "Tbit", pow10(12), "Bits"),
+        linear("Pbit", "Petabits", "Pbit", pow10(15), "Bits"),
         // Decimal byte units (SI)
         linear("byte", "Bytes", "B", bd("8"), "Decimal (SI)"),
         linear("kB", "Kilobytes", "kB", bitsPerByte(pow10(3)), "Decimal (SI)"),

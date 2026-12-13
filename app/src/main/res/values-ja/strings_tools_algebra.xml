@@ -61,7 +61,7 @@
     <!-- 数直線の読み上げ用説明 -->
 
     <string name="tools_algebra_number_line_empty">数直線：不等式を満たす値はありません。</string>
-    <string name="tools_algebra_number_line_prefix">解集合を示す数直線： </string>
+    <string name="tools_algebra_number_line_prefix">"解集合を示す数直線： "</string>
     <string name="tools_algebra_number_line_minus_infinity">負の無限大</string>
     <string name="tools_algebra_number_line_plus_infinity">正の無限大</string>
     <string name="tools_algebra_number_line_interval">%1$s %2$s から %3$s %4$s まで</string>
@@ -135,6 +135,7 @@
     <string name="tools_algebra_prime_step_divisor_found">約数が見つかりました：%1$s</string>
     <string name="tools_algebra_prime_select_note">長い数はタップして選択するとコピーできます。結果ボックスにもコピーボタンがあります。</string>
     <string name="tools_algebra_prime_formula_explanation">小さな因数は試除法で見つけ、ミラー・ラビン法で 3.3 × 10^24 未満の素数性を証明し、それ以上では非常に信頼度の高い疑似素数として判定します。</string>
+    <string name="tools_algebra_prime_formula">n は素数 ⇔ 約数はちょうど2個（1 と n）</string>
     <string name="tools_algebra_prime_var_miller_rabin">a^d mod n の証拠を調べて合成数を除外します</string>
     <string name="tools_algebra_prime_var_proven">その大きさに対して判定が厳密な場合に true</string>
     <string name="tools_algebra_prime_trial_note">因数分解では、1000 までの素数による試除の後、Pollard の rho 法と厳密な確認を行います。報告された因数の積が入力と一致することを検証します。</string>
@@ -171,6 +172,7 @@
     <string name="tools_algebra_random_caption_insecure">java.util.Random — 暗号学的に安全ではありません</string>
     <string name="tools_algebra_random_all_values">すべての値</string>
     <string name="tools_algebra_random_formula_explanation">整数は（必要なら偶奇で絞った）範囲から一様に生成し、小数は指定した桁数の目盛りから一様に生成します。</string>
+    <string name="tools_algebra_random_formula">値 ⊆ [min, max]、両端の値を含む</string>
     <string name="tools_algebra_random_var_seed">java.util.Random で同じリストを再現します</string>
     <string name="tools_algebra_random_var_secure">java.security.SecureRandom。秘密情報にも適しています</string>
     <!-- 組み合わせ、順列、確率 -->
@@ -289,6 +291,11 @@
     <string name="tools_algebra_modes">最頻値</string>
     <string name="tools_algebra_none_unique">なし（すべての値が一意）</string>
     <string name="tools_algebra_value_weight_row">値 %1$d × 重み</string>
+    <string name="tools_algebra_average_formula_mean">平均 = Σxᵢ ÷ n</string>
+    <string name="tools_algebra_average_formula_weighted">加重平均 = Σ(xᵢ·wᵢ) ÷ Σwᵢ</string>
+    <string name="tools_algebra_average_formula_median">中央値 = ソート済みリストの中央の値（n が偶数の場合は中央の2つの値の平均）</string>
+    <string name="tools_algebra_average_formula_mode">最頻値 = 最も頻度の高い値</string>
+    <string name="tools_algebra_average_formula_geometric">幾何平均 = (x₁ × x₂ × … × xₙ)^(1/n)</string>
     <string name="tools_algebra_average_note">数値をコンマ、セミコロン、または改行で区切ってください。数値内のスペースは桁区切りとして扱われます（1 234 = 1234）。</string>
     <plurals name="tools_algebra_average_saved">
         <item quantity="other">%1$s（%2$d 個の値）</item>
@@ -425,18 +432,18 @@
     <string name="tools_algebra_percentage_step_write_fraction">パーセントを分数にします：%1$s%% = %1$s ÷ 100</string>
     <string name="tools_algebra_percentage_step_multiply_value">値を掛けます：%1$s × %2$s ÷ 100</string>
     <string name="tools_algebra_percentage_step_result">結果：%1$s</string>
-    <string name="tools_algebra_percentage_step_part_formula">part = whole × p ÷ 100</string>
-    <string name="tools_algebra_percentage_step_rearrange">変形：whole = part × 100 ÷ p</string>
-    <string name="tools_algebra_percentage_step_whole_calc">whole = %1$s × 100 ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_part_formula">部分 = 全体 × p ÷ 100</string>
+    <string name="tools_algebra_percentage_step_rearrange">変形：全体 = 部分 × 100 ÷ p</string>
+    <string name="tools_algebra_percentage_step_whole_calc">全体 = %1$s × 100 ÷ %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_divide_part">部分を全体で割ります：%1$s ÷ %2$s</string>
     <string name="tools_algebra_percentage_step_multiply_hundred">100 を掛けてパーセントにします：× 100</string>
     <string name="tools_algebra_percentage_step_result_percent">結果：%1$s%%</string>
     <string name="tools_algebra_percentage_step_subtract">変化後の値から開始値を引きます：%1$s − %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_divide_start">開始値で割ります：%1$s ÷ %2$s</string>
     <string name="tools_algebra_percentage_step_multiply_percent">100 を掛けます：%1$s%%</string>
-    <string name="tools_algebra_percentage_step_final_formula">final = original × (1 %1$s %2$s ÷ 100)</string>
-    <string name="tools_algebra_percentage_step_original_formula">original = final ÷ (1 %1$s %2$s ÷ 100)</string>
-    <string name="tools_algebra_percentage_step_original_calc">original = %1$s ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_final_formula">変化後の値 = 元の値 × (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_formula">元の値 = 変化後の値 ÷ (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_calc">元の値 = %1$s ÷ %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_start">%1$s から始めます</string>
     <string name="tools_algebra_percentage_step_apply">%1$s%% を適用：%2$s を掛けます</string>
     <string name="tools_algebra_percentage_step_final">変化後の値：%1$s</string>
@@ -448,7 +455,7 @@
     <string name="tools_algebra_percentage_step_mean">平均を基準に：(%1$s + %2$s) ÷ 2 = %3$s</string>
     <string name="tools_algebra_percentage_step_scale_hundred">割って 100 に換算：%1$s%%</string>
     <string name="tools_algebra_percentage_explanation_percent_of" formatted="false">パーセントは 100 に対する割合です。値の p% は「値 × p ÷ 100」です。</string>
-    <string name="tools_algebra_percentage_explanation_find_whole" formatted="false">p% = part ÷ whole × 100 を逆にすると、部分とそのパーセントから全体を求められます。</string>
+    <string name="tools_algebra_percentage_explanation_find_whole" formatted="false">p% = 部分 ÷ 全体 × 100 を逆にすると、部分とそのパーセントから全体を求められます。</string>
     <string name="tools_algebra_percentage_explanation_what_percent">部分を基準値に対する割合として表し、100 を基準にしたものです。</string>
     <string name="tools_algebra_percentage_explanation_change">正の結果は増加、負の結果は減少を表します。開始値を 0 にしてはいけません。</string>
     <string name="tools_algebra_percentage_explanation_original">変化後の値をもたらした倍率で割ると、変化前の値に戻せます。</string>

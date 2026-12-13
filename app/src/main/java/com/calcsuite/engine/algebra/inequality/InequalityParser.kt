@@ -137,9 +137,12 @@ object InequalityParser {
                 else -> {
                     val type = when (c) {
                         '+' -> T.PLUS
-                        '-' -> T.MINUS
-                        '*' -> T.STAR
-                        '/' -> T.SLASH
+                        // 04-12: accept the Unicode operators the printer
+                        // itself emits (and EqLexer accepts), so printed
+                        // steps can be pasted back in.
+                        '-', '\u2212', '\u2013' -> T.MINUS
+                        '*', '\u00D7', '\u2217', '\u22C5', '\u00B7' -> T.STAR
+                        '/', '\u00F7' -> T.SLASH
                         '^' -> T.CARET
                         '(' -> T.LPAREN
                         ')' -> T.RPAREN
@@ -381,7 +384,19 @@ object InequalityParser {
                 T.IDENT -> {
                     advance()
                     val name = token.text
-                    if (peek().type == T.LPAREN) {
+                    // 04-11: a name followed by "(" is a function call only
+                    // when it resolves to a known function. A single-letter
+                    // name (x(x-1), y(x+1)) or a constant (pi(x), e(x), p(x))
+                    // is a factor, and the term loop's implicit multiplication
+                    // reads the parenthesised factor that follows. A
+                    // multi-letter unknown name keeps the existing
+                    // "Unknown function" rejection (frobnicate(x)).
+                    val lowerName = name.lowercase()
+                    val constantName = lowerName == "pi" || lowerName == "π" ||
+                        lowerName == AlgebraFunctionAliases.PI_ALIAS || lowerName == "e"
+                    val looksLikeCall = AlgebraFunctionAliases.arity(name) != null ||
+                        (!constantName && name.length > 1)
+                    if (peek().type == T.LPAREN && looksLikeCall) {
                         advance()
                         val args = mutableListOf<IExpr>()
                         if (peek().type != T.RPAREN) {

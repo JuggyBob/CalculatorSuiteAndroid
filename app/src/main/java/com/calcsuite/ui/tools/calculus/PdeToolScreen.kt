@@ -242,7 +242,14 @@ fun PdeToolScreen(args: ToolArgs) {
 /** The content of the tool, without the scaffold. */
 @Composable
 fun PdeToolContent(args: ToolArgs) {
-    var kindName by rememberSaveable { mutableStateOf(PdeKind.HEAT.name) }
+    // 25-F11: kind/boundary/source handed over from an AI answer must land.
+    var kindName by rememberSaveable {
+        mutableStateOf(
+            args.prefill("kindName", "equation")
+                ?.let { runCatching { PdeKind.valueOf(it.uppercase()) }.getOrNull()?.name }
+                ?: PdeKind.HEAT.name,
+        )
+    }
     var length by rememberSaveable { mutableStateOf(args.prefill("length") ?: "1") }
     var spaceSteps by rememberSaveable { mutableStateOf("40") }
     // Enough steps in time for the heat scheme to be stable with the
@@ -265,8 +272,8 @@ fun PdeToolContent(args: ToolArgs) {
     // The boundary is the same expression on all four sides, so it has to
     // vary to give a picture worth looking at: a constant boundary gives a
     // constant steady state, and a flat picture.
-    var boundaryText by rememberSaveable { mutableStateOf("sin(pi*x)") }
-    var sourceText by rememberSaveable { mutableStateOf("1") }
+    var boundaryText by rememberSaveable { mutableStateOf(args.prefill("boundaryText", "boundary") ?: "sin(pi*x)") }
+    var sourceText by rememberSaveable { mutableStateOf(args.prefill("sourceText", "source") ?: "1") }
     var gridPoints by rememberSaveable { mutableStateOf("30") }
     var iterations by rememberSaveable { mutableStateOf("500") }
     var classificationA by rememberSaveable { mutableStateOf("1") }
@@ -533,12 +540,24 @@ fun PdeToolContent(args: ToolArgs) {
     val oneD = state.solution1D
     if (oneD != null) {
         val oneDValue = remember(oneD) { { row: Int, column: Int -> oneD.values[row][column] } }
+        val pdeLabel1d = stringResource(R.string.tools_calculus_pde_solution_label)
+        val pdeValue1d = stringResource(
+            R.string.tools_calculus_pde_last_time_value,
+            formatReal(oneD.values.last().max()),
+        )
         ResultCard(
-            label = stringResource(R.string.tools_calculus_pde_solution_label),
-            value = stringResource(
-                R.string.tools_calculus_pde_last_time_value,
-                formatReal(oneD.values.last().max()),
-            ),
+            label = pdeLabel1d,
+            value = pdeValue1d,
+            onSave = {
+                args.onRecord.record(
+                    pdeLabel1d, pdeValue1d,
+                    mapOf(
+                        "kindName" to kindName, "initialText" to initialText,
+                        "boundaryText" to boundaryText, "sourceText" to sourceText,
+                        "length" to length,
+                    ),
+                )
+            },
             caption = localizedCalculusString(PdeL10n.method(oneD.method), oneD.method),
             approx = true,
         )
@@ -597,8 +616,8 @@ fun PdeToolContent(args: ToolArgs) {
                 verification = "The boundary values are imposed at every step, so they are " +
                     "satisfied exactly by the numerical solution.",
                 limitations = "This is a numerical approximation with a truncation error " +
-                    "of order Δx² in space. It is not the exact solution of the " +
-                    "equation.",
+                    "of order Δt in time and Δx² in space (order Δt² in time for the wave " +
+                    "equation). It is not the exact solution of the equation.",
                 l10n = CalculusExplanationL10n.pdeOneDimensional(oneD.method, oneD.steps),
             ),
         )
@@ -609,19 +628,31 @@ fun PdeToolContent(args: ToolArgs) {
         val range = remember(twoD.values) { PdeEngine.valueRange(twoD.values) }
         val flat = remember(twoD.values) { PdeEngine.isConstant(twoD.values) }
         val twoDValue = remember(twoD) { { row: Int, column: Int -> twoD.values[row][column] } }
+        val pdeLabel2d = if (twoD.converged) {
+            stringResource(R.string.tools_calculus_pde_steady_state_label)
+        } else {
+            "Current field (not converged)"
+        }
+        val pdeValue2d = stringResource(
+            R.string.tools_calculus_pde_steady_state_value,
+            formatReal(range.first),
+            formatReal(range.second),
+        )
         ResultCard(
-            label = if (twoD.converged) {
-                stringResource(R.string.tools_calculus_pde_steady_state_label)
-            } else {
-                "Current field (not converged)"
-            },
-            value = stringResource(
-                R.string.tools_calculus_pde_steady_state_value,
-                formatReal(range.first),
-                formatReal(range.second),
-            ),
+            label = pdeLabel2d,
+            value = pdeValue2d,
             caption = localizedCalculusString(PdeL10n.method(twoD.method), twoD.method),
             approx = true,
+            onSave = {
+                args.onRecord.record(
+                    pdeLabel2d, pdeValue2d,
+                    mapOf(
+                        "kindName" to kindName, "initialText" to initialText,
+                        "boundaryText" to boundaryText, "sourceText" to sourceText,
+                        "length" to length,
+                    ),
+                )
+            },
         )
         ResultRow(
             label = stringResource(R.string.tools_calculus_pde_sweeps_used_label),

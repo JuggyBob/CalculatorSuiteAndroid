@@ -129,7 +129,7 @@
     <string name="tools_advanced_topology_result_isolated_points">孤立点</string>
     <string name="tools_advanced_topology_result_limit_points">集積点</string>
     <string name="tools_advanced_topology_section_on_line">直線上</string>
-    <string name="tools_advanced_topology_line_legend">太い棒が集合、塗りつぶした点が内部、白抜きの輪が境界です。</string>
+    <string name="tools_advanced_topology_line_legend">太い棒が集合です。塗りつぶした点は含まれる端点、白抜きの輪は含まれない端点です。</string>
     <string name="tools_advanced_topology_label_point_neighbourhood">点：その点を含む最小の開近傍の点々</string>
     <string name="tools_advanced_topology_note_finite_space_format">各点、コロン、その点の最小の開近傍に含まれる点を、セミコロンで区切って入力してください。近傍の和集合をすべて列挙する必要があるため、最大 %1$d 点まで受け付けます。</string>
     <string name="tools_advanced_topology_error_too_many_points">この空間には %1$d 個の点があります。%2$d 個削除して %3$d 点以下にしてください。</string>
@@ -146,8 +146,14 @@
     <string name="tools_advanced_topology_caption_plane">ℝ² 上。通常の位相を使用</string>
     <string name="tools_advanced_topology_result_area">面積</string>
     <string name="tools_advanced_topology_section_in_plane">平面内</string>
-    <string name="tools_advanced_topology_plane_legend">塗りつぶした円板が領域で、その周りの輪が境界です。</string>
+    <string name="tools_advanced_topology_plane_legend">塗りつぶした図形が領域です。実線の縁は含まれる境界、破線の縁は含まれない境界です。半平面はその半分だけを塗りつぶします。</string>
     <string name="tools_advanced_topology_label_from">開始</string>
     <string name="tools_advanced_topology_label_to">終了</string>
     <string name="tools_advanced_topology_label_map">写像</string>
+    <string name="tools_advanced_programmer_expression">式</string>
+    <string name="tools_advanced_programmer_base">基数</string>
+    <string name="tools_advanced_programmer_word_size">ワードサイズ</string>
+    <string name="tools_advanced_programmer_result_in">%1$sでの結果</string>
+    <string name="tools_advanced_programmer_all_bases">すべての基数</string>
+    <string name="tools_advanced_programmer_signed_decimal">符号付き10進数</string>
 </resources>

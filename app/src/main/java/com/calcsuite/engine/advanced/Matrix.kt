@@ -137,7 +137,18 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
     fun determinant(): Double {
         require(isSquare) { "only a square matrix has a determinant" }
         val n = rows
-        val work = copyData()
+        // Row-equilibrate first, so rows of very different sizes are judged
+        // against their own scale (10-1). The determinant is scaled back by
+        // the product of the row scales below.
+        val rowScales = DoubleArray(n) { r -> (0 until n).maxOf { c -> abs(this[r, c]) } }
+        if (rowScales.any { it == 0.0 }) return 0.0
+        val work = DoubleArray(n * n)
+        for (r in 0 until n) for (c in 0 until n) work[r * n + c] = this[r, c] / rowScales[r]
+        // Column scales of the equilibrated matrix, taken BEFORE elimination.
+        // Comparing a pivot with the current column maximum is a dead test:
+        // partial pivoting has just chosen that maximum as the pivot, so a
+        // rounding-sized residual pivot on a singular matrix passes it.
+        val columnScales = DoubleArray(n) { c -> (0 until n).maxOf { r -> abs(work[r * n + c]) } }
         var det = 1.0
         for (column in 0 until n) {
             var pivot = column
@@ -146,8 +157,7 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
             }
             // The test has to follow the size of the column: an absolute
             // threshold would call a matrix of small entries singular.
-            val columnScale = (column until n).maxOf { abs(work[it * n + column]) }
-            if (columnScale == 0.0 || abs(work[pivot * n + column]) <= 1e-14 * columnScale) {
+            if (abs(work[pivot * n + column]) <= 1e-14 * columnScales[column]) {
                 return 0.0
             }
             if (pivot != column) {
@@ -165,25 +175,32 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
                 for (c in column until n) work[r * n + c] -= factor * work[column * n + c]
             }
         }
-        return det
+        var scaleProduct = 1.0
+        for (scale in rowScales) scaleProduct *= scale
+        return det * scaleProduct
     }
 
     /** The inverse, or null when the matrix is not square or is singular. */
     fun inverse(): Matrix? {
         if (!isSquare) return null
         val n = rows
+        // Row-equilibrate first (10-1), scaling the augmented identity with
+        // each row so the result is still the inverse of the original matrix.
+        val rowScales = DoubleArray(n) { r -> (0 until n).maxOf { c -> abs(this[r, c]) } }
+        if (rowScales.any { it == 0.0 }) return null
         val work = DoubleArray(n * 2 * n)
         for (r in 0 until n) {
-            for (c in 0 until n) work[r * 2 * n + c] = this[r, c]
-            work[r * 2 * n + n + r] = 1.0
+            for (c in 0 until n) work[r * 2 * n + c] = this[r, c] / rowScales[r]
+            work[r * 2 * n + n + r] = 1.0 / rowScales[r]
         }
+        // Pre-elimination column scales: see determinant() (10-1).
+        val columnScales = DoubleArray(n) { c -> (0 until n).maxOf { r -> abs(work[r * 2 * n + c]) } }
         for (column in 0 until n) {
             var pivot = column
             for (r in column + 1 until n) {
                 if (abs(work[r * 2 * n + column]) > abs(work[pivot * 2 * n + column])) pivot = r
             }
-            val columnScale = (column until n).maxOf { abs(work[it * 2 * n + column]) }
-            if (columnScale == 0.0 || abs(work[pivot * 2 * n + column]) <= 1e-13 * columnScale) {
+            if (abs(work[pivot * 2 * n + column]) <= 1e-13 * columnScales[column]) {
                 return null
             }
             if (pivot != column) {
@@ -204,6 +221,14 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
         }
         val out = Matrix(n, n)
         for (r in 0 until n) for (c in 0 until n) out[r, c] = work[r * 2 * n + n + c]
+        // Belt and braces (10-1): never publish an inverse that does not
+        // actually undo this matrix. A slipped-through singular pivot would
+        // otherwise show up here as a product far from the identity.
+        val product = this * out
+        for (r in 0 until n) for (c in 0 until n) {
+            val expected = if (r == c) 1.0 else 0.0
+            if (!product[r, c].isFinite() || abs(product[r, c] - expected) > 1e-6) return null
+        }
         return out
     }
 
@@ -251,18 +276,24 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
     fun solve(b: DoubleArray): DoubleArray? {
         if (!isSquare || b.size != rows) return null
         val n = rows
+        // Row-equilibrate first (10-1), scaling b with each row.
+        val rowScales = DoubleArray(n) { r -> (0 until n).maxOf { c -> abs(this[r, c]) } }
+        if (rowScales.any { it == 0.0 }) return null
         val work = DoubleArray(n * (n + 1))
         for (r in 0 until n) {
-            for (c in 0 until n) work[r * (n + 1) + c] = this[r, c]
-            work[r * (n + 1) + n] = b[r]
+            for (c in 0 until n) work[r * (n + 1) + c] = this[r, c] / rowScales[r]
+            work[r * (n + 1) + n] = b[r] / rowScales[r]
+        }
+        // Pre-elimination column scales: see determinant() (10-1).
+        val columnScales = DoubleArray(n) { c ->
+            (0 until n).maxOf { r -> abs(work[r * (n + 1) + c]) }
         }
         for (column in 0 until n) {
             var pivot = column
             for (r in column + 1 until n) {
                 if (abs(work[r * (n + 1) + column]) > abs(work[pivot * (n + 1) + column])) pivot = r
             }
-            val columnScale = (column until n).maxOf { abs(work[it * (n + 1) + column]) }
-            if (columnScale == 0.0 || abs(work[pivot * (n + 1) + column]) <= 1e-13 * columnScale) {
+            if (abs(work[pivot * (n + 1) + column]) <= 1e-13 * columnScales[column]) {
                 return null
             }
             if (pivot != column) {
@@ -283,6 +314,17 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
             var sum = work[row * (n + 1) + n]
             for (k in row + 1 until n) sum -= work[row * (n + 1) + k] * x[k]
             x[row] = sum / work[row * (n + 1) + row]
+        }
+        // Belt and braces (10-1): never publish a solution whose residual
+        // A·x − b is not tiny relative to the terms that form it.
+        val matrixNorm = data.maxOf { abs(it) }
+        val xNorm = x.maxOf { abs(it) }
+        val bNorm = b.maxOf { abs(it) }
+        val residualTolerance = 1e-6 * (matrixNorm * xNorm + bNorm)
+        for (r in 0 until n) {
+            var residual = -b[r]
+            for (c in 0 until n) residual += this[r, c] * x[c]
+            if (!residual.isFinite() || abs(residual) > residualTolerance) return null
         }
         return x
     }
@@ -320,8 +362,29 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
      */
     fun eigen(): EigenResult {
         require(isSquare) { "only a square matrix has eigenvalues" }
-        if (isSymmetric()) return jacobiEigen()
-        return generalEigen()
+        val result = if (isSymmetric()) jacobiEigen() else generalEigen()
+        // Record the operator norm alongside the eigenvalues (10-2): the
+        // eigenvalues alone cannot decide whether the map contracts, and
+        // callers such as the contraction row only receive this result.
+        return result.copy(operatorNorm = operatorNorm())
+    }
+
+    /**
+     * The operator (2-)norm: the largest singular value, the square root of
+     * the largest eigenvalue of AᵀA. This — not the spectral radius — decides
+     * whether x ↦ A·x shrinks every distance (10-2).
+     */
+    fun operatorNorm(): Double {
+        val scale = data.maxOf { abs(it) }
+        if (scale == 0.0) return 0.0
+        if (!scale.isFinite()) return Double.NaN
+        // Form AᵀA from the scaled matrix so large entries cannot overflow.
+        val scaled = Matrix(rows, cols, DoubleArray(data.size) { data[it] / scale })
+        val gram = scaled.transpose() * scaled
+        // gram is symmetric by construction, so the Jacobi path applies. It
+        // is called directly to avoid eigen() recording a norm recursively.
+        val largest = gram.jacobiEigen().values.maxOf { it }
+        return scale * sqrt(maxOf(largest, 0.0))
     }
 
     /** True when the matrix equals its transpose. */
@@ -412,8 +475,18 @@ class Matrix(val rows: Int, val cols: Int, val data: DoubleArray) {
         val normalized = Matrix(n, n, DoubleArray(n * n) { data[it] / matrixScale })
         val coefficients = normalized.characteristicPolynomial()
         // The roots of λ^n + c₁λ^(n−1) + … + cₙ for A / matrixScale.
+        // The coefficients are NOT rounded to the nearest millionth (10-5):
+        // Rat.approximate's default 1e6 denominator turned 2/9 into
+        // 0.222222 exactly, shifted the eigenvalues of [[0, 1], [-2, 3]] by
+        // 2e-6, and left A - λI full-rank to tolerance so no eigenvector
+        // survived. A 1e15 denominator keeps the rounding at Double working
+        // precision; the exact rational-root step in PolyRoots is only an
+        // optimisation, so giving it huge numerators (which its divisor
+        // scan then skips) costs nothing on the numerical path.
         val poly = com.calcsuite.core.Poly.of(
-            coefficients.reversed().map { com.calcsuite.core.Rat.approximate(it) },
+            coefficients.reversed().map {
+                com.calcsuite.core.Rat.approximate(it, 1_000_000_000_000_000L)
+            },
         )
         val roots = PolyRoots.complexRoots(poly)
         val values = DoubleArray(n)
@@ -576,6 +649,12 @@ data class EigenResult(
     val imaginaryVectors: DoubleArray = DoubleArray(0),
     /** False when no usable eigenvector was found for that column. */
     val vectorAvailable: BooleanArray = BooleanArray(0),
+    /**
+     * The operator (2-)norm of the matrix this decomposition came from, as
+     * recorded by Matrix.eigen() (10-2). NaN when a decomposition was
+     * assembled by hand without one.
+     */
+    val operatorNorm: Double = Double.NaN,
 ) {
     /** The `i`-th eigenvector's real part (zero when it is unavailable). */
     fun vector(i: Int): DoubleArray = DoubleArray(size) { vectors[it * size + i] }

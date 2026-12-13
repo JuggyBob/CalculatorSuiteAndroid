@@ -6,7 +6,7 @@
     <string name="update_check">Controlla</string>
     <string name="update_checking">Controllo in corso…</string>
     <string name="update_check_on_start">Controlla all\'avvio</string>
-    <string name="update_check_on_start_description">Controlla automaticamente la presenza di aggiornamenti all\'avvio di CalcSuite.</string>
+    <string name="update_check_on_start_description" formatted="false">"Cerca una versione più recente all'avvio, al massimo ogni tre ore."</string>
     <string name="update_startup_title">Aggiornamento disponibile</string>
     <string name="update_startup_update">Aggiorna</string>
     <string name="update_startup_dont_show_again">Non mostrare più per questa versione</string>
@@ -36,7 +36,6 @@
     <string name="update_no_notes">Questa release non ha note.</string>
     <string name="update_release_page">Pagina della versione</string>
     <string name="update_download">Scarica</string>
-    <string name="update_download_install_now">Scarica &amp; installa ora</string>
     <string name="update_cancel">Annulla</string>
     <string name="update_install">Installa</string>
     <string name="update_never_show_again">Non mostrare più</string>
@@ -52,8 +51,6 @@
     <string name="update_status_no_package_unknown">Una versione più recente è pubblicata, ma non ha un pacchetto installabile da qui.</string>
 
     <!-- Problemi segnalati dal programma di aggiornamento -->
-    <string name="update_installer_unavailable">Impossibile aprire il programma di installazione su questo telefono.</string>
-    <string name="update_settings_unavailable">Impossibile aprire le impostazioni del telefono.</string>
     <string name="update_version_unreadable">Impossibile leggere la versione dell\'app installata.</string>
     <string name="update_download_failed">Il download è fallito.</string>
     <string name="update_wrong_package">Il file scaricato è per un\'altra app, quindi non è stato aperto.</string>

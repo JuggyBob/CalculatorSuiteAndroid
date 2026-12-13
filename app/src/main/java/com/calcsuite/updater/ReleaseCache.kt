@@ -41,8 +41,9 @@ class ReleaseCache(context: Context) {
     suspend fun suppressedTags(): Set<String> =
         store.data.first()[KEY_SUPPRESSED_TAGS] ?: emptySet()
 
-    /** Remembers one release tag as suppressed, without touching the others. */
-    suspend fun suppress(tag: String) = suppressKeys(setOf(tag))
+    // 28-F9 (Low): the former single-tag suppress(tag) helper was deleted
+    // with the unreachable AboutDialog suppression path; suppressKeys is
+    // the one durable entry point.
 
     /**
      * Remembers release identities as suppressed, without touching the others.

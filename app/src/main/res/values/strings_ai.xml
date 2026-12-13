@@ -236,4 +236,12 @@
     <string name="ai_runtime_value_not_number">&quot;%1$s&quot; is not a number.</string>
     <string name="ai_runtime_bound_order">The upper bound must not be below the lower one.</string>
     <string name="ai_runtime_vector_minimum">A vector needs at least two numbers.</string>
+    <string name="ai_runtime_picture_too_large_resized">That picture is too large to send even after resizing.</string>
+    <string name="ai_runtime_vectors_same_length">The vectors must have the same length.</string>
+    <string name="ai_runtime_matrix_minimum">A matrix needs at least one row and one column.</string>
+    <string name="ai_runtime_matrix_too_large">The matrix dimensions are too large.</string>
+    <string name="ai_runtime_matrix_determinant_square">Only a square matrix has a determinant.</string>
+    <string name="ai_runtime_matrix_charpoly_square">Only a square matrix has a characteristic polynomial.</string>
+    <string name="ai_runtime_matrix_eigenvalues_square">Only a square matrix has eigenvalues.</string>
+    <string name="ai_runtime_variable_mismatch">The variable given was "%1$s", but the inequality is in %2$s.</string>
 </resources>

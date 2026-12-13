@@ -93,7 +93,7 @@ fun GcfLcmToolScreen(args: ToolArgs) {
                 },
                 onCopy = { copy(it, gcfCopyLabel) },
                 copyValue = report.gcf.toString(),
-                onSave = { args.onRecord.record(savedTitle, savedValue) },
+                onSave = { args.onRecord.record(savedTitle, savedValue, mapOf("input" to input)) },
             )
 
             Column(Modifier.fillMaxWidth()) {

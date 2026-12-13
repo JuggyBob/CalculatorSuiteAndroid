@@ -151,4 +151,6 @@
     <string name="tool_advanced_functional_description">Norms, inner products, operators and projections</string>
     <string name="tool_other_mileage_description">Trip distance, fuel economy and trip cost</string>
     <string name="tool_other_electrical_circuits_description">Build a circuit, wire it up, and work out the voltages, currents and power</string>
+    <string name="tool_advanced_programmer_title">Programmer</string>
+    <string name="tool_advanced_programmer_description">Bitwise operations, bases and word sizes</string>
 </resources>

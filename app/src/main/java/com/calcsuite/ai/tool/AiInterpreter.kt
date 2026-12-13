@@ -140,7 +140,10 @@ object AiInterpreter {
                 "The model did not choose a tool.",
             )
         }
-        val spec = AiToolRegistry.byId(toolId)
+        // 25-F31 (Low): tool ids are matched case-insensitively, so casing
+        // drift in the model's reply resolves to the canonical registry id
+        // instead of failing as an unknown tool.
+        val spec = AiToolRegistry.all.firstOrNull { it.id.equals(toolId, ignoreCase = true) }
             ?: return err(
                 ErrorKind.InvalidInput,
                 "The model chose a tool that does not exist: \"$toolId\".",
@@ -162,11 +165,29 @@ object AiInterpreter {
             }
         }
 
+        // 25-F31 (Low): a READY reply with a blank recognizedProblem left
+        // the user nothing to verify. Synthesise the description from the
+        // chosen tool and its non-blank arguments; with neither, the reply
+        // genuinely did not say what the problem is.
+        val argumentSummary = arguments.entries
+            .filter { it.value.isNotBlank() }
+            .joinToString(", ") { "${it.key}: ${it.value}" }
+        val problemText = recognized.ifBlank {
+            if (argumentSummary.isEmpty()) {
+                return err(
+                    ErrorKind.Syntax,
+                    // Existing canonical wording, already localized.
+                    "The problem was not read.",
+                )
+            }
+            "${spec.title}: $argumentSummary"
+        }
+
         return ok(
             AiInterpretation(
                 status = AiInterpretationStatus.READY,
-                recognizedProblem = recognized,
-                toolId = toolId,
+                recognizedProblem = problemText,
+                toolId = spec.id,
                 arguments = arguments,
                 clarification = clarification,
             ),

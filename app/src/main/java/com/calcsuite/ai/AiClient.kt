@@ -9,9 +9,11 @@ import org.json.JSONObject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.net.HttpURLConnection
@@ -129,7 +131,25 @@ class AiClient(
             // The request is made off the main thread, and the work is
             // cancelled when the caller goes away, so that a request that is
             // no longer wanted does not go on.
-            withContext(Dispatchers.IO) { transport.send(request) }
+            // 25-F28 (Low): timeoutMillis used to be a dead constructor
+            // parameter (the transport hardcoded 60s). It now bounds the
+            // whole send; the real transport disconnects on cancellation,
+            // so a timeout ends the wait instead of leaving it running.
+            withContext(Dispatchers.IO) {
+                if (timeoutMillis > 0) {
+                    withTimeout(timeoutMillis.toLong()) { transport.send(request) }
+                } else {
+                    transport.send(request)
+                }
+            }
+        } catch (e: TimeoutCancellationException) {
+            // A timeout of our own (25-F28) reads as "did not answer in
+            // time"; a caller cancellation also surfaces this way, so only
+            // map it while the parent job is still active.
+            if (currentCoroutineContext().isActive) {
+                return err(ErrorKind.Unavailable, "The provider did not answer in time.")
+            }
+            throw e
         } catch (e: AiTransportException) {
             return err(e.kind, e.message)
         } catch (e: CancellationException) {
@@ -163,7 +183,11 @@ class AiClient(
                     .put(JSONObject().put("role", "system").put("content", prompt.system))
                     .put(JSONObject().put("role", "user").put("content", content)),
             )
-            .put("max_tokens", 4096)
+        // 25-F36 (Low): no max_tokens on the OpenAI shape. Anthropic
+        // requires the field (kept in buildAnthropicRequest), but newer
+        // OpenAI reasoning models reject max_tokens in favour of
+        // max_completion_tokens and answered every request with a 400.
+        // The reply size stays bounded by the response read cap.
         return AiRequest(
             url = provider.urlFor(model),
             method = "POST",
@@ -257,19 +281,46 @@ class AiClient(
         // looked for before the reply is read.
         findApiError(root)?.let { return err(it.first, it.second) }
 
+        // 25-F30 (Low): a reply cut short by the output cap is an Overflow,
+        // whichever shape carried it. Only the OpenAI finish_reason was
+        // checked before; Anthropic max_tokens and Gemini MAX_TOKENS fell
+        // through to a generic empty/unreadable error (or a partial reply
+        // presented as complete). The signal wins over partial text: a
+        // truncated JSON tool call must not be run as if it were whole.
+        val truncated = when (provider.format) {
+            AiWireFormat.OPENAI_CHAT ->
+                root.optJSONArray("choices")?.optJSONObject(0)?.optString("finish_reason") == "length"
+            AiWireFormat.ANTHROPIC_MESSAGES -> root.optString("stop_reason") == "max_tokens"
+            AiWireFormat.GEMINI_CONTENT ->
+                root.optJSONArray("candidates")?.optJSONObject(0)?.optString("finishReason") == "MAX_TOKENS"
+        }
+        if (truncated) {
+            return err(
+                ErrorKind.Overflow,
+                "The reply from ${provider.label} was cut short. Try a shorter problem.",
+            )
+        }
+
         val text = when (provider.format) {
+            // 25-F24: OpenAI-compatible providers may answer with content as
+            // an array of parts ({"type":"text","text":...}) rather than a
+            // plain string; optString on an array yields "", so the parts
+            // are read and joined here.
             AiWireFormat.OPENAI_CHAT -> root.optJSONArray("choices")
                 ?.optJSONObject(0)
                 ?.optJSONObject("message")
-                ?.optString("content")
+                ?.opt("content")
+                ?.let { contentText(it) }
                 ?.takeIf { it.isNotBlank() }
 
+            // 25-F24: every text block counts, not only the first.
             AiWireFormat.ANTHROPIC_MESSAGES -> root.optJSONArray("content")
                 ?.let { array ->
                     (0 until array.length())
-                        .map { array.optJSONObject(it) }
-                        .firstOrNull { it?.optString("type") == "text" }
-                        ?.optString("text")
+                        .mapNotNull { array.optJSONObject(it) }
+                        .filter { it.optString("type") == "text" }
+                        .joinToString("") { it.optString("text") }
+                        .takeIf { it.isNotBlank() }
                 }
 
             AiWireFormat.GEMINI_CONTENT -> root.optJSONArray("candidates")
@@ -278,22 +329,29 @@ class AiClient(
                 ?.optJSONArray("parts")
                 ?.let { array ->
                     (0 until array.length())
-                        .map { array.optJSONObject(it) }
-                        .firstOrNull { it?.optString("text")?.isNotBlank() == true }
-                        ?.optString("text")
+                        .mapNotNull { array.optJSONObject(it) }
+                        .joinToString("") { it.optString("text") }
+                        .takeIf { it.isNotBlank() }
                 }
         }
         if (text.isNullOrBlank()) {
-            val finish = root.optJSONArray("choices")?.optJSONObject(0)?.optString("finish_reason")
-            if (finish == "length") {
-                return err(
-                    ErrorKind.Overflow,
-                    "The reply from ${provider.label} was cut short. Try a shorter problem.",
-                )
-            }
             return err(ErrorKind.Syntax, "The reply from ${provider.label} was empty.")
         }
         return ok(Reply(text))
+    }
+
+    /**
+     * The text of one content value: a plain string, or the text parts of an
+     * array of parts, joined in order (25-F24).
+     */
+    private fun contentText(content: Any): String = when (content) {
+        is String -> content
+        is JSONArray -> (0 until content.length())
+            .mapNotNull { content.optJSONObject(it) }
+            .joinToString("") { part ->
+                part.optString("text").ifBlank { part.optString("content") }
+            }
+        else -> ""
     }
 
     /** The error the provider reported, if it reported one. */
@@ -407,7 +465,17 @@ class AiClient(
                     ErrorKind.Overflow to "The image is too large for this provider."
                 status >= 500 ->
                     ErrorKind.Unavailable to safe.ifBlank { "The provider is having trouble." }
-                status == 400 && text.contains("image") ->
+                // 25-F29 (Low): the hint used to recheck only the type for
+                // "image", so a vision error carried in the message alone
+                // (which guessStatus maps to 400) showed raw provider text.
+                status == 400 && (
+                    text.contains("image") || text.contains("vision") ||
+                        text.contains("multimodal") ||
+                        message.lowercase().let { hint ->
+                            hint.contains("image") || hint.contains("vision") ||
+                                hint.contains("multimodal")
+                        }
+                    ) ->
                     ErrorKind.InvalidInput to
                         "This model cannot read images. Choose a model that supports pictures."
                 else ->

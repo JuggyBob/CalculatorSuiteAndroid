@@ -131,6 +131,7 @@
     <string name="tools_algebra_prime_step_divisor_found">Найден делитель: %1$s</string>
     <string name="tools_algebra_prime_select_note">Выделите любое длинное число, чтобы скопировать его; в поле результата также есть кнопка копирования.</string>
     <string name="tools_algebra_prime_formula_explanation">Малые множители находятся перебором делителей; затем тест Миллера-Рабина доказывает простоту ниже 3.3 × 10^24 и даёт очень надёжный ответ «вероятно простое» выше него.</string>
+    <string name="tools_algebra_prime_formula">n простое ⇔ у него ровно два делителя: 1 и n</string>
     <string name="tools_algebra_prime_var_miller_rabin">проверяет свидетелей a^d mod n, чтобы исключить составные числа</string>
     <string name="tools_algebra_prime_var_proven">истинно, если тест точен для данного размера</string>
     <string name="tools_algebra_prime_trial_note">Разложение выполняется перебором простых делителей до 1000, затем разложением Полларда ρ с точными проверками; произведение найденных множителей сверяется с исходным числом.</string>
@@ -168,6 +169,7 @@
     <string name="tools_algebra_random_caption_insecure">java.util.Random — не криптографически стойкий</string>
     <string name="tools_algebra_random_all_values">Все значения</string>
     <string name="tools_algebra_random_formula_explanation">Целые числа равномерно выбираются из диапазона (при необходимости с фильтрацией по чётности), десятичные — равномерно из сетки с выбранным числом знаков после запятой.</string>
+    <string name="tools_algebra_random_formula">значение ⊆ [min, max], оба конца включены</string>
     <string name="tools_algebra_random_var_seed">воспроизводит один и тот же список для java.util.Random</string>
     <string name="tools_algebra_random_var_secure">java.security.SecureRandom, подходит для секретов</string>
     <string name="tools_algebra_combo_combinations">Сочетания</string>
@@ -292,6 +294,11 @@
     <string name="tools_algebra_modes">Моды</string>
     <string name="tools_algebra_none_unique">нет (все значения уникальны)</string>
     <string name="tools_algebra_value_weight_row">Значение %1$d × вес</string>
+    <string name="tools_algebra_average_formula_mean">среднее = Σxᵢ ÷ n</string>
+    <string name="tools_algebra_average_formula_weighted">взвешенное среднее = Σ(xᵢ·wᵢ) ÷ Σwᵢ</string>
+    <string name="tools_algebra_average_formula_median">медиана = центральное значение отсортированного списка (среднее двух центральных при чётном n)</string>
+    <string name="tools_algebra_average_formula_mode">мода = значение(я) с наибольшей частотой</string>
+    <string name="tools_algebra_average_formula_geometric">геометрическое среднее = (x₁ × x₂ × … × xₙ)^(1/n)</string>
     <string name="tools_algebra_average_note">Разделяйте числа запятыми, точками с запятой или переводами строк. Пробелы внутри числа считаются группировкой разрядов (1 234 = 1234).</string>
     <plurals name="tools_algebra_average_saved">
         <item quantity="one">%1$s %2$d значения</item>
@@ -430,18 +437,18 @@
     <string name="tools_algebra_percentage_step_write_fraction">Запишите процент как дробь: %1$s%% = %1$s ÷ 100</string>
     <string name="tools_algebra_percentage_step_multiply_value">Умножьте на значение: %1$s × %2$s ÷ 100</string>
     <string name="tools_algebra_percentage_step_result">Результат: %1$s</string>
-    <string name="tools_algebra_percentage_step_part_formula">part = whole × p ÷ 100</string>
-    <string name="tools_algebra_percentage_step_rearrange">Преобразуйте: whole = part × 100 ÷ p</string>
-    <string name="tools_algebra_percentage_step_whole_calc">whole = %1$s × 100 ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_part_formula">часть = целое × p ÷ 100</string>
+    <string name="tools_algebra_percentage_step_rearrange">Преобразуйте: целое = часть × 100 ÷ p</string>
+    <string name="tools_algebra_percentage_step_whole_calc">целое = %1$s × 100 ÷ %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_divide_part">Разделите часть на целое: %1$s ÷ %2$s</string>
     <string name="tools_algebra_percentage_step_multiply_hundred">Умножьте на 100, чтобы получить проценты: × 100</string>
     <string name="tools_algebra_percentage_step_result_percent">Результат: %1$s%%</string>
     <string name="tools_algebra_percentage_step_subtract">Вычтите начальное значение из конечного: %1$s − %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_divide_start">Разделите на начальное значение: %1$s ÷ %2$s</string>
     <string name="tools_algebra_percentage_step_multiply_percent">Умножьте на 100: %1$s%%</string>
-    <string name="tools_algebra_percentage_step_final_formula">final = original × (1 %1$s %2$s ÷ 100)</string>
-    <string name="tools_algebra_percentage_step_original_formula">original = final ÷ (1 %1$s %2$s ÷ 100)</string>
-    <string name="tools_algebra_percentage_step_original_calc">original = %1$s ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_final_formula">конечное значение = исходное значение × (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_formula">исходное значение = конечное значение ÷ (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_calc">исходное значение = %1$s ÷ %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_start">Начните с %1$s</string>
     <string name="tools_algebra_percentage_step_apply">Примените %1$s%%: умножьте на %2$s</string>
     <string name="tools_algebra_percentage_step_final">Конечное значение: %1$s</string>

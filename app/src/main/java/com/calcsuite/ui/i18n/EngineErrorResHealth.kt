@@ -22,6 +22,7 @@ object EngineErrorResHealth : EngineErrorCategoryRegistry {
         "error_health_bmi_height_out_of_range" to R.string.error_health_bmi_height_out_of_range,
         "error_health_bmi_body_mass_not_positive" to R.string.error_health_bmi_body_mass_not_positive,
         "error_health_bmi_body_mass_out_of_range" to R.string.error_health_bmi_body_mass_out_of_range,
+    "error_health_bmi_inches_under_twelve" to R.string.error_health_bmi_inches_under_twelve,
 
         // Body fat
         "error_health_bodyfat_height_not_positive" to R.string.error_health_bodyfat_height_not_positive,

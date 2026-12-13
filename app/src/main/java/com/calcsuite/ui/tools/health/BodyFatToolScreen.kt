@@ -29,6 +29,7 @@ import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.HealthExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineNotes
@@ -47,13 +48,13 @@ fun BodyFatToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val context = LocalContext.current
 
-    var variant by rememberSaveable { mutableStateOf(FormulaVariant.MALE) }
-    var height by rememberSaveable { mutableStateOf("") }
-    var neck by rememberSaveable { mutableStateOf("") }
-    var abdomen by rememberSaveable { mutableStateOf("") }
-    var waist by rememberSaveable { mutableStateOf("") }
-    var hip by rememberSaveable { mutableStateOf("") }
-    var bodyMass by rememberSaveable { mutableStateOf("") }
+    var variant by rememberSaveable { mutableStateOf(FormulaVariant.entries.firstOrNull { it.name == args.prefill("variant") } ?: FormulaVariant.MALE) }
+    var height by rememberSaveable { mutableStateOf(args.prefill("height") ?: "") }
+    var neck by rememberSaveable { mutableStateOf(args.prefill("neck") ?: "") }
+    var abdomen by rememberSaveable { mutableStateOf(args.prefill("abdomen") ?: "") }
+    var waist by rememberSaveable { mutableStateOf(args.prefill("waist") ?: "") }
+    var hip by rememberSaveable { mutableStateOf(args.prefill("hip") ?: "") }
+    var bodyMass by rememberSaveable { mutableStateOf(args.prefill("bodyMass") ?: "") }
 
     val heightValue = Num.parseOrNull(height)
     val neckValue = Num.parseOrNull(neck)
@@ -215,11 +216,20 @@ fun BodyFatToolScreen(args: ToolArgs) {
                         },
                     )
                     val summary = str(context, R.string.tools_misc_record_body_fat, variantWord, measurements)
-                    args.onRecord(
+                    args.onRecord.record(
                         summary,
                         str(context, 
                             R.string.tools_misc_record_body_fat_value,
                             fmt.num(r.percent, precision = maxOf(fmt.precision, 10)),
+                        ),
+                        mapOf(
+                            "variant" to variant.name,
+                            "height" to height,
+                            "neck" to neck,
+                            "abdomen" to abdomen,
+                            "waist" to waist,
+                            "hip" to hip,
+                            "bodyMass" to bodyMass,
                         ),
                     )
                 }

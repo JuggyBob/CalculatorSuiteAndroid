@@ -28,8 +28,8 @@
     <string name="tools_calculus_function_at_point">f(%1$s) в точке %2$s</string>
     <string name="tools_calculus_derivative_at_point">f′(%1$s) в точке %2$s</string>
     <string name="tools_calculus_central_difference_check">Проверка центральной разностью</string>
-    <string name="tools_calculus_check_agrees">  — совпадает</string>
-    <string name="tools_calculus_check_differs">  — не совпадает, выражение может быть не дифференцируемо в этой точке</string>
+    <string name="tools_calculus_check_agrees">"  — совпадает"</string>
+    <string name="tools_calculus_check_differs">"  — не совпадает, выражение может быть не дифференцируемо в этой точке"</string>
     <string name="tools_calculus_numeric_check_note">Численная проверка дифференцирует исходную функцию численно, поэтому она подтверждает символический ответ, а не повторяет его.</string>
     <string name="tools_calculus_partial_derivatives_title">Частные производные</string>
     <string name="tools_calculus_partial_note">Частная производная считает все переменные, кроме той, по которой дифференцируется, постоянными.</string>
@@ -158,11 +158,11 @@
     <string name="tools_calculus_help_exact_note">Символические результаты точны. Всё, что вычислено численно, помечено ≈.</string>
     <string name="tools_calculus_help_graph_note">График всегда строится по x, поэтому используйте x как независимую переменную. Для частной производной измените поле «дифференцировать по».</string>
     <string name="tools_calculus_graph_cd_prefix">График %1$s</string>
-    <string name="tools_calculus_graph_cd_derivative"> и его производной</string>
+    <string name="tools_calculus_graph_cd_derivative">" и его производной"</string>
     <string name="tools_calculus_graph_cd_area">, закрашенная площадь от %1$s до %2$s</string>
     <string name="tools_calculus_graph_cd_range">. x от %1$s до %2$s</string>
     <string name="tools_calculus_complex_plane_cd_centre">Комплексная плоскость с центром в %1$s и %2$s</string>
-    <string name="tools_calculus_complex_plane_cd_span">, охватывающая %1$s с каждой стороны. </string>
+    <string name="tools_calculus_complex_plane_cd_span">", охватывающая %1$s с каждой стороны. "</string>
     <plurals name="tools_calculus_complex_plane_cd_points">
         <item quantity="one">%1$d точка отмечена.</item>
         <item quantity="few">%1$d точки отмечены.</item>
@@ -170,8 +170,9 @@
         <item quantity="other">%1$d точки отмечены.</item>
     </plurals>
     <string name="tools_calculus_surface_cd_prefix">Трёхмерный график %1$s. Перетаскивайте, чтобы повернуть поверхность, тяните вниз, чтобы наклонить её, и используйте жест масштабирования.</string>
+    <string name="tools_calculus_surface_z_label">z: %1$s .. %2$s (высота масштабируется автоматически)</string>
     <string name="tools_calculus_ode_graph_cd_prefix">Поле направлений дифференциального уравнения</string>
-    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <string name="tools_calculus_ode_graph_cd_rhs">" y\' = %1$s"</string>
     <plurals name="tools_calculus_ode_graph_cd_curves">
         <item quantity="one">. Показана %1$d кривая решения</item>
         <item quantity="few">. Показаны %1$d кривые решения</item>
@@ -248,7 +249,6 @@
         <item quantity="many">Есть %1$d отсчётов. Для преобразования используйте не более %2$d отсчётов.</item>
         <item quantity="other">Есть %1$d отсчёта. Для преобразования используйте не более %2$d отсчётов.</item>
     </plurals>
-    <string name="tools_calculus_fourier_samples_finite_error">Значения отсчётов должны быть конечными числами.</string>
     <string name="tools_calculus_fourier_samples_note">Укажите значения в порядке измерения, равноотстоящие по времени. Длина записи — это интервал времени, покрытый отсчётами. Принимается не более %1$d отсчётов.</string>
     <string name="tools_calculus_fourier_series_label">Ряд Фурье</string>
     <plurals name="tools_calculus_fourier_harmonics_caption">

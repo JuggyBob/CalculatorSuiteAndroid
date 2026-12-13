@@ -40,6 +40,55 @@ class SeriesParallelReducerTest {
     private fun reduce(circuit: Circuit): ReductionResult =
         SeriesParallelReducer(circuit, CircuitTopology(circuit)).reduce()
 
+    @Test fun selfLoopResistorsCarryNothingAndAreSkipped() {
+        // Two resistors each wired with both terminals into the source node:
+        // across 0 V they carry nothing, so there is no resistive network
+        // to reduce (previously "parallel-reduced" into a bogus equivalent).
+        val circuit = Circuit(
+            components = listOf(
+                source("V1"),
+                resistor("R1", "20"),
+                resistor("R2", "30"),
+                ground(),
+            ),
+            wires = listOf(
+                wire("w1", "V1", 0, "R1", 0),
+                wire("w2", "R1", 1, "V1", 0),
+                wire("w3", "V1", 0, "R2", 0),
+                wire("w4", "R2", 1, "V1", 0),
+                wire("w5", "V1", 1, "GND", 0),
+            ),
+        )
+        val reduction = reduce(circuit)
+        assertFalse("a self-loop pair is not reduced", reduction.reduced)
+        assertEquals("no equivalent", null, reduction.equivalent)
+        assertTrue("no steps", reduction.steps.isEmpty())
+    }
+
+    @Test fun aSelfLoopDoesNotCreateABogusSeriesEquivalent() {
+        // Rself (20 ohm) has both terminals in node X, Rother (10 ohm) runs
+        // X to ground, and X is otherwise a dead end: the source sees an
+        // open circuit. The reducer must not emit a 30 ohm series step.
+        val circuit = Circuit(
+            components = listOf(
+                source("V1"),
+                resistor("Rself", "20"),
+                resistor("Rother", "10"),
+                ground(),
+            ),
+            wires = listOf(
+                wire("w1", "Rother", 0, "Rself", 0),
+                wire("w2", "Rself", 1, "Rother", 0),
+                wire("w3", "Rother", 1, "GND", 0),
+                wire("w4", "V1", 1, "GND", 0),
+            ),
+        )
+        val reduction = reduce(circuit)
+        assertFalse("a dangling remainder is not a reduced equivalent", reduction.reduced)
+        assertEquals("no equivalent", null, reduction.equivalent)
+        assertTrue("no series step through the self-loop", reduction.steps.isEmpty())
+    }
+
     @Test fun aSeriesChainWithAShuntBranchIsReduced() {
         // 100 + 200 + 300 = 600 ohms, in parallel with 600 ohms: 300 ohms.
         val circuit = Circuit(

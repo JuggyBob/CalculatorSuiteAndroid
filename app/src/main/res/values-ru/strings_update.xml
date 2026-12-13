@@ -6,7 +6,7 @@
     <string name="update_check">Проверить</string>
     <string name="update_checking">Проверка…</string>
     <string name="update_check_on_start">Проверять при запуске</string>
-    <string name="update_check_on_start_description">Автоматически проверяйте наличие обновлений при запуске CalcSuite.</string>
+    <string name="update_check_on_start_description" formatted="false">Проверять новую версию при запуске, не чаще чем раз в три часа.</string>
     <string name="update_startup_title">Доступно обновление</string>
     <string name="update_startup_update">Обновить</string>
     <string name="update_startup_dont_show_again">Больше не показывать для этой версии</string>
@@ -36,7 +36,6 @@
     <string name="update_no_notes">У этого выпуска нет заметок.</string>
     <string name="update_release_page">Страница выпуска</string>
     <string name="update_download">Скачать</string>
-    <string name="update_download_install_now">Скачать и установить сейчас</string>
     <string name="update_cancel">Отмена</string>
     <string name="update_install">Установить</string>
     <string name="update_never_show_again">Больше не показывать</string>
@@ -52,8 +51,6 @@
     <string name="update_status_no_package_unknown">Более новая версия опубликована, но в ней нет пакета, который можно установить отсюда.</string>
 
     <!-- Problems reported by the updater -->
-    <string name="update_installer_unavailable">Не удалось открыть установщик на этом телефоне.</string>
-    <string name="update_settings_unavailable">Не удалось открыть настройки телефона.</string>
     <string name="update_version_unreadable">Не удалось прочитать версию установленного приложения.</string>
     <string name="update_download_failed">Загрузка не удалась.</string>
     <string name="update_wrong_package">Скачанный файл предназначен для другого приложения, поэтому он не был открыт.</string>

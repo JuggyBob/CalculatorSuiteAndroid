@@ -18,6 +18,15 @@ import com.calcsuite.ui.i18n.EngineErrorKeysCalculator
  *   `%` (percent). `^` is right-associative and binds tighter than unary minus
  *   (`−2^2 = −4`).
  * - Implicit multiplication: `2π`, `3(4+5)`, `(1+2)(3+4)`, `2sin(30)`.
+ *   It binds left-to-right at the same precedence as `÷` (`1/2pi` is
+ *   `(1/2)·π`), so write `1/(2pi)` for the reciprocal of a product.
+ * - A bare single-argument function takes the following unary/power
+ *   expression as its argument (`sin 30^2` is `sin(30^2)`); a following
+ *   implicit product or quotient applies to the call result (`sin pi/2`
+ *   is `sin(pi)/2`), so write `sin(2*pi)` / `sin(pi/2)` for compound
+ *   arguments.
+ * - `mod` is the truncated remainder (sign of the dividend, decimals
+ *   allowed): `-5 mod 3` is `-2` and `5.5 mod 2` is `1.5`.
  * - Percent convention: in `a + b%` and `a − b%` the percentage refers to the
  *   left operand (`200 + 10% = 220`); elsewhere `b%` is simply `b/100`.
  * - Functions require parentheses unless they take exactly one argument, in
@@ -30,8 +39,16 @@ object ExpressionEngine {
         val expr = try {
             ExpressionParser(input).parse()
         } catch (e: ExprParseException) {
+            // 02-17: resource-limit (nesting) failures are Overflow in both
+            // the parser and the evaluator, not Syntax here and Overflow
+            // there depending on the expression shape.
+            val kind = if (e.l10n?.key == EngineErrorKeysCalculator.PARSE_NESTING_TOO_DEEP) {
+                ErrorKind.Overflow
+            } else {
+                ErrorKind.Syntax
+            }
             return err(
-                ErrorKind.Syntax,
+                kind,
                 e.message ?: "Invalid expression",
                 e.l10n ?: EngineErrorMessage(EngineErrorKeysCalculator.ENGINE_INVALID_EXPRESSION),
             )

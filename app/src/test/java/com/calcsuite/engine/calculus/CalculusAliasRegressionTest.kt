@@ -106,10 +106,13 @@ class CalculusAliasRegressionTest {
 
     @Test
     fun rootAliasesHaveExactAntiderivativesForNumericDegrees() {
-        for (expr in listOf("cbrt(x)", "root(x, 3)", "nroot(x, 3)")) {
+        // 06-13: odd-root antiderivatives stay in root form (defined for
+        // negative x too) instead of the old x^1.333... power form.
+        val cases = listOf("cbrt(x)" to "cbrt(x)", "root(x, 3)" to "root(x, 3)", "nroot(x, 3)" to "root(x, 3)")
+        for ((expr, needle) in cases) {
             val result = ok(IntegrationEngine.indefinite(expr, "x"))
             assertTrue("$expr must be exact: ${result.value}", result.exact)
-            assertTrue("$expr antiderivative: ${result.value}", result.value.contains("x^"))
+            assertTrue("$expr antiderivative: ${result.value}", result.value.contains(needle))
             assertTrue(result.value.endsWith("+ C"))
         }
     }

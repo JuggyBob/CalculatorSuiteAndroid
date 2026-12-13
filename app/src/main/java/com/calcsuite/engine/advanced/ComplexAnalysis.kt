@@ -4,6 +4,7 @@ import com.calcsuite.engine.calculus.DifferentiationEngine
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.engine.calculus.NodePrinter
 import kotlin.math.abs
+import kotlin.math.hypot
 
 /**
  * The complex analysis the tool carries out.
@@ -42,9 +43,40 @@ object ComplexAnalysis {
         val residual: Double,
         /** The step the finite differences used. */
         val step: Double,
+        /**
+         * The mismatch after Richardson extrapolation from the steps h
+         * and h/10 (09-7). Extrapolation cancels the leading h-squared
+         * truncation term of the central differences, which is what makes
+         * the verdict usable at any scale of the function.
+         */
+        val extrapolatedResidual: Double = residual,
+        /** The sum of the extrapolated partial magnitudes. */
+        val extrapolatedScale: Double = abs(ux) + abs(uy) + abs(vx) + abs(vy),
     ) {
-        /** True when the two sides agree to within the working precision. */
-        val holds: Boolean get() = residual < 1e-4
+        /**
+         * True when the two sides agree once truncation and cancellation
+         * noise are allowed for (09-7).
+         *
+         * The tolerance is relative to the size of the partials
+         * themselves, with a noise floor for the cancellation in values
+         * of magnitude |f| divided by the step, instead of the old
+         * absolute 1e-4: a tiny non-holomorphic function such as
+         * 1e-6 times |z| squared has a residual of 4e-6 but a partial
+         * scale of the same size, so it fails, while a holomorphic
+         * function of any scale passes. The second clause covers
+         * stationary points where the extrapolated partials themselves
+         * are the truncation error (for example z-cubed at 0): there the
+         * extrapolated residual collapses compared with the coarse one.
+         */
+        val holds: Boolean get() {
+            val noise = if (step.isFinite() && step > 0.0) {
+                1e-12 * hypot(u, v) / step
+            } else {
+                0.0
+            }
+            return extrapolatedResidual <= 1e-3 * extrapolatedScale + noise + 1e-12 ||
+                extrapolatedResidual <= 0.02 * residual
+        }
     }
 
     /**
@@ -60,6 +92,9 @@ object ComplexAnalysis {
         at: ComplexNum,
         step: Double = 1e-5,
     ): CauchyRiemannCheck? {
+        // A zero, negative or non-finite step would divide by 2h below and
+        // manufacture meaningless partials (09-7).
+        if (!step.isFinite() || step <= 0.0) return null
         val h = step
         val u = { p: ComplexNum ->
             ComplexEvaluator.eval(function, mapOf(variable.lowercase() to p))?.re
@@ -69,12 +104,33 @@ object ComplexAnalysis {
         }
         val u0 = u(at) ?: return null
         val v0 = v(at) ?: return null
-        val ux = ((u(ComplexNum(at.re + h, at.im)) ?: return null) - (u(ComplexNum(at.re - h, at.im)) ?: return null)) / (2 * h)
-        val uy = ((u(ComplexNum(at.re, at.im + h)) ?: return null) - (u(ComplexNum(at.re, at.im - h)) ?: return null)) / (2 * h)
-        val vx = ((v(ComplexNum(at.re + h, at.im)) ?: return null) - (v(ComplexNum(at.re - h, at.im)) ?: return null)) / (2 * h)
-        val vy = ((v(ComplexNum(at.re, at.im + h)) ?: return null) - (v(ComplexNum(at.re, at.im - h)) ?: return null)) / (2 * h)
+        // Central differences at one step, as [ux, uy, vx, vy].
+        fun partialsAt(stepSize: Double): DoubleArray? {
+            val ux = ((u(ComplexNum(at.re + stepSize, at.im)) ?: return null) - (u(ComplexNum(at.re - stepSize, at.im)) ?: return null)) / (2 * stepSize)
+            val uy = ((u(ComplexNum(at.re, at.im + stepSize)) ?: return null) - (u(ComplexNum(at.re, at.im - stepSize)) ?: return null)) / (2 * stepSize)
+            val vx = ((v(ComplexNum(at.re + stepSize, at.im)) ?: return null) - (v(ComplexNum(at.re - stepSize, at.im)) ?: return null)) / (2 * stepSize)
+            val vy = ((v(ComplexNum(at.re, at.im + stepSize)) ?: return null) - (v(ComplexNum(at.re, at.im - stepSize)) ?: return null)) / (2 * stepSize)
+            return doubleArrayOf(ux, uy, vx, vy)
+        }
+        val coarse = partialsAt(h) ?: return null
+        val fine = partialsAt(h / 10.0) ?: return null
+        val ux = coarse[0]
+        val uy = coarse[1]
+        val vx = coarse[2]
+        val vy = coarse[3]
         val residual = abs(ux - vy) + abs(uy + vx)
-        return CauchyRiemannCheck(u0, v0, ux, uy, vx, vy, residual, h)
+        // Richardson extrapolation cancels the h-squared truncation term:
+        // extrapolated = (100 * value(h/10) - value(h)) / 99.
+        fun extrapolated(index: Int) = (100.0 * fine[index] - coarse[index]) / 99.0
+        val uxE = extrapolated(0)
+        val uyE = extrapolated(1)
+        val vxE = extrapolated(2)
+        val vyE = extrapolated(3)
+        val extrapolatedResidual = abs(uxE - vyE) + abs(uyE + vxE)
+        val extrapolatedScale = abs(uxE) + abs(uyE) + abs(vxE) + abs(vyE)
+        return CauchyRiemannCheck(
+            u0, v0, ux, uy, vx, vy, residual, h, extrapolatedResidual, extrapolatedScale,
+        )
     }
 
     /**
@@ -175,8 +231,32 @@ object ComplexAnalysis {
         val steps = mutableListOf<String>()
         val value = evaluate(function, variable, at)
         if (value != null && value.isFinite) {
-            steps.add("The function is defined and finite at the point, so it is a regular point.")
-            return SingularityResult(Singularity.REGULAR, ComplexNum(0.0, 0.0), 0, steps)
+            // Finite at the point is not the same as analytic there
+            // (09-10): a branch point such as sqrt(z) at 0 or a point on
+            // a branch cut such as ln(z) at -1 is finite but is not a
+            // regular point. Only claim REGULAR when the local
+            // Cauchy-Riemann check passes; otherwise report UNKNOWN
+            // with no residue rather than a fabricated verdict.
+            val check = cauchyRiemann(function, variable, at)
+            if (check != null && check.holds) {
+                steps.add("The function is defined and finite at the point, and the " +
+                    "Cauchy-Riemann check in its neighbourhood passes, so it is a " +
+                    "regular point (as far as this numerical check shows).")
+                return SingularityResult(Singularity.REGULAR, ComplexNum(0.0, 0.0), 0, steps)
+            }
+            if (check == null) {
+                steps.add("The function is defined and finite at the point, but its " +
+                    "values in a neighbourhood could not be sampled reliably, so " +
+                    "analyticity there was not established. It is not classified " +
+                    "as regular, and no residue is reported.")
+            } else {
+                steps.add("The function is defined and finite at the point, but the " +
+                    "Cauchy-Riemann check in its neighbourhood fails, so it is not " +
+                    "analytic there - it may be a branch point, a point on a branch " +
+                    "cut, or simply non-holomorphic. It is not classified as regular, " +
+                    "and no residue is reported.")
+            }
+            return SingularityResult(Singularity.UNKNOWN, null, 0, steps)
         }
         if (value == null) {
             steps.add("The function has no value at the point, so the point is a singularity " +
@@ -195,6 +275,16 @@ object ComplexAnalysis {
             order++
         }
         if (limit == null || !limit.isFinite) {
+            if (hasEssentialSignature(function, variable, at)) {
+                steps.add("No power up to $MAX_POLE_ORDER makes (z - z0)^k f(z) stay " +
+                    "finite, yet on small circles f is enormously larger in some " +
+                    "directions than in others, that spread grows as the circle " +
+                    "shrinks, and f stays bounded in at least one sampled direction. " +
+                    "That is the Casorati signature of an essential singularity " +
+                    "(as far as this sampling shows), so it is classified as " +
+                    "essential and no residue is reported.")
+                return SingularityResult(Singularity.ESSENTIAL, null, 0, steps)
+            }
             steps.add("No finite limit was found for any power up to $MAX_POLE_ORDER, so the " +
                 "singularity could not be classified. It is not assumed to be essential.")
             return SingularityResult(Singularity.UNKNOWN, null, 0, steps)
@@ -233,10 +323,13 @@ object ComplexAnalysis {
             else -> null
         }
         steps.add(
-            if (residue == null) {
-                "The residue of a pole above order six is not computed."
-            } else {
-                "The residue is ${residue.cartesian()}."
+            when {
+                residue != null -> "The residue is ${residue.cartesian()}."
+                order > 6 -> "The residue of a pole above order six is not computed."
+                // 09-12: sampling failed at every radius tried - say so
+                // instead of reporting a fabricated residue of 0.
+                else -> "The residue could not be computed: the function could " +
+                    "not be sampled on the small circles around the pole."
             },
         )
         return SingularityResult(classification, residue, order, steps)
@@ -256,33 +349,110 @@ object ComplexAnalysis {
         variable: String,
         at: ComplexNum,
         order: Int,
-    ): ComplexNum {
-        val radius = 1e-3
+    ): ComplexNum? {
         val samples = 32
-        var scale = 1.0
-        repeat(order - 1) { scale *= radius }
-        var sum = ComplexNum(0.0, 0.0)
-        for (k in 0 until samples) {
-            val angle = 2 * Math.PI * k / samples
-            val offset = ComplexNum.euler(angle) * ComplexNum(radius, 0.0)
-            val value = evaluate(function, variable, at + offset) ?: return ComplexNum(0.0, 0.0)
-            var product = value
-            repeat(order) { product = product * offset }
-            if (!product.modulus.isFinite()) return ComplexNum(0.0, 0.0)
-            sum = sum + product * ComplexNum.euler(-(order - 1) * angle)
+        // 09-12: a failed or non-finite sample used to fabricate a residue
+        // of 0. Retry the extraction on neighbouring circles (another pole
+        // may sit exactly on the first one); if every radius fails, return
+        // null so the caller can say the residue was not computed.
+        for (radius in listOf(1e-3, 5e-4, 2e-3)) {
+            var scale = 1.0
+            repeat(order - 1) { scale *= radius }
+            var sum = ComplexNum(0.0, 0.0)
+            var usable = true
+            for (k in 0 until samples) {
+                val angle = 2 * Math.PI * k / samples
+                val offset = ComplexNum.euler(angle) * ComplexNum(radius, 0.0)
+                val value = evaluate(function, variable, at + offset)
+                if (value == null) {
+                    usable = false
+                    break
+                }
+                var product: ComplexNum = value
+                repeat(order) { product = product * offset }
+                if (!product.modulus.isFinite()) {
+                    usable = false
+                    break
+                }
+                sum = sum + product * ComplexNum.euler(-(order - 1) * angle)
+            }
+            if (usable) return sum / ComplexNum(samples * scale, 0.0)
         }
-        return sum / ComplexNum(samples * scale, 0.0)
+        return null
+    }
+
+    /**
+     * Whether samples of f itself show the Casorati signature of an
+     * essential isolated singularity (09-11).
+     *
+     * On circles of radius 1e-2 and 1e-3 around the point, f must be
+     * defined at almost every sampled point, enormously larger in some
+     * directions than in others at the smaller radius (spread above
+     * 1e6), that maximum must grow by at least 1e3 as the radius shrinks,
+     * and the smallest sampled magnitude must not grow with it - f stays
+     * bounded in at least one direction, which is what separates an
+     * essential singularity such as exp(1/z) from a pole above the search
+     * cap (where every direction grows alike) and from a branch point
+     * such as ln(z) at 0 (where the spread is about 1).
+     */
+    private fun hasEssentialSignature(
+        function: Node,
+        variable: String,
+        at: ComplexNum,
+    ): Boolean {
+        fun stats(radius: Double): Triple<Int, Double, Double>? {
+            var finite = 0
+            var largest = 0.0
+            var smallest = Double.POSITIVE_INFINITY
+            for (k in 0 until 16) {
+                val direction = ComplexNum.euler(2 * Math.PI * k / 16) * ComplexNum(radius, 0.0)
+                val value = evaluate(function, variable, at + direction) ?: continue
+                val size = value.modulus
+                if (!size.isFinite()) continue
+                finite++
+                largest = maxOf(largest, size)
+                smallest = minOf(smallest, size)
+            }
+            return if (finite == 0) null else Triple(finite, largest, smallest)
+        }
+        val large = stats(1e-2) ?: return false
+        val small = stats(1e-3) ?: return false
+        if (large.first < 12 || small.first < 4) return false
+        val spreadRatio = if (small.third == 0.0) {
+            if (small.second > 0.0) Double.POSITIVE_INFINITY else 0.0
+        } else {
+            small.second / small.third
+        }
+        val grows = small.second > 1e3 * large.second
+        val boundedSomewhere = if (large.third == 0.0) {
+            small.third == 0.0
+        } else {
+            small.third <= 10.0 * large.third
+        }
+        return spreadRatio > 1e6 && grows && boundedSomewhere
     }
 
     /**
      * The limit of `(z − z₀)^k·f(z)` as `z` approaches `z₀`.
      *
-     * The product is sampled on a small cross. When the largest sample grows
-     * as the step shrinks, this power is below the order of the pole and the
-     * product diverges. When it stays bounded the power is the order, and two
-     * step sizes cancel the leading sampling error; an absolute settling test
-     * would reject a genuine limit that approaches it only linearly in the
-     * step. The result is a numerical estimate, not a proof.
+     * The product is sampled at 16 equally spaced points on a small circle
+     * around the point, so every sector of approach is tested (09-8): if
+     * any sample has no value or is not finite, no finite limit is accepted.
+     * Every scale from 1e-2 down to 1e-6 is sampled before anything is
+     * accepted (09-9) - stopping after two scales, as before, misclassifies
+     * slowly converging products such as z·ln(z), whose circle average
+     * keeps moving like h·log(h), and mixed-order poles such as
+     * 1/z + 1e-4/z², whose second-order part only dominates below 1e-4.
+     *
+     * A power is accepted only when, at the two smallest scales, the
+     * circle averages have settled to a relative tolerance (with a small
+     * allowance scaled by the previous largest sample, for cancellation
+     * noise when the limit is zero) and the largest sample magnitude is
+     * not growing over the final decades. A largest sample that more
+     * than doubles between consecutive scales means this power is below
+     * the order of the singularity, so the search moves on. The value
+     * returned is the smallest-scale circle average, a numerical
+     * estimate, not a proof.
      */
     private fun limitOfProduct(
         function: Node,
@@ -290,22 +460,21 @@ object ComplexAnalysis {
         at: ComplexNum,
         power: Int,
     ): ComplexNum? {
-        var previous: ComplexNum? = null
-        var previousLargest = 0.0
+        val averages = mutableListOf<ComplexNum>()
+        val largestSamples = mutableListOf<Double>()
         for (step in listOf(1e-2, 1e-3, 1e-4, 1e-5, 1e-6)) {
-            val directions = listOf(
-                ComplexNum(step, 0.0),
-                ComplexNum(0.0, step),
-                ComplexNum(step, step),
-                ComplexNum(-step, step),
-            )
+            // 16 equally spaced points on the full circle (09-8): the old
+            // four-point cross approached only from the upper half-plane.
+            val directions = (0 until 16).map { k ->
+                ComplexNum.euler(2 * Math.PI * k / 16) * ComplexNum(step, 0.0)
+            }
             var sum = ComplexNum(0.0, 0.0)
             var largest = 0.0
             var count = 0
             for (direction in directions) {
                 val point = at + direction
                 val value = evaluate(function, variable, point) ?: return null
-                var product = value
+                var product: ComplexNum = value
                 repeat(power) { product = product * direction }
                 val size = product.modulus
                 if (!size.isFinite()) return null
@@ -316,21 +485,34 @@ object ComplexAnalysis {
             if (count == 0) return null
             val average = sum / ComplexNum(count.toDouble(), 0.0)
             if (!average.modulus.isFinite()) return null
-            val earlier = previous
-            if (earlier != null) {
-                // The cross shrinks tenfold each round, so a bounded product
-                // cannot double; growth means this power is too low.
-                if (largest > 2.0 * previousLargest) return null
-                // Remove the leading O(step) error of the asymmetric cross.
-                return ComplexNum(
-                    (10.0 * average.re - earlier.re) / 9.0,
-                    (10.0 * average.im - earlier.im) / 9.0,
-                )
-            }
-            previous = average
-            previousLargest = largest
+            val previousLargest = largestSamples.lastOrNull()
+            if (previousLargest != null && largest > 2.0 * previousLargest) return null
+            averages.add(average)
+            largestSamples.add(largest)
         }
-        return previous
+        if (averages.size < 2) return averages.lastOrNull()
+        val last = averages.last()
+        val previous = averages[averages.size - 2]
+        val previousLargest = largestSamples[largestSamples.size - 2]
+        val difference = (last - previous).modulus
+        val scaleReference = maxOf(last.modulus, previous.modulus)
+        val settled = difference <= 1e-6 * scaleReference + 1e-10 * previousLargest
+        fun growthRatio(current: Double, earlier: Double): Double = when {
+            earlier == 0.0 && current == 0.0 -> 1.0
+            earlier == 0.0 -> Double.POSITIVE_INFINITY
+            else -> current / earlier
+        }
+        val lastRatio = growthRatio(largestSamples.last(), largestSamples[largestSamples.size - 2])
+        val previousRatio = if (largestSamples.size >= 3) {
+            growthRatio(
+                largestSamples[largestSamples.size - 2],
+                largestSamples[largestSamples.size - 3],
+            )
+        } else {
+            1.0
+        }
+        val growthQuiet = lastRatio <= 1.1 && previousRatio <= 1.1
+        return if (settled && growthQuiet) last else null
     }
 
     /**

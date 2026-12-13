@@ -33,9 +33,6 @@
     <string name="tools_electrical_circuit_caption">Расчёт по собственным уравнениям схемы</string>
     <string name="tools_electrical_calculate_circuit">Рассчитать схему</string>
     <string name="tools_electrical_stale_notice">Схема изменилась с момента последнего расчёта. Рассчитайте её снова, чтобы увидеть новые значения.</string>
-    <string name="tools_electrical_parts_title">Компоненты</string>
-    <string name="tools_electrical_palette_instructions">Выберите компонент и коснитесь поля, чтобы разместить его. Коснитесь контакта, чтобы начать провод, и коснитесь контакта, к которому его подключить.</string>
-    <string name="tools_electrical_every_part_title">Все компоненты</string>
     <string name="tools_electrical_hide_values">Скрыть значения</string>
     <string name="tools_electrical_show_values">Показать значения</string>
     <string name="tools_electrical_press_calculate">Нажмите «Рассчитать схему», чтобы увидеть результат.</string>
@@ -134,20 +131,13 @@
     <string name="tools_electrical_ac_with_capacitor">С конденсатором</string>
 
     <!-- Component editor sheet -->
-    <string name="tools_electrical_error_resistance_positive">Сопротивление резистора должно быть больше нуля</string>
-    <string name="tools_electrical_name_label">Название</string>
-    <string name="tools_electrical_switch_label">Выключатель</string>
     <string name="tools_electrical_switch_closed">Замкнут</string>
     <string name="tools_electrical_switch_open">Разомкнут</string>
-    <string name="tools_electrical_value_label">Значение (%1$s)</string>
-    <string name="tools_electrical_power_rating_label">Номинальная мощность (W)</string>
     <string name="tools_electrical_now_values">Сейчас: %1$s V, %2$s A, %3$s W</string>
     <string name="tools_electrical_apply">Применить</string>
-    <string name="tools_electrical_turn">Повернуть</string>
     <string name="tools_electrical_delete">Удалить</string>
     <string name="tools_electrical_cancel">Отмена</string>
     <!-- Устройство A/D: нелокализованная ошибка движка и токены полос резистора -->
-    <string name="tools_electrical_error_third_band_multiplier">Третья полоса — множитель.</string>
     <string name="tools_electrical_band_black">Чёрный</string>
     <string name="tools_electrical_band_brown">Коричневый</string>
     <string name="tools_electrical_band_red">Красный</string>
@@ -184,6 +174,10 @@
     <string name="tools_electrical_component_info_cd">Информация о %1$s</string>
     <string name="tools_electrical_action_info">Инфо</string>
     <string name="tools_electrical_action_edit">Изменить</string>
+    <string name="tools_electrical_a11y_move_left">Переместить влево</string>
+    <string name="tools_electrical_a11y_move_right">Переместить вправо</string>
+    <string name="tools_electrical_a11y_move_up">Переместить вверх</string>
+    <string name="tools_electrical_a11y_move_down">Переместить вниз</string>
     <string name="tools_electrical_rotate_45">Повернуть +45°</string>
     <string name="tools_electrical_circuit_canvas_cd">Интерактивная область редактирования схемы</string>
     <string name="tools_electrical_wire_editor_title">Изменить провод %1$s</string>

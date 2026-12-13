@@ -3,8 +3,10 @@ package com.calcsuite.ui.tools.electrical
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -105,53 +107,23 @@ fun CircuitEditorScreen(
 
     Surface(modifier.fillMaxSize().testTag("circuit_editor"), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.fillMaxSize()) {
-            Row(
+            BoxWithConstraints(
                 Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
                     .padding(horizontal = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = closeEditor) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back_cd))
-                }
-                Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                    // The header shares its row with five actions. A wide
-                    // display font truncated "Circuit editor" to "Circuit …"
-                    // on narrow devices, so allow the two words to wrap rather
-                    // than clipping the heading.
-                    Text(
-                        stringResource(R.string.tools_electrical_editor_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        stringResource(R.string.tools_electrical_static_dc_scope),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                IconButton(
-                    onClick = { onState(EngineCircuitEditor.undo(state)) },
-                    enabled = state.undo.isNotEmpty(),
-                ) {
-                    Icon(Icons.Filled.Undo, contentDescription = stringResource(R.string.tools_electrical_undo_cd))
-                }
-                IconButton(
-                    onClick = { onState(EngineCircuitEditor.redo(state)) },
-                    enabled = state.redo.isNotEmpty(),
-                ) {
-                    Icon(Icons.Filled.Redo, contentDescription = stringResource(R.string.tools_electrical_redo_cd))
-                }
-                IconButton(onClick = { fitRequest++ }) {
-                    Icon(Icons.Filled.CenterFocusStrong, contentDescription = stringResource(R.string.tools_electrical_fit_cd))
-                }
-                TextButton(onClick = closeEditor) {
-                    Text(stringResource(R.string.tools_electrical_done))
-                }
+                // 16-F11: below 400dp the five header actions squeeze the
+                // title column (about 50dp on a 320dp phone, ellipsised at
+                // font scale 1.3); stack undo/redo/fit on a second row.
+                CircuitEditorHeader(
+                    state = state,
+                    twoRows = maxWidth < 400.dp,
+                    onClose = closeEditor,
+                    onUndo = { onState(EngineCircuitEditor.undo(state)) },
+                    onRedo = { onState(EngineCircuitEditor.redo(state)) },
+                    onFit = { fitRequest++ },
+                )
             }
 
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -162,52 +134,58 @@ fun CircuitEditorScreen(
                     valueLabels = valueLabels,
                     showValues = state.showValues,
                     onComponentPlaced = { id -> dialog = EditorDialog.Component(id) },
+                    // Batch I/J: TalkBack activation opens the same editor dialog.
+                    onEditComponent = { id -> dialog = EditorDialog.Component(id) },
                     onCanvasBounds = { canvasBounds = it },
                     fitRequest = fitRequest,
                 )
-                SelectionToolbar(
-                    selectedComponentId = selectedComponent?.id,
-                    selectedWireId = selectedWire?.id,
-                    onDelete = {
-                        when (state.selected) {
-                            is EngineCircuitSelection.Component -> onState(EngineCircuitEditor.deleteComponent(state, selectedComponent!!.id))
-                            is EngineCircuitSelection.Wire -> onState(EngineCircuitEditor.deleteWire(state, selectedWire!!.id))
-                            null -> Unit
-                        }
-                        dialog = null
-                    },
-                    onRotate = {
-                        val component = selectedComponent
-                        if (component != null) {
-                            val base = state
-                            scope.launch {
-                                val result = withContext(Dispatchers.Default) {
-                                    EngineCircuitEditor.rotateComponent(base, component.id)
-                                }
-                                val latest = latestState
-                                if (latest.commitRevision == base.commitRevision && latest.circuit == base.circuit) {
-                                    onState(withLatestView(result, latest))
-                                }
+            }
+
+            // 16-F10: docked below the canvas (above the shelf) instead of
+            // overlaying it, so the toolbar never covers the selected part
+            // at the canvas bottom. It emits nothing with no selection.
+            SelectionToolbar(
+                selectedComponentId = selectedComponent?.id,
+                selectedWireId = selectedWire?.id,
+                onDelete = {
+                    when (state.selected) {
+                        is EngineCircuitSelection.Component -> onState(EngineCircuitEditor.deleteComponent(state, selectedComponent!!.id))
+                        is EngineCircuitSelection.Wire -> onState(EngineCircuitEditor.deleteWire(state, selectedWire!!.id))
+                        null -> Unit
+                    }
+                    dialog = null
+                },
+                onRotate = {
+                    val component = selectedComponent
+                    if (component != null) {
+                        val base = state
+                        scope.launch {
+                            val result = withContext(Dispatchers.Default) {
+                                EngineCircuitEditor.rotateComponent(base, component.id)
+                            }
+                            val latest = latestState
+                            if (latest.commitRevision == base.commitRevision && latest.circuit == base.circuit) {
+                                onState(withLatestView(result, latest))
                             }
                         }
-                    },
-                    onInfo = {
-                        dialog = when {
-                            selectedComponent != null -> EditorDialog.ComponentInfo(selectedComponent.kind)
-                            selectedWire != null -> EditorDialog.WireInfo(selectedWire.id)
-                            else -> null
-                        }
-                    },
-                    onEdit = {
-                        dialog = when {
-                            selectedComponent != null -> EditorDialog.Component(selectedComponent.id)
-                            selectedWire != null -> EditorDialog.Wire(selectedWire.id)
-                            else -> null
-                        }
-                    },
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(12.dp),
-                )
-            }
+                    }
+                },
+                onInfo = {
+                    dialog = when {
+                        selectedComponent != null -> EditorDialog.ComponentInfo(selectedComponent.kind)
+                        selectedWire != null -> EditorDialog.WireInfo(selectedWire.id)
+                        else -> null
+                    }
+                },
+                onEdit = {
+                    dialog = when {
+                        selectedComponent != null -> EditorDialog.Component(selectedComponent.id)
+                        selectedWire != null -> EditorDialog.Wire(selectedWire.id)
+                        else -> null
+                    }
+                },
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(12.dp),
+            )
 
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 ComponentShelf(
@@ -244,6 +222,12 @@ fun CircuitEditorScreen(
                                     }
                                 }
                             }
+                        } else {
+                            // 16-F14: released outside the canvas used to
+                            // discard the part silently; tap-to-place now
+                            // (the next canvas tap places it), as if the
+                            // shelf card had been tapped.
+                            onState(state.copy(action = EngineEditorAction.Placing(kind)))
                         }
                     },
                     onDragCancel = {
@@ -287,22 +271,27 @@ fun CircuitEditorScreen(
                 WireEditorSheet(
                     wire = wire,
                     circuit = state.circuit,
-                    onApply = { route, tieBreakVariant ->
-                        if (route?.mode == WireRouteMode.MANUAL) {
+                    onApply = { route, _ ->
+                        // 16-F19: the sheet already computed this route off
+                        // the main thread; apply it directly instead of
+                        // routing a second time behind a staleness guard
+                        // whose failure silently dropped the apply.
+                        if (route == null) {
+                            dialog = null
+                        } else if (route.mode == WireRouteMode.MANUAL) {
                             onState(EngineCircuitEditor.updateWirePoints(state, wire.id, route.points))
                             dialog = null
                         } else {
-                            val base = state
-                            scope.launch {
-                                val result = withContext(Dispatchers.Default) {
-                                    EngineCircuitEditor.rerouteWire(base, wire.id, tieBreakVariant)
-                                }
-                                val latest = latestState
-                                if (latest.commitRevision == base.commitRevision && latest.circuit == base.circuit) {
-                                    onState(withLatestView(result, latest))
-                                    dialog = null
-                                }
-                            }
+                            val changed = state.circuit.copy(
+                                wires = state.circuit.wires.map { existing ->
+                                    if (existing.id == wire.id) existing.copy(route = route) else existing
+                                },
+                            )
+                            onState(
+                                EngineCircuitEditor.replaceCircuit(state, changed)
+                                    .copy(selected = EngineCircuitSelection.Wire(wire.id)),
+                            )
+                            dialog = null
                         }
                     },
                     onDismiss = { dialog = null },
@@ -320,6 +309,90 @@ fun CircuitEditorScreen(
             }
         }
         null -> Unit
+    }
+}
+
+/**
+ * Editor header (16-F11). One row on wide screens; on narrow screens
+ * ([twoRows]) undo/redo/fit drop to a second right-aligned row so the
+ * title column keeps most of the width instead of ellipsising.
+ */
+@Composable
+private fun CircuitEditorHeader(
+    state: EngineCircuitEditorState,
+    twoRows: Boolean,
+    onClose: () -> Unit,
+    onUndo: () -> Unit,
+    onRedo: () -> Unit,
+    onFit: () -> Unit,
+) {
+    // RowScope receiver so Modifier.weight resolves at the call sites.
+    val titleColumn: @Composable RowScope.() -> Unit = {
+        Column(Modifier.weight(1f).padding(start = 4.dp)) {
+            Text(
+                stringResource(R.string.tools_electrical_editor_title),
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                stringResource(R.string.tools_electrical_static_dc_scope),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+
+    @Composable
+    fun backButton() {
+        IconButton(onClick = onClose) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back_cd))
+        }
+    }
+
+    @Composable
+    fun actionButtons() {
+        IconButton(
+            onClick = onUndo,
+            enabled = state.undo.isNotEmpty(),
+        ) {
+            Icon(Icons.Filled.Undo, contentDescription = stringResource(R.string.tools_electrical_undo_cd))
+        }
+        IconButton(
+            onClick = onRedo,
+            enabled = state.redo.isNotEmpty(),
+        ) {
+            Icon(Icons.Filled.Redo, contentDescription = stringResource(R.string.tools_electrical_redo_cd))
+        }
+        IconButton(onClick = onFit) {
+            Icon(Icons.Filled.CenterFocusStrong, contentDescription = stringResource(R.string.tools_electrical_fit_cd))
+        }
+    }
+
+    if (!twoRows) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            backButton()
+            titleColumn()
+            actionButtons()
+            TextButton(onClick = onClose) {
+                Text(stringResource(R.string.tools_electrical_done))
+            }
+        }
+    } else {
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                backButton()
+                titleColumn()
+                TextButton(onClick = onClose) {
+                    Text(stringResource(R.string.tools_electrical_done))
+                }
+            }
+            Row(Modifier.align(Alignment.End)) {
+                actionButtons()
+            }
+        }
     }
 }
 

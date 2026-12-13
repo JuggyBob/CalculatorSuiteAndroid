@@ -79,4 +79,5 @@
     <string name="explain_finance_unit_price_explanation">Every product is converted to a common unit (per kg, per L, per item or per m) before comparison. Discounts are applied first, and the cheapest flag follows the normalised unit price, never the package price.</string>
     <string name="explain_finance_tip_formula" formatted="false">tip = base × tip% ÷ 100 · total = bill + tax + tip</string>
     <string name="explain_finance_currency_formula">converted amount = amount × rate(to) ÷ rate(from)</string>
+    <string name="explain_finance_loan_payoff_less_than_month">Less than a month</string>
 </resources>

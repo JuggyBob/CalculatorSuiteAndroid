@@ -14,6 +14,7 @@
     <!-- Cooking. -->
     <string name="error_convert_cooking_cross_dimension">Converting between volume and mass requires an ingredient density</string>
     <string name="error_convert_cooking_density_not_positive">Density must be greater than zero</string>
+    <string name="error_convert_cooking_amount_negative">Amount must not be negative</string>
 
     <!-- Fuel consumption. -->
     <string name="error_convert_fuel_zero_l_per_100km">Zero consumption cannot be converted; 0 L/100 km would mean no fuel is ever needed</string>
@@ -85,4 +86,7 @@
     <string name="error_convert_flow_unknown_volume_unit">Unknown volume unit</string>
     <string name="error_convert_flow_volume_negative">Volume must not be negative</string>
     <string name="error_convert_flow_rate_not_positive">Flow rate must be greater than zero</string>
+    <string name="error_convert_programmer_empty">Enter an expression</string>
+    <string name="error_convert_programmer_division_by_zero">Division by zero</string>
+    <string name="error_convert_programmer_invalid_expression">Invalid expression: %1$s</string>
 </resources>

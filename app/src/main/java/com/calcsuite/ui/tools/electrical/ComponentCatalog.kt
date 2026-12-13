@@ -48,7 +48,7 @@ data class ComponentMetadata(
 /** One numeric field as shown in the property sheet. */
 data class ComponentFieldDraft(val text: String = "", val prefixId: String = "none")
 
-/** A complete property draft. Blank required numbers stay null on apply. */
+/** A complete property draft. Blank required numbers are invalid on apply (16-F18); blank optional numbers stay null. */
 data class ComponentDraft(
     val label: String,
     val switchClosed: Boolean,
@@ -82,7 +82,19 @@ data class ComponentDraft(
 /** Result of validating and applying a property draft. */
 sealed interface ComponentDraftResult {
     data class Valid(val component: CircuitComponent) : ComponentDraftResult
-    data class Invalid(val field: ComponentFieldId, @StringRes val messageRes: Int) : ComponentDraftResult
+
+    /**
+     * Every invalid field found (16-F18), not just the first: the sheet
+     * shows each field's own error, so fixing one no longer uncovers the
+     * next one invisibly. The field/messageRes accessors keep the first
+     * error for callers that only need one.
+     */
+    data class Invalid(val errors: List<Pair<ComponentFieldId, Int>>) : ComponentDraftResult {
+        constructor(field: ComponentFieldId, @StringRes messageRes: Int) : this(listOf(field to messageRes))
+
+        val field: ComponentFieldId get() = errors.first().first
+        val messageRes: Int get() = errors.first().second
+    }
 }
 
 /** Single source of truth for names, fields, defaults, validation and info copy. */
@@ -297,31 +309,43 @@ object ComponentCatalog {
         draft: ComponentDraft,
         existingSameKindLabels: List<String>,
     ): ComponentDraftResult {
-        if (draft.label.isBlank()) return ComponentDraftResult.Invalid(ComponentFieldId.LABEL, R.string.electrical_error_label_blank)
-        if (existingSameKindLabels.any { it.equals(draft.label.trim(), ignoreCase = true) }) {
-            return ComponentDraftResult.Invalid(ComponentFieldId.LABEL, R.string.electrical_error_label_duplicate)
+        // 16-F18: collect every field error instead of returning on the
+        // first, and enforce the required flag: blanking a required value
+        // used to apply silently and leave the part unvalued, unwarned.
+        val errors = mutableListOf<Pair<ComponentFieldId, Int>>()
+        if (draft.label.isBlank()) {
+            errors += ComponentFieldId.LABEL to R.string.electrical_error_label_blank
+        } else if (existingSameKindLabels.any { it.equals(draft.label.trim(), ignoreCase = true) }) {
+            errors += ComponentFieldId.LABEL to R.string.electrical_error_label_duplicate
         }
         val parsed = mutableMapOf<ComponentFieldId, BigDecimal?>()
         for (field in metadata(component.kind).fields) {
             if (field.id == ComponentFieldId.LABEL || field.id == ComponentFieldId.SWITCH) continue
             val fieldDraft = draft.values[field.id] ?: ComponentFieldDraft()
             if (fieldDraft.text.isBlank()) {
-                parsed[field.id] = null
+                if (field.required) {
+                    errors += field.id to R.string.electrical_error_number
+                } else {
+                    parsed[field.id] = null
+                }
                 continue
             }
             val number = Num.parseOrNull(fieldDraft.text)
-                ?: return ComponentDraftResult.Invalid(field.id, R.string.electrical_error_number)
-            if (!number.toDouble().isFinite()) {
-                return ComponentDraftResult.Invalid(field.id, R.string.electrical_error_number)
+            if (number == null || !number.toDouble().isFinite()) {
+                errors += field.id to R.string.electrical_error_number
+                continue
             }
             if (field.strictlyPositive && number.signum() <= 0) {
-                return ComponentDraftResult.Invalid(field.id, R.string.electrical_error_positive)
+                errors += field.id to R.string.electrical_error_positive
+                continue
             }
             if (field.nonNegative && number.signum() < 0) {
-                return ComponentDraftResult.Invalid(field.id, R.string.electrical_error_nonnegative)
+                errors += field.id to R.string.electrical_error_nonnegative
+                continue
             }
             parsed[field.id] = ElectricalUnits.toBase(number, fieldDraft.prefixId)
         }
+        if (errors.isNotEmpty()) return ComponentDraftResult.Invalid(errors)
         return ComponentDraftResult.Valid(
             component.copy(
                 label = draft.label.trim(),

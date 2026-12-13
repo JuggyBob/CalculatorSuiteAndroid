@@ -92,7 +92,7 @@ class PdeRobustnessTest {
             variable = "x",
             length = 1.0,
             spaceSteps = 60,
-            timeSteps = 60,
+            timeSteps = 160, // 08-13: r = 0.225 (stable); 60 steps gave r = 0.6
             timeEnd = 0.2,
             left = 0.0,
             right = 0.0,
@@ -122,7 +122,7 @@ class PdeRobustnessTest {
             variable = "x",
             length = 1.0,
             spaceSteps = 60,
-            timeSteps = 60,
+            timeSteps = 160, // 08-13: r = 0.225 (stable); 60 steps gave r = 0.6
             timeEnd = 0.2,
             left = 0.0,
             right = 0.0,

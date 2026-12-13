@@ -38,14 +38,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.calcsuite.R
+import com.calcsuite.core.Num
 import com.calcsuite.engine.algebra.inequality.InequalityMode
 import com.calcsuite.engine.algebra.inequality.InequalityResult
 import com.calcsuite.engine.algebra.inequality.InequalitySolver
+import com.calcsuite.engine.algebra.inequality.PlanePoint
 import com.calcsuite.ui.components.ExpandablePanel
 import com.calcsuite.ui.components.ExplainerCard
 import com.calcsuite.ui.components.ExplainerEntry
 import com.calcsuite.ui.components.FormulaCard
 import com.calcsuite.ui.components.InfoNote
+import com.calcsuite.ui.components.NumberField
 import com.calcsuite.ui.components.PlainField
 import com.calcsuite.ui.components.ResultCard
 import com.calcsuite.ui.components.ResultRow
@@ -79,7 +82,13 @@ fun InequalityToolScreen(args: ToolArgs) {
     ) {
         mutableStateListOf(args.prefill("expression", "inequality") ?: "2x + 3 < 11")
     }
-    var modeName by rememberSaveable { mutableStateOf(InequalityMode.SINGLE.name) }
+    var modeName by rememberSaveable {
+        mutableStateOf(
+            args.prefill("mode")
+                ?.let { runCatching { InequalityMode.valueOf(it.uppercase()) }.getOrNull()?.name }
+                ?: InequalityMode.SINGLE.name,
+        )
+    }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var probeX by rememberSaveable { mutableStateOf("") }
     var probeY by rememberSaveable { mutableStateOf("") }
@@ -89,19 +98,22 @@ fun InequalityToolScreen(args: ToolArgs) {
     val poleColor = MaterialTheme.colorScheme.error
 
     // The solver reads one expression per line, so the fields are joined
-    // with a new line.
-    val expression = expressions.joinToString("\n")
+    // with a new line. Only the expressions visible/active for the mode
+    // are joined (20-F09): hidden lines from another mode must not feed
+    // the solver.
+    val expression = activeInequalityExpressions(expressions, mode)
     val result = remember(expression, modeName) {
         if (expression.isBlank()) null else InequalitySolver.solve(expression, mode)
     }
 
+    // Expanded only hides the input section below; the page stays scrollable
+    // so the steps and probe rows remain reachable at any screen size.
     ToolScaffold(
         title = args.tool.title,
         subtitle = args.tool.description,
         onBack = args.onBack,
         favorite = args.favorite,
         onToggleFavorite = args.onToggleFavorite,
-        scrollable = !expanded,
         actions = {
             IconButton(onClick = { expanded = !expanded }) {
                 Icon(
@@ -119,11 +131,7 @@ fun InequalityToolScreen(args: ToolArgs) {
             SectionCard(title = stringResource(R.string.tools_algebra_inequality_title)) {
                 // A system is written as one expression per field, so the
                 // keyboard never has to produce a new line.
-                val shown = if (mode == InequalityMode.SYSTEM) {
-                    expressions.size.coerceAtLeast(2)
-                } else {
-                    1
-                }
+                val shown = inequalityVisibleCount(mode, expressions.size)
                 for (index in 0 until shown) {
                     if (index >= expressions.size) expressions.add("")
                     PlainField(
@@ -216,6 +224,9 @@ fun InequalityToolScreen(args: ToolArgs) {
                 accent = accent,
                 poleColor = poleColor,
                 expanded = expanded,
+                savedExpression = expressions.joinToString(" and "),
+                savedMode = modeName,
+                onRecordSave = { title, value, values -> args.onRecord.record(title, value, values) },
             )
         }
     }
@@ -228,11 +239,25 @@ private fun SolvedResult(
     accent: androidx.compose.ui.graphics.Color,
     poleColor: androidx.compose.ui.graphics.Color,
     expanded: Boolean,
+    savedExpression: String,
+    savedMode: String,
+    onRecordSave: (String, String, Map<String, String>) -> Unit,
 ) {
     val solution = current.solution
+    val solutionLabel = stringResource(R.string.tools_algebra_inequality_solution_in, current.variable)
+    val solutionValue = solution.toIntervalNotation()
     ResultCard(
-        label = stringResource(R.string.tools_algebra_inequality_solution_in, current.variable),
-        value = solution.toIntervalNotation(),
+        label = solutionLabel,
+        value = solutionValue,
+        onSave = {
+            onRecordSave(
+                solutionLabel, solutionValue,
+                mapOf(
+                    "expression" to savedExpression,
+                    "mode" to savedMode,
+                ),
+            )
+        },
         approx = current.approximate,
         caption = if (current.approximate) {
             stringResource(R.string.tools_algebra_inequality_approx_caption)
@@ -246,21 +271,19 @@ private fun SolvedResult(
         emphasis = false,
     )
 
-    if (!expanded) {
-        SectionCard(title = stringResource(R.string.tools_algebra_number_line)) {
-            NumberLineView(
-                intervals = solution.intervals,
-                criticalPoints = current.criticalPoints,
-                accent = accent,
-                poleColor = poleColor,
-                labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                stringResource(R.string.tools_algebra_inequality_legend),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+    SectionCard(title = stringResource(R.string.tools_algebra_number_line)) {
+        NumberLineView(
+            intervals = solution.intervals,
+            criticalPoints = current.criticalPoints,
+            accent = accent,
+            poleColor = poleColor,
+            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            stringResource(R.string.tools_algebra_inequality_legend),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 
     val domainNote = current.domainNote
@@ -338,56 +361,65 @@ private fun PlaneResult(
     expanded: Boolean,
 ) {
     val system = current.system
+    // 20-F04: branch on mathematical feasibility, not on the clipped
+    // plotting polygon. An unbounded region's polygon vertices are
+    // clipping-box corners, so no corner count is reported for it.
+    val cornerCount = planeCornerCount(system.feasible, system.unbounded, system.region.size)
+    val probe = probePointOrNull(probeX, probeY)
     ResultCard(
         label = stringResource(R.string.tools_algebra_feasible_region),
-        value = if (system.region.isEmpty()) {
-            stringResource(R.string.tools_algebra_no_solution)
-        } else {
-            pluralStringResource(
+        value = when {
+            !system.feasible -> stringResource(R.string.tools_algebra_no_solution)
+            cornerCount != null -> pluralStringResource(
                 R.plurals.tools_algebra_inequality_corner_points,
-                system.region.size,
-                system.region.size,
+                cornerCount,
+                cornerCount,
             )
+            else -> null
         },
-        caption = if (system.region.isEmpty()) {
+        caption = if (!system.feasible) {
             stringResource(R.string.tools_algebra_inequality_no_region_caption)
         } else {
             stringResource(R.string.tools_algebra_inequality_clipped_caption)
         },
     )
 
-    if (!expanded) {
-        SectionCard(title = stringResource(R.string.tools_algebra_inequality_coordinate_plane)) {
-            var planeView by remember { mutableStateOf(PlaneView.Default) }
-            PlaneView(
-                halfPlanes = system.halfPlanes,
-                region = system.region,
-                accent = accent,
-                gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(320.dp),
-                view = planeView,
-                onViewChange = { planeView = it },
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TextButton(onClick = { planeView = PlaneView.Default }) {
-                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.tools_algebra_reset_view))
-                }
+    SectionCard(title = stringResource(R.string.tools_algebra_inequality_coordinate_plane)) {
+        // 20-F04: fit the opening view to the region when it lies outside
+        // the default window; a new system starts from that fitted view.
+        var planeView by remember(system) { mutableStateOf(fitPlaneView(system.region, PlaneView.Default)) }
+        // weight() is inert in the scrolling column, so expanded uses a taller fixed height.
+        PlaneView(
+            halfPlanes = system.halfPlanes,
+            region = system.region,
+            accent = accent,
+            gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(if (expanded) 480.dp else 320.dp),
+            view = planeView,
+            onViewChange = { planeView = it },
+            probe = probe,
+            feasible = system.feasible,
+            unbounded = system.unbounded,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(onClick = { planeView = PlaneView.Default }) {
+                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.tools_algebra_reset_view))
             }
-            Text(
-                stringResource(R.string.tools_algebra_inequality_plane_legend),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
+        Text(
+            stringResource(R.string.tools_algebra_inequality_plane_legend),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 
     if (!expanded) {
@@ -413,21 +445,25 @@ private fun PlaneResult(
     }
 
     SectionCard(title = stringResource(R.string.tools_algebra_inequality_check_point)) {
-        PlainField(
+        // 20-F06: decimal keyboard and comma-decimal parsing (see
+        // parseProbeCoordinate); the parsed point is drawn on the plane.
+        NumberField(
             label = "x",
             value = probeX,
             onValueChange = onProbeX,
             placeholder = "0",
+            imeAction = androidx.compose.ui.text.input.ImeAction.Next,
         )
-        PlainField(
+        NumberField(
             label = "y",
             value = probeY,
             onValueChange = onProbeY,
             placeholder = "0",
+            imeAction = androidx.compose.ui.text.input.ImeAction.Done,
         )
-        val x = probeX.trim().toDoubleOrNull()
-        val y = probeY.trim().toDoubleOrNull()
-        if (x != null && y != null) {
+        if (probe != null) {
+            val x = probe.x
+            val y = probe.y
             val checks = system.halfPlanes.map { plane ->
                 plane to plane.satisfiedBy(x, y)
             }
@@ -460,6 +496,36 @@ private fun PlaneResult(
             )
         }
     }
+}
+
+/**
+ * How many expression fields [mode] shows (20-F09): System shows every
+ * entered line (at least two), Two-variable shows its two lines, the
+ * other modes show one.
+ */
+internal fun inequalityVisibleCount(mode: InequalityMode, expressionCount: Int): Int = when (mode) {
+    InequalityMode.SYSTEM -> expressionCount.coerceAtLeast(2)
+    InequalityMode.TWO_VARIABLE -> 2
+    else -> 1
+}
+
+/** Joins only the visible/active expressions, one per line (20-F09). */
+internal fun activeInequalityExpressions(expressions: List<String>, mode: InequalityMode): String =
+    expressions.take(inequalityVisibleCount(mode, expressions.size)).joinToString("\n")
+
+/**
+ * Parses one probe coordinate (20-F06): comma decimals accepted via
+ * [Num.parseOrNull], non-finite values ("NaN", overflowing magnitudes)
+ * rejected.
+ */
+internal fun parseProbeCoordinate(text: String): Double? =
+    Num.parseOrNull(text)?.toDouble()?.takeIf { it.isFinite() }
+
+/** The probe point to draw and test, or null until both coordinates parse. */
+internal fun probePointOrNull(xText: String, yText: String): PlanePoint? {
+    val x = parseProbeCoordinate(xText) ?: return null
+    val y = parseProbeCoordinate(yText) ?: return null
+    return PlanePoint(x, y)
 }
 
 /** A worked example for each mode, used by the Example button. */

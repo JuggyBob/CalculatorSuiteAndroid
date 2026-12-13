@@ -80,10 +80,15 @@ class DockAutoHideState(
         gestureActive = false
     }
 
-    /** A tap away from the dock hides the bar immediately and leaves the handle visible. */
+    /**
+     * A tap away from the dock hides the bar immediately and leaves the handle visible.
+     * 19-12: ignored while a lens gesture is active — a second-finger page
+     * tap during the hold must not hide the bar (or clear [gestureActive])
+     * out from under the still-active detector.
+     */
     fun onTapAway(nowMs: Long) {
         noteTime(nowMs)
-        gestureActive = false
+        if (gestureActive) return
         hide()
     }
 

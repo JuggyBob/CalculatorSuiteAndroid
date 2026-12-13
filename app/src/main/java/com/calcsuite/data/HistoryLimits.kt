@@ -14,6 +14,9 @@ object HistoryLimits {
     /** Upper bound for the whole stored JSON document (about 2 MB). */
     const val MAX_STORED_JSON_LENGTH = 2_000_000
 
+    /** Upper bound for a quarantined copy of an unreadable document. */
+    const val MAX_BACKUP_RAW_LENGTH = MAX_STORED_JSON_LENGTH * 4
+
     /** Upper bound for an entry's input summary and result text. */
     const val MAX_TEXT_LENGTH = 20_000
 

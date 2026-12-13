@@ -34,6 +34,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import java.math.BigDecimal
 import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -58,15 +59,17 @@ fun AverageToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val context = LocalContext.current
 
-    var modeName by rememberSaveable { mutableStateOf(AverageMode.Mean.name) }
+    var modeName by rememberSaveable { mutableStateOf(AverageMode.entries.firstOrNull { it.name == args.prefill("mode") }?.name ?: AverageMode.Mean.name) }
     val mode = AverageMode.valueOf(modeName)
-    var dataset by rememberSaveable { mutableStateOf("2, 4, 6") }
-    var weights by rememberSaveable { mutableStateOf("1, 1, 1") }
+    // 20-F07: with a comma decimal mark, commas are decimals, not separators.
+    val decimalComma = fmt.decimalSeparator == ','
+    var dataset by rememberSaveable { mutableStateOf(args.prefill("dataset") ?: if (decimalComma) "2; 4; 6" else "2, 4, 6") }
+    var weights by rememberSaveable { mutableStateOf(args.prefill("weights") ?: if (decimalComma) "1; 1; 1" else "1, 1, 1") }
 
     fun num(v: BigDecimal) = fmt.num(v, precision = maxOf(fmt.precision, 10))
 
-    val parsed = AverageEngine.parseDataset(dataset)
-    val parsedWeights = AverageEngine.parseDataset(weights)
+    val parsed = AverageEngine.parseDataset(dataset, decimalComma)
+    val parsedWeights = AverageEngine.parseDataset(weights, decimalComma)
     val values = (parsed as? CalcResult.Ok)?.value
     val weightValues = (parsedWeights as? CalcResult.Ok)?.value
     val datasetError = (parsed as? CalcResult.Err)?.error?.message
@@ -92,7 +95,7 @@ fun AverageToolScreen(args: ToolArgs) {
     val datasetErrorText = localizedEngineError(datasetErrorL10n, datasetError)
 
     val outcome: ModeOutcome = remember(fmt, mode, dataset, weights, context) {
-        val baseFormula = "mean = Σxᵢ ÷ n"
+        val baseFormula = str(context, R.string.tools_algebra_average_formula_mean)
         if (values == null) {
             return@remember ModeOutcome(
                 label = str(context, R.string.tools_algebra_result),
@@ -144,7 +147,7 @@ fun AverageToolScreen(args: ToolArgs) {
                         value = null,
                         error = weightError
                             ?: str(context, R.string.tools_algebra_average_error_weights_nonnegative),
-                        formula = "weighted mean = Σ(xᵢ·wᵢ) ÷ Σwᵢ",
+                        formula = str(context, R.string.tools_algebra_average_formula_weighted),
                         explanation = str(context, R.string.tools_algebra_average_explanation_weighted_short),
                     )
                 } else {
@@ -178,7 +181,7 @@ fun AverageToolScreen(args: ToolArgs) {
                                     num(result.value.weightSum),
                                 ),
                             ),
-                            formula = "weighted mean = Σ(xᵢ·wᵢ) ÷ Σwᵢ",
+                            formula = str(context, R.string.tools_algebra_average_formula_weighted),
                             explanation = str(context, R.string.tools_algebra_average_explanation_weighted),
                         )
                         is CalcResult.Err -> ModeOutcome(
@@ -186,7 +189,7 @@ fun AverageToolScreen(args: ToolArgs) {
                             value = null,
                             error = result.error.message,
                             errorL10n = result.error.l10n,
-                            formula = "weighted mean = Σ(xᵢ·wᵢ) ÷ Σwᵢ",
+                            formula = str(context, R.string.tools_algebra_average_formula_weighted),
                             explanation = str(context, R.string.tools_algebra_average_explanation_weighted_contributes),
                         )
                     }
@@ -228,7 +231,7 @@ fun AverageToolScreen(args: ToolArgs) {
                             middle,
                         ),
                     ),
-                    formula = "median = middle value of the sorted list (mean of the two middles when n is even)",
+                    formula = str(context, R.string.tools_algebra_average_formula_median),
                     explanation = str(context, R.string.tools_algebra_average_explanation_median),
                 )
             }
@@ -241,7 +244,7 @@ fun AverageToolScreen(args: ToolArgs) {
                             label = str(context, R.string.tools_algebra_average_mode),
                             value = null,
                             caption = str(context, R.string.tools_algebra_average_caption_no_mode),
-                            formula = "mode = value(s) with the highest frequency",
+                            formula = str(context, R.string.tools_algebra_average_formula_mode),
                             explanation = str(context, R.string.tools_algebra_average_explanation_no_mode),
                         )
                     } else {
@@ -270,7 +273,7 @@ fun AverageToolScreen(args: ToolArgs) {
                                     )
                                 },
                             ),
-                            formula = "mode = value(s) with the highest frequency",
+                            formula = str(context, R.string.tools_algebra_average_formula_mode),
                             explanation = str(context, R.string.tools_algebra_average_explanation_mode),
                         )
                     }
@@ -279,7 +282,7 @@ fun AverageToolScreen(args: ToolArgs) {
                         value = null,
                         error = modes.error.message,
                         errorL10n = modes.error.l10n,
-                        formula = "mode = value(s) with the highest frequency",
+                        formula = str(context, R.string.tools_algebra_average_formula_mode),
                         explanation = str(context, R.string.tools_algebra_average_explanation_mode),
                     )
                 }
@@ -311,7 +314,7 @@ fun AverageToolScreen(args: ToolArgs) {
                                 values.size,
                             ),
                         ),
-                        formula = "geometric mean = (x₁ × x₂ × … × xₙ)^(1/n)",
+                        formula = str(context, R.string.tools_algebra_average_formula_geometric),
                         explanation = str(context, R.string.tools_algebra_average_explanation_geometric),
                     )
                     is CalcResult.Err -> ModeOutcome(
@@ -319,7 +322,7 @@ fun AverageToolScreen(args: ToolArgs) {
                         value = null,
                         error = result.error.message,
                         errorL10n = result.error.l10n,
-                        formula = "geometric mean = (x₁ × x₂ × … × xₙ)^(1/n)",
+                        formula = str(context, R.string.tools_algebra_average_formula_geometric),
                         explanation = str(context, R.string.tools_algebra_average_explanation_geometric),
                     )
                 }
@@ -334,7 +337,10 @@ fun AverageToolScreen(args: ToolArgs) {
         favorite = args.favorite,
         onToggleFavorite = args.onToggleFavorite,
         actions = {
-            TextButton(onClick = { dataset = "2, 4, 6"; weights = "1, 1, 1" }) {
+            TextButton(onClick = {
+                dataset = if (decimalComma) "2; 4; 6" else "2, 4, 6"
+                weights = if (decimalComma) "1; 1; 1" else "1, 1, 1"
+            }) {
                 Text(stringResource(R.string.tools_algebra_reset))
             }
         },
@@ -349,14 +355,15 @@ fun AverageToolScreen(args: ToolArgs) {
             ),
             selected = modeName,
             onSelect = { modeName = it },
-            label = stringResource(R.string.tools_algebra_result),
+            // 20-F03: this selector chooses the average mode, not a result.
+            label = stringResource(R.string.tools_algebra_mode),
         )
 
         PlainField(
             label = stringResource(R.string.tools_algebra_data_set),
             value = dataset,
             onValueChange = { dataset = it },
-            placeholder = "2, 4, 6",
+            placeholder = if (decimalComma) "2; 4; 6" else "2, 4, 6",
             error = datasetErrorText,
             singleLine = false,
             monospace = true,
@@ -368,7 +375,7 @@ fun AverageToolScreen(args: ToolArgs) {
                 label = stringResource(R.string.tools_algebra_weights),
                 value = weights,
                 onValueChange = { weights = it },
-                placeholder = "1, 1, 1",
+                placeholder = if (decimalComma) "1; 1; 1" else "1, 1, 1",
                 error = localizedEngineError(weightErrorL10n, weightError),
                 singleLine = false,
                 monospace = true,
@@ -384,7 +391,7 @@ fun AverageToolScreen(args: ToolArgs) {
             copyValue = outcome.value?.let { Num.formatForCopy(it) },
             onSave = outcome.value?.let { value ->
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         pluralStr(context, 
                             R.plurals.tools_algebra_average_saved,
                             values?.size ?: 0,
@@ -392,6 +399,11 @@ fun AverageToolScreen(args: ToolArgs) {
                             values?.size ?: 0,
                         ),
                         Num.formatForCopy(value),
+                        mapOf(
+                            "mode" to modeName,
+                            "dataset" to dataset,
+                            "weights" to weights,
+                        ),
                     )
                 }
             },

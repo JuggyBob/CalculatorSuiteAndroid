@@ -184,4 +184,12 @@
     <string name="explain_advanced_topology_region_disc">(%2$s, %3$s) を中心とする半径 %1$s の円板</string>
     <string name="explain_advanced_topology_region_half_plane">半平面 %1$s</string>
     <string name="explain_advanced_topology_region_whole_plane">平面全体</string>
+    <string name="explain_advanced_programmer_definition">プログラマーモード電卓は、通常の数値ではなく固定幅のビットパターンで動作します。すべての結果は選択したワードサイズに保たれるため、演算はコンピュータのレジスタとまったく同じようにラップアラウンドします。</string>
+    <string name="explain_advanced_programmer_method">式はプログラマー向けの優先順位で評価されます — 最も緩いのが |、次に ^、&amp;、シフト、+ と −、× ÷ %%、最も強いのが単項の ~ − + です。16進モードでは16進文字 a–f が数字として扱われ、プレフィックス 0x、0o、0b はどのモードでもリテラルの基数を固定します。</string>
+    <string name="explain_advanced_programmer_condition_0">除算と剰余は符号付き2の補数として読み、ゼロに向かって切り捨てます。ゼロ除算はエラーです。</string>
+    <string name="explain_advanced_programmer_condition_1">&gt;&gt; は算術シフト（符号拡張）し、&gt;&gt;&gt; は論理シフトします。シフト量はワードサイズで剰余を取ります。</string>
+    <string name="explain_advanced_programmer_step_result">結果のパターンは %1$s です。</string>
+    <string name="explain_advanced_programmer_step_signed">符号付き%1$dビットの10進数として読むと %2$s です。</string>
+    <string name="explain_advanced_programmer_interpretation">同じビットでも基数ごとに読み方が異なります。パターンはコンピュータが格納するもの、符号付き10進数は符号付き変数が解釈する方法です。</string>
+    <string name="explain_advanced_programmer_limitations">ここには分数や浮動小数点はありません。すべてのリテラルと中間結果はワードサイズにマスクされるため、ワード幅より広い値はエラーでオーバーフローする代わりにラップアラウンドします。</string>
 </resources>

@@ -45,13 +45,22 @@ object DateMathEngine {
             get() = years == 0L && months == 0L && weeks == 0L && days == 0L &&
                 hours == 0L && minutes == 0L && seconds == 0L
 
-        /** Fixed-length part as a duration (weeks = 7 days, days = 24 h). */
+        /**
+         * Fixed-length part as a duration (weeks = 7 days, days = 24 h).
+         *
+         * Exact arithmetic: throws [ArithmeticException] when the total
+         * seconds overflow a [Long], instead of silently wrapping to a
+         * wrong duration for huge standalone fields. Through [apply] this
+         * is unreachable — the calendar result is computed first (bounded
+         * by the [java.time.LocalDate] range, reported as out of range) —
+         * but direct callers get a loud failure.
+         */
         fun fixedDuration(): Duration {
-            val secs = seconds +
-                minutes * 60L +
-                hours * 3600L +
-                days * 86_400L +
-                weeks * 7L * 86_400L
+            var secs = seconds
+            secs = Math.addExact(secs, Math.multiplyExact(minutes, 60L))
+            secs = Math.addExact(secs, Math.multiplyExact(hours, 3_600L))
+            secs = Math.addExact(secs, Math.multiplyExact(days, 86_400L))
+            secs = Math.addExact(secs, Math.multiplyExact(Math.multiplyExact(weeks, 7L), 86_400L))
             return Duration.ofSeconds(secs)
         }
     }
@@ -154,9 +163,16 @@ object DateMathEngine {
         val wallClockCalendar = calendar
         val zonedCalendar = zone?.let { wallClockCalendar.atZone(it) }
         val gap = zone != null && zone.rules.getValidOffsets(wallClockCalendar).isEmpty()
+        val startGap = zone != null && zone.rules.getValidOffsets(start).isEmpty()
         // java.time's explicit policy: shift a gap forward and use the earlier
-        // offset in an overlap. Return the resolved local time as the main result.
-        val resolvedCalendar = if (zonedCalendar != null && zonedCalendar.toLocalDateTime() != wallClockCalendar) {
+        // offset in an overlap. Return the resolved local time as the main
+        // result — except for a zero shift, which returns the start exactly
+        // as given (the notes promise "the result equals the start"), even
+        // when that wall time sits in a gap; the start-gap note below
+        // explains the resolution the elapsed-time comparison used.
+        val resolvedCalendar = if (shift.isZero) {
+            start
+        } else if (zonedCalendar != null && zonedCalendar.toLocalDateTime() != wallClockCalendar) {
             zonedCalendar.toLocalDateTime()
         } else {
             wallClockCalendar
@@ -205,7 +221,13 @@ object DateMathEngine {
                     add("In $zone the calendar result and the fixed-duration result coincide (no DST transition in the interval).")
                 }
             }
-            if (gap && zone != null) {
+            if (startGap && zone != null) {
+                add(
+                    "The start local time $start does not exist in $zone during the spring-forward " +
+                        "gap; it was resolved forward when computing the elapsed and fixed-duration comparison.",
+                )
+            }
+            if (gap && zone != null && !shift.isZero) {
                 add(
                     "The local wall time $wallClockCalendar does not exist in $zone during the spring-forward " +
                         "gap; it was resolved forward to $resolvedCalendar.",

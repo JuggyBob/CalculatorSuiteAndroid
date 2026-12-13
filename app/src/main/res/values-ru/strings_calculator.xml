@@ -146,4 +146,5 @@
     <string name="sci_fn_desc_pow">x в степени y (те же правила, что и для ^)</string>
     <!-- Подпись результата вычисления -->
     <string name="calc_answer_cd">Результат вычисления</string>
+    <string name="calc_preview_too_large">Слишком большое</string>
 </resources>

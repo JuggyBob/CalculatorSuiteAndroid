@@ -38,6 +38,8 @@ fun ScientificScreen(
     onCycleAngle: () -> Unit,
     onOpenHistory: () -> Unit,
     onRecord: (String, String) -> Unit,
+    // 27-F13: one-shot History expression restore, forwarded to the panel.
+    restoreExpression: CalculatorExpressionRestore? = null,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
 
@@ -60,9 +62,12 @@ fun ScientificScreen(
         // The expression display is the shared BasicTextField in CalculatorPanel:
         // its inner text node is end-anchored in a full-width box with the answer's
         // 8.dp inset, so the scientific screen gets the same far-right alignment.
+        // 18-20 (documented): this panel's expr/memory/Ans state is its own,
+        // separate from the Main calculator's panel; only settings are shared.
         CalculatorPanel(
             scientific = true,
             onCycleAngleMode = onCycleAngle,
+            restoreExpression = restoreExpression,
             onRecord = onRecord,
             onOpenHistory = onOpenHistory,
             modifier = if (expanded) Modifier.weight(1f) else Modifier,

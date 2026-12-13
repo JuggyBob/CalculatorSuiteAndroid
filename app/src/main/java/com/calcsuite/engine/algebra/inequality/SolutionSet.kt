@@ -139,7 +139,7 @@ fun intersectOf(a: List<Interval>, b: List<Interval>): List<Interval> {
     val out = mutableListOf<Interval>()
     for (x in a) {
         for (y in b) {
-            val lo = maxOfEndpoints(x.lo, y.lo)
+            val lo = maxLowerForIntersection(x.lo, y.lo)
             val hi = minOfUpperEndpoints(x.hi, y.hi)
             if (lo != null && hi != null && lo.value > hi.value) continue
             if (lo != null && hi != null && lo.value == hi.value &&
@@ -167,13 +167,31 @@ private fun minOfEndpoints(a: Endpoint?, b: Endpoint?): Endpoint? = when {
     else -> if (a.closed) a else b
 }
 
-/** Upper ends intersect only when both inputs include the tied point. */
+/**
+ * Lower end of an intersection (04-6): at a tie the point is included only
+ * when both inputs include it, so an open end wins over a closed one. This
+ * is the opposite of the union rule in [maxOfEndpoints], which merge uses.
+ */
+private fun maxLowerForIntersection(a: Endpoint?, b: Endpoint?): Endpoint? = when {
+    a == null -> b
+    b == null -> a
+    a.value > b.value -> a
+    a.value < b.value -> b
+    else -> if (!a.closed) a else b
+}
+
+/**
+ * Upper end of an intersection (04-6): at a tie an open end wins, whoever
+ * supplies it, so the tied point is included only when both inputs include
+ * it. (Previously the second endpoint was returned whenever the two were
+ * not both closed, which made open-then-closed read as closed.)
+ */
 private fun minOfUpperEndpoints(a: Endpoint?, b: Endpoint?): Endpoint? = when {
     a == null -> b
     b == null -> a
     a.value < b.value -> a
     a.value > b.value -> b
-    else -> if (a.closed && b.closed) a else b
+    else -> if (!a.closed) a else b
 }
 
 /**
@@ -193,8 +211,9 @@ private fun overlapOrTouch(a: Interval, b: Interval): Boolean {
 }
 
 private fun merge(a: Interval, b: Interval): Interval {
-    val lo = if (a.lo == null) null else if (b.lo == null) a.lo else minOfEndpoints(a.lo, b.lo)
-    val hi = if (a.hi == null) null else if (b.hi == null) a.hi else maxOfEndpoints(a.hi, b.hi)
+    // A null end on either side is unbounded, so the merged interval is too.
+    val lo = if (a.lo == null || b.lo == null) null else minOfEndpoints(a.lo, b.lo)
+    val hi = if (a.hi == null || b.hi == null) null else maxOfEndpoints(a.hi, b.hi)
     return Interval(lo, hi)
 }
 

@@ -5,6 +5,8 @@ import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.CalcError
 import com.calcsuite.core.ErrorKind
+import com.calcsuite.core.errLocalized
+import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import kotlin.math.abs
 import kotlin.math.ln
 import kotlin.math.max
@@ -45,7 +47,8 @@ enum class PdeKind(
         "Poisson",
         "uₓₓ + uᵧᵧ = f(x, y)",
         "A steady state with a source. The value at each interior point is the " +
-            "average of its four neighbours, less the source.",
+            "average of its four neighbours, less h²·f/4, where f is the source " +
+            "at that point and h is the grid spacing.",
     ),
 }
 
@@ -336,6 +339,23 @@ object PdeEngine {
         )
         val stability = StabilityInfo(courant, limit, stable, explanation)
 
+        // 08-13: an unstable explicit scheme does not degrade gracefully;
+        // the field oscillates and grows, so returning it as a completed
+        // Ok presented garbage as an answer. Refuse it up front, as the
+        // class documentation already promised ("checked before anything
+        // is computed"), and say how to fix the step sizes.
+        if (!stable) {
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "The explicit scheme is unstable for these steps: " +
+                    "${formatReal(courant)} is above the stability limit ${formatReal(limit)}. " +
+                    "$explanation Reduce the time step by using more time steps " +
+                    "for the same final time, and try again.",
+                EngineErrorKeysCalculus.PDE_UNSTABLE_SCHEME,
+                formatReal(courant), formatReal(limit), explanation,
+            )
+        }
+
         // The initial row, with the boundary values imposed. A missing value
         // is a domain failure, not permission to invent a zero temperature.
         val first = DoubleArray(spaceSteps + 1)
@@ -436,8 +456,11 @@ object PdeEngine {
         }
         steps.add("The boundary values ${formatReal(left)} and ${formatReal(right)} are held " +
             "at the ends at every step, so the boundary conditions are satisfied exactly.")
+        // 08-18: both error orders, for both schemes (one step text covers
+        // the heat and wave equations).
         steps.add("The result is a numerical approximation; the finite-difference scheme " +
-            "carries a truncation error of order Δx² in space.")
+            "carries a truncation error of order Δt in time and Δx² in space " +
+            "(order Δt² in time for the wave equation).")
 
         return CalcResult.Ok(
             PdeSolution1D(
@@ -522,7 +545,7 @@ object PdeEngine {
             "parts in each direction, so h = ${formatReal(h)}.")
         steps.add("At each interior point the equation says the value is the average of " +
             "the four neighbours" + if (kind == PdeKind.POISSON) {
-                ", less the source at that point"
+                ", less h²·f/4 there (f is the source at that point)"
             } else {
                 ""
             } + ".")
@@ -588,11 +611,14 @@ object PdeEngine {
         }
 
         if (converged) {
-            steps.add("The relaxation was repeated until the largest change between " +
-                "successive sweeps fell below ${formatReal(tolerance)}, after $used sweeps.")
+            // 08-18: largestChange is the largest single-point update
+            // within one sweep, not a change between successive sweeps.
+            steps.add("The relaxation was repeated until the largest single-point " +
+                "update in a sweep fell below ${formatReal(tolerance)}, after $used sweeps.")
         } else {
             steps.add("The iteration limit of $iterations sweeps was reached before the largest " +
-                "change fell below ${formatReal(tolerance)}. The final largest change was " +
+                "single-point update in a sweep fell below ${formatReal(tolerance)}. " +
+                "The final largest single-point update in a sweep was " +
                 "${formatReal(largestChange)}, so this field is not reported as converged.")
         }
         steps.add(

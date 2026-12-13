@@ -124,6 +124,50 @@ object OdeParser {
             remainder = addTerms(remainder, term)
         }
 
+        // 08-7: bring linear terms in y and its derivatives from the
+        // right-hand side into the coefficients, so the stored form is the
+        // standard one: y' = x + y is read as y' - y = x and y'' = -y as
+        // y'' + y = 0. Before this, rhsMentionsY gates rejected both
+        // canonical forms as not linear / not constant-coefficient.
+        //
+        // The one preservation case: a first-order right-hand side that
+        // already separates (no factor mentions both variables, e.g.
+        // y' = 2y or y' = x*y) is left untouched, so the separable route
+        // and its read-out keep working exactly as before. For order >= 2
+        // there is no separable route, so linear terms always move.
+        val lhsOrder = coefficients.keys.filter { it >= 1 }.maxOrNull()
+        var rhsBase = rightNode
+        if (lhsOrder != null) {
+            val rhsFactors = flattenProduct(rightNode)
+            val rhsSeparableShaped = !isZero(rightNode) && rhsFactors.none { factor ->
+                containsVariable(factor, dependent) && containsVariable(factor, name)
+            }
+            if (lhsOrder >= 2 || !rhsSeparableShaped) {
+                val remaining = mutableListOf<Node>()
+                var movedAny = false
+                for (term in flattenSum(rightNode)) {
+                    val movable = movableRhsTerm(term, dependent)
+                    if (movable == null) {
+                        remaining.add(term)
+                    } else {
+                        movedAny = true
+                        val (movableOrder, movableCoefficient) = movable
+                        val contribution = negatedTerm(movableCoefficient)
+                        val existing = coefficients[movableOrder]
+                        val existingValue = existing?.let { numericValue(it) }
+                        val contributionValue = numericValue(contribution)
+                        coefficients[movableOrder] = when {
+                            existing == null -> contribution
+                            existingValue != null && contributionValue != null ->
+                                Node.Num(existingValue + contributionValue)
+                            else -> addTerms(existing, contribution)
+                        }
+                    }
+                }
+                if (movedAny) rhsBase = combineTerms(remaining)
+            }
+        }
+
         if (coefficients.isEmpty()) {
             throw OdeParseException("The left-hand side has to contain y or one of its derivatives.")
         }
@@ -134,7 +178,7 @@ object OdeParser {
         }
 
         // Move the extra terms across.
-        val rhs = if (remainder == null) rightNode else subtractTerms(rightNode, remainder)
+        val rhs = if (remainder == null) rhsBase else subtractTerms(rhsBase, remainder)
 
         val leading = coefficients[order]!!
         val ordered = (0..order).map { coefficients[it] }
@@ -344,6 +388,50 @@ object OdeParser {
     fun flattenProduct(node: Node): List<Node> = when (node) {
         is Node.Mul -> flattenProduct(node.a) + flattenProduct(node.b)
         else -> listOf(node)
+    }
+
+    /** The term with its sign flipped, without a double negation. */
+    private fun negatedTerm(node: Node): Node = if (node is Node.Neg) node.a else Node.Neg(node)
+
+    /**
+     * Reassembles sum terms into one tree, keeping subtractions readable
+     * (a negated term becomes a subtraction rather than an addition).
+     */
+    private fun combineTerms(terms: List<Node>): Node {
+        var acc: Node? = null
+        for (term in terms) {
+            val current = acc
+            acc = when {
+                current == null -> term
+                isZero(current) || isZero(term) -> if (isZero(current)) term else current
+                term is Node.Neg -> Node.Sub(current, term.a)
+                else -> Node.Add(current, term)
+            }
+        }
+        return acc ?: Node.Num(0.0)
+    }
+
+    /**
+     * The (order, coefficient) a right-hand side term contributes to the
+     * standard form when it is linear in y or in a derivative of y, or
+     * null when the term must stay on the right-hand side. A term whose
+     * coefficient itself mentions y or a derivative is nonlinear and
+     * stays; a malformed derivative term stays too, as it did before.
+     */
+    private fun movableRhsTerm(term: Node, dependent: String): Pair<Int, Node>? {
+        val derivative = try {
+            derivativeTerm(term)
+        } catch (e: OdeParseException) {
+            null
+        }
+        if (derivative != null) {
+            val (order, coefficient) = derivative
+            if (!containsVariable(coefficient, dependent) && !containsDerivative(coefficient)) {
+                return order to coefficient
+            }
+        }
+        val linear = linearTermInY(term, dependent) ?: return null
+        return 0 to linear
     }
 
     /**

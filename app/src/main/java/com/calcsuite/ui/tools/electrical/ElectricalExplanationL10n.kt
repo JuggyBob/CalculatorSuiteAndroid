@@ -418,7 +418,13 @@ object ElectricalExplanationL10n {
                 "The current the circuit takes" -> ElectricalStepL10n(f("step_current"))
                 "The phase of the current" -> ElectricalStepL10n(
                     f("step_phase"),
-                    note = f(if (note.startsWith("The current lags")) "step_phase_lags" else "step_phase_leads"),
+                    note = f(
+                        when {
+                            note.startsWith("The current lags") -> "step_phase_lags"
+                            note.startsWith("The current is in phase") -> "step_phase_in_phase"
+                            else -> "step_phase_leads"
+                        },
+                    ),
                 )
                 else -> null
             }

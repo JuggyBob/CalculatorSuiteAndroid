@@ -138,4 +138,5 @@
     <string name="sci_fn_desc_pow">x élevé à y (mêmes règles que ^)</string>
     <!-- Résultat du calcul -->
     <string name="calc_answer_cd">Résultat du calcul</string>
+    <string name="calc_preview_too_large">Trop grand</string>
 </resources>

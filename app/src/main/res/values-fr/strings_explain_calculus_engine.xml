@@ -97,7 +97,7 @@
     <string name="explain_calculus_pde_kind_heat_description">La chaleur se propage le long d\'une tige. La différence seconde dans l\'espace et la différence première dans le temps donnent la mise à jour.</string>
     <string name="explain_calculus_pde_kind_wave_description">Une corde ou une onde se propage le long d\'une ligne. La mise à jour utilise la valeur actuelle, ses deux voisines et la valeur précédente dans le temps.</string>
     <string name="explain_calculus_pde_kind_laplace_description">Un état stationnaire sans source. La valeur en chaque point intérieur est la moyenne de ses quatre voisins.</string>
-    <string name="explain_calculus_pde_kind_poisson_description">Un état stationnaire avec une source. La valeur en chaque point intérieur est la moyenne de ses quatre voisins, moins la source.</string>
+    <string name="explain_calculus_pde_kind_poisson_description">"Un état stationnaire avec une source. La valeur en chaque point intérieur est la moyenne de ses quatre voisins, moins h²·f/4, où f est la source en ce point et h l'espacement de la grille."</string>
 
     <!-- Classification des EDP et significations. -->
     <string name="explain_calculus_pde_class_elliptic_label">Elliptique</string>
@@ -128,12 +128,19 @@
     <string name="explain_calculus_pde_step_wave_rest">Aucune vitesse initiale n\'a été fournie, donc l\'onde part au repos.</string>
     <string name="explain_calculus_pde_step_wave_velocity">La vitesse initiale est utilisée à la première étape, via le développement à l\'ordre deux de la solution.</string>
     <string name="explain_calculus_pde_step_boundary">Les valeurs aux limites %1$s et %2$s sont maintenues aux extrémités à chaque étape, donc les conditions aux limites sont satisfaites exactement.</string>
-    <string name="explain_calculus_pde_step_approximation">Le résultat est une approximation numérique ; le schéma de différences finies comporte une erreur de troncature d\'ordre Δx² dans l\'espace.</string>
+    <string name="explain_calculus_pde_step_approximation">"Le résultat est une approximation numérique ; le schéma aux différences finies a une erreur de troncature d'ordre Δt en temps et Δx² en espace (ordre Δt² en temps pour l'équation d'onde)."</string>
 
     <!-- Calcul d\'une EDP bidimensionnelle. -->
     <string name="explain_calculus_pde_step_square_grid">Le carré [0, %1$s]² est divisé en %2$d parties égales dans chaque direction, donc h = %3$s.</string>
     <string name="explain_calculus_pde_step_average_laplace">En chaque point intérieur, l\'équation indique que la valeur est la moyenne des quatre voisins.</string>
-    <string name="explain_calculus_pde_step_average_poisson">En chaque point intérieur, l\'équation indique que la valeur est la moyenne des quatre voisins, moins la source en ce point.</string>
-    <string name="explain_calculus_pde_step_relaxation">La relaxation a été répétée jusqu\'à ce que la plus grande variation entre deux balayages successifs soit inférieure à %1$s, après %2$d balayages.</string>
+    <string name="explain_calculus_pde_step_average_poisson">"En chaque point intérieur, l'équation dit que la valeur est la moyenne des quatre voisins, moins h²·f/4 là (f est la source en ce point)."</string>
+    <string name="explain_calculus_pde_step_relaxation">"La relaxation a été répétée jusqu'à ce que la plus grande mise à jour d'un point en un balayage passe sous %1$s, après %2$d balayages."</string>
     <string name="explain_calculus_pde_step_steady_approximation">Le résultat est une approximation numérique de l\'état stationnaire.</string>
+    <string name="explain_calculus_work_roots_verified">"Chaque intervalle est raffiné par dichotomie, et un candidat n'est conservé que si la fonction y est effectivement proche de zéro — un pôle qui change simplement de signe n'est pas une racine."</string>
+    <string name="explain_calculus_work_roots_tangent">"Les racines tangentes (où le graphe touche zéro sans le traverser) et les racines au bord du domaine sont recherchées séparément."</string>
+    <string name="explain_calculus_work_roots_none_resolution">"Aucune racine trouvée dans cet intervalle avec une résolution de balayage de %1$s — essayez un intervalle plus large, ou plus étroit autour d'une racine tangente suspectée."</string>
+    <string name="explain_calculus_work_roots_zero_segment">"%1$s est nul en chaque point échantillonné entre %2$s et %3$s (identiquement nul là), il est donc indiqué par ces extrémités, pas une fois par échantillon."</string>
+    <string name="explain_calculus_work_series_convergence_unknown">"La convergence de la série infinie n'a pas été déterminée."</string>
+    <string name="explain_calculus_work_extrema_endpoints_tested">"Les extrémités de l'intervalle sont aussi testées et signalées lorsqu'elles donnent la plus grande ou la plus petite valeur trouvée."</string>
+    <string name="explain_calculus_work_extrema_found_endpoints">"%1$d point(s) trouvé(s), y compris les extrema aux extrémités."</string>
 </resources>

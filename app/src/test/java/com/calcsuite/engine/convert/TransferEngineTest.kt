@@ -52,6 +52,26 @@ class TransferEngineTest {
     }
 
     @Test
+    fun negativeRateIsRejectedOnTheFamilyPath() {
+        // Generic converter screen path (LinearConverterScreen -> family.convert).
+        expectError(
+            ErrorKind.Domain,
+            TransferEngine.family.convert(BigDecimal("-1"), "MB_s", "Mbit_s"),
+            "negative",
+        )
+        expectError(
+            ErrorKind.Domain,
+            TransferEngine.family.convert(BigDecimal("-100"), "Mbit_s", "MB_s"),
+            "negative",
+        )
+    }
+
+    @Test
+    fun zeroRateIsAllowedOnTheFamilyPath() {
+        assertExact("0", TransferEngine.family.convert(BigDecimal.ZERO, "MB_s", "Mbit_s").valueOrNull()!!)
+    }
+
+    @Test
     fun unknownRateUnitIsRejected() {
         expectError(ErrorKind.InvalidInput, TransferEngine.convert(BigDecimal.ONE, "MB_s", "MiB_s_x"), "Unknown")
     }
@@ -171,11 +191,18 @@ class TransferEngineTest {
 
     @Test
     fun theRateListSeparatesDecimalAndBinaryUnits() {
-        assertEquals(11, TransferEngine.allUnits.size)
+        assertEquals(14, TransferEngine.allUnits.size)
         assertEquals("Bytes (decimal)", TransferEngine.unit("MB_s")!!.group)
         assertEquals("Bits", TransferEngine.unit("Mbit_s")!!.group)
         assertEquals("Bytes (binary)", TransferEngine.unit("MiB_s")!!.group)
         assertEquals(null, TransferEngine.unit("nope"))
+    }
+
+    @Test
+    fun terabyteRatesMirrorTheSizeList() {
+        assertExact("1000", TransferEngine.convert(BigDecimal.ONE, "TB_s", "GB_s").valueOrNull()!!)
+        assertExact("1024", TransferEngine.convert(BigDecimal.ONE, "TiB_s", "GiB_s").valueOrNull()!!)
+        assertExact("8", TransferEngine.convert(BigDecimal.ONE, "TB_s", "Tbit_s").valueOrNull()!!)
     }
 
     @Test

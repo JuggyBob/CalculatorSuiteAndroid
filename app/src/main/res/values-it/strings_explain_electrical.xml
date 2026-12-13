@@ -288,4 +288,5 @@
         <item quantity="other">la rete ha %1$d resistori</item>
         <item quantity="many">la rete ha %1$d resistori</item>
     </plurals>
+    <string name="explain_electrical_ac_step_phase_in_phase">La corrente è in fase con la tensione.</string>
 </resources>

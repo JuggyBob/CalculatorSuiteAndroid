@@ -51,6 +51,13 @@ data class ReductionResult(
  * and meters make the network unsupported for this educational reduction, so
  * the explanation can fall back on nodal analysis rather than showing steps
  * that do not apply.
+ *
+ * A part whose two terminals are wired into the same node (a self-loop)
+ * carries no current and is skipped entirely, mirroring the solver's
+ * conductance stamp: it takes part in no series/parallel step and no
+ * equivalence. A lone remaining part is reported as the reduced equivalent
+ * only when it spans the source's two points; a dangling remainder is not
+ * an equivalent resistance for anything.
  */
 class SeriesParallelReducer(
     private val circuit: Circuit,
@@ -98,10 +105,14 @@ class SeriesParallelReducer(
                                 "greater than zero before it can be reduced.",
                         )
                     }
+                    // Self-loop: both terminals in one node, across 0 V.
+                    // It carries no current, so it must not join a series
+                    // step or a parallel group (mirrors DcSolver).
+                    if (a == b) continue
                     edges.add(Edge(component.id, component.label, a, b, value))
                 }
                 ComponentKind.VOLTAGE_SOURCE -> {
-                    if (b == null) continue
+                    if (b == null || a == b) continue
                     // The source is a part of the network as well, so that a
                     // point it joins is never reduced away.
                     edges.add(Edge(component.id, component.label, a, b, Double.MAX_VALUE, true))
@@ -213,11 +224,18 @@ class SeriesParallelReducer(
         }
 
         val remaining = edges.filterNot { it.isSource }
-        val equivalent = if (remaining.size == 1) remaining.first().resistance else null
+        val only = remaining.singleOrNull()
+        // A lone remaining part is the network's equivalent only if it lies
+        // across the source's own two points. A dangling remainder (its far
+        // end a dead end, the source seeing an open circuit) is not reduced
+        // to an equivalent, however the steps above came out.
+        val sourcePairs = edges.filter { it.isSource }.map { setOf(it.a, it.b) }
+        val spansSource = only != null &&
+            (sourcePairs.isEmpty() || sourcePairs.any { it == setOf(only.a, only.b) })
         return ReductionResult(
             steps = steps,
-            equivalent = equivalent,
-            reduced = remaining.size == 1,
+            equivalent = if (spansSource) only!!.resistance else null,
+            reduced = spansSource,
         )
     }
 }

@@ -14,6 +14,7 @@
     <!-- Приготовление пищи. -->
     <string name="error_convert_cooking_cross_dimension">Для перевода между объёмом и массой нужна плотность продукта</string>
     <string name="error_convert_cooking_density_not_positive">Плотность должна быть больше нуля</string>
+    <string name="error_convert_cooking_amount_negative">Количество не может быть отрицательным</string>
 
     <!-- Расход топлива. -->
     <string name="error_convert_fuel_zero_l_per_100km">Нулевой расход нельзя перевести: 0 L/100 km означало бы, что топливо никогда не требуется</string>
@@ -85,4 +86,7 @@
     <string name="error_convert_flow_unknown_volume_unit">Неизвестная единица объёма</string>
     <string name="error_convert_flow_volume_negative">Объём не может быть отрицательным</string>
     <string name="error_convert_flow_rate_not_positive">Расход должен быть больше нуля</string>
+    <string name="error_convert_programmer_empty">Введите выражение</string>
+    <string name="error_convert_programmer_division_by_zero">Деление на ноль</string>
+    <string name="error_convert_programmer_invalid_expression">Недопустимое выражение: %1$s</string>
 </resources>

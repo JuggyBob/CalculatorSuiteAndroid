@@ -24,6 +24,7 @@ import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.DateTimeExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineNotes
@@ -46,15 +47,15 @@ import java.time.ZoneId
 fun DateMathToolScreen(args: ToolArgs) {
     val context = LocalContext.current
     val unitOptions = dateMathUnitOptions()
-    var day by rememberSaveable { mutableStateOf("") }
-    var month by rememberSaveable { mutableStateOf("") }
-    var year by rememberSaveable { mutableStateOf("") }
-    var includeTime by rememberSaveable { mutableStateOf(false) }
-    var hour by rememberSaveable { mutableStateOf("12") }
-    var minute by rememberSaveable { mutableStateOf("0") }
-    var add by rememberSaveable { mutableStateOf(true) }
-    var amount by rememberSaveable { mutableStateOf("") }
-    var unit by rememberSaveable { mutableStateOf("days") }
+    var day by rememberSaveable { mutableStateOf(args.prefill("day") ?: "") }
+    var month by rememberSaveable { mutableStateOf(args.prefill("month") ?: "") }
+    var year by rememberSaveable { mutableStateOf(args.prefill("year") ?: "") }
+    var includeTime by rememberSaveable { mutableStateOf(args.prefill("includeTime")?.toBooleanStrictOrNull() ?: false) }
+    var hour by rememberSaveable { mutableStateOf(args.prefill("hour") ?: "12") }
+    var minute by rememberSaveable { mutableStateOf(args.prefill("minute") ?: "0") }
+    var add by rememberSaveable { mutableStateOf(args.prefill("add")?.toBooleanStrictOrNull() ?: true) }
+    var amount by rememberSaveable { mutableStateOf(args.prefill("amount") ?: "") }
+    var unit by rememberSaveable { mutableStateOf(args.prefill("unit") ?: "days") }
 
     val startDate = parseDateFields(day, month, year, stringResource(R.string.tools_misc_start_date))
     val startTime = if (includeTime) {
@@ -119,7 +120,7 @@ fun DateMathToolScreen(args: ToolArgs) {
             onYear = { year = it },
             dayError = intFieldError(day, stringResource(R.string.tools_misc_day), 1, 31),
             monthError = intFieldError(month, stringResource(R.string.tools_misc_month), 1, 12),
-            yearError = intFieldError(year, stringResource(R.string.tools_misc_year), 1, 9999),
+            yearError = intFieldError(year, stringResource(R.string.tools_misc_year), DATE_YEAR_MIN, DATE_YEAR_MAX),
         )
 
         ToggleRow(
@@ -195,10 +196,21 @@ fun DateMathToolScreen(args: ToolArgs) {
                     // The stored unit id is English; history shows the label
                     // from the same localized option list as the selector.
                     val unitLabel = unitOptions.firstOrNull { it.value == unit }?.label ?: unit
-                    args.onRecord(
+                    args.onRecord.record(
                         str(context, R.string.tools_misc_record_date_math, start, op, amount, unitLabel),
                         isoDate(r.result.toLocalDate()) +
                             if (r.isDateTime) " ${r.result.toLocalTime()}" else "",
+                        mapOf(
+                            "day" to day,
+                            "month" to month,
+                            "year" to year,
+                            "includeTime" to includeTime.toString(),
+                            "hour" to hour,
+                            "minute" to minute,
+                            "add" to add.toString(),
+                            "amount" to amount,
+                            "unit" to unit,
+                        ),
                     )
                 }
             },

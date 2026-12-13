@@ -87,15 +87,39 @@ fun IExpr.toRationalFunction(variable: String): RatFun? {
             // coerceAtMost used to silently turn x^65 into x^64 and give a
             // confidently wrong answer. Let the numeric path handle big powers.
             if (exponent.abs() > java.math.BigInteger.valueOf(64)) return null
-            val base = a
+            // Convert the base once. Re-converting it on every repetition
+            // made nested powers (((x^64)^64)^64) recompute their inner
+            // conversions exponentially often (04-14).
+            val baseRat = a.toRationalFunction(variable) ?: return null
+            if (exponent.signum() == 0) {
+                // 04-9: expr^0 is 1 only where expr is defined. Carry the
+                // base's excluded points in the domain (its denominator and
+                // domain factors) instead of returning a domain-free ONE,
+                // so poles such as the 2 in (1/(x-2))^0 stay excluded. A
+                // non-rational base already returned null above, i.e. the
+                // numeric path, whose evaluator keeps NaN bases NaN.
+                return RatFun(Poly.ONE, Poly.ONE, baseRat.den * baseRat.domain)
+            }
+            // Cap the *total* degree of the accumulated power, not just the
+            // single-node exponent: with per-node caps alone, nested powers
+            // still materialise x^262144 (04-14). Past the cap, bail to the
+            // numeric path exactly as for a single exponent above 64.
+            fun withinCap(candidate: RatFun): Boolean =
+                candidate.num.degree <= 64 && candidate.den.degree <= 64
             if (exponent.signum() >= 0) {
                 var acc = constant(Rat.ONE)
-                repeat(exponent.toInt()) { acc = acc * (base.toRationalFunction(variable) ?: return null) }
+                repeat(exponent.toInt()) {
+                    acc = acc * baseRat
+                    if (!withinCap(acc)) return null
+                }
                 acc
             } else {
                 val positive = exponent.negate().toInt()
                 var acc = constant(Rat.ONE)
-                repeat(positive) { acc = acc * (base.toRationalFunction(variable) ?: return null) }
+                repeat(positive) {
+                    acc = acc * baseRat
+                    if (!withinCap(acc)) return null
+                }
                 if (acc.num.isZero()) return null
                 // The reciprocal has the positive power's denominator as its
                 // numerator, but the base's excluded points must remain excluded.

@@ -95,7 +95,7 @@
     <string name="explain_calculus_pde_kind_heat_description">Il calore si propaga lungo un\'asta. La differenza seconda nello spazio e la differenza prima nel tempo determinano l\'aggiornamento.</string>
     <string name="explain_calculus_pde_kind_wave_description">Una corda o un\'onda si propaga lungo una linea. L\'aggiornamento usa il valore corrente, i suoi due vicini e il valore precedente nel tempo.</string>
     <string name="explain_calculus_pde_kind_laplace_description">Uno stato stazionario senza sorgente. Il valore in ogni punto interno è la media dei suoi quattro vicini.</string>
-    <string name="explain_calculus_pde_kind_poisson_description">Uno stato stazionario con una sorgente. Il valore in ogni punto interno è la media dei suoi quattro vicini, meno la sorgente.</string>
+    <string name="explain_calculus_pde_kind_poisson_description">Uno stato stazionario con sorgente. Il valore in ogni punto interno è la media dei quattro vicini, meno h²·f/4, dove f è la sorgente in quel punto e h è la spaziatura della griglia.</string>
 
     <!-- Classificazione delle PDE e significato. -->
     <string name="explain_calculus_pde_class_elliptic_label">Ellittica</string>
@@ -126,12 +126,19 @@
     <string name="explain_calculus_pde_step_wave_rest">Non è stata indicata alcuna velocità iniziale, quindi l\'onda parte da ferma.</string>
     <string name="explain_calculus_pde_step_wave_velocity">La velocità iniziale viene usata nel primo passaggio, mediante lo sviluppo al secondo ordine della soluzione.</string>
     <string name="explain_calculus_pde_step_boundary">I valori al contorno %1$s e %2$s sono mantenuti agli estremi a ogni passaggio, così le condizioni al contorno sono soddisfatte esattamente.</string>
-    <string name="explain_calculus_pde_step_approximation">Il risultato è un\'approssimazione numerica; lo schema alle differenze finite ha un errore di troncamento di ordine Δx² nello spazio.</string>
+    <string name="explain_calculus_pde_step_approximation">"Il risultato è un'approssimazione numerica; lo schema alle differenze finite ha un errore di troncamento di ordine Δt nel tempo e Δx² nello spazio (ordine Δt² nel tempo per l'equazione d'onda)."</string>
 
     <!-- Svolgimento delle PDE bidimensionali. -->
     <string name="explain_calculus_pde_step_square_grid">Il quadrato [0, %1$s]² è diviso in %2$d parti uguali in ogni direzione, quindi h = %3$s.</string>
     <string name="explain_calculus_pde_step_average_laplace">In ogni punto interno l\'equazione dice che il valore è la media dei quattro vicini.</string>
-    <string name="explain_calculus_pde_step_average_poisson">In ogni punto interno l\'equazione dice che il valore è la media dei quattro vicini, meno la sorgente in quel punto.</string>
-    <string name="explain_calculus_pde_step_relaxation">Il rilassamento è stato ripetuto finché la variazione massima tra cicli successivi non è scesa sotto %1$s, dopo %2$d cicli.</string>
+    <string name="explain_calculus_pde_step_average_poisson">"In ogni punto interno l'equazione dice che il valore è la media dei quattro vicini, meno h²·f/4 lì (f è la sorgente in quel punto)."</string>
+    <string name="explain_calculus_pde_step_relaxation">Il rilassamento è stato ripetuto finché la più grande variazione di un singolo punto in una passata è scesa sotto %1$s, dopo %2$d passate.</string>
     <string name="explain_calculus_pde_step_steady_approximation">Il risultato è un\'approssimazione numerica dello stato stazionario.</string>
+    <string name="explain_calculus_work_roots_verified">"Ogni intervallo è raffinato per bisezione e un candidato è accettato solo quando la funzione è effettivamente vicina a zero in quel punto — un polo che cambia semplicemente segno non è una radice."</string>
+    <string name="explain_calculus_work_roots_tangent">"Le radici tangenti (dove il grafico tocca lo zero senza attraversarlo) e le radici sul bordo del dominio vengono cercate separatamente."</string>
+    <string name="explain_calculus_work_roots_none_resolution">"Nessuna radice trovata in questo intervallo con una risoluzione di scansione di %1$s — prova un intervallo più ampio o più stretto attorno a una radice tangente sospetta."</string>
+    <string name="explain_calculus_work_roots_zero_segment">"%1$s è zero in ogni punto campionato tra %2$s e %3$s (identicamente zero lì), quindi è rappresentato da tali estremi, non una volta per campione."</string>
+    <string name="explain_calculus_work_series_convergence_unknown">La convergenza della serie infinita non è stata determinata.</string>
+    <string name="explain_calculus_work_extrema_endpoints_tested">"Anche gli estremi dell'intervallo vengono valutati e riportati quando danno il valore maggiore o minore trovato."</string>
+    <string name="explain_calculus_work_extrema_found_endpoints">"Trovati %1$d punti, compresi gli estremi dell'intervallo."</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.calcsuite.updater
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -111,6 +112,44 @@ class ReleaseInfoTest {
         )!!
         assertNull("no package is chosen", release.preferredApk())
         assertTrue("the release is known to be ambiguous", release.hasAmbiguousApk())
+    }
+
+    // 28-F4: two installable APKs that both name the version (per-ABI
+    // splits) are refused instead of first-match guessing.
+    @Test fun severalVersionNamedPackagesAreNotGuessed() {
+        val release = ReleaseParser.parse(
+            """
+            {
+              "tag_name": "v3.0.2",
+              "name": "Calculator Suite 3.0.2",
+              "assets": [
+                {"name": "CalcSuite-3.0.2-arm64.apk", "browser_download_url": "https://example.invalid/arm64.apk"},
+                {"name": "CalcSuite-3.0.2-x86_64.apk", "browser_download_url": "https://example.invalid/x86_64.apk"}
+              ]
+            }
+            """.trimIndent(),
+        )!!
+        assertNull("an ambiguous multi-APK release chooses nothing", release.preferredApk())
+        assertTrue("the release is known to be ambiguous", release.hasAmbiguousApk())
+    }
+
+    // 28-F4 companion: one installable APK beside an ignored debug build
+    // still resolves (the debug filter runs before the ambiguity check).
+    @Test fun oneInstallableBesideIgnoredBuildsStillResolves() {
+        val release = ReleaseParser.parse(
+            """
+            {
+              "tag_name": "v3.0.2",
+              "name": "Calculator Suite 3.0.2",
+              "assets": [
+                {"name": "CalcSuite-3.0.2.apk", "browser_download_url": "https://example.invalid/app.apk"},
+                {"name": "CalcSuite-3.0.2-debug.apk", "browser_download_url": "https://example.invalid/debug.apk"}
+              ]
+            }
+            """.trimIndent(),
+        )!!
+        assertEquals("CalcSuite-3.0.2.apk", release.preferredApk()?.name)
+        assertFalse("a resolved release is not ambiguous", release.hasAmbiguousApk())
     }
 
     @Test fun aReleaseWithoutFilesHasNoPackage() {

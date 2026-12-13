@@ -30,6 +30,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,14 +83,26 @@ fun AiSolveScreen(
 
     // The reading that is being corrected, when the dialog is open.
     var correcting by remember { mutableStateOf<com.calcsuite.ai.tool.AiInterpretation?>(null) }
+    // 25-F22: a corrected run has been started from the dialog. The dialog
+    // stays open (with the edits in it) until that run has succeeded; a
+    // failed run shows its error in the dialog instead of losing the edits.
+    var correctionRun by remember { mutableStateOf(false) }
+    LaunchedEffect(correcting, state.working, state.error) {
+        if (correcting != null && correctionRun && !state.working && state.error == null) {
+            correcting = null
+            correctionRun = false
+        }
+    }
 
     // The photograph is taken with the camera the phone has, so no camera
     // permission is needed and the phone's own camera app does the work.
-    var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
+    // 25-F21: saveable, so the URI survives process death while the camera
+    // app is in front; the callback also falls back to the camera file.
+    var pendingCameraUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     val camera = rememberLauncherForActivityResult(
         ActivityResultContracts.TakePicture(),
     ) { taken ->
-        val uri = pendingCameraUri
+        val uri = pendingCameraUri ?: AiCameraUri.existing(context)
         pendingCameraUri = null
         if (taken && uri != null) viewModel.setImage(uri)
     }
@@ -260,8 +273,19 @@ fun AiSolveScreen(
                     onCopy = { onCopy(headline) },
                     nested = true,
                 )
+                // 25-F35 (Low): the engine form is suppressed only when it
+                // repeats the user's expression argument — named by the
+                // tool's spec, not whatever happens to be first in the
+                // arguments map — or when it merely repeats the headline.
+                val expressionArgument = state.confirmed?.let { confirmed ->
+                    AiToolRegistry.byId(confirmed.toolId)
+                        ?.arguments
+                        ?.firstOrNull { it.name == "expression" }
+                        ?.let { confirmed.arguments[it.name] }
+                }
                 if (outcome.expression.isNotBlank() &&
-                    outcome.expression != state.confirmed?.arguments?.values?.firstOrNull()
+                    outcome.expression != expressionArgument &&
+                    outcome.expression != outcome.headline
                 ) {
                     Column {
                         Text(
@@ -319,9 +343,14 @@ fun AiSolveScreen(
             CorrectInputsDialog(
                 toolId = reading.toolId.orEmpty(),
                 arguments = reading.arguments,
-                onDismiss = { correcting = null },
-                onRun = { edited ->
+                error = state.error?.let { localizedAiRuntimeMessage(it) },
+                running = state.working,
+                onDismiss = {
                     correcting = null
+                    correctionRun = false
+                },
+                onRun = { edited ->
+                    correctionRun = true
                     viewModel.runAgain(reading.toolId.orEmpty(), edited)
                 },
             )

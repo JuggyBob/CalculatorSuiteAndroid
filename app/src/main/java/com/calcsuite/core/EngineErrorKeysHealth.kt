@@ -14,6 +14,7 @@ object EngineErrorKeysHealth {
     const val BMI_HEIGHT_OUT_OF_RANGE = "error_health_bmi_height_out_of_range"
     const val BMI_BODY_MASS_NOT_POSITIVE = "error_health_bmi_body_mass_not_positive"
     const val BMI_BODY_MASS_OUT_OF_RANGE = "error_health_bmi_body_mass_out_of_range"
+    const val BMI_INCHES_UNDER_TWELVE = "error_health_bmi_inches_under_twelve"
 
     // Body fat (engine BodyFatEngine)
     const val BODYFAT_HEIGHT_NOT_POSITIVE = "error_health_bodyfat_height_not_positive"

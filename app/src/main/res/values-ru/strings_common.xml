@@ -13,7 +13,6 @@
     <string name="common_selected_cd">Выбрано</string>
     <string name="common_close">Закрыть</string>
     <string name="common_invalid_number">Введите корректное число</string>
-    <string name="common_number_out_of_range">Число вне поддерживаемого диапазона</string>
     <string name="common_storage_error">Не удалось сохранить или прочитать настройки. Проверьте свободное место; возможно, используются значения по умолчанию.</string>
     <string name="common_history_corrupt">Сохранённую историю не удалось прочитать. Перед заменой сохранена резервная копия; новое вычисление начнёт пустую историю.</string>
 

@@ -93,9 +93,9 @@ fun MeasureTheoryContent(args: ToolArgs) {
 
     when (section) {
         "Sets and measures" -> SetsSection(args)
-        "Countable additivity" -> AdditivitySection()
-        "The two integrals" -> IntegralsSection()
-        else -> NullSetsSection()
+        "Countable additivity" -> AdditivitySection(args)
+        "The two integrals" -> IntegralsSection(args)
+        else -> NullSetsSection(args)
     }
 }
 
@@ -143,9 +143,16 @@ private fun SetsSection(args: ToolArgs) {
     }
     val result = MeasureEngine.union(a, b)
 
+    val unionLabel = stringResource(R.string.tools_advanced_measure_result_union_measure)
+    val unionValue = formatReal(result.unionMeasure)
     ResultCard(
-        label = stringResource(R.string.tools_advanced_measure_result_union_measure),
-        value = formatReal(result.unionMeasure),
+        label = unionLabel,
+        value = unionValue,
+        onSave = {
+            args.onRecord.record(
+                unionLabel, unionValue, mapOf("first" to first, "second" to second),
+            )
+        },
         caption = stringResource(
             R.string.tools_advanced_measure_union_caption,
             result.union.render(),
@@ -225,16 +232,31 @@ private fun SetsSection(args: ToolArgs) {
  * Countable additivity, with the geometric series.
  */
 @Composable
-private fun AdditivitySection() {
-    var ratio by rememberSaveable { mutableStateOf("0.5") }
-    val r = ratio.trim().toDoubleOrNull() ?: 0.5
+private fun AdditivitySection(args: ToolArgs) {
+    var ratio by rememberSaveable { mutableStateOf(args.prefill("ratio") ?: "0.5") }
+    val parsedRatio = ratio.trim().toDoubleOrNull()
+    val r = parsedRatio ?: 0.5
     val first = 0.5
     val intervalTerms = 12
     val series = MeasureEngine.geometricSum(first, r, 20)
+    // 10-3: geometricIntervals now throws on negative/non-finite lengths.
+    // A negative ratio makes an alternating signed series, which no laying
+    // of interval lengths can picture, so only call it when it is safe.
+    val ratioFinite = parsedRatio == null || r.isFinite()
+    val lengthsFinite = run {
+        var len = first
+        var ok = ratioFinite
+        repeat(intervalTerms) {
+            if (!len.isFinite()) ok = false
+            len *= r
+        }
+        ok
+    }
+    val showIntervals = ratioFinite && r >= 0.0 && lengthsFinite
     // The rows must model the same series as the displayed sum and limit;
     // a fixed ratio of ½ here would contradict any other value of r.
-    val intervals = remember(r) {
-        MeasureEngine.geometricIntervals(intervalTerms, first, r)
+    val intervals = remember(r, showIntervals) {
+        if (showIntervals) MeasureEngine.geometricIntervals(intervalTerms, first, r) else emptyList()
     }
     val set = RealSet.fromIntervals(intervals)
     val total = set.measure
@@ -247,9 +269,14 @@ private fun AdditivitySection() {
         )
     }
 
+    val seriesLabel = stringResource(R.string.tools_advanced_measure_result_series_sum)
+    val seriesValue = formatReal(series.limit)
     ResultCard(
-        label = stringResource(R.string.tools_advanced_measure_result_series_sum),
-        value = formatReal(series.limit),
+        label = seriesLabel,
+        value = seriesValue,
+        onSave = {
+            args.onRecord.record(seriesLabel, seriesValue, mapOf("ratio" to ratio))
+        },
         caption = stringResource(
             R.string.tools_advanced_measure_series_caption,
             formatReal(r),
@@ -259,14 +286,26 @@ private fun AdditivitySection() {
         label = stringResource(R.string.tools_advanced_measure_result_partial_sums),
         value = series.partialSums.take(6).joinToString(", ") { formatReal(it) },
     )
-    ResultRow(
-        label = stringResource(R.string.tools_advanced_measure_result_total_length),
-        value = formatReal(total),
-    )
-    ResultRow(
-        label = stringResource(R.string.tools_advanced_measure_result_set_measure),
-        value = formatReal(set.measure),
-    )
+    if (showIntervals) {
+        ResultRow(
+            label = stringResource(R.string.tools_advanced_measure_result_total_length),
+            value = formatReal(total),
+        )
+        ResultRow(
+            label = stringResource(R.string.tools_advanced_measure_result_set_measure),
+            value = formatReal(set.measure),
+        )
+    } else {
+        InfoNote(
+            text = if (r < 0.0) {
+                "No interval total is shown: the terms alternate in sign, so " +
+                    "this signed sum is not a sum of lengths."
+            } else {
+                "No interval total is shown: the ratio is not finite, or the " +
+                    "interval lengths overflow."
+            },
+        )
+    }
 
     ExplanationCards(
         Explanation(
@@ -278,27 +317,69 @@ private fun AdditivitySection() {
                 "The sets have to be disjoint; otherwise the overlaps are counted twice.",
                 "The series has to converge for the sum to be a number.",
             ),
-            method = "Each interval starts where the previous one ended and is the " +
-                "entered ratio times as long as the one before it. The total of their " +
-                "lengths is compared with the sum of the series.",
+            method = if (showIntervals) {
+                "Each interval starts where the previous one ended and is the " +
+                    "entered ratio times as long as the one before it. The total of their " +
+                    "lengths is compared with the sum of the series."
+            } else if (r < 0.0) {
+                "The signed terms are added in the partial sums, but a negative " +
+                    "term cannot be the length of an interval, so no intervals are " +
+                    "laid side by side for this ratio. The total-of-lengths picture " +
+                    "applies only when every term is nonnegative."
+            } else {
+                "No intervals are laid side by side for this ratio, so there is " +
+                    "no total of lengths to compare with the series."
+            },
             steps = listOf(
                 "The partial sums of the series are " +
                     series.partialSums.take(5).joinToString(", ") { formatReal(it) } + " …",
-                "They approach ${formatReal(series.limit)}.",
-                "The twelve intervals that are laid side by side have a total length of " +
-                    formatReal(total) + ".",
+                if (abs(r) < 1.0) {
+                    "They approach ${formatReal(series.limit)}."
+                } else {
+                    "The terms do not shrink, so the partial sums do not approach a limit."
+                },
+                if (showIntervals) {
+                    "The twelve intervals that are laid side by side have a total length of " +
+                        formatReal(total) + "."
+                } else {
+                    "No interval total is shown: this signed sum is not a sum of lengths."
+                },
             ),
-            interpretation = "The intervals do not overlap, so their measures add up, " +
-                "and as more intervals are added their total approaches the limit of " +
-                "the partial sums. That is countable additivity at work.",
-            verification = "The total length shown is the sum of the first twelve " +
-                "terms, that is, the matching partial sum of the series.",
+            interpretation = if (showIntervals) {
+                "The intervals do not overlap, so their measures add up, " +
+                    "and as more intervals are added their total approaches the limit of " +
+                    "the partial sums. That is countable additivity at work."
+            } else if (r < 0.0 && abs(r) < 1.0) {
+                "For a ratio between 0 and 1, disjoint interval lengths add up " +
+                    "to the partial sums and approach the limit — countable " +
+                    "additivity at work. With a negative ratio the partial sums " +
+                    "still approach the limit, but by cancellation between " +
+                    "positive and negative terms, which a measure of a set " +
+                    "(always nonnegative) cannot picture."
+            } else {
+                "A measure is always nonnegative, so a signed or divergent " +
+                    "series cannot be pictured as a total of interval lengths."
+            },
+            verification = if (showIntervals) {
+                "The total length shown is the sum of the first twelve " +
+                    "terms, that is, the matching partial sum of the series."
+            } else {
+                "The partial sums shown were computed term by term from the " +
+                    "signed series. Do not compare them with a total length: for " +
+                    "0 <= ratio < 1 the total of the first twelve interval " +
+                    "lengths is the matching partial sum, and outside that " +
+                    "range there is no such total."
+            },
             limitations = "This is one particular example. The general statement needs " +
                 "a measure on a whole class of sets, which is not built here.",
-            l10n = AdvancedExplanationL10n.measureAdditivity(
-                series.partialSums.take(5).joinToString(", ") { formatReal(it) },
-                formatReal(series.limit), formatReal(total),
-            ),
+            l10n = if (showIntervals) {
+                AdvancedExplanationL10n.measureAdditivity(
+                    series.partialSums.take(5).joinToString(", ") { formatReal(it) },
+                    formatReal(series.limit), formatReal(total),
+                )
+            } else {
+                null
+            },
         ),
     )
 }
@@ -307,7 +388,7 @@ private fun AdditivitySection() {
  * The Riemann sums, and what they say about whether the integral exists.
  */
 @Composable
-private fun IntegralsSection() {
+private fun IntegralsSection(args: ToolArgs) {
     var kind by rememberSaveable { mutableStateOf("Thomae") }
     val function: (Double) -> Double? = remember(kind) {
         when (kind) {
@@ -351,9 +432,14 @@ private fun IntegralsSection() {
         return
     }
 
+    val sumsLabel = stringResource(R.string.tools_advanced_measure_result_lower_upper_sums)
+    val sumsValue = "L = ${formatReal(sums.lower)}   U = ${formatReal(sums.upper)}"
     ResultCard(
-        label = stringResource(R.string.tools_advanced_measure_result_lower_upper_sums),
-        value = "L = ${formatReal(sums.lower)}   U = ${formatReal(sums.upper)}",
+        label = sumsLabel,
+        value = sumsValue,
+        onSave = {
+            args.onRecord.record(sumsLabel, sumsValue, mapOf("kind" to kind))
+        },
         caption = pluralStringResource(
             R.plurals.tools_advanced_measure_subintervals_caption,
             sums.samples,
@@ -420,8 +506,8 @@ private fun IntegralsSection() {
  * Null sets and almost-everywhere equality.
  */
 @Composable
-private fun NullSetsSection() {
-    var spikes by rememberSaveable { mutableStateOf("0.5") }
+private fun NullSetsSection(args: ToolArgs) {
+    var spikes by rememberSaveable { mutableStateOf(args.prefill("spikes") ?: "0.5") }
     val points = spikes.split(",").map { it.trim().toDoubleOrNull() }.filterNotNull()
     val function = remember(points) { MeasureEngine.spikeFunction(points) }
     val sums = remember(points) { MeasureEngine.riemannSums(function, 0.0, 1.0, 200, 4) }
@@ -441,9 +527,14 @@ private fun NullSetsSection() {
         )
     }
 
+    val integralLabel = stringResource(R.string.tools_advanced_measure_result_integral)
+    val integralValue = formatReal(MeasureEngine.finitePointSpikeIntegral(points))
     ResultCard(
-        label = stringResource(R.string.tools_advanced_measure_result_integral),
-        value = formatReal(MeasureEngine.finitePointSpikeIntegral(points)),
+        label = integralLabel,
+        value = integralValue,
+        onSave = {
+            args.onRecord.record(integralLabel, integralValue, mapOf("spikes" to spikes))
+        },
         caption = stringResource(R.string.tools_advanced_measure_integral_caption),
     )
     ResultRow(

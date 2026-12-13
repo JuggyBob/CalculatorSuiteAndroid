@@ -38,6 +38,7 @@ import com.calcsuite.ui.i18n.AlgebraDeviceExplanationProse
 import com.calcsuite.ui.i18n.localizedAlgebraNotes
 import com.calcsuite.ui.i18n.localizedAlgebraString
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import java.math.BigDecimal
 import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -69,16 +70,16 @@ fun RatioToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val context = LocalContext.current
 
-    var modeName by rememberSaveable { mutableStateOf(RatioMode.Simplify.name) }
+    var modeName by rememberSaveable { mutableStateOf(RatioMode.entries.firstOrNull { it.name == args.prefill("mode") }?.name ?: RatioMode.Simplify.name) }
     val mode = RatioMode.valueOf(modeName)
-    var ratio by rememberSaveable { mutableStateOf("12 : 18") }
-    var secondRatio by rememberSaveable { mutableStateOf("2 : 3") }
-    var factor by rememberSaveable { mutableStateOf("10") }
-    var total by rememberSaveable { mutableStateOf("100") }
-    var decimals by rememberSaveable { mutableStateOf("2") }
-    var knownIndex by rememberSaveable { mutableStateOf("1") }
-    var knownValue by rememberSaveable { mutableStateOf("40") }
-    var unknownIndex by rememberSaveable { mutableStateOf("2") }
+    var ratio by rememberSaveable { mutableStateOf(args.prefill("ratio") ?: "12 : 18") }
+    var secondRatio by rememberSaveable { mutableStateOf(args.prefill("secondRatio") ?: "2 : 3") }
+    var factor by rememberSaveable { mutableStateOf(args.prefill("factor") ?: "10") }
+    var total by rememberSaveable { mutableStateOf(args.prefill("total") ?: "100") }
+    var decimals by rememberSaveable { mutableStateOf(args.prefill("decimals") ?: "2") }
+    var knownIndex by rememberSaveable { mutableStateOf(args.prefill("knownIndex") ?: "1") }
+    var knownValue by rememberSaveable { mutableStateOf(args.prefill("knownValue") ?: "40") }
+    var unknownIndex by rememberSaveable { mutableStateOf(args.prefill("unknownIndex") ?: "2") }
 
     fun num(v: BigDecimal) = fmt.num(v, precision = maxOf(fmt.precision, 10))
 
@@ -373,6 +374,8 @@ fun RatioToolScreen(args: ToolArgs) {
             ),
             selected = modeName,
             onSelect = { modeName = it },
+            // 20-F03: every segmented row carries its group label.
+            label = stringResource(R.string.tools_algebra_mode),
         )
 
         when (mode) {
@@ -485,9 +488,20 @@ fun RatioToolScreen(args: ToolArgs) {
             copyValue = outcome.copyValue,
             onSave = outcome.copyValue?.let { text ->
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         "${ratioModeLabel(context, mode)}: ${if (mode == RatioMode.Combine || mode == RatioMode.Compare) "$ratio vs $secondRatio" else ratio}",
                         text,
+                        mapOf(
+                            "mode" to modeName,
+                            "ratio" to ratio,
+                            "secondRatio" to secondRatio,
+                            "factor" to factor,
+                            "total" to total,
+                            "decimals" to decimals,
+                            "knownIndex" to knownIndex,
+                            "knownValue" to knownValue,
+                            "unknownIndex" to unknownIndex,
+                        ),
                     )
                 }
             },

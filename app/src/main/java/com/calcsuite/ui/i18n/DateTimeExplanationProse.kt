@@ -13,6 +13,7 @@ object DateTimeExplanationProse {
         Regex("""^In\ (.+?)\ the\ calendar\ result\ is\ (.+?)\ of\ real\ time,\ while\ the\ fixed\-duration\ result\ is\ (.+?)\ after\ the\ start\ \(DST\ transition\ inside\ the\ interval\)\.$""") to { LocalizedText("""explain_datetime_datemath_note_dst""", listOf(it.groupValues[1], it.groupValues[2], it.groupValues[3])) },
         Regex("""^In\ (.+?)\ the\ calendar\ result\ and\ the\ fixed\-duration\ result\ coincide\ \(no\ DST\ transition\ in\ the\ interval\)\.$""") to { LocalizedText("""explain_datetime_datemath_note_coincide""", listOf(it.groupValues[1])) },
         Regex("""^The\ next\ birthday\ falls\ in\ (.+?)\.$""") to { LocalizedText("""explain_datetime_age_note_next_year""", listOf(it.groupValues[1])) },
+        Regex("""^The start local time (.+?) does not exist in (.+?) during the spring-forward gap; it was resolved forward when computing the elapsed and fixed-duration comparison\.$""") to { LocalizedText("""explain_datetime_datemath_note_start_gap""", listOf(it.groupValues[1], it.groupValues[2])) },
     )
 
     fun text(english: String): LocalizedText? {
@@ -32,6 +33,8 @@ object DateTimeExplanationProse {
             """Weeks and days split the total elapsed days (weeks = days / 7, remainder = days % 7).""" -> LocalizedText("""explain_datetime_interval_note_weeks""")
             """Business days count Monday–Friday dates from the start (inclusive) to the end (exclusive), with no holiday calendar; public holidays are not subtracted.""" -> LocalizedText("""explain_datetime_interval_note_business""")
             """The two moments are identical, so every difference is zero.""" -> LocalizedText("""explain_datetime_interval_note_same""")
+            """Months are counted by the day of month: a month starting on the 29th, 30th or 31st completes only when that day-of-month is reached again, so 31 January to 28 February is 0 completed months (28 days).""" -> LocalizedText("""explain_datetime_month_end_note""")
+            """Times are treated as local wall-clock values with no time zone, so a daylight-saving change inside the interval is not applied (a spring-forward day counts as 24 hours, not 23).""" -> LocalizedText("""explain_datetime_interval_note_dst""")
             """The calendar interval and the total elapsed days differ here because the times of day are not both midnight.""" -> LocalizedText("""explain_datetime_interval_note_times""")
             """Months are calendar months (28–31 days), so the year/month part of the calendar interval does not add up to a whole number of fixed-length months.""" -> LocalizedText("""explain_datetime_interval_note_months""")
             else -> null

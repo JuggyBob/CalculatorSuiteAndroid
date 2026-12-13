@@ -107,31 +107,46 @@ class CircuitPresetRepository(context: Context) {
             }
         }
 
-    /** Rename in place by id, keeping the circuit and both original times. */
+    /**
+     * Rename in place by id, keeping the circuit and both original times.
+     * 26-F14 (Low): a missing id is a failure, not a no-op success — if the
+     * preset was deleted or skipped between list load and rename, the caller
+     * must hear DECODE instead of being told the rename saved.
+     */
     suspend fun rename(id: String, name: String, now: Long): PresetWriteResult =
         write { _, current ->
-            val index = current.indexOfFirst { it.id == id }
-            if (index < 0) {
-                current
-            } else {
-                val old = current[index]
-                listOf(old.copy(name = PresetNames.normalize(name), updatedAt = now)) +
-                    current.filterIndexed { i, _ -> i != index }
-            }
+            PresetDocument.renamed(current, id, name, now)
+                ?: throw MissingPresetException()
         }
 
     /** Remove one record by id. Other records keep their order. */
     suspend fun remove(id: String): PresetWriteResult =
         write { _, current -> current.filterNot { it.id == id } }
 
+    // 26-F2 leftover (Low): clear/discardBackup were bare store.edit calls,
+    // so a disk or DataStore failure escaped as a crash. They now degrade
+    // like HistoryRepository's writes; cancellation always propagates.
+    private suspend fun editSafely(block: (MutablePreferences) -> Unit) {
+        try {
+            store.edit { prefs -> block(prefs) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Degrade: keep the app running with the presets it already has.
+        }
+    }
+
+    /** Raised inside a write transaction when a rename target is absent (26-F14). */
+    private class MissingPresetException : Exception("preset not found")
+
     /** Test/setup helper: forget every preset and any quarantined copy. */
-    suspend fun clear() = store.edit { prefs ->
+    suspend fun clear() = editSafely { prefs ->
         prefs.remove(KEY_PRESETS)
         prefs.remove(KEY_PRESETS_BACKUP)
     }
 
     /** Discards the quarantined copy after the person has been warned. */
-    suspend fun discardBackup() = store.edit { prefs -> prefs.remove(KEY_PRESETS_BACKUP) }
+    suspend fun discardBackup() = editSafely { prefs -> prefs.remove(KEY_PRESETS_BACKUP) }
 
     /**
      * One atomic read-modify-write. Callers serialize these with a Mutex so a
@@ -149,6 +164,13 @@ class CircuitPresetRepository(context: Context) {
         store.edit { prefs ->
             val raw = prefs[KEY_PRESETS] ?: ""
             val decoded = PresetDocument.decodeChecked(raw)
+            // 26-F5 (Low): a damaged document too large to quarantine must
+            // not be overwritten with no copy at all; leave the main key
+            // untouched and report the decode failure.
+            if (PresetDocument.blocksReplacement(decoded, raw)) {
+                result = PresetWriteResult.Failed(PresetError.DECODE)
+                return@edit
+            }
             PresetDocument.quarantineFor(decoded, raw)?.let { prefs[KEY_PRESETS_BACKUP] = it }
             val current = (decoded as? PresetDecode.Valid)?.presets.orEmpty()
             val updated = transform(prefs, current)
@@ -163,6 +185,9 @@ class CircuitPresetRepository(context: Context) {
         result
     } catch (cancelled: CancellationException) {
         throw cancelled
+    } catch (_: MissingPresetException) {
+        // 26-F14 (Low): the rename target was not in the stored list.
+        PresetWriteResult.Failed(PresetError.DECODE)
     } catch (_: Exception) {
         PresetWriteResult.Failed(PresetError.IO)
     }
@@ -188,6 +213,23 @@ object PresetWriteAdmission {
         // here would report success for a preset that silently disappears.
         if (presets.any { !PresetLimits.encodedWithinLimit(it.encoded) }) return PresetError.SIZE
         if (!PresetLimits.jsonWithinLimit(PresetDocument.encode(presets))) return PresetError.SIZE
+        // Rows a read would skip must never be admitted, or a write would
+        // report Saved for a preset that vanishes on reload. Duplicate ids
+        // are skipped by the decoder, so they are refused here too.
+        if (presets.map { it.id }.distinct().size != presets.size) return PresetError.DECODE
+        if (presets.any {
+                !PresetDocument.isValidRecord(
+                    it.id,
+                    it.toolId,
+                    PresetNames.normalize(it.name),
+                    it.encoded,
+                    it.createdAt,
+                    it.updatedAt,
+                )
+            }
+        ) {
+            return PresetError.DECODE
+        }
         return null
     }
 }
@@ -272,23 +314,64 @@ object PresetDocument {
     fun quarantineFor(decoded: PresetDecode, raw: String): String? =
         quarantineRaw(raw).takeIf { needsQuarantine(decoded) }
 
+    /**
+     * 26-F5 (Low): true when [decoded] is damaged but [raw] is too large to
+     * quarantine ([PresetLimits.MAX_BACKUP_RAW_LENGTH]). Replacing the main
+     * key anyway would erase the oversized document with no copy anywhere.
+     */
+    fun blocksReplacement(decoded: PresetDecode, raw: String): Boolean =
+        needsQuarantine(decoded) && raw.isNotBlank() && quarantineRaw(raw) == null
+
+    /**
+     * 26-F14 (Low): the renamed list, or null when no preset has [id].
+     * The renamed row keeps its circuit and creation time, takes the
+     * normalised [name] and [now] as its update time, and moves to the front.
+     */
+    fun renamed(
+        presets: List<CircuitPreset>,
+        id: String,
+        name: String,
+        now: Long,
+    ): List<CircuitPreset>? {
+        val index = presets.indexOfFirst { it.id == id }
+        if (index < 0) return null
+        val old = presets[index]
+        return listOf(old.copy(name = PresetNames.normalize(name), updatedAt = now)) +
+            presets.filterIndexed { i, _ -> i != index }
+    }
+
     /** Only well-formed records survive; null means skip this one. */
     private fun readPreset(obj: JSONObject): CircuitPreset? {
         val id = obj.optString("id")
-        if (id.isBlank() || id.length > 128) return null
         val toolId = obj.optString("toolId")
-        if (!CircuitLimits.isValidToolId(toolId)) return null
         val name = PresetNames.normalize(obj.optString("name"))
-        if (name.isEmpty() || name.length > PresetLimits.MAX_NAME_LENGTH) return null
-        if (name.any { Character.isISOControl(it) }) return null
         val encoded = obj.optString("encoded")
-        if (encoded.isBlank() || !PresetLimits.encodedWithinLimit(encoded)) return null
         val createdAt = obj.optLong("createdAt", -1L)
         val updatedAt = obj.optLong("updatedAt", -1L)
-        if (createdAt !in 1L..MAX_PLAUSIBLE_TIMESTAMP) return null
-        if (updatedAt !in 1L..MAX_PLAUSIBLE_TIMESTAMP) return null
+        if (!isValidRecord(id, toolId, name, encoded, createdAt, updatedAt)) return null
         return CircuitPreset(id, toolId, name, encoded, createdAt, updatedAt)
     }
+
+    /**
+     * The field rules a stored record must satisfy to survive a read, with
+     * [name] already normalised. Shared by [readPreset] and write admission
+     * so a write can never persist a row the next read would skip.
+     */
+    fun isValidRecord(
+        id: String,
+        toolId: String,
+        name: String,
+        encoded: String,
+        createdAt: Long,
+        updatedAt: Long,
+    ): Boolean =
+        id.isNotBlank() && id.length <= 128 &&
+            CircuitLimits.isValidToolId(toolId) &&
+            name.isNotEmpty() && name.length <= PresetLimits.MAX_NAME_LENGTH &&
+            name.none { Character.isISOControl(it) } &&
+            encoded.isNotBlank() && PresetLimits.encodedWithinLimit(encoded) &&
+            createdAt in 1L..MAX_PLAUSIBLE_TIMESTAMP &&
+            updatedAt in 1L..MAX_PLAUSIBLE_TIMESTAMP
 
     /** Roughly year 5138; anything beyond this is a damaged timestamp. */
     private const val MAX_PLAUSIBLE_TIMESTAMP = 100_000_000_000_000L

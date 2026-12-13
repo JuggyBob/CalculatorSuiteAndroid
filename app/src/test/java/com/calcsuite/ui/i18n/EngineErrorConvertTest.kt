@@ -118,6 +118,18 @@ class EngineErrorConvertTest {
             EngineErrorKeysConvert.CONVERT_COOKING_DENSITY_NOT_POSITIVE,
             "Density must be greater than zero",
         )
+        // Batch I (from batch-F-slice12): the negative-amount refusal now
+        // carries its own key on both the plain and density paths.
+        assertMigrated(
+            CookingEngine.convert(BigDecimal("-1"), "mL", "L"),
+            EngineErrorKeysConvert.CONVERT_COOKING_AMOUNT_NEGATIVE,
+            "Amount must not be negative",
+        )
+        assertMigrated(
+            CookingEngine.convertWithDensity(BigDecimal("-1"), "cup_us", "g", BigDecimal.ONE),
+            EngineErrorKeysConvert.CONVERT_COOKING_AMOUNT_NEGATIVE,
+            "Amount must not be negative",
+        )
     }
 
     @Test

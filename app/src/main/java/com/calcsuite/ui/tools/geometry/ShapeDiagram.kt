@@ -110,24 +110,87 @@ private fun DrawScope.drawRectangle(ctx: DiagramCtx) {
     dimension(ctx, Offset(left + width, top), Offset(left + width, top + height), ctx.text("h", "height"), LabelSide.RIGHT)
 }
 
+/**
+ * 29-5: fits world points (y up) into the frame, preserving entered
+ * proportions. Returns screen points in the same order.
+ */
+internal fun fitWorldPoints(
+    f: DiagramFrame,
+    world: List<Pair<Double, Double>>,
+    availWidth: Float = f.width * 0.84f,
+    availHeight: Float = f.height * 0.80f,
+): List<Offset> {
+    val minX = world.minOf { it.first }
+    val maxX = world.maxOf { it.first }
+    val minY = world.minOf { it.second }
+    val maxY = world.maxOf { it.second }
+    val spanX = (maxX - minX).takeIf { it > 1e-9 } ?: 1.0
+    val spanY = (maxY - minY).takeIf { it > 1e-9 } ?: 1.0
+    val scale = minOf(availWidth / spanX.toFloat(), availHeight / spanY.toFloat())
+    val centreX = (minX + maxX) / 2.0
+    val centreY = (minY + maxY) / 2.0
+    return world.map { (x, y) ->
+        Offset(f.cx + ((x - centreX) * scale).toFloat(), f.cy - ((y - centreY) * scale).toFloat())
+    }
+}
+
 private fun DrawScope.drawTriangleBaseHeight(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val apex = Offset(f.cx, f.top + 6f)
-    val left = Offset(f.left + 10f, f.bottom - 18f)
-    val right = Offset(f.right - 10f, f.bottom - 18f)
+    // 29-5: apex offset is not determined by base+height, so it is centred;
+    // the base:height proportion (and thus the drawn height) is the entered one.
+    val b = ctx.number("b")
+    val h = ctx.number("h")
+    val apex: Offset
+    val left: Offset
+    val right: Offset
+    if (b != null && h != null) {
+        val points = fitWorldPoints(
+            f,
+            listOf(0.0 to 0.0, b.toDouble() to 0.0, b.toDouble() / 2.0 to h.toDouble()),
+        )
+        left = points[0]; right = points[1]; apex = points[2]
+    } else {
+        apex = Offset(f.cx, f.top + 6f)
+        left = Offset(f.left + 10f, f.bottom - 18f)
+        right = Offset(f.right - 10f, f.bottom - 18f)
+    }
     fillAndStroke(ctx, shapePath(listOf(apex, left, right)))
-    val foot = Offset(f.cx, left.y)
+    val foot = Offset(apex.x, left.y)
     guideLine(apex, foot, ctx.palette.guide)
     rightAngleMark(foot, apex, right, ctx.palette.guide)
-    label(ctx, ctx.text("h", "height"), Offset(f.cx, (apex.y + foot.y) / 2f), LabelSide.RIGHT)
+    label(ctx, ctx.text("h", "height"), Offset(apex.x, (apex.y + foot.y) / 2f), LabelSide.RIGHT)
     dimension(ctx, left, right, ctx.text("b", "base"), LabelSide.BELOW)
 }
 
 private fun DrawScope.drawTriangleSides(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val apex = Offset(f.cx, f.top + 6f)
-    val left = Offset(f.left + 12f, f.bottom - 18f)
-    val right = Offset(f.right - 12f, f.bottom - 18f)
+    // 29-5: place the base a on the x-axis and the apex by intersection of
+    // circles radius c (from left) and b (from right) via Heron coordinates.
+    val a = ctx.number("a")?.toDouble()
+    val b = ctx.number("b")?.toDouble()
+    val c = ctx.number("c")?.toDouble()
+    val apexX = if (a != null && b != null && c != null && a > 0.0) {
+        (a * a + c * c - b * b) / (2.0 * a)
+    } else {
+        null
+    }
+    val apexY = if (a != null && c != null && apexX != null) {
+        val rem = c * c - apexX * apexX
+        if (rem > 0.0) kotlin.math.sqrt(rem) else null
+    } else {
+        null
+    }
+    val apex: Offset
+    val left: Offset
+    val right: Offset
+    if (a != null && apexX != null && apexY != null) {
+        val points = fitWorldPoints(f, listOf(0.0 to 0.0, a to 0.0, apexX to apexY))
+        left = points[0]; right = points[1]; apex = points[2]
+    } else {
+        apex = Offset(f.cx, f.top + 6f)
+        left = Offset(f.left + 12f, f.bottom - 18f)
+        right = Offset(f.right - 12f, f.bottom - 18f)
+    }
     fillAndStroke(ctx, shapePath(listOf(apex, left, right)))
     dimension(ctx, left, right, ctx.text("a", "sideA"), LabelSide.BELOW)
     dimension(ctx, right, apex, ctx.text("b", "sideB"), LabelSide.RIGHT)
@@ -136,9 +199,29 @@ private fun DrawScope.drawTriangleSides(ctx: DiagramCtx) {
 
 private fun DrawScope.drawTriangleAngle(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val vertex = Offset(f.left + 24f, f.bottom - 20f)
-    val up = Offset(f.left + 42f, f.top + 14f)
-    val across = Offset(f.right - 14f, f.bottom - 44f)
+    // 29-5: side b along the x-axis, side a at the entered included angle.
+    val a = ctx.number("a")?.toDouble()
+    val b = ctx.number("b")?.toDouble()
+    val angleDeg = ctx.angleDegrees("angle")?.toDouble()
+    val vertex: Offset
+    val up: Offset
+    val across: Offset
+    if (a != null && b != null && angleDeg != null) {
+        val rad = Math.toRadians(angleDeg)
+        val points = fitWorldPoints(
+            f,
+            listOf(
+                0.0 to 0.0,
+                a * kotlin.math.cos(rad) to a * kotlin.math.sin(rad),
+                b to 0.0,
+            ),
+        )
+        vertex = points[0]; up = points[1]; across = points[2]
+    } else {
+        vertex = Offset(f.left + 24f, f.bottom - 20f)
+        up = Offset(f.left + 42f, f.top + 14f)
+        across = Offset(f.right - 14f, f.bottom - 44f)
+    }
     fillAndStroke(ctx, shapePath(listOf(vertex, up, across)))
     dimension(ctx, vertex, up, ctx.text("a", "sideA"), LabelSide.LEFT)
     dimension(ctx, vertex, across, ctx.text("b", "sideB"), LabelSide.BELOW)
@@ -166,20 +249,37 @@ private fun DrawScope.drawEquilateral(ctx: DiagramCtx) {
 
 private fun DrawScope.drawParallelogram(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val topY = f.top + 10f
-    val baseY = f.bottom - 16f
-    val skew = f.width * 0.15f
-    val left = f.left + 10f
-    val width = f.width - skew - 20f
-    val bottomLeft = Offset(left, baseY)
-    val bottomRight = Offset(left + width, baseY)
-    val topLeft = Offset(left + skew, topY)
-    val topRight = Offset(left + skew + width, topY)
+    // 29-5: base b, height h, slant side a; skew = sqrt(a^2 - h^2).
+    val b = ctx.number("b")?.toDouble()
+    val a = ctx.number("a")?.toDouble()
+    val h = ctx.number("h")?.toDouble()
+    val topLeft: Offset
+    val topRight: Offset
+    val bottomRight: Offset
+    val bottomLeft: Offset
+    if (b != null && a != null && h != null) {
+        val skew = kotlin.math.sqrt(maxOf(a * a - h * h, 0.0))
+        val points = fitWorldPoints(
+            f,
+            listOf(skew to h, b + skew to h, b to 0.0, 0.0 to 0.0),
+        )
+        topLeft = points[0]; topRight = points[1]; bottomRight = points[2]; bottomLeft = points[3]
+    } else {
+        val topY = f.top + 10f
+        val baseY = f.bottom - 16f
+        val skewPx = f.width * 0.15f
+        val left = f.left + 10f
+        val widthPx = f.width - skewPx - 20f
+        bottomLeft = Offset(left, baseY)
+        bottomRight = Offset(left + widthPx, baseY)
+        topLeft = Offset(left + skewPx, topY)
+        topRight = Offset(left + skewPx + widthPx, topY)
+    }
     fillAndStroke(ctx, shapePath(listOf(topLeft, topRight, bottomRight, bottomLeft)))
-    val foot = Offset(topLeft.x, baseY)
+    val foot = Offset(topLeft.x, bottomLeft.y)
     guideLine(topLeft, foot, ctx.palette.guide)
     rightAngleMark(foot, topLeft, bottomRight, ctx.palette.guide)
-    label(ctx, ctx.text("h", "height"), Offset(foot.x, (topY + baseY) / 2f), LabelSide.RIGHT)
+    label(ctx, ctx.text("h", "height"), Offset(foot.x, (topLeft.y + bottomLeft.y) / 2f), LabelSide.RIGHT)
     dimension(ctx, bottomLeft, bottomRight, ctx.text("b", "base"), LabelSide.BELOW)
     label(ctx, ctx.text("a", "side"), (bottomLeft + topLeft) / 2f, LabelSide.LEFT)
 }
@@ -207,41 +307,84 @@ private fun DrawScope.drawRhombusDiagonals(ctx: DiagramCtx) {
 
 private fun DrawScope.drawRhombusSideAngle(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    var halfWidth = f.width * 0.34f
-    var halfHeight = f.height * 0.40f
-    if (halfWidth > halfHeight * 1.2f) halfWidth = halfHeight * 1.2f
-    val center = Offset(f.cx, f.cy)
-    val top = Offset(f.cx, f.cy - halfHeight)
-    val bottom = Offset(f.cx, f.cy + halfHeight)
-    val left = Offset(f.cx - halfWidth, f.cy)
-    val right = Offset(f.cx + halfWidth, f.cy)
+    // 29-5: half-diagonals from side a and vertex angle theta at the right
+    // vertex: p = a*cos(theta/2), q = a*sin(theta/2), so the drawn angle is theta.
+    val a = ctx.number("a")?.toDouble()
+    val angleDeg = ctx.angleDegrees("angle")?.toDouble()
+    val top: Offset
+    val right: Offset
+    val bottom: Offset
+    val left: Offset
+    if (a != null && angleDeg != null) {
+        val half = Math.toRadians(angleDeg) / 2.0
+        val p = a * kotlin.math.cos(half)
+        val q = a * kotlin.math.sin(half)
+        val points = fitWorldPoints(f, listOf(0.0 to q, p to 0.0, 0.0 to -q, -p to 0.0))
+        top = points[0]; right = points[1]; bottom = points[2]; left = points[3]
+    } else {
+        var halfWidth = f.width * 0.34f
+        var halfHeight = f.height * 0.40f
+        if (halfWidth > halfHeight * 1.2f) halfWidth = halfHeight * 1.2f
+        top = Offset(f.cx, f.cy - halfHeight)
+        bottom = Offset(f.cx, f.cy + halfHeight)
+        left = Offset(f.cx - halfWidth, f.cy)
+        right = Offset(f.cx + halfWidth, f.cy)
+    }
     fillAndStroke(ctx, shapePath(listOf(top, right, bottom, left)))
     label(ctx, ctx.text("a", "side"), (top + right) / 2f, LabelSide.RIGHT)
     angleArc(right, top, bottom, f.width * 0.08f, ctx.palette.accent)
-    label(ctx, ctx.angleText("θ", "angle"), right + Offset(-f.width * 0.09f, 0f), LabelSide.LEFT, ctx.palette.accent)
+    label(ctx, ctx.angleText("\u03B8", "angle"), right + Offset(-f.width * 0.09f, 0f), LabelSide.LEFT, ctx.palette.accent)
 }
 
 private fun DrawScope.drawTrapezoid(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val topY = f.top + 10f
-    val baseY = f.bottom - 16f
-    val inset = f.width * 0.14f
-    val bottomLeft = Offset(f.left + 8f, baseY)
-    val bottomRight = Offset(f.right - 8f, baseY)
-    val topLeft = Offset(bottomLeft.x + inset, topY)
-    val topRight = Offset(bottomRight.x - inset, topY)
+    // 29-5: bases a (top) and b (bottom), height h; leg insets from leg1/leg2
+    // via sqrt(leg^2 - h^2), symmetric (b-a)/2 when no leg is entered.
+    val a = ctx.number("a")?.toDouble()
+    val b = ctx.number("b")?.toDouble()
+    val h = ctx.number("h")?.toDouble()
+    val leg1 = ctx.number("leg1")?.toDouble()
+    val leg2 = ctx.number("leg2")?.toDouble()
+    val topLeft: Offset
+    val topRight: Offset
+    val bottomRight: Offset
+    val bottomLeft: Offset
+    if (a != null && b != null && h != null) {
+        val legInset = { leg: Double -> kotlin.math.sqrt(maxOf(leg * leg - h * h, 0.0)) }
+        var inset1 = when {
+            leg1 != null -> legInset(leg1)
+            leg2 != null -> maxOf(b - a - legInset(leg2), 0.0)
+            else -> maxOf(b - a, 0.0) / 2.0
+        }
+        val slack = maxOf(b - a, 0.0)
+        if (inset1 > slack) inset1 = slack
+        if (inset1 < 0.0) inset1 = 0.0
+        val points = fitWorldPoints(
+            f,
+            listOf(inset1 to h, inset1 + a to h, b to 0.0, 0.0 to 0.0),
+        )
+        topLeft = points[0]; topRight = points[1]; bottomRight = points[2]; bottomLeft = points[3]
+    } else {
+        val topY = f.top + 10f
+        val baseY = f.bottom - 16f
+        val inset = f.width * 0.14f
+        bottomLeft = Offset(f.left + 8f, baseY)
+        bottomRight = Offset(f.right - 8f, baseY)
+        topLeft = Offset(bottomLeft.x + inset, topY)
+        topRight = Offset(bottomRight.x - inset, topY)
+    }
     fillAndStroke(ctx, shapePath(listOf(topLeft, topRight, bottomRight, bottomLeft)))
-    val foot = Offset(topLeft.x, baseY)
+    val foot = Offset(topLeft.x, bottomLeft.y)
     guideLine(topLeft, foot, ctx.palette.guide)
     rightAngleMark(foot, topLeft, bottomRight, ctx.palette.guide)
-    label(ctx, ctx.text("h", "height"), Offset(topLeft.x, (topY + baseY) / 2f), LabelSide.RIGHT)
+    label(ctx, ctx.text("h", "height"), Offset(topLeft.x, (topLeft.y + bottomLeft.y) / 2f), LabelSide.RIGHT)
     dimension(ctx, bottomLeft, bottomRight, ctx.text("b", "baseB"), LabelSide.BELOW)
     dimension(ctx, topLeft, topRight, ctx.text("a", "baseA"), LabelSide.ABOVE)
     if (ctx.raw("leg1") != null) {
-        label(ctx, ctx.text("leg₁", "leg1"), (bottomLeft + topLeft) / 2f, LabelSide.LEFT)
+        label(ctx, ctx.text("leg\u2081", "leg1"), (bottomLeft + topLeft) / 2f, LabelSide.LEFT)
     }
     if (ctx.raw("leg2") != null) {
-        label(ctx, ctx.text("leg₂", "leg2"), (bottomRight + topRight) / 2f, LabelSide.RIGHT)
+        label(ctx, ctx.text("leg\u2082", "leg2"), (bottomRight + topRight) / 2f, LabelSide.RIGHT)
     }
 }
 

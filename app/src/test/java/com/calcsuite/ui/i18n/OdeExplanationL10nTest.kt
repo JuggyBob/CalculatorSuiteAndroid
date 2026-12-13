@@ -47,7 +47,13 @@ class OdeExplanationL10nTest {
             for (match in stringElement.findAll(file.readText())) {
                 val key = nameAttribute.find(match.groupValues[1])?.groupValues?.get(1)
                     ?: error("string without name in ${file.name}")
-                map[key] = match.groupValues[2]
+                // aapt2 strips wrapping double quotes (used to preserve
+                // leading/trailing spaces); mirror that here.
+                var body = match.groupValues[2]
+                if (body.length >= 2 && body.startsWith("\"") && body.endsWith("\"")) {
+                    body = body.substring(1, body.length - 1)
+                }
+                map[key] = body
                     .replace("\\'", "'")
                     .replace("\\\"", "\"")
                     .replace("&lt;", "<")
@@ -184,7 +190,7 @@ class OdeExplanationL10nTest {
 
     @Test
     fun unsupportedEquationFailureAndSuggestionRoundTrip() {
-        val result = OdeSolver.solve(OdeRequest("y' = x + y"))
+        val result = OdeSolver.solve(OdeRequest("y' = x + y^2"))
         assertTrue("expected an unsupported equation but got $result", result is OdeResult.Unsupported)
         val failure = (result as OdeResult.Unsupported).failure
         assertCarrier(failure.message)

@@ -117,6 +117,28 @@ class IntervalEngineTest {
     }
 
     @Test
+    fun monthEndIntervalExplainsTheDayOfMonthConvention() {
+        val result = value(IntervalEngine.between(LocalDate.of(2023, 1, 31), LocalDate.of(2023, 2, 28)))
+        assertEquals(0, result.months)
+        assertEquals(28, result.days)
+        assertTrue(result.notes.any { it.contains("0 completed months") })
+    }
+
+    @Test
+    fun datetimeIntervalNotesThatDstIsNotApplied() {
+        // Wall-clock semantics: a spring-forward day counts its 24 hours,
+        // and a note says no time zone was applied.
+        val result = value(
+            IntervalEngine.between(
+                LocalDateTime.of(2024, 3, 30, 12, 0),
+                LocalDateTime.of(2024, 3, 31, 12, 0),
+            ),
+        )
+        assertEquals(24L, result.totalHours)
+        assertTrue(result.notes.any { it.contains("daylight-saving") && it.contains("24 hours, not 23") })
+    }
+
+    @Test
     fun notesDocumentBusinessDayConvention() {
         val result = value(IntervalEngine.between(LocalDate.of(2024, 1, 1), LocalDate.of(2024, 1, 8)))
         assertTrue(result.notes.any { it.contains("no holiday calendar") })

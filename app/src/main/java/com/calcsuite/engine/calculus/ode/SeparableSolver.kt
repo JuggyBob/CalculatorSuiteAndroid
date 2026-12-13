@@ -113,6 +113,13 @@ object SeparableSolver {
      *
      * Returns null when the tree is not a polynomial in that variable.
      */
+    /** Syntactic zero factor (0 or -0), for formal polynomial expansion. */
+    private fun isZeroFactor(node: Node): Boolean = when (node) {
+        is Node.Num -> node.value == 0.0
+        is Node.Neg -> isZeroFactor(node.a)
+        else -> false
+    }
+
     private fun expand(node: Node, variable: String): Expansion? {
         return when (node) {
         is Node.Num -> Expansion(mapOf(0 to Rat.ofDecimal(node.value.toString())), null)
@@ -134,6 +141,12 @@ object SeparableSolver {
             addExpansions(a, negate(b))
         }
         is Node.Mul -> {
+            // Formal polynomial context: a zero factor makes the product the
+            // zero polynomial even when the other factor is not polynomial
+            // (e.g. 0*x^-1 arising from differentiating a trial term).
+            if (isZeroFactor(node.a) || isZeroFactor(node.b)) {
+                return Expansion(mapOf(0 to Rat.ZERO), null)
+            }
             val a = expand(node.a, variable) ?: return null
             val b = expand(node.b, variable) ?: return null
             multiplyExpansions(a, b)
@@ -141,13 +154,22 @@ object SeparableSolver {
         is Node.Div -> {
             val a = expand(node.a, variable) ?: return null
             val b = expand(node.b, variable) ?: return null
-            val denominator = b.constant
-            if (denominator == null || b.powers.isNotEmpty()) return null
+            // 08-12: a numeric leaf is stored as the power-0 term, never in
+            // the constant field, so a constant denominator shows up as a
+            // single power-0 term (plus any constant part). Requiring
+            // b.constant != null made every division fail.
+            if (b.powers.keys.any { it != 0 }) return null
+            val denominator = (b.powers[0] ?: Rat.ZERO) + (b.constant ?: Rat.ZERO)
+            if (denominator.isZero()) return null
             val scaled = a.powers.mapValues { (_, value) -> value / denominator }
             Expansion(scaled, a.constant?.let { it / denominator })
         }
         is Node.Pow -> {
-            val exponent = (node.b as? Node.Num)?.value?.toInt() ?: return null
+            // 08-4: a fractional exponent is not a polynomial power. Casting
+            // it to Int would silently truncate x^0.5 to a constant.
+            val exponentValue = (node.b as? Node.Num)?.value ?: return null
+            if (exponentValue != exponentValue.toInt().toDouble()) return null
+            val exponent = exponentValue.toInt()
             if (exponent < 0 || exponent > 32) return null
             val base = expand(node.a, variable) ?: return null
             // Anything to the power of zero is one, which is the constant term.
@@ -204,9 +226,12 @@ object SeparableSolver {
     /**
      * Inverts the y side of the separation, when it can be inverted.
      *
-     * Three shapes are recognised: `c·ln|y|`, which gives `y = C·e^(f(x)/c)`;
-     * `y^m/m`, which gives `y = (m·f(x) + C)^(1/m)`; and `−cos(y)`. Anything
-     * else is left in the implicit form, which is a complete answer on its own.
+     * Shapes recognised: `c·ln|y|`, which gives `y = C·e^(f(x)/c)`; a scaled
+     * power `c·y^e` (including `y^m/m` and plain `y`), which gives
+     * `y = (f(x)/c + C)^(1/e)` with the shown constant equal to the negated
+     * additive constant (the solver's F(x0) - G(y0)) divided by c; and
+     * `-cos(y)`. Anything else is left in the
+     * implicit form, which is a complete answer on its own.
      */
     fun invert(gIntegral: Node, fIntegral: Node, x: String, y: String): Inversion? {
         val log = matchLog(gIntegral, y)
@@ -225,27 +250,49 @@ object SeparableSolver {
                 node = { c -> Node.Mul(Node.Num(c), exponential) },
             )
         }
-        val power = matchPowerOverM(gIntegral, y)
+        val power = matchScaledPower(gIntegral, y)
         if (power != null) {
-            val (exponent, denominator) = power
-            return Inversion(
-                template = "y = ($denominator·(${NodePrinter.print(fIntegral)}) + {C})^(1/$exponent)",
-                constant = { it },
-                node = { c ->
-                    Node.Pow(
-                        Node.Add(
-                            Node.Mul(Node.Num(denominator.toDouble()), fIntegral),
-                            Node.Num(c),
-                        ),
-                        Node.Num(1.0 / exponent),
+            val (coefficient, exponent) = power
+            if (coefficient != 0.0 && exponent != 0.0) {
+                val scaledF = if (coefficient == 1.0) fIntegral else Node.Div(fIntegral, Node.Num(coefficient))
+                val scaledText = if (coefficient == 1.0) {
+                    NodePrinter.print(fIntegral)
+                } else {
+                    "(${NodePrinter.print(fIntegral)} ÷ ${NodePrinter.print(Node.Num(coefficient))})"
+                }
+                // The solver passes the additive constant as F(x0) - G(y0),
+                // so the implicit form is G(y) = F(x) - additive and
+                // c*y^e = F - additive gives y^e = F/c - additive/c: the
+                // shown constant is the negated additive divided by c.
+                return if (exponent == 1.0) {
+                    Inversion(
+                        template = "y = $scaledText + {C}",
+                        constant = { -it / coefficient },
+                        node = { c -> Node.Add(scaledF, Node.Num(c)) },
                     )
-                },
-            )
+                } else {
+                    Inversion(
+                        template = "y = ($scaledText + {C})^${NodePrinter.print(Node.Num(1.0 / exponent))}",
+                        constant = { -it / coefficient },
+                        node = { c ->
+                            Node.Pow(
+                                Node.Add(scaledF, Node.Num(c)),
+                                Node.Num(1.0 / exponent),
+                            )
+                        },
+                    )
+                }
+            }
         }
+        // With the solver's additive convention the implicit form is
+        // -cos(y) = F - additive, so cos(y) = additive - F and
+        // y = arccos(-F + additive): the shown constant is the additive
+        // one unchanged. The template must use the x-side integral F,
+        // not the printed cos(y) itself.
         val negatedCos = matchNegatedCos(gIntegral, y)
         if (negatedCos != null) {
             return Inversion(
-                template = "y = arccos($negatedCos + {C})",
+                template = "y = arccos(-(${NodePrinter.print(fIntegral)}) + {C})",
                 constant = { it },
                 node = null,
             )
@@ -291,19 +338,61 @@ object SeparableSolver {
         return null
     }
 
-    /** Recognises `y^m / m`, returning the exponent and the denominator. */
-    private fun matchPowerOverM(node: Node, y: String): Pair<Int, Int>? {
-        if (node !is Node.Div) return null
-        val numerator = node.a
-        val denominator = node.b as? Node.Num ?: return null
-        val m = denominator.value.toInt()
-        if (m == 0 || denominator.value != m.toDouble()) return null
-        if (numerator !is Node.Pow) return null
-        val base = numerator.a
-        val exponent = (numerator.b as? Node.Num)?.value?.toInt() ?: return null
-        if (base !is Node.Var || !base.name.equals(y, ignoreCase = true)) return null
-        if (exponent != 1 - m) return null
-        return exponent to m
+    /**
+     * Recognises a scaled power `c*y^e` and returns (c, e).
+     *
+     * This covers the documented `y^m / m` shape (c = 1/m, e = m), the
+     * plain `y^e` and `y` shapes (c = 1), and the `-(1/y)` shape the
+     * integrator produces for the integral of dy/y^2 (c = -1, e = -1). The
+     * old matcher required the exponent to equal `1 - m` for a `y^m / m`
+     * tree, which the documented shape can never satisfy.
+     */
+    private fun matchScaledPower(node: Node, y: String): Pair<Double, Double>? {
+        fun powerExponent(candidate: Node): Double? = when (candidate) {
+            is Node.Var ->
+                if (candidate.name.equals(y, ignoreCase = true)) 1.0 else null
+            is Node.Pow -> {
+                val base = candidate.a
+                if (base is Node.Var && base.name.equals(y, ignoreCase = true)) {
+                    (candidate.b as? Node.Num)?.value
+                } else {
+                    null
+                }
+            }
+            else -> null
+        }
+        return when (node) {
+            is Node.Neg -> matchScaledPower(node.a, y)?.let { (-it.first) to it.second }
+            is Node.Mul -> {
+                val aValue = (node.a as? Node.Num)?.value
+                val bValue = (node.b as? Node.Num)?.value
+                when {
+                    aValue != null && aValue != 0.0 ->
+                        powerExponent(node.b)?.let { aValue to it }
+                    bValue != null && bValue != 0.0 ->
+                        powerExponent(node.a)?.let { bValue to it }
+                    else -> null
+                }
+            }
+            is Node.Div -> {
+                val denominator = (node.b as? Node.Num)?.value
+                if (denominator != null && denominator != 0.0) {
+                    // e.g. (1*y^-1) / -1 from the integrator: recurse so a
+                    // scaled numerator keeps its coefficient.
+                    val scaled = matchScaledPower(node.a, y)
+                    if (scaled != null) return (scaled.first / denominator) to scaled.second
+                    val exp = powerExponent(node.a)
+                    if (exp != null) return (1.0 / denominator) to exp
+                }
+                val numerator = (node.a as? Node.Num)?.value
+                if (numerator != null) {
+                    val exp = powerExponent(node.b)
+                    if (exp != null) return numerator to (-exp)
+                }
+                null
+            }
+            else -> powerExponent(node)?.let { 1.0 to it }
+        }
     }
 
     /** Recognises `−cos(y)`. */

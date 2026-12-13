@@ -134,7 +134,7 @@ class OdeSolverTest {
         assertTrue("expected e^(2x) in $general", general.contains("e^(2x)"))
         assertTrue(
             "the characteristic equation should be shown",
-            solution.steps.any { it.contains("Characteristic equation: x^2 \u2212 3x + 2 = 0") },
+            solution.steps.any { it.contains("Characteristic equation: r^2 \u2212 3r + 2 = 0") },
         )
     }
 
@@ -216,15 +216,19 @@ class OdeSolverTest {
     }
 
     @Test
-    fun anUnsupportedEquationIsReportedWithAReason() {
+    fun anEquationWithYOnTheRightIsSolvedAsFirstOrderLinear() {
+        // Batch F (08-7): y' = x + y is y' - y = x in standard form and is
+        // solved symbolically; it used to be reported Unsupported. The
+        // unsupported-with-a-reason path is still pinned by
+        // ExactOdeRegressionTest.aNonExactEquationDoesNotEnterTheExactPath.
         val result = OdeSolver.solve(OdeRequest("y' = x + y"))
-        assertTrue("the equation should be reported as unsupported", result is OdeResult.Unsupported)
-        val failure = (result as OdeResult.Unsupported).failure
+        assertTrue("the equation should be solved, but got " + result, result is OdeResult.Solved)
+        val solution = (result as OdeResult.Solved).solution
+        assertEquals(OdeMethod.FIRST_ORDER_LINEAR, solution.method)
         assertTrue(
-            "the reason should name the shape of the equation, but it said: ${failure.message}",
-            failure.message.contains("not separable"),
+            "the steps should show the standard form coefficients: " + solution.steps,
+            solution.steps.any { it.contains("P(x)") },
         )
-        assertNotNull("a numerical route should be offered", failure.suggestion)
     }
 
     @Test
@@ -356,10 +360,11 @@ class OdeSolverTest {
             ),
         )
         // The tool must not crash, and it must not claim a solution either.
-        val points = (result as? OdeResult.Solved)?.solution?.numerical?.points?.size ?: 0
+        // 08-21: pinned to Invalid (the loose Invalid || Unsupported ||
+        // points <= 1 form also passed a bogus one-point Solved).
         assertTrue(
-            "the singularity should be reported, but it said: $result",
-            result is OdeResult.Invalid || result is OdeResult.Unsupported || points <= 1,
+            "the singularity should be reported as Invalid, but it said: $result",
+            result is OdeResult.Invalid,
         )
     }
 

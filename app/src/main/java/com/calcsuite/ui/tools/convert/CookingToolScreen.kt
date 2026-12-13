@@ -29,6 +29,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.ConvertExplanations
 import java.math.BigDecimal
 
@@ -38,9 +39,17 @@ fun CookingToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val resultLabel = stringResource(R.string.tools_convert_result)
 
-    var fromId by rememberSaveable { mutableStateOf("cup_us") }
-    var toId by rememberSaveable { mutableStateOf("mL") }
-    var input by rememberSaveable { mutableStateOf("1") }
+    var fromId by rememberSaveable {
+        mutableStateOf(
+            args.prefill("fromId")?.takeIf { CookingEngine.unit(it) != null } ?: "cup_us",
+        )
+    }
+    var toId by rememberSaveable {
+        mutableStateOf(
+            args.prefill("toId")?.takeIf { CookingEngine.unit(it) != null } ?: "mL",
+        )
+    }
+    var input by rememberSaveable { mutableStateOf(args.prefill("input") ?: "1") }
 
     val options = remember {
         CookingEngine.units.map { Option(it.id, it.label, it.group, it.symbol) }
@@ -107,9 +116,14 @@ fun CookingToolScreen(args: ToolArgs) {
             copyValue = resultValue?.let { Num.formatForCopy(it) },
             onSave = resultValue?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         "${Num.formatForCopy(parsed!!)} ${from?.symbol} → ${to?.symbol}",
                         "${Num.formatForCopy(it)} ${to?.symbol}",
+                        mapOf(
+                            "fromId" to fromId,
+                            "toId" to toId,
+                            "input" to input,
+                        ),
                     )
                 }
             },
@@ -159,8 +173,13 @@ private fun DensityPanel(
     val copy = rememberCopyAction()
     val resultLabel = stringResource(R.string.tools_convert_result)
     ExpandablePanel(title = stringResource(R.string.tools_convert_cooking_density_panel_title)) {
-        var ingredientName by rememberSaveable { mutableStateOf(CookingEngine.ingredients.first().name) }
-        var densityText by rememberSaveable { mutableStateOf("1.0") }
+        var ingredientName by rememberSaveable {
+            mutableStateOf(
+                args.prefill("ingredientName")?.takeIf { CookingEngine.ingredient(it) != null }
+                    ?: CookingEngine.ingredients.first().name,
+            )
+        }
+        var densityText by rememberSaveable { mutableStateOf(args.prefill("densityText") ?: "1.0") }
 
         val ingredientOptions = remember {
             CookingEngine.ingredients.map { Option(it.name, it.name) }
@@ -238,9 +257,16 @@ private fun DensityPanel(
             copyValue = resultValue?.let { Num.formatForCopy(it) },
             onSave = resultValue?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         "${Num.formatForCopy(parsed!!)} ${from?.symbol} ${fromId} → ${to?.symbol} $densityRecord",
                         "${Num.formatForCopy(it)} ${to?.symbol}",
+                        mapOf(
+                            "fromId" to fromId,
+                            "toId" to toId,
+                            "input" to input,
+                            "ingredientName" to ingredientName,
+                            "densityText" to densityText,
+                        ),
                     )
                 }
             },

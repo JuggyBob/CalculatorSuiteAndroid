@@ -17,6 +17,7 @@ object EngineErrorKeysConvert {
     // Cooking.
     const val CONVERT_COOKING_CROSS_DIMENSION = "error_convert_cooking_cross_dimension"
     const val CONVERT_COOKING_DENSITY_NOT_POSITIVE = "error_convert_cooking_density_not_positive"
+    const val CONVERT_COOKING_AMOUNT_NEGATIVE = "error_convert_cooking_amount_negative"
 
     // Fuel consumption.
     const val CONVERT_FUEL_ZERO_L_PER_100KM = "error_convert_fuel_zero_l_per_100km"
@@ -88,4 +89,9 @@ object EngineErrorKeysConvert {
     const val CONVERT_FLOW_UNKNOWN_VOLUME_UNIT = "error_convert_flow_unknown_volume_unit"
     const val CONVERT_FLOW_VOLUME_NEGATIVE = "error_convert_flow_volume_negative"
     const val CONVERT_FLOW_RATE_NOT_POSITIVE = "error_convert_flow_rate_not_positive"
+
+    // Programmer-mode expressions (advanced.programmer).
+    const val CONVERT_PROGRAMMER_EMPTY = "error_convert_programmer_empty"
+    const val CONVERT_PROGRAMMER_DIVISION_BY_ZERO = "error_convert_programmer_division_by_zero"
+    const val CONVERT_PROGRAMMER_INVALID_EXPRESSION = "error_convert_programmer_invalid_expression"
 }

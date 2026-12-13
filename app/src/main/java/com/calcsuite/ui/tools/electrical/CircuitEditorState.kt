@@ -22,6 +22,9 @@ sealed interface EditorAction {
     data class Dragging(val componentId: String) : EditorAction
     data class Wiring(val from: TerminalRef, val to: Double, val toY: Double) : EditorAction
     data class Placing(val kind: ComponentKind) : EditorAction
+
+    /** 16-F21: was mapped to Idle on the way back, losing the drag. */
+    data class MovingWaypoint(val wireId: String, val pointIndex: Int, val cursorX: Double, val cursorY: Double) : EditorAction
 }
 
 /** Compatibility snapshot for existing electrical UI call sites. */
@@ -59,6 +62,11 @@ data class CircuitEditorState(
                 cursor = CircuitPoint(current.to, current.toY),
                 candidate = null,
             )
+            is EditorAction.MovingWaypoint -> EngineEditorAction.MovingWaypoint(
+                wireId = current.wireId,
+                pointIndex = current.pointIndex,
+                cursor = CircuitPoint(current.cursorX, current.cursorY),
+            )
         },
         viewCentreX = viewCentreX,
         viewCentreY = viewCentreY,
@@ -73,8 +81,11 @@ data class CircuitEditorState(
 
 private fun EngineCircuitEditorState.toLegacy(): CircuitEditorState = CircuitEditorState(
     circuit = circuit,
+    // 16-F21: wire selections used to map to null here, so a wire
+    // selection through this facade silently vanished.
     selected = when (val current = selected) {
         is CircuitSelection.Component -> current.id
+        is CircuitSelection.Wire -> current.id
         else -> null
     },
     action = when (val current = action) {
@@ -82,7 +93,12 @@ private fun EngineCircuitEditorState.toLegacy(): CircuitEditorState = CircuitEdi
         is EngineEditorAction.DraggingComponent -> EditorAction.Dragging(current.componentId)
         is EngineEditorAction.Placing -> EditorAction.Placing(current.kind)
         is EngineEditorAction.Wiring -> EditorAction.Wiring(current.from, current.cursor.x, current.cursor.y)
-        is EngineEditorAction.MovingWaypoint -> EditorAction.Idle
+        is EngineEditorAction.MovingWaypoint -> EditorAction.MovingWaypoint(
+            current.wireId,
+            current.pointIndex,
+            current.cursor.x,
+            current.cursor.y,
+        )
     },
     viewCentreX = viewCentreX,
     viewCentreY = viewCentreY,

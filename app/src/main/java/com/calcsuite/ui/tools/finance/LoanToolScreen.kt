@@ -33,6 +33,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.FinanceExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineString
@@ -71,16 +72,16 @@ fun LoanToolScreen(args: ToolArgs) {
     val totalInterestLabel = stringResource(R.string.tools_finance_loan_total_interest)
     val interestSavedLabel = stringResource(R.string.tools_finance_loan_interest_saved)
 
-    var principal by rememberSaveable { mutableStateOf("200000") }
-    var rate by rememberSaveable { mutableStateOf("5") }
-    var termMode by rememberSaveable { mutableStateOf("years") }
-    var termYears by rememberSaveable { mutableStateOf("30") }
-    var termPayments by rememberSaveable { mutableStateOf("360") }
-    var frequencyId by rememberSaveable { mutableStateOf("12") }
-    var customPpy by rememberSaveable { mutableStateOf("12") }
-    var extraPerPeriod by rememberSaveable { mutableStateOf("") }
-    var oneOffExtra by rememberSaveable { mutableStateOf("") }
-    var oneOffAtPeriod by rememberSaveable { mutableStateOf("1") }
+    var principal by rememberSaveable { mutableStateOf(args.prefill("principal") ?: "200000") }
+    var rate by rememberSaveable { mutableStateOf(args.prefill("rate") ?: "5") }
+    var termMode by rememberSaveable { mutableStateOf(args.prefill("termMode") ?: "years") }
+    var termYears by rememberSaveable { mutableStateOf(args.prefill("termYears") ?: "30") }
+    var termPayments by rememberSaveable { mutableStateOf(args.prefill("termPayments") ?: "360") }
+    var frequencyId by rememberSaveable { mutableStateOf(args.prefill("frequencyId") ?: "12") }
+    var customPpy by rememberSaveable { mutableStateOf(args.prefill("customPpy") ?: "12") }
+    var extraPerPeriod by rememberSaveable { mutableStateOf(args.prefill("extraPerPeriod") ?: "") }
+    var oneOffExtra by rememberSaveable { mutableStateOf(args.prefill("oneOffExtra") ?: "") }
+    var oneOffAtPeriod by rememberSaveable { mutableStateOf(args.prefill("oneOffAtPeriod") ?: "1") }
     var scheduleLimitId by rememberSaveable { mutableStateOf("24") }
 
     val principalValue = Num.parseOrNull(principal)
@@ -337,10 +338,22 @@ fun LoanToolScreen(args: ToolArgs) {
             copyValue = loan?.let { Num.formatForCopy(it.scheduledPayment) },
             onSave = loan?.let { saved ->
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         savedTitle,
                         "${fmt.num(saved.scheduledPayment, precision = maxOf(fmt.precision, 10))} " +
                             frequencyUnit,
+                        mapOf(
+                            "principal" to principal,
+                            "rate" to rate,
+                            "termMode" to termMode,
+                            "termYears" to termYears,
+                            "termPayments" to termPayments,
+                            "frequencyId" to frequencyId,
+                            "customPpy" to customPpy,
+                            "extraPerPeriod" to extraPerPeriod,
+                            "oneOffExtra" to oneOffExtra,
+                            "oneOffAtPeriod" to oneOffAtPeriod,
+                        ),
                     )
                 }
             },

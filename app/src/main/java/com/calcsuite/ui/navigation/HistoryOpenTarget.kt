@@ -27,6 +27,9 @@ sealed interface HistoryOpenTarget {
     /** The dedicated scientific calculator screen. */
     data object Scientific : HistoryOpenTarget
 
+    /** The AI problem solver screen (27-F1: ai.solve entries dead-ended at the tool host). */
+    data object AiSolver : HistoryOpenTarget
+
     /** A normal tool, opened by the tool host with the id kept verbatim. */
     data class Tool(val toolId: String) : HistoryOpenTarget
 
@@ -46,13 +49,20 @@ sealed interface HistoryOpenTarget {
             "calculator",
             "calculator.basic",
             "calculator.standard",
+            "basic.calculator",
+            "calculator.main",
             "main",
             "standard",
         )
 
+        /** Ids that mean the AI problem solver screen. */
+        private val AI_IDS = setOf("ai.solve", "ai.solver")
+
         /** Ids that mean the scientific calculator. */
         private val SCIENTIFIC_IDS = setOf(
             "scientific",
+            "scientific.calculator",
+            "sci",
             "calc.sci",
             SCIENTIFIC_TOOL_ID,
             "calculator.sci",
@@ -72,6 +82,7 @@ sealed interface HistoryOpenTarget {
             return when {
                 id in SCIENTIFIC_IDS -> Scientific
                 id in STANDARD_IDS -> Calculator
+                id in AI_IDS -> AiSolver
                 else -> Tool(toolId)
             }
         }

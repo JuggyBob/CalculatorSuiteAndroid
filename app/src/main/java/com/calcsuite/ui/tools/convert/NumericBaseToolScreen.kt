@@ -26,6 +26,7 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import java.math.BigInteger
 
 private const val WIDTH_OFF = 0
@@ -51,14 +52,40 @@ fun NumericBaseToolScreen(args: ToolArgs) {
     val resultLabel = stringResource(R.string.tools_convert_result)
     val bitPatternLabel = stringResource(R.string.tools_convert_base_bit_pattern)
 
-    var inputText by rememberSaveable { mutableStateOf("255") }
-    var inputBase by rememberSaveable { mutableStateOf(10) }
-    var outputBase by rememberSaveable { mutableStateOf(16) }
-    var uppercase by rememberSaveable { mutableStateOf(false) }
-    var prefixes by rememberSaveable { mutableStateOf(false) }
-    var groupBinary by rememberSaveable { mutableStateOf(true) }
-    var width by rememberSaveable { mutableStateOf(WIDTH_OFF) }
-    var signed by rememberSaveable { mutableStateOf(true) }
+    var inputText by rememberSaveable { mutableStateOf(args.prefill("inputText") ?: "255") }
+    var inputBase by rememberSaveable {
+        mutableStateOf(
+            args.prefill("inputBase")?.toIntOrNull()?.takeIf {
+                it in NumericBaseEngine.MIN_BASE..NumericBaseEngine.MAX_BASE
+            } ?: 10,
+        )
+    }
+    var outputBase by rememberSaveable {
+        mutableStateOf(
+            args.prefill("outputBase")?.toIntOrNull()?.takeIf {
+                it in NumericBaseEngine.MIN_BASE..NumericBaseEngine.MAX_BASE
+            } ?: 16,
+        )
+    }
+    var uppercase by rememberSaveable {
+        mutableStateOf(args.prefill("uppercase")?.toBooleanStrictOrNull() ?: false)
+    }
+    var prefixes by rememberSaveable {
+        mutableStateOf(args.prefill("prefixes")?.toBooleanStrictOrNull() ?: false)
+    }
+    var groupBinary by rememberSaveable {
+        mutableStateOf(args.prefill("groupBinary")?.toBooleanStrictOrNull() ?: true)
+    }
+    var width by rememberSaveable {
+        mutableStateOf(
+            args.prefill("width")?.toIntOrNull()?.takeIf {
+                it == WIDTH_OFF || it in NumericBaseEngine.WIDTHS
+            } ?: WIDTH_OFF,
+        )
+    }
+    var signed by rememberSaveable {
+        mutableStateOf(args.prefill("signed")?.toBooleanStrictOrNull() ?: true)
+    }
 
     // Built in the composable scope so option labels follow a locale change.
     val baseOptions = mutableListOf<Option<Int>>()
@@ -182,9 +209,19 @@ fun NumericBaseToolScreen(args: ToolArgs) {
                 copyValue = rendered,
                 onSave = rendered?.let {
                     {
-                        args.onRecord(
+                        args.onRecord.record(
                             conversionRecord,
                             it,
+                            mapOf(
+                                "inputText" to inputText,
+                                "inputBase" to inputBase.toString(),
+                                "outputBase" to outputBase.toString(),
+                                "uppercase" to uppercase.toString(),
+                                "prefixes" to prefixes.toString(),
+                                "groupBinary" to groupBinary.toString(),
+                                "width" to width.toString(),
+                                "signed" to signed.toString(),
+                            ),
                         )
                     }
                 },
@@ -237,9 +274,19 @@ fun NumericBaseToolScreen(args: ToolArgs) {
                     copyValue = pattern,
                     onSave = pattern?.let {
                         {
-                            args.onRecord(
+                            args.onRecord.record(
                                 fixedWidthRecord,
                                 it,
+                                mapOf(
+                                    "inputText" to inputText,
+                                    "inputBase" to inputBase.toString(),
+                                    "outputBase" to outputBase.toString(),
+                                    "uppercase" to uppercase.toString(),
+                                    "prefixes" to prefixes.toString(),
+                                    "groupBinary" to groupBinary.toString(),
+                                    "width" to width.toString(),
+                                    "signed" to signed.toString(),
+                                ),
                             )
                         }
                     },

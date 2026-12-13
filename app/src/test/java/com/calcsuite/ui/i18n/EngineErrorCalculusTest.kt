@@ -2,6 +2,8 @@ package com.calcsuite.ui.i18n
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.EngineErrorMessage
+import com.calcsuite.engine.advanced.PdeEngine
+import com.calcsuite.engine.advanced.PdeKind
 import com.calcsuite.engine.calculus.CalculusEngine
 import com.calcsuite.engine.calculus.CalculusParser
 import com.calcsuite.engine.calculus.DifferentiationEngine
@@ -218,6 +220,50 @@ class EngineErrorCalculusTest {
         val template = bodies()[key]!!
         assertTrue(carrier.args.isEmpty())
         assertEquals(expected, EngineErrorFallback.resolve(template, carrier.args, expected))
+    }
+
+    // Batch I (from batch-F-slice08, 08-13): the unstable-scheme refusal
+    // carries PDE_UNSTABLE_SCHEME with (courant, limit, explanation) while
+    // keeping its exact English. r = 10 > 1/2 is the PdeEngineTest fixture.
+    @Test
+    fun pdeUnstableSchemeKeepsEnglishAndArgs() {
+        assertMigrated(
+            EngineErrorKeysCalculus.PDE_UNSTABLE_SCHEME,
+            "The explicit scheme is unstable for these steps: 10 is above the " +
+                "stability limit 0.5. The explicit scheme is stable only when " +
+                "r ≤ ½, so the step in time has to be small enough compared " +
+                "with the square of the step in space. Reduce the time step " +
+                "by using more time steps for the same final time, and try again.",
+            PdeEngine.solve1DResult(
+                kind = PdeKind.HEAT,
+                initial = node("sin(pi*x)"),
+                variable = "x",
+                length = 1.0,
+                spaceSteps = 10,
+                timeSteps = 10,
+                timeEnd = 1.0,
+                left = 0.0,
+                right = 0.0,
+                alpha = 1.0,
+                speed = 1.0,
+            ),
+        )
+    }
+
+    // Batch I (from batch-A-slice08): the key is registered for the
+    // unknown-second-variable error. Its call site in
+    // MultivariableOperations is owned by another agent this batch, so here
+    // only the template is pinned: two args reproducing the canonical wording.
+    @Test
+    fun multiSecondVariableTemplateMatchesCanonicalWording() {
+        val key = EngineErrorKeysCalculus.MULTI_SECOND_VARIABLE_UNKNOWN
+        assertNotNull("unregistered key $key", EngineErrorRes.idFor(key))
+        val template = bodies()[key] ?: error("no English resource for $key")
+        assertEquals(setOf(1, 2), ExplanationFormat.indices(template))
+        assertEquals(
+            "The second variable \"z\" is not one of the variables (x, y).",
+            EngineErrorFallback.resolve(template, listOf("z", "x, y"), "fallback"),
+        )
     }
 
     @Test

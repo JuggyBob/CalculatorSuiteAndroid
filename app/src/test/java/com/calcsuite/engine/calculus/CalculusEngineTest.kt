@@ -256,18 +256,25 @@ class CalculusEngineTest {
     @Test fun geometricSeriesConvergesWhenRatioBelowOne() {
         val r = val_(CalculusEngine.series("0.5^k", "k", 0L, 40L))
         assertEquals("Converges", r.verdict)
+        // 07-F16: pin the finite sum too (2 - 2^-40 formats to "2"), not just the verdict.
+        assertTrue(r.steps.any { it.contains("Exact sum =") && it.endsWith("= 2") })
     }
 
     @Test fun geometricSeriesDivergesWhenRatioAtLeastOne() {
         val r = val_(CalculusEngine.series("2^k", "k", 0L, 10L))
         assertTrue(r.verdict.contains("Diverges"))
+        // 07-F16: the steps must carry the ratio argument, not only the verdict word.
+        assertTrue(r.steps.any { it.contains("terms do not shrink") })
     }
 
     @Test fun taylorSeriesProducesCoefficients() {
-        // e^x at 0: f(0)=1, f'(0)=1, f''(0)/2=0.5
+        // e^x at 0: f(0)=1, f'(0)=1, f''(0)/2=0.5, f'''(0)/6=0.1666666667
         val r = val_(CalculusEngine.taylor("e^x", "x", "0", "3"))
         assertTrue(r.steps.any { it.contains("f(a) = 1") })
-        assertTrue(r.steps.any { it.contains("1") })
+        // 07-F16: assert each coefficient (the old contains("1") check was vacuous).
+        assertTrue(r.steps.any { it.contains("(f^1 / 1!) = 1") })
+        assertTrue(r.steps.any { it.contains("(f^2 / 2!) = 0.5") })
+        assertTrue(r.steps.any { it.contains("(f^3 / 3!) = 0.1666666667") })
     }
 
     // ---------------------------------------------- reported calculus bugs
@@ -353,8 +360,11 @@ class CalculusEngineTest {
             "x^3-5/2^1/10",
             "x^3 - 1/4",
             "3x^2 - 2x + 1",
-            // Written as 0.5x^3 rather than 1/2x^3: the parser binds "/" tighter
-            // than implicit multiplication, so 1/2x^3 is 1/(2x^3).
+            // Written as 0.5x^3 rather than 1/2x^3: the parser treats "/"
+            // and implicit multiplication at the same precedence level
+            // (left-associative), so 1/2x^3 reads as (1/2)·x^3. Printed
+            // quotients with product denominators are parenthesised by
+            // NodePrinter so they round-trip (06-14).
             "0.5x^3 - (1/3)x",
             "x^4 - 2x^2 + 1",
             "7/3",

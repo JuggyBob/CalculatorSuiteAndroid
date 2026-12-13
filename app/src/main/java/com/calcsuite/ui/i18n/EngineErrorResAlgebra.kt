@@ -82,6 +82,7 @@ object EngineErrorResAlgebra : EngineErrorCategoryRegistry {
         "error_algebra_prime_next_beyond_limit" to R.string.error_algebra_prime_next_beyond_limit,
         "error_algebra_proportion_three_values_needed" to R.string.error_algebra_proportion_three_values_needed,
         "error_algebra_proportion_divisor_zero" to R.string.error_algebra_proportion_divisor_zero,
+        "error_algebra_proportion_denominator_zero" to R.string.error_algebra_proportion_denominator_zero,
         "error_algebra_random_count_at_least_one" to R.string.error_algebra_random_count_at_least_one,
         "error_algebra_random_count_limit" to R.string.error_algebra_random_count_limit,
         "error_algebra_random_no_even" to R.string.error_algebra_random_no_even,

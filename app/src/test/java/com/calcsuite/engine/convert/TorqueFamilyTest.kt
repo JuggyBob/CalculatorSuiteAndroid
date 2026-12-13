@@ -71,7 +71,22 @@ class TorqueFamilyTest {
     }
 
     @Test
+    fun twoAndAHalfKgfCmInNewtonMetres() {
+        assertExact("0.24516625", TorqueFamily.convert(BigDecimal("2.5"), "kgf_cm", "Nm").valueOrNull()!!)
+    }
+
+    @Test
+    fun oneOunceForceInchInNewtonMetres() {
+        assertClose("0.0070615518", TorqueFamily.convert(BigDecimal.ONE, "ozf_in", "Nm").valueOrNull()!!, "1e-9")
+    }
+
+    @Test
+    fun oneKilonewtonMetreIsOneThousandNewtonMetres() {
+        assertExact("1000", TorqueFamily.convert(BigDecimal.ONE, "kNm", "Nm").valueOrNull()!!)
+    }
+
+    @Test
     fun unknownUnitIsRejected() {
-        assertTrue(TorqueFamily.convert(BigDecimal.ONE, "Nm", "ozf_in") is com.calcsuite.core.CalcResult.Err)
+        assertTrue(TorqueFamily.convert(BigDecimal.ONE, "Nm", "lbf_yd") is com.calcsuite.core.CalcResult.Err)
     }
 }

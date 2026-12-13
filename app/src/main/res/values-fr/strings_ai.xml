@@ -230,4 +230,12 @@
     <string name="ai_runtime_value_not_number">&quot;%1$s&quot; n\'est pas un nombre.</string>
     <string name="ai_runtime_bound_order">La borne supérieure ne doit pas être inférieure à la borne inférieure.</string>
     <string name="ai_runtime_vector_minimum">Un vecteur nécessite au moins deux nombres.</string>
+    <string name="ai_runtime_picture_too_large_resized">Cette image reste trop grande à envoyer même après redimensionnement.</string>
+    <string name="ai_runtime_vectors_same_length">Les vecteurs doivent avoir la même longueur.</string>
+    <string name="ai_runtime_matrix_minimum">Une matrice a besoin d\'au moins une ligne et une colonne.</string>
+    <string name="ai_runtime_matrix_too_large">Les dimensions de la matrice sont trop grandes.</string>
+    <string name="ai_runtime_matrix_determinant_square">Seule une matrice carrée a un déterminant.</string>
+    <string name="ai_runtime_matrix_charpoly_square">Seule une matrice carrée a un polynôme caractéristique.</string>
+    <string name="ai_runtime_matrix_eigenvalues_square">Seule une matrice carrée a des valeurs propres.</string>
+    <string name="ai_runtime_variable_mismatch">La variable indiquée était « %1$s », mais l\'inéquation porte sur %2$s.</string>
 </resources>

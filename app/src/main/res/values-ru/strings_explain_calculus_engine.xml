@@ -97,7 +97,7 @@
     <string name="explain_calculus_pde_kind_heat_description">Тепло распространяется по стержню. Обновление определяется второй разностью по пространству и первой разностью по времени.</string>
     <string name="explain_calculus_pde_kind_wave_description">Струна или волна распространяется вдоль линии. При обновлении используются текущее значение, два соседних значения и предыдущее значение во времени.</string>
     <string name="explain_calculus_pde_kind_laplace_description">Установившееся состояние без источника. Значение в каждой внутренней точке равно среднему её четырёх соседей.</string>
-    <string name="explain_calculus_pde_kind_poisson_description">Установившееся состояние с источником. Значение в каждой внутренней точке равно среднему четырёх соседей за вычетом источника.</string>
+    <string name="explain_calculus_pde_kind_poisson_description">Стационарное состояние с источником. Значение в каждой внутренней точке равно среднему по четырем соседям минус h²·f/4, где f — источник в этой точке, а h — шаг сетки.</string>
 
     <!-- Классификация уравнений в частных производных. -->
     <string name="explain_calculus_pde_class_elliptic_label">Эллиптическое</string>
@@ -128,12 +128,19 @@
     <string name="explain_calculus_pde_step_wave_rest">Начальная скорость не задана, поэтому волна начинает движение из состояния покоя.</string>
     <string name="explain_calculus_pde_step_wave_velocity">Начальная скорость используется на первом шаге в виде разложения решения до второго порядка.</string>
     <string name="explain_calculus_pde_step_boundary">Граничные значения %1$s и %2$s сохраняются на концах на каждом шаге, поэтому граничные условия выполняются точно.</string>
-    <string name="explain_calculus_pde_step_approximation">Результат является численным приближением; конечно-разностная схема имеет погрешность усечения порядка Δx² в пространственной координате.</string>
+    <string name="explain_calculus_pde_step_approximation">Результат является численным приближением; конечно-разностная схема имеет погрешность усечения порядка Δt по вхемени и Δx² по пространству (порядка Δt² по вхемени для волнового ухавнения).</string>
 
     <!-- Вычисление двумерных уравнений в частных производных. -->
     <string name="explain_calculus_pde_step_square_grid">Квадрат [0, %1$s]² разделён на %2$d равных частей в каждом направлении, поэтому h = %3$s.</string>
     <string name="explain_calculus_pde_step_average_laplace">В каждой внутренней точке уравнение требует, чтобы значение равнялось среднему четырёх соседних значений.</string>
-    <string name="explain_calculus_pde_step_average_poisson">В каждой внутренней точке уравнение требует, чтобы значение равнялось среднему четырёх соседних значений за вычетом источника в этой точке.</string>
-    <string name="explain_calculus_pde_step_relaxation">Релаксация повторялась, пока наибольшее изменение между последовательными циклами не стало меньше %1$s, после %2$d циклов.</string>
+    <string name="explain_calculus_pde_step_average_poisson">В каждой внутренней точке ухавнение говорит, что значение хавно среднему по четырем соседям минус h²·f/4 там (f — источник в этой точке).</string>
+    <string name="explain_calculus_pde_step_relaxation">Релаксация повторялась, пока наибольшее обновление одной точки за прод не стало меньше %1$s, после %2$d продов.</string>
     <string name="explain_calculus_pde_step_steady_approximation">Результат — численное приближение установившегося состояния.</string>
+    <string name="explain_calculus_work_roots_verified">Каждый интервал уточняется методом бисекции, и кандидат сохраняется только тогда, когда функция в этой точке действительно близка к нулю, — полюс, просто меняющий знак, не является корнем.</string>
+    <string name="explain_calculus_work_roots_tangent">Касательные корни (где график касается нуля, не пересекая его) и корни на границе области определения ищутся отдельно.</string>
+    <string name="explain_calculus_work_roots_none_resolution">В этом интервале при разрешении сканирования %1$s корень не найден — попробуйте более широкий диапазон или более узкий интервал вокруг предполагаемого касательного корня.</string>
+    <string name="explain_calculus_work_roots_zero_segment">%1$s равен нулю в каждой точке выборки между %2$s и %3$s (тождественно ноль там), поэтому сообщается его концами, а не по разу на точку.</string>
+    <string name="explain_calculus_work_series_convergence_unknown">Сходимость бесконечного ряда не была определена。</string>
+    <string name="explain_calculus_work_extrema_endpoints_tested">Концы интервала также проверяются и сообщаются, когда они дают наибольшее или наименьшее найденное значение.</string>
+    <string name="explain_calculus_work_extrema_found_endpoints">Найдено точек: %1$d, включая экстремумы на концах.</string>
 </resources>

@@ -92,6 +92,22 @@ class FlowFamilyTest {
         assertTrue(FlowFamily.convert(BigDecimal.ONE, "m3_s", "gph") is CalcResult.Err)
     }
 
+    @Test
+    fun fiveHundredLitresPerHourInLitresPerSecond() {
+        assertClose("0.1388888889", FlowFamily.convert(BigDecimal("500"), "L_h", "L_s").valueOrNull()!!, "1e-9")
+    }
+
+    @Test
+    fun oneHundredCfmInCubicFeetPerSecond() {
+        assertClose("1.6666666667", FlowFamily.convert(BigDecimal("100"), "ft3_min", "ft3_s").valueOrNull()!!, "1e-9")
+    }
+
+    @Test
+    fun volumeFromLitresPerHour() {
+        val result = FlowTimeEngine.volumeFrom(BigDecimal("60"), "L_h", BigDecimal("3600")).valueOrNull()!!
+        assertClose("60", result, "1e-9")
+    }
+
     // ---- FlowTimeEngine -----------------------------------------------------
 
     @Test

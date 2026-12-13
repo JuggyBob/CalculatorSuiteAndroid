@@ -6,4 +6,12 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+    <!-- Home-screen widget palette (light). Night values override by qualifier. -->
+    <color name="widget_surface">#EEF4F0</color>
+    <color name="widget_outline">#C9D8CE</color>
+    <color name="widget_on_surface">#14211A</color>
+    <color name="widget_on_surface_variant">#5C6F64</color>
+    <color name="widget_btn_surface">#D9E8DE</color>
+    <color name="widget_btn_text">#1C3530</color>
+    <color name="widget_accent">#1F7A52</color>
 </resources>

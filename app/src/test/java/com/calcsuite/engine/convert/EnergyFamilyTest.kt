@@ -90,6 +90,12 @@ class EnergyFamilyTest {
     }
 
     @Test
+    fun twoAndAHalfMegawattHoursInJoules() {
+        assertExact("9000000000", EnergyFamily.convert(BigDecimal("2.5"), "MWh", "J").valueOrNull()!!)
+        assertExact("3600000000000", EnergyFamily.convert(BigDecimal.ONE, "GWh", "J").valueOrNull()!!)
+    }
+
+    @Test
     fun unknownUnitIsRejected() {
         assertTrue(EnergyFamily.convert(BigDecimal.ONE, "J", "erg") is com.calcsuite.core.CalcResult.Err)
     }

@@ -2,8 +2,11 @@ package com.calcsuite.engine.advanced
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
 
 /**
  * Tests for the measure computations and the topological properties.
@@ -68,6 +71,78 @@ class MeasureAndTopologyTest {
         assertEquals(series.partialSums[terms - 1], set.measure, 1e-12)
         assertEquals(series.limit, set.measure, 1e-6)
         assertTrue("the finite rows should stop short of the limit", set.measure < series.limit)
+    }
+
+    @Test fun aNegativeRatioSeriesHasSignedSumsButNoIntervalLengths() {
+        // Finding 10-3: the signed series is fine (limit 1/3, alternating
+        // partial sums), but its terms cannot be interval lengths. The old
+        // code laid them end to end anyway, the reversed intervals were
+        // dropped by fromIntervals, and the merged measure was 0.5.
+        val series = MeasureEngine.geometricSum(0.5, -0.5, 20)
+        assertEquals(1.0 / 3.0, series.limit, 1e-12)
+        assertEquals(0.5, series.partialSums[0], 1e-12)
+        assertEquals(0.25, series.partialSums[1], 1e-12)
+        assertEquals(0.375, series.partialSums[2], 1e-12)
+        assertThrows(IllegalArgumentException::class.java) {
+            MeasureEngine.geometricIntervals(12, 0.5, -0.5)
+        }
+    }
+
+    @Test fun aNegativeFirstTermHasNoIntervalLengths() {
+        // Finding 10-3: lengths would all be negative; the signed series
+        // limit is still -1.
+        val series = MeasureEngine.geometricSum(-0.5, 0.5, 20)
+        assertEquals(-1.0, series.limit, 1e-12)
+        assertThrows(IllegalArgumentException::class.java) {
+            MeasureEngine.geometricIntervals(12, -0.5, 0.5)
+        }
+    }
+
+    @Test fun aZeroRatioStillLaysItsIntervals() {
+        // Finding 10-3 guard: nonnegative lengths are unchanged, and a zero
+        // ratio leaves a single interval whose length is the partial sum.
+        val intervals = MeasureEngine.geometricIntervals(3, 0.5, 0.0)
+        val set = RealSet.fromIntervals(intervals)
+        assertEquals(0.5, set.measure, 1e-12)
+        assertEquals(
+            MeasureEngine.geometricSum(0.5, 0.0, 3).partialSums[2],
+            set.measure,
+            1e-12,
+        )
+    }
+
+    @Test fun aZeroFirstTermConvergesToZeroForAnyFiniteRatio() {
+        // Finding 10-4: every term is 0, so the limit is 0 even when
+        // |ratio| >= 1. The old limit test required |ratio| < 1 and returned
+        // NaN (and 0 / 0 at ratio 1).
+        for (ratio in listOf(2.0, 1.0, -5.0, 0.5)) {
+            val series = MeasureEngine.geometricSum(0.0, ratio, 5)
+            assertEquals("limit for ratio $ratio", 0.0, series.limit, 0.0)
+            assertTrue("converged for ratio $ratio", series.converged)
+            assertTrue(series.partialSums.all { it == 0.0 })
+        }
+    }
+
+    @Test fun divergentAndNonFiniteRatiosHaveNoLimit() {
+        // Finding 10-4: |ratio| >= 1 with a nonzero first term diverges, and
+        // a non-finite ratio is not rescued by first == 0 (the second term
+        // would be 0 * Infinity = NaN). NaN remains the no-limit sentinel.
+        for ((first, ratio) in listOf(
+            0.5 to 1.0,
+            0.5 to 2.0,
+            0.5 to -1.0,
+            0.5 to Double.POSITIVE_INFINITY,
+            0.5 to Double.NaN,
+            0.0 to Double.POSITIVE_INFINITY,
+            0.0 to Double.NaN,
+        )) {
+            val series = MeasureEngine.geometricSum(first, ratio, 5)
+            assertTrue("limit should be NaN for first=$first ratio=$ratio", series.limit.isNaN())
+            assertFalse("should not converge for first=$first ratio=$ratio", series.converged)
+        }
+        // The convergent positive case is unchanged.
+        assertEquals(1.0, MeasureEngine.geometricSum(0.5, 0.5, 20).limit, 1e-12)
+        assertTrue(MeasureEngine.geometricSum(0.5, 0.5, 20).converged)
     }
 
     @Test fun theDefaultRatioKeepsTheOriginalRowsAndNumbers() {
@@ -253,9 +328,13 @@ class MeasureAndTopologyTest {
 
     @Test fun theHomeomorphismsCanBeUndone() {
         for (example in Homeomorphism.examples()) {
-            if (example.name.startsWith("A circle")) continue
+            // The disc/square example is two-dimensional and is checked by
+            // theDiscAndSquareAreJoinedByTheRadialMap below (10-9); the old
+            // test skipped it by name because its lambdas were placeholders.
+            val map = example.map ?: continue
+            val inverse = example.inverse ?: continue
             for (u in listOf(0.1, 0.35, 0.5, 0.72, 0.9)) {
-                val back = example.map(example.inverse(u))
+                val back = map(inverse(u))
                 assertEquals(
                     "the map and its inverse should undo each other for $u",
                     u,
@@ -266,10 +345,50 @@ class MeasureAndTopologyTest {
         }
     }
 
+    @Test fun theDiscAndSquareAreJoinedByTheRadialMap() {
+        // Finding 10-9: the filled disc (|(x,y)| <= 1) and the filled square
+        // [-1, 1]² are joined by the radial map. The old example claimed
+        // circle -> square with the scaling inverted: (√2/2, √2/2) went to
+        // (0.5, 0.5), inside the square, not onto its boundary.
+        val example = Homeomorphism.examples().last()
+        assertEquals("A disc and a square", example.name)
+        assertNull("a 2-D example has no 1-D map lambda", example.map)
+        assertNull("a 2-D example has no 1-D inverse lambda", example.inverse)
+        val map = example.mapPoint!!
+        val inverse = example.inversePoint!!
+
+        // A boundary point of the disc lands on the square's corner.
+        val corner = map(kotlin.math.sqrt(2.0) / 2, kotlin.math.sqrt(2.0) / 2)
+        assertEquals(1.0, corner.first, 1e-12)
+        assertEquals(1.0, corner.second, 1e-12)
+        // The centre stays put, and points on an axis keep their coordinate.
+        assertEquals(0.0 to 0.0, map(0.0, 0.0))
+        assertEquals(0.5, map(0.5, 0.0).first, 1e-12)
+        assertEquals(0.0, map(0.5, 0.0).second, 1e-12)
+
+        // Interior disc points land inside the square and round-trip.
+        for ((x, y) in listOf(0.25 to 0.25, 0.1 to -0.4, -0.6 to 0.3, 0.0 to -0.9)) {
+            val q = map(x, y)
+            assertTrue("|q.x| <= 1 for ($x, $y)", abs(q.first) <= 1.0)
+            assertTrue("|q.y| <= 1 for ($x, $y)", abs(q.second) <= 1.0)
+            val back = inverse(q.first, q.second)
+            assertEquals("round-trip x for ($x, $y)", x, back.first, 1e-12)
+            assertEquals("round-trip y for ($x, $y)", y, back.second, 1e-12)
+        }
+        // Square points land in the disc and round-trip the other way too.
+        for ((x, y) in listOf(1.0 to 0.25, -0.75 to -0.75, 0.3 to 1.0)) {
+            val p = inverse(x, y)
+            assertTrue("p should be in the unit disc", kotlin.math.hypot(p.first, p.second) <= 1.0 + 1e-12)
+            val back = map(p.first, p.second)
+            assertEquals("round-trip x for ($x, $y)", x, back.first, 1e-12)
+            assertEquals("round-trip y for ($x, $y)", y, back.second, 1e-12)
+        }
+    }
+
     @Test fun theFirstHomeomorphismLandsInTheOpenInterval() {
         val example = Homeomorphism.examples().first()
         for (x in listOf(-5.0, -1.0, 0.0, 1.0, 5.0)) {
-            val u = example.map(x)
+            val u = example.map!!(x)
             assertTrue("the image should be inside (0, 1), but it was $u", u > 0.0 && u < 1.0)
         }
     }

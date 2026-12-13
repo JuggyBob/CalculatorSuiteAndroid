@@ -68,7 +68,7 @@
     <string name="explain_finance_tax_formula_single">brut = net × (1 + r ÷ 100)</string>
 
     <!-- Étapes d\'extraction et mots de formule ; la notation reste littérale. -->
-    <string name="explain_finance_tax_step_net">net = %1$s ÷ (1 + %2$s%%) = %3$s</string>
+    <string name="explain_finance_tax_step_net">montant net = %1$s ÷ (1 + %2$s%%) = %3$s</string>
     <string name="explain_finance_tax_step_tax_extract">taxe = %1$s − %2$s = %3$s</string>
     <string name="explain_finance_loan_formula_payment">%1$s = P · i ÷ (1 − (1 + i)^−n)</string>
     <string name="explain_finance_tax_formula_multi_add">%1$s = %2$s + Σ %2$s · rᵢ</string>
@@ -80,4 +80,5 @@
     <string name="explain_finance_unit_price_explanation">Chaque produit est converti dans une unité commune (par kg, par L, par article ou par m) avant la comparaison. Les réductions sont appliquées en premier, et l\'indication du produit le moins cher suit le prix unitaire normalisé, jamais le prix de l\'emballage.</string>
     <string name="explain_finance_tip_formula" formatted="false">pourboire = base × pourcentage de pourboire ÷ 100 · total = addition + taxe + pourboire</string>
     <string name="explain_finance_currency_formula">montant converti = montant × taux(cible) ÷ taux(source)</string>
+    <string name="explain_finance_loan_payoff_less_than_month">"Moins d'un mois"</string>
 </resources>

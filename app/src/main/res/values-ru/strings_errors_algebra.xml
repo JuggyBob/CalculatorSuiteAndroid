@@ -71,6 +71,7 @@
     <string name="error_algebra_prime_next_beyond_limit">Следующее простое число выходит за границу поиска в %1$s цифр</string>
     <string name="error_algebra_proportion_three_values_needed">Нужны три из четырёх значений; задано только %1$s</string>
     <string name="error_algebra_proportion_divisor_zero">%1$s равно нулю, поэтому %2$s нельзя вычислить делением</string>
+    <string name="error_algebra_proportion_denominator_zero">%1$s равно нулю, поэтому пропорция не определена</string>
     <string name="error_algebra_random_count_at_least_one">Количество должно быть не менее 1</string>
     <string name="error_algebra_random_count_limit">За один раз можно создать не более %1$s значений</string>
     <string name="error_algebra_random_no_even">В выбранном диапазоне нет чётных чисел</string>

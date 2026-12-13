@@ -29,10 +29,12 @@ class AiOdeToolTest {
         return (result as CalcResult.Ok).value
     }
 
-    /** The final y in the numerical headline, checked by rounding to a plain decimal. */
-    private fun finalY(outcome: AiToolOutcome): Double =
-        outcome.headline.substringAfterLast("y = ").toDoubleOrNull()
+    /** The final y in the numerical headline: y(<to>) = <value> (starting from ...). */
+    private fun finalY(outcome: AiToolOutcome): Double {
+        val match = Regex("y\\([^)]*\\) = ([-0-9.]+)").find(outcome.headline)
+        return match?.groupValues?.get(1)?.toDoubleOrNull()
             ?: throw AssertionError("no numerical answer in: ${outcome.headline}")
+    }
 
     private fun error(arguments: Map<String, String>): String {
         val result = run(arguments)
@@ -46,10 +48,10 @@ class AiOdeToolTest {
 
     @Test fun aDifferentInitialValueGivesADifferentSolution() {
         val first = finalY(
-            answer(mapOf("equation" to "dy/dx = 2y", "initialValue" to "1")),
+            answer(mapOf("equation" to "dy/dx = 2y", "initialPoint" to "0", "initialValue" to "1")),
         )
         val second = finalY(
-            answer(mapOf("equation" to "dy/dx = 2y", "initialValue" to "2")),
+            answer(mapOf("equation" to "dy/dx = 2y", "initialPoint" to "0", "initialValue" to "2")),
         )
         assertTrue(
             "the initial value must reach the engine: $first and $second",
@@ -58,16 +60,18 @@ class AiOdeToolTest {
         assertEquals("the solution must start from y0", 2.0, second / first, 1e-9)
     }
 
-    @Test fun theAdvertisedDefaultInitialValueIsApplied() {
-        // Left out, the tool uses initialValue = 1: y(5) = e^10 for y' = 2y.
-        // Previously the engine was given no condition and started at y = 0.
-        val outcome = answer(mapOf("equation" to "dy/dx = 2y"))
-        assertEquals("1", outcome.input!!.arguments["initialValue"])
-        assertEquals(exp(10.0), finalY(outcome), exp(10.0) * 1e-3)
+    @Test fun theInitialConditionsAreRequiredNeverInvented() {
+        // 25-F4: left out, the initial problem is refused instead of quietly
+        // starting from an invented point/value.
+        val noPoint = error(mapOf("equation" to "dy/dx = 2y", "initialValue" to "1"))
+        assertTrue(noPoint, noPoint.contains("initialPoint"))
+        val noValue = error(mapOf("equation" to "dy/dx = 2y", "initialPoint" to "0"))
+        assertTrue(noValue, noValue.contains("initialValue"))
     }
 
     @Test fun theInitialPointMovesTheStartOfTheSolution() {
-        // From x = 1 to x = 5 the solution grows for four units, not five.
+        // 25-F4: the horizon is the initial point plus five, so from x = 1
+        // the solution grows for five units, to x = 6: y(6) = e^10.
         val outcome = answer(
             mapOf(
                 "equation" to "dy/dx = 2y",
@@ -75,7 +79,7 @@ class AiOdeToolTest {
                 "initialValue" to "1",
             ),
         )
-        assertEquals(exp(8.0), finalY(outcome), exp(8.0) * 1e-3)
+        assertEquals(exp(10.0), finalY(outcome), exp(10.0) * 1e-3)
     }
 
     // ---------------------------------------------------------- the variable
@@ -87,6 +91,7 @@ class AiOdeToolTest {
             mapOf(
                 "equation" to "dy/dt = 2y",
                 "variable" to "t",
+                "initialPoint" to "0",
                 "initialValue" to "1",
             ),
         )
@@ -99,6 +104,7 @@ class AiOdeToolTest {
             mapOf(
                 "equation" to "y' = 2t",
                 "variable" to "t",
+                "initialPoint" to "0",
                 "initialValue" to "1",
             ),
         )
@@ -117,6 +123,8 @@ class AiOdeToolTest {
             mapOf(
                 "equation" to "dy/dx = 2y",
                 "variable" to "y",
+                "initialPoint" to "0",
+                "initialValue" to "1",
             ),
         )
         assertTrue(message, message.contains("cannot be y"))
@@ -130,9 +138,11 @@ class AiOdeToolTest {
                 mapOf(
                     "equation" to "dy/dx = 2y",
                     "variable" to bad,
+                    "initialPoint" to "0",
+                    "initialValue" to "1",
                 ),
             )
-            assertTrue(message, message.contains("not a variable name"))
+            assertTrue(message, message.contains("must be a variable name"))
         }
     }
 
@@ -140,11 +150,12 @@ class AiOdeToolTest {
         val message = error(
             mapOf(
                 "equation" to "dy/dx = 2y",
+                "initialPoint" to "0",
                 "initialValue" to "not a number",
             ),
         )
-        assertTrue(message, message.contains("initial value"))
-        assertTrue(message, message.contains("not a number"))
+        assertTrue(message, message.contains("initialValue"))
+        assertTrue(message, message.contains("must be a number"))
     }
 
     @Test fun anInitialPointThatIsNotANumberIsRefused() {
@@ -152,10 +163,11 @@ class AiOdeToolTest {
             mapOf(
                 "equation" to "dy/dx = 2y",
                 "initialPoint" to "?",
+                "initialValue" to "1",
             ),
         )
-        assertTrue(message, message.contains("initial point"))
-        assertTrue(message, message.contains("not a number"))
+        assertTrue(message, message.contains("initialPoint"))
+        assertTrue(message, message.contains("must be a number"))
     }
 
     @Test fun aNonFiniteInitialValueIsRefused() {
@@ -163,10 +175,11 @@ class AiOdeToolTest {
             val message = error(
                 mapOf(
                     "equation" to "dy/dx = 2y",
+                    "initialPoint" to "0",
                     "initialValue" to bad,
                 ),
             )
-            assertTrue(message, message.contains("initial value"))
+            assertTrue(message, message.contains("initial value") || message.contains("initialValue"))
         }
     }
 }

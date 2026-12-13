@@ -114,6 +114,64 @@ class SystemSolverTest {
         assertTrue("the answer says so", answer.solutions.isEmpty())
     }
 
+    // 04-1: a leading minus applies after the power, so -x^2 is -(x^2).
+    @Test fun aLeadingMinusAppliesAfterTheSquare() {
+        // -x^2 + y = 0 and x + y = 1 give x^2 + x - 1 = 0, with roots
+        // (-1 +/- sqrt(5))/2 and y = 1 - x for each root.
+        val answer = solve("-x^2 + y = 0", "x + y = 1")
+        assertEquals("there are two solutions", 2, answer.solutions.size)
+        val root = Math.sqrt(5.0) / 2.0
+        val expected = listOf(
+            -0.5 + root to 1.5 - root,
+            -0.5 - root to 1.5 + root,
+        )
+        for (solution in answer.solutions) {
+            val match = expected.minByOrNull {
+                kotlin.math.abs(it.first - solution.first.toDouble()) +
+                    kotlin.math.abs(it.second - solution.second.toDouble())
+            }
+            assertNotNull("the solution should be one of the two", match)
+            assertClose("x is right", match!!.first, solution.first.toDouble())
+            assertClose("y is right", match.second, solution.second.toDouble())
+        }
+    }
+
+    @Test fun aParenthesisedNegativeBaseIsStillSquared() {
+        // (-x)^2 is x^2, so this is x^2 + y = 0 with x + y = 1, which is
+        // x^2 - x + 1 = 0 and has no real root.
+        val answer = solve("(-x)^2 + y = 0", "x + y = 1")
+        assertEquals("there is no real solution", SystemOutcome.NoRealSolution, answer.outcome)
+        assertTrue("the answer says so", answer.solutions.isEmpty())
+    }
+
+    @Test fun aNegativeConstantPowerIsNegative() {
+        // -2^2 is -4, so the first equation is x + y = 7; with x - y = 1
+        // the solution is x = 4, y = 3.
+        val answer = solve("-2^2 + x + y = 3", "x - y = 1")
+        assertEquals("there is one solution", 1, answer.solutions.size)
+        assertClose("x is 4", 4.0, answer.solutions[0].first.toDouble())
+        assertClose("y is 3", 3.0, answer.solutions[0].second.toDouble())
+    }
+
+    // 04-2: an equation with an xy term cannot be solved for y on its own.
+    @Test fun substitutionDoesNotSolveForYThroughACrossTerm() {
+        // y = 5 can be solved for y, and xy + y = 1 then gives x = -4/5.
+        val answer = solve("xy + y = 1", "y = 5")
+        assertEquals("there is one solution", SystemOutcome.Unique, answer.outcome)
+        assertEquals("one solution", 1, answer.solutions.size)
+        assertClose("x is -4/5", -0.8, answer.solutions[0].first.toDouble())
+        assertClose("y is 5", 5.0, answer.solutions[0].second.toDouble())
+    }
+
+    @Test fun substitutionWithOnlyACrossTermEquationForYIsUnsupported() {
+        // Neither equation can be written as y in terms of x alone (the
+        // first still contains y after rearranging), so substitution must
+        // not invent a polynomial by dropping the y terms.
+        val answer = solve("xy + y = 1", "x = 2", SystemMethod.Substitution)
+        assertEquals("unsupported", SystemOutcome.Unsupported, answer.outcome)
+        assertTrue("no invented solution", answer.solutions.isEmpty())
+    }
+
     // --------------------------------------------------------- the linear cases
 
     @Test fun aLinearSystemGivesItsOneSolution() {
@@ -155,6 +213,38 @@ class SystemSolverTest {
         assertEquals(SystemOutcome.Unique, answer.outcome)
         assertEquals(1, answer.solutions.size)
         assertExactPair(answer.solutions.single(), "1", "1")
+    }
+
+    // 04-3: recovering the second unknown must keep the xy term.
+    @Test fun eliminationRecoversYThroughACrossTerm() {
+        // Subtracting leaves x^2 - 2 = 0, and xy + y = 1 gives y = 1/(x+1)
+        // for each root, not the y = 1 obtained by dropping the xy term.
+        val answer = solve("xy + y + x^2 = 3", "xy + y = 1", SystemMethod.Elimination)
+        assertEquals("there are two solutions", 2, answer.solutions.size)
+        val root = Math.sqrt(2.0)
+        val expected = listOf(root to root - 1.0, -root to -root - 1.0)
+        for (solution in answer.solutions) {
+            val match = expected.minByOrNull {
+                kotlin.math.abs(it.first - solution.first.toDouble()) +
+                    kotlin.math.abs(it.second - solution.second.toDouble())
+            }
+            assertNotNull("the solution should be one of the two", match)
+            assertClose("x is right", match!!.first, solution.first.toDouble())
+            assertClose("y is right", match.second, solution.second.toDouble())
+        }
+        assertTrue(
+            "both solutions check out: " + answer.verification.joinToString(" "),
+            answer.verification.all { it.contains("both sides agree") },
+        )
+    }
+
+    @Test fun eliminationDoesNotRecoverYThroughASquareOfY() {
+        // Subtracting leaves x^2 - 2 = 0, but both equations are quadratic
+        // in y, so neither gives y on its own for a root: unsupported
+        // rather than a pair that fails its own check.
+        val answer = solve("x^2 + y^2 + y = 5", "y^2 + y = 3", SystemMethod.Elimination)
+        assertEquals("unsupported", SystemOutcome.Unsupported, answer.outcome)
+        assertTrue("no invented solution", answer.solutions.isEmpty())
     }
 
     @Test fun everyMethodHasItsOwnWorking() {
@@ -279,6 +369,31 @@ class SystemSolverTest {
         val answer = solve("x^2 = 4", "x = 2", SystemMethod.Elimination)
         assertEquals(SystemOutcome.Infinite, answer.outcome)
         assertTrue(answer.message.contains("not determined"))
+    }
+
+    // 04-4: a root of the reduced equation that satisfies neither original
+    // equation is no solution at all, not "infinitely many".
+    @Test fun aRootSatisfyingNeitherEquationIsNotReportedAsInfinite() {
+        val answer = solve("x^2 = 4", "x = 3", SystemMethod.Elimination)
+        assertEquals("x = 3 does not satisfy x^2 = 4", SystemOutcome.NoRealSolution, answer.outcome)
+        assertTrue(answer.solutions.isEmpty())
+    }
+
+    // 04-4: y^2 present means y is determined up to sign; claiming it is
+    // free is wrong, and this method does not recover it, so Unsupported.
+    @Test fun aSquareOfTheOtherVariableIsNotReportedAsInfinite() {
+        val answer = solve("x^2 + y^2 = 25", "y^2 = 9", SystemMethod.Elimination)
+        assertEquals("y is not free here", SystemOutcome.Unsupported, answer.outcome)
+        assertTrue(answer.solutions.isEmpty())
+    }
+
+    // 04-10: a decimal comma is a decimal separator, not a digit to delete.
+    @Test fun aDecimalCommaCoefficientIsReadAsADecimal() {
+        val answer = solve("2,5x + y = 5", "x + y = 3")
+        assertEquals(SystemOutcome.Unique, answer.outcome)
+        assertEquals(1, answer.solutions.size)
+        assertClose("x", 4.0 / 3.0, answer.solutions[0].first.toDouble())
+        assertClose("y", 5.0 / 3.0, answer.solutions[0].second.toDouble())
     }
 
     @Test fun theFailureMessageNamesTheEquationThatWasActuallyRead() {

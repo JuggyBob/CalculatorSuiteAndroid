@@ -1,6 +1,7 @@
 package com.calcsuite.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -33,5 +34,25 @@ class HistoryCorruptionTest {
         assertEquals(entries, (decoded as HistoryDecode.Valid).entries)
         // The compatibility helper keeps the old contract for existing callers.
         assertEquals(entries, HistoryRepository.decode(HistoryRepository.encode(entries)))
+    }
+
+    // 26-F5 (Low): a damaged document too large to quarantine blocks
+    // replacement, so add/remove leave the main key untouched instead of
+    // overwriting it with no copy anywhere.
+    @Test fun oversizedCorruptDocumentBlocksReplacement() {
+        val oversized = "x".repeat(HistoryLimits.MAX_BACKUP_RAW_LENGTH + 1)
+        val decoded = HistoryRepository.decodeChecked(oversized)
+        assertTrue(decoded is HistoryDecode.Corrupt)
+        assertTrue(HistoryRepository.blocksReplacement(decoded, oversized))
+        assertEquals(null, HistoryRepository.quarantineFor(decoded, oversized))
+    }
+
+    @Test fun quarantineableDamageDoesNotBlockReplacement() {
+        val raw = "not json at all"
+        val decoded = HistoryRepository.decodeChecked(raw)
+        assertFalse(HistoryRepository.blocksReplacement(decoded, raw))
+        val healthy = HistoryRepository.encode(listOf(HistoryEntry(1L, "t", "T", "c", "in", "res", 1L)))
+        assertFalse(HistoryRepository.blocksReplacement(HistoryRepository.decodeChecked(healthy), healthy))
+        assertFalse(HistoryRepository.blocksReplacement(HistoryDecode.Empty, ""))
     }
 }

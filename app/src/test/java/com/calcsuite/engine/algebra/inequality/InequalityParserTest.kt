@@ -1,5 +1,6 @@
 package com.calcsuite.engine.algebra.inequality
 
+import com.calcsuite.core.Rat
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -47,6 +48,26 @@ class InequalityParserTest {
         }
     }
 
+    @Test fun parsesUnicodeOperators() {
+        // 04-12: the glyphs the printer itself emits must be accepted.
+        assertEquals(CompareOp.LT, (parse("\u2212x < 5").relation as Rel.Simple).op)
+        assertEquals(CompareOp.LT, (parse("x \u2212 1 < 2").relation as Rel.Simple).op)
+        assertEquals(CompareOp.LT, (parse("1 \u00F7 2 < x").relation as Rel.Simple).op)
+        assertEquals(CompareOp.GT, (parse("2 \u00D7 x > 4").relation as Rel.Simple).op)
+        assertEquals(CompareOp.GT, (parse("2 \u00B7 x > 4").relation as Rel.Simple).op)
+    }
+
+    @Test fun printerParenthesisesProductDenominator() {
+        // 04-16: 1 \u00f7 (2x), not 1 \u00f7 2x which re-reads as (1 \u00f7 2)\u00b7x.
+        val expr = IExpr.Div(IExpr.Num(Rat.of(1)), IExpr.Mul(IExpr.Num(Rat.of(2)), IExpr.Var("x")))
+        assertEquals("1 \u00f7 (2x)", IExprPrinter.print(expr))
+    }
+
+    @Test fun printerSeparatesNegativeFactor() {
+        // 04-16: x\u00b7(\u2212y), not x\u2212y which reads as a subtraction.
+        val expr = IExpr.Mul(IExpr.Var("x"), IExpr.Neg(IExpr.Var("y")))
+        assertEquals("x\u00b7\u2212y", IExprPrinter.print(expr))
+    }
     @Test fun parsesAPolynomial() {
         val p = parse("x^2 - 5x + 6 <= 0")
         assertEquals("x", p.variable)
@@ -110,6 +131,14 @@ class InequalityParserTest {
         assertNotNull(parse("2x < 4"))
         assertNotNull(parse("3(x + 1) < 4"))
         assertNotNull(parse("2pi < x"))
+    }
+
+    // 04-11: a variable followed by a parenthesis multiplies it.
+    @Test fun parsesAVariableTimesAParenthesis() {
+        val p = parse("x(x-1) > 0")
+        assertEquals("x", p.variable)
+        assertTrue("x(x-1) is a product", (p.relation as Rel.Simple).lhs is IExpr.Mul)
+        assertEquals("y", parse("y(y+1) > 0").variable)
     }
 
     @Test fun parsesDecimalNumbers() {

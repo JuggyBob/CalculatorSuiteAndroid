@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -122,13 +123,14 @@ fun fittedCircuitTransform(
         for (point in points) include(point.x, point.y)
     }
     if (!left.isFinite() || !top.isFinite()) {
-        return CanvasTransform(0.0, 0.0, 0.8, width, height)
+        return CanvasTransform(0.0, 0.0, 1.0, width, height)
     }
     val spanX = max(80.0, right - left)
     val spanY = max(80.0, bottom - top)
     val usableWidth = max(1f, width - padding * 2f)
     val usableHeight = max(1f, height - padding * 2f)
-    val zoom = min(usableWidth / spanX, usableHeight / spanY).coerceIn(0.03, 3.0)
+    // zoom is world units per pixel (screen() divides by it), so fitting needs the larger span/usable ratio.
+    val zoom = max(spanX / usableWidth, spanY / usableHeight).coerceIn(0.03, 4.0)
     return CanvasTransform(
         centreX = (left + right) / 2.0,
         centreY = (top + bottom) / 2.0,
@@ -223,7 +225,10 @@ fun DrawScope.drawCircuit(
             info.valueBox?.let(::add)
         }
     }
-    val resolvedLabels = resolveCircuitLabelBoxes(labels).associateBy { it.key }
+    // Clamp inside the DrawScope size so a long name or a solved-value readout
+    // near an edge is shifted back on-canvas instead of being clipped mid-text
+    // by the canvas bounds, at any zoom/pan (labels are screen-space boxes).
+    val resolvedLabels = resolveCircuitLabelBoxes(labels, canvasWidth = size.width, canvasHeight = size.height).associateBy { it.key }
     for (info in drawInfos) {
         drawRendererComponent(info, transform, style, resolvedLabels)
     }
@@ -507,6 +512,9 @@ fun CircuitDragGhost(kind: ComponentKind, position: Offset) {
                 )
             }
             .size(72.dp),
+        // 16-F14: centre the 52x30 thumbnail in the 72dp ghost box so the
+        // drawn symbol sits under the finger instead of up-left of it.
+        contentAlignment = Alignment.Center,
     ) {
         CircuitSymbolThumbnail(
             kind = kind,

@@ -283,4 +283,5 @@
         <item quantity="one">the network has %1$d resistor</item>
         <item quantity="other">the network has %1$d resistors</item>
     </plurals>
+    <string name="explain_electrical_ac_step_phase_in_phase">The current is in phase with the voltage.</string>
 </resources>

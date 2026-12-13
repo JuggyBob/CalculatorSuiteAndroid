@@ -7,6 +7,7 @@ import com.calcsuite.expr.Consts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.pow
 import java.math.BigDecimal
 import java.math.MathContext
 
@@ -151,6 +152,26 @@ class ShapeEngineTest {
         exact("18", quantity(r, "Perimeter (unit)"), "perimeter")
         val acute = quantity(r, "Acute angle (°)")
         assertClose(BigDecimal.valueOf(Math.toDegrees(kotlin.math.asin(0.75))), acute, 1e-9, "acute angle")
+        // Diagonals are determined once the slanted side is given: x = √(16−9) = √7.
+        val reach = kotlin.math.sqrt(7.0)
+        assertClose(
+            BigDecimal.valueOf(kotlin.math.sqrt((5.0 + reach) * (5.0 + reach) + 9.0)),
+            quantity(r, "Longer diagonal (unit)"), 1e-9, "longer diagonal",
+        )
+        assertClose(
+            BigDecimal.valueOf(kotlin.math.sqrt((5.0 - reach) * (5.0 - reach) + 9.0)),
+            quantity(r, "Shorter diagonal (unit)"), 1e-9, "shorter diagonal",
+        )
+        assertTrue("diagonals available with side", r.unavailable.none { it.startsWith("Diagonals") })
+    }
+
+    @Test fun parallelogramRightAngleWhenSideEqualsHeight() {
+        val r = okValue(ShapeEngine.parallelogram(bd("5"), bd("3"), bd("3")))
+        exact("90", quantity(r, "Right angle (°)"), "right angle")
+        assertTrue("no acute/obtuse pair at 90 degrees", r.quantities.none { it.first.startsWith("Acute") || it.first.startsWith("Obtuse") })
+        // Rectangle: both diagonals are √(5² + 3²) = √34.
+        assertClose(bd("34").let { BigDecimal.valueOf(kotlin.math.sqrt(34.0)) }, quantity(r, "Longer diagonal (unit)"), 1e-9, "longer diagonal")
+        assertClose(BigDecimal.valueOf(kotlin.math.sqrt(34.0)), quantity(r, "Shorter diagonal (unit)"), 1e-9, "shorter diagonal")
     }
 
     @Test fun parallelogramWithoutSide() {
@@ -201,6 +222,10 @@ class ShapeEngineTest {
         val obtuse = okValue(ShapeEngine.rhombusFromSideAngle(bd("1"), bd("120")))
         assertClose(bd("1"), quantity(obtuse, "Diagonal across θ vertices (unit)"), 1e-9, "120° diagonal")
         assertClose(sqrt3, quantity(obtuse, "Diagonal across other vertices (unit)"), 1e-9, "60° diagonal")
+        // The other angle is labelled neutrally: at θ = 120° it is an acute 60°,
+        // at θ = 60° it is an obtuse 120°.
+        exact("60", quantity(obtuse, "Other angle (180° − θ) (°)"), "other angle at 120")
+        exact("120", quantity(sixty, "Other angle (180° − θ) (°)"), "other angle at 60")
     }
 
     @Test fun rhombusDiagonalHalfAngleIdentities() {
@@ -268,9 +293,9 @@ class ShapeEngineTest {
     }
 
     @Test fun trapezoidWithLegs() {
-        val r = okValue(ShapeEngine.trapezoid(bd("4"), bd("6"), bd("3"), bd("3"), bd("5")))
-        exact("15", r.primary!!, "area")
-        exact("18", quantity(r, "Perimeter (unit)"), "perimeter")
+        val r = okValue(ShapeEngine.trapezoid(bd("1"), bd("5"), bd("3"), bd("3"), bd("5")))
+        exact("9", r.primary!!, "area")
+        exact("14", quantity(r, "Perimeter (unit)"), "perimeter")
         assertTrue(r.unavailable.isEmpty())
         val oneLeg = okValue(ShapeEngine.trapezoid(bd("4"), bd("6"), bd("3"), bd("3")))
         assertTrue("one leg is not enough", oneLeg.unavailable.any { it.startsWith("Perimeter") })
@@ -281,6 +306,17 @@ class ShapeEngineTest {
         val err = error(result)
         assertEquals(ErrorKind.Inconsistent, err.kind)
         assertTrue(err.message.contains("cannot span"))
+    }
+
+    @Test fun trapezoidRejectsLegCombinationsThatDoNotSpanExactly() {
+        // Projections are 0 and 4, so the base difference can only be 4, not 2.
+        val result = ShapeEngine.trapezoid(bd("4"), bd("6"), bd("3"), bd("3"), bd("5"))
+        val err = error(result)
+        assertEquals(ErrorKind.Inconsistent, err.kind)
+        assertTrue(err.message.contains("cannot span"))
+        // Equal bases force equal signed projections (reach 4 vs 0): impossible too.
+        val equalBases = ShapeEngine.trapezoid(bd("4"), bd("4"), bd("3"), bd("5"), bd("3"))
+        assertEquals(ErrorKind.Inconsistent, error(equalBases).kind)
     }
 
     @Test fun trapezoidAcceptsLegsWhoseReachExactlySpansTheBases() {
@@ -337,16 +373,30 @@ class ShapeEngineTest {
             "perimeter $perimeter not within 1e-5 of 15.86543959",
             perimeter.subtract(bd("15.86543959")).abs().compareTo(bd("0.00001")) < 0,
         )
-        val expected = Consts.PI.multiply(
-            bd("15").subtract(BigDecimal.valueOf(kotlin.math.sqrt(99.0))),
+        val h = ((3.0 - 2.0) / (3.0 + 2.0)).pow(2.0)
+        val expected = BigDecimal.valueOf(
+            kotlin.math.PI * 5.0 * (1.0 + 3.0 * h / (10.0 + kotlin.math.sqrt(4.0 - 3.0 * h))),
         )
-        assertClose(expected, perimeter, 1e-9, "Ramanujan perimeter")
+        assertClose(expected, perimeter, 1e-9, "Ramanujan II perimeter")
         assertClose(
             BigDecimal.valueOf(kotlin.math.sqrt(5.0) / 3.0),
             quantity(r, "Eccentricity"),
             1e-9,
             "eccentricity = √5/3",
         )
+    }
+
+    @Test fun ellipseSwappedAxesKeepMinorMajorRatio() {
+        val swapped = okValue(ShapeEngine.ellipse(bd("2"), bd("3")))
+        assertClose(
+            BigDecimal.valueOf(kotlin.math.sqrt(5.0) / 3.0),
+            quantity(swapped, "Eccentricity"),
+            1e-9,
+            "eccentricity with a < b",
+        )
+        assertTrue("step names minor/major", swapped.steps.any { it.contains("minor/major") })
+        val normal = okValue(ShapeEngine.ellipse(bd("3"), bd("2")))
+        assertEquals(0, quantity(swapped, "Perimeter (Ramanujan) (unit)").compareTo(quantity(normal, "Perimeter (Ramanujan) (unit)")))
     }
 
     // ----------------------------------------------------- regular polygon
@@ -454,6 +504,14 @@ class ShapeEngineTest {
             1e-9,
             "area of nearly degenerate triangle",
         )
+        // The stable half-angle form keeps the tiny angles non-zero and relative:
+        // A = B is about 1.8e-15 degrees, C = 180 - A - B (not collapsed 0/180).
+        val angleA = quantity(r, "Angle A (opposite a) (°)")
+        assertTrue("tiny angle A stays positive: $angleA", angleA.signum() > 0)
+        assertTrue("tiny angle A below 1e-12: $angleA", angleA.compareTo(bd("1e-12")) < 0)
+        val angleC = quantity(r, "Angle C (opposite c) (°)")
+        assertTrue("angle C below 180: $angleC", angleC.compareTo(bd("180")) < 0)
+        assertTrue("angle C above 180-1e-12: $angleC", angleC.compareTo(bd("179.999999999999")) > 0)
     }
 
     @Test fun rectangleDiagonalExtremeMagnitudes() {

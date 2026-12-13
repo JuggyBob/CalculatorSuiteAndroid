@@ -76,6 +76,7 @@
     <string name="error_calculus_multi_give_two_bounds">2 組の積分限を指定してください。</string>
     <string name="error_calculus_multi_give_three_bounds">3 組の積分限を指定してください。</string>
     <string name="error_calculus_multi_give_curve">曲線をパラメーター t の 2 つの関数として指定してください。</string>
+    <string name="error_calculus_multi_second_variable_unknown">2 番目の変数「%1$s」は変数 (%2$s) の中にありません。</string>
     <string name="error_calculus_ode_enter_equation">微分方程式を入力してください。</string>
     <string name="error_calculus_ode_equation_too_long">方程式が長すぎます。</string>
     <string name="error_calculus_complex_no_value_at_point">その点で関数は値を持ちません。</string>
@@ -90,4 +91,5 @@
     <string name="error_calculus_pde_numbers_unacceptable_1d">数値が正しくありません。長さ、ステップ数、時間を確認してください。</string>
     <string name="error_calculus_pde_boundary_unreadable">境界値を読み取ることができませんでした。</string>
     <string name="error_calculus_pde_numbers_unacceptable_2d">数値が正しくありません。正方形の大きさと格子点の数を確認してください。</string>
+    <string name="error_calculus_pde_unstable_scheme">これらのステップでは明示スキームが不安定です：%1$s は安定性限界 %2$s を超えています。%3$s 同じ最終時刻で時間ステップを増やして時間刻みを小さくし、再試行してください。</string>
 </resources>

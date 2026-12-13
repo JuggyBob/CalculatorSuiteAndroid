@@ -61,9 +61,11 @@ object FourierEngine {
         /** The value of the truncated series at `x`. */
         fun evaluate(x: Double): Double {
             var sum = a0 / 2
-            for (n in cosine.indices) {
+            // 09-3: cosine/sine may differ in length; a missing coefficient is 0,
+            // never an index error, and trailing sine terms still contribute.
+            for (n in 0 until maxOf(cosine.size, sine.size)) {
                 val w = 2 * PI * (n + 1) * x / period
-                sum += cosine[n] * cos(w) + sine[n] * sin(w)
+                sum += cosine.getOrElse(n) { 0.0 } * cos(w) + sine.getOrElse(n) { 0.0 } * sin(w)
             }
             return sum
         }
@@ -71,15 +73,19 @@ object FourierEngine {
         /** The series written out. */
         fun render(variable: String = "x"): String {
             val parts = mutableListOf<String>()
-            if (abs(a0) > 1e-12) parts.add(formatReal(a0 / 2))
-            for (n in cosine.indices) {
+            // 09-3: skip terms below the display resolution rather than
+            // printing them (they used to appear as "-0·sin(…)").
+            if (abs(a0 / 2) > 5e-7) parts.add(formatReal(a0 / 2))
+            for (n in 0 until maxOf(cosine.size, sine.size)) {
                 val k = n + 1
                 val w = "2π·$k·$variable ÷ $period"
-                if (abs(cosine[n]) > 1e-12) {
-                    parts.add("${formatReal(cosine[n])}·cos($w)")
+                val cosN = cosine.getOrElse(n) { 0.0 }
+                val sinN = sine.getOrElse(n) { 0.0 }
+                if (abs(cosN) > 5e-7) {
+                    parts.add("${formatReal(cosN)}·cos($w)")
                 }
-                if (abs(sine[n]) > 1e-12) {
-                    parts.add("${formatReal(sine[n])}·sin($w)")
+                if (abs(sinN) > 5e-7) {
+                    parts.add("${formatReal(sinN)}·sin($w)")
                 }
             }
             return if (parts.isEmpty()) "0" else parts.joinToString(" + ")
@@ -110,13 +116,20 @@ object FourierEngine {
         if (period <= 0.0 || harmonics < 0 || harmonics > MAX_HARMONICS) return null
         val to = from + period
         if (!to.isFinite()) return null
+        // 09-15: the evaluator looks variables up lower-cased, so an
+        // upper-case variable name must be normalised here - with the raw
+        // spelling every evaluation missed and the whole series was null.
+        val v = variable.lowercase()
         val n = harmonics
         // Enough panels to resolve the highest harmonic that is kept.
         val panels = (64 * maxOf(1, n)).coerceAtMost(20000)
 
         // The constant term is the average of the function over the period,
-        // and it is wanted even when no harmonics are kept.
-        val mean = integrate(function, variable, from, to, 64) ?: return null
+        // and it is wanted even when no harmonics are kept. It gets the
+        // same panel budget as the harmonics (09-14): a hard-coded 64
+        // panels aliases a high-frequency summand such as cos(64x) into a
+        // spurious constant term.
+        val mean = integrateConverged(function, v, from, to, panels) ?: return null
         if (!mean.isFinite()) return null
         val a0 = 2.0 * mean / period
         if (!a0.isFinite()) return null
@@ -125,10 +138,10 @@ object FourierEngine {
         val sines = mutableListOf<Double>()
         for (k in 1..n) {
             val w = 2 * PI * k / period
-            val cosTerm = Node.Fun("cos", listOf(Node.Mul(Node.Num(w), Node.Var(variable))))
-            val sinTerm = Node.Fun("sin", listOf(Node.Mul(Node.Num(w), Node.Var(variable))))
-            val cosIntegral = integrate(Node.Mul(function, cosTerm), variable, from, to, panels) ?: return null
-            val sinIntegral = integrate(Node.Mul(function, sinTerm), variable, from, to, panels) ?: return null
+            val cosTerm = Node.Fun("cos", listOf(Node.Mul(Node.Num(w), Node.Var(v))))
+            val sinTerm = Node.Fun("sin", listOf(Node.Mul(Node.Num(w), Node.Var(v))))
+            val cosIntegral = integrateConverged(Node.Mul(function, cosTerm), v, from, to, panels) ?: return null
+            val sinIntegral = integrateConverged(Node.Mul(function, sinTerm), v, from, to, panels) ?: return null
             if (!cosIntegral.isFinite() || !sinIntegral.isFinite()) return null
             val cosine = 2.0 * cosIntegral / period
             val sine = 2.0 * sinIntegral / period
@@ -163,16 +176,18 @@ object FourierEngine {
         lo: Double,
         hi: Double,
         panels: Int,
-    ): Double? {
+    ): Pair<Double, Double>? {
         val count = panels.coerceIn(64, 20000)
         if (count % 2 == 1) return null
         val h = (hi - lo) / count
         if (!h.isFinite()) return null
         var total = 0.0
+        var largestValue = 0.0
         for (i in 0..count) {
             val x = lo + h * i
-            val value = Evaluator.eval(function, mapOf(variable to x)).valueOrNull() ?: return null
+            val value = Evaluator.eval(function, mapOf(variable.lowercase() to x)).valueOrNull() ?: return null
             if (!value.isFinite()) return null
+            if (abs(value) > largestValue) largestValue = abs(value)
             val weight = when {
                 i == 0 || i == count -> 1.0
                 i % 2 == 1 -> 4.0
@@ -187,7 +202,48 @@ object FourierEngine {
             if (!total.isFinite()) return null
         }
         val result = total * h / 3
-        return if (result.isFinite()) result else null
+        // The second component scales the integral by the largest sampled
+        // integrand magnitude, for the convergence tolerance below.
+        return if (result.isFinite()) result to largestValue * (hi - lo) else null
+    }
+
+    /**
+     * The integral of [function] from `lo` to `hi`, refined by panel
+     * doubling until successive resolutions agree (09-14).
+     *
+     * The starting panel count resolves the highest harmonic kept, but
+     * the function itself may oscillate faster than that (or the constant
+     * term may alias, as cos(64x) does at 64 panels). Comparing the
+     * integral at two resolutions - and doubling while they disagree by
+     * more than a relative tolerance scaled by the largest sampled
+     * integrand - catches that aliasing instead of reporting it as a
+     * coefficient. The finest computed value is returned when the panel
+     * cap is reached without settling.
+     */
+    private fun integrateConverged(
+        function: Node,
+        variable: String,
+        lo: Double,
+        hi: Double,
+        startPanels: Int,
+    ): Double? {
+        var panels = startPanels.coerceIn(64, 20000)
+        if (panels % 2 == 1) panels++
+        var coarse = integrate(function, variable, lo, hi, panels) ?: return null
+        while (panels < 20000) {
+            val nextPanels = minOf(20000, panels * 2)
+            val fine = integrate(function, variable, lo, hi, nextPanels) ?: return null
+            val scale = maxOf(fine.second, coarse.second)
+            val tolerance = if (scale.isFinite()) {
+                1e-9 * scale
+            } else {
+                1e-9 * maxOf(abs(fine.first), abs(coarse.first))
+            }
+            if (abs(fine.first - coarse.first) <= tolerance) return fine.first
+            coarse = fine
+            panels = nextPanels
+        }
+        return coarse.first
     }
 
     /**
@@ -217,7 +273,7 @@ object FourierEngine {
         val step = series.period / samples
         for (i in 0 until samples) {
             val x = series.from + step * (i + 0.5)
-            val exact = Evaluator.eval(function, mapOf(variable to x)).valueOrNull() ?: continue
+            val exact = Evaluator.eval(function, mapOf(variable.lowercase() to x)).valueOrNull() ?: continue
             val approximate = series.evaluate(x)
             if (!exact.isFinite() || !approximate.isFinite()) continue
             val squared = (exact - approximate).let { it * it }
@@ -238,8 +294,14 @@ object FourierEngine {
         val index: Int,
         /** The signed frequency in cycles per unit; upper-half bins are negative. */
         val frequency: Double,
-        /** The magnitude of the transform at this bin. */
-        val magnitude: Double,
+        /**
+         * The single-sided amplitude at this bin (09-13): |X_k|/n at DC and
+         * at Nyquist for even n, and 2|X_k|/n at every other bin, so a
+         * sinusoid of amplitude A reports A at its frequency. The
+         * upper-half (negative-frequency) bins mirror their positive
+         * counterparts.
+         */
+        val amplitude: Double,
         /** The phase of the transform at this bin, in radians. */
         val phase: Double,
     )
@@ -290,14 +352,21 @@ object FourierEngine {
         if (!interval.isFinite() || interval <= 0.0 || samples.any { !it.isFinite() }) return null
         val values = if ((n and (n - 1)) == 0) fftUnchecked(samples) else dftUnchecked(samples)
         val bins = (0 until n).map { k ->
-            val magnitude = values[k].modulus
+            val rawMagnitude = values[k].modulus
             val phase = values[k].argument
+            // Single-sided amplitude (09-13): DC and Nyquist carry the whole
+            // energy in one bin; every other bin shares it with its mirror.
+            val amplitude = if (k == 0 || (n % 2 == 0 && k == n / 2)) {
+                rawMagnitude / n
+            } else {
+                2.0 * rawMagnitude / n
+            }
             // The upper half of the DFT represents negative frequencies.
             val signedIndex = if (k > n / 2) k - n else k
             FrequencyBin(
                 index = k,
                 frequency = signedIndex.toDouble() / interval,
-                magnitude = magnitude / n,
+                amplitude = amplitude,
                 phase = phase,
             )
         }
@@ -396,14 +465,39 @@ object FourierEngine {
      */
     fun inverseTransform(values: List<ComplexNum>): DoubleArray =
         inverseTransformOrNull(values) ?: throw IllegalArgumentException(
-            "the inverse transform needs finite values and at most $MAX_SAMPLES of them",
+            "the inverse transform needs finite values, at most $MAX_SAMPLES " +
+                "of them, and the conjugate symmetry of a real signal's spectrum",
         )
 
-    /** The inverse transform, or null for an over-long or non-finite input. */
+    /**
+     * The inverse transform, or null for an over-long, non-finite or
+     * non-Hermitian input (09-16): a DoubleArray can only hold the inverse
+     * of a real signal's spectrum, so a spectrum whose mirror bins are not
+     * conjugates - or whose DC/Nyquist bins are not real, within a relative
+     * tolerance - is refused instead of silently dropping its imaginary
+     * energy.
+     */
     fun inverseTransformOrNull(values: List<ComplexNum>): DoubleArray? {
         if (values.size > MAX_SAMPLES) return null
         if (values.any { !it.re.isFinite() || !it.im.isFinite() }) return null
+        if (!hasHermitianSymmetry(values)) return null
         return inverseUnchecked(values)
+    }
+
+    /** Whether mirror bins are conjugates, to 1e-9 of the largest component. */
+    private fun hasHermitianSymmetry(values: List<ComplexNum>): Boolean {
+        val n = values.size
+        if (n == 0) return true
+        var scale = 1.0
+        for (value in values) {
+            scale = maxOf(scale, abs(value.re), abs(value.im))
+        }
+        val tolerance = 1e-9 * scale
+        for (k in 0 until n) {
+            val mirror = values[(n - k) % n]
+            if ((mirror - values[k].conjugate).modulus > tolerance) return false
+        }
+        return true
     }
 
     private fun inverseUnchecked(values: List<ComplexNum>): DoubleArray {
@@ -451,7 +545,7 @@ object FourierEngine {
         val step = (to - from) / (count - 1)
         for (i in 0 until count) {
             val x = from + step * i
-            val y = Evaluator.eval(function, mapOf(variable to x)).valueOrNull() ?: continue
+            val y = Evaluator.eval(function, mapOf(variable.lowercase() to x)).valueOrNull() ?: continue
             if (!y.isFinite()) continue
             out.add(x to y)
         }

@@ -36,8 +36,8 @@
     <string name="tools_calculus_function_at_point">f(%1$s) an %2$s</string>
     <string name="tools_calculus_derivative_at_point">f′(%1$s) an %2$s</string>
     <string name="tools_calculus_central_difference_check">Prüfung mittels zentraler Differenzen</string>
-    <string name="tools_calculus_check_agrees">  — stimmt überein</string>
-    <string name="tools_calculus_check_differs">  — weicht ab, die Funktion ist hier möglicherweise nicht differenzierbar</string>
+    <string name="tools_calculus_check_agrees">"  — stimmt überein"</string>
+    <string name="tools_calculus_check_differs">"  — weicht ab, die Funktion ist hier möglicherweise nicht differenzierbar"</string>
     <string name="tools_calculus_numeric_check_note">Die numerische Prüfung differenziert die ursprüngliche Funktion numerisch und bestätigt daher das symbolische Ergebnis, statt es zu wiederholen.</string>
     <string name="tools_calculus_partial_derivatives_title">Partielle Ableitungen</string>
     <string name="tools_calculus_partial_note">Bei einer partiellen Ableitung werden alle Variablen außer derjenigen, nach der abgeleitet wird, als Konstante behandelt.</string>
@@ -166,18 +166,19 @@
 
     <!-- Chart content descriptions -->
     <string name="tools_calculus_graph_cd_prefix">Graph von %1$s</string>
-    <string name="tools_calculus_graph_cd_derivative"> und seiner Ableitung</string>
+    <string name="tools_calculus_graph_cd_derivative">" und seiner Ableitung"</string>
     <string name="tools_calculus_graph_cd_area">, schattierte Fläche von %1$s bis %2$s</string>
     <string name="tools_calculus_graph_cd_range">. x von %1$s bis %2$s</string>
     <string name="tools_calculus_complex_plane_cd_centre">Die komplexe Ebene, zentriert bei %1$s und %2$s</string>
-    <string name="tools_calculus_complex_plane_cd_span">, mit %1$s Reichweite auf jeder Seite. </string>
+    <string name="tools_calculus_complex_plane_cd_span">", mit %1$s Reichweite auf jeder Seite. "</string>
     <plurals name="tools_calculus_complex_plane_cd_points">
         <item quantity="one">%1$d Punkt ist markiert.</item>
         <item quantity="other">%1$d Punkte sind markiert.</item>
     </plurals>
     <string name="tools_calculus_surface_cd_prefix">Dreidimensionale Darstellung von %1$s. Ziehen zum Drehen der Oberfläche, nach unten ziehen zum Neigen und Zusammenziehen zum Zoomen.</string>
+    <string name="tools_calculus_surface_z_label">z: %1$s .. %2$s (Höhe automatisch skaliert)</string>
     <string name="tools_calculus_ode_graph_cd_prefix">Das Richtungsfeld der Differentialgleichung</string>
-    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <string name="tools_calculus_ode_graph_cd_rhs">" y\' = %1$s"</string>
     <plurals name="tools_calculus_ode_graph_cd_curves">
         <item quantity="one">. Es wird %1$d Lösungskurve angezeigt</item>
         <item quantity="other">. Es werden %1$d Lösungskurven angezeigt</item>
@@ -252,7 +253,6 @@
         <item quantity="one">Es gibt %1$d Abtastwert. Verwenden Sie höchstens %2$d für die Transformation.</item>
         <item quantity="other">Es gibt %1$d Abtastwerte. Verwenden Sie höchstens %2$d für die Transformation.</item>
     </plurals>
-    <string name="tools_calculus_fourier_samples_finite_error">Die Abtastwerte müssen endliche Zahlen sein.</string>
     <string name="tools_calculus_fourier_samples_note">Geben Sie die Werte in der Reihenfolge an, in der sie gemessen wurden, gleichmäßig in der Zeit verteilt. Die Länge des Aufzeichnungszeitraums ist die Zeitspanne, die die Abtastwerte abdecken. Es werden höchstens %1$d Abtastwerte akzeptiert.</string>
     <string name="tools_calculus_fourier_series_label">Fourierreihe</string>
     <plurals name="tools_calculus_fourier_harmonics_caption">

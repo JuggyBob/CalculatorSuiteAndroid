@@ -139,4 +139,5 @@
     <string name="sci_fn_desc_pow">x の y 乗（^ と同じ規則）</string>
     <!-- 新しい電卓のキー（翻訳済み） -->
     <string name="calc_answer_cd">計算結果</string>
+    <string name="calc_preview_too_large">大きすぎます</string>
 </resources>

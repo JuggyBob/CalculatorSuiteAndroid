@@ -29,6 +29,7 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.DateTimeExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineNotes
@@ -48,17 +49,17 @@ fun AgeToolScreen(args: ToolArgs) {
     val context = LocalContext.current
     val today = remember { LocalDate.now() }
 
-    var birthDay by rememberSaveable { mutableStateOf("") }
-    var birthMonth by rememberSaveable { mutableStateOf("") }
-    var birthYear by rememberSaveable { mutableStateOf("") }
-    var refDay by rememberSaveable { mutableStateOf(today.dayOfMonth.toString()) }
-    var refMonth by rememberSaveable { mutableStateOf(today.monthValue.toString()) }
-    var refYear by rememberSaveable { mutableStateOf(today.year.toString()) }
-    var includeTime by rememberSaveable { mutableStateOf(false) }
-    var birthHour by rememberSaveable { mutableStateOf("0") }
-    var birthMinute by rememberSaveable { mutableStateOf("0") }
-    var refHour by rememberSaveable { mutableStateOf("0") }
-    var refMinute by rememberSaveable { mutableStateOf("0") }
+    var birthDay by rememberSaveable { mutableStateOf(args.prefill("birthDay") ?: "") }
+    var birthMonth by rememberSaveable { mutableStateOf(args.prefill("birthMonth") ?: "") }
+    var birthYear by rememberSaveable { mutableStateOf(args.prefill("birthYear") ?: "") }
+    var refDay by rememberSaveable { mutableStateOf(args.prefill("refDay") ?: today.dayOfMonth.toString()) }
+    var refMonth by rememberSaveable { mutableStateOf(args.prefill("refMonth") ?: today.monthValue.toString()) }
+    var refYear by rememberSaveable { mutableStateOf(args.prefill("refYear") ?: today.year.toString()) }
+    var includeTime by rememberSaveable { mutableStateOf(args.prefill("includeTime")?.toBooleanStrictOrNull() ?: false) }
+    var birthHour by rememberSaveable { mutableStateOf(args.prefill("birthHour") ?: "0") }
+    var birthMinute by rememberSaveable { mutableStateOf(args.prefill("birthMinute") ?: "0") }
+    var refHour by rememberSaveable { mutableStateOf(args.prefill("refHour") ?: "0") }
+    var refMinute by rememberSaveable { mutableStateOf(args.prefill("refMinute") ?: "0") }
 
     val birthDate = parseDateFields(birthDay, birthMonth, birthYear, stringResource(R.string.tools_misc_birth_date))
     val refDate = parseDateFields(refDay, refMonth, refYear, stringResource(R.string.tools_misc_reference_date))
@@ -123,7 +124,7 @@ fun AgeToolScreen(args: ToolArgs) {
             onYear = { birthYear = it },
             dayError = intFieldError(birthDay, stringResource(R.string.tools_misc_day), 1, 31),
             monthError = intFieldError(birthMonth, stringResource(R.string.tools_misc_month), 1, 12),
-            yearError = intFieldError(birthYear, stringResource(R.string.tools_misc_year), 1, 9999),
+            yearError = intFieldError(birthYear, stringResource(R.string.tools_misc_year), DATE_YEAR_MIN, DATE_YEAR_MAX),
         )
 
         DateTripleField(
@@ -136,7 +137,7 @@ fun AgeToolScreen(args: ToolArgs) {
             onYear = { refYear = it },
             dayError = intFieldError(refDay, stringResource(R.string.tools_misc_day), 1, 31),
             monthError = intFieldError(refMonth, stringResource(R.string.tools_misc_month), 1, 12),
-            yearError = intFieldError(refYear, stringResource(R.string.tools_misc_year), 1, 9999),
+            yearError = intFieldError(refYear, stringResource(R.string.tools_misc_year), DATE_YEAR_MIN, DATE_YEAR_MAX),
         )
         Row(
             Modifier.fillMaxWidth(),
@@ -209,7 +210,7 @@ fun AgeToolScreen(args: ToolArgs) {
                     } else {
                         ""
                     }
-                    args.onRecord(
+                    args.onRecord.record(
                         str(context, R.string.tools_misc_record_age, born, asOf, timeSuffix),
                         str(context, 
                             R.string.tools_misc_record_age_value,
@@ -217,6 +218,19 @@ fun AgeToolScreen(args: ToolArgs) {
                             r.months,
                             r.days,
                             totalDaysText.orEmpty(),
+                        ),
+                        mapOf(
+                            "birthDay" to birthDay,
+                            "birthMonth" to birthMonth,
+                            "birthYear" to birthYear,
+                            "refDay" to refDay,
+                            "refMonth" to refMonth,
+                            "refYear" to refYear,
+                            "includeTime" to includeTime.toString(),
+                            "birthHour" to birthHour,
+                            "birthMinute" to birthMinute,
+                            "refHour" to refHour,
+                            "refMinute" to refMinute,
                         ),
                     )
                 }

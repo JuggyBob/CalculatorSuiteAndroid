@@ -106,6 +106,7 @@ object NumericBaseEngine {
         }
 
         var result = BigInteger.ZERO
+        var sawDigit = false
         val radix = BigInteger.valueOf(base.toLong())
         for (c in body) {
             if (c == ' ' || c == '_') continue // grouping separators are tolerated
@@ -120,7 +121,17 @@ object NumericBaseEngine {
                     digitRange(base),
                 )
             }
+            sawDigit = true
             result = result.multiply(radix).add(BigInteger.valueOf(digit.toLong()))
+        }
+        if (!sawDigit) {
+            // Separator-only input ("_", "0x_") consumed no digit: it is empty input.
+            return errLocalized(
+                ErrorKind.InvalidInput,
+                "Enter a value in base $base",
+                EngineErrorKeysConvert.CONVERT_BASE_EMPTY,
+                base.toString(),
+            )
         }
         return ok(if (negative) result.negate() else result)
     }
@@ -140,7 +151,6 @@ object NumericBaseEngine {
         groupBinary: Boolean = false,
     ): String {
         require(validBase(base)) { "Base must be between $MIN_BASE and $MAX_BASE" }
-        if (value.signum() == 0) return "0"
         val radix = BigInteger.valueOf(base.toLong())
         val digits = StringBuilder()
         var magnitude = value.abs()
@@ -149,7 +159,8 @@ object NumericBaseEngine {
             digits.append(DIGITS[remainder.toInt()])
             magnitude = quotient
         }
-        var text = digits.reverse().toString()
+        // Zero renders as "0" here so prefix/grouping below still apply ("0x0", "0b0").
+        var text = if (digits.isEmpty()) "0" else digits.reverse().toString()
         if (uppercase) text = text.uppercase()
         if (groupBinary && base == 2) {
             text = text.reversed().chunked(4).joinToString(" ").reversed()

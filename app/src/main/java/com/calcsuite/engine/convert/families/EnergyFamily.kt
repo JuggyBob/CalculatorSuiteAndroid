@@ -28,6 +28,8 @@ val EnergyFamily = UnitFamily(
         linear("Cal", "Food Calorie = kcal", "Cal", bd("4184"), "Calories & food"),
         linear("Wh", "Watt-hours", "Wh", bd("3600"), "Electrical"),
         linear("kWh", "Kilowatt-hours", "kWh", bd("3600000"), "Electrical"),
+        linear("MWh", "Megawatt-hours", "MWh", bd("3600000000"), "Electrical"),
+        linear("GWh", "Gigawatt-hours", "GWh", bd("3600000000000"), "Electrical"),
         linear("eV", "Electronvolts", "eV", bd("1.602176634e-19"), "Physics"),
         linear("BTU", "British thermal units (IT)", "BTU", bd("1055.05585262"), "Imperial / US"),
     ),

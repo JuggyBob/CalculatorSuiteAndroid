@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_empty">Расчётов пока нет</string>
+    <string name="widget_btn_calculator">Калькулятор</string>
+    <string name="widget_btn_tip">Чаевые</string>
+    <string name="widget_btn_currency">Валюта</string>
+    <string name="widget_description">Последний результат и быстрые действия</string>
+    <string name="widget_edit_cd">Изменить ярлыки виджета</string>
+</resources>

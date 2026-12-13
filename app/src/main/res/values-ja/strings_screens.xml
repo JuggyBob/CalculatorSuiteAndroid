@@ -51,4 +51,16 @@
     <string name="screen_tools_unavailable_dispatch_body">このビルドでは「%1$s」に対応する画面が登録されていません。</string>
 
     <!-- 矢印の記号（値は英語版と同じ） -->
+    <string name="history_search_placeholder">履歴を検索</string>
+    <string name="history_search_no_results">「%1$s」に一致する項目はありません</string>
+    <string name="settings_backup_section">バックアップと復元</string>
+    <string name="settings_backup_note">設定、お気に入り、履歴、回路を含む zip ファイル1つ。AI キーが含まれることは決してありません。</string>
+    <string name="settings_backup_export">バックアップをエクスポート</string>
+    <string name="settings_backup_import">バックアップをインポート</string>
+    <string name="settings_backup_import_title">このバックアップをインポートしますか？</string>
+    <string name="settings_backup_replace">現在のデータを置換</string>
+    <string name="settings_backup_merge">現在のデータとマージ</string>
+    <string name="settings_backup_export_done">バックアップをエクスポートしました：履歴 %1$d 件、回路 %2$d 件。</string>
+    <string name="settings_backup_import_done">バックアップをインポートしました：履歴 %1$d 件、回路 %2$d 件。</string>
+    <string name="settings_backup_error">バックアップに失敗しました：%1$s</string>
 </resources>

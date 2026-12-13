@@ -37,9 +37,6 @@
     <string name="tools_electrical_circuit_caption">Calculé avec les propres équations du circuit</string>
     <string name="tools_electrical_calculate_circuit">Calculer le circuit</string>
     <string name="tools_electrical_stale_notice">Le circuit a été modifié depuis son dernier calcul. Calculez-le à nouveau pour voir les nouveaux résultats.</string>
-    <string name="tools_electrical_parts_title">Composants</string>
-    <string name="tools_electrical_palette_instructions">Choisissez un composant, puis touchez la zone de dessin pour le placer. Touchez une borne pour commencer un fil, puis touchez la borne à laquelle il se connecte.</string>
-    <string name="tools_electrical_every_part_title">Tous les composants</string>
     <string name="tools_electrical_hide_values">Masquer les valeurs</string>
     <string name="tools_electrical_show_values">Afficher les valeurs</string>
     <string name="tools_electrical_press_calculate">Appuyez sur Calculer le circuit pour voir le résultat.</string>
@@ -143,21 +140,14 @@
     <string name="tools_electrical_ac_with_capacitor">Avec un condensateur</string>
 
     <!-- Feuille d\'édition des composants -->
-    <string name="tools_electrical_error_resistance_positive">Une résistance doit avoir une valeur supérieure à zéro</string>
-    <string name="tools_electrical_name_label">Nom</string>
-    <string name="tools_electrical_switch_label">L\'interrupteur</string>
     <string name="tools_electrical_switch_closed">Fermé</string>
     <string name="tools_electrical_switch_open">Ouvert</string>
-    <string name="tools_electrical_value_label">Valeur (%1$s)</string>
-    <string name="tools_electrical_power_rating_label">Puissance nominale (W)</string>
     <string name="tools_electrical_now_values">Maintenant : %1$s V, %2$s A, %3$s W</string>
     <string name="tools_electrical_apply">Appliquer</string>
-    <string name="tools_electrical_turn">Tourner</string>
     <string name="tools_electrical_delete">Supprimer</string>
     <string name="tools_electrical_cancel">Annuler</string>
 
     <!-- Device-scoped A/D : erreur du moteur et jetons des couleurs de bandes -->
-    <string name="tools_electrical_error_third_band_multiplier">La troisième bande est le multiplicateur.</string>
     <string name="tools_electrical_band_black">Noir</string>
     <string name="tools_electrical_band_brown">Marron</string>
     <string name="tools_electrical_band_red">Rouge</string>
@@ -192,6 +182,10 @@
     <string name="tools_electrical_component_info_cd">Informations sur %1$s</string>
     <string name="tools_electrical_action_info">Infos</string>
     <string name="tools_electrical_action_edit">Modifier</string>
+    <string name="tools_electrical_a11y_move_left">Déplacer à gauche</string>
+    <string name="tools_electrical_a11y_move_right">Déplacer à droite</string>
+    <string name="tools_electrical_a11y_move_up">Déplacer en haut</string>
+    <string name="tools_electrical_a11y_move_down">Déplacer en bas</string>
     <string name="tools_electrical_rotate_45">Pivoter de +45°</string>
     <string name="tools_electrical_circuit_canvas_cd">Zone de dessin interactive de l\'éditeur de circuit</string>
     <string name="tools_electrical_wire_editor_title">Modifier le fil %1$s</string>

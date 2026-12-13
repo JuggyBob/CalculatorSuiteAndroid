@@ -30,6 +30,23 @@ data class CircuitLabelBox(
             top < other.bottom + gap && other.top < bottom + gap
 }
 
+/**
+ * Shifts this box the minimum amount needed to lie inside a
+ * [canvasWidth] x [canvasHeight] canvas, following the rule
+ * DiagramPrimitives.clampInside uses for geometry diagrams: the top-left
+ * corner is coerced into 0..(canvas - boxSize) per axis. A box wider (or
+ * taller) than the canvas is pinned to the canvas origin on that axis, so
+ * its start stays visible even though its far end still overflows. A
+ * non-positive or non-finite canvas (before first layout) leaves the box
+ * untouched.
+ */
+fun CircuitLabelBox.clampedToCanvas(canvasWidth: Float, canvasHeight: Float): CircuitLabelBox {
+    if (canvasWidth <= 0f || canvasHeight <= 0f || !canvasWidth.isFinite() || !canvasHeight.isFinite()) return this
+    val maxLeft = (canvasWidth - (right - left)).coerceAtLeast(0f)
+    val maxTop = (canvasHeight - (bottom - top)).coerceAtLeast(0f)
+    return shifted(left.coerceIn(0f, maxLeft) - left, top.coerceIn(0f, maxTop) - top)
+}
+
 /** Component reference designators win over numeric readouts when space is tight. */
 const val CIRCUIT_LABEL_NAME_PRIORITY = 0
 const val CIRCUIT_LABEL_VALUE_PRIORITY = 1
@@ -46,26 +63,41 @@ fun resolveCircuitLabelBoxes(
     boxes: List<CircuitLabelBox>,
     gap: Float = 2f,
     maxSteps: Int = 4,
+    canvasWidth: Float? = null,
+    canvasHeight: Float? = null,
 ): List<CircuitLabelBox> {
+    val clampWidth = canvasWidth?.takeIf { it > 0f && it.isFinite() }
+    val clampHeight = canvasHeight?.takeIf { it > 0f && it.isFinite() }
+    fun clamped(box: CircuitLabelBox): CircuitLabelBox =
+        if (clampWidth != null && clampHeight != null) box.clampedToCanvas(clampWidth, clampHeight) else box
     val placed = ArrayList<CircuitLabelBox>(boxes.size)
     for (box in boxes.sortedWith(compareBy({ it.priority }, { it.key }))) {
-        val step = maxOf(1f, box.bottom - box.top + gap)
+        // Clamp the natural position first, then re-clamp every stacked
+        // candidate, so relocation near an edge cannot push a label back
+        // off-canvas and the overlap test sees the box that will be drawn.
+        val natural = clamped(box)
+        val step = maxOf(1f, natural.bottom - natural.top + gap)
         // Names must stay visible even in a dense cluster; readouts may be
         // dropped once a few nearby stack positions are exhausted.
         val attempts = if (box.priority == CIRCUIT_LABEL_NAME_PRIORITY) maxSteps * 2 else maxSteps
         var chosen: CircuitLabelBox? = null
         for (attempt in 0..attempts) {
-            val candidate = when {
-                attempt == 0 -> box
-                attempt % 2 == 1 -> box.shifted(0f, step * ((attempt + 1) / 2))
-                else -> box.shifted(0f, -step * (attempt / 2))
-            }
+            val candidate = clamped(
+                when {
+                    attempt == 0 -> natural
+                    attempt % 2 == 1 -> natural.shifted(0f, step * ((attempt + 1) / 2))
+                    else -> natural.shifted(0f, -step * (attempt / 2))
+                }
+            )
             if (placed.none { it.visible && it.overlaps(candidate, gap) }) {
                 chosen = candidate
                 break
             }
         }
-        placed.add(chosen ?: box.hidden())
+        // The fallback position is the clamped natural box: the renderer
+        // draws a name even when the resolver gives up on it, so it must
+        // still start inside the canvas rather than at the raw position.
+        placed.add(chosen ?: natural.hidden())
     }
     return placed
 }

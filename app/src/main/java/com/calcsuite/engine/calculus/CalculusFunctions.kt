@@ -37,6 +37,39 @@ object CalculusFunctions {
         "pow" to 2,
     )
 
+    // 06-17: per-function arity. Extra arguments used to be silently
+    // ignored ("sin(0, 999)" evaluated to 0, "sin()" complained that it
+    // "needs 0 argument(s)"), because only a minimum was ever checked.
+    private val ONE_ARG = setOf(
+        "sin", "cos", "tan", "csc", "sec", "cot",
+        "asin", "acos", "sinh", "cosh", "tanh", "asinh", "acosh", "atanh",
+        "ln", "log2", "exp", "sqrt", "cbrt",
+        "abs", "sign", "floor", "ceil", "fact",
+    )
+    private val ONE_OR_TWO_ARG = setOf("atan", "log", "round")
+    private val TWO_ARG = setOf("atan2", "root", "nroot")
+    private val AT_LEAST_ONE_ARG = setOf("min", "max")
+
+    /**
+     * The arity error for a call to [name] with [count] arguments, or null
+     * when the call shape is acceptable (including unknown names, which the
+     * evaluator reports separately). Power aliases take their arity from
+     * [POWER_ARITY].
+     */
+    fun arityProblem(name: String, count: Int): String? {
+        val lower = name.lowercase()
+        return when {
+            lower in POWER_ARITY -> POWER_ARITY[lower]
+                ?.takeIf { count != it }
+                ?.let { "$lower needs $it argument(s)" }
+            lower in ONE_ARG -> if (count == 1) null else "$lower needs 1 argument(s)"
+            lower in ONE_OR_TWO_ARG -> if (count in 1..2) null else "$lower needs 1 or 2 argument(s)"
+            lower in TWO_ARG -> if (count == 2) null else "$lower needs 2 argument(s)"
+            lower in AT_LEAST_ONE_ARG -> if (count >= 1) null else "$lower needs at least 1 argument(s)"
+            else -> null
+        }
+    }
+
     /** Canonical function name for a spelling; unknown names are left alone. */
     fun canonical(name: String): String {
         val lower = name.lowercase()
@@ -71,16 +104,14 @@ object CalculusFunctions {
     }
 
     /**
-     * Builds the node for a parsed call, checking the arity of power aliases.
-     * Non-alias calls keep the parser's existing "arity is checked at
-     * evaluation" behaviour.
+     * Builds the node for a parsed call, checking the per-function arity
+     * (06-17). The evaluator and differentiator re-check defensively for
+     * trees built directly in code.
      */
     fun call(name: String, args: List<Node>): Node {
         val lower = name.lowercase()
-        POWER_ARITY[lower]?.let { expected ->
-            if (args.size != expected) {
-                throw IllegalArgumentException("$lower needs $expected argument(s)")
-            }
+        arityProblem(lower, args.size)?.let { problem ->
+            throw IllegalArgumentException(problem)
         }
         return rewrite(Node.Fun(lower, args))
     }

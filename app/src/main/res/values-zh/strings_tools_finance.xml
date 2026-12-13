@@ -148,7 +148,6 @@
     <string name="tools_finance_loan_total_interest_unit">利息总额</string>
     <string name="tools_finance_loan_step_rate">i = %1$s%% ÷ 100 ÷ %2$d = %3$s 每期</string>
     <string name="tools_finance_loan_step_payments">n = %1$d 次还款</string>
-    <string name="tools_finance_loan_step_payment">payment = P × i ÷ (1 − (1 + i)^−n) = %1$s %2$s</string>
     <plurals name="tools_finance_loan_schedule_title">
         <item quantity="other">摊销表（显示 %1$d 行）</item>
     </plurals>
@@ -188,7 +187,6 @@
     <string name="tools_finance_tax_component_row_label">%1$s（%2$s%%）</string>
     <string name="tools_finance_tax_total_tax">税额合计</string>
     <string name="tools_finance_tax_combined_rate">合并税率</string>
-    <string name="tools_finance_tax_extract_note">提取税额将输入金额视为含税金额，并反推 net = gross ÷ (1 + rate)：税额已包含在价格中。</string>
     <string name="tools_finance_tax_disclaimer_note">各国和商店的税务规则、免税政策与取整方式各不相同；本工具仅进行算术计算，不构成税务建议。</string>
     <string name="tools_finance_tax_saved_single">%1$s，税率 %2$s%% %3$s</string>
     <string name="tools_finance_tax_saved_added">已加税</string>

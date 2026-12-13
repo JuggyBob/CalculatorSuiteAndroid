@@ -49,7 +49,7 @@ object CalorieEngine {
         MetActivity("cycling_16_19", "Cycling, 16–19 km/h (moderate)", bd("6.8"), "Cycling"),
         MetActivity("swimming_leisure", "Swimming, leisure", bd("6.0"), "Water"),
         MetActivity("swimming_laps", "Swimming laps, vigorous", bd("9.8"), "Water"),
-        MetActivity("rowing_moderate", "Rowing machine, moderate", bd("7.0"), "Cardio equipment"),
+        MetActivity("rowing_moderate", "Rowing machine, moderate", bd("5.0"), "Cardio equipment"),
         MetActivity("elliptical", "Elliptical trainer, moderate", bd("5.0"), "Cardio equipment"),
         MetActivity("jump_rope", "Jump rope, moderate", bd("11.0"), "Cardio equipment"),
         MetActivity("weight_training", "Weight training (general)", bd("3.5"), "Strength & flexibility"),
@@ -64,9 +64,9 @@ object CalorieEngine {
         MetActivity("gardening", "Gardening, general", bd("3.8"), "Home & garden"),
         MetActivity("housework", "Housework, general", bd("3.3"), "Home & garden"),
         MetActivity("golf", "Golf, walking and carrying clubs", bd("4.8"), "Sports"),
-        MetActivity("tennis", "Tennis, singles", bd("7.3"), "Sports"),
-        MetActivity("basketball", "Basketball, game", bd("7.0"), "Sports"),
-        MetActivity("soccer", "Soccer, casual", bd("8.0"), "Sports"),
+        MetActivity("tennis", "Tennis, singles", bd("8.0"), "Sports"),
+        MetActivity("basketball", "Basketball, game", bd("8.0"), "Sports"),
+        MetActivity("soccer", "Soccer, casual", bd("7.0"), "Sports"),
         MetActivity("volleyball", "Volleyball, game", bd("6.0"), "Sports"),
         MetActivity("martial_arts", "Martial arts, moderate", bd("10.3"), "Sports"),
         MetActivity("table_tennis", "Table tennis", bd("4.0"), "Sports"),
@@ -145,8 +145,11 @@ object CalorieEngine {
             "Body mass must be greater than zero",
             EngineErrorKeysHealth.CALORIE_BODY_MASS_NOT_POSITIVE,
         )
-        massKg < bd("20") || massKg > bd("400") -> HealthValidationMessage(
-            "Body mass must be between 20 kg and 400 kg",
+        // Same 1-500 kg bounds as BmiEngine: the MET formula scales linearly
+        // with mass, so lighter/heavier users get the same kind of estimate
+        // instead of a refusal the other health tools do not produce.
+        massKg < BigDecimal.ONE || massKg > bd("500") -> HealthValidationMessage(
+            "Body mass must be between 1 kg and 500 kg",
             EngineErrorKeysHealth.CALORIE_BODY_MASS_OUT_OF_RANGE,
         )
         else -> null

@@ -68,6 +68,19 @@ class InequalitySolverTest {
         assertNotNull(r.domainNote)
     }
 
+    @Test fun tinyIntervalBetweenCloseExactRootsIsKept() {
+        // 04-15: 0 and 10^-10 are distinct exact critical points; the
+        // product is negative exactly between them.
+        val r = solve("x*(x - 0.0000000001) < 0")
+        assertEquals("(0, 1/10000000000)", r.solution.toIntervalNotation())
+        assertTrue(r.solution.contains(0.00000000005))
+        assertFalse(r.solution.contains(-0.00000000005))
+    }
+
+    @Test fun unicodeMinusSolvesLikeAsciiMinus() {
+        // 04-12: \u2212x < 5 \u27fa x > \u22125.
+        assertEquals("(\u22125, \u221e)", notation("\u2212x < 5"))
+    }
     @Test fun absoluteValueInequality() {
         // |2x - 3| <= 5  ⟺  -5 <= 2x - 3 <= 5  ⟺  -1 <= x <= 4
         val r = solve("|2x - 3| <= 5")
@@ -80,6 +93,16 @@ class InequalitySolverTest {
         assertEquals("(−1, 4)", notation("|2x - 3| < 5"))
         // |x| > 3  ⟺  x < -3 or x > 3
         assertEquals("(−∞, −3) ∪ (3, ∞)", notation("|x| > 3"))
+    }
+
+    // 04-5: |x| >= a includes the endpoints where |x| is exactly a.
+    @Test fun absoluteValueWithGreaterThanOrEqualIncludesItsEndpoints() {
+        assertEquals("(−∞, −3] ∪ [3, ∞)", notation("|x| >= 3"))
+        assertEquals("(−∞, −1] ∪ [4, ∞)", notation("|2x - 3| >= 5"))
+        val r = solve("|x| >= 3")
+        assertTrue("left endpoint satisfies >=", r.solution.contains(-3.0))
+        assertTrue("right endpoint satisfies >=", r.solution.contains(3.0))
+        assertFalse("the middle does not satisfy >=", r.solution.contains(0.0))
     }
 
     @Test fun absoluteValueWithANegativeThresholdIsAlwaysTrueOrNever() {
@@ -120,6 +143,14 @@ class InequalitySolverTest {
         val r = solve("x > 5\nx < 0", InequalityMode.SYSTEM)
         assertTrue(r.solution.isEmpty)
         assertEquals("∅", r.solution.toIntervalNotation())
+    }
+
+    // 04-7: taking the union with an unbounded part must not truncate it.
+    @Test fun orWithAnUnboundedPartKeepsEverythingPastTheFiniteEnd() {
+        val r = solve("x <= 5 or x >= 0", InequalityMode.COMPOUND)
+        assertEquals("(−∞, ∞)", r.solution.toIntervalNotation())
+        assertTrue(r.solution.isEverything)
+        assertTrue(r.solution.contains(10.0))
     }
 
     @Test fun inequalityThatHoldsEverywhere() {
@@ -239,6 +270,8 @@ class InequalitySolverTest {
             "(x - 2)/(x + 1) <= 0",
             "|2x - 3| <= 5",
             "|2x - 3| < 5",
+            "|x| >= 3",
+            "|2x - 3| >= 5",
             "x^2 - 4 > 0",
             "x^2 + 1 > 0",
             "x^2 + 1 < 0",
@@ -399,6 +432,69 @@ class InequalitySolverTest {
         val r = solve("x^65 > 0")
         assertTrue("a truncated exponent would look exact", r.approximate)
         assertEquals("(≈0, ∞)", r.solution.toIntervalNotation())
+    }
+
+    // 04-8: a strict self-comparison is false wherever it is defined.
+    @Test fun aStrictSelfComparisonIsEmptyNotItsDomain() {
+        assertEquals("∅", notation("x < x"))
+        assertEquals("∅", notation("x > x"))
+        assertEquals("∅", notation("1/(x-1) < 1/(x-1)"))
+        // The non-strict forms still read as the domain tautology.
+        assertEquals("(−∞, ∞)", notation("x <= x"))
+    }
+
+    // 04-9: expr^0 is 1 only where expr is defined; the pole stays excluded.
+    @Test fun aPowerZeroKeepsTheBaseDomain() {
+        assertEquals("(−∞, 2) ∪ (2, ∞)", notation("(1/(x-2))^0 > 0"))
+        val r = solve("(1/(x-2))^0 > 0")
+        assertFalse("the pole must not re-enter", r.solution.contains(2.0))
+        assertTrue(r.solution.contains(3.0))
+        // A base defined everywhere keeps the whole line.
+        assertEquals("(−∞, ∞)", notation("(x+1)^0 > 0"))
+        // A non-rational base goes numeric and must never claim the whole
+        // line: either it fails honestly or it excludes the undefined part.
+        val sqrtResult = InequalitySolver.solve("(sqrt(x))^0 >= 0")
+        val honest = sqrtResult is InequalityResult.Failed ||
+            (sqrtResult as InequalityResult.Solved).solution.let { it.contains(1.0) && !it.contains(-1.0) }
+        assertTrue("(sqrt(x))^0 >= 0 must not be everything: $sqrtResult", honest)
+    }
+
+    // 04-11: a variable (or constant) times a parenthesis is implicit
+    // multiplication, not an unknown function.
+    @Test fun aVariableTimesAParenthesisIsImplicitMultiplication() {
+        assertEquals("(−∞, 0) ∪ (1, ∞)", notation("x(x-1) > 0"))
+        assertEquals("(1, ∞)", notation("pi(x-1) > 0"))
+    }
+
+    // 04-13: a rejected outer run that reaches the scan edge is as
+    // undetermined as an accepted one (ln(x) > 7 crosses at e^7, past it).
+    @Test fun aRootBeyondTheScanRangeOnTheRejectedSideIsAnExplicitFailure() {
+        val message = failure("ln(x) > 7")
+        assertTrue("the limited range must be reported: $message", message.contains("range"))
+    }
+
+    // 04-13 guard: a function defined only on a bounded interval whose
+    // outer intervals have no defined sample is genuinely empty there.
+    @Test fun aBoundedDomainInequalityStaysEmpty() {
+        assertEquals("∅", notation("asin(x) > 2"))
+    }
+
+    // 04-14: nested powers must not materialise a degree-262144 polynomial.
+    // The exact path caps total degree and hands over to the numeric path,
+    // so the answer is an explicit failure or an approximate one, never a
+    // confidently exact set built from the truncated/huge polynomial.
+    @Test fun nestedPowersDoNotBuildAHugeExactPolynomial() {
+        val result = InequalitySolver.solve("((x^64)^64)^64 > 0")
+        val honest = result is InequalityResult.Failed ||
+            (result as InequalityResult.Solved).approximate
+        assertTrue("nested powers must not give an exact answer: $result", honest)
+    }
+
+    // 04-14 guard: a nested power within the total-degree cap stays exact.
+    @Test fun aNestedPowerWithinTheDegreeCapStaysExact() {
+        val r = solve("(x^32)^2 > 0")
+        assertFalse(r.approximate)
+        assertEquals("(−∞, 0) ∪ (0, ∞)", r.solution.toIntervalNotation())
     }
 
     @Test fun aNegativePowerOfZeroIsUndefinedNotInfinite() {

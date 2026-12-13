@@ -28,7 +28,8 @@
     <!-- 卡路里 -->
     <string name="error_health_calorie_unknown_activity">未知活动</string>
     <string name="error_health_calorie_body_mass_not_positive">体重必须大于零</string>
-    <string name="error_health_calorie_body_mass_out_of_range">体重必须在 20 kg 到 400 kg 之间</string>
+    <string name="error_health_calorie_body_mass_out_of_range">体重必须在 1 kg 到 500 kg 之间</string>
     <string name="error_health_calorie_duration_not_positive">时长必须大于零</string>
     <string name="error_health_calorie_met_not_positive">MET 值必须大于零</string>
+    <string name="error_health_bmi_inches_under_twelve">英寸必须小于 12</string>
 </resources>

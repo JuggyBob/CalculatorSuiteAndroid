@@ -31,6 +31,7 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.HealthExplanationProse
 import com.calcsuite.ui.i18n.localizedCalorieActivity
 import com.calcsuite.ui.i18n.localizedCalorieGroup
@@ -49,12 +50,12 @@ fun CalorieToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val context = LocalContext.current
 
-    var useKg by rememberSaveable { mutableStateOf(true) }
-    var mass by rememberSaveable { mutableStateOf("") }
-    var activityId by rememberSaveable { mutableStateOf(CalorieEngine.activities.first().id) }
-    var minutes by rememberSaveable { mutableStateOf("") }
-    var useCustomMet by rememberSaveable { mutableStateOf(false) }
-    var customMet by rememberSaveable { mutableStateOf("") }
+    var useKg by rememberSaveable { mutableStateOf(args.prefill("useKg")?.toBooleanStrictOrNull() ?: true) }
+    var mass by rememberSaveable { mutableStateOf(args.prefill("mass") ?: "") }
+    var activityId by rememberSaveable { mutableStateOf(args.prefill("activityId") ?: CalorieEngine.activities.first().id) }
+    var minutes by rememberSaveable { mutableStateOf(args.prefill("minutes") ?: "") }
+    var useCustomMet by rememberSaveable { mutableStateOf(args.prefill("useCustomMet")?.toBooleanStrictOrNull() ?: false) }
+    var customMet by rememberSaveable { mutableStateOf(args.prefill("customMet") ?: "") }
 
     val activity = CalorieEngine.activity(activityId)
     // Resolved in composition so picker, group headings and saved records follow locale changes.
@@ -183,12 +184,20 @@ fun CalorieToolScreen(args: ToolArgs) {
                         fmt.num(r.minutes),
                         what,
                     )
-                    args.onRecord(
+                    args.onRecord.record(
                         summary,
                         str(context, 
                             R.string.tools_misc_record_calorie_value,
                             fmt.num(r.grossKcal, precision = maxOf(fmt.precision, 10)),
                             fmt.num(r.netKcal, precision = maxOf(fmt.precision, 10)),
+                        ),
+                        mapOf(
+                            "useKg" to useKg.toString(),
+                            "mass" to mass,
+                            "activityId" to activityId,
+                            "minutes" to minutes,
+                            "useCustomMet" to useCustomMet.toString(),
+                            "customMet" to customMet,
                         ),
                     )
                 }

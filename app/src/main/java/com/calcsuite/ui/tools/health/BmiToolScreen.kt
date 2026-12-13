@@ -29,6 +29,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.HealthExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineNotesWithTokens
@@ -48,12 +49,12 @@ fun BmiToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val context = LocalContext.current
 
-    var metric by rememberSaveable { mutableStateOf(true) }
-    var isMinor by rememberSaveable { mutableStateOf(false) }
-    var mass by rememberSaveable { mutableStateOf("") }
-    var heightCm by rememberSaveable { mutableStateOf("") }
-    var feet by rememberSaveable { mutableStateOf("") }
-    var inches by rememberSaveable { mutableStateOf("") }
+    var metric by rememberSaveable { mutableStateOf(args.prefill("metric")?.toBooleanStrictOrNull() ?: true) }
+    var isMinor by rememberSaveable { mutableStateOf(args.prefill("isMinor")?.toBooleanStrictOrNull() ?: false) }
+    var mass by rememberSaveable { mutableStateOf(args.prefill("mass") ?: "") }
+    var heightCm by rememberSaveable { mutableStateOf(args.prefill("heightCm") ?: "") }
+    var feet by rememberSaveable { mutableStateOf(args.prefill("feet") ?: "") }
+    var inches by rememberSaveable { mutableStateOf(args.prefill("inches") ?: "") }
 
     val massValue = Num.parseOrNull(mass)
     val heightValue = Num.parseOrNull(heightCm)
@@ -90,7 +91,12 @@ fun BmiToolScreen(args: ToolArgs) {
                 false to stringResource(R.string.tools_misc_imperial),
             ),
             selected = metric,
-            onSelect = { metric = it },
+            onSelect = { newMetric ->
+                if (newMetric != metric) {
+                    mass = convertBmiMassText(mass, fromMetric = metric)
+                }
+                metric = newMetric
+            },
             label = stringResource(R.string.tools_misc_label_unit_system),
         )
 
@@ -203,7 +209,18 @@ fun BmiToolScreen(args: ToolArgs) {
                             )
                         } ?: str(context, R.string.tools_misc_record_bmi_no_classification)
                         )
-                    args.onRecord(summary, text)
+                    args.onRecord.record(
+                        summary,
+                        text,
+                        mapOf(
+                            "metric" to metric.toString(),
+                            "isMinor" to isMinor.toString(),
+                            "mass" to mass,
+                            "heightCm" to heightCm,
+                            "feet" to feet,
+                            "inches" to inches,
+                        ),
+                    )
                 }
             },
         )
@@ -269,6 +286,23 @@ private fun parseError(raw: String): String? =
         stringResource(R.string.tools_misc_error_enter_valid_number)
     }
 
+
+/**
+ * Converts a typed body-mass between kg and lb when the unit system
+ * toggles, so the same number is never silently reinterpreted in the
+ * other system. Blank or unparseable text is returned unchanged;
+ * the result is rounded to at most 4 decimal places. Exact pound
+ * definition (1 lb = 0.45359237 kg), matching BmiEngine.
+ */
+internal fun convertBmiMassText(raw: String, fromMetric: Boolean): String {
+    val value = Num.parseOrNull(raw) ?: return raw
+    val converted = if (fromMetric) {
+        value.divide(BigDecimal("0.45359237"), Num.EVAL_CONTEXT)
+    } else {
+        value.multiply(BigDecimal("0.45359237"))
+    }
+    return converted.setScale(4, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
+}
 
 private fun str(context: Context, @StringRes id: Int, vararg args: Any): String =
     if (args.isEmpty()) context.getString(id) else context.getString(id, *args)

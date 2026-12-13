@@ -232,12 +232,48 @@ object LinearSystem2D {
         }
         is IExpr.Pow -> {
             val exponent = (expr.b as? IExpr.Num)?.value
-            if (exponent == Rat.ZERO) return Linear(Rat.ZERO, Rat.ZERO, Rat.ONE)
+            // 04-9: expr^0 is the constant 1 only where expr is defined.
+            // A base with holes (1/(x-2), sqrt(x), ...) keeps them, so this
+            // is not linear here and the caller reports it as such.
+            if (exponent == Rat.ZERO) {
+                return if (isDefinedEverywhere(expr.a, x, y)) Linear(Rat.ZERO, Rat.ZERO, Rat.ONE) else null
+            }
             if (exponent != Rat.ONE) return null
             toLinear(expr.a, x, y)
         }
             is IExpr.Call -> null
         }
+    }
+
+    /**
+     * True when [expr] is defined at every point of the plane (04-9).
+     *
+     * Division needs a denominator that is a nonzero constant, a power needs
+     * a whole-number exponent of at least 0 over a defined base (matching
+     * [NumericEval], where 0^0 is 1), and an absolute value inherits its
+     * argument's domain. Anything else may be undefined somewhere.
+     */
+    private fun isDefinedEverywhere(expr: IExpr, x: String, y: String): Boolean = when (expr) {
+        is IExpr.Num, is IExpr.Var -> true
+        is IExpr.Neg -> isDefinedEverywhere(expr.a, x, y)
+        is IExpr.Add -> isDefinedEverywhere(expr.a, x, y) && isDefinedEverywhere(expr.b, x, y)
+        is IExpr.Sub -> isDefinedEverywhere(expr.a, x, y) && isDefinedEverywhere(expr.b, x, y)
+        is IExpr.Mul -> isDefinedEverywhere(expr.a, x, y) && isDefinedEverywhere(expr.b, x, y)
+        is IExpr.Div -> {
+            if (!isDefinedEverywhere(expr.a, x, y) || !isDefinedEverywhere(expr.b, x, y)) {
+                false
+            } else {
+                val denominator = toLinear(expr.b, x, y)
+                denominator != null && denominator.a.isZero() && denominator.b.isZero() &&
+                    !denominator.c.isZero()
+            }
+        }
+        is IExpr.Pow -> {
+            val exponent = (expr.b as? IExpr.Num)?.value?.toBigIntegerOrNull()
+            exponent != null && exponent.signum() >= 0 && isDefinedEverywhere(expr.a, x, y)
+        }
+        is IExpr.Call -> expr.name == "abs" && expr.args.size == 1 &&
+            isDefinedEverywhere(expr.args[0], x, y)
     }
 
     private fun linearText(plane: HalfPlane, x: String, y: String): String {

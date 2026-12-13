@@ -205,7 +205,7 @@
     <string name="explain_calculus_pde_1d_condition_1">必须给出初始条件以及两个边界值。</string>
     <string name="explain_calculus_pde_1d_interpretation">图像的每一行表示细杆在某一时刻的形状，各行合起来显示这一形状如何变化。</string>
     <string name="explain_calculus_pde_1d_verification">每一步都施加边界值，因此数值解精确满足这些边界值。</string>
-    <string name="explain_calculus_pde_1d_limitations">这是数值近似，空间截断误差为 Δx² 阶，并非方程的精确解。</string>
+    <string name="explain_calculus_pde_1d_limitations">这是数值近似，截断误差在时间上为 Δt 阶、在空间上为 Δx² 阶（波方程在时间上为 Δt² 阶）。它不是方程的精确解。</string>
 
     <!-- 偏微分方程：二维 -->
     <string name="explain_calculus_pde_2d_definition">拉普拉斯方程指出，某点的值是其邻近值的平均；泊松方程则加入一个源项。</string>
@@ -227,11 +227,11 @@
     <string name="explain_calculus_fourier_series_method">每个系数都是函数与基函数乘积的积分，再除以周期。积分使用固定的复合辛普森法，分段数足以分辨所保留的最高次谐波。</string>
     <string name="explain_calculus_fourier_series_step_basis">函数按基 cos(2πnx/T) 与 sin(2πnx/T) 展开，其周期为 T = %1$s。</string>
     <string name="explain_calculus_fourier_series_step_constant">常数项为</string>
-    <string name="explain_calculus_fourier_series_step_a0">  a₀ = (2/T)·∫ f(x) dx = %1$s</string>
-    <string name="explain_calculus_fourier_series_step_a">  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s</string>
-    <string name="explain_calculus_fourier_series_step_b">  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_a0">"  a₀ = (2/T)·∫ f(x) dx = %1$s"</string>
+    <string name="explain_calculus_fourier_series_step_a">"  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s"</string>
+    <string name="explain_calculus_fourier_series_step_b">"  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s"</string>
     <string name="explain_calculus_fourier_series_step_truncated">截断后的级数为</string>
-    <string name="explain_calculus_fourier_series_step_rendered">  %1$s</string>
+    <string name="explain_calculus_fourier_series_step_rendered">"  %1$s"</string>
     <string name="explain_calculus_fourier_series_step_rms">函数与截断级数在一个周期内的均方根差为 %1$s。</string>
     <string name="explain_calculus_fourier_series_interpretation">常数项是函数在一个周期内的平均值，一次谐波是形状的最大摆动。此后每增加一次谐波，都会加入更精细的细节。</string>
     <string name="explain_calculus_fourier_series_verification">函数与截断级数在一个周期内的差已测得为 %1$s。</string>
@@ -247,8 +247,8 @@
     <string name="explain_calculus_fourier_transform_condition_2">使用快速算法时取样数必须是 2 的幂；否则使用直接变换，结果相同。</string>
     <string name="explain_calculus_fourier_transform_method">取样数允许时，变换用快速算法计算；否则用直接求和计算。</string>
     <string name="explain_calculus_fourier_transform_step_samples">把 %1$d 个取样值视为长度为 %2$s 的一个周期。</string>
-    <string name="explain_calculus_fourier_transform_step_formula">变换为 Xₖ = Σⱼ yⱼ·e^(−2πijk/n)，给出每个频率的振幅与相位。</string>
-    <string name="explain_calculus_fourier_transform_step_largest">最大的频点是第 %1$d 个，频率为 %2$s，幅值为 %3$s。</string>
+    <string name="explain_calculus_fourier_transform_step_formula">变换为 Xₖ = Σⱼ yⱼ·e^(−2πijk/n)，给出每个频率的振幅与相位。振幅是单边振幅：DC 和奈奎斯特频率处为 |X_k|/n，其他处为 2|X_k|/n，因此正弦波报告的是其真实振幅。</string>
+    <string name="explain_calculus_fourier_transform_step_largest">最大的频点是第 %1$d 个，频率为 %2$s，振幅为 %3$s。</string>
     <string name="explain_calculus_fourier_transform_step_spacing">频点间距为 %1$s。</string>
     <string name="explain_calculus_fourier_transform_interpretation">某一频率处的振幅很大，表示信号在该频率上有很强的成分。</string>
     <string name="explain_calculus_fourier_transform_limitations">这是离散变换，不是连续傅里叶变换。取样值不能确定取样之间的函数，频率分辨率受记录长度限制。</string>
@@ -259,7 +259,7 @@
     <string name="explain_calculus_multi_partial_symbol_1">正在对其求导的变量</string>
     <string name="explain_calculus_multi_partial_symbol_2">该变量的微小变化量</string>
     <string name="explain_calculus_multi_partial_condition_0">函数必须在点的某个邻域内有定义。</string>
-    <string name="explain_calculus_multi_partial_condition_1">其余变量保持不变，因此结果只是被求导变量的函数。</string>
+    <string name="explain_calculus_multi_partial_condition_1">其他变量保持不变，因此结果仍可能依赖于其他变量。</string>
     <string name="explain_calculus_multi_partial_method">引擎对表达式树求导时，把被求导变量设为 1、其余变量设为 0，这正是偏导数的规则。</string>
     <string name="explain_calculus_multi_partial_step_hold_single">对 %1$s 的偏导数通过保持另一个变量不变来求取。</string>
     <string name="explain_calculus_multi_partial_step_hold_plural">对 %1$s 的偏导数通过保持其余变量不变来求取。</string>
@@ -267,6 +267,21 @@
     <string name="explain_calculus_multi_partial_interpretation">结果给出 f 只随 %1$s 变化的快慢，其余变量保持冻结。</string>
     <string name="explain_calculus_multi_partial_verification">导数在 %1$s 处被求值。</string>
     <string name="explain_calculus_multi_partial_limitations">当函数由引擎可求导的运算组合而成时，结果是精确的。引擎无法符号求导的函数会如实报告，而不会猜测。</string>
+
+    <string name="explain_calculus_multi_partial_mixed_definition">混合偏导数衡量关于一个变量的变化率本身随另一个变量的变化情况。</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_0">该函数</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_1">第一个被求导的变量</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_2">第二个被求导的变量</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_3">该变量的微小变化量</string>
+    <string name="explain_calculus_multi_partial_mixed_condition_0">函数必须在点的某个邻域内有定义。</string>
+    <string name="explain_calculus_multi_partial_mixed_condition_1">每个阶段都保持其余变量不变，因此结果仍可能依赖于其余变量。</string>
+    <string name="explain_calculus_multi_partial_mixed_method">引擎先对表达式树关于 %1$s 求导，再关于 %2$s 求导，每个阶段都保持其余变量不变。</string>
+    <string name="explain_calculus_multi_partial_mixed_step_mixed_hold">混合偏导数先关于 %1$s 求导（保持其余变量不变），再关于 %2$s 求导。</string>
+    <string name="explain_calculus_multi_partial_mixed_step_mixed_hold_repeated">混合偏导数先关于 %1$s 求导 %2$d 次（保持其余变量不变），再关于 %3$s 求导一次。</string>
+    <string name="explain_calculus_multi_partial_mixed_step_value">在 %1$s 处，值为 %2$s。</string>
+    <string name="explain_calculus_multi_partial_mixed_interpretation">结果给出关于 %1$s 的变化率本身随 %2$s 变化的快慢。</string>
+    <string name="explain_calculus_multi_partial_mixed_verification">导数在 %1$s 处被求值。</string>
+    <string name="explain_calculus_multi_partial_mixed_limitations">当函数由引擎可求导的运算组合而成时，结果是精确的。引擎无法符号求导的函数会如实报告，而不会猜测。</string>
 
     <!-- 多元：梯度 -->
     <string name="explain_calculus_multi_gradient_definition">梯度把各偏导数收集到一个向量中。它的方向是函数增长最快的方向，长度表示增长的快慢。</string>
@@ -363,6 +378,22 @@
     <string name="explain_calculus_multi_critical_verification_none">搜索在该区域内未找到临界点，这一结论只针对该区域。</string>
     <string name="explain_calculus_multi_critical_verification_classified">每个点都根据在其处求值的海塞矩阵进行分类。</string>
     <string name="explain_calculus_multi_critical_limitations">扫描可能漏掉网格未落在附近的临界点，因此应谨慎选择区域。海塞矩阵判别无法确定时，该点会报告为无法判定。</string>
+
+    <string name="explain_calculus_multi_critical_step_point_minimum">%1$s(%2$s)，f = %3$s — 局部极小点</string>
+    <string name="explain_calculus_multi_critical_step_point_maximum">%1$s(%2$s)，f = %3$s — 局部极大点</string>
+    <string name="explain_calculus_multi_critical_step_point_saddle">%1$s(%2$s)，f = %3$s — 鞍点</string>
+    <string name="explain_calculus_multi_critical_step_point_inconclusive">%1$s(%2$s)，f = %3$s — 无法判定</string>
+    <string name="explain_calculus_multi_critical_step_point_degenerate">%1$s(%2$s)，f = %3$s — 退化临界点</string>
+    <string name="explain_calculus_multi_critical_step_reason_minimum">%1$s行列式为正且迹为正，因此海塞矩阵正定，该点是局部极小点。</string>
+    <string name="explain_calculus_multi_critical_step_reason_maximum">%1$s行列式为正且迹为负，因此海塞矩阵负定，该点是局部极大点。</string>
+    <string name="explain_calculus_multi_critical_step_reason_saddle">%1$s海塞矩阵的行列式为负，因此海塞矩阵不定，该点是鞍点。</string>
+    <string name="explain_calculus_multi_critical_step_reason_inconclusive">%1$s海塞矩阵的行列式为零，因此二阶导数判别法无法说明该点的情况。需要更高阶的判别法。</string>
+    <string name="explain_calculus_multi_critical_row_minimum">(%1$s)，f = %2$s — 局部极小点</string>
+    <string name="explain_calculus_multi_critical_row_maximum">(%1$s)，f = %2$s — 局部极大点</string>
+    <string name="explain_calculus_multi_critical_row_saddle">(%1$s)，f = %2$s — 鞍点</string>
+    <string name="explain_calculus_multi_critical_row_inconclusive">(%1$s)，f = %2$s — 无法判定</string>
+    <string name="explain_calculus_multi_critical_row_degenerate">(%1$s)，f = %2$s — 退化临界点</string>
+    <string name="explain_calculus_multi_critical_row_empty">未找到临界点</string>
 
     <!-- 多元：二重积分 -->
     <string name="explain_calculus_multi_double_integral_definition">二重积分把函数在区域上的值累加起来，每个小块的面积作为其权重。</string>
@@ -490,7 +521,7 @@
     <string name="explain_calculus_ode_numerical_step_first">第一步，从 x = %1$s、y = %2$s 出发：</string>
     <string name="explain_calculus_ode_numerical_step_k1">%1$sk₁ = f(%2$s, %3$s) = %4$s</string>
     <string name="explain_calculus_ode_numerical_step_euler_y1">%1$sy₁ = %2$s + %3$s·%4$s = %5$s</string>
-    <string name="explain_calculus_ode_numerical_step_predicted">  预测 y = %1$s 得 k₂ = %2$s</string>
+    <string name="explain_calculus_ode_numerical_step_predicted">"  预测 y = %1$s 得 k₂ = %2$s"</string>
     <string name="explain_calculus_ode_numerical_step_heun_y1">%1$sy₁ = %2$s + %3$s·(%4$s + %5$s)/2 = %6$s</string>
     <string name="explain_calculus_ode_numerical_step_rk4_k">%1$sk₁ = %2$s，k₂ = %3$s，k₃ = %4$s，k₄ = %5$s</string>
     <string name="explain_calculus_ode_numerical_step_rk4_y1">%1$sy₁ = %2$s + %3$s/6·(k₁ + 2k₂ + 2k₃ + k₄) = %4$s</string>

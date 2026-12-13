@@ -72,8 +72,21 @@ object MeasureEngine {
             for (b in second.intervals) {
                 val from = max(a.from, b.from)
                 val to = min(a.to, b.to)
-                val openFrom = a.openFrom || b.openFrom
-                val openTo = a.openTo || b.openTo
+                // Only an interval that actually attains the endpoint decides
+                // whether that endpoint is open; an endpoint lying strictly
+                // inside the other interval takes that interval's openness
+                // alone (10-6). When both attain it, either one excluding
+                // the point excludes it from the intersection.
+                val openFrom = when {
+                    a.from > b.from -> a.openFrom
+                    b.from > a.from -> b.openFrom
+                    else -> a.openFrom || b.openFrom
+                }
+                val openTo = when {
+                    a.to < b.to -> a.openTo
+                    b.to < a.to -> b.openTo
+                    else -> a.openTo || b.openTo
+                }
                 // A single shared point is still in the intersection when
                 // both intervals include it; that is how point sets survive.
                 if (to > from || (to == from && !openFrom && !openTo)) {
@@ -109,6 +122,14 @@ object MeasureEngine {
         // that follows it has to leave that point out.
         var cursorCovered = false
         for (interval in clipped) {
+            // A single uncovered point at the cursor (10-7): the set starts
+            // open at exactly this point, so the point itself is in the
+            // complement even though no positive-length gap precedes it.
+            // This covers the bounding interval's low end and a point missed
+            // between one interval ending open and the next starting open.
+            if (interval.from == cursor && !cursorCovered && interval.openFrom) {
+                out.add(Interval.closed(cursor, cursor))
+            }
             if (interval.from > cursor) {
                 out.add(
                     Interval(
@@ -126,6 +147,10 @@ object MeasureEngine {
         }
         if (cursor < high) {
             out.add(Interval(cursor, high, openFrom = cursorCovered))
+        } else if (cursor == high && !cursorCovered) {
+            // The set ends open at the bounding interval's high end, so that
+            // single point is in the complement (10-7).
+            out.add(Interval.closed(cursor, cursor))
         }
         return RealSet.fromIntervals(out)
     }
@@ -143,7 +168,18 @@ object MeasureEngine {
         val first: Double,
         val partialSums: List<Double>,
         val limit: Double,
-    )
+    ) {
+        /**
+         * True when the partial sums have a finite limit. That is the usual
+         * |ratio| < 1, and also the all-zero series: first == 0 with a finite
+         * ratio has every term 0, whatever the finite ratio, so its limit
+         * is 0 even for |ratio| >= 1 (10-4). A non-finite ratio is never
+         * convergent here, not even with first == 0 (0 * Infinity is NaN
+         * from the second term on).
+         */
+        val converged: Boolean
+            get() = (first == 0.0 && ratio.isFinite()) || abs(ratio) < 1.0
+    }
 
     /** The partial sums and the limit of a geometric series. */
     fun geometricSum(first: Double, ratio: Double, terms: Int = 20): GeometricSum {
@@ -155,7 +191,15 @@ object MeasureEngine {
             partials.add(total)
             term *= ratio
         }
-        val limit = if (abs(ratio) < 1.0) first / (1.0 - ratio) else Double.NaN
+        // NaN is the "no (finite) limit" sentinel for divergent ratios.
+        // The zero series is the one exception the ratio test alone misses:
+        // first / (1 - ratio) would be 0 / 0 at ratio == 1 and a spurious
+        // NaN for |ratio| > 1, although every term is 0 (10-4).
+        val limit = when {
+            first == 0.0 && ratio.isFinite() -> 0.0
+            abs(ratio) < 1.0 -> first / (1.0 - ratio)
+            else -> Double.NaN
+        }
         return GeometricSum(ratio, first, partials, limit)
     }
 
@@ -167,6 +211,17 @@ object MeasureEngine {
      * ended, so they do not overlap and their total length is the matching
      * partial sum of the series. The defaults reproduce the `½, ¼, ⅛, …`
      * example, whose total is just under 1.
+     *
+     * Every term used here is a length, so it must be finite and nonnegative.
+     * A series with negative terms (a negative first term, or a negative
+     * ratio from the second term on) has no such laying: its signed partial
+     * sums still come from geometricSum(), but a sum of lengths is a sum of
+     * nonnegative terms, and the sum of the absolute terms is a different
+     * series from the signed sum (10-3). Rather than emit reversed intervals
+     * that fromIntervals would silently drop, this throws.
+     *
+     * @throws IllegalArgumentException when a generated length is negative
+     * or non-finite.
      */
     fun geometricIntervals(
         terms: Int = 12,
@@ -177,6 +232,9 @@ object MeasureEngine {
         var cursor = 0.0
         var length = first
         for (i in 0 until terms) {
+            require(length >= 0.0 && length.isFinite()) {
+                "geometric interval lengths must be finite and nonnegative, got $length"
+            }
             out.add(Interval.closed(cursor, cursor + length))
             cursor += length
             length *= ratio

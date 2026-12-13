@@ -128,7 +128,7 @@
     <string name="tools_advanced_topology_result_isolated_points">Ihre isolierten Punkte</string>
     <string name="tools_advanced_topology_result_limit_points">Ihre Häufungspunkte</string>
     <string name="tools_advanced_topology_section_on_line">Auf der Geraden</string>
-    <string name="tools_advanced_topology_line_legend">Der dicke Balken ist die Menge, die gefüllten Punkte sind das Innere und die hohlen Ringe der Rand.</string>
+    <string name="tools_advanced_topology_line_legend">Der dicke Balken ist die Menge. Ein gefüllter Punkt ist ein eingeschlossener Endpunkt, ein hohler Ring ein ausgeschlossener Endpunkt.</string>
     <string name="tools_advanced_topology_label_point_neighbourhood">Punkt: die Punkte in seiner kleinsten offenen Umgebung</string>
     <string name="tools_advanced_topology_note_finite_space_format">Geben Sie jeden Punkt, einen Doppelpunkt und die Punkte seiner kleinsten offenen Umgebung an, durch Semikolons getrennt. Es werden höchstens %1$d Punkte akzeptiert, da jede Vereinigung von Umgebungen aufgeführt werden muss.</string>
     <string name="tools_advanced_topology_error_too_many_points">Dieser Raum hat %1$d Punkte. Entfernen Sie %2$d, sodass höchstens %3$d übrig bleiben.</string>
@@ -145,8 +145,14 @@
     <string name="tools_advanced_topology_caption_plane">in ℝ², mit der üblichen Topologie</string>
     <string name="tools_advanced_topology_result_area">Ihre Fläche</string>
     <string name="tools_advanced_topology_section_in_plane">In der Ebene</string>
-    <string name="tools_advanced_topology_plane_legend">Die gefüllte Scheibe ist der Bereich und der Ring darum herum ist sein Rand.</string>
+    <string name="tools_advanced_topology_plane_legend">Die gefüllte Form ist der Bereich. Ein durchgezogener Rand ist eingeschlossene Grenze, ein gestrichelter Rand ist nicht eingeschlossene Grenze. Eine Halbebene füllt nur ihre Hälfte.</string>
     <string name="tools_advanced_topology_label_from">Von</string>
     <string name="tools_advanced_topology_label_to">Bis</string>
     <string name="tools_advanced_topology_label_map">Die Abbildung</string>
+    <string name="tools_advanced_programmer_expression">Ausdruck</string>
+    <string name="tools_advanced_programmer_base">Basis</string>
+    <string name="tools_advanced_programmer_word_size">Wortgröße</string>
+    <string name="tools_advanced_programmer_result_in">Ergebnis in %1$s</string>
+    <string name="tools_advanced_programmer_all_bases">Alle Basen</string>
+    <string name="tools_advanced_programmer_signed_decimal">Dezimalzahl mit Vorzeichen</string>
 </resources>

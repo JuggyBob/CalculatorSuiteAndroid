@@ -38,8 +38,8 @@
     <string name="tools_calculus_function_at_point">f(%1$s) at %2$s</string>
     <string name="tools_calculus_derivative_at_point">f′(%1$s) at %2$s</string>
     <string name="tools_calculus_central_difference_check">Central-difference check</string>
-    <string name="tools_calculus_check_agrees">  — agrees</string>
-    <string name="tools_calculus_check_differs">  — differs, the expression may not be differentiable here</string>
+    <string name="tools_calculus_check_agrees">"  — agrees"</string>
+    <string name="tools_calculus_check_differs">"  — differs, the expression may not be differentiable here"</string>
     <string name="tools_calculus_numeric_check_note">The numeric check differentiates the original function numerically, so it confirms the symbolic answer rather than repeating it.</string>
     <string name="tools_calculus_partial_derivatives_title">Partial derivatives</string>
     <string name="tools_calculus_partial_note">A partial derivative treats every variable except the one being differentiated as a constant.</string>
@@ -169,18 +169,19 @@
 
     <!-- Chart content descriptions -->
     <string name="tools_calculus_graph_cd_prefix">Graph of %1$s</string>
-    <string name="tools_calculus_graph_cd_derivative"> and its derivative</string>
+    <string name="tools_calculus_graph_cd_derivative">" and its derivative"</string>
     <string name="tools_calculus_graph_cd_area">, shaded area from %1$s to %2$s</string>
     <string name="tools_calculus_graph_cd_range">. x from %1$s to %2$s</string>
     <string name="tools_calculus_complex_plane_cd_centre">The complex plane, centred at %1$s and %2$s</string>
-    <string name="tools_calculus_complex_plane_cd_span">, spanning %1$s on each side. </string>
+    <string name="tools_calculus_complex_plane_cd_span">", spanning %1$s on each side. "</string>
     <plurals name="tools_calculus_complex_plane_cd_points">
         <item quantity="one">%1$d point is marked.</item>
         <item quantity="other">%1$d points are marked.</item>
     </plurals>
     <string name="tools_calculus_surface_cd_prefix">Three-dimensional plot of %1$s. Drag to turn the surface, drag down to tip it, and pinch to zoom.</string>
+    <string name="tools_calculus_surface_z_label">z: %1$s .. %2$s (height auto-scaled)</string>
     <string name="tools_calculus_ode_graph_cd_prefix">The slope field of the differential equation</string>
-    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <string name="tools_calculus_ode_graph_cd_rhs">" y\' = %1$s"</string>
     <plurals name="tools_calculus_ode_graph_cd_curves">
         <item quantity="one">. Showing %1$d solution curve</item>
         <item quantity="other">. Showing %1$d solution curves</item>
@@ -260,7 +261,6 @@
         <item quantity="one">There is %1$d sample. Use at most %2$d for the transform.</item>
         <item quantity="other">There are %1$d samples. Use at most %2$d for the transform.</item>
     </plurals>
-    <string name="tools_calculus_fourier_samples_finite_error">The samples must be finite numbers.</string>
     <string name="tools_calculus_fourier_samples_note">Give the values in the order they were measured, equally spaced in time. The length of the record is how much time the samples cover. At most %1$d samples are accepted.</string>
     <string name="tools_calculus_fourier_series_label">Fourier series</string>
     <plurals name="tools_calculus_fourier_harmonics_caption">

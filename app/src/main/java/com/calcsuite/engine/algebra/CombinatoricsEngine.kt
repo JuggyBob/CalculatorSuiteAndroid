@@ -304,7 +304,10 @@ object CombinatoricsEngine {
         val computed = nCr(n, k)
         val choices = when (computed) {
             is CalcResult.Ok -> computed.value
-            is CalcResult.Err -> return computed
+            // 03-9: the exact C(n, k) may exceed the digit cap while the
+            // probability itself is an ordinary small number. Fall back to
+            // the term-to-term recurrence instead of giving up.
+            is CalcResult.Err -> return binomialByRecurrence(n, k, p)
         }
         val success = p.pow(k.toInt(), ALG_CTX)
         val failure = BigDecimal.ONE.subtract(p).pow(n.subtract(k).toInt(), ALG_CTX)
@@ -326,6 +329,50 @@ object CombinatoricsEngine {
         )
     }
 
+    /**
+     * Binomial probability via the pmf recurrence
+     * P(X = j + 1) = P(X = j) × (n − j) ÷ (j + 1) × p ÷ (1 − p), starting
+     * from P(X = 0) = (1 − p)^n (03-9). Used only when the exact C(n, k)
+     * exceeds the display cap; every step is rounded to [ALG_CTX], so the
+     * accumulated relative error stays far below the displayed precision.
+     */
+    private fun binomialByRecurrence(n: BigInteger, k: BigInteger, p: BigDecimal): CalcResult<ProbabilityResult> {
+        val trials = n.toInt()
+        val successes = k.toInt()
+        val probability = when {
+            p.signum() == 0 -> if (successes == 0) BigDecimal.ONE else BigDecimal.ZERO
+            p.compareTo(BigDecimal.ONE) == 0 -> if (successes == trials) BigDecimal.ONE else BigDecimal.ZERO
+            else -> {
+                val failure = BigDecimal.ONE.subtract(p)
+                val odds = p.divide(failure, ALG_CTX)
+                var term = failure.pow(trials, ALG_CTX)
+                var j = 0
+                while (j < successes) {
+                    term = term
+                        .multiply(BigDecimal.valueOf((trials - j).toLong()), ALG_CTX)
+                        .divide(BigDecimal.valueOf((j + 1).toLong()), ALG_CTX)
+                        .multiply(odds, ALG_CTX)
+                    j++
+                }
+                term
+            }
+        }
+        val steps = listOf(
+            "Binomial model: $n independent trials, each succeeding with probability ${plain(p)}",
+            "C($n, $k) has more than $MAX_RESULT_DIGITS digits, so it is not expanded; the probability " +
+                "is built with the recurrence P(X = j + 1) = P(X = j) × (n − j) ÷ (j + 1) × p ÷ (1 − p), " +
+                "starting from P(X = 0) = (1 − p)^n",
+            "Probability = " + plain(roundForText(probability, 20)),
+        )
+        return ok(
+            ProbabilityResult(
+                probability = probability,
+                formula = "P(X = $k) = C($n, $k) · p^k · (1 − p)^(n − k)",
+                steps = steps,
+                note = "The binomial model assumes independent trials with a constant success probability p",
+            ),
+        )
+    }
     /**
      * Hypergeometric selection probability: exactly [exactFavorable] of the
      * [draws] drawn items are among the [favorable] special items of a
@@ -366,17 +413,35 @@ object CombinatoricsEngine {
         }
         val numerator = hits.multiply(misses)
         val probability = BigDecimal(numerator).divide(BigDecimal(denominator), ALG_CTX)
-        val steps = listOf(
-            "Exact matches: $exactFavorable of $draws drawn items are among the $favorable special items",
-            "Favourable selections: C($favorable, $exactFavorable) × C($missPool, $failures) = " +
-                "$hits × $misses = $numerator",
-            "All selections: C($total, $draws) = $denominator",
-            "Probability = $numerator ÷ $denominator = " + plain(roundForText(probability, 20)),
-        )
+        // 03-6: when more non-special items are needed than exist, the
+        // outcome is impossible. C(missPool, failures) would have r > n, so
+        // the working must say so instead of printing it.
+        val impossible = failures > missPool
+        val steps = if (impossible) {
+            listOf(
+                "Exact matches: $exactFavorable of $draws drawn items are among the $favorable special items",
+                "Favourable selections: drawing $failures non-special items is impossible because only " +
+                    "$missPool non-special items exist, so there are 0 such selections",
+                "All selections: C($total, $draws) = $denominator",
+                "Probability = 0 ÷ $denominator = " + plain(roundForText(probability, 20)),
+            )
+        } else {
+            listOf(
+                "Exact matches: $exactFavorable of $draws drawn items are among the $favorable special items",
+                "Favourable selections: C($favorable, $exactFavorable) × C($missPool, $failures) = " +
+                    "$hits × $misses = $numerator",
+                "All selections: C($total, $draws) = $denominator",
+                "Probability = $numerator ÷ $denominator = " + plain(roundForText(probability, 20)),
+            )
+        }
         return ok(
             ProbabilityResult(
                 probability = probability,
-                formula = "P = C($favorable, $exactFavorable) · C(${total.subtract(favorable)}, $failures) ÷ C($total, $draws)",
+                formula = if (impossible) {
+                    "P = 0 (drawing $failures non-special items from only $missPool is impossible)"
+                } else {
+                    "P = C($favorable, $exactFavorable) · C(${total.subtract(favorable)}, $failures) ÷ C($total, $draws)"
+                },
                 steps = steps,
                 note = "Every subset of $draws items is equally likely; drawing is without replacement (hypergeometric)",
             ),

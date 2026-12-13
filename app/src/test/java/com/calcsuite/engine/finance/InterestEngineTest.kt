@@ -68,6 +68,28 @@ class InterestEngineTest {
         assertMoney("10", result.effectiveAnnualRatePct, "simple EAR equals the nominal rate")
     }
 
+    @Test
+    fun simpleEquivalentAnnualRateDependsOnTheHorizon() {
+        // At t = 1 the horizon-equivalent rate is the nominal rate exactly
+        // (asserted above); away from one year it annualises the actual
+        // growth factor: (1 + 0.10*t)^(1/t) - 1.
+        val twoYears = ok(InterestEngine.simple(BigDecimal("1000"), BigDecimal("10"), BigDecimal("2")))
+        assertNear(9.5445115010, twoYears.effectiveAnnualRatePct, 1e-6, "2-year equivalent rate")
+        assertTrue(twoYears.effectiveRateApproximate)
+
+        val tenYears = ok(InterestEngine.simple(BigDecimal("1000"), BigDecimal("10"), BigDecimal("10")))
+        assertNear(7.1773462536, tenYears.effectiveAnnualRatePct, 1e-6, "10-year equivalent rate")
+
+        // Half a year: (1.05)^2 - 1 = 10.25%, an exact integer exponent.
+        val halfYear = ok(InterestEngine.simple(BigDecimal("1000"), BigDecimal("10"), BigDecimal("0.5")))
+        assertMoney("10.25", halfYear.effectiveAnnualRatePct, "half-year equivalent rate")
+        assertFalse(halfYear.effectiveRateApproximate)
+
+        // A zero horizon has nothing to annualise: nominal rate, as before.
+        val zeroYears = ok(InterestEngine.simple(BigDecimal("1000"), BigDecimal("10"), BigDecimal.ZERO))
+        assertMoney("10", zeroYears.effectiveAnnualRatePct, "zero-horizon rate")
+    }
+
     // ---------------------------------------------------------------- compound
 
     @Test
@@ -251,6 +273,131 @@ class InterestEngineTest {
         assertNear(expected.toDouble(), result.finalAmount, 1e-12, "annual contribution, monthly compounding")
         assertMoney("100", result.contributionsTotal, "one annual contribution")
         assertFalse("the 12:1 frequency ratio is an integer power", result.approximate)
+    }
+
+    @Test
+    fun fractionalEndOfPeriodDoesNotInventAContribution() {
+        // 0.375 years is 4.5 months: end-of-period payments fall in months
+        // 1..4 only, so four 100 contributions, not HALF_UP(4.5) = 5.
+        val result = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                BigDecimal("0.375"),
+                CompoundFrequency.MONTHLY,
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.MONTHLY, atBeginning = false),
+            ),
+        )
+        assertMoney("400", result.finalAmount, "final amount")
+        assertMoney("400", result.contributionsTotal, "contributions total")
+        assertMoney("0", result.interestEarned, "interest")
+    }
+
+    @Test
+    fun fractionalBeginningOfPeriodCountsThePaymentAtInception() {
+        // 0.04 years is 0.48 months: the annuity-due payment at time 0 falls
+        // inside the horizon, so one contribution, not HALF_UP(0.48) = 0.
+        val result = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                BigDecimal("0.04"),
+                CompoundFrequency.MONTHLY,
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.MONTHLY, atBeginning = true),
+            ),
+        )
+        assertMoney("100", result.finalAmount, "final amount")
+        assertMoney("100", result.contributionsTotal, "contributions total")
+    }
+
+    @Test
+    fun quarterlyEndOfPeriodAfterFiveMonthsCountsOneContribution() {
+        // Five months hold one quarterly end-of-period payment (month 3).
+        val result = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                InterestEngine.monthsToYears(BigDecimal("5")),
+                CompoundFrequency.MONTHLY,
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.QUARTERLY, atBeginning = false),
+            ),
+        )
+        assertMoney("100", result.finalAmount, "final amount")
+        assertMoney("100", result.contributionsTotal, "contributions total")
+    }
+
+    @Test
+    fun fractionalBeginningOfPeriodCountsEachStartedPeriod() {
+        // 0.35 years is 4.2 months: payments at months 0, 1, 2, 3, 4 (five).
+        val result = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                BigDecimal("0.35"),
+                CompoundFrequency.MONTHLY,
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.MONTHLY, atBeginning = true),
+            ),
+        )
+        assertMoney("500", result.finalAmount, "final amount")
+        assertMoney("500", result.contributionsTotal, "contributions total")
+    }
+
+    @Test
+    fun fractionalContributionsAtNonZeroRateUseTheFlooredCount() {
+        // Same 4.5-month horizon at 6%: four contributions are made.
+        val result = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal("6"),
+                BigDecimal("0.375"),
+                CompoundFrequency.MONTHLY,
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.MONTHLY, atBeginning = false),
+            ),
+        )
+        assertMoney("400", result.contributionsTotal, "contributions total")
+    }
+
+    @Test
+    fun wholeMonthsViaMonthsToYearsSnapToWholePeriods() {
+        // 1 month converts to 0.08333... years; that horizon is exactly one
+        // monthly period: one end-of-period payment (at month 1) and one
+        // beginning-of-period payment (at time 0), not two.
+        val years = InterestEngine.monthsToYears(BigDecimal.ONE)
+        val endOfPeriod = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                years,
+                CompoundFrequency.MONTHLY,
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.MONTHLY, atBeginning = false),
+            ),
+        )
+        val beginningOfPeriod = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                years,
+                CompoundFrequency.MONTHLY,
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.MONTHLY, atBeginning = true),
+            ),
+        )
+        assertMoney("100", endOfPeriod.contributionsTotal, "one monthly period, end")
+        assertMoney("100", beginningOfPeriod.contributionsTotal, "one monthly period, beginning")
+    }
+
+    @Test
+    fun beginningOfPeriodWholeYearKeepsTwelvePaymentsNotThirteen() {
+        val result = ok(
+            InterestEngine.compound(
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                BigDecimal.ONE,
+                CompoundFrequency.MONTHLY,
+                ContributionPlan(BigDecimal("100"), CompoundFrequency.MONTHLY, atBeginning = true),
+            ),
+        )
+        assertMoney("1200", result.contributionsTotal, "payments at months 0..11")
+        assertMoney("1200", result.finalAmount, "final amount")
     }
 
     @Test

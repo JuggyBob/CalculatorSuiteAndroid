@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.calcsuite.R
 import com.calcsuite.ui.components.clickableRow
 import com.calcsuite.ui.theme.AppFonts
+import java.util.Locale
 
 /**
  * Pure search predicate behind the picker. Both the localized generic name and
@@ -51,6 +52,29 @@ internal fun fontMatches(query: String, localizedName: String, canonicalName: St
     query.isBlank() ||
         localizedName.contains(query, ignoreCase = true) ||
         canonicalName.contains(query, ignoreCase = true)
+
+/**
+ * The sample line shown under each font name. For locales whose script the
+ * bundled fonts may not cover (zh/ja/ru - see [fontCoverageNoteNeeded]) a
+ * sample in that script follows the Latin/math specimen, so a font that
+ * lacks those glyphs is visible as falling back instead of being hidden by
+ * a Latin-only preview. Extracted so the mapping is JVM-testable.
+ */
+internal fun fontPreviewSample(locale: Locale): String =
+    when (locale.language) {
+        "zh" -> "Aa 123 × ÷ π 中文"
+        "ja" -> "Aa 123 × ÷ π 日本語"
+        "ru" -> "Aa 123 × ÷ π Русский"
+        else -> "Aa 123 × ÷ π"
+    }
+
+/**
+ * True when the current locale uses a script some bundled fonts do not
+ * cover (every bundled font lacks CJK glyphs; some also lack Cyrillic), so
+ * the picker shows its coverage note.
+ */
+internal fun fontCoverageNoteNeeded(locale: Locale): Boolean =
+    locale.language == "zh" || locale.language == "ja" || locale.language == "ru"
 
 /**
  * The font picker. Every system and bundled family is listed with a short
@@ -65,7 +89,11 @@ fun FontPickerSheet(
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var query by rememberSaveable { mutableStateOf("") }
+    // 22-6: keyed by the selected font and cleared on select/dismiss
+    // below, so reopening the picker never resurrects the old filtered
+    // list (which could hide the currently selected font). The keyed
+    // saveable still survives rotation and language-change recreation.
+    var query by rememberSaveable(selectedId) { mutableStateOf("") }
     // Resolve the four generic system names for this locale once, and search
     // both the localized name and the canonical name so either spelling works.
     // The names are 63 localized string lookups; caching them by locale keeps a
@@ -93,7 +121,10 @@ fun FontPickerSheet(
     }
 
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = {
+            query = ""
+            onDismiss()
+        },
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
@@ -125,6 +156,14 @@ fun FontPickerSheet(
                 singleLine = true,
             )
 
+            if (fontCoverageNoteNeeded(locale)) {
+                Text(
+                    stringResource(R.string.pref_font_coverage_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -144,7 +183,10 @@ fun FontPickerSheet(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickableRow { onSelect(font.id) }
+                            .clickableRow {
+                                query = ""
+                                onSelect(font.id)
+                            }
                             .padding(vertical = 10.dp)
                             .testTag("font_option_${font.id}"),
                         verticalAlignment = Alignment.CenterVertically,
@@ -155,9 +197,12 @@ fun FontPickerSheet(
                                 fontFamily = font.family,
                                 fontSize = 18.sp,
                             )
-                            // Math sample: a symbol specimen, never translated.
+                            // Math sample: a symbol specimen, never translated,
+                            // plus a sample in this locale's script when the
+                            // locale is zh/ja/ru, so missing glyphs show up as
+                            // fallback rather than staying hidden.
                             Text(
-                                "Aa 123 × ÷ π",
+                                fontPreviewSample(locale),
                                 fontFamily = font.family,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -2,6 +2,7 @@ package com.calcsuite.engine.electrical
 
 import com.calcsuite.core.CalcResult
 import org.junit.Assert.assertEquals
+import java.util.Locale
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -88,6 +89,57 @@ class CircuitExplainerTest {
             "the parts are said to be in parallel: ${reduction!!.title}",
             reduction.title.contains("in parallel"),
         )
+    }
+
+    @Test fun theReducedCurrentNoteMatchesSeriesAndParallelReductions() {
+        // Series sample: the delivered current does flow through every part.
+        val (_, series) = explain(example("series"))
+        assertTrue(
+            "series note: " + series.steps.last().note,
+            series.steps.last().note!!.contains("series path"),
+        )
+        // Parallel sample: the delivered current splits between branches,
+        // so the series-path sentence must not be used.
+        val (_, parallel) = explain(example("parallel"))
+        assertEquals(
+            "parallel note",
+            "This is the current that is shared between the branches.",
+            parallel.steps.last().note,
+        )
+    }
+
+    @Test fun aSwitchExplanationNoteMatchesItsState() {
+        val (solution, _) = explain(example("switch"))
+        val switch = example("switch").circuit.of(ComponentKind.SWITCH).first()
+        val closed = CircuitExplainer.explainComponent(
+            switch,
+            solution.components.getValue(switch.id),
+            solution,
+        )
+        assertTrue(
+            "closed note: " + closed.note,
+            closed.note!!.contains("closed") && !closed.note!!.contains("open switch breaks"),
+        )
+        val open = CircuitExplainer.explainComponent(
+            switch.copy(switchClosed = false),
+            solution.components.getValue(switch.id),
+            solution,
+        )
+        assertTrue(
+            "open note: " + open.note,
+            open.note!!.contains("open switch breaks"),
+        )
+    }
+
+    @Test fun scientificNotationUsesPointSeparatorsUnderAnyLocale() {
+        val previous = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale("de", "DE"))
+            assertEquals("1.234567E+06", CircuitExplainer.number(1234567.0))
+            assertEquals("0.12", CircuitExplainer.number(0.12))
+        } finally {
+            Locale.setDefault(previous)
+        }
     }
 
     @Test fun theWorkingHasAFormulaAndItsVariables() {
@@ -193,6 +245,49 @@ class CircuitExplainerTest {
             component.steps.joinToString(" ") { it.result.orEmpty() }
                 .contains(CircuitExplainer.number(solution.totalPowerSupplied)),
         )
+    }
+
+    @Test fun eachSourceExplanationShowsItsOwnPowerNotTheTotal() {
+        // Hand solution: the 12 V node is fixed by V1. R1 (100 ohm) takes
+        // 0.12 A to ground. The V2 branch (6 V, R2 200 ohm) sits between the
+        // 12 V node and V2's 6 V terminal, so (12-6)/200 = 0.03 A flows into
+        // V2. V1 delivers (0.12+0.03) A = 0.15 A and 1.8 W; V2 absorbs
+        // 6*0.03 = 0.18 W; together they supply 1.8 - 0.18 = 1.62 W, which
+        // is exactly R1 (1.44 W) + R2 (0.18 W) dissipation.
+        fun wire(id: String, from: String, fromIndex: Int, to: String, toIndex: Int) =
+            CircuitWire(id, TerminalRef(from, fromIndex), TerminalRef(to, toIndex))
+        val circuit = Circuit(
+            components = listOf(
+                CircuitComponent("V1", ComponentKind.VOLTAGE_SOURCE, "V1", voltage = java.math.BigDecimal("12")),
+                CircuitComponent("R1", ComponentKind.RESISTOR, "R1", resistance = java.math.BigDecimal("100")),
+                CircuitComponent("R2", ComponentKind.RESISTOR, "R2", resistance = java.math.BigDecimal("200")),
+                CircuitComponent("V2", ComponentKind.VOLTAGE_SOURCE, "V2", voltage = java.math.BigDecimal("6")),
+                CircuitComponent("GND", ComponentKind.GROUND, "GND"),
+            ),
+            wires = listOf(
+                wire("w1", "V1", 0, "R1", 0),
+                wire("w2", "V1", 0, "R2", 0),
+                wire("w3", "R1", 1, "GND", 0),
+                wire("w4", "R2", 1, "V2", 0),
+                wire("w5", "V2", 1, "GND", 0),
+                wire("w6", "V1", 1, "GND", 0),
+            ),
+        )
+        val result = DcSolver.solve(circuit)
+        assertTrue("the circuit should be solved", result is CalcResult.Ok)
+        val solution = (result as CalcResult.Ok).value
+        assertEquals("the sources together supply 1.62 W", 1.62, solution.totalPowerSupplied, 1e-9)
+        for (id in listOf("V1", "V2")) {
+            val source = circuit.component(id)!!
+            val componentResult = solution.components.getValue(id)
+            val component = CircuitExplainer.explainComponent(source, componentResult, solution)
+            val step = component.steps.first { it.title == "The power it supplies" }
+            assertEquals(
+                id + " shows its own supplied power, not the circuit total",
+                "= " + CircuitExplainer.number(-componentResult.power) + " W",
+                step.result,
+            )
+        }
     }
 
     @Test fun theNumbersAreWrittenWithoutFalsePrecision() {

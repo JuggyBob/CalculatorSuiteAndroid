@@ -54,7 +54,21 @@ fun calcTypography(family: FontFamily): Typography = Typography(
     labelSmall = CalcTypography.labelSmall.copy(fontFamily = family),
 )
 
-/** Tabular style for numbers, results and keypad glyphs. */
+/**
+ * Tabular style for numbers, results and keypad glyphs.
+ *
+ * 22-14 (wontfix-document): the "tnum" feature request is silently
+ * ignored by shaping when a font has no tnum feature (the slice-22
+ * audit found many bundled families lack it), so digits in those fonts
+ * render proportional. There is no Compose API to introspect a
+ * FontFamily's OpenType features, and hard-coding a per-family
+ * capability table from a one-off font-file audit would rot as fonts
+ * change; the safe fallback (system monospace for numbers only) is a
+ * product decision for the orchestrator, not a silent substitution
+ * here. The request is harmless where unsupported (no crash, no
+ * layout change beyond proportional digits); the default style above
+ * is already real monospace.
+ */
 val NumberTextStyle = TextStyle(
     fontFamily = FontFamily.Monospace,
     fontWeight = FontWeight.Medium,

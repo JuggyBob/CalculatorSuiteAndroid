@@ -82,7 +82,7 @@ fun FourierToolContent(args: ToolArgs) {
         mutableStateOf(args.prefill("functionText", "expression") ?: "sin(x)")
     }
     var variable by rememberSaveable { mutableStateOf(args.prefill("variable") ?: "x") }
-    var period by rememberSaveable { mutableStateOf("6.283185307179586") }
+    var period by rememberSaveable { mutableStateOf(args.prefill("period") ?: "6.283185307179586") }
     var harmonics by rememberSaveable { mutableStateOf(args.prefill("harmonics") ?: "3") }
     var samplesText by rememberSaveable { mutableStateOf("0, 1, 0, -1, 0, 1, 0, -1") }
     var interval by rememberSaveable { mutableStateOf("1") }
@@ -312,7 +312,7 @@ fun FourierToolContent(args: ToolArgs) {
             ),
             caption = stringResource(
                 R.string.tools_calculus_fourier_strongest_prefix,
-                transform.transform.bins.maxByOrNull { it.magnitude }?.let {
+                transform.transform.bins.maxByOrNull { it.amplitude }?.let {
                     stringResource(
                         R.string.tools_calculus_fourier_bin_at,
                         it.index + 1,
@@ -332,7 +332,7 @@ fun FourierToolContent(args: ToolArgs) {
                     ),
                     value = stringResource(
                         R.string.tools_calculus_fourier_amplitude_phase,
-                        formatReal(bin.magnitude),
+                        formatReal(bin.amplitude),
                         formatReal(bin.phase),
                     ),
                 )
@@ -522,11 +522,11 @@ private fun SampleGraph(
         if (transform == null) return@Canvas
         val bins = transform.bins.take(transform.bins.size / 2 + 1)
         if (bins.isEmpty()) return@Canvas
-        val largest = bins.maxOf { it.magnitude }.takeIf { it > 0.0 } ?: 1.0
+        val largest = bins.maxOf { it.amplitude }.takeIf { it > 0.0 } ?: 1.0
         val binWidth = halfWidth / bins.size
         bins.forEachIndexed { index, bin ->
             val x = halfWidth + gap + index * binWidth
-            val height = ((bin.magnitude / largest) * (size.height - 8f)).toFloat()
+            val height = ((bin.amplitude / largest) * (size.height - 8f)).toFloat()
             drawRect(
                 Color(0xFFFFC46B),
                 topLeft = Offset(x, size.height - height),

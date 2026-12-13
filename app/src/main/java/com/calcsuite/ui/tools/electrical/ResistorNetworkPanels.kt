@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
@@ -68,10 +69,110 @@ object NetworkLimits {
 data class ResistorInput(val label: String, val value: String)
 
 /**
+ * 16-F16: every row parsed, or null. One blank/invalid row used to be
+ * silently dropped by mapNotNull and the total recomputed over the
+ * remaining resistors as if that were the intended circuit; now the
+ * panel shows its fill-values note instead. Empty also maps to null.
+ */
+internal fun allResistorValuesOrNull(resistors: List<ResistorInput>): List<Pair<String, BigDecimal>>? {
+    if (resistors.isEmpty()) return null
+    val parsed = resistors.map { resistor -> Num.parseOrNull(resistor.value)?.let { resistor.label to it } }
+    return if (parsed.any { it == null }) null else parsed.filterNotNull()
+}
+
+/** 16-F12: the resistor list survives recreation like the saveable voltage already did. */
+private val ResistorInputListSaver = listSaver<SnapshotStateList<ResistorInput>, String>(
+    save = { list -> list.flatMap { listOf(it.label, it.value) } },
+    restore = { tokens ->
+        mutableStateListOf<ResistorInput>().apply {
+            tokens.chunked(2).forEach { pair -> if (pair.size == 2) add(ResistorInput(pair[0], pair[1])) }
+        }
+    },
+)
+
+/**
+ * 16-F12: flat token encoding of a whole mixed-network tree (R/label/value
+ * for resistors, G/label/kind ... E for groups), so the tree can ride in a
+ * list saver. Tokens are separate strings, so user text needs no escaping.
+ */
+internal fun encodeNetworkItems(items: List<NetworkItem>): List<String> {
+    val out = mutableListOf<String>()
+    fun walk(list: List<NetworkItem>) {
+        for (item in list) {
+            when (item) {
+                is NetworkResistor -> {
+                    out += "R"
+                    out += item.label
+                    out += item.value
+                }
+                is NetworkGroup -> {
+                    out += "G"
+                    out += item.label
+                    out += item.kind.name
+                    walk(item.children)
+                    out += "E"
+                }
+            }
+        }
+    }
+    walk(items)
+    return out
+}
+
+/** Inverse of [encodeNetworkItems]; truncated/unknown tokens are tolerated. */
+internal fun decodeNetworkItems(tokens: List<String>): List<NetworkItem> {
+    var pos = 0
+    fun parseList(): List<NetworkItem> {
+        val out = mutableListOf<NetworkItem>()
+        while (pos < tokens.size) {
+            when (tokens[pos]) {
+                "R" -> {
+                    if (pos + 2 >= tokens.size) {
+                        pos = tokens.size
+                    } else {
+                        out += NetworkResistor(tokens[pos + 1], tokens[pos + 2])
+                        pos += 3
+                    }
+                }
+                "G" -> {
+                    if (pos + 2 >= tokens.size) {
+                        pos = tokens.size
+                    } else {
+                        val label = tokens[pos + 1]
+                        val kind = GroupKind.entries.firstOrNull { it.name == tokens[pos + 2] } ?: GroupKind.SERIES
+                        pos += 3
+                        val children = parseList()
+                        out += NetworkGroup(
+                            label,
+                            kind,
+                            mutableStateListOf<NetworkItem>().apply { addAll(children) },
+                        )
+                    }
+                }
+                "E" -> {
+                    pos++
+                    return out
+                }
+                else -> pos++
+            }
+        }
+        return out
+    }
+    return parseList()
+}
+
+/** 16-F12: the mixed tree (including nested group children) survives recreation. */
+private val NetworkItemListSaver = listSaver<SnapshotStateList<NetworkItem>, String>(
+    save = { encodeNetworkItems(it) },
+    restore = { tokens -> mutableStateListOf<NetworkItem>().apply { addAll(decodeNetworkItems(tokens)) } },
+)
+
+/**
  * The list of resistors of a series or parallel calculation.
  *
- * The list is as long as the user needs: there is no limit on it, and every
- * resistor can be taken away again.
+ * The list grows up to [NetworkLimits.MAX_ITEMS_PER_LEVEL] entries (16-F17:
+ * the cap is enforced by the Add button and the comment now says so), and
+ * every resistor can be taken away again.
  */
 @Composable
 fun ResistorListPanel(
@@ -81,19 +182,20 @@ fun ResistorListPanel(
 ) {
     var voltage by rememberSaveable { mutableStateOf("12") }
     var prefix by rememberSaveable { mutableStateOf("none") }
-    val resistors = remember {
+    // 16-F12: saveable, matching the voltage/prefix fields above.
+    val resistors = rememberSaveable(saver = ResistorInputListSaver) {
         mutableStateListOf<ResistorInput>().apply {
             initial.forEach { add(ResistorInput(it.first, it.second)) }
         }
     }
-    var next by remember { mutableStateOf(initial.size + 1) }
+    var next by rememberSaveable { mutableStateOf(initial.size + 1) }
 
     val v = ElectricalUnits.toBaseOrNull(Num.parseOrNull(voltage), prefix)
-    val values = resistors.mapNotNull { resistor ->
-        Num.parseOrNull(resistor.value)?.let { resistor.label to it }
-    }
+    // 16-F16: any blank/invalid row suppresses the result (fill-values
+    // note below) instead of computing over a silently reduced subset.
+    val values = allResistorValuesOrNull(resistors)
     val result: CalcResult<CalculatorResult>? = remember(resistors.size, values, v, parallel) {
-        if (v == null || values.isEmpty()) {
+        if (v == null || values == null) {
             null
         } else if (parallel) {
             ElectricalCalculators.parallel(values, v)
@@ -189,8 +291,9 @@ class NetworkGroup(
 @Composable
 fun MixedNetworkPanel() {
     var voltage by rememberSaveable { mutableStateOf("12") }
-    var next by remember { mutableStateOf(1) }
-    val items = remember {
+    var next by rememberSaveable { mutableStateOf(1) }
+    // 16-F12: saveable tree, matching the voltage field above.
+    val items = rememberSaveable(saver = NetworkItemListSaver) {
         mutableStateListOf<NetworkItem>().apply {
             add(NetworkResistor("R1", "100"))
             add(NetworkResistor("R2", "200"))
@@ -247,6 +350,10 @@ private fun NetworkItems(
     onChanged: () -> Unit,
     depth: Int = 0,
     modifier: Modifier = Modifier,
+    // 16-F17: whole-tree total for the add-time cap. Defaults to counting
+    // this level's tree (correct at the root); nested calls receive the
+    // root total threaded through GroupBox.
+    totalItems: Int = NetworkLimits.count(items),
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (index in items.indices) {
@@ -280,6 +387,7 @@ private fun NetworkItems(
                     onNext = onNext,
                     onChanged = onChanged,
                     depth = depth + 1,
+                    totalItems = totalItems,
                     onRemove = {
                         items.removeAt(index)
                         onChanged()
@@ -287,7 +395,11 @@ private fun NetworkItems(
                 )
             }
         }
-        val canAdd = NetworkLimits.canAdd(depth, items.size, items.size)
+        // 16-F17: the third argument is the whole-tree total, not the level
+        // size again; a group adds two items (itself plus its first
+        // resistor), so its gate asks for total + 1 headroom.
+        val canAdd = NetworkLimits.canAdd(depth, items.size, totalItems)
+        val canAddGroup = NetworkLimits.canAdd(depth, items.size, totalItems + 1)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ActionButton(
                 text = stringResource(R.string.tools_electrical_add_resistor),
@@ -318,7 +430,7 @@ private fun NetworkItems(
                     onChanged()
                 },
                 icon = Icons.Filled.Add,
-                enabled = canAdd,
+                enabled = canAddGroup,
                 modifier = Modifier.weight(1f),
             )
             ActionButton(
@@ -337,7 +449,7 @@ private fun NetworkItems(
                     onChanged()
                 },
                 icon = Icons.Filled.Add,
-                enabled = canAdd,
+                enabled = canAddGroup,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -355,6 +467,7 @@ private fun GroupBox(
     onChanged: () -> Unit,
     depth: Int = 1,
     onRemove: () -> Unit,
+    totalItems: Int = NetworkLimits.count(group.children),
 ) {
     Column(
         Modifier
@@ -389,6 +502,7 @@ private fun GroupBox(
             onNext = onNext,
             onChanged = onChanged,
             depth = depth,
+            totalItems = totalItems,
         )
     }
 }

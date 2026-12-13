@@ -76,4 +76,5 @@
     <string name="explain_finance_unit_price_explanation">每个商品在比较前都会统一换算为同一单位（每千克、每升、每件或每米）。先应用折扣；最低价标记依据归一化后的单价，而非包装价格。</string>
     <string name="explain_finance_tip_formula" formatted="false">小费 = 基数 × 小费% ÷ 100 · 总额 = 账单 + 税 + 小费</string>
     <string name="explain_finance_currency_formula">换算金额 = 金额 × 汇率（目标） ÷ 汇率（来源）</string>
+    <string name="explain_finance_loan_payoff_less_than_month">不到一个月</string>
 </resources>

@@ -6,7 +6,7 @@
     <string name="update_check">Prüfen</string>
     <string name="update_checking">Prüfen…</string>
     <string name="update_check_on_start">Beim Start prüfen</string>
-    <string name="update_check_on_start_description">Prüfen Sie beim Start von CalcSuite automatisch auf Updates.</string>
+    <string name="update_check_on_start_description" formatted="false">Sucht beim Start nach einer neueren Version, höchstens alle drei Stunden.</string>
     <string name="update_startup_title">Update verfügbar</string>
     <string name="update_startup_update">Aktualisieren</string>
     <string name="update_startup_dont_show_again">Für diese Version nicht mehr anzeigen</string>
@@ -36,7 +36,6 @@
     <string name="update_no_notes">Zu dieser Version gibt es keine Anmerkungen.</string>
     <string name="update_release_page">Versionsseite</string>
     <string name="update_download">Herunterladen</string>
-    <string name="update_download_install_now">Jetzt herunterladen &amp; installieren</string>
     <string name="update_cancel">Abbrechen</string>
     <string name="update_install">Installieren</string>
     <string name="update_never_show_again">Nicht mehr anzeigen</string>
@@ -52,8 +51,6 @@
     <string name="update_status_no_package_unknown">Eine neuere Version ist veröffentlicht, enthält aber kein Paket, das von hier installiert werden kann.</string>
 
     <!-- Fehler des Updaters -->
-    <string name="update_installer_unavailable">Der Installer konnte auf diesem Telefon nicht geöffnet werden.</string>
-    <string name="update_settings_unavailable">Die Einstellungen des Telefons konnten nicht geöffnet werden.</string>
     <string name="update_version_unreadable">Die Version der installierten App konnte nicht gelesen werden.</string>
     <string name="update_download_failed">Der Download ist fehlgeschlagen.</string>
     <string name="update_wrong_package">Die heruntergeladene Datei ist für eine andere App, daher wurde sie nicht geöffnet.</string>

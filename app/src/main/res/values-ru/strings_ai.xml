@@ -229,4 +229,12 @@
     <string name="ai_runtime_value_not_number">&quot;%1$s&quot; не является числом.</string>
     <string name="ai_runtime_bound_order">Верхняя граница не должна быть меньше нижней.</string>
     <string name="ai_runtime_vector_minimum">Вектору нужны как минимум два числа.</string>
+    <string name="ai_runtime_picture_too_large_resized">Это изображение слишком велико для отправки даже после уменьшения.</string>
+    <string name="ai_runtime_vectors_same_length">Векторы должны иметь одинаковую длину.</string>
+    <string name="ai_runtime_matrix_minimum">Матрице нужна хотя бы одна строка и один столбец.</string>
+    <string name="ai_runtime_matrix_too_large">Размеры матрицы слишком велики.</string>
+    <string name="ai_runtime_matrix_determinant_square">Определитель есть только у квадратной матрицы.</string>
+    <string name="ai_runtime_matrix_charpoly_square">Характеристический многочлен есть только у квадратной матрицы.</string>
+    <string name="ai_runtime_matrix_eigenvalues_square">Собственные значения есть только у квадратной матрицы.</string>
+    <string name="ai_runtime_variable_mismatch">Указанная переменная — «%1$s», но неравенство — относительно %2$s.</string>
 </resources>

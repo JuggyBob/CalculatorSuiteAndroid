@@ -10,8 +10,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -29,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
@@ -38,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.calcsuite.R
 import com.calcsuite.ui.components.clickableRow
+import com.calcsuite.ui.theme.accentScheme
 import com.calcsuite.ui.theme.fromHsl
 import com.calcsuite.ui.theme.colourToHex
 import com.calcsuite.ui.theme.parseColour
@@ -63,26 +69,62 @@ fun AccentPickerSheet(
     val start = initial.toHsl()
     // Unsaved picker input survives the Activity recreation a language change
     // performs. Only simple values are saved; the colour itself is derived.
-    var hue by rememberSaveable { mutableStateOf(start.hue) }
-    var saturation by rememberSaveable { mutableStateOf(start.saturation) }
-    var brightness by rememberSaveable { mutableStateOf(start.lightness) }
-    var hex by rememberSaveable { mutableStateOf(colourToHex(initial)) }
-    var hexError by rememberSaveable { mutableStateOf<String?>(null) }
+    // 22-6: the state is keyed by the initial colour, so reopening the
+    // sheet after the accent changed elsewhere (pick red, apply, tap a
+    // green preset, reopen the custom swatch) starts from the current
+    // accent instead of restoring the previous session's red.
+    var hue by rememberSaveable(initial) { mutableStateOf(start.hue) }
+    var saturation by rememberSaveable(initial) { mutableStateOf(start.saturation) }
+    var brightness by rememberSaveable(initial) { mutableStateOf(start.lightness) }
+    var hex by rememberSaveable(initial) { mutableStateOf(colourToHex(initial)) }
+    var hexError by rememberSaveable(initial) { mutableStateOf<String?>(null) }
+
+    // 22-6: also reset on the way out, so dismissing without applying (or
+    // applying) does not leave the picked colour saved for the next opening
+    // with the same initial colour.
+    fun resetToInitial() {
+        hue = start.hue
+        saturation = start.saturation
+        brightness = start.lightness
+        hex = colourToHex(initial)
+        hexError = null
+    }
 
     // Resolved during composition: onValueChange is a plain callback, not a
     // composable, so it can only store the already-resolved message.
     val invalidHexMessage = stringResource(R.string.accent_invalid_hex)
     val chosenColourCd = stringResource(R.string.accent_chosen_cd)
     val chosen = fromHsl(hue, saturation, brightness)
+    // 22-7: the preview shows the tone the app actually applies, not the
+    // raw picked colour. The applied primary is the same accentScheme tone
+    // mapping the theme uses (lightness forced per light/dark); the current
+    // scheme's background luminance tells which mode is in effect, and the
+    // primary depends only on the chosen hue/saturation and that mode. The
+    // hex beside the preview stays the exact picked value.
+    val appliedColour = accentScheme(
+        MaterialTheme.colorScheme,
+        chosen,
+        MaterialTheme.colorScheme.background.luminance() < 0.5f,
+    ).primary
 
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = {
+            resetToInitial()
+            onDismiss()
+        },
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
+        // Scrollable so the confirm row stays reachable on small heights,
+        // at large font scales and with the keyboard open (finding 22-2):
+        // without this the sheet is capped at the window height and the
+        // "Use this colour" button sits off-screen.
         Column(
             Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .imePadding()
+                .navigationBarsPadding()
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -97,7 +139,7 @@ fun AccentPickerSheet(
                 Box(
                     Modifier
                         .size(44.dp)
-                        .background(chosen, MaterialTheme.shapes.small)
+                        .background(appliedColour, MaterialTheme.shapes.small)
                         .semantics { contentDescription = chosenColourCd },
                 )
                 Text(
@@ -167,10 +209,17 @@ fun AccentPickerSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.pref_cancel)) }
+                TextButton(onClick = {
+                    resetToInitial()
+                    onDismiss()
+                }) { Text(stringResource(R.string.pref_cancel)) }
                 androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                 Button(
-                    onClick = { onApply(chosen) },
+                    onClick = {
+                        val picked = chosen
+                        resetToInitial()
+                        onApply(picked)
+                    },
                     enabled = hexError == null,
                 ) { Text(stringResource(R.string.accent_use_this_colour)) }
             }

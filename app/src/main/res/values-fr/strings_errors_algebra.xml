@@ -72,6 +72,7 @@
     <string name="error_algebra_prime_next_beyond_limit">Le nombre premier suivant dépasse la limite de recherche de %1$s chiffres</string>
     <string name="error_algebra_proportion_three_values_needed">Trois des quatre valeurs sont nécessaires ; %1$s seulement ont été fournies</string>
     <string name="error_algebra_proportion_divisor_zero">%1$s est nul, donc %2$s ne peut pas être calculé par division</string>
+    <string name="error_algebra_proportion_denominator_zero">%1$s est nul, donc la proportion est indéfinie</string>
     <string name="error_algebra_random_count_at_least_one">Le nombre doit être au moins 1</string>
     <string name="error_algebra_random_count_limit">Au plus %1$s valeurs peuvent être générées à la fois</string>
     <string name="error_algebra_random_no_even">Il n\'y a aucun nombre pair dans la plage sélectionnée</string>

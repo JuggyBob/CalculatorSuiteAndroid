@@ -37,9 +37,6 @@
     <string name="tools_electrical_circuit_caption">回路自身の式で計算しました</string>
     <string name="tools_electrical_calculate_circuit">回路を計算する</string>
     <string name="tools_electrical_stale_notice">計算後に回路が変更されました。新しい結果を見るには再計算してください。</string>
-    <string name="tools_electrical_parts_title">部品</string>
-    <string name="tools_electrical_palette_instructions">部品を選び、キャンバスをタップして配置します。端子をタップすると配線が始まるので、接続先の端子をタップしてください。</string>
-    <string name="tools_electrical_every_part_title">すべての部品</string>
     <string name="tools_electrical_hide_values">値を隠す</string>
     <string name="tools_electrical_show_values">値を表示</string>
     <string name="tools_electrical_press_calculate">「回路を計算する」を押すと計算結果が表示されます。</string>
@@ -138,21 +135,14 @@
     <string name="tools_electrical_ac_with_capacitor">コンデンサあり</string>
 
     <!-- 部品編集シート -->
-    <string name="tools_electrical_error_resistance_positive">抵抗は 0 より大きくしてください</string>
-    <string name="tools_electrical_name_label">名前</string>
-    <string name="tools_electrical_switch_label">スイッチ</string>
     <string name="tools_electrical_switch_closed">閉</string>
     <string name="tools_electrical_switch_open">開</string>
-    <string name="tools_electrical_value_label">値 (%1$s)</string>
-    <string name="tools_electrical_power_rating_label">定格電力 (W)</string>
     <string name="tools_electrical_now_values">現在：%1$s V、%2$s A、%3$s W</string>
     <string name="tools_electrical_apply">適用</string>
-    <string name="tools_electrical_turn">回転</string>
     <string name="tools_electrical_delete">削除</string>
     <string name="tools_electrical_cancel">キャンセル</string>
 
     <!-- デバイス固有 A/D：エンジンエラーと抵抗の色バンドのトークン -->
-    <string name="tools_electrical_error_third_band_multiplier">3 番目のバンドは倍率です。</string>
     <string name="tools_electrical_band_black">黒</string>
     <string name="tools_electrical_band_brown">茶</string>
     <string name="tools_electrical_band_red">赤</string>
@@ -190,6 +180,10 @@
     <string name="tools_electrical_component_info_cd">%1$s の情報</string>
     <string name="tools_electrical_action_info">情報</string>
     <string name="tools_electrical_action_edit">編集</string>
+    <string name="tools_electrical_a11y_move_left">左へ移動</string>
+    <string name="tools_electrical_a11y_move_right">右へ移動</string>
+    <string name="tools_electrical_a11y_move_up">上へ移動</string>
+    <string name="tools_electrical_a11y_move_down">下へ移動</string>
     <string name="tools_electrical_rotate_45">+45° 回転</string>
     <string name="tools_electrical_circuit_canvas_cd">対話式の回路編集キャンバス</string>
     <string name="tools_electrical_wire_editor_title">配線 %1$s を編集</string>

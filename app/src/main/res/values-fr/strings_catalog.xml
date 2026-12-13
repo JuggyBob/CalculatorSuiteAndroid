@@ -151,4 +151,6 @@
     <string name="tool_advanced_functional_description">Normes, produits scalaires, opérateurs et projections</string>
     <string name="tool_other_mileage_description">Distance du trajet, consommation de carburant et coût du trajet</string>
     <string name="tool_other_electrical_circuits_description">Construisez un circuit, câblez-le et calculez les tensions, les courants et la puissance</string>
+    <string name="tool_advanced_programmer_title">Mode programmateur</string>
+    <string name="tool_advanced_programmer_description">Opérations bit à bit, bases et tailles de mot</string>
 </resources>

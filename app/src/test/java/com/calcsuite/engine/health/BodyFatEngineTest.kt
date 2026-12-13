@@ -3,6 +3,7 @@ package com.calcsuite.engine.health
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
@@ -227,6 +228,72 @@ class BodyFatEngineTest {
         )
         assertTrue("Expected failure, was $result", result is CalcResult.Err)
         assertEquals(ErrorKind.Domain, (result as CalcResult.Err).error.kind)
+    }
+
+    @Test
+    fun physiologicallyImplausibleMeasurementsAreRejected() {
+        // 3 m tall: the regression would land at a plausible-looking 4.4%.
+        val tall = BodyFatEngine.estimate(
+            BodyFatInput(FormulaVariant.MALE, BigDecimal("300"), BigDecimal("38"), BigDecimal("90")),
+        )
+        assertTrue("expected failure, was $tall", tall is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (tall as CalcResult.Err).error.kind)
+        assertEquals("Measurements are outside the supported range", (tall as CalcResult.Err).error.message)
+
+        // 15 cm neck, 350 cm abdomen, and a 10,000 kg optional mass are
+        // likewise outside the supported human ranges.
+        val thinNeck = BodyFatEngine.estimate(
+            BodyFatInput(FormulaVariant.MALE, BigDecimal("180"), BigDecimal("15"), BigDecimal("90")),
+        )
+        assertTrue(thinNeck is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (thinNeck as CalcResult.Err).error.kind)
+
+        val hugeAbdomen = BodyFatEngine.estimate(
+            BodyFatInput(FormulaVariant.MALE, BigDecimal("180"), BigDecimal("38"), BigDecimal("350")),
+        )
+        assertTrue(hugeAbdomen is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (hugeAbdomen as CalcResult.Err).error.kind)
+
+        val hugeMass = BodyFatEngine.estimate(
+            BodyFatInput(
+                FormulaVariant.MALE, BigDecimal("180"), BigDecimal("38"), BigDecimal("90"),
+                bodyMassKg = BigDecimal("10000"),
+            ),
+        )
+        assertTrue(hugeMass is CalcResult.Err)
+        assertEquals(ErrorKind.Domain, (hugeMass as CalcResult.Err).error.kind)
+    }
+
+    @Test
+    fun femaleLowEstimateIsClampedAtTheSexSpecificFloor() {
+        // Raw female estimate 4.89%: below the female reliable floor (10%),
+        // so it clamps with the unreliable-extreme note, unlike the old
+        // single 3% floor which reported it silently.
+        val result = value(
+            BodyFatEngine.estimate(
+                BodyFatInput(
+                    variant = FormulaVariant.FEMALE,
+                    heightCm = BigDecimal("165"),
+                    neckCm = BigDecimal("33"),
+                    waistCm = BigDecimal("62"),
+                    hipCm = BigDecimal("71"),
+                ),
+            ),
+        )
+        assertTrue(abs(result.rawPercent.toDouble() - 4.89) < 0.05)
+        assertTrue(result.clamped)
+        assertEquals(0, result.percent.compareTo(BigDecimal("10.0")))
+        assertTrue(result.notes.any { it.contains("unreliable") })
+    }
+
+    @Test
+    fun percentHelpersFailLoudlyOnInvalidMeasurements() {
+        assertThrows(IllegalArgumentException::class.java) {
+            BodyFatEngine.malePercent(BigDecimal("180"), BigDecimal("90"), BigDecimal("85"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            BodyFatEngine.femalePercent(BigDecimal("165"), BigDecimal("100"), BigDecimal("40"), BigDecimal("50"))
+        }
     }
 
     @Test

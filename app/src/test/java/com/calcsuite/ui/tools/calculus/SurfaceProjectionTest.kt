@@ -1,5 +1,6 @@
 package com.calcsuite.ui.tools.calculus
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -110,5 +111,58 @@ class SurfaceProjectionTest {
             tilt = turned.second
         }
         assertTrue("the tilt must not go past the side", tilt >= 0.15f)
+    }
+
+    @Test fun heightShadeIncreasesWithHeightAndClamps() {
+        // 29-17: shade follows normalised height w in [-0.5, 0.5] only.
+        assertEquals(0f, SurfaceProjection.heightShade(-0.5), 1e-6f)
+        assertEquals(0.5f, SurfaceProjection.heightShade(0.0), 1e-6f)
+        assertEquals(1f, SurfaceProjection.heightShade(0.5), 1e-6f)
+        assertEquals(0f, SurfaceProjection.heightShade(-10.0), 1e-6f)
+        assertEquals(1f, SurfaceProjection.heightShade(10.0), 1e-6f)
+        assertEquals(0.5f, SurfaceProjection.heightShade(Double.NaN), 1e-6f)
+        assertTrue(SurfaceProjection.heightShade(0.4) > SurfaceProjection.heightShade(-0.4))
+    }
+
+    @Test fun domainCentreMapsToTheOriginForAnAsymmetricWindow() {
+        // 29-23a: x in [-1, 3], y in [-2, 2] - centre (1, 0), shared scale 2.
+        val (cx, cy) = SurfaceProjection.domainCoordinates(1.0, 0.0, -1.0, 3.0, -2.0, 2.0)
+        assertEquals(0.0, cx, 1e-9)
+        assertEquals(0.0, cy, 1e-9)
+        val (minX, minY) = SurfaceProjection.domainCoordinates(-1.0, -2.0, -1.0, 3.0, -2.0, 2.0)
+        assertEquals(-1.0, minX, 1e-9)
+        assertEquals(-1.0, minY, 1e-9)
+        val (maxX, maxY) = SurfaceProjection.domainCoordinates(3.0, 2.0, -1.0, 3.0, -2.0, 2.0)
+        assertEquals(1.0, maxX, 1e-9)
+        assertEquals(1.0, maxY, 1e-9)
+    }
+
+    @Test fun aRectangularDomainKeepsItsAspectRatio() {
+        // x in [-5, 5], y in [-1, 1]: one shared scale (5) makes y reach
+        // only +-0.2 instead of being stretched to +-1.
+        val (px, py) = SurfaceProjection.domainCoordinates(5.0, 1.0, -5.0, 5.0, -1.0, 1.0)
+        assertEquals(1.0, px, 1e-9)
+        assertEquals(0.2, py, 1e-9)
+    }
+
+    @Test fun aSymmetricSquareDomainIsUnchanged() {
+        // The current caller window [-5, 5] x [-5, 5] maps as before.
+        val (px, py) = SurfaceProjection.domainCoordinates(5.0, -5.0, -5.0, 5.0, -5.0, 5.0)
+        assertEquals(1.0, px, 1e-9)
+        assertEquals(-1.0, py, 1e-9)
+        val (ox, oy) = SurfaceProjection.domainCoordinates(0.0, 0.0, -5.0, 5.0, -5.0, 5.0)
+        assertEquals(0.0, ox, 1e-9)
+        assertEquals(0.0, oy, 1e-9)
+    }
+
+    // 29-27 (Low): a quad is painted as two triangles along its a-c
+    // diagonal, each sorted by its own mean depth.
+    @Test fun surfaceTrianglesUseTheirOwnMeanDepths() {
+        val (abc, acd) = surfaceTriangleDepths(3f, 6f, 9f, 12f)
+        assertEquals(6f, abc, 1e-6f)
+        assertEquals(8f, acd, 1e-6f)
+        val flat = surfaceTriangleDepths(5f, 5f, 5f, 5f)
+        assertEquals(5f, flat.first, 1e-6f)
+        assertEquals(5f, flat.second, 1e-6f)
     }
 }

@@ -442,7 +442,7 @@ object CircuitValidator {
         visited.add(start to false)
         while (queue.isNotEmpty()) {
             val (node, passedResistance) = queue.removeFirst()
-            if (node == target) return passedResistance
+            if (node == target && passedResistance) return true
             for ((next, resistive) in adjacency[node].orEmpty()) {
                 val state = next to (passedResistance || resistive)
                 if (visited.add(state)) queue.addLast(state)

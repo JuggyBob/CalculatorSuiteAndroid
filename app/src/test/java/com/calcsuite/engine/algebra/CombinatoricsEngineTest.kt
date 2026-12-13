@@ -193,6 +193,48 @@ class CombinatoricsEngineTest {
     }
 
     @Test
+    fun impossibleHypergeometricMatchDoesNotPrintInvalidBinomial() {
+        // 03-6: drawing 5 with only 2 non-special items forces at least 3
+        // special ones, so exactly 2 matches is impossible (probability 0),
+        // and the working must not display C(2, 3).
+        val result = okValue(
+            CombinatoricsEngine.selectionProbability(
+                BigInteger.valueOf(10),
+                BigInteger.valueOf(8),
+                BigInteger.valueOf(5),
+                BigInteger.valueOf(2),
+            ),
+        )
+        assertEquals(0, result.probability.compareTo(BigDecimal.ZERO))
+        assertTrue(
+            "steps must not print C(2, 3): ${result.steps}",
+            result.steps.none { it.contains("C(2, 3)") },
+        )
+        assertTrue(
+            "formula must not print C(2, 3): ${result.formula}",
+            !result.formula.contains("C(2, 3)"),
+        )
+        assertTrue(result.steps.any { it.contains("impossible") })
+    }
+
+    @Test
+    fun binomialProbabilityForLargeCentralCaseUsesRecurrence() {
+        // 03-9: C(34000, 17000) has ~10233 digits (past the exact cap), but
+        // the probability is ~0.0043271 and must still be available.
+        val result = okValue(
+            CombinatoricsEngine.probabilityOfExactlySuccesses(
+                BigInteger.valueOf(34_000),
+                BigInteger.valueOf(17_000),
+                bd("0.5"),
+            ),
+        )
+        assertTrue(
+            "probability out of expected range: ${result.probability}",
+            result.probability > bd("0.00432") && result.probability < bd("0.00434"),
+        )
+        assertTrue(result.steps.any { it.contains("recurrence") })
+    }
+    @Test
     fun binomialProbabilityExamples() {
         val coin = okValue(
             CombinatoricsEngine.probabilityOfExactlySuccesses(

@@ -79,4 +79,5 @@
     <string name="explain_finance_unit_price_explanation">Ogni prodotto viene convertito in un\'unità comune (per kg, per L, per pezzo o per m) prima del confronto. Gli sconti vengono applicati per primi e l\'indicazione del più economico segue il prezzo unitario normalizzato, non il prezzo della confezione.</string>
     <string name="explain_finance_tip_formula" formatted="false">mancia = base × mancia% ÷ 100 · totale = conto + imposta + mancia</string>
     <string name="explain_finance_currency_formula">importo convertito = importo × tasso(a) ÷ tasso(da)</string>
+    <string name="explain_finance_loan_payoff_less_than_month">Meno di un mese</string>
 </resources>

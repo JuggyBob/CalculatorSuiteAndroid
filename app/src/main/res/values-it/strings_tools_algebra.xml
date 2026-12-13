@@ -144,6 +144,7 @@
     <string name="tools_algebra_prime_step_divisor_found">Divisore trovato: %1$s</string>
     <string name="tools_algebra_prime_select_note">Seleziona qualsiasi numero lungo per copiarlo; la casella del risultato ha anche un pulsante Copia.</string>
     <string name="tools_algebra_prime_formula_explanation">I piccoli fattori si trovano per divisione per tentativi; Miller-Rabin dimostra la primalità sotto 3.3 × 10^24 e dà una risposta di primo molto probabilmente forte sopra quella soglia.</string>
+    <string name="tools_algebra_prime_formula">n è primo ⇔ ha esattamente due divisori: 1 e n</string>
     <string name="tools_algebra_prime_var_miller_rabin">verifica i testimoni a^d mod n per escludere i composti</string>
     <string name="tools_algebra_prime_var_proven">true quando il test è esatto per la dimensione data</string>
     <string name="tools_algebra_prime_trial_note">La fattorizzazione usa la divisione per tentativi con i primi fino a 1000, seguita dal metodo rho di Pollard con controlli esatti; il prodotto dei fattori trovati viene verificato rispetto all\'input.</string>
@@ -182,6 +183,7 @@
     <string name="tools_algebra_random_caption_insecure">java.util.Random — non crittograficamente sicuro</string>
     <string name="tools_algebra_random_all_values">Tutti i valori</string>
     <string name="tools_algebra_random_formula_explanation">Gli interi vengono estratti uniformemente dall\'intervallo (con filtro di parità opzionale); i decimali vengono estratti uniformemente dalla griglia del numero di cifre decimali scelto.</string>
+    <string name="tools_algebra_random_formula">valore ⊆ [min, max], entrambi gli estremi inclusi</string>
     <string name="tools_algebra_random_var_seed">riproduce la stessa lista per java.util.Random</string>
     <string name="tools_algebra_random_var_secure">java.security.SecureRandom, adatto per segreti</string>
 
@@ -308,6 +310,11 @@
     <string name="tools_algebra_modes">Mode</string>
     <string name="tools_algebra_none_unique">nessuno (tutti i valori sono unici)</string>
     <string name="tools_algebra_value_weight_row">Valore %1$d × peso</string>
+    <string name="tools_algebra_average_formula_mean">media = Σxᵢ ÷ n</string>
+    <string name="tools_algebra_average_formula_weighted">media ponderata = Σ(xᵢ·wᵢ) ÷ Σwᵢ</string>
+    <string name="tools_algebra_average_formula_median">mediana = valore centrale della lista ordinata (media dei due valori centrali quando n è pari)</string>
+    <string name="tools_algebra_average_formula_mode">moda = valore/i con la frequenza più alta</string>
+    <string name="tools_algebra_average_formula_geometric">media geometrica = (x₁ × x₂ × … × xₙ)^(1/n)</string>
     <string name="tools_algebra_average_note">Separa i numeri con virgole, punti e virgola o righe nuove. Gli spazi dentro un numero sono trattati come raggruppamento di cifre (1 234 = 1234).</string>
     <plurals name="tools_algebra_average_saved">
         <item quantity="one">%1$s di %2$d valore</item>
@@ -492,7 +499,7 @@
     <string name="tools_algebra_percentage_mode_find_whole" formatted="false">% di</string>
     <string name="tools_algebra_percentage_mode_what_percent" formatted="false">Che %</string>
     <string name="tools_algebra_percentage_mode_original">Iniziale</string>
-    <string name="tools_algebra_percentage_mode_successive">Successive</string>
+    <string name="tools_algebra_percentage_mode_successive">Successivo</string>
     <string name="tools_algebra_percentage_mode_points">Punti</string>
     <string name="tools_algebra_percentage_mode_relative">Relativa</string>
     <string name="tools_algebra_percentage_part">Parte</string>
@@ -513,7 +520,7 @@
     <string name="tools_algebra_percentage_saved_what_percent" formatted="false">che %</string>
     <string name="tools_algebra_percentage_saved_change">variazione</string>
     <string name="tools_algebra_percentage_saved_original">iniziale</string>
-    <string name="tools_algebra_percentage_saved_successive">successive</string>
+    <string name="tools_algebra_percentage_saved_successive">successivo</string>
     <string name="tools_algebra_percentage_saved_points">punti</string>
     <string name="tools_algebra_percentage_saved_relative">relativa</string>
 

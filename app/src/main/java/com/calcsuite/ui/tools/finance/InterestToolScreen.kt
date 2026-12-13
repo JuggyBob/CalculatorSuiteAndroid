@@ -30,10 +30,19 @@ import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedToken
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import java.math.BigDecimal
 import java.math.RoundingMode
 
 private val CONTRIBUTION_FREQUENCIES = CompoundFrequency.entries.filter { !it.isContinuous }
+
+/**
+ * A contribution error only blocks the result in Compound mode: the
+ * contributions panel (and its error) exists only there, so gating the
+ * Simple result on it would leave a bare "—" with no visible reason.
+ */
+internal fun contributionErrorBlocksResult(mode: InterestMode, hasContributionError: Boolean): Boolean =
+    mode == InterestMode.COMPOUND && hasContributionError
 
 /**
  * Simple and compound interest with optional scheduled contributions, the
@@ -48,15 +57,15 @@ fun InterestToolScreen(args: ToolArgs) {
     val finalAmountLabel = stringResource(R.string.tools_finance_interest_final_amount)
     val interestEarnedLabel = stringResource(R.string.tools_finance_interest_earned)
 
-    var modeId by rememberSaveable { mutableStateOf(InterestMode.COMPOUND.id) }
-    var principal by rememberSaveable { mutableStateOf("1000") }
-    var rate by rememberSaveable { mutableStateOf("5") }
-    var duration by rememberSaveable { mutableStateOf("1") }
-    var durationUnit by rememberSaveable { mutableStateOf("years") }
-    var compoundingId by rememberSaveable { mutableStateOf(CompoundFrequency.MONTHLY.id) }
-    var contributionAmount by rememberSaveable { mutableStateOf("") }
-    var contributionFrequencyId by rememberSaveable { mutableStateOf(CompoundFrequency.MONTHLY.id) }
-    var contributionAtBeginning by rememberSaveable { mutableStateOf(false) }
+    var modeId by rememberSaveable { mutableStateOf(args.prefill("modeId") ?: InterestMode.COMPOUND.id) }
+    var principal by rememberSaveable { mutableStateOf(args.prefill("principal") ?: "1000") }
+    var rate by rememberSaveable { mutableStateOf(args.prefill("rate") ?: "5") }
+    var duration by rememberSaveable { mutableStateOf(args.prefill("duration") ?: "1") }
+    var durationUnit by rememberSaveable { mutableStateOf(args.prefill("durationUnit") ?: "years") }
+    var compoundingId by rememberSaveable { mutableStateOf(args.prefill("compoundingId") ?: CompoundFrequency.MONTHLY.id) }
+    var contributionAmount by rememberSaveable { mutableStateOf(args.prefill("contributionAmount") ?: "") }
+    var contributionFrequencyId by rememberSaveable { mutableStateOf(args.prefill("contributionFrequencyId") ?: CompoundFrequency.MONTHLY.id) }
+    var contributionAtBeginning by rememberSaveable { mutableStateOf(args.prefill("contributionAtBeginning")?.toBooleanStrictOrNull() ?: false) }
 
     val mode = InterestMode.entries.firstOrNull { it.id == modeId } ?: InterestMode.COMPOUND
     val compounding = CompoundFrequency.byId(compoundingId) ?: CompoundFrequency.MONTHLY
@@ -112,7 +121,8 @@ fun InterestToolScreen(args: ToolArgs) {
 
     val result: CalcResult<com.calcsuite.engine.finance.InterestResult>? = if (
         principalValue != null && rateValue != null && durationYears != null &&
-        principalError == null && rateError == null && durationError == null && contributionError == null
+        principalError == null && rateError == null && durationError == null &&
+        !contributionErrorBlocksResult(mode, contributionError != null)
     ) {
         if (mode == InterestMode.SIMPLE) {
             InterestEngine.simple(principalValue, rateValue, durationYears)
@@ -339,9 +349,20 @@ fun InterestToolScreen(args: ToolArgs) {
             copyValue = value?.let { Num.formatForCopy(it.finalAmount) },
             onSave = value?.let { saved ->
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         savedTitle,
                         fmt.num(saved.finalAmount, precision = maxOf(fmt.precision, 10)),
+                        mapOf(
+                            "modeId" to modeId,
+                            "principal" to principal,
+                            "rate" to rate,
+                            "duration" to duration,
+                            "durationUnit" to durationUnit,
+                            "compoundingId" to compoundingId,
+                            "contributionAmount" to contributionAmount,
+                            "contributionFrequencyId" to contributionFrequencyId,
+                            "contributionAtBeginning" to contributionAtBeginning.toString(),
+                        ),
                     )
                 }
             },

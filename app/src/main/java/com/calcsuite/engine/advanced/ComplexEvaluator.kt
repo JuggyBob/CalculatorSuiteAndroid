@@ -64,7 +64,10 @@ object ComplexEvaluator {
             is Node.Div -> {
                 val a = eval(node.a, environment, depth + 1) ?: return null
                 val b = eval(node.b, environment, depth + 1) ?: return null
-                if (b.modulus < 1e-300) null else a / b
+                // 09-5: the scaled division handles tiny and huge finite
+                // divisors; only an exact zero divisor is undefined here
+                // (non-finite results are filtered by the caller below).
+                if (b.isZero) null else a / b
             }
             is Node.Pow -> {
                 val a = eval(node.a, environment, depth + 1) ?: return null
@@ -100,6 +103,9 @@ object ComplexEvaluator {
         "sin" -> args.firstOrNull()?.sin()
         "cos" -> args.firstOrNull()?.cos()
         "tan" -> args.firstOrNull()?.tan()
+        "sec" -> args.firstOrNull()?.let { ComplexNum(1.0, 0.0) / it.cos() }
+        "csc" -> args.firstOrNull()?.let { ComplexNum(1.0, 0.0) / it.sin() }
+        "cot" -> args.firstOrNull()?.let { it.cos() / it.sin() }
         "sinh" -> args.firstOrNull()?.sinh()
         "cosh" -> args.firstOrNull()?.cosh()
         "tanh" -> args.firstOrNull()?.tanh()
@@ -108,7 +114,10 @@ object ComplexEvaluator {
         "log" -> when (args.size) {
             2 -> {
                 val base = args[1]
-                if (base.modulus < 1e-15) null else args[0].ln() / base.ln()
+                val baseLog = base.ln()
+                // 09-5: a tiny positive base is a perfectly good base; only
+                // 0 (log undefined) and 1 (log = 0) are rejected.
+                if (base.isZero || baseLog.isZero) null else args[0].ln() / baseLog
             }
             else -> args.firstOrNull()?.log10()
         }
@@ -137,7 +146,7 @@ object ComplexEvaluator {
         "pow" -> args.firstOrNull()?.let { z -> args.getOrNull(1)?.let { z.pow(it) } }
         "abs" -> args.firstOrNull()?.let { ComplexNum(it.modulus, 0.0) }
         "sign" -> args.firstOrNull()?.let {
-            if (it.modulus < 1e-15) ComplexNum(0.0, 0.0) else it / ComplexNum(it.modulus, 0.0)
+            if (it.isZero) ComplexNum(0.0, 0.0) else it / ComplexNum(it.modulus, 0.0)
         }
         "atan" -> args.firstOrNull()?.let { z ->
             // The principal value of the arctangent, from the logarithm.
@@ -159,8 +168,27 @@ object ComplexEvaluator {
             val asin = (i * z + root).ln() * ComplexNum(0.0, -1.0)
             ComplexNum(Math.PI / 2, 0.0) - asin
         }
-        "min" -> args.minByOrNull { it.re }?.let { ComplexNum(it.re, 0.0) }
-        "max" -> args.maxByOrNull { it.re }?.let { ComplexNum(it.re, 0.0) }
+        "asinh" -> args.firstOrNull()?.let { z ->
+            // Principal value: asinh(z) = ln(z + √(z² + 1)).
+            (z + (z * z + ComplexNum(1.0, 0.0)).sqrt()).ln()
+        }
+        "acosh" -> args.firstOrNull()?.let { z ->
+            // Principal value: acosh(z) = ln(z + √(z − 1)·√(z + 1)). The
+            // product form is used rather than √(z² − 1) so the branch
+            // agrees on both sides of the cut and never forms z².
+            val root = (z - ComplexNum(1.0, 0.0)).sqrt() * (z + ComplexNum(1.0, 0.0)).sqrt()
+            (z + root).ln()
+        }
+        "atanh" -> args.firstOrNull()?.let { z ->
+            // Principal value: atanh(z) = ½·(ln(1 + z) − ln(1 − z)).
+            val half = ComplexNum(0.5, 0.0)
+            half * ((ComplexNum(1.0, 0.0) + z).ln() - (ComplexNum(1.0, 0.0) - z).ln())
+        }
+        // 09-6: ℂ has no natural order, so min/max use lexicographic
+        // (real, imaginary) ordering and return the winning argument
+        // unchanged - never a copy with its imaginary part discarded.
+        "min" -> args.minWithOrNull(compareBy<ComplexNum> { it.re }.thenBy { it.im })
+        "max" -> args.maxWithOrNull(compareBy<ComplexNum> { it.re }.thenBy { it.im })
         else -> null
     }
 }

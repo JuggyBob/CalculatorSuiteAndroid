@@ -303,4 +303,5 @@
         <item quantity="one">das Netzwerk hat %1$d Widerstand</item>
         <item quantity="other">das Netzwerk hat %1$d Widerstände</item>
     </plurals>
+    <string name="explain_electrical_ac_step_phase_in_phase">Der Strom ist mit der Spannung in Phase.</string>
 </resources>

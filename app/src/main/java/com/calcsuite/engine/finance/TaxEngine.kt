@@ -155,13 +155,19 @@ object TaxEngine {
     fun roundToCents(value: BigDecimal): BigDecimal = value.setScale(2, RoundingMode.HALF_UP)
 
     /**
-     * Cent-settled single-rate receipt. The net and gross are rounded HALF_UP;
-     * tax is the residual so the displayed rows always add up exactly.
+     * Cent-settled single-rate receipt. Gross and tax are rounded HALF_UP;
+     * net is the residual, so the displayed rows always add up exactly.
+     *
+     * This is the same convention as the multi-rate overload below (gross
+     * and tax rounded, net as residual), so the same figures settle to the
+     * same cents whichever API produced the breakdown; previously the
+     * single-rate path rounded net instead, and one cent moved between the
+     * net and tax lines depending on the overload used.
      */
     fun settleReceipt(value: Breakdown): Breakdown {
-        val net = roundToCents(value.net)
         val gross = roundToCents(value.gross)
-        return Breakdown(net = net, tax = gross.subtract(net), gross = gross)
+        val tax = roundToCents(value.tax)
+        return Breakdown(net = gross.subtract(tax), tax = tax, gross = gross)
     }
 
     /**

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_empty">暂无计算记录</string>
+    <string name="widget_btn_calculator">计算器</string>
+    <string name="widget_btn_tip">小费</string>
+    <string name="widget_btn_currency">货币</string>
+    <string name="widget_description">最近结果和快捷操作</string>
+    <string name="widget_edit_cd">编辑小部件快捷方式</string>
+</resources>

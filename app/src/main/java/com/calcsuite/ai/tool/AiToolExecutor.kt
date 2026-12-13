@@ -127,6 +127,18 @@ object AiToolExecutor {
         spec: AiToolSpec,
         raw: Map<String, String>,
     ): CalcResult<Map<String, String>> {
+        // 25-F15: a name the tool does not have (the model giving "lower"
+        // instead of "lowerBound", say) is refused by name instead of being
+        // dropped silently and the run proceeding with different data.
+        val known = spec.arguments.map { it.name }.toSet()
+        for ((key, givenText) in raw) {
+            if (key !in known && givenText.isNotBlank()) {
+                return err(
+                    ErrorKind.InvalidInput,
+                    "The ${spec.title.lowercase()} has no $key argument.",
+                )
+            }
+        }
         val values = mutableMapOf<String, String>()
         for (argument in spec.arguments) {
             val given = raw[argument.name]?.trim().orEmpty()
@@ -142,6 +154,29 @@ object AiToolExecutor {
             }
             if (given.length > MAX_ARGUMENT_LENGTH) {
                 return err(ErrorKind.InvalidInput, "The ${argument.name} is too long.")
+            }
+            // 25-F15: the argument's declared kind is checked here, once, so
+            // a malformed number or name is refused by name instead of
+            // reaching an engine that silently substitutes a default.
+            val kindError = when (argument.kind) {
+                AiArgumentKind.NUMBER ->
+                    if (given.toBigDecimalOrNull() == null &&
+                        given.toDoubleOrNull()?.let { !it.isNaN() } != true
+                    ) {
+                        "The ${argument.name} must be a number."
+                    } else null
+                AiArgumentKind.INTEGER ->
+                    if (given.toBigIntegerOrNull() == null) {
+                        "The ${argument.name} must be a whole number."
+                    } else null
+                AiArgumentKind.VARIABLE ->
+                    if (!ODE_VARIABLE.matches(given)) {
+                        "The ${argument.name} must be a variable name."
+                    } else null
+                AiArgumentKind.EXPRESSION -> null
+            }
+            if (kindError != null) {
+                return err(ErrorKind.InvalidInput, kindError)
             }
             values[argument.name] = given
         }
@@ -166,7 +201,7 @@ object AiToolExecutor {
             "algebra.linear" -> linear(values)
             "algebra.quadratic" -> quadratic(values)
             "algebra.system" -> system(values)
-            "algebra.inequality" -> inequality(values)
+            "algebra.inequality" -> inequality(spec, values)
             "algebra.gcf" -> gcf(values)
             "algebra.lcm" -> lcm(values)
             "algebra.prime" -> prime(values)
@@ -210,6 +245,15 @@ object AiToolExecutor {
         checkExpression(expression)
         val lower = values["lowerBound"]
         val upper = values["upperBound"]
+        // 25-F13: exactly one bound is a misreading, not an indefinite
+        // integral. Both or neither; never guess which was meant.
+        if ((lower == null) != (upper == null)) {
+            val missing = if (lower == null) "lowerBound" else "upperBound"
+            return err(
+                ErrorKind.InvalidInput,
+                "An integral needs both bounds or neither: the $missing is missing.",
+            )
+        }
         val result = if (lower != null && upper != null) {
             IntegrationEngine.definite(expression, variable, lower, upper)
         } else {
@@ -237,7 +281,21 @@ object AiToolExecutor {
         val variable = values["variable"] ?: "x"
         val point = values.getValue("point")
         checkExpression(expression)
-        val result = CalculusEngine.limit(expression, variable, point, fromRight = true, fromLeft = true)
+        // 25-F14: the side is part of the problem. One-sided limits (x -> 0+)
+        // differ from the two-sided value whenever the sides disagree.
+        val side = values["side"]?.trim()?.lowercase() ?: "both"
+        val fromRight: Boolean
+        val fromLeft: Boolean
+        when (side) {
+            "both" -> { fromRight = true; fromLeft = true }
+            "right", "from_right", "fromright" -> { fromRight = true; fromLeft = false }
+            "left", "from_left", "fromleft" -> { fromRight = false; fromLeft = true }
+            else -> return err(
+                ErrorKind.InvalidInput,
+                "The side must be both, right or left.",
+            )
+        }
+        val result = CalculusEngine.limit(expression, variable, point, fromRight = fromRight, fromLeft = fromLeft)
         return when (result) {
             is CalcResult.Err -> result
             is CalcResult.Ok -> {
@@ -427,6 +485,21 @@ object AiToolExecutor {
                 ErrorKind.InvalidInput,
                 "The initial value \"$initialValueText\" is not a number.",
             )
+        // 25-F4: the horizon is explicit or derived from the starting point;
+        // the headline states the evaluation point instead of a bare endpoint.
+        val endPointText = values["endPoint"]
+        val to = if (endPointText != null) {
+            endPointText.toDoubleOrNull()?.takeIf { it.isFinite() }
+                ?: return err(
+                    ErrorKind.InvalidInput,
+                    "The end point \"$endPointText\" is not a number.",
+                )
+        } else {
+            initialPoint + 5.0
+        }
+        if (to <= initialPoint) {
+            return err(ErrorKind.InvalidInput, "The end point must be after the initial point.")
+        }
         val condition = OdeCondition(
             order = 0,
             at = initialPoint,
@@ -440,7 +513,7 @@ object AiToolExecutor {
             variable = variable.lowercase(),
             numerical = NumericalSettings(
                 from = initialPoint,
-                to = 5.0,
+                to = to,
                 step = 0.1,
                 method = NumericalMethod.RK4,
             ),
@@ -458,7 +531,8 @@ object AiToolExecutor {
                 val particular = value.particularSolution
                 val general = value.generalSolution
                 val headline = if (last != null) {
-                    "The solution ends at y = ${formatNumber(last.y)}"
+                    "y(${formatNumber(last.x)}) = ${formatNumber(last.y)} " +
+                        "(starting from y(${formatNumber(initialPoint)}) = ${formatNumber(initialValue)})"
                 } else {
                     particular ?: general ?: "The equation was solved."
                 }
@@ -494,8 +568,11 @@ object AiToolExecutor {
             is CalcResult.Err -> parsed
             is CalcResult.Ok -> {
                 val node = parsed.value
+                val orderText = values.getValue("order")
+                val order = orderText.toIntOrNull()
+                    ?: return err(ErrorKind.InvalidInput, "The order must be a whole number.")
                 val extras = MultiExtras(
-                    order = values["order"]?.toIntOrNull() ?: 1,
+                    order = order,
                     secondVariable = second,
                 )
                 val result = MultivariableOperations.run(
@@ -534,7 +611,10 @@ object AiToolExecutor {
                 val value = result.value
                 ok(
                     AiToolOutcome(
-                        headline = value.root?.let { root -> "x = ${formatNumber(root.toDouble())}" }
+                        // 25-F17: the headline names the variable that was
+                        // actually solved for. 25-F16: the exact BigDecimal
+                        // root is formatted directly, not through Double.
+                        headline = value.root?.let { root -> "$variable = ${formatExact(root)}" }
                             ?: value.verification,
                         steps = value.steps,
                         expression = value.standardForm,
@@ -557,10 +637,10 @@ object AiToolExecutor {
                     AiToolOutcome(
                         headline = buildString {
                             value.realRoots.forEach { root ->
-                                append("x = ${formatNumber(root.toDouble())}\n")
+                                append("$variable = ${formatExact(root)}\n")
                             }
                             value.complexRoots.forEach { root ->
-                                append("x = ${root.text}\n")
+                                append("$variable = ${root.text}\n")
                             }
                             if (noRoots) {
                                 append("There are no roots.")
@@ -602,9 +682,18 @@ object AiToolExecutor {
                 // wrong set of coefficients is caught here rather than shown
                 // as a result.
                 if (x != null && y != null) {
+                    // 25-F2: correct solutions can be repeating decimals held at
+                    // 34-digit precision (3x = 1), so exact compareTo rejects them.
+                    // Verify with a tolerance scaled to the magnitudes involved.
+                    fun residualOk(lhs: BigDecimal, rhs: BigDecimal, scale: BigDecimal): Boolean {
+                        val tol = scale.multiply(BigDecimal("1E-9"))
+                        return lhs.subtract(rhs).abs().compareTo(tol) <= 0
+                    }
                     val first = a1.multiply(x).add(b1.multiply(y))
                     val second = a2.multiply(x).add(b2.multiply(y))
-                    if (first.compareTo(c1) != 0 || second.compareTo(c2) != 0) {
+                    val scale1 = a1.multiply(x).abs().add(b1.multiply(y).abs()).add(c1.abs()).add(BigDecimal.ONE)
+                    val scale2 = a2.multiply(x).abs().add(b2.multiply(y).abs()).add(c2.abs()).add(BigDecimal.ONE)
+                    if (!residualOk(first, c1, scale1) || !residualOk(second, c2, scale2)) {
                         return err(
                             ErrorKind.InvalidInput,
                             "The answer does not satisfy the two equations. " +
@@ -615,8 +704,8 @@ object AiToolExecutor {
                 ok(
                     AiToolOutcome(
                         headline = buildString {
-                            x?.let { append("x = ${formatNumber(it.toDouble())}\n") }
-                            y?.let { append("y = ${formatNumber(it.toDouble())}\n") }
+                            x?.let { append("x = ${formatExact(it)}\n") }
+                            y?.let { append("y = ${formatExact(it)}\n") }
                             if (x == null && y == null) append(value.message)
                         }.trim(),
                         steps = value.steps,
@@ -629,9 +718,30 @@ object AiToolExecutor {
         }
     }
 
-    private fun inequality(values: Map<String, String>): CalcResult<AiToolOutcome> {
+    private fun inequality(spec: AiToolSpec, values: Map<String, String>): CalcResult<AiToolOutcome> {
         val text = values.getValue("inequality")
-        val result = InequalitySolver.solve(text, InequalityMode.SINGLE)
+        var result = InequalitySolver.solve(text, InequalityMode.SINGLE)
+        // A bounded answer ("0 <= x <= 3") is a chain, which SINGLE refuses;
+        // the AI tool has no mode to offer, so fall back to COMPOUND before failing.
+        if (result is InequalityResult.Failed) {
+            val compound = InequalitySolver.solve(text, InequalityMode.COMPOUND)
+            if (compound is InequalityResult.Solved) result = compound
+        }
+        // 25-F26 (Low): the model may name a variable the text does not use.
+        // prepare() fills the registry default ("x") when the model gave
+        // none, so only a non-default requested variable is asserted
+        // against the variable the solver actually solved in; an omitted
+        // variable keeps the (correct) solved-in answer for e.g. "2t + 3 < 11".
+        if (result is InequalityResult.Solved) {
+            val requested = values["variable"]?.trim().orEmpty()
+            val defaultVariable = spec.arguments.firstOrNull { it.name == "variable" }?.defaultText
+            if (requested.isNotBlank() && requested != defaultVariable && requested != result.variable) {
+                return err(
+                    ErrorKind.InvalidInput,
+                    "The variable given was \"$requested\", but the inequality is in ${result.variable}.",
+                )
+            }
+        }
         return when (result) {
             is InequalityResult.Failed -> err(ErrorKind.InvalidInput, result.message)
             is InequalityResult.Solved -> {
@@ -665,7 +775,7 @@ object AiToolExecutor {
             is CalcResult.Err -> result
             is CalcResult.Ok -> ok(
                 AiToolOutcome(
-                    headline = formatNumber(result.value.toDouble()),
+                    headline = result.value.toString(),
                     expression = "$first and $second",
                 ),
             )
@@ -681,7 +791,7 @@ object AiToolExecutor {
             is CalcResult.Err -> result
             is CalcResult.Ok -> ok(
                 AiToolOutcome(
-                    headline = formatNumber(result.value.toDouble()),
+                    headline = result.value.toString(),
                     expression = "$first and $second",
                 ),
             )
@@ -701,7 +811,7 @@ object AiToolExecutor {
                         headline = if (value.size == 1 && value[0] == number) {
                             "$number is prime."
                         } else {
-                            value.joinToString(" × ") { factor -> formatNumber(factor.toDouble()) }
+                            value.joinToString(" × ") { factor -> factor.toString() }
                         },
                         expression = number.toString(),
                     ),
@@ -722,8 +832,8 @@ object AiToolExecutor {
         return ok(
             AiToolOutcome(
                 headline = buildString {
-                    append("${formatNumber((combinations as CalcResult.Ok).value.toDouble())} ways to choose\n")
-                    append("${formatNumber((permutations as CalcResult.Ok).value.toDouble())} ways to order them")
+                    append("${(combinations as CalcResult.Ok).value} ways to choose\n")
+                    append("${(permutations as CalcResult.Ok).value} ways to order them")
                 },
                 expression = "$n and $r",
             ),
@@ -734,12 +844,22 @@ object AiToolExecutor {
 
     private fun linearAlgebra(values: Map<String, String>): CalcResult<AiToolOutcome> {
         val operation = values.getValue("operation").lowercase().replace(' ', '_')
-        val first = parseVector(values.getValue("firstVector"))
-        if (first is CalcResult.Err) return first
+        // 25-F3: gram_schmidt takes any number of vectors and least_squares takes
+        // points, so firstVector is only required for the two-vector operations.
+        val firstText = values["firstVector"]
+        val u: DoubleArray = if (firstText != null) {
+            val parsedFirst = parseVector(firstText)
+            if (parsedFirst is CalcResult.Err) return parsedFirst
+            (parsedFirst as CalcResult.Ok).value
+        } else {
+            DoubleArray(0)
+        }
         val second = values["secondVector"]?.let { parseVector(it) }
         if (second != null && second is CalcResult.Err) return second
-        val u = (first as CalcResult.Ok).value
         val v = (second as? CalcResult.Ok)?.value
+        if (operation !in listOf("gram_schmidt", "least_squares") && firstText == null) {
+            return err(ErrorKind.InvalidInput, "The $operation needs a first vector.")
+        }
 
         return when (operation) {
             "norm" -> ok(AiToolOutcome(formatNumber(LinearAlgebra.norm(u))))
@@ -753,7 +873,9 @@ object AiToolExecutor {
                     ?: return err(ErrorKind.InvalidInput, "Those vectors have no angle between them.")
                 ok(
                     AiToolOutcome(
-                        "${formatNumber(angle)}\u00B0",
+                        // 25-F1: LinearAlgebra.angle is in radians; the headline
+                        // calls it degrees, so convert (functional screen does the same).
+                        "${formatNumber(Math.toDegrees(angle))}\u00B0",
                         approximate = true,
                         method = "The angle between the two vectors",
                         methodKey = "ai_method_angle_between_vectors",
@@ -771,7 +893,19 @@ object AiToolExecutor {
                 ok(AiToolOutcome(projected.joinToString(", ") { formatNumber(it) }))
             }
             "gram_schmidt" -> {
-                val basis = v?.let { listOf(u, it) } ?: listOf(u)
+                // 25-F3: any number of vectors via the vectors argument
+                // (semicolon-separated); fall back to first/secondVector.
+                val vectorsText = values["vectors"]
+                val basis: List<DoubleArray> = if (vectorsText != null) {
+                    val parsed = parseVectorList(vectorsText)
+                    if (parsed is CalcResult.Err) return parsed
+                    (parsed as CalcResult.Ok).value
+                } else {
+                    v?.let { listOf(u, it) } ?: listOf(u)
+                }
+                if (basis.isEmpty()) {
+                    return err(ErrorKind.InvalidInput, "Gram-Schmidt needs at least one vector.")
+                }
                 val orthonormal = LinearAlgebra.gramSchmidt(basis)
                 ok(
                     AiToolOutcome(
@@ -782,7 +916,23 @@ object AiToolExecutor {
                 )
             }
             "least_squares" -> {
-                val points = u
+                // 25-F3: points come from the points argument (x,y pairs separated
+                // by semicolons). Two vectors are NOT points: refuse that shape
+                // instead of silently fitting a line through one point.
+                val pointsText = values["points"]
+                val points: List<Double> = if (pointsText != null) {
+                    val parsed = parsePoints(pointsText)
+                    if (parsed is CalcResult.Err) return parsed
+                    (parsed as CalcResult.Ok).value
+                } else if (v != null) {
+                    return err(
+                        ErrorKind.InvalidInput,
+                        "For least_squares give the points in the points argument as " +
+                            "x,y pairs separated by semicolons, for example 0,1; 1,3; 2,5.",
+                    )
+                } else {
+                    u.toList()
+                }
                 if (points.size < 2 || points.size % 2 != 0) {
                     return err(
                         ErrorKind.InvalidInput,
@@ -864,7 +1014,55 @@ object AiToolExecutor {
             ?: return err(ErrorKind.InvalidInput, "The real part must be a number.")
         val imaginary = parts[1].toDoubleOrNull()
             ?: return err(ErrorKind.InvalidInput, "The imaginary part must be a number.")
-        val value = ComplexAnalysis.evaluate(node, "z", ComplexNum(real, imaginary))
+        // 25-F18: the registry promises a Cauchy-Riemann check, so the
+        // operation is honoured here instead of always evaluating; and the
+        // expression must be a function of z, the only variable the complex
+        // evaluator binds, rather than failing with a generic message.
+        val operation = (values["operation"] ?: "evaluate")
+            .trim().lowercase().replace("-", "_")
+        if (operation !in listOf("evaluate", "cauchy_riemann")) {
+            return err(
+                ErrorKind.InvalidInput,
+                "The operation must be evaluate or cauchy_riemann.",
+            )
+        }
+        val variables = mutableSetOf<String>()
+        collectVariables(node, variables)
+        val foreign = variables - "z"
+        if (foreign.isNotEmpty()) {
+            return err(
+                ErrorKind.InvalidInput,
+                "The function must be written with z as the variable, not " +
+                    "${foreign.joinToString(", ")}.",
+            )
+        }
+        val at = ComplexNum(real, imaginary)
+        if (operation == "cauchy_riemann") {
+            val check = ComplexAnalysis.cauchyRiemann(node, "z", at)
+                ?: return err(
+                    ErrorKind.InvalidInput,
+                    "The Cauchy-Riemann conditions could not be checked there.",
+                )
+            val verdict = if (check.holds) {
+                "The Cauchy-Riemann equations hold"
+            } else {
+                "The Cauchy-Riemann equations do not hold"
+            }
+            return ok(
+                AiToolOutcome(
+                    headline = "$verdict at ${describeComplex(at)}.",
+                    steps = listOf(
+                        "u_x = ${formatNumber(check.ux)}, u_y = ${formatNumber(check.uy)}",
+                        "v_x = ${formatNumber(check.vx)}, v_y = ${formatNumber(check.vy)}",
+                        "u_x - v_y = ${formatNumber(check.ux - check.vy)}, " +
+                            "u_y + v_x = ${formatNumber(check.uy + check.vx)}",
+                    ),
+                    expression = ComplexAnalysis.render(node),
+                    approximate = true,
+                ),
+            )
+        }
+        val value = ComplexAnalysis.evaluate(node, "z", at)
             ?: return err(ErrorKind.InvalidInput, "The function could not be evaluated there.")
         return ok(
             AiToolOutcome(
@@ -874,6 +1072,21 @@ object AiToolExecutor {
         )
     }
 
+    /** The variables occurring in [n], lower-cased (as the engines collect them). */
+    private fun collectVariables(n: Node, into: MutableSet<String>) {
+        when (n) {
+            is Node.Var -> into.add(n.name.lowercase())
+            is Node.Neg -> collectVariables(n.a, into)
+            is Node.Add -> { collectVariables(n.a, into); collectVariables(n.b, into) }
+            is Node.Sub -> { collectVariables(n.a, into); collectVariables(n.b, into) }
+            is Node.Mul -> { collectVariables(n.a, into); collectVariables(n.b, into) }
+            is Node.Div -> { collectVariables(n.a, into); collectVariables(n.b, into) }
+            is Node.Pow -> { collectVariables(n.a, into); collectVariables(n.b, into) }
+            is Node.Fun -> n.args.forEach { collectVariables(it, into) }
+            is Node.Num, is Node.Const -> Unit
+        }
+    }
+
     private fun fourier(values: Map<String, String>): CalcResult<AiToolOutcome> {
         val expression = values.getValue("expression")
         val variable = values["variable"] ?: "x"
@@ -881,8 +1094,12 @@ object AiToolExecutor {
         val parsed = CalculusParser.parse(expression)
         if (parsed is CalcResult.Err) return parsed
         val node = (parsed as CalcResult.Ok).value
-        val from = values["from"]?.toDoubleOrNull() ?: 0.0
-        val to = values["to"]?.toDoubleOrNull() ?: 1.0
+        // 25-F15: a present-but-malformed bound is refused, not replaced
+        // by an invented interval (prepare also checks the NUMBER kind).
+        val from = values.getValue("from").toDoubleOrNull()
+            ?: return err(ErrorKind.InvalidInput, "The from must be a number.")
+        val to = values.getValue("to").toDoubleOrNull()
+            ?: return err(ErrorKind.InvalidInput, "The to must be a number.")
         // The engine takes the period of the function, which is the length of
         // the interval it is wanted over.
         val period = to - from
@@ -914,11 +1131,22 @@ object AiToolExecutor {
                 "The equation must be heat, wave, laplace or poisson.",
             )
         }
-        val length = values["length"]?.toDoubleOrNull() ?: 1.0
-        val initialText = values["initial"] ?: "sin(pi*x)"
+        val length = values.getValue("length").toDoubleOrNull()
+            ?: return err(ErrorKind.InvalidInput, "The length must be a number.")
+        // 25-F5: numerical parameters are explicit arguments (with the
+        // registry defaults stated to the model), never silent constants.
+        val alpha = values["alpha"]?.trim()?.toDoubleOrNull()?.takeIf { it.isFinite() } ?: 0.1
+        val timeEnd = values["timeEnd"]?.trim()?.toDoubleOrNull()?.takeIf { it.isFinite() } ?: 0.5
+        val speed = values["speed"]?.trim()?.toDoubleOrNull()?.takeIf { it.isFinite() } ?: 1.0
+        val initialText = values["initial"]?.trim()?.takeIf { it.isNotEmpty() }
         return when (kindValue) {
             PdeKind.HEAT, PdeKind.WAVE -> {
-                val initial = CalculusParser.parse(initialText)
+                // 25-F5: never invent the initial condition.
+                val initialExpr = initialText ?: return err(
+                    ErrorKind.InvalidInput,
+                    "The ${kindValue.name.lowercase()} equation needs an initial value in the initial argument.",
+                )
+                val initial = CalculusParser.parse(initialExpr)
                 if (initial is CalcResult.Err) return initial
                 val answer = PdeEngine.solve1DResult(
                     kind = kindValue,
@@ -927,21 +1155,22 @@ object AiToolExecutor {
                     length = length,
                     spaceSteps = 40,
                     timeSteps = 200,
-                    timeEnd = 0.5,
+                    timeEnd = timeEnd,
                     left = 0.0,
                     right = 0.0,
-                    alpha = 0.1,
-                    speed = 1.0,
+                    alpha = alpha,
+                    speed = speed,
                 )
                 if (answer is CalcResult.Err) return answer
                 val solution = (answer as CalcResult.Ok).value
                 val headlineStep = solution.steps.lastOrNull()
                 ok(
                     AiToolOutcome(
-                        headline = headlineStep ?: "The field was computed.",
+                        headline = (headlineStep ?: "The field was computed.") +
+                            " (alpha = ${formatNumber(alpha)}, t = ${formatNumber(timeEnd)})",
                         headlineKey = if (headlineStep == null) "ai_fallback_field_computed" else null,
                         steps = solution.steps,
-                        expression = initialText,
+                        expression = initialExpr,
                         approximate = true,
                         method = "The field is worked out numerically",
                         methodKey = "ai_method_field_numerical",
@@ -949,13 +1178,25 @@ object AiToolExecutor {
                 )
             }
             PdeKind.LAPLACE, PdeKind.POISSON -> {
-                val boundary = CalculusParser.parse(values["boundary"] ?: "sin(pi*x)")
+                // 25-F5: never invent the boundary value or the Poisson source.
+                val boundaryText = values["boundary"]?.trim()?.takeIf { it.isNotEmpty() } ?: return err(
+                    ErrorKind.InvalidInput,
+                    "The ${kindValue.name.lowercase()} equation needs a boundary value in the boundary argument.",
+                )
+                val boundary = CalculusParser.parse(boundaryText)
                 if (boundary is CalcResult.Err) return boundary
-                val source = if (kindValue == PdeKind.POISSON) {
-                    when (val parsed = CalculusParser.parse("1")) {
-                        is CalcResult.Err -> null
-                        is CalcResult.Ok -> parsed.value
-                    }
+                val sourceText = if (kindValue == PdeKind.POISSON) {
+                    values["source"]?.trim()?.takeIf { it.isNotEmpty() } ?: return err(
+                        ErrorKind.InvalidInput,
+                        "Poisson's equation needs the source term in the source argument.",
+                    )
+                } else {
+                    null
+                }
+                val source = if (sourceText != null) {
+                    val parsed = CalculusParser.parse(sourceText)
+                    if (parsed is CalcResult.Err) return parsed
+                    (parsed as CalcResult.Ok).value
                 } else {
                     null
                 }
@@ -977,7 +1218,7 @@ object AiToolExecutor {
                         headline = headlineStep ?: "The field was computed.",
                         headlineKey = if (headlineStep == null) "ai_fallback_field_computed" else null,
                         steps = solution.steps,
-                        expression = "u_xx + u_yy = f(x, y)",
+                        expression = if (sourceText != null) "u_xx + u_yy = $sourceText" else "u_xx + u_yy = f(x, y)",
                         approximate = true,
                         method = "The field is worked out numerically",
                         methodKey = "ai_method_field_numerical",
@@ -1035,8 +1276,11 @@ object AiToolExecutor {
         return solution.intervals.joinToString("\n") { interval ->
             val low = interval.lo?.display() ?: "\u2212\u221E"
             val high = interval.hi?.display() ?: "+\u221E"
-            val left = if (interval.lo?.closed == false) "(" else "["
-            val right = if (interval.hi?.closed == false) ")" else "]"
+            // 25-F25 (Low): an unbounded end is open like an unclosed one;
+            // the former checks treated null as closed, rendering
+            // x < 3 as [-∞, 3).
+            val left = if (interval.lo?.closed == true) "[" else "("
+            val right = if (interval.hi?.closed == true) "]" else ")"
             "$left$low, $high$right"
         }
     }
@@ -1057,6 +1301,36 @@ object AiToolExecutor {
         return ok(numbers)
     }
 
+    /** Reads several vectors separated by semicolons, each comma-separated. */
+    private fun parseVectorList(text: String): CalcResult<List<DoubleArray>> {
+        val chunks = text.split(';').map { it.trim() }.filter { it.isNotEmpty() }
+        if (chunks.isEmpty()) {
+            return err(ErrorKind.InvalidInput, "No vectors were given.")
+        }
+        val out = mutableListOf<DoubleArray>()
+        for (chunk in chunks) {
+            val parsed = parseVector(chunk)
+            if (parsed is CalcResult.Err) return parsed
+            out.add((parsed as CalcResult.Ok).value)
+        }
+        return ok(out)
+    }
+
+    /** Reads least-squares points: x,y pairs separated by semicolons, flattened. */
+    private fun parsePoints(text: String): CalcResult<List<Double>> {
+        val vectors = parseVectorList(text)
+        if (vectors is CalcResult.Err) return vectors
+        val points = mutableListOf<Double>()
+        for (vector in (vectors as CalcResult.Ok).value) {
+            if (vector.size != 2) {
+                return err(ErrorKind.InvalidInput, "Each point needs exactly two numbers (x and y).")
+            }
+            points.add(vector[0])
+            points.add(vector[1])
+        }
+        return ok(points)
+    }
+
     /** Reads two whole numbers. */
     private fun parseIntegers(
         first: String,
@@ -1067,6 +1341,17 @@ object AiToolExecutor {
         val b = second.trim().toBigIntegerOrNull()
             ?: return err(ErrorKind.InvalidInput, "The second number must be a whole number.")
         return ok(a to b)
+    }
+
+    /**
+     * An exact decimal result in the app's display convention (at most ten
+     * decimal places, trailing zeros removed), formatted from the BigDecimal
+     * itself so large integer parts keep every digit (25-F16). Going through
+     * Double rounded values beyond ~15 significant digits.
+     */
+    private fun formatExact(value: BigDecimal): String {
+        val scaled = value.setScale(10, java.math.RoundingMode.HALF_UP).stripTrailingZeros()
+        return if (scaled.signum() == 0) "0" else scaled.toPlainString()
     }
 
     /** Refuses an expression that is too long to be sensible. */

@@ -184,4 +184,12 @@
     <string name="explain_advanced_topology_region_disc">il disco di raggio %1$s centrato in (%2$s, %3$s)</string>
     <string name="explain_advanced_topology_region_half_plane">il semipiano %1$s</string>
     <string name="explain_advanced_topology_region_whole_plane">l\'intero piano</string>
+    <string name="explain_advanced_programmer_definition">"Una calcolatrice per programmatori lavora su pattern di bit a larghezza fissa invece che su numeri ordinari. Ogni risultato è limitato alla dimensione parola scelta, così l'aritmetica va in overflow esattamente come nei registri di un computer."</string>
+    <string name="explain_advanced_programmer_method">"L'espressione viene valutata con la precedenza da programmatore — | più lasca, poi ^, &amp;, gli shift, + e −, poi × ÷ %%, con gli unari ~ − + più stretti. Le lettere hex a–f contano come cifre in modalità hex e i prefissi 0x, 0o e 0b fissano la base di un letterale in ogni modalità."</string>
+    <string name="explain_advanced_programmer_condition_0">Divisione e resto usano la lettura con segno in complemento a due e troncano verso zero; la divisione per zero è un errore.</string>
+    <string name="explain_advanced_programmer_condition_1">&gt;&gt; sposta aritmeticamente (estensione del segno) mentre &gt;&gt;&gt; sposta logicamente; i conteggi di shift sono presi modulo la dimensione parola.</string>
+    <string name="explain_advanced_programmer_step_result">Il pattern risultante è %1$s.</string>
+    <string name="explain_advanced_programmer_step_signed">Letto come decimale con segno a %1$d bit è %2$s.</string>
+    <string name="explain_advanced_programmer_interpretation">Gli stessi bit si leggono diversamente in ogni base: il pattern è ciò che il computer memorizza, il decimale con segno è come lo interpretrebbe una variabile con segno.</string>
+    <string name="explain_advanced_programmer_limitations">Non ci sono frazioni né virgola mobile: ogni letterale e risultato intermedio è mascherato alla dimensione parola, così i valori più larghi della parola vanno in wrap invece di generare un errore di overflow.</string>
 </resources>

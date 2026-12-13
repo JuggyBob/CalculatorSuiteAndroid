@@ -78,6 +78,7 @@
     <string name="error_calculus_multi_give_two_bounds">Geben Sie zwei Grenzenpaare an.</string>
     <string name="error_calculus_multi_give_three_bounds">Geben Sie drei Grenzenpaare an.</string>
     <string name="error_calculus_multi_give_curve">Geben Sie die Kurve als zwei Funktionen des Parameters t an.</string>
+    <string name="error_calculus_multi_second_variable_unknown">Die zweite Variable „%1$s“ ist keine der Variablen (%2$s).</string>
     <string name="error_calculus_ode_enter_equation">Geben Sie eine Differentialgleichung ein.</string>
     <string name="error_calculus_ode_equation_too_long">Die Gleichung ist zu lang</string>
     <string name="error_calculus_complex_no_value_at_point">Die Funktion hat an diesem Punkt keinen Wert.</string>
@@ -91,4 +92,5 @@
     <string name="error_calculus_pde_numbers_unacceptable_1d">Die Zahlen waren nicht akzeptabel. Prüfen Sie die Länge, die Anzahl der Schritte und die Zeit.</string>
     <string name="error_calculus_pde_boundary_unreadable">Die Randwerte konnten nicht gelesen werden.</string>
     <string name="error_calculus_pde_numbers_unacceptable_2d">Die Zahlen waren nicht akzeptabel. Prüfen Sie die Größe des Quadrats und die Anzahl der Gitterpunkte.</string>
+    <string name="error_calculus_pde_unstable_scheme">Das explizite Schema ist für diese Schritte instabil: %1$s liegt über der Stabilitätsgrenze %2$s. %3$s Verkleinern Sie den Zeitschritt, indem Sie für dieselbe Endzeit mehr Zeitschritte verwenden, und versuchen Sie es erneut.</string>
 </resources>

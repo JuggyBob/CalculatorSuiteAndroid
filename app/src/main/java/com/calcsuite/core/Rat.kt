@@ -74,11 +74,18 @@ class Rat private constructor(val num: BigInteger, val den: BigInteger) : Compar
          * to allocate an unbounded power of ten.
          */
         fun ofDecimalOrNull(text: String): Rat? {
-            val d = try {
+            val parsed = try {
                 BigDecimal(text)
             } catch (_: NumberFormatException) {
                 return null
             }
+            // Strip insignificant trailing zeros before the scale gate, so a
+            // literal such as 1.000...0 (scale beyond the limit, value 1) is
+            // accepted instead of silently becoming ZERO via ofDecimal
+            // (slice 01 finding 12). Machine BigDecimal syntax remains the
+            // contract here; user text in the Num convention (comma decimals)
+            // must enter through Num.parseOrNull first.
+            val d = parsed.stripTrailingZeros()
             if (d.scale() > MAX_DECIMAL_SCALE || d.scale() < -MAX_DECIMAL_SCALE) return null
             // A literal in scientific notation has a negative scale, which means
             // the value is a whole number times a power of ten.
@@ -89,8 +96,16 @@ class Rat private constructor(val num: BigInteger, val den: BigInteger) : Compar
             }
         }
 
-        /** The closest rational to [value] with a denominator of at most [limit]. */
+        /**
+         * The nearest multiple of 1/[limit] to [value] (grid semantics, NOT
+         * the closest rational with denominator at most [limit]: e.g.
+         * approximate(1.0/3.0, 10) is 3/10, not 1/3). The error is at most
+         * 0.5/[limit], which is all Sturm endpoint conversion needs.
+         * A non-finite [value] deliberately maps to [ZERO]. [limit] must be
+         * positive.
+         */
         fun approximate(value: Double, limit: Long = 1_000_000L): Rat {
+            require(limit > 0L) { "limit must be positive" }
             if (!value.isFinite()) return ZERO
             val scaled = BigDecimal.valueOf(value).multiply(BigDecimal.valueOf(limit))
             val n = scaled.setScale(0, RoundingMode.HALF_UP).toBigIntegerExact()
@@ -140,7 +155,13 @@ class Rat private constructor(val num: BigInteger, val den: BigInteger) : Compar
     fun toBigDecimal(context: MathContext): BigDecimal =
         BigDecimal(num).divide(BigDecimal(den), context)
 
-    fun toDouble(): Double = num.toDouble() / den.toDouble()
+    /**
+     * The correctly rounded Double quotient. Converting num and den
+     * separately saturates both to Infinity for huge reduced fractions
+     * whose ratio is ordinary ((10^400+1)/10^400 gave NaN, slice 01
+     * finding 8); dividing at 34 digits first avoids that.
+     */
+    fun toDouble(): Double = toBigDecimal(MathContext(34, RoundingMode.HALF_UP)).toDouble()
 
     override fun compareTo(other: Rat): Int =
         num.multiply(other.den).compareTo(other.num.multiply(den))
@@ -162,8 +183,18 @@ class Rat private constructor(val num: BigInteger, val den: BigInteger) : Compar
     }
 
     /** The square root of this value as a double. */
-    fun squareRootAsDouble(): Double =
-        if (num.signum() < 0) Double.NaN else Math.sqrt(num.toDouble() / den.toDouble())
+    fun squareRootAsDouble(): Double {
+        if (num.signum() < 0) return Double.NaN
+        if (num.signum() == 0) return 0.0
+        // Scale by an even power of ten so the mantissa is in [1, 100):
+        // sqrt(10^400) is the finite 10^200, whereas routing through
+        // toDouble() would overflow the ratio to Infinity first.
+        val value = toBigDecimal(MathContext(34, RoundingMode.HALF_UP)).stripTrailingZeros()
+        val exp10 = value.precision() - value.scale() - 1
+        val evenExp = if (exp10 % 2 == 0) exp10 else exp10 - 1
+        val mantissa = value.scaleByPowerOfTen(-evenExp).toDouble()
+        return Math.sqrt(mantissa) * Math.pow(10.0, (evenExp / 2).toDouble())
+    }
 
     /**
      * The integer square root of a non-negative integer, or null when it is not

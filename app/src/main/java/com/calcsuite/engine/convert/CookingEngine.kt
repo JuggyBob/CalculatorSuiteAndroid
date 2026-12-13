@@ -58,6 +58,8 @@ object CookingEngine {
         CookingUnit("tbsp_imp", "Imperial tablespoons", "tbsp (Imp)", Dimension.VOLUME, bd("17.7581640625"), "Imperial (UK)"),
         CookingUnit("cup_imp", "Imperial cups", "cup (Imp)", Dimension.VOLUME, bd("284.130625"), "Imperial (UK)"),
         CookingUnit("pt_imp", "Imperial pints", "pt (Imp)", Dimension.VOLUME, bd("568.26125"), "Imperial (UK)"),
+        CookingUnit("qt_imp", "Imperial quarts", "qt (Imp)", Dimension.VOLUME, bd("1136.5225"), "Imperial (UK)"),
+        CookingUnit("gal_imp", "Imperial gallons", "gal (Imp)", Dimension.VOLUME, bd("4546.09"), "Imperial (UK)"),
         CookingUnit("g", "Grams", "g", Dimension.MASS, bd("1"), "Mass"),
         CookingUnit("kg", "Kilograms", "kg", Dimension.MASS, bd("1000"), "Mass"),
         CookingUnit("oz", "Ounces", "oz", Dimension.MASS, bd("28.349523125"), "Mass"),
@@ -80,7 +82,7 @@ object CookingEngine {
         Ingredient("Vegetable oil", bd("0.92")),
         Ingredient("Rice, uncooked", bd("0.85")),
         Ingredient("Rolled oats", bd("0.41")),
-        Ingredient("Cocoa powder", bd("0.52")),
+        Ingredient("Cocoa powder", bd("0.355")), // ≈84 g per US cup (King Arthur Baking chart)
         Ingredient("Table salt", bd("1.217")),
         Ingredient("Peanut butter", bd("1.08")),
         Ingredient("Maple syrup", bd("1.33")),
@@ -111,6 +113,13 @@ object CookingEngine {
                 "Unknown target unit",
                 EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
             )
+        if (value.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Amount must not be negative",
+                EngineErrorKeysConvert.CONVERT_COOKING_AMOUNT_NEGATIVE,
+            )
+        }
         if (from.dimension != to.dimension) {
             return errLocalized(
                 ErrorKind.Inconsistent,
@@ -144,6 +153,13 @@ object CookingEngine {
                 "Unknown target unit",
                 EngineErrorKeysConvert.CONVERT_UNIT_UNKNOWN_TARGET,
             )
+        if (value.signum() < 0) {
+            return errLocalized(
+                ErrorKind.Domain,
+                "Amount must not be negative",
+                EngineErrorKeysConvert.CONVERT_COOKING_AMOUNT_NEGATIVE,
+            )
+        }
         if (from.dimension == to.dimension) {
             return convert(value, fromId, toId)
         }

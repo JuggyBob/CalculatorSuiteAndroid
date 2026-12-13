@@ -95,7 +95,7 @@
     <string name="explain_calculus_pde_kind_heat_description">熱は棒に沿って広がります。空間方向の 2 次差分と時間方向の 1 次差分によって更新されます。</string>
     <string name="explain_calculus_pde_kind_wave_description">弦や波は線上を伝わります。更新には現在値、2 つの隣接値、および 1 つ前の時刻の値が使われます。</string>
     <string name="explain_calculus_pde_kind_laplace_description">ソースのない定常状態です。各内部点の値は 4 つの隣接値の平均になります。</string>
-    <string name="explain_calculus_pde_kind_poisson_description">ソースのある定常状態です。各内部点の値は 4 つの隣接値の平均からソースを引いたものになります。</string>
+    <string name="explain_calculus_pde_kind_poisson_description">源を持つ定常状態。各内部点の値は隣接する4点の平均から h²·f/4 を引いたもので、f はその点の源、h は格子間隔です。</string>
 
     <!-- 偏微分方程式の分類ラベルと意味 -->
     <string name="explain_calculus_pde_class_elliptic_label">楕円型</string>
@@ -126,12 +126,19 @@
     <string name="explain_calculus_pde_step_wave_rest">初期速度が指定されていないため、波は静止状態から始まります。</string>
     <string name="explain_calculus_pde_step_wave_velocity">最初のステップでは、解の 2 次展開によって初期速度が使われます。</string>
     <string name="explain_calculus_pde_step_boundary">境界値 %1$s と %2$s は各ステップの両端で固定されるため、境界条件は厳密に満たされます。</string>
-    <string name="explain_calculus_pde_step_approximation">結果は数値近似です。有限差分スキームの打ち切り誤差は、空間方向で Δx² の次数です。</string>
+    <string name="explain_calculus_pde_step_approximation">結果は数値近似です。有限差分スキームの打ち切り誤差は時間で Δt のオーダー、空間で Δx² のオーダーです（波動方程では時間で Δt² のオーダー）。</string>
 
     <!-- 2 次元偏微分方程式の計算過程 -->
     <string name="explain_calculus_pde_step_square_grid">正方形 [0, %1$s]² を各方向に %2$d 等分するため、h = %3$s です。</string>
     <string name="explain_calculus_pde_step_average_laplace">方程式は、各内部点の値が 4 つの隣接値の平均になることを示します。</string>
-    <string name="explain_calculus_pde_step_average_poisson">方程式は、各内部点の値が 4 つの隣接値の平均からその点のソースを引いたものになることを示します。</string>
-    <string name="explain_calculus_pde_step_relaxation">連続する走査間の最大変化量が %1$s 未満になるまで緩和を繰り返し、%2$d 回の走査を行いました。</string>
+    <string name="explain_calculus_pde_step_average_poisson">各内部点において、方程式はその値が隣接する4点の平均からその点の h²·f/4 を引いたもの（f はその点の源）であると示しています。</string>
+    <string name="explain_calculus_pde_step_relaxation">緩和を繰り返し、1回の掃除での単一点の最大更新量が %1$s 未満になるまで続け、%2$d 回の掃除を行いました。</string>
     <string name="explain_calculus_pde_step_steady_approximation">結果は定常状態の数値近似です。</string>
+    <string name="explain_calculus_work_roots_verified">各区間は二分法で精密化され、候補が保持されるのは関数がその点で実際にゼロに近い場合のみです。符号が変わるだけの極は根ではありません。</string>
+    <string name="explain_calculus_work_roots_tangent">接線根（グラフが横切らずにゼロに接する場合）と定義域の境界にある根は別に探します。</string>
+    <string name="explain_calculus_work_roots_none_resolution">走査分解能 %1$s ではこの区間に根は見つかりませんでした。範囲を広げるか、接線根と思われる点の周りを狭めてお試しください。</string>
+    <string name="explain_calculus_work_roots_zero_segment">%1$s は %2$s と %3$s の間のすべてのサンプル点でゼロです（その区間では恒等的にゼロ）。そのためサンプルごとにではなく、それらの端点で報告されます。</string>
+    <string name="explain_calculus_work_series_convergence_unknown">無限級数の収束は判定されませんでした。</string>
+    <string name="explain_calculus_work_extrema_endpoints_tested">区間の端点もテストされ、最大値または最小値を出す場合は報告されます。</string>
+    <string name="explain_calculus_work_extrema_found_endpoints">%1$d 点が見つかりました（端点の極値を含みます）。</string>
 </resources>

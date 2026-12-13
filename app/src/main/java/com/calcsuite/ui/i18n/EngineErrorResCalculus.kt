@@ -89,6 +89,7 @@ object EngineErrorResCalculus : EngineErrorCategoryRegistry {
         "error_calculus_multi_give_two_bounds" to R.string.error_calculus_multi_give_two_bounds,
         "error_calculus_multi_give_three_bounds" to R.string.error_calculus_multi_give_three_bounds,
         "error_calculus_multi_give_curve" to R.string.error_calculus_multi_give_curve,
+        "error_calculus_multi_second_variable_unknown" to R.string.error_calculus_multi_second_variable_unknown,
         "error_calculus_ode_enter_equation" to R.string.error_calculus_ode_enter_equation,
         "error_calculus_ode_equation_too_long" to R.string.error_calculus_ode_equation_too_long,
         "error_calculus_complex_no_value_at_point" to R.string.error_calculus_complex_no_value_at_point,
@@ -101,6 +102,7 @@ object EngineErrorResCalculus : EngineErrorCategoryRegistry {
         "error_calculus_pde_numbers_unacceptable_1d" to R.string.error_calculus_pde_numbers_unacceptable_1d,
         "error_calculus_pde_boundary_unreadable" to R.string.error_calculus_pde_boundary_unreadable,
         "error_calculus_pde_numbers_unacceptable_2d" to R.string.error_calculus_pde_numbers_unacceptable_2d,
+        "error_calculus_pde_unstable_scheme" to R.string.error_calculus_pde_unstable_scheme,
     )
 
     override val keys: Set<String> get() = IDS.keys

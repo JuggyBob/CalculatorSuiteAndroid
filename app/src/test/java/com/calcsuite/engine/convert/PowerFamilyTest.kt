@@ -91,6 +91,11 @@ class PowerFamilyTest {
     }
 
     @Test
+    fun oneGigawattIsOneThousandMegawatts() {
+        assertExact("1000", PowerFamily.convert(BigDecimal.ONE, "GW", "MW").valueOrNull()!!)
+    }
+
+    @Test
     fun unknownUnitIsRejected() {
         assertTrue(PowerFamily.convert(BigDecimal.ONE, "W", "steam-hp") is com.calcsuite.core.CalcResult.Err)
     }

@@ -230,6 +230,12 @@ fun AiSettingsScreen(
                     testError = null
                     screenScope.launch {
                         try {
+                            // 25-F23: the model being tested is the model that
+                            // will be saved, so a passing test never leaves a
+                            // different (previously saved) model in place.
+                            if (model.isNotBlank() && model != settings.model) {
+                                onSetModel(model)
+                            }
                             val message = withContext(Dispatchers.IO) {
                                 onTestConnection(provider, model, apiKey)
                             }

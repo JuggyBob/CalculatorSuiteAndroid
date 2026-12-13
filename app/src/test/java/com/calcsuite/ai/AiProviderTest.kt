@@ -349,6 +349,49 @@ class AiProviderTest {
         assertEquals("no request must be made", null, transport.last)
     }
 
+    // ----------------------------------------------------- 25-F27/F36/F29/F28
+
+    // 25-F27 (Low): the Gemini model name is one URL path segment.
+    @Test fun geminiModelNamesArePathEncoded() {
+        assertTrue(encodeModelPathSegment("my model/v2?x=1#frag").contains("%20"))
+        assertEquals("a%20b%2Fc%3Fd", encodeModelPathSegment("a b/c?d"))
+        assertEquals("gemini-2.0_flash~x", encodeModelPathSegment("gemini-2.0_flash~x"))
+        assertTrue(AiProvider.GEMINI.urlFor("my model").contains("my%20model"))
+    }
+
+    // 25-F36 (Low): the OpenAI shape sends no max_tokens (reasoning models
+    // reject it); Anthropic still sends it because it requires the field.
+    @Test fun openAiRequestsOmitMaxTokensButAnthropicKeepsIt() {
+        val openAi = AiClient(AiProvider.OPENAI, "k", "m").buildRequest(aPrompt(withImage = false))
+        assertFalse(JSONObject(openAi.body).has("max_tokens"))
+        val anthropic = AiClient(AiProvider.ANTHROPIC, "k", "m").buildRequest(aPrompt(withImage = false))
+        assertEquals(4096, JSONObject(anthropic.body).getInt("max_tokens"))
+    }
+
+    // 25-F29 (Low): a vision refusal carried in the message alone (no
+    // "image" in the type) still gets the actionable guidance.
+    @Test fun visionRefusalsAreRecognisedFromTheMessageAlone() {
+        val (kind, shown) = AiClient.classify(400, "This model does not support images", "")
+        assertEquals(com.calcsuite.core.ErrorKind.InvalidInput, kind)
+        assertEquals(
+            "This model cannot read images. Choose a model that supports pictures.",
+            shown,
+        )
+        assertTrue(AiClient.classify(400, "bad request", "vision").second.contains("cannot read images"))
+    }
+
+    // 25-F28 (Low): timeoutMillis now bounds the send instead of being a
+    // dead parameter; a hanging transport is reported, not waited on.
+    @Test fun aRequestExceedingTheClientTimeoutIsReported() = runTest {
+        val client = AiClient(AiProvider.OPENAI, "k", "gpt-4o", HangingTransport(), timeoutMillis = 50)
+        val reply = client.ask(aPrompt())
+        assertTrue(reply is CalcResult.Err)
+        assertEquals(
+            "The provider did not answer in time.",
+            (reply as CalcResult.Err).error.message,
+        )
+    }
+
     // -------------------------------------------------- the cancellation
 
     @Test fun aRequestThatIsCancelledStops() = runTest {

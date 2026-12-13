@@ -183,7 +183,6 @@
     <string name="tools_finance_loan_total_interest_unit">total interest</string>
     <string name="tools_finance_loan_step_rate">i = %1$s%% ÷ 100 ÷ %2$d = %3$s per period</string>
     <string name="tools_finance_loan_step_payments">n = %1$d payments</string>
-    <string name="tools_finance_loan_step_payment">payment = P × i ÷ (1 − (1 + i)^−n) = %1$s %2$s</string>
     <!-- Only the leading word is prose; P, i and n stay notation. -->
     <string name="tools_finance_loan_step_payment_localized">%1$s = P × i ÷ (1 − (1 + i)^−n) = %2$s %3$s</string>
     <plurals name="tools_finance_loan_schedule_title">
@@ -227,7 +226,6 @@
     <string name="tools_finance_tax_component_row_label">%1$s (%2$s%%)</string>
     <string name="tools_finance_tax_total_tax">Total tax</string>
     <string name="tools_finance_tax_combined_rate">Combined rate</string>
-    <string name="tools_finance_tax_extract_note">Extracting treats the entered amount as tax-inclusive and backs out net = gross ÷ (1 + rate): the tax was already paid inside the price.</string>
     <!-- Formula words are arguments; notation and symbols stay literal. -->
     <string name="tools_finance_tax_extract_note_localized">Extracting treats the entered amount as tax-inclusive and backs out %1$s = %2$s ÷ (1 + %3$s): the tax was already paid inside the price.</string>
     <string name="tools_finance_tax_disclaimer_note">Tax rules, exemptions and rounding differ by country and shop; this tool does the arithmetic only and is not tax advice.</string>

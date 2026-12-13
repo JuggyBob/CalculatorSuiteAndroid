@@ -201,8 +201,9 @@ fun Modifier.liquidGlass(
  * are sampled from the page itself.
  *
  * [bounds] locates the glass surface inside the composable that draws the page; it is in the same
- * coordinate space as that content. When it is null the whole composable is treated as the glass
- * area. Pass the dock's measured rect here to put the blur behind the dock.
+ * coordinate space as that content. When it is null nothing is drawn (19-27: the old
+ * whole-composable fallback washed entire pages for any caller that forgot the rect).
+ * Pass the dock's measured rect here to put the blur behind the dock.
  *
  * RenderEffect blur is available from Android 12 (API 31). On older versions this modifier draws a
  * translucent frosted wash from [GlassColors.surface] and [GlassColors.scrim] instead; the glass
@@ -241,7 +242,8 @@ fun Modifier.liquidGlassBackdrop(
         // Draw the page normally first.
         drawContent()
 
-        val area = bounds ?: Rect(0f, 0f, size.width, size.height)
+        // 19-27: null bounds draw nothing (Rect.Zero fails the size check).
+        val area = bounds ?: Rect.Zero
         if (area.width > 0f && area.height > 0f) {
             clip.reset()
             clip.addOutline(shape.createOutline(area.size, layoutDirection, this))
@@ -552,11 +554,19 @@ suspend fun PointerInputScope.detectLiquidGlassLensGesture(
     onPressStart: () -> Unit = {},
     /** Called once when the gesture ends, however it ends. */
     onPressEnd: () -> Unit = {},
+    /**
+     * When true, movement before the hold threshold is tracked in lastPosition instead of
+     * cancelling the gesture, so the lens activates at the finger's current position when the
+     * threshold elapses. Hosts with no competing swipe/scroll gesture (the bottom dock) set
+     * this; the default keeps the swipe-versus-hold discrimination below.
+     */
+    toleratePreHoldMovement: Boolean = false,
 ) {
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
         onPressStart()
         val downPosition = down.position
+        var trackedId = down.id
         var lastPosition = downPosition
         var active = false
         var released = false
@@ -580,7 +590,12 @@ suspend fun PointerInputScope.detectLiquidGlassLensGesture(
                     continue
                 }
 
-                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                // 19-12: if the tracked finger lifted while another finger
+                // remains pressed, adopt that pointer instead of breaking
+                // (the finally block would cancel the lens under it).
+                val change = event.changes.firstOrNull { it.id == trackedId }
+                    ?: event.changes.firstOrNull { it.pressed }?.also { adopted -> trackedId = adopted.id }
+                    ?: break
                 lastPosition = change.position
                 if (!change.pressed) {
                     if (active) {
@@ -596,9 +611,13 @@ suspend fun PointerInputScope.detectLiquidGlassLensGesture(
                 }
 
                 if (!active) {
-                    // A finger that travels before the threshold is a swipe or a scroll, not a
-                    // hold. Let the normal gesture handling have it.
-                    if ((change.position - downPosition).getDistance() >
+                    // A finger that travels before the threshold is normally a swipe or a
+                    // scroll, not a hold: let the normal gesture handling have it. A host that
+                    // tolerates pre-hold movement instead keeps tracking above (lastPosition
+                    // already holds this position) and activates where the finger now is when
+                    // the threshold elapses -- the press-slide-hold pattern.
+                    if (!toleratePreHoldMovement &&
+                        (change.position - downPosition).getDistance() >
                         viewConfiguration.touchSlop
                     ) {
                         break

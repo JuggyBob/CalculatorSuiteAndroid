@@ -12,6 +12,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val LightScheme = lightColorScheme(
@@ -128,6 +129,36 @@ fun baseScheme(dark: Boolean, amoled: Boolean = false): ColorScheme = when {
     else -> LightScheme
 }
 
+/**
+ * Whether wallpaper (dynamic) colours are actually in effect.
+ *
+ * The precedence is explicit, highest first: AMOLED (true black cannot
+ * survive a wallpaper-tinted scheme), then dynamic colour, then the chosen
+ * accent. Dynamic colour also needs Android 12 (API 31) or newer.
+ */
+/** The first API level with wallpaper dynamic colour (Android 12). */
+internal const val DYNAMIC_COLOUR_MIN_SDK = 31
+
+internal fun dynamicColourApplies(dynamicColor: Boolean, amoled: Boolean, sdkInt: Int): Boolean =
+    dynamicColor && !amoled && sdkInt >= DYNAMIC_COLOUR_MIN_SDK
+
+/**
+ * The colour scheme to show for a base scheme and a chosen accent.
+ *
+ * When dynamic colour applies, the base scheme is returned untouched, so
+ * the wallpaper colours the user asked for are the colours they see.
+ * Otherwise the accent is applied on top of the app's own base scheme.
+ * The two never combine: running a dynamic scheme through accentScheme
+ * would silently replace its primary family with the accent's (finding
+ * 22-3).
+ */
+internal fun resolveColourScheme(
+    base: ColorScheme,
+    accent: Color,
+    dark: Boolean,
+    useDynamicColour: Boolean,
+): ColorScheme = if (useDynamicColour) base else accentScheme(base, accent, dark)
+
 @Composable
 fun CalcSuiteTheme(
     themeMode: ThemeMode = ThemeMode.System,
@@ -145,6 +176,13 @@ fun CalcSuiteTheme(
         ThemeMode.Dark, ThemeMode.Amoled -> true
     }
     val context = LocalContext.current
+    val useDynamicColour = dynamicColourApplies(dynamicColor, amoled, Build.VERSION.SDK_INT)
+    // 22-20 (wontfix-document): a wallpaper change while the app runs is
+    // not picked up here - the platform exposes no observable signal for
+    // it and the dynamic scheme is a snapshot; it applies on the next
+    // theme/settings change or cold start. Keying on more inputs cannot
+    // fix that, and recomputing per recomposition would rebuild the
+    // scheme (and invalidate the whole tree) on unrelated emissions.
     // These are the only inputs that can change the colour scheme. Dynamic
     // schemes allocate a fresh ColorScheme on every call, so key the cache on
     // the settings rather than on the allocated object: without this, every
@@ -155,15 +193,20 @@ fun CalcSuiteTheme(
             // AMOLED ignores dynamic colour: a wallpaper-derived scheme would
             // tint the background and the surface, so they would not be black.
             amoled -> baseScheme(dark = true, amoled = true)
-            dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            // SDK check repeated inline for lint: useDynamicColour already
+            // includes it (via dynamicColourApplies), but lint cannot prove that.
+            useDynamicColour && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
                 if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
             dark -> DarkScheme
             else -> LightScheme
         }
     }
-    // The accent only changes the accent family, so the surfaces and the text
-    // keep the app's own colours.
-    val scheme = remember(base, accent.colour, dark) { accentScheme(base, accent.colour, dark) }
+    // Dynamic colour wins over the accent: when it applies the scheme is
+    // the wallpaper scheme untouched, and only otherwise does the accent
+    // shape the app's own base scheme (see resolveColourScheme).
+    val scheme = remember(base, accent.colour, dark, useDynamicColour) {
+        resolveColourScheme(base, accent.colour, dark, useDynamicColour)
+    }
     // Same for the 15-style typography and the numeric style: both are pure
     // functions of the chosen font and should not be rebuilt on recomposition.
     val typography = remember(font.family) { calcTypography(font.family) }

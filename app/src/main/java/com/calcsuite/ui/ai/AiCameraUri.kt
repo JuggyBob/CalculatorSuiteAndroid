@@ -40,6 +40,22 @@ object AiCameraUri {
         }
         return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", target)
     }
+
+    /**
+     * The photograph file, when the camera has written one there.
+     *
+     * Fallback for a pending camera URI lost when the process died while the
+     * camera app was in front (25-F21): the file name never changes, so the
+     * picture can still be found.
+     */
+    fun existing(context: Context): Uri? {
+        val target = File(file(context), FILE_NAME)
+        return if (target.exists() && target.length() > 0) {
+            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", target)
+        } else {
+            null
+        }
+    }
 }
 
 /**

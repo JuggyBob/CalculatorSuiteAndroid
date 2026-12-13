@@ -98,7 +98,23 @@ class WeightFamilyTest {
     }
 
     @Test
+    fun oneGrainIsSixtyFourPointSevenNineEightNineOneMilligrams() {
+        assertExact("64.79891", WeightFamily.convert(BigDecimal.ONE, "grain", "mg").valueOrNull()!!)
+    }
+
+    @Test
+    fun oneTroyOunceIsNotAnAvoirdupoisOunce() {
+        assertExact("31.1034768", WeightFamily.convert(BigDecimal.ONE, "ozt", "g").valueOrNull()!!)
+        assertExact("28.349523125", WeightFamily.convert(BigDecimal.ONE, "oz", "g").valueOrNull()!!)
+    }
+
+    @Test
+    fun oneCaratIsTwoHundredMilligrams() {
+        assertExact("200", WeightFamily.convert(BigDecimal.ONE, "carat", "mg").valueOrNull()!!)
+    }
+
+    @Test
     fun unknownUnitIsRejected() {
-        assertTrue(WeightFamily.convert(BigDecimal.ONE, "kg", "carat") is com.calcsuite.core.CalcResult.Err)
+        assertTrue(WeightFamily.convert(BigDecimal.ONE, "kg", "dwt") is com.calcsuite.core.CalcResult.Err)
     }
 }

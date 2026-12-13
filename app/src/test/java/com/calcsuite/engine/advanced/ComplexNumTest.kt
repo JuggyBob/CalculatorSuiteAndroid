@@ -86,6 +86,27 @@ class ComplexNumTest {
         assertEquals(2.0, root.im, 1e-12)
     }
 
+    @Test fun thePrincipalSquareRootIsRightInEveryQuadrant() {
+        // 09-1: the principal root has a non-negative real part, and its
+        // imaginary part takes the sign of the input's imaginary part.
+        val q1 = ComplexNum(3.0, 4.0).sqrt()
+        assertEquals(2.0, q1.re, 1e-12)
+        assertEquals(1.0, q1.im, 1e-12)
+        val q4 = ComplexNum(3.0, -4.0).sqrt()
+        assertEquals(2.0, q4.re, 1e-12)
+        assertEquals(-1.0, q4.im, 1e-12)
+        val q2 = ComplexNum(-3.0, 4.0).sqrt()
+        assertEquals(1.0, q2.re, 1e-12)
+        assertEquals(2.0, q2.im, 1e-12)
+        // Quadrant III was negated before the fix: it returned -1 + 2i.
+        val q3 = ComplexNum(-3.0, -4.0).sqrt()
+        assertEquals(1.0, q3.re, 1e-12)
+        assertEquals(-2.0, q3.im, 1e-12)
+        val belowCut = ComplexNum(-1.0, -1.0).sqrt()
+        assertEquals(0.4550898605622273, belowCut.re, 1e-12)
+        assertEquals(-1.09868411346781, belowCut.im, 1e-12)
+    }
+
     @Test fun allTheNthRootsAreFound() {
         val roots = ComplexNum(1.0, 0.0).roots(4)
         assertEquals(4, roots.size)

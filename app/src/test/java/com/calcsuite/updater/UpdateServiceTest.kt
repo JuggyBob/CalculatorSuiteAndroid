@@ -11,6 +11,12 @@ import org.junit.Test
  */
 class UpdateServiceTest {
 
+    /** A release source that fails outside the wrapped exception types (28-F5). */
+    private class ExplodingSource : ReleaseSource {
+        override suspend fun latestRelease(): ReleaseInfo =
+            throw IllegalStateException("connection refused before wrapping")
+    }
+
     /** A release source that answers with a fixed release, or fails. */
     private class FixedSource(
         private val release: ReleaseInfo?,
@@ -83,6 +89,29 @@ class UpdateServiceTest {
             "the message says what happened",
             (result as UpdateCheck.Unreadable).message.isNotEmpty(),
         )
+    }
+
+    // 28-F5: an unwrapped runtime failure from the source becomes a
+    // readable Unreadable result instead of escaping check().
+    @Test fun aRuntimeFailureIsReportedNotThrown() = runTest {
+        val service = UpdateService(ExplodingSource())
+        val result = service.check(AppVersion.parse("3.0.1")!!)
+        assertTrue("the failure is reported", result is UpdateCheck.Unreadable)
+        assertEquals(
+            "the newest release could not be read",
+            "The newest release could not be read.",
+            (result as UpdateCheck.Unreadable).message,
+        )
+    }
+
+    // 28-F8: an unreadable version still carries the release, so the
+    // release page stays reachable from the failure.
+    @Test fun anUnreadableVersionCarriesItsRelease() = runTest {
+        val broken = release().copy(version = null, tagName = "nightly")
+        val service = UpdateService(FixedSource(broken))
+        val result = service.check(AppVersion.parse("3.0.1")!!)
+        assertTrue(result is UpdateCheck.Unreadable)
+        assertEquals(broken, (result as UpdateCheck.Unreadable).release)
     }
 
     @Test fun aFailureIsReported() = runTest {

@@ -21,7 +21,6 @@
 
     <!-- Validation and local persistence fallbacks (shared by every tool) -->
     <string name="common_invalid_number">Enter a valid number</string>
-    <string name="common_number_out_of_range">The number is outside the supported range</string>
     <string name="common_storage_error">Settings could not be saved or read. Check that the device has free space; defaults may be in use.</string>
     <string name="common_history_corrupt">Saved history could not be read. A readable copy was kept as a backup before replacement; a new calculation will start a fresh history.</string>
 

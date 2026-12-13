@@ -84,6 +84,16 @@ class DataStorageFamilyTest {
     }
 
     @Test
+    fun oneTerabyteIsEightTerabits() {
+        assertExact("8", DataStorageFamily.convert(BigDecimal.ONE, "TB", "Tbit").valueOrNull()!!)
+    }
+
+    @Test
+    fun onePetabyteIsEightPetabits() {
+        assertExact("8", DataStorageFamily.convert(BigDecimal.ONE, "PB", "Pbit").valueOrNull()!!)
+    }
+
+    @Test
     fun unknownUnitIsRejected() {
         assertTrue(DataStorageFamily.convert(BigDecimal.ONE, "MB", "wibble") is com.calcsuite.core.CalcResult.Err)
     }

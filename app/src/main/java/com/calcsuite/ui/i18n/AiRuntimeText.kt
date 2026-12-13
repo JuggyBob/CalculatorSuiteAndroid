@@ -22,12 +22,17 @@ private val ARGUMENT_TOO_LONG = Regex("The (.+) is too long\\.")
 private val TOOL_NOT_READY = Regex("The (.+) is not ready yet\\.")
 private val COEFFICIENT_NUMBER = Regex("The ([abc][12]) must be a number\\.")
 private val VALUE_NOT_NUMBER = Regex("\"(.*)\" is not a number\\.")
+private val VARIABLE_MISMATCH =
+    Regex("The variable given was \"(.*)\", but the inequality is in (.+)\\.")
 
 private val FIXED_MESSAGES: Map<String, Int> = mapOf(
     "That picture could not be opened." to R.string.ai_runtime_picture_open_failed,
-    "That picture is not a JPEG, PNG or WebP file, so it cannot be read." to
-        R.string.ai_runtime_picture_type_unsupported,
+    // 25-F19 removed the JPEG/PNG/WebP-only gate, so its message is never
+    // emitted any more; the table entry was deleted with it (the orphan
+    // resource ai_runtime_picture_type_unsupported is left in place).
     "That picture is too large to send." to R.string.ai_runtime_picture_too_large,
+    "That picture is too large to send even after resizing." to
+        R.string.ai_runtime_picture_too_large_resized,
     "That picture could not be decoded." to R.string.ai_runtime_picture_decode_failed,
 
     "The problem is not clear enough to be worked out." to
@@ -105,6 +110,19 @@ private val FIXED_MESSAGES: Map<String, Int> = mapOf(
         R.string.ai_runtime_set_format,
     "The upper bound must not be below the lower one." to R.string.ai_runtime_bound_order,
     "A vector needs at least two numbers." to R.string.ai_runtime_vector_minimum,
+
+    // 25-F37 (Info): static engine require() messages that reach the AI UI
+    // through AiToolExecutor's exception catch, previously shown verbatim
+    // in English in every locale. Dynamic/platform exception messages are
+    // not tabled (they have no stable canonical form); those still fall
+    // back to the English text.
+    "the vectors must have the same length" to R.string.ai_runtime_vectors_same_length,
+    "a matrix needs at least one row and one column" to R.string.ai_runtime_matrix_minimum,
+    "the matrix dimensions are too large" to R.string.ai_runtime_matrix_too_large,
+    "only a square matrix has a determinant" to R.string.ai_runtime_matrix_determinant_square,
+    "only a square matrix has a characteristic polynomial" to
+        R.string.ai_runtime_matrix_charpoly_square,
+    "only a square matrix has eigenvalues" to R.string.ai_runtime_matrix_eigenvalues_square,
 )
 
 /**
@@ -120,6 +138,13 @@ fun localizedAiRuntimeMessage(message: String): String {
     val resource = FIXED_MESSAGES[message]
     if (resource != null) return stringResource(resource)
 
+    VARIABLE_MISMATCH.matchEntire(message)?.let {
+        return stringResource(
+            R.string.ai_runtime_variable_mismatch,
+            it.groupValues[1],
+            it.groupValues[2],
+        )
+    }
     API_KEY_MISSING.matchEntire(message)?.let {
         return stringResource(R.string.ai_runtime_api_key_missing, it.groupValues[1])
     }

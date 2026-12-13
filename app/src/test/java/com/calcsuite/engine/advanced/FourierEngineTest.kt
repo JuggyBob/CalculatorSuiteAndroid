@@ -70,9 +70,48 @@ class FourierEngineTest {
         assertEquals(1.0, transform.frequencyResolution, 1e-12)
         // The samples are one full cycle of a wave, so the second bin is the
         // strong one, at a frequency of one cycle per unit.
-        val strongest = transform.bins.maxByOrNull { it.magnitude }!!
+        val strongest = transform.bins.maxByOrNull { it.amplitude }!!
         assertEquals(1, strongest.index)
         assertEquals(1.0, strongest.frequency, 1e-12)
+    }
+
+    @Test fun aSineWaveReportsItsTrueAmplitude() {
+        // 09-13: [0, 1, 0, -1] is a sine of amplitude 1 sampled at quarter
+        // points; |X_1|/n alone would report 0.5.
+        val sine = FourierEngine.transform(doubleArrayOf(0.0, 1.0, 0.0, -1.0), 1.0)
+        assertEquals(1.0, sine.bins[1].amplitude, 1e-12)
+        // The negative-frequency mirror bin carries the same amplitude.
+        assertEquals(1.0, sine.bins[3].amplitude, 1e-12)
+
+        val louder = FourierEngine.transform(doubleArrayOf(0.0, 2.0, 0.0, -2.0), 1.0)
+        assertEquals(2.0, louder.bins[1].amplitude, 1e-12)
+
+        // 1 + sin: the DC and sine components have the same true amplitude.
+        val withDc = FourierEngine.transform(doubleArrayOf(1.0, 2.0, 1.0, 0.0), 1.0)
+        assertEquals(1.0, withDc.bins[0].amplitude, 1e-12)
+        assertEquals(1.0, withDc.bins[1].amplitude, 1e-12)
+    }
+
+    @Test fun dcAndNyquistAmplitudesAreNotDoubled() {
+        // 09-13: DC and Nyquist live in a single bin, so they keep |X_k|/n.
+        val constant = FourierEngine.transform(doubleArrayOf(1.0, 1.0, 1.0, 1.0), 1.0)
+        assertEquals(1.0, constant.bins[0].amplitude, 1e-12)
+        val alternating = FourierEngine.transform(doubleArrayOf(1.0, -1.0, 1.0, -1.0), 1.0)
+        assertEquals(1.0, alternating.bins[2].amplitude, 1e-12)
+    }
+
+    @Test fun aHighFrequencyTermDoesNotAliasIntoTheConstantTerm() {
+        // 09-14: cos(64x) has mean zero. The old hard-coded 64-panel rule
+        // sampled it as the constant 1 at every node and reported a
+        // constant term of 1.
+        val constantOnly = FourierEngine.series(parse("cos(64*x)"), "x", 2 * PI, 0)!!
+        assertEquals(0.0, constantOnly.a0, 1e-6)
+
+        val withHarmonics = FourierEngine.series(parse("cos(64*x)"), "x", 2 * PI, 3)!!
+        assertEquals(0.0, withHarmonics.a0, 1e-6)
+        for (coefficient in withHarmonics.cosine + withHarmonics.sine) {
+            assertEquals(0.0, coefficient, 1e-6)
+        }
     }
 
     @Test fun theFastAndTheDirectTransformsAgree() {

@@ -97,41 +97,62 @@ object AiImageLoader {
             is CappedRead.Bytes -> read.bytes
         }
 
-        val mediaType = AiImage.mediaTypeOf(raw)
-            ?: return Result.Failed(
-                "That picture is not a JPEG, PNG or WebP file, so it cannot be read.",
-            )
+        // 25-F19: HEIC/AVIF/GIF/BMP pictures are not refused up front. The
+        // bytes are decoded below (BitmapFactory reads them where the
+        // platform supports the format) and always re-encoded as JPEG, so
+        // no provider is ever sent the original format, and a format the
+        // device cannot decode fails as a decode failure instead.
+        // The orientation is read from the bytes already in memory, so the
+        // file is not opened a second time and the same cap applies here too.
+        val transform = readOrientationTransform(raw)
+        val scaled = resize(raw, transform)
 
-        // The rotation is read from the bytes already in memory, so the file
-        // is not opened a second time and the same cap applies here too.
-        val rotation = readRotation(raw)
-        val scaled = resize(raw, rotation)
-
+        // 25-F32 (Low): a picture still over the byte cap after resizing is
+        // too large, not undecodable; the two failures now say so apart.
         return when (scaled) {
-            null -> Result.Failed("That picture could not be decoded.")
-            else -> Result.Ready(scaled)
+            is ResizeOutcome.Ready -> Result.Ready(scaled.image)
+            ResizeOutcome.TooLarge ->
+                Result.Failed("That picture is too large to send even after resizing.")
+            ResizeOutcome.Undecodable -> Result.Failed("That picture could not be decoded.")
         }
     }
+
+    /**
+     * The turn a picture needs, as (clockwise degrees, flip horizontally
+     * first). Every EXIF orientation is one of these two operations: a
+     * vertical flip is a horizontal flip followed by 180 degrees, TRANSPOSE
+     * is a horizontal flip followed by 270 degrees, and TRANSVERSE a
+     * horizontal flip followed by 90 degrees. 25-F20: the mirrored
+     * orientations (front-camera pictures) were previously dropped.
+     *
+     * Kept free of Android types so the mapping can be unit-tested.
+     */
+    internal fun orientationTransform(orientation: Int): Pair<Float, Boolean> =
+        when (orientation) {
+            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> 0f to true
+            ExifInterface.ORIENTATION_ROTATE_180 -> 180f to false
+            ExifInterface.ORIENTATION_FLIP_VERTICAL -> 180f to true
+            ExifInterface.ORIENTATION_TRANSPOSE -> 270f to true
+            ExifInterface.ORIENTATION_ROTATE_90 -> 90f to false
+            ExifInterface.ORIENTATION_TRANSVERSE -> 90f to true
+            ExifInterface.ORIENTATION_ROTATE_270 -> 270f to false
+            else -> 0f to false
+        }
 
     /**
      * The way the picture has to be turned.
      *
      * The camera records it, so the picture is read back the right way up.
      */
-    private fun readRotation(raw: ByteArray): Int = try {
-        ExifInterface(ByteArrayInputStream(raw)).getAttributeInt(
-            ExifInterface.TAG_ORIENTATION,
-            ExifInterface.ORIENTATION_NORMAL,
-        ).let { orientation ->
-            when (orientation) {
-                ExifInterface.ORIENTATION_ROTATE_90 -> 90
-                ExifInterface.ORIENTATION_ROTATE_180 -> 180
-                ExifInterface.ORIENTATION_ROTATE_270 -> 270
-                else -> 0
-            }
-        }
+    private fun readOrientationTransform(raw: ByteArray): Pair<Float, Boolean> = try {
+        orientationTransform(
+            ExifInterface(ByteArrayInputStream(raw)).getAttributeInt(
+                ExifInterface.TAG_ORIENTATION,
+                ExifInterface.ORIENTATION_NORMAL,
+            ),
+        )
     } catch (e: Exception) {
-        0
+        0f to false
     }
 
     /**
@@ -140,21 +161,35 @@ object AiImageLoader {
      * The picture is saved as a JPEG, which every provider reads, and the
      * quality is kept high so that small symbols and handwriting survive.
      */
-    private fun resize(raw: ByteArray, rotation: Int): AiImage? {
+    /** Why a resize can end without an image (25-F32). */
+    private sealed interface ResizeOutcome {
+        data class Ready(val image: AiImage) : ResizeOutcome
+        data object Undecodable : ResizeOutcome
+        data object TooLarge : ResizeOutcome
+    }
+
+    private fun resize(raw: ByteArray, transform: Pair<Float, Boolean>): ResizeOutcome {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(raw, 0, raw.size, bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return ResizeOutcome.Undecodable
 
+        val (degrees, flipHorizontal) = transform
         // The picture is first made small enough to decode, and then to the
-        // size that is sent.
-        val sample = sampleSize(bounds.outWidth, bounds.outHeight)
+        // size that is sent. A turned picture costs a second full-size
+        // bitmap copy, so it is sampled one step smaller (25-F32).
+        val sample = sampleSize(bounds.outWidth, bounds.outHeight, degrees != 0f || flipHorizontal)
         val options = BitmapFactory.Options().apply { inSampleSize = sample }
-        val decoded = BitmapFactory.decodeByteArray(raw, 0, raw.size, options) ?: return null
-
-        val turned = if (rotation == 0) {
+        val decoded = BitmapFactory.decodeByteArray(raw, 0, raw.size, options)
+            ?: return ResizeOutcome.Undecodable
+        val turned = if (degrees == 0f && !flipHorizontal) {
             decoded
         } else {
-            val matrix = Matrix().apply { postRotate(rotation.toFloat()) }
+            // Flip first, then turn: postScale followed by postRotate applies
+            // the rotation after the mirror (25-F20).
+            val matrix = Matrix().apply {
+                if (flipHorizontal) postScale(-1f, 1f)
+                if (degrees != 0f) postRotate(degrees)
+            }
             val turned = Bitmap.createBitmap(
                 decoded,
                 0,
@@ -185,22 +220,29 @@ object AiImageLoader {
         final.compress(Bitmap.CompressFormat.JPEG, QUALITY, out)
         if (out.size() > MAX_BYTES) {
             final.recycle()
-            return null
+            return ResizeOutcome.TooLarge
         }
         val bytes = out.toByteArray()
         final.recycle()
-        if (bytes.isEmpty()) return null
-        return AiImage(bytes, AiImage.JPEG)
+        if (bytes.isEmpty()) return ResizeOutcome.Undecodable
+        return ResizeOutcome.Ready(AiImage(bytes, AiImage.JPEG))
     }
 
-    /** How much the picture is made smaller before it is decoded. */
-    private fun sampleSize(width: Int, height: Int): Int {
+    /**
+     * How much the picture is made smaller before it is decoded. The loop
+     * leaves the decoded long side below 2*MAX_SIDE; a picture that still
+     * has to be turned gets one extra halving (25-F32), because the turn
+     * copies the whole decoded bitmap — decoding a 3200px square picture
+     * and rotating it held ~80MB at once on low-RAM phones.
+     */
+    internal fun sampleSize(width: Int, height: Int, needsTurn: Boolean = false): Int {
         var sample = 1
         var longest = maxOf(width, height)
         while (longest / 2 >= MAX_SIDE) {
             longest /= 2
             sample *= 2
         }
+        if (needsTurn) sample *= 2
         return sample
     }
 }

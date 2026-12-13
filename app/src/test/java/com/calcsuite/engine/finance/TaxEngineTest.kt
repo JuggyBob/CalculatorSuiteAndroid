@@ -184,11 +184,14 @@ class TaxEngineTest {
     }
 
     @Test
-    fun extractedReceiptUsesTaxAsTheResidual() {
+    fun extractedReceiptRoundsTaxAndUsesNetAsTheResidual() {
+        // Same convention as the multi-rate overload: gross and tax rounded
+        // HALF_UP (tax 0.025 -> 0.03), net is the residual (0.12). The old
+        // single-rate convention rounded the net instead (0.13 / 0.02).
         val exact = okBreakdown(TaxEngine.extractTax(BigDecimal("0.15"), BigDecimal("20")))
         val receipt = TaxEngine.settleReceipt(exact)
-        assertMoney("0.13", receipt.net)
-        assertMoney("0.02", receipt.tax)
+        assertMoney("0.12", receipt.net)
+        assertMoney("0.03", receipt.tax)
         assertMoney("0.15", receipt.gross)
         assertMoney(receipt.gross.toPlainString(), receipt.net.add(receipt.tax), "receipt reconciles")
     }
@@ -213,6 +216,37 @@ class TaxEngineTest {
             "component rows reconcile",
         )
         assertMoney(receipt.gross.toPlainString(), receipt.net.add(receipt.totalTax), "receipt reconciles")
+    }
+
+    @Test
+    fun singleAndMultiRateReceiptsSettleTheSameCent() {
+        // 2.01 at 20%: exact net 1.675, exact tax 0.335. Both overloads must
+        // settle to net 1.67 / tax 0.34 (tax rounded HALF_UP, net residual);
+        // the single-rate path used to give 1.68 / 0.33.
+        val single = TaxEngine.settleReceipt(
+            okBreakdown(TaxEngine.extractTax(BigDecimal("2.01"), BigDecimal("20"))),
+        )
+        val multi = TaxEngine.settleReceipt(
+            okMulti(TaxEngine.extractComponents(BigDecimal("2.01"), listOf("VAT" to BigDecimal("20")))),
+        )
+        assertMoney("1.67", single.net)
+        assertMoney("0.34", single.tax)
+        assertMoney(single.net.toPlainString(), multi.net, "net parity")
+        assertMoney(single.tax.toPlainString(), multi.totalTax, "tax parity")
+        assertMoney(single.gross.toPlainString(), multi.gross, "gross parity")
+
+        // Add-direction parity: net 1.005 at 0.5% (tax 0.005025, gross
+        // 1.010025) settles to net 1.00 / tax 0.01 through both APIs.
+        val singleAdded = TaxEngine.settleReceipt(
+            okBreakdown(TaxEngine.addTax(BigDecimal("1.005"), BigDecimal("0.5"))),
+        )
+        val multiAdded = TaxEngine.settleReceipt(
+            okMulti(TaxEngine.addComponents(BigDecimal("1.005"), listOf("VAT" to BigDecimal("0.5")))),
+        )
+        assertMoney("1.00", singleAdded.net)
+        assertMoney("0.01", singleAdded.tax)
+        assertMoney(singleAdded.net.toPlainString(), multiAdded.net, "added net parity")
+        assertMoney(singleAdded.tax.toPlainString(), multiAdded.totalTax, "added tax parity")
     }
 
     @Test

@@ -33,4 +33,7 @@
     <string name="explain_datetime_age_formula">âge exact = années, mois et jours accomplis entre les deux dates\ntotaux = jours / semaines / mois écoulés exacts</string>
     <string name="explain_datetime_interval_formula">intervalle calendaire = années / mois / jours entiers entre les dates\ntemps écoulé total = jours / heures / minutes / secondes exacts</string>
     <string name="explain_datetime_datemath_formula">calendaire : ajoutez d\'abord les années/mois, puis les semaines/jours/l\'heure\najustement jour/mois : min(jour, dernier jour du mois visé)</string>
+    <string name="explain_datetime_month_end_note">Les mois sont comptés par jour du mois : un mois commençant le 29, 30 ou 31 ne se termine que lorsque ce jour du mois est atteint à nouveau, donc du 31 janvier au 28 février, 0 mois écoulé (28 jours).</string>
+    <string name="explain_datetime_interval_note_dst">"Les heures sont traitées comme des valeurs locales sans fuseau horaire, donc un changement d'heure d'été dans l'intervalle n'est pas appliqué (un jour de printemps compte comme 24 heures, pas 23)."</string>
+    <string name="explain_datetime_datemath_note_start_gap">"L'heure locale de début %1$s n'existe pas en %2$s pendant le trou du passage à l'heure d'été ; elle a été résolue vers l'avant lors du calcul de la comparaison entre durée écoulée et durée fixe."</string>
 </resources>

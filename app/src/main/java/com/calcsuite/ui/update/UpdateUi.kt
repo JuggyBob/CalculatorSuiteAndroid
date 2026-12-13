@@ -41,11 +41,21 @@ import com.calcsuite.ui.components.InfoNote
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.SettingRow
 import com.calcsuite.ui.screens.SettingsToggleRow
+import com.calcsuite.updater.AppVersion
 import com.calcsuite.updater.NoteBlock
 import com.calcsuite.updater.NoteSpan
+import com.calcsuite.updater.SafeLinks
 import com.calcsuite.updater.ReleaseInfo
 import com.calcsuite.updater.ReleaseNotes
 import com.calcsuite.updater.formatPublishedAt
+
+/**
+ * The release page address to actually offer, or null when it cannot be
+ * opened safely (28-F8). Buttons are shown only for a validated github.com
+ * https address, never merely because the string is non-empty: a dead
+ * button that silently does nothing is worse than no button.
+ */
+internal fun validReleasePageUrl(url: String): String? = SafeLinks.releasePageUrl(url)
 
 /**
  * The card in the settings that checks for a new release.
@@ -65,6 +75,11 @@ fun UpdateCard(
     modifier: Modifier = Modifier,
     checkOnStart: Boolean? = null,
     onSetCheckOnStart: (Boolean) -> Unit = {},
+    /**
+     * Why installing the ready package last failed (28-F6). Shown beside
+     * Install without replacing the Ready state; null shows nothing.
+     */
+    installProblem: String? = null,
 ) {
     SectionCard(modifier = modifier, title = stringResource(R.string.update_card_title)) {
         if (checkOnStart != null) {
@@ -133,10 +148,10 @@ fun UpdateCard(
                     onClick = onDownload,
                     emphasised = true,
                 )
-                if (state.release.htmlUrl.isNotEmpty()) {
+                validReleasePageUrl(state.release.htmlUrl)?.let { pageUrl ->
                     ActionButton(
                         stringResource(R.string.update_open_release_page),
-                        onClick = { onOpenReleasePage(state.release.htmlUrl) },
+                        onClick = { onOpenReleasePage(pageUrl) },
                     )
                 }
             }
@@ -147,6 +162,14 @@ fun UpdateCard(
                     onClick = onInstall,
                     emphasised = true,
                 )
+                // 28-F6: an install refusal is shown here, beside Install,
+                // instead of replacing Ready and stranding the download.
+                installProblem?.let { problem ->
+                    InfoNote(
+                        localizedUpdateMessage(problem),
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                }
                 InfoNote(stringResource(R.string.update_install_permission_note))
             }
 
@@ -155,10 +178,10 @@ fun UpdateCard(
                     stringResource(R.string.update_no_package_note),
                     tint = MaterialTheme.colorScheme.tertiary,
                 )
-                if (state.release.htmlUrl.isNotEmpty()) {
+                validReleasePageUrl(state.release.htmlUrl)?.let { pageUrl ->
                     ActionButton(
                         stringResource(R.string.update_open_release_page),
-                        onClick = { onOpenReleasePage(state.release.htmlUrl) },
+                        onClick = { onOpenReleasePage(pageUrl) },
                     )
                 }
             }
@@ -168,6 +191,15 @@ fun UpdateCard(
                     localizedUpdateMessage(state.message),
                     tint = MaterialTheme.colorScheme.error,
                 )
+                // 28-F8: the failure named a release whose version could not
+                // be read and sent the person to its page; offer that page
+                // here (validated) instead of leaving it unreachable.
+                state.release?.let { validReleasePageUrl(it.htmlUrl) }?.let { pageUrl ->
+                    ActionButton(
+                        stringResource(R.string.update_open_release_page),
+                        onClick = { onOpenReleasePage(pageUrl) },
+                    )
+                }
             }
 
             else -> Unit
@@ -195,9 +227,17 @@ fun AboutDialog(
     onInstall: () -> Unit,
     onOpenReleasePage: (String) -> Unit,
     onDismiss: () -> Unit,
-    onNeverShowAgain: (() -> Unit)? = null,
+    // 28-F9 (Low): the former onNeverShowAgain parameter was deleted. It
+    // defaulted to null and the only caller never passed it, so the button
+    // was unreachable; durable suppression lives on the startup dialog's
+    // Cancel + "don't show again" checkbox instead.
     /** The primary action when a newer release can be downloaded. */
     downloadLabel: String? = null,
+    /**
+     * Why installing the ready package last failed (28-F6). Shown beside
+     * the Ready text; null shows nothing.
+     */
+    installProblem: String? = null,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -214,7 +254,14 @@ fun AboutDialog(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 val latest = release?.version?.text
-                if (latest != null) {
+                // 28-F7: a cached release that is not newer than the installed
+                // app (the app was updated out of band since it was read)
+                // must not pose as the latest release. A fresh UpToDate
+                // state keeps the normal header below the state text.
+                val installedParsed = AppVersion.parse(installedVersion)
+                val cachedNotNewer = fromCache && release?.version != null &&
+                    installedParsed != null && release.version <= installedParsed
+                if (latest != null && !cachedNotNewer) {
                     val published = formatPublishedAt(release.publishedAt)
                     Text(
                         if (published != null) {
@@ -225,9 +272,24 @@ fun AboutDialog(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                } else {
+                } else if (cachedNotNewer) {
                     Text(
-                        stringResource(R.string.update_latest_release_unreadable),
+                        stringResource(R.string.update_up_to_date),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                } else {
+                    // 28-F7: nothing was ever read in this process (Idle)
+                    // is not a failed read; only say unreadable after a
+                    // check actually failed to produce a release.
+                    Text(
+                        stringResource(
+                            if (state is UpdateUiState.Idle) {
+                                R.string.update_status_idle
+                            } else {
+                                R.string.update_latest_release_unreadable
+                            },
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -276,6 +338,16 @@ fun AboutDialog(
                     )
                     else -> Unit
                 }
+                // 28-F6: keep an install refusal visible without losing Ready.
+                if (state is UpdateUiState.Ready) {
+                    installProblem?.let { problem ->
+                        Text(
+                            localizedUpdateMessage(problem),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                }
 
                 if (release != null && release.body.isNotBlank()) {
                     Text(
@@ -294,9 +366,15 @@ fun AboutDialog(
                 // The release page lives in the scrollable body rather than in
                 // the button row: that leaves the fixed-height button slot with
                 // only the two short actions, which always fit on one line.
-                if (release != null && release.htmlUrl.isNotEmpty()) {
+                // 28-F8: a failure that read a release (for example an
+                // unreadable version) offers that release's page, validated,
+                // rather than only a possibly older cached release's.
+                val pageUrl = validReleasePageUrl(
+                    ((state as? UpdateUiState.Failed)?.release ?: release)?.htmlUrl.orEmpty(),
+                )
+                if (pageUrl != null) {
                     TextButton(
-                        onClick = { onOpenReleasePage(release.htmlUrl) },
+                        onClick = { onOpenReleasePage(pageUrl) },
                         modifier = Modifier.align(Alignment.End),
                     ) {
                         Text(
@@ -325,6 +403,14 @@ fun AboutDialog(
                     onClick = onInstall,
                 )
                 is UpdateUiState.UpToDate -> Unit
+                // 28-F13: while Checking the button says so and is disabled,
+                // mirroring UpdateCard, instead of looking live and doing
+                // nothing (and clearing the startup-prompt flag).
+                is UpdateUiState.Checking -> ActionButton(
+                    stringResource(R.string.update_checking),
+                    onClick = onCheck,
+                    enabled = false,
+                )
                 else -> ActionButton(
                     stringResource(R.string.update_check_for_updates),
                     onClick = onCheck,
@@ -337,15 +423,6 @@ fun AboutDialog(
             // actions wrap onto a second line instead of being clipped; each
             // label may wrap to two lines with an ellipsis as a final fallback.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (onNeverShowAgain != null) {
-                    TextButton(onClick = onNeverShowAgain) {
-                        Text(
-                            stringResource(R.string.update_never_show_again),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
                 TextButton(onClick = onDismiss) {
                     Text(
                         stringResource(R.string.update_close),
@@ -373,6 +450,11 @@ fun StartupUpdateDialog(
     onUpdate: () -> Unit,
     onCancel: () -> Unit,
     onDismiss: () -> Unit,
+    // 28-F11 (Low): a newer release with no installable package still
+    // prompts; its confirm action opens the release page instead of
+    // offering a download that cannot exist.
+    canInstall: Boolean = true,
+    onOpenReleasePage: (() -> Unit)? = null,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -444,12 +526,21 @@ fun StartupUpdateDialog(
             }
         },
         confirmButton = {
-            ActionButton(
-                stringResource(R.string.update_startup_update),
-                onClick = onUpdate,
-                emphasised = true,
-                modifier = Modifier.testTag("update_startup_update_button"),
-            )
+            if (canInstall) {
+                ActionButton(
+                    stringResource(R.string.update_startup_update),
+                    onClick = onUpdate,
+                    emphasised = true,
+                    modifier = Modifier.testTag("update_startup_update_button"),
+                )
+            } else if (onOpenReleasePage != null) {
+                ActionButton(
+                    stringResource(R.string.update_open_release_page),
+                    onClick = onOpenReleasePage,
+                    emphasised = true,
+                    modifier = Modifier.testTag("update_startup_update_button"),
+                )
+            }
         },
         dismissButton = {
             ActionButton(

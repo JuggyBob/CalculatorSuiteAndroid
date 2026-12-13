@@ -3,6 +3,7 @@ package com.calcsuite.engine.datetime
 import com.calcsuite.core.CalcResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -226,6 +227,49 @@ class DateMathEngineTest {
         val result = value(DateMathEngine.apply(start, DateMathEngine.Shift()))
         assertEquals(start, result.result)
         assertTrue(result.notes.any { it.contains("zero") })
+    }
+
+    @Test
+    fun zeroShiftInADstGapReturnsTheStartWithAStartGapNote() {
+        // 2024-03-10T02:30 does not exist in America/New_York (spring
+        // forward). A zero shift must still return the start exactly, with
+        // a note saying the start was resolved forward only for the
+        // elapsed-time comparison.
+        val start = LocalDateTime.of(2024, 3, 10, 2, 30)
+        val result = value(
+            DateMathEngine.apply(start, DateMathEngine.Shift(), zone = ZoneId.of("America/New_York")),
+        )
+        assertEquals(start, result.result)
+        assertEquals(Duration.ZERO, result.elapsed)
+        assertTrue(result.notes.any { it.contains("start local time") && it.contains("does not exist") })
+        assertTrue(result.notes.any { it.contains("zero") })
+    }
+
+    @Test
+    fun shiftFromADstGapStartReportsTheStartGap() {
+        val start = LocalDateTime.of(2024, 3, 10, 2, 30)
+        val result = value(
+            DateMathEngine.apply(
+                start,
+                DateMathEngine.Shift(days = 1),
+                zone = ZoneId.of("America/New_York"),
+            ),
+        )
+        assertEquals(LocalDateTime.of(2024, 3, 11, 2, 30), result.result)
+        assertTrue(result.notes.any { it.contains("start local time") })
+    }
+
+    @Test
+    fun fixedDurationUsesExactArithmetic() {
+        // Plain Long multiplication wrapped silently for huge standalone
+        // fields; exact arithmetic must fail loudly instead.
+        assertThrows(ArithmeticException::class.java) {
+            DateMathEngine.Shift(hours = Long.MAX_VALUE).fixedDuration()
+        }
+        assertEquals(
+            Duration.ofSeconds(86_400L + 3_600L),
+            DateMathEngine.Shift(days = 1, hours = 1).fixedDuration(),
+        )
     }
 
     @Test

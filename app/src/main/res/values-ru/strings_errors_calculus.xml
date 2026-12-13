@@ -78,6 +78,7 @@
     <string name="error_calculus_multi_give_two_bounds">Задайте две пары пределов.</string>
     <string name="error_calculus_multi_give_three_bounds">Задайте три пары пределов.</string>
     <string name="error_calculus_multi_give_curve">Задайте кривую в виде двух функций параметра t.</string>
+    <string name="error_calculus_multi_second_variable_unknown">Вторая переменная «%1$s» не входит в список переменных (%2$s).</string>
     <string name="error_calculus_ode_enter_equation">Введите дифференциальное уравнение.</string>
     <string name="error_calculus_ode_equation_too_long">Уравнение слишком длинное</string>
     <string name="error_calculus_complex_no_value_at_point">Функция не определена в этой точке.</string>
@@ -92,4 +93,5 @@
     <string name="error_calculus_pde_numbers_unacceptable_1d">Числа недопустимы. Проверьте длину, число шагов и время.</string>
     <string name="error_calculus_pde_boundary_unreadable">Не удалось прочитать граничные значения.</string>
     <string name="error_calculus_pde_numbers_unacceptable_2d">Числа недопустимы. Проверьте размер квадрата и число точек сетки.</string>
+    <string name="error_calculus_pde_unstable_scheme">Явная схема неустойчива для этих шагов: %1$s превышает предел устойчивости %2$s. %3$s Уменьшите шаг по времени, используя больше шагов по времени для того же конечного времени, и попробуйте снова.</string>
 </resources>

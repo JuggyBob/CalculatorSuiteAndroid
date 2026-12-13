@@ -175,4 +175,17 @@ class AiCredentialStoreTest {
         )
         assertFalse(AiSettings.DEFAULT.isConfigured)
     }
+
+    // 25-F33 (Low): an envelope that no longer decrypts under the keystore
+    // key must read as "no usable key", not as a saved key.
+    @Test
+    fun canDecryptDistinguishesUsableFromUndecryptableEnvelopes() {
+        val codec = AiCredentialCodec(aesKey())
+        val stored = codec.encrypt(AiProvider.OPENAI.id, "sk-key")!!
+        assertTrue(codec.canDecrypt(stored))
+        assertFalse("a different key cannot read it", AiCredentialCodec(aesKey()).canDecrypt(stored))
+        assertFalse(codec.canDecrypt(null))
+        assertFalse(codec.canDecrypt(""))
+        assertFalse(codec.canDecrypt("not an envelope"))
+    }
 }

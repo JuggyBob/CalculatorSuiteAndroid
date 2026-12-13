@@ -70,6 +70,32 @@ class ElectricalCalculatorsTest {
         assertTrue("the 12 V source is named: $text", text.contains("12"))
     }
 
+    @Test fun seriesPowersUseTheDropTimesCurrentForm() {
+        // I = 1e200 through 5e-101 ohm parts: I-squared overflows, but each
+        // true power drop x I = 5e299 W is finite and must be returned.
+        val result = value(
+            ElectricalCalculators.series(
+                listOf("R1" to dec("5e-101"), "R2" to dec("5e-101")),
+                dec("1e100"),
+            ),
+        )
+        assertEquals("the power in R1 is named", "5.000000E+299 W", row(result, "Power in R1"))
+        assertEquals("the total power is named", "1.000000E+300 W", row(result, "Total power"))
+    }
+
+    @Test fun parallelPowersUseTheVoltageTimesCurrentForm() {
+        // V = 1e200 across 1e200 ohm parts: V-squared overflows, but each
+        // true power V x I = 1e200 W is finite and must be returned.
+        val result = value(
+            ElectricalCalculators.parallel(
+                listOf("R1" to dec("1e200"), "R2" to dec("1e200")),
+                dec("1e200"),
+            ),
+        )
+        assertEquals("the power in R1 is named", "1.000000E+200 W", row(result, "Power in R1"))
+        assertEquals("the total current is named", "2 A", row(result, "Total current"))
+    }
+
     @Test fun aResistorOfZeroResistanceIsRefused() {
         val message = error(
             ElectricalCalculators.series(listOf("R1" to dec("0")), dec("12")),

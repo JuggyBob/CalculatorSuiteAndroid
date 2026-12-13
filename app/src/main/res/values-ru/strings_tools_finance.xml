@@ -154,7 +154,6 @@
     <string name="tools_finance_loan_total_interest_unit">всего процентов</string>
     <string name="tools_finance_loan_step_rate">i = %1$s%% ÷ 100 ÷ %2$d = %3$s за период</string>
     <string name="tools_finance_loan_step_payments">n = %1$d платежей</string>
-    <string name="tools_finance_loan_step_payment">платёж = P × i ÷ (1 − (1 + i)^−n) = %1$s %2$s</string>
     <plurals name="tools_finance_loan_schedule_title">
         <item quantity="one">График амортизации (показана %1$d строка)</item>
         <item quantity="few">График амортизации (показаны %1$d строки)</item>
@@ -198,7 +197,6 @@
     <string name="tools_finance_tax_component_row_label">%1$s (%2$s%%)</string>
     <string name="tools_finance_tax_total_tax">Всего налога</string>
     <string name="tools_finance_tax_combined_rate">Суммарная ставка</string>
-    <string name="tools_finance_tax_extract_note">При выделении введённая сумма считается включающей налог, и чистая сумма вычисляется как net = gross ÷ (1 + rate): налог уже включён в цену.</string>
     <string name="tools_finance_tax_disclaimer_note">Правила налогообложения, льготы и округление различаются по странам и магазинам; инструмент выполняет только расчёты и не является налоговой консультацией.</string>
     <string name="tools_finance_tax_saved_single">%1$s по ставке %2$s%% %3$s</string>
     <string name="tools_finance_tax_saved_added">добавлен налог</string>

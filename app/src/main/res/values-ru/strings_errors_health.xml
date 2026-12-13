@@ -29,7 +29,8 @@
     <!-- Калории -->
     <string name="error_health_calorie_unknown_activity">Неизвестный вид активности</string>
     <string name="error_health_calorie_body_mass_not_positive">Масса тела должна быть больше нуля</string>
-    <string name="error_health_calorie_body_mass_out_of_range">Масса тела должна быть от 20 kg до 400 kg</string>
+    <string name="error_health_calorie_body_mass_out_of_range">Масса тела должна быть от 1 кг до 500 кг</string>
     <string name="error_health_calorie_duration_not_positive">Длительность должна быть больше нуля</string>
     <string name="error_health_calorie_met_not_positive">Значение MET должно быть больше нуля</string>
+    <string name="error_health_bmi_inches_under_twelve">Дюймов должно быть меньше 12</string>
 </resources>

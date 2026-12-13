@@ -12,11 +12,11 @@
     <string name="explain_health_bodyfat_explanation">US Navy circumference regressions (Hodgdon–Beckett). The published constants are defined with measurements in inches, so centimetre inputs are converted (%1$s) before the formula is evaluated.</string>
 
     <!-- Engine-generated prose, resolved at the Compose seam with per-item English fallback -->
-    <string name="explain_health_bmi_note_who" formatted="false">WHO adult classification: underweight below 18.5, healthy range 18.5 – 24.9, overweight 25.0 – 29.9, obesity class 1 at 30.0 – 34.9, class 2 at 35.0 – 39.9, class 3 at 40.0 and above.</string>
+    <string name="explain_health_bmi_note_who" formatted="false">WHO adult classification: underweight below 18.5, healthy range 18.5 – under 25.0, overweight 25.0 – under 30.0, obesity class 1 at 30.0 – under 35.0, class 2 at 35.0 – under 40.0, class 3 at 40.0 and above.</string>
     <string name="explain_health_bmi_note_screening" formatted="false">BMI is a screening measure based on height and mass only; it is not a diagnosis and does not describe body composition.</string>
     <string name="explain_health_bmi_note_minor" formatted="false">The adults-only weight classification does not apply to people under 18. BMI for children and adolescents is interpreted against age- and sex-specific growth charts, which this tool does not implement. The value shown is the same height/mass relationship, without a category.</string>
     <string name="explain_health_bmi_note_band">This value falls in the "%1$s" band (%2$s).</string>
-    <string name="explain_health_bmi_note_boundaries" formatted="false">Category boundaries are applied to the BMI rounded to one decimal place.</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">Category boundaries are applied to the unrounded BMI.</string>
     <string name="explain_health_body_fat_method" formatted="false">US Navy circumference method (Hodgdon–Beckett regressions)</string>
     <string name="explain_health_body_fat_limitation_0" formatted="false">Circumference estimates carry a measurement error of roughly ±3–4 percentage points.</string>
     <string name="explain_health_body_fat_limitation_1" formatted="false">Accuracy differs by sex, age and ethnicity; the regressions were fitted on specific populations.</string>

@@ -97,7 +97,7 @@
     <string name="explain_calculus_pde_kind_heat_description">Heat spreads along a rod. The second difference in space and the first difference in time give the update.</string>
     <string name="explain_calculus_pde_kind_wave_description">A string or a wave travels along a line. The update uses the current value, its two neighbours and the previous value in time.</string>
     <string name="explain_calculus_pde_kind_laplace_description">A steady state with no source. The value at each interior point is the average of its four neighbours.</string>
-    <string name="explain_calculus_pde_kind_poisson_description">A steady state with a source. The value at each interior point is the average of its four neighbours, less the source.</string>
+    <string name="explain_calculus_pde_kind_poisson_description">A steady state with a source. The value at each interior point is the average of its four neighbours, less h²·f/4, where f is the source at that point and h is the grid spacing.</string>
 
     <!-- PDE classification labels and meanings. -->
     <string name="explain_calculus_pde_class_elliptic_label">Elliptic</string>
@@ -128,12 +128,19 @@
     <string name="explain_calculus_pde_step_wave_rest">No initial velocity was given, so the wave starts at rest.</string>
     <string name="explain_calculus_pde_step_wave_velocity">The initial velocity is used in the first step, through the second-order expansion of the solution.</string>
     <string name="explain_calculus_pde_step_boundary">The boundary values %1$s and %2$s are held at the ends at every step, so the boundary conditions are satisfied exactly.</string>
-    <string name="explain_calculus_pde_step_approximation">The result is a numerical approximation; the finite-difference scheme carries a truncation error of order Δx² in space.</string>
+    <string name="explain_calculus_pde_step_approximation">The result is a numerical approximation; the finite-difference scheme carries a truncation error of order Δt in time and Δx² in space (order Δt² in time for the wave equation).</string>
 
     <!-- Two-dimensional PDE working. -->
     <string name="explain_calculus_pde_step_square_grid">The square [0, %1$s]² is divided into %2$d equal parts in each direction, so h = %3$s.</string>
     <string name="explain_calculus_pde_step_average_laplace">At each interior point the equation says the value is the average of the four neighbours.</string>
-    <string name="explain_calculus_pde_step_average_poisson">At each interior point the equation says the value is the average of the four neighbours, less the source at that point.</string>
-    <string name="explain_calculus_pde_step_relaxation">The relaxation was repeated until the largest change between successive sweeps fell below %1$s, after %2$d sweeps.</string>
+    <string name="explain_calculus_pde_step_average_poisson">At each interior point the equation says the value is the average of the four neighbours, less h²·f/4 there (f is the source at that point).</string>
+    <string name="explain_calculus_pde_step_relaxation">The relaxation was repeated until the largest single-point update in a sweep fell below %1$s, after %2$d sweeps.</string>
     <string name="explain_calculus_pde_step_steady_approximation">The result is a numerical approximation of the steady state.</string>
+    <string name="explain_calculus_work_roots_verified">Each bracket is refined by bisection, and a candidate is only kept when the function is actually near zero there — a pole that merely changes sign is not a root.</string>
+    <string name="explain_calculus_work_roots_tangent">Tangent roots (where the graph touches zero without crossing) and roots on a domain edge are looked for separately.</string>
+    <string name="explain_calculus_work_roots_none_resolution">No root was found in this interval at a scan resolution of %1$s — try a wider range, or a narrower interval around a suspected tangent root.</string>
+    <string name="explain_calculus_work_roots_zero_segment">%1$s is zero at every sampled point between %2$s and %3$s (identically zero there), so it is reported by those endpoints, not once per sample.</string>
+    <string name="explain_calculus_work_series_convergence_unknown">Convergence of the infinite series was not determined.</string>
+    <string name="explain_calculus_work_extrema_endpoints_tested">The interval endpoints are also tested and reported when they give the largest or smallest value found.</string>
+    <string name="explain_calculus_work_extrema_found_endpoints">Found %1$d point(s), including endpoint extrema.</string>
 </resources>

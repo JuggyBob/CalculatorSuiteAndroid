@@ -60,7 +60,7 @@ internal fun DateTripleField(
                 label = stringResource(R.string.tools_misc_day),
                 value = day,
                 onValueChange = onDay,
-                modifier = Modifier.fillMaxWidth(0.3f),
+                modifier = Modifier.weight(1f),
                 error = dayError,
                 placeholder = stringResource(R.string.tools_misc_placeholder_day),
                 integerOnly = true,
@@ -69,7 +69,7 @@ internal fun DateTripleField(
                 label = stringResource(R.string.tools_misc_month),
                 value = month,
                 onValueChange = onMonth,
-                modifier = Modifier.fillMaxWidth(0.3f),
+                modifier = Modifier.weight(1f),
                 error = monthError,
                 placeholder = stringResource(R.string.tools_misc_placeholder_month),
                 integerOnly = true,
@@ -78,7 +78,7 @@ internal fun DateTripleField(
                 label = stringResource(R.string.tools_misc_year),
                 value = year,
                 onValueChange = onYear,
-                modifier = Modifier.fillMaxWidth(0.37f),
+                modifier = Modifier.weight(1.2f),
                 error = yearError,
                 placeholder = stringResource(R.string.tools_misc_placeholder_year),
                 integerOnly = true,
@@ -149,6 +149,12 @@ internal fun intFieldError(raw: String, label: String, min: Int, max: Int): Stri
     }
 }
 
+/** Single source of truth for the year range shown by the field errors. */
+internal const val DATE_YEAR_MIN = 1
+internal const val DATE_YEAR_MAX = 9999
+
+internal fun isDateYearInRange(year: Int): Boolean = year in DATE_YEAR_MIN..DATE_YEAR_MAX
+
 /**
  * Reads a day/month/year triple. Returns null while any field is blank,
  * an error for malformed or impossible dates, and the date otherwise.
@@ -170,6 +176,15 @@ internal fun parseDateFields(
         ?: return err(ErrorKind.InvalidInput, stringResource(R.string.tools_misc_error_field_whole_number, what, monthWord))
     val y = parseWholeNumber(year)
         ?: return err(ErrorKind.InvalidInput, stringResource(R.string.tools_misc_error_field_whole_number, what, yearWord))
+    // LocalDate.of accepts year 0 and years > 9999, but the fields display a
+    // "between 1 and 9999" error; gate the result on the same range so the
+    // field error and the computed result never disagree.
+    if (!isDateYearInRange(y)) {
+        return err(
+            ErrorKind.InvalidInput,
+            stringResource(R.string.tools_misc_error_between, yearWord, DATE_YEAR_MIN, DATE_YEAR_MAX),
+        )
+    }
     return AgeEngine.dateOf(y, m, d)
 }
 

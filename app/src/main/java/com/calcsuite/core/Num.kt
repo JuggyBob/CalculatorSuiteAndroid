@@ -23,10 +23,11 @@ import java.util.Locale
  * - Scientific notation with `e`/`E` is accepted (`1.5e-9`).
  *
  * Parsing never consults the display preferences, so choosing a thousands
- * separator (see [ThousandsSeparator]) cannot change how an input is read. The
- * one consequence is that a separator matching your locale's decimal mark (a
- * period where the decimal point is also a period) makes a displayed decimal
- * ambiguous to retype; the app rejects that rather than guess.
+ * separator (see [ThousandsSeparator]) cannot change how an input is read. A
+ * separator matching your locale's decimal mark (a period where the decimal
+ * point is also a period) falls back to the locale grouping at display time
+ * ([ThousandsSeparator.resolve]), so formatted output is never ambiguous to
+ * retype (slice 01 finding 1).
  *
  * ## Formatting
  * Results are rounded to the configured number of significant digits
@@ -68,12 +69,22 @@ object Num {
         } + '\u066C').toSet() - setOf('.', ',', '\'', ' ', '\u00A0', '\u202F')
     }
 
-    /** Maps locale-specific marks onto the `.`/`,` convention used below. */
+    /**
+     * Maps locale-specific marks onto the `.`/`,` convention used below.
+     * Also maps non-ASCII decimal digits (e.g. Arabic-Indic, Devanagari) to
+     * ASCII, U+2212 minus to `-`, and drops thin/ideographic spaces, so a
+     * number produced by a real locale formatter can be typed back in
+     * (slice 01 finding 15).
+     */
     private fun normalizeLocaleMarks(text: String): String = buildString(text.length) {
         for (c in text) {
-            when (c) {
-                in localeDecimalMarks -> append('.')
-                in localeGroupingMarks -> append(',')
+            when {
+                c == '\u2212' -> append('-')
+                c in '\u2000'..'\u200A' || c == '\u3000' -> Unit
+                Character.getType(c) == Character.DECIMAL_DIGIT_NUMBER.toInt() ->
+                    append(('0'.code + Character.digit(c, 10)).toChar())
+                c in localeDecimalMarks -> append('.')
+                c in localeGroupingMarks -> append(',')
                 else -> append(c)
             }
         }
@@ -102,10 +113,21 @@ object Num {
 
         val normalizedMantissa = normalizeMantissa(mantissa) ?: return null
         val exponent = if (exponentPart == null) 0 else {
-            val exp = exponentPart.removePrefix("+")
-            val parsed = exp.toIntOrNull() ?: return null
-            if (parsed < -10_000 || parsed > 10_000) return null
-            parsed
+            // Strictly one optional sign, then ASCII digits only: the old
+            // removePrefix("+") + toIntOrNull() accepted "1e++3" and
+            // "1e+-3" (slice 01 finding 14).
+            var expDigits = exponentPart
+            var expSign = 1
+            if (expDigits.startsWith("-")) {
+                expSign = -1
+                expDigits = expDigits.substring(1)
+            } else if (expDigits.startsWith("+")) {
+                expDigits = expDigits.substring(1)
+            }
+            if (expDigits.isEmpty() || expDigits.any { it !in '0'..'9' }) return null
+            val magnitude = expDigits.toLongOrNull() ?: return null
+            if (magnitude > 10_000L) return null
+            expSign * magnitude.toInt()
         }
         return try {
             var value = BigDecimal(normalizedMantissa)

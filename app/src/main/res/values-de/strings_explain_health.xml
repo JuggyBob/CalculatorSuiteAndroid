@@ -13,11 +13,11 @@
     <string name="explain_health_bodyfat_explanation">Regressionsformeln der US-Navy für Körperumfänge (Hodgdon–Beckett). Die veröffentlichten Konstanten sind für Maße in Zoll definiert, daher werden Zentimeter-Eingaben vor der Auswertung der Formel umgerechnet (%1$s).</string>
 
     <!-- Maschinell erzeugte Prosa, am Compose-Übergang mit englischem Rückfallwert pro Eintrag aufgelöst -->
-    <string name="explain_health_bmi_note_who" formatted="false">WHO-Klassifikation für Erwachsene: Untergewicht unter 18.5, normales Gewicht 18.5 – 24.9, Übergewicht 25.0 – 29.9, Adipositas Grad 1 bei 30.0 – 34.9, Grad 2 bei 35.0 – 39.9, Grad 3 bei 40.0 und darüber.</string>
+    <string name="explain_health_bmi_note_who" formatted="false">WHO-Klassifikation für Erwachsene: Untergewicht unter 18.5, normales Gewicht 18.5 – unter 25.0, Übergewicht 25.0 – unter 30.0, Adipositas Grad 1 bei 30.0 – unter 35.0, Grad 2 bei 35.0 – unter 40.0, Grad 3 bei 40.0 und darüber.</string>
     <string name="explain_health_bmi_note_screening" formatted="false">Der BMI ist ein Screening-Maßwert, der nur auf Körpergröße und Masse beruht; er ist keine Diagnose und beschreibt nicht die Körperzusammensetzung.</string>
     <string name="explain_health_bmi_note_minor" formatted="false">Die nur für Erwachsene geltende Gewichtsklassifikation findet keine Anwendung bei Personen unter 18 Jahren. Der BMI von Kindern und Jugendlichen wird anhand alters- und geschlechtsspezifischer Wachstumskurven interpretiert, die dieses Werkzeug nicht implementiert. Der angezeigte Wert entspricht derselben Beziehung zwischen Körpergröße und Masse, jedoch ohne Kategorie.</string>
     <string name="explain_health_bmi_note_band">Dieser Wert liegt im Bereich „%1$s“ (%2$s).</string>
-    <string name="explain_health_bmi_note_boundaries" formatted="false">Die Kategoriegrenzen werden auf den auf eine Dezimalstelle gerundeten BMI angewendet.</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">Die Kategoriegrenzen werden auf den ungerundeten BMI angewendet.</string>
     <string name="explain_health_body_fat_method" formatted="false">Umfangsmethode der US-Navy (Hodgdon–Beckett-Regressionen)</string>
     <string name="explain_health_body_fat_limitation_0" formatted="false">Schätzungen aus Körperumfängen sind mit einem Messfehler von etwa ±3–4 Prozentpunkten behaftet.</string>
     <string name="explain_health_body_fat_limitation_1" formatted="false">Die Genauigkeit unterscheidet sich nach Geschlecht, Alter und Ethnizität; die Regressionsformeln wurden an spezifischen Populationen angepasst.</string>

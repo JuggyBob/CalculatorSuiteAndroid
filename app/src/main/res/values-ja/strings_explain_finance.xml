@@ -77,4 +77,5 @@
     <string name="explain_finance_unit_price_explanation">すべての商品は比較前に共通の単位（kg あたり、L あたり、1 個あたり、m あたり）に換算されます。割引が先に適用され、最安値の表示は正規化された単価に従い、パッケージの価格には従いません。</string>
     <string name="explain_finance_tip_formula" formatted="false">チップ = 基準額 × チップ% ÷ 100 · 合計 = 請求額 + 税 + チップ</string>
     <string name="explain_finance_currency_formula">換算後の金額 = 金額 × レート(変換先) ÷ レート(変換元)</string>
+    <string name="explain_finance_loan_payoff_less_than_month">1か月未満</string>
 </resources>

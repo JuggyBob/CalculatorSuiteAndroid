@@ -504,6 +504,9 @@ private fun CircuitBuilder(
     val editor = saved.editor
     var confirmClear by remember { mutableStateOf(false) }
     var showExamples by remember { mutableStateOf(false) }
+    // 16-F20: example picked while a circuit is on screen, awaiting the
+    // same replace confirmation presets get.
+    var exampleToApply by remember { mutableStateOf<CircuitExamples.Example?>(null) }
     var solved by remember { mutableStateOf<SolvedCircuit?>(null) }
     // Opening a preset replaces the circuit; the previous solved result must
     // not be shown next to the new preview.
@@ -629,9 +632,18 @@ private fun CircuitBuilder(
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable {
-                                    onSaved(saved.copy(editor = EngineCircuitEditor.replaceCircuit(editor, example.circuit)))
-                                    solved = null
-                                    showExamples = false
+                                    // 16-F20: confirm before replacing a
+                                    // non-empty circuit (preset parity);
+                                    // empty/identical applies directly.
+                                    val currentCircuit = editor.circuit
+                                    if (currentCircuit.isEmpty || currentCircuit == example.circuit) {
+                                        onSaved(saved.copy(editor = EngineCircuitEditor.replaceCircuit(editor, example.circuit)))
+                                        solved = null
+                                        showExamples = false
+                                    } else {
+                                        exampleToApply = example
+                                        showExamples = false
+                                    }
                                 }
                                 .padding(vertical = 6.dp),
                         ) {
@@ -661,6 +673,35 @@ private fun CircuitBuilder(
             },
             confirmButton = {
                 TextButton(onClick = { showExamples = false }) {
+                    Text(stringResource(R.string.tools_electrical_close))
+                }
+            },
+        )
+    }
+
+    exampleToApply?.let { example ->
+        val exampleTitle = localizedText(ElectricalExplanationL10n.example(example.id, "title"), example.title) ?: example.title
+        AlertDialog(
+            onDismissRequest = { exampleToApply = null },
+            modifier = Modifier.testTag("example_replace_dialog"),
+            title = { Text(stringResource(R.string.tools_electrical_preset_replace_title)) },
+            text = {
+                Text(stringResource(R.string.tools_electrical_preset_replace_text, exampleTitle))
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onSaved(saved.copy(editor = EngineCircuitEditor.replaceCircuit(editor, example.circuit)))
+                        solved = null
+                        exampleToApply = null
+                    },
+                    modifier = Modifier.testTag("example_replace_confirm"),
+                ) {
+                    Text(stringResource(R.string.tools_electrical_preset_replace_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { exampleToApply = null }) {
                     Text(stringResource(R.string.tools_electrical_close))
                 }
             },
@@ -733,17 +774,3 @@ private fun ElectricalCalculatorsPanel(args: ToolArgs) {
     }
 }
 
-@Composable
-private fun DotLeader(modifier: Modifier = Modifier) {
-    val colour = MaterialTheme.colorScheme.onSurfaceVariant
-    Canvas(modifier) {
-        val middle = size.height / 2f
-        drawLine(
-            color = colour,
-            start = Offset(0f, middle),
-            end = Offset(size.width, middle),
-            strokeWidth = 2f,
-            pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f, 3.5f)),
-        )
-    }
-}

@@ -1,6 +1,8 @@
 package com.calcsuite.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -17,6 +19,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -177,9 +180,9 @@ object RateParser {
  * service that publishes daily ECB-style rates, and keeps the last successful
  * response in DataStore so the converter works offline.
  */
-class CurrencyRepository(context: Context) {
+class CurrencyRepository internal constructor(private val store: DataStore<Preferences>) {
 
-    private val store = context.appDataStore
+    constructor(context: Context) : this(context.appDataStore)
 
     /** Cached snapshot, or null when the app has never fetched successfully. */
     val cached: Flow<RatesSnapshot?> = store.data.map { prefs ->
@@ -187,6 +190,9 @@ class CurrencyRepository(context: Context) {
         if (json.length > RateLimits.MAX_RESPONSE_CHARS) return@map null
         val fetchedAt = prefs[KEY_RATES_FETCHED] ?: 0L
         RateParser.parse(json, fetchedAt).valueOrNull()
+    }.catch { e ->
+        if (e is CancellationException) throw e
+        emit(null)
     }
 
     /** Fetches fresh rates and stores them on success. */
@@ -199,15 +205,25 @@ class CurrencyRepository(context: Context) {
             )
         } else {
             val result = fetchRates(base)
-            if (result is CalcResult.Ok) {
-                store.edit { prefs ->
-                    prefs[KEY_RATES_JSON] = result.value.toJson()
-                    prefs[KEY_RATES_FETCHED] = result.value.fetchedAtMillis
-                    prefs[KEY_RATES_BASE] = result.value.base
-                }
-            }
-            result
+            if (result is CalcResult.Ok) storeSnapshot(result.value) else result
         }
+    }
+
+    /**
+     * Stores a fetched snapshot. A storage failure is reported as an error
+     * result instead of escaping; cancellation always propagates.
+     */
+    internal suspend fun storeSnapshot(snapshot: RatesSnapshot): CalcResult<RatesSnapshot> = try {
+        store.edit { prefs ->
+            prefs[KEY_RATES_JSON] = snapshot.toJson()
+            prefs[KEY_RATES_FETCHED] = snapshot.fetchedAtMillis
+            prefs[KEY_RATES_BASE] = snapshot.base
+        }
+        ok(snapshot)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        err(ErrorKind.Unavailable, "The exchange rates could not be saved")
     }
 
     private fun RatesSnapshot.toJson(): String {

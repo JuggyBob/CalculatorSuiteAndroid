@@ -7,6 +7,8 @@ import com.calcsuite.core.err
 import com.calcsuite.core.errLocalized
 import com.calcsuite.core.ok
 import java.math.BigDecimal
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 import java.util.TreeMap
 import java.util.TreeSet
 import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
@@ -14,9 +16,10 @@ import com.calcsuite.ui.i18n.EngineErrorKeysAlgebra
 /**
  * Central-tendency statistics over a small data set.
  *
- * A dataset is entered as text: tokens separated by commas, semicolons or line
- * breaks, each parsed with [Num.parseOrNull]. Spaces are grouping separators
- * and therefore stay inside a token ("1 234" is one number).
+ * A dataset is entered as text: tokens separated by semicolons or line
+ * breaks (and by commas too, unless the decimal mark is a comma), each
+ * parsed with [Num.parseOrNull]. Spaces are grouping separators and
+ * therefore stay inside a token ("1 234" is one number).
  */
 object AverageEngine {
 
@@ -42,11 +45,27 @@ object AverageEngine {
     const val MAX_TOKENS = 1_000
 
     /** Splits and parses dataset text. Reports the first token that is not a number. */
-    fun parseDataset(text: String): CalcResult<List<BigDecimal>> {
+    fun parseDataset(text: String): CalcResult<List<BigDecimal>> =
+        parseDataset(
+            text,
+            decimalComma = DecimalFormatSymbols.getInstance(Locale.getDefault()).decimalSeparator == ',',
+        )
+
+    /**
+     * As [parseDataset] with an explicit decimal mark (20-F07). When the
+     * decimal mark is a comma, a comma inside a token is a decimal comma
+     * ("1,5" is one number), so only semicolons and line breaks separate
+     * tokens; otherwise commas separate tokens as before.
+     */
+    fun parseDataset(text: String, decimalComma: Boolean): CalcResult<List<BigDecimal>> {
         if (text.length > MAX_DATASET_CHARS) {
             return err(ErrorKind.InvalidInput, "The data set is too long")
         }
-        val tokens = text.split(',', ';', '\n', '\r', '\t')
+        val tokens = if (decimalComma) {
+            text.split(';', '\n', '\r', '\t')
+        } else {
+            text.split(',', ';', '\n', '\r', '\t')
+        }
             .map { it.trim() }
             .filter { it.isNotEmpty() }
         if (tokens.size > MAX_TOKENS) {

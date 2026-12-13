@@ -339,6 +339,32 @@ class DcSolverTest {
         assertTrue("the floating part should be named: $message", message.isNotBlank())
     }
 
+    @Test fun anOverflowingEquivalentResistanceDoesNotFailASolvableCircuit() {
+        // 12 V across 1e308 + 1e308 ohm: I = 6e-309 A, 6 V across each part,
+        // powers about 3.6e-308 W, all finite. Only R_eq = 2e308 exceeds
+        // Double range, so the solve succeeds with equivalentResistance null
+        // instead of an overflow error.
+        val circuit = Circuit(
+            components = listOf(
+                component("V1", ComponentKind.VOLTAGE_SOURCE, "V1", voltage = "12"),
+                component("R1", ComponentKind.RESISTOR, "R1", resistance = "1e308"),
+                component("R2", ComponentKind.RESISTOR, "R2", resistance = "1e308"),
+                component("GND", ComponentKind.GROUND, "GND"),
+            ),
+            wires = listOf(
+                wire("w1", "V1", 0, "R1", 0),
+                wire("w2", "R1", 1, "R2", 0),
+                wire("w3", "R2", 1, "V1", 1),
+                wire("w4", "V1", 1, "GND", 0),
+            ),
+        )
+        val solution = solve(circuit)
+        assertEquals("no finite equivalent to report", null, solution.equivalentResistance)
+        assertClose("6 V across R1", 6.0, solution.components.getValue("R1").voltage, 1e-6)
+        assertTrue("a positive subnormal-scale current", solution.totalSourceCurrent > 0.0)
+        assertTrue("powers stay finite", solution.totalPowerDissipated.isFinite())
+    }
+
     @Test fun veryHighValueResistorsStillGiveAnAnswer() {
         // Two 10^15 ohm resistors in series carry 6 × 10^-15 A. Their
         // conductance (10^-15 S) must not be mistaken for a singular matrix.

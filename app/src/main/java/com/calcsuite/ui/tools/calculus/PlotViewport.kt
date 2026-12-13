@@ -58,12 +58,24 @@ data class PlotViewport(
          * steeply, and it is never cut off. A little room is left around
          * the points so that the curve does not touch the edge.
          *
+         * 29-16: the visible height is span * heightPx / widthPx, so on a
+         * non-square canvas the span must also cover the y-range scaled
+         * by widthPx / heightPx, otherwise the top and bottom are cropped
+         * although this was supposed to frame every point. Callers on a
+         * square canvas may omit [widthPx]/[heightPx] (aspect 1, the
+         * previous behaviour); the current OdeGraph/ComplexPlaneView
+         * callers are square.
+         *
          * @param points the points to show, as x and y.
          * @param margin the room to leave around them, as a fraction.
+         * @param widthPx canvas width the window will be shown on.
+         * @param heightPx canvas height the window will be shown on.
          */
         fun fitting(
             points: List<Pair<Double, Double>>,
             margin: Double = 0.08,
+            widthPx: Double = 1.0,
+            heightPx: Double = 1.0,
         ): PlotViewport {
             val usable = points.filter { it.first.isFinite() && it.second.isFinite() }
             if (usable.isEmpty()) return Default
@@ -79,12 +91,24 @@ data class PlotViewport(
             }
             val width = highestX - lowestX
             val height = highestY - lowestY
+            // 29-16: finite points can still overflow to an infinite range
+            // (e.g. -1e308 to 1e308); fall back instead of framing infinity.
+            if (!width.isFinite() || !height.isFinite()) return Default
+            val aspect = if (widthPx.isFinite() && heightPx.isFinite() && widthPx > 0.0 && heightPx > 0.0) {
+                widthPx / heightPx
+            } else {
+                1.0
+            }
             // The window has to be at least this big, so that a single point
-            // or a flat line is still visible.
-            val span = max(max(width, height), 1.0) * (1.0 + 2 * margin)
+            // or a flat line is still visible, and wide enough that the
+            // visible height (span / aspect) covers the y-range.
+            val span = max(max(width, height * aspect), 1.0) * (1.0 + 2 * margin)
+            if (!span.isFinite()) return Default
             return PlotViewport(
-                centreX = (lowestX + highestX) / 2,
-                centreY = (lowestY + highestY) / 2,
+                // lowest + range/2, not (lowest + highest) / 2: the latter
+                // overflows to infinity for same-sign extremes near 1e308.
+                centreX = lowestX + width / 2,
+                centreY = lowestY + height / 2,
                 span = span,
             )
         }

@@ -151,4 +151,17 @@ class PrimeEngineTest {
         assertTrue("the message must not promise exactness: $message", !message.contains("exact"))
         assertTrue("the message should mention the primality test: $message", message.contains("primality"))
     }
+
+    @Test
+    fun probablePrimeAboveDeterministicBoundIsNotAnExactFactor() {
+        // 03-10: 2^107 - 1 (33 digits, above the ~3.3 x 10^24 deterministic
+        // bound) is only a strong probable prime, so factorize must not
+        // return it as a proven prime factor.
+        val bigPrime = big("162259276829213363391578010288127")
+        assertTrue(!PrimeEngine.isPrime(bigPrime).proven)
+        val result = PrimeEngine.factorize(bigPrime)
+        assertEquals(ErrorKind.Unavailable, kind(result))
+        val message = (result as CalcResult.Err).error.message
+        assertTrue("the message should say probable prime: $message", message.contains("probable prime"))
+    }
 }

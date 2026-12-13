@@ -15,6 +15,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Functions
+import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
@@ -42,7 +44,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.calcsuite.R
 import com.calcsuite.data.ToolCategory
@@ -65,6 +71,9 @@ import com.calcsuite.ui.i18n.toolTitle
 private sealed interface SearchListRow {
     data class Header(val category: ToolCategory) : SearchListRow
     data class Tool(val tool: ToolDef) : SearchListRow
+
+    /** A synthetic destination (scientific / AI), not a registry tool (27-F5). */
+    data class Destination(val destinationId: String) : SearchListRow
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -73,6 +82,13 @@ fun SearchScreen(
     favorites: Set<String>,
     onBack: () -> Unit,
     onOpenTool: (String) -> Unit,
+    // 27-F5: destinations outside the registry. Defaulted so existing
+    // callers keep compiling; until the host wires them the rows select
+    // but go nowhere (spec in batch-J-misc.md).
+    onOpenScientific: () -> Unit = {},
+    onOpenAi: () -> Unit = {},
+    // 27-F17: result-row favourite toggle (host persists via settings).
+    onToggleFavorite: (String) -> Unit = {},
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
@@ -85,25 +101,35 @@ fun SearchScreen(
     // such as "pourcentage" finds the same tool as English "percent".
     val locale = LocalConfiguration.current.locales[0]
     val labels = localizedSearchLabels()
-    val results: List<ToolDef> = remember(query, locale) {
+    // 27-F5: the scientific and AI destinations take part in the merged
+    // ranked search under synthetic ids (shared with Tools search).
+    val destinationLabels = destinationSearchLabels()
+    val resultIds: List<String> = remember(query, locale) {
         if (query.isBlank()) {
-            ToolRegistry.all
+            ToolRegistry.all.map { it.id }
         } else {
             LocalizedSearch.search(
                 query = query,
                 canonicalIds = ToolRegistry.search(query).map { it.id },
-                allIds = ToolRegistry.all.map { it.id },
-                labels = labels,
-            ).mapNotNull(ToolRegistry::byId)
+                allIds = ToolRegistry.all.map { it.id } +
+                    listOf(SCIENTIFIC_DESTINATION_ID, AI_DESTINATION_ID),
+                labels = labels + destinationLabels,
+            )
         }
     }
     // Build the (optional) category headers up front, deterministically. The
     // old code wrote `lastCategory` while composing items, which LazyColumn can
     // recompose out of order, duplicating or dropping headers.
-    val rows: List<SearchListRow> = remember(results, query.isBlank()) {
+    val rows: List<SearchListRow> = remember(resultIds, query.isBlank()) {
         buildList {
             var lastCategory: ToolCategory? = null
-            for (tool in results) {
+            for (id in resultIds) {
+                if (id == SCIENTIFIC_DESTINATION_ID || id == AI_DESTINATION_ID) {
+                    lastCategory = null
+                    add(SearchListRow.Destination(id))
+                    continue
+                }
+                val tool = ToolRegistry.byId(id) ?: continue
                 if (query.isBlank() && tool.category != lastCategory) {
                     lastCategory = tool.category
                     add(SearchListRow.Header(tool.category))
@@ -143,7 +169,9 @@ fun SearchScreen(
                     .padding(horizontal = 16.dp)
                     // A little shorter than the default, which keeps the touch
                     // target comfortable and the list of results in view.
-                    .heightIn(min = 48.dp, max = 52.dp)
+                    // 27-F22: no max — the field grows with font scale
+                // instead of clipping glyphs inside a 52dp cap.
+                .heightIn(min = 48.dp)
                     .focusRequester(focusRequester),
                 // The count comes from the registry, so it is always the number
                 // of tools the user can actually find.
@@ -170,7 +198,7 @@ fun SearchScreen(
                 singleLine = true,
             )
 
-            if (results.isEmpty()) {
+            if (rows.isEmpty()) {
                 Column(
                     Modifier
                         .fillMaxWidth()
@@ -201,6 +229,7 @@ fun SearchScreen(
                         when (row) {
                             is SearchListRow.Header -> "header:${row.category.id}"
                             is SearchListRow.Tool -> "tool:${row.tool.id}"
+                            is SearchListRow.Destination -> "destination:${row.destinationId}"
                         }
                     }) { row ->
                         when (row) {
@@ -214,6 +243,17 @@ fun SearchScreen(
                                 tool = row.tool,
                                 isFavorite = row.tool.id in favorites,
                                 onClick = { onOpenTool(row.tool.id) },
+                                onToggleFavorite = onToggleFavorite,
+                            )
+                            is SearchListRow.Destination -> DestinationSearchRow(
+                                destinationId = row.destinationId,
+                                onClick = {
+                                    if (row.destinationId == SCIENTIFIC_DESTINATION_ID) {
+                                        onOpenScientific()
+                                    } else {
+                                        onOpenAi()
+                                    }
+                                },
                             )
                         }
                     }
@@ -224,11 +264,74 @@ fun SearchScreen(
 }
 
 @Composable
-fun ToolResultRow(tool: ToolDef, isFavorite: Boolean, onClick: () -> Unit) {
+private fun DestinationSearchRow(destinationId: String, onClick: () -> Unit) {
+    val isScientific = destinationId == SCIENTIFIC_DESTINATION_ID
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickableRow(onClick)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Surface(
+            shape = MaterialTheme.shapes.small,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+            Icon(
+                if (isScientific) Icons.Filled.Functions else Icons.Filled.Psychology,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(8.dp).size(18.dp),
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(
+                    if (isScientific) {
+                        R.string.screen_tools_scientific_title
+                    } else {
+                        R.string.screen_tools_ai_title
+                    },
+                ),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                if (isScientific) {
+                    stringResource(R.string.screen_tools_scientific_description)
+                } else {
+                    stringResource(
+                        R.string.screen_tools_ai_description,
+                        stringResource(R.string.screen_tools_ai_arrow),
+                    )
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+fun ToolResultRow(
+    tool: ToolDef,
+    isFavorite: Boolean,
+    onClick: () -> Unit,
+    onToggleFavorite: (String) -> Unit = {},
+) {
+    val titleText = toolTitle(tool)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickableRow(onClick)
+            // 27-F17: keep the favourite button reachable as its own
+            // action (CategoryScreen pattern) instead of merging it
+            // into the row's click semantics.
+            .semantics(mergeDescendants = false) {
+                contentDescription = titleText
+            }
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -245,27 +348,32 @@ fun ToolResultRow(tool: ToolDef, isFavorite: Boolean, onClick: () -> Unit) {
             )
         }
         Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(toolTitle(tool), style = MaterialTheme.typography.titleSmall)
-                if (isFavorite) {
-                    Icon(
-                        Icons.Filled.Star,
-                        contentDescription = stringResource(R.string.screen_search_favourite_cd),
-                        tint = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier
-                            .padding(start = 6.dp)
-                            .size(13.dp),
-                    )
-                }
-            }
+            Text(
+                toolTitle(tool),
+                style = MaterialTheme.typography.titleSmall,
+                // Already the row's accessible name.
+                modifier = Modifier.clearAndSetSemantics { },
+            )
             Text(
                 toolDescription(tool),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         Pill(categoryLabel(tool.category))
+        // 27-F17: a real toggle (was a decorative star whose tap opened
+        // the tool and whose announcement did nothing).
+        IconButton(onClick = { onToggleFavorite(tool.id) }) {
+            Icon(
+                if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                contentDescription = stringResource(R.string.screen_search_favourite_cd),
+                tint = if (isFavorite) MaterialTheme.colorScheme.tertiary
+                else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+            )
+        }
     }
 }
 

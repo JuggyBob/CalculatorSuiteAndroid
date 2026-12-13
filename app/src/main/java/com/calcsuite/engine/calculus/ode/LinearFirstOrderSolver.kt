@@ -94,7 +94,11 @@ object LinearFirstOrderSolver {
      * solution is only available in quadrature.
      */
     fun particularSolution(p: Node, q: Node, x: String): Node? {
-        val a = OdeParser.numberValue(p) ?: return null
+        // 08-8: P arrives as Neg(Num(1)) for y' - y = x and as a product or
+        // quotient for any other non-unit constant, so the plain-number
+        // reading missed every such case and fell back to a false
+        // "no elementary antiderivative" quadrature form.
+        val a = OdeParser.numericValue(p) ?: return null
         if (a == 0.0) {
             // P = 0, so the equation is y' = Q and the particular solution is
             // simply the integral of Q.
@@ -139,13 +143,21 @@ object LinearFirstOrderSolver {
         var coefficient: Double? = null
         var exponent: Double? = null
         when {
-            q is Node.Mul && q.a is Node.Num && q.b is Node.Fun && q.b.name == "exp" -> {
-                coefficient = q.a.value
+            q is Node.Mul && q.b is Node.Fun && q.b.name == "exp" -> {
+                coefficient = OdeParser.numericValue(q.a) ?: return null
                 exponent = exponentOf(q.b, x) ?: return null
             }
             q is Node.Fun && q.name == "exp" -> {
                 coefficient = 1.0
                 exponent = exponentOf(q, x) ?: return null
+            }
+            q is Node.Neg && q.a is Node.Fun && q.a.name == "exp" -> {
+                coefficient = -1.0
+                exponent = exponentOf(q.a, x) ?: return null
+            }
+            q is Node.Neg && q.a is Node.Mul && q.a.b is Node.Fun && q.a.b.name == "exp" -> {
+                coefficient = -(OdeParser.numericValue(q.a.a) ?: return null)
+                exponent = exponentOf(q.a.b, x) ?: return null
             }
             else -> return null
         }
@@ -169,8 +181,11 @@ object LinearFirstOrderSolver {
     /** The exponent b of `e^(b·x)`, when the tree has that shape. */
     private fun exponentOf(node: Node.Fun, x: String): Double? {
         val argument = node.args.firstOrNull() ?: return null
+        if (argument is Node.Neg && argument.a is Node.Var && argument.a.name.equals(x, ignoreCase = true)) {
+            return -1.0
+        }
         if (argument is Node.Mul && argument.b is Node.Var && argument.b.name.equals(x, ignoreCase = true)) {
-            return (argument.a as? Node.Num)?.value
+            return OdeParser.numericValue(argument.a)
         }
         if (argument is Node.Var && argument.name.equals(x, ignoreCase = true)) return 1.0
         return null

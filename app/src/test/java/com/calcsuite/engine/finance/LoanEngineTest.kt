@@ -281,6 +281,7 @@ class LoanEngineTest {
         assertEquals(1200, result.schedule.size)
         assertFalse(result.scheduleTruncated)
         assertMoney("124.61", result.schedule.last().payment, "final instalment")
+        assertMoney("124.61", result.finalPayment, "final payment field")
         assertMoney("0.00", result.schedule.last().balance, "final balance")
         val principalSum = result.schedule.fold(BigDecimal.ZERO) { acc, row -> acc.add(row.principal) }
         assertMoney("10000.00", principalSum, "sum of principal parts")
@@ -340,11 +341,56 @@ class LoanEngineTest {
     }
 
     @Test
+    fun finalPaymentIsExposedWithoutASchedule() {
+        // The 124.61 balloon instalment must be recoverable from the result
+        // even when no schedule rows were requested (or the schedule was
+        // truncated before the final row).
+        val result = ok(
+            LoanEngine.compute(
+                LoanEngine.LoanInput(
+                    principal = BigDecimal("10000"),
+                    annualRatePct = BigDecimal("5"),
+                    numberOfPayments = 1200,
+                    paymentsPerYear = 12,
+                    includeSchedule = false,
+                ),
+            ),
+        )
+        assertTrue(result.schedule.isEmpty())
+        assertMoney("124.61", result.finalPayment, "final payment without schedule")
+        assertMoney("41.95", result.scheduledPayment, "scheduled payment")
+    }
+
+    @Test
     fun payoffLabelReadsInYearsAndMonths() {
         assertEquals("5 years", LoanEngine.payoffLabel(60, 12))
         assertEquals("30 years", LoanEngine.payoffLabel(360, 12))
         assertEquals("3 years 11 months", LoanEngine.payoffLabel(47, 12))
         assertEquals("1 month", LoanEngine.payoffLabel(1, 12))
+    }
+
+    @Test
+    fun payoffLabelNeverReadsZeroMonthsForAPositiveSubMonthPayoff() {
+        assertEquals("Less than a month", LoanEngine.payoffLabel(1, 52))
+        assertEquals("Less than a month", LoanEngine.payoffLabel(2, 52))
+        assertEquals("Less than a month", LoanEngine.payoffLabel(1, 366))
+        assertEquals("0 months", LoanEngine.payoffLabel(0, 12))
+    }
+
+    @Test
+    fun negativeTermYearsIsRejectedEvenWhenNumberOfPaymentsIsSet() {
+        // 13-8 resolution: strict validation is intentional. numberOfPayments
+        // wins for deriving the term, but a negative termYears is still
+        // invalid input (see LoanInput KDoc).
+        val result = LoanEngine.compute(
+            LoanEngine.LoanInput(
+                principal = BigDecimal("100"),
+                annualRatePct = BigDecimal("5"),
+                termYears = BigDecimal("-1"),
+                numberOfPayments = 12,
+            ),
+        )
+        assertEquals(ErrorKind.InvalidInput, errorKind(result))
     }
 
     @Test

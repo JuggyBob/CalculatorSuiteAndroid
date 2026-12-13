@@ -142,6 +142,7 @@
     <string name="tools_algebra_prime_step_divisor_found">Teiler gefunden: %1$s</string>
     <string name="tools_algebra_prime_select_note">Wählen Sie eine lange Zahl aus, um sie zu kopieren; das Ergebnisfeld hat ebenfalls eine Kopier-Schaltfläche.</string>
     <string name="tools_algebra_prime_formula_explanation">Kleine Faktoren werden durch Probeteilung gefunden; Miller-Rabin beweist die Primzahl-Eigenschaft unter 3.3 × 10^24 und liefert darüber ein sehr starkes Wahrscheinlichkeitsergebnis.</string>
+    <string name="tools_algebra_prime_formula">n ist prim ⇔ es hat genau zwei Teiler: 1 und n</string>
     <string name="tools_algebra_prime_var_miller_rabin">prüft Zeugen a^d mod n, um zusammengesetzte Zahlen auszuschließen</string>
     <string name="tools_algebra_prime_var_proven">wahr, wenn der Test für die gegebene Größe exakt ist</string>
     <string name="tools_algebra_prime_trial_note">Die Faktorisierung verwendet Probeteilung durch Primzahlen bis 1000, gefolgt von Pollards rho-Verfahren mit exakten Prüfungen; das Produkt der angegebenen Faktoren wird mit der Eingabe verglichen.</string>
@@ -179,6 +180,7 @@
     <string name="tools_algebra_random_caption_insecure">java.util.Random — nicht kryptografisch sicher</string>
     <string name="tools_algebra_random_all_values">Alle Werte</string>
     <string name="tools_algebra_random_formula_explanation">Ganze Zahlen werden gleichmäßig aus dem (optional nach Parität gefilterten) Bereich gezogen; Dezimalzahlen gleichmäßig aus dem Raster der gewählten Dezimalstellen.</string>
+    <string name="tools_algebra_random_formula">Wert ⊆ [min, max], beide Endpunkte eingeschlossen</string>
     <string name="tools_algebra_random_var_seed">reproduziert bei java.util.Random dieselbe Liste</string>
     <string name="tools_algebra_random_var_secure">java.security.SecureRandom, geeignet für Geheimnisse</string>
 
@@ -301,6 +303,11 @@
     <string name="tools_algebra_modes">Modi</string>
     <string name="tools_algebra_none_unique">keine (alle Werte sind eindeutig)</string>
     <string name="tools_algebra_value_weight_row">Wert %1$d × Gewicht</string>
+    <string name="tools_algebra_average_formula_mean">Mittelwert = Σxᵢ ÷ n</string>
+    <string name="tools_algebra_average_formula_weighted">gewichtetes Mittel = Σ(xᵢ·wᵢ) ÷ Σwᵢ</string>
+    <string name="tools_algebra_average_formula_median">Median = mittlerer Wert der sortierten Liste (Mittelwert der beiden mittleren Werte, wenn n gerade ist)</string>
+    <string name="tools_algebra_average_formula_mode">Modus = Wert(e) mit der höchsten Häufigkeit</string>
+    <string name="tools_algebra_average_formula_geometric">geometrisches Mittel = (x₁ × x₂ × … × xₙ)^(1/n)</string>
     <string name="tools_algebra_average_note">Trennen Sie Zahlen durch Kommas, Semikolons oder Zeilenumbrüche. Leerzeichen innerhalb einer Zahl werden als Tausendertrennzeichen behandelt (1 234 = 1234).</string>
     <plurals name="tools_algebra_average_saved">
         <item quantity="one">%1$s von %2$d Wert</item>

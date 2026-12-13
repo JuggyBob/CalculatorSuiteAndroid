@@ -78,6 +78,7 @@
     <string name="error_calculus_multi_give_two_bounds">Donnez deux paires de bornes.</string>
     <string name="error_calculus_multi_give_three_bounds">Donnez trois paires de bornes.</string>
     <string name="error_calculus_multi_give_curve">Donnez la courbe sous forme de deux fonctions du paramètre t.</string>
+    <string name="error_calculus_multi_second_variable_unknown">La deuxième variable \"%1$s\" ne fait pas partie des variables (%2$s).</string>
     <string name="error_calculus_ode_enter_equation">Saisissez une équation différentielle.</string>
     <string name="error_calculus_ode_equation_too_long">L\'équation est trop longue</string>
     <string name="error_calculus_complex_no_value_at_point">La fonction n\'a pas de valeur en ce point.</string>
@@ -91,4 +92,5 @@
     <string name="error_calculus_pde_numbers_unacceptable_1d">Les nombres ne sont pas acceptables. Vérifiez la longueur, le nombre de pas et le temps.</string>
     <string name="error_calculus_pde_boundary_unreadable">Les valeurs aux limites n\'ont pas pu être lues.</string>
     <string name="error_calculus_pde_numbers_unacceptable_2d">Les nombres ne sont pas acceptables. Vérifiez la taille du carré et le nombre de points de la grille.</string>
+    <string name="error_calculus_pde_unstable_scheme">Le schéma explicite est instable pour ces pas : %1$s dépasse la limite de stabilité %2$s. %3$s Réduire le pas de temps en utilisant plus de pas de temps pour le même temps final, puis réessayer.</string>
 </resources>

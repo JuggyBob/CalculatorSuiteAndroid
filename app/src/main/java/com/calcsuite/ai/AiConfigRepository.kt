@@ -110,6 +110,15 @@ internal class AiCredentialCodec(private val key: SecretKey) {
         }
     }
 
+    /**
+     * 25-F33 (Low): true when [stored] decrypts to a non-blank key under
+     * this codec's key. A present-but-undecryptable envelope (keystore key
+     * evicted or invalidated) otherwise looked exactly like a usable key:
+     * hasKey was a prefix match, so settings showed a saved key while every
+     * solve failed generically on an empty key.
+     */
+    fun canDecrypt(stored: String?): Boolean = decrypt(stored).isNotBlank()
+
     private companion object {
         const val TRANSFORMATION = "AES/GCM/NoPadding"
     }
@@ -117,6 +126,12 @@ internal class AiCredentialCodec(private val key: SecretKey) {
 
 /** Pure projection from persisted settings to [AiSettings], used by [AiConfigRepository]. */
 internal object AiConfigState {
+
+    /**
+     * The preference key holding one provider's own model name (25-F23):
+     * a model chosen for one provider is never offered to another.
+     */
+    fun modelKeyName(providerId: String): String = "ai_model_$providerId"
     fun settings(providerId: String?, model: String?, credential: String?): AiSettings {
         val provider = providerId?.let { AiProvider.byId(it) } ?: AiProvider.OPENAI
         return AiSettings(
@@ -151,9 +166,25 @@ class AiCredentialStore(context: Context) {
     private val store = context.aiDataStore
     private val codec: AiCredentialCodec by lazy { AiCredentialCodec(secretKey()) }
 
-    /** Whether a key is saved for the provider. */
+    /**
+     * 25-F33 (Low): whether [stored] is this provider's envelope AND still
+     * decrypts under the keystore key. A keystore-key failure while
+     * building the codec counts as not usable, not as a crash.
+     */
+    internal fun isUsable(providerId: String, stored: String?): Boolean {
+        if (!AiCredentialEnvelope.matchesProvider(providerId, stored)) return false
+        return try {
+            codec.canDecrypt(stored)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    /** Whether a usable key is saved for the provider (25-F33). */
     fun hasKey(provider: AiProvider): Flow<Boolean> =
-        store.data.map { AiCredentialEnvelope.matchesProvider(provider.id, it[KEY_CREDENTIAL]) }
+        store.data.map { isUsable(provider.id, it[KEY_CREDENTIAL]) }
 
     /**
      * Saves the key for the provider.
@@ -242,10 +273,16 @@ class AiConfigRepository(
 
     /** The provider and the model the user chose. */
     val settings: Flow<AiSettings> = store.data.map { prefs ->
+        val providerId = prefs[KEY_PROVIDER] ?: AiProvider.OPENAI.id
         AiConfigState.settings(
             providerId = prefs[KEY_PROVIDER],
-            model = prefs[KEY_MODEL],
-            credential = prefs[KEY_CREDENTIAL],
+            // 25-F23: the current provider's own model; the single legacy
+            // key is read only as a fallback until it is migrated by
+            // setProvider/setModel below.
+            model = prefs[modelKey(providerId)] ?: prefs[KEY_MODEL],
+            // 25-F33 (Low): an envelope that no longer decrypts must not
+            // count as a saved key in settings either.
+            credential = prefs[KEY_CREDENTIAL]?.takeIf { credentials.isUsable(providerId, it) },
         )
     }.catch { e ->
         if (e is CancellationException) throw e
@@ -254,10 +291,26 @@ class AiConfigRepository(
 
     /** Saves the provider and the model. */
     suspend fun setProvider(provider: AiProvider) =
-        store.edit { it[KEY_PROVIDER] = provider.id }
+        store.edit { prefs ->
+            // 25-F23: migrate the legacy single model onto the provider it
+            // was saved under, then switch. Each provider keeps its own.
+            val legacy = prefs[KEY_MODEL]
+            if (legacy != null) {
+                val previousId = prefs[KEY_PROVIDER] ?: AiProvider.OPENAI.id
+                if (prefs[modelKey(previousId)] == null) {
+                    prefs[modelKey(previousId)] = legacy
+                }
+                prefs.remove(KEY_MODEL)
+            }
+            prefs[KEY_PROVIDER] = provider.id
+        }
 
-    /** Saves the model name. */
-    suspend fun setModel(model: String) = store.edit { it[KEY_MODEL] = model.trim() }
+    /** Saves the model name for the current provider. */
+    suspend fun setModel(model: String) = store.edit { prefs ->
+        val providerId = prefs[KEY_PROVIDER] ?: AiProvider.OPENAI.id
+        prefs[modelKey(providerId)] = model.trim()
+        prefs.remove(KEY_MODEL)
+    }
 
     /** Saves the key for the provider, reporting any failure to the caller. */
     suspend fun setApiKey(provider: AiProvider, apiKey: String): CredentialSaveResult =
@@ -271,7 +324,11 @@ class AiConfigRepository(
 
     private companion object {
         val KEY_PROVIDER = stringPreferencesKey("ai_provider")
+        /** The pre-25-F23 single model key, read/migrated for compatibility. */
         val KEY_MODEL = stringPreferencesKey("ai_model")
         val KEY_CREDENTIAL = stringPreferencesKey("ai_credential")
+
+        fun modelKey(providerId: String) =
+            stringPreferencesKey(AiConfigState.modelKeyName(providerId))
     }
 }

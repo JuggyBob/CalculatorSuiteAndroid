@@ -61,8 +61,14 @@ sealed interface UpdateUiState {
     /** A newer version is published, but no package can be chosen for it. */
     data class NoPackage(val release: ReleaseInfo) : UpdateUiState
 
-    /** Something went wrong. The message says what. */
-    data class Failed(val message: String) : UpdateUiState
+    /**
+     * Something went wrong. The message says what.
+     *
+     * [release] is the release behind the failure when one was read
+     * (28-F8), so the release page remains reachable from the failure
+     * state instead of only from a previously cached release.
+     */
+    data class Failed(val message: String, val release: ReleaseInfo? = null) : UpdateUiState
 }
 
 /**
@@ -122,6 +128,15 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     var updatesUiRequest by mutableStateOf(0)
         private set
 
+    /**
+     * Why installing the downloaded package just failed, kept beside the
+     * [UpdateUiState.Ready] state instead of replacing it (28-F6). The
+     * Ready screens show it when the host passes it through; the downloaded
+     * file stays installable either way.
+     */
+    var installProblemMessage by mutableStateOf<String?>(null)
+        private set
+
     /** Marks the startup decision even when offline or another check owns the state. */
     fun skipStartupCheck() {
         startupCheckDone = true
@@ -129,7 +144,12 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         dismissStartupDialog()
     }
 
-    /** Runs at most one startup check in this process, irrespective of the 3 h cache. */
+    /**
+     * Runs at most one startup check in this process, and at most one
+     * automatic network check per [UpdatePromptPolicy.AUTO_CHECK_INTERVAL_MS]
+     * across processes (28-F1). Inside the throttle window no request is
+     * made at all; a manual Settings check bypasses the window entirely.
+     */
     fun beginStartupCheck(online: Boolean): Boolean {
         val eligible = UpdatePromptPolicy.shouldRunStartupCheck(
             enabled = true,
@@ -137,13 +157,49 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
             alreadyDone = startupCheckDone,
             stateIsIdle = _state.value is UpdateUiState.Idle,
         )
-        // Mark before launching: a slow or failed request is never retried just
+        // 28-F12 (Low): mark the attempt only once this evaluation is
+        // actually eligible. An offline or busy (non-Idle) evaluation used
+        // to burn the one attempt for the whole process; the Gate now
+        // re-runs this decision when connectivity returns or the state
+        // falls back to Idle, and only an eligible evaluation consumes it.
+        // Once marked, a slow or failed request is still never retried just
         // because the Activity was recreated.
-        startupCheckDone = true
         if (!eligible) return false
-        startupCheckInitiated = true
-        launchCheck(recordAutomaticCheck = true)
+        startupCheckDone = true
+        viewModelScope.launch {
+            val lastCheckAt = try {
+                cache.lastAutoCheckAt()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A damaged timestamp must not block checks forever.
+                null
+            }
+            if (!UpdatePromptPolicy.shouldAutoCheck(lastCheckAt, System.currentTimeMillis())) {
+                return@launch
+            }
+            // A manual check may have claimed the state while the cache was
+            // read; the startup check only ever runs from Idle.
+            if (_state.value !is UpdateUiState.Idle) return@launch
+            startupCheckInitiated = true
+            launchCheck(recordAutomaticCheck = true)
+        }
         return true
+    }
+
+    /**
+     * Records a successful automatic check. Only called after a release was
+     * actually read (28-F1), so a failed or offline attempt never consumes
+     * the three-hour slot.
+     */
+    private suspend fun markAutoCheckedNow() {
+        try {
+            cache.markAutoChecked()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Diagnostics only: a cache failure must not fail the check.
+        }
     }
 
     fun showStartupDialog(key: String) {
@@ -217,55 +273,78 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     fun check() {
         // A Settings check is always manual, even if it happens to finish a
         // state that began at startup. It must never open the startup dialog.
-        startupCheckInitiated = false
-        launchCheck(recordAutomaticCheck = false)
+        // The flag is cleared only when a check actually launches: a second
+        // tap while Checking must not silently cancel a pending prompt.
+        if (launchCheck(recordAutomaticCheck = false)) {
+            startupCheckInitiated = false
+        }
     }
 
-    private fun launchCheck(recordAutomaticCheck: Boolean) {
-        if (_state.value is UpdateUiState.Checking) return
+    private fun launchCheck(recordAutomaticCheck: Boolean): Boolean {
+        // 28-F6: never clobber a download in progress or a downloaded package
+        // waiting to install. A re-check from Ready would forget the file
+        // reference and strand the download; the person installs it or
+        // starts a fresh flow instead.
+        val current = _state.value
+        if (current is UpdateUiState.Checking ||
+            current is UpdateUiState.Downloading ||
+            current is UpdateUiState.Ready
+        ) {
+            return false
+        }
         _state.value = UpdateUiState.Checking
+        installProblemMessage = null
         viewModelScope.launch {
-            if (recordAutomaticCheck) {
-                try {
-                    cache.markAutoChecked()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    // Diagnostics only: a cache failure must not skip the check.
+            try {
+                val installed = installer.installed()
+                val version = installed.version
+                if (version == null) {
+                    _state.value = UpdateUiState.Failed(
+                        getApplication<Application>().getString(R.string.update_version_unreadable),
+                    )
+                    return@launch
                 }
-            }
-            val installed = installer.installed()
-            val version = installed.version
-            if (version == null) {
-                _state.value = UpdateUiState.Failed(
-                    getApplication<Application>().getString(R.string.update_version_unreadable),
-                )
-                return@launch
-            }
-            when (val result = service.check(version)) {
-                is UpdateCheck.UpToDate -> {
-                    _state.value = UpdateUiState.UpToDate(installed.versionName, result.release)
-                    cacheRelease(result.release)
-                }
-                is UpdateCheck.Available -> {
-                    _state.value = UpdateUiState.Available(result.release, result.asset)
-                    cacheRelease(result.release)
-                }
-                is UpdateCheck.NoInstallableAsset -> {
-                    _state.value = UpdateUiState.NoPackage(result.release)
-                    cacheRelease(result.release)
-                }
-                is UpdateCheck.Unreadable -> {
-                    // A background startup failure is intentionally silent. A
-                    // manual Settings check still reports the localized reason.
-                    _state.value = if (recordAutomaticCheck) {
-                        UpdateUiState.Idle
-                    } else {
-                        UpdateUiState.Failed(result.message)
+                when (val result = service.check(version)) {
+                    is UpdateCheck.UpToDate -> {
+                        _state.value = UpdateUiState.UpToDate(installed.versionName, result.release)
+                        cacheRelease(result.release)
+                        if (recordAutomaticCheck) markAutoCheckedNow()
                     }
+                    is UpdateCheck.Available -> {
+                        _state.value = UpdateUiState.Available(result.release, result.asset)
+                        cacheRelease(result.release)
+                        if (recordAutomaticCheck) markAutoCheckedNow()
+                    }
+                    is UpdateCheck.NoInstallableAsset -> {
+                        _state.value = UpdateUiState.NoPackage(result.release)
+                        cacheRelease(result.release)
+                        if (recordAutomaticCheck) markAutoCheckedNow()
+                    }
+                    is UpdateCheck.Unreadable -> {
+                        // A background startup failure is intentionally silent. A
+                        // manual Settings check still reports the localized reason,
+                        // with the release attached when one was read (28-F8).
+                        _state.value = if (recordAutomaticCheck) {
+                            UpdateUiState.Idle
+                        } else {
+                            UpdateUiState.Failed(result.message, result.release)
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // 28-F5: a failure outside the wrapped exception types (for
+                // example while opening the connection) becomes the same
+                // unreadable outcome instead of crashing the launch.
+                _state.value = if (recordAutomaticCheck) {
+                    UpdateUiState.Idle
+                } else {
+                    UpdateUiState.Failed("The newest release could not be read.")
                 }
             }
         }
+        return true
     }
 
     /**
@@ -283,11 +362,20 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
                         _state.value = current.copy(written = written, total = total)
                     }
                 }
+                installProblemMessage = null
                 _state.value = UpdateUiState.Ready(available.release, file)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: DownloadFailure) {
                 _state.value = UpdateUiState.Failed(
                     e.message
                         ?: getApplication<Application>().getString(R.string.update_download_failed),
+                )
+            } catch (e: Exception) {
+                // 28-F5: anything the downloader did not wrap (connection
+                // setup failures) still lands as a readable failure.
+                _state.value = UpdateUiState.Failed(
+                    getApplication<Application>().getString(R.string.update_download_failed),
                 )
             }
         }
@@ -332,8 +420,19 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         is InstallCheck.Unreadable -> InstallOutcome.Refused(check.reason)
     }
 
-    /** Says that something went wrong, so that the screen can show it. */
+    /**
+     * Says that something went wrong, so that the screen can show it.
+     *
+     * With a package downloaded and ready (28-F6) the Ready state is kept:
+     * replacing it with Failed would strand the file with no way back to
+     * Install. The message is kept in [installProblemMessage] for the
+     * Ready screens to show beside the Install action.
+     */
     fun reportProblem(message: String) {
+        if (_state.value is UpdateUiState.Ready) {
+            installProblemMessage = message
+            return
+        }
         _state.value = UpdateUiState.Failed(message)
     }
 

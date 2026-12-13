@@ -41,6 +41,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.FinanceExplanationProse
 import com.calcsuite.ui.i18n.FinanceStepL10n
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -86,13 +87,20 @@ fun TaxToolScreen(args: ToolArgs) {
     val defaultStateName = stringResource(R.string.tools_finance_tax_default_state)
     val defaultCityName = stringResource(R.string.tools_finance_tax_default_city)
 
-    var opId by rememberSaveable { mutableStateOf("add") }
-    var useMultiple by rememberSaveable { mutableStateOf(false) }
-    var amount by rememberSaveable { mutableStateOf("100") }
-    var rate by rememberSaveable { mutableStateOf("10") }
+    var opId by rememberSaveable { mutableStateOf(args.prefill("opId") ?: "add") }
+    var useMultiple by rememberSaveable { mutableStateOf(args.prefill("useMultiple")?.toBooleanStrictOrNull() ?: false) }
+    var amount by rememberSaveable { mutableStateOf(args.prefill("amount") ?: "100") }
+    var rate by rememberSaveable { mutableStateOf(args.prefill("rate") ?: "10") }
     var components by rememberSaveable(stateSaver = ComponentListSaver) {
         mutableStateOf(
-            listOf(
+            buildList {
+                var i = 0
+                while (true) {
+                    val raw = args.prefill("component$i") ?: break
+                    add(ComponentForm.decode(raw))
+                    i++
+                }
+            }.takeIf { it.isNotEmpty() } ?: listOf(
                 ComponentForm(defaultStateName, "5"),
                 ComponentForm(defaultCityName, "2"),
             ),
@@ -349,9 +357,15 @@ fun TaxToolScreen(args: ToolArgs) {
                 copyValue = keyAmount?.let { Num.formatForCopy(it) },
                 onSave = keyAmount?.let { saved ->
                     {
-                        args.onRecord(
+                        args.onRecord.record(
                             savedTitle,
                             fmt.num(saved, precision = maxOf(fmt.precision, 10)),
+                            (listOf(
+                                "opId" to opId,
+                                "useMultiple" to useMultiple.toString(),
+                                "amount" to amount,
+                                "rate" to rate,
+                            ) + components.mapIndexed { i, c -> "component$i" to c.encode() }).toMap(),
                         )
                     }
                 },
@@ -408,9 +422,15 @@ fun TaxToolScreen(args: ToolArgs) {
                 copyValue = keyAmount?.let { Num.formatForCopy(it) },
                 onSave = keyAmount?.let { saved ->
                     {
-                        args.onRecord(
+                        args.onRecord.record(
                             savedTitle,
                             fmt.num(saved, precision = maxOf(fmt.precision, 10)),
+                            (listOf(
+                                "opId" to opId,
+                                "useMultiple" to useMultiple.toString(),
+                                "amount" to amount,
+                                "rate" to rate,
+                            ) + components.mapIndexed { i, c -> "component$i" to c.encode() }).toMap(),
                         )
                     }
                 },

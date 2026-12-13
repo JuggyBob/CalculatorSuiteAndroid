@@ -7,6 +7,7 @@ import java.net.SocketTimeoutException
 import java.net.URL
 import java.net.UnknownHostException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.DisposableHandle
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -56,26 +57,33 @@ class GitHubReleaseClient(
 
     override suspend fun latestRelease(): ReleaseInfo = withContext(Dispatchers.IO) {
         val address = ReleaseParser.latestReleaseUrl(owner, repository)
-        val connection = (URL(address).openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 15_000
-            readTimeout = 20_000
-            setRequestProperty("Accept", "application/vnd.github+json")
-            setRequestProperty("User-Agent", "CalcSuite-Android")
-        }
-        // Leaving the screen cancels the caller's job. Disconnect from the job
-        // itself so a read blocked on a socket is interrupted too, not left to
-        // run until the socket timeout expires.
-        val onCompletion = coroutineContext[Job]?.invokeOnCompletion { connection.disconnect() }
+        // 28-F5: connection creation sits inside the try below. URL
+        // construction or openConnection can fail before the guarded
+        // region instead (malformed host, a non-HTTP connection), and that
+        // failure must be mapped like every other fetch failure.
+        var connection: HttpURLConnection? = null
+        var onCompletion: DisposableHandle? = null
         try {
-            val status = connection.responseCode
+            val conn = (URL(address).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 15_000
+                readTimeout = 20_000
+                setRequestProperty("Accept", "application/vnd.github+json")
+                setRequestProperty("User-Agent", "CalcSuite-Android")
+            }
+            connection = conn
+            // Leaving the screen cancels the caller's job. Disconnect from
+            // the job itself so a read blocked on a socket is interrupted
+            // too, not left to run until the socket timeout expires.
+            onCompletion = coroutineContext[Job]?.invokeOnCompletion { conn.disconnect() }
+            val status = conn.responseCode
             // responseCode is what follows redirects; check where we actually
             // ended up before reading anything from the stream.
-            if (!SafeLinks.isAllowedReleaseHost(connection.url.toString())) {
+            if (!SafeLinks.isAllowedReleaseHost(conn.url.toString())) {
                 throw ReleaseUnavailableException("The release came from an unexpected address.")
             }
             val stream: InputStream? =
-                if (status in 200..299) connection.inputStream else connection.errorStream
+                if (status in 200..299) conn.inputStream else conn.errorStream
             val text = stream?.let { readAll(it, MAX_JSON_BYTES) } ?: ""
             when {
                 status == 404 ->
@@ -104,7 +112,7 @@ class GitHubReleaseClient(
             throw ReleaseUnavailableException("The newest release could not be read.")
         } finally {
             onCompletion?.dispose()
-            connection.disconnect()
+            connection?.disconnect()
         }
     }
 

@@ -38,6 +38,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import java.math.BigDecimal
 import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -65,23 +66,25 @@ fun PercentageToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val context = LocalContext.current
 
-    var modeName by rememberSaveable { mutableStateOf(PercentMode.PercentOf.name) }
+    var modeName by rememberSaveable { mutableStateOf(PercentMode.entries.firstOrNull { it.name == args.prefill("mode") }?.name ?: PercentMode.PercentOf.name) }
     val mode = PercentMode.valueOf(modeName)
-    var percent by rememberSaveable { mutableStateOf("15") }
-    var value by rememberSaveable { mutableStateOf("200") }
-    var wholePart by rememberSaveable { mutableStateOf("50") }
-    var wholeWhole by rememberSaveable { mutableStateOf("200") }
-    var from by rememberSaveable { mutableStateOf("120") }
-    var to by rememberSaveable { mutableStateOf("150") }
-    var finalValue by rememberSaveable { mutableStateOf("132") }
-    var originalPercent by rememberSaveable { mutableStateOf("10") }
-    var wasIncrease by rememberSaveable { mutableStateOf(true) }
-    var base by rememberSaveable { mutableStateOf("100") }
-    var changes by rememberSaveable { mutableStateOf("+10, -10") }
-    var points1 by rememberSaveable { mutableStateOf("5") }
-    var points2 by rememberSaveable { mutableStateOf("7") }
-    var relA by rememberSaveable { mutableStateOf("10") }
-    var relB by rememberSaveable { mutableStateOf("12") }
+    var percent by rememberSaveable { mutableStateOf(args.prefill("percent") ?: "15") }
+    var value by rememberSaveable { mutableStateOf(args.prefill("value") ?: "200") }
+    var wholePart by rememberSaveable { mutableStateOf(args.prefill("wholePart") ?: "50") }
+    var wholeWhole by rememberSaveable { mutableStateOf(args.prefill("wholeWhole") ?: "200") }
+    var from by rememberSaveable { mutableStateOf(args.prefill("from") ?: "120") }
+    var to by rememberSaveable { mutableStateOf(args.prefill("to") ?: "150") }
+    var finalValue by rememberSaveable { mutableStateOf(args.prefill("finalValue") ?: "132") }
+    var originalPercent by rememberSaveable { mutableStateOf(args.prefill("originalPercent") ?: "10") }
+    var wasIncrease by rememberSaveable { mutableStateOf(args.prefill("wasIncrease")?.toBooleanStrictOrNull() ?: true) }
+    var base by rememberSaveable { mutableStateOf(args.prefill("base") ?: "100") }
+    // 20-F07: with a comma decimal mark, commas are decimals, not separators.
+    val decimalComma = fmt.decimalSeparator == ','
+    var changes by rememberSaveable { mutableStateOf(args.prefill("changes") ?: if (decimalComma) "+10; -10" else "+10, -10") }
+    var points1 by rememberSaveable { mutableStateOf(args.prefill("points1") ?: "5") }
+    var points2 by rememberSaveable { mutableStateOf(args.prefill("points2") ?: "7") }
+    var relA by rememberSaveable { mutableStateOf(args.prefill("relA") ?: "10") }
+    var relB by rememberSaveable { mutableStateOf(args.prefill("relB") ?: "12") }
 
     fun num(v: BigDecimal) = fmt.num(v, precision = maxOf(fmt.precision, 10))
     fun parseError(text: String): String? = when {
@@ -359,7 +362,7 @@ fun PercentageToolScreen(args: ToolArgs) {
 
             PercentMode.Successive -> {
                 val start = Num.parseOrNull(base)
-                val parsedChanges = AverageEngine.parseDataset(changes)
+                val parsedChanges = AverageEngine.parseDataset(changes, decimalComma)
                 when {
                     start == null -> PercentOutcome(str(context, R.string.tools_algebra_percentage_final_value), error = str(context, R.string.tools_algebra_percentage_error_starting), formula = "final = base × (1 + c₁ ÷ 100) × (1 + c₂ ÷ 100) × …")
                     parsedChanges is CalcResult.Err -> PercentOutcome(str(context, R.string.tools_algebra_percentage_final_value), error = parsedChanges.error.message, errorL10n = parsedChanges.error.l10n, formula = "final = base × (1 + c₁ ÷ 100) × (1 + c₂ ÷ 100) × …")
@@ -539,7 +542,7 @@ fun PercentageToolScreen(args: ToolArgs) {
                     PercentMode.WhatPercent -> { wholePart = "50"; wholeWhole = "200" }
                     PercentMode.Change -> { from = "120"; to = "150" }
                     PercentMode.Original -> { finalValue = "132"; originalPercent = "10"; wasIncrease = true }
-                    PercentMode.Successive -> { base = "100"; changes = "+10, -10" }
+                    PercentMode.Successive -> { base = "100"; changes = if (decimalComma) "+10; -10" else "+10, -10" }
                     PercentMode.Points -> { points1 = "5"; points2 = "7" }
                     PercentMode.Relative -> { relA = "10"; relB = "12" }
                 }
@@ -566,6 +569,8 @@ fun PercentageToolScreen(args: ToolArgs) {
             ),
             selected = modeName,
             onSelect = { modeName = it },
+            // 20-F03: every segmented row carries its group label.
+            label = stringResource(R.string.tools_algebra_mode),
         )
 
         when (mode) {
@@ -601,8 +606,8 @@ fun PercentageToolScreen(args: ToolArgs) {
                     label = stringResource(R.string.tools_algebra_percentage_changes),
                     value = changes,
                     onValueChange = { changes = it },
-                    placeholder = "+10, -10",
-                    error = when (val parsed = AverageEngine.parseDataset(changes)) {
+                    placeholder = if (decimalComma) "+10; -10" else "+10, -10",
+                    error = when (val parsed = AverageEngine.parseDataset(changes, decimalComma)) {
                         is CalcResult.Err -> localizedEngineError(parsed.error)
                         is CalcResult.Ok -> null
                     },
@@ -634,9 +639,27 @@ fun PercentageToolScreen(args: ToolArgs) {
             copyValue = outcome.raw?.let { Num.formatForCopy(it) },
             onSave = outcome.raw?.let { raw ->
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         savedTitle,
                         outcome.unit?.let { unit -> "${Num.formatForCopy(raw)} $unit" } ?: Num.formatForCopy(raw),
+                        mapOf(
+                            "mode" to modeName,
+                            "percent" to percent,
+                            "value" to value,
+                            "wholePart" to wholePart,
+                            "wholeWhole" to wholeWhole,
+                            "from" to from,
+                            "to" to to,
+                            "finalValue" to finalValue,
+                            "originalPercent" to originalPercent,
+                            "wasIncrease" to wasIncrease.toString(),
+                            "base" to base,
+                            "changes" to changes,
+                            "points1" to points1,
+                            "points2" to points2,
+                            "relA" to relA,
+                            "relB" to relB,
+                        ),
                     )
                 }
             },

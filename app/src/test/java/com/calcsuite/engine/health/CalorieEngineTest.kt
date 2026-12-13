@@ -44,8 +44,8 @@ class CalorieEngineTest {
     @Test
     fun invalidMassAndMetAreRejected() {
         assertEquals(
-            "Body mass must be between 20 kg and 400 kg",
-            error(CalorieEngine.compute(BigDecimal("10"), BigDecimal("30"), BigDecimal("8.0"))),
+            "Body mass must be between 1 kg and 500 kg",
+            error(CalorieEngine.compute(BigDecimal("0.5"), BigDecimal("30"), BigDecimal("8.0"))),
         )
         assertEquals(
             "Body mass must be greater than zero",
@@ -54,6 +54,18 @@ class CalorieEngineTest {
         assertEquals(
             "MET value must be greater than zero",
             error(CalorieEngine.compute(BigDecimal("70"), BigDecimal("30"), BigDecimal.ZERO)),
+        )
+    }
+
+    @Test
+    fun massesOutsideTheOldAdultRangeAreAccepted() {
+        // Aligned with BmiEngine's 1-500 kg: a 19 kg child and a 450 kg adult
+        // get the same linear MET estimate instead of a refusal.
+        assertTrue(
+            CalorieEngine.computeForActivity("yoga", BigDecimal("19"), BigDecimal("60")) is CalcResult.Ok,
+        )
+        assertTrue(
+            CalorieEngine.computeForActivity("yoga", BigDecimal("450"), BigDecimal("60")) is CalcResult.Ok,
         )
     }
 
@@ -89,6 +101,38 @@ class CalorieEngineTest {
         assertEquals(0, CalorieEngine.activity("jump_rope")!!.met.compareTo(BigDecimal("11.0")))
         assertEquals(0, CalorieEngine.activity("yoga")!!.met.compareTo(BigDecimal("2.5")))
         assertEquals(0, CalorieEngine.activity("martial_arts")!!.met.compareTo(BigDecimal("10.3")))
+    }
+
+    @Test
+    fun compendium2024MetValuesForSoccerBasketballTennisAndRowing() {
+        // 2024 Adult Compendium specific codes: soccer casual (15610) 7.0,
+        // basketball game (15040) 8.0, tennis singles (15690) 8.0, rowing
+        // machine stationary ergometer moderate <100 W (02071) 5.0.
+        assertEquals(0, CalorieEngine.activity("soccer")!!.met.compareTo(BigDecimal("7.0")))
+        assertEquals(0, CalorieEngine.activity("basketball")!!.met.compareTo(BigDecimal("8.0")))
+        assertEquals(0, CalorieEngine.activity("tennis")!!.met.compareTo(BigDecimal("8.0")))
+        assertEquals(0, CalorieEngine.activity("rowing_moderate")!!.met.compareTo(BigDecimal("5.0")))
+        // Gross kcal at 70 kg: MET * 3.5 * 70 / 200 * minutes.
+        assertEquals(
+            514.5,
+            value(CalorieEngine.computeForActivity("soccer", BigDecimal("70"), BigDecimal("60"))).grossKcal.toDouble(),
+            0.01,
+        )
+        assertEquals(
+            588.0,
+            value(CalorieEngine.computeForActivity("basketball", BigDecimal("70"), BigDecimal("60"))).grossKcal.toDouble(),
+            0.01,
+        )
+        assertEquals(
+            588.0,
+            value(CalorieEngine.computeForActivity("tennis", BigDecimal("70"), BigDecimal("60"))).grossKcal.toDouble(),
+            0.01,
+        )
+        assertEquals(
+            183.75,
+            value(CalorieEngine.computeForActivity("rowing_moderate", BigDecimal("70"), BigDecimal("30"))).grossKcal.toDouble(),
+            0.01,
+        )
     }
 
     @Test

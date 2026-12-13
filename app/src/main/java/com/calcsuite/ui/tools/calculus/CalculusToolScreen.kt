@@ -113,7 +113,7 @@ fun CalculusToolScreen(args: ToolArgs, tool: CalculusTool) {
     }
     var centre by rememberSaveable { mutableStateOf(args.prefill("centre") ?: "0") }
     var order by rememberSaveable { mutableStateOf(args.prefill("order") ?: "6") }
-    var side by rememberSaveable { mutableStateOf(BothSides) }
+    var side by rememberSaveable { mutableStateOf(limitSideFromPrefill(args.prefill("side"))) }
     var view by remember { mutableStateOf(GraphView.Default) }
 
     val parsed = remember(expression) { CalculusParser.parse(expression) }
@@ -220,6 +220,7 @@ fun CalculusToolScreen(args: ToolArgs, tool: CalculusTool) {
                 onCentre = { centre = it },
                 onOrder = { order = it },
                 expanded = expanded,
+                recordSave = { title, value, values -> args.onRecord.record(title, value, values) },
             )
 
             CalcOperation.SUM -> SumProductPanel(
@@ -270,6 +271,7 @@ fun CalculusToolScreen(args: ToolArgs, tool: CalculusTool) {
             CalcOperation.GRAPH -> GraphPanel(
                 expression = expression,
                 derivativeNode = derivativeNode,
+                variableName = v,
                 lowerLimit = lowerLimit,
                 upperLimit = upperLimit,
                 onLower = { lowerLimit = it },
@@ -297,6 +299,19 @@ fun CalculusToolScreen(args: ToolArgs, tool: CalculusTool) {
 private const val BothSides = "Both sides"
 private const val FromRight = "From right"
 private const val FromLeft = "From left"
+
+/**
+ * The limit side handed over when the tool is opened (Batch F slice 25,
+ * 25-F14). `ToolDestinations` already translates the AI `side` argument
+ * (both/right/left) into these exact words under the `side` prefill key;
+ * anything else falls back to both sides, as before.
+ */
+internal fun limitSideFromPrefill(prefill: String?): String =
+    when (prefill?.trim()?.lowercase()) {
+        "from right" -> FromRight
+        "from left" -> FromLeft
+        else -> BothSides
+    }
 
 // ------------------------------------------------------------------ derivative
 
@@ -692,6 +707,7 @@ private fun TaylorPanel(
     onCentre: (String) -> Unit,
     onOrder: (String) -> Unit,
     expanded: Boolean,
+    recordSave: ((String, String, Map<String, String>) -> Unit)? = null,
 ) {
     FormulaCard(
         formula = "f(x) = f(a) + f′(a)(x−a) + f″(a)/2! (x−a)^2 + f‴(a)/3! (x−a)^3 + …",
@@ -715,11 +731,25 @@ private fun TaylorPanel(
         CalculusEngine.taylor(expression, variable, centre, order)
     }
     val result: SeriesResult? = (taylor as? CalcResult.Ok)?.value
+    val taylorLabel = stringResource(
+        R.string.tools_calculus_taylor_result_label, expression, variable, centre,
+    )
     ResultCard(
-        label = stringResource(
-            R.string.tools_calculus_taylor_result_label, expression, variable, centre,
-        ),
+        label = taylorLabel,
         value = result?.verdict,
+        onSave = if (recordSave != null && result != null) {
+            {
+                recordSave(
+                    taylorLabel, result.verdict,
+                    mapOf(
+                        "expression" to expression, "variable" to variable,
+                        "centre" to centre, "order" to order,
+                    ),
+                )
+            }
+        } else {
+            null
+        },
         error = (taylor as? CalcResult.Err)?.let { localizedEngineError(it) },
         caption = stringResource(R.string.tools_calculus_taylor_example_caption),
     )
@@ -1000,6 +1030,7 @@ private fun ExtremaPanel(
 private fun GraphPanel(
     expression: String,
     derivativeNode: Node?,
+    variableName: String = "x",
     lowerLimit: String,
     upperLimit: String,
     onLower: (String) -> Unit,
@@ -1111,6 +1142,7 @@ private fun GraphPanel(
             CalculusGraph(
                 function = node,
                 derivative = derivativeNode,
+                variableName = variableName,
                 integralArea = if (view.showIntegral && areaFrom != null && areaTo != null) {
                     areaFrom to areaTo
                 } else {

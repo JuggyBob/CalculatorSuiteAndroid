@@ -38,9 +38,6 @@
     <string name="tools_electrical_circuit_caption">Calcolato con le equazioni del circuito</string>
     <string name="tools_electrical_calculate_circuit">Calcola il circuito</string>
     <string name="tools_electrical_stale_notice">Il circuito è stato modificato dopo l\'ultimo calcolo. Calcolalo di nuovo per vedere i nuovi valori.</string>
-    <string name="tools_electrical_parts_title">Componenti</string>
-    <string name="tools_electrical_palette_instructions">Scegli un componente, poi tocca l\'area di disegno per posizionarlo. Tocca un terminale per iniziare un filo, poi tocca il terminale di arrivo.</string>
-    <string name="tools_electrical_every_part_title">Tutti i componenti</string>
     <string name="tools_electrical_hide_values">Nascondi i valori</string>
     <string name="tools_electrical_show_values">Mostra i valori</string>
     <string name="tools_electrical_press_calculate">Premi Calcola il circuito per vedere il risultato.</string>
@@ -144,21 +141,14 @@
     <string name="tools_electrical_ac_with_capacitor">Con un condensatore</string>
 
     <!-- Foglio di modifica del componente -->
-    <string name="tools_electrical_error_resistance_positive">Un resistore deve avere una resistenza maggiore di zero</string>
-    <string name="tools_electrical_name_label">Nome</string>
-    <string name="tools_electrical_switch_label">L\'interruttore</string>
     <string name="tools_electrical_switch_closed">Chiuso</string>
     <string name="tools_electrical_switch_open">Aperto</string>
-    <string name="tools_electrical_value_label">Valore (%1$s)</string>
-    <string name="tools_electrical_power_rating_label">Potenza nominale (W)</string>
     <string name="tools_electrical_now_values">Ora: %1$s V, %2$s A, %3$s W</string>
     <string name="tools_electrical_apply">Applica</string>
-    <string name="tools_electrical_turn">Ruota</string>
     <string name="tools_electrical_delete">Elimina</string>
     <string name="tools_electrical_cancel">Annulla</string>
 
     <!-- Errore del motore e colori delle bande dei resistori -->
-    <string name="tools_electrical_error_third_band_multiplier">La terza banda è il moltiplicatore.</string>
     <string name="tools_electrical_band_black">Nero</string>
     <string name="tools_electrical_band_brown">Marrone</string>
     <string name="tools_electrical_band_red">Rosso</string>
@@ -193,6 +183,10 @@
     <string name="tools_electrical_component_info_cd">Informazioni su %1$s</string>
     <string name="tools_electrical_action_info">Info</string>
     <string name="tools_electrical_action_edit">Modifica</string>
+    <string name="tools_electrical_a11y_move_left">Sposta a sinistra</string>
+    <string name="tools_electrical_a11y_move_right">Sposta a destra</string>
+    <string name="tools_electrical_a11y_move_up">Sposta in alto</string>
+    <string name="tools_electrical_a11y_move_down">Sposta in basso</string>
     <string name="tools_electrical_rotate_45">Ruota di +45°</string>
     <string name="tools_electrical_circuit_canvas_cd">Area di modifica interattiva del circuito</string>
     <string name="tools_electrical_wire_editor_title">Modifica filo %1$s</string>

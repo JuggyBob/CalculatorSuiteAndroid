@@ -77,6 +77,51 @@ class CircuitCodecTest {
         )
     }
 
+    @Test fun structurallyInvalidDocumentsAreRefused() {
+        fun component(id: String, rotation: String = "0") =
+            "c|$id|RESISTOR|R1|0|0|$rotation|100|||true|||"
+        // Duplicate component ids, and an id shared between a part and a wire.
+        assertNull(
+            "duplicate component ids are refused",
+            CircuitCodec.decode("v2\n" + component("R1") + "\n" + component("R1")),
+        )
+        assertNull(
+            "an id shared by a wire and a part is refused",
+            CircuitCodec.decode(
+                "v2\n" + component("R1") + "\nw|R1|R1|0|R1|1|",
+            ),
+        )
+        // Dangling terminal references and out-of-range terminal indices.
+        assertNull(
+            "a wire to a missing component is refused",
+            CircuitCodec.decode("v2\n" + component("R1") + "\nw|w1|R9|0|R1|0|"),
+        )
+        assertNull(
+            "terminal index 9 on a resistor is refused",
+            CircuitCodec.decode("v2\n" + component("R1") + "\nw|w1|R1|9|R1|0|"),
+        )
+        // Rotations outside [0, 360).
+        assertNull(
+            "rotation 360 is refused",
+            CircuitCodec.decode("v2\n" + component("R1", rotation = "360")),
+        )
+        assertNull(
+            "a negative rotation is refused",
+            CircuitCodec.decode("v2\n" + component("R1", rotation = "-90")),
+        )
+        // Encoded length past the persistence cap, components within limits.
+        val oversized = "v2\nc|R1|RESISTOR|" + "x".repeat(250_000) + "|0|0|0|100|||true|||"
+        assertNull("an oversized document is refused", CircuitCodec.decode(oversized))
+    }
+
+    @Test fun legacyQuarterTurnsBeyondOneTurnNormalizeIntoRange() {
+        // v1 quarter-turns = 4 used to migrate to 360 degrees, a rotation
+        // the integrity check rejects; it now wraps to 0.
+        val circuit = CircuitCodec.decode("v1\nc|R1|RESISTOR|R1|0|0|4|100|||true|")
+        assertNotNull("four quarter turns decode", circuit)
+        assertEquals("wrapped to zero degrees", 0.0, circuit!!.component("R1")!!.rotationDegrees, 0.0)
+    }
+
     @Test fun aNameWithTheSeparatorInItIsKept() {
         val circuit = Circuit(
             components = listOf(
@@ -91,6 +136,65 @@ class CircuitCodecTest {
         val read = CircuitCodec.decode(CircuitCodec.encode(circuit))
         assertNotNull("the circuit is read back", read)
         assertEquals("the name is kept", "R1 | special", read!!.component("R1")!!.label)
+    }
+
+    @Test fun labelsAndIdsWithCarriageReturnsAndBreaksRoundTrip() {
+        // A label can hold anything, including a carriage return. The escape
+        // must not leave a raw return behind, because reading splits the
+        // text into lines on returns as well as line feeds; one raw return
+        // would make the whole saved circuit unreadable.
+        val labels = listOf(
+            "R1\rX",
+            "R1\r\nX",
+            "R1\nX",
+            "R1\\rX",
+            "R1\\nX",
+            "back\\slash",
+            "a|b\rc\nd\\e",
+            "\rleading",
+            "trailing\r",
+        )
+        for (label in labels) {
+            val circuit = Circuit(
+                components = listOf(
+                    CircuitComponent(
+                        id = "R1",
+                        kind = ComponentKind.RESISTOR,
+                        label = label,
+                        resistance = java.math.BigDecimal("100"),
+                    ),
+                ),
+            )
+            val read = CircuitCodec.decode(CircuitCodec.encode(circuit))
+            assertNotNull("a circuit with a tricky label is read back", read)
+            assertEquals("the label is kept exactly", label, read!!.component("R1")!!.label)
+            assertEquals("the whole circuit is kept", circuit, read)
+        }
+        // Ids go through the same escape, on components and wire ends alike.
+        val withCrId = Circuit(
+            components = listOf(
+                CircuitComponent(
+                    id = "R\r1",
+                    kind = ComponentKind.RESISTOR,
+                    label = "R1",
+                    resistance = java.math.BigDecimal("100"),
+                ),
+                CircuitComponent(
+                    id = "V1",
+                    kind = ComponentKind.VOLTAGE_SOURCE,
+                    label = "V1",
+                    voltage = java.math.BigDecimal("12"),
+                ),
+            ),
+            wires = listOf(
+                CircuitWire("w\r1", TerminalRef("R\r1", 0), TerminalRef("V1", 0)),
+            ),
+        )
+        assertEquals(
+            "ids with a carriage return are kept",
+            withCrId,
+            CircuitCodec.decode(CircuitCodec.encode(withCrId)),
+        )
     }
 
     @Test fun whereThePartsAreDrawnIsKept() {

@@ -99,6 +99,30 @@ class RandomEngineTest {
     }
 
     @Test
+    fun parityNoteDoesNotClaimExcludedEndpointsCanAppear() {
+        // 03-7: under Even the endpoint 1 can never appear, under Odd the
+        // endpoint 10 cannot; the notes must name the attainable endpoints.
+        val even = integers(big(1), big(10), count = 5, parity = RandomParity.Even, seed = 11)
+        assertTrue(even.notes.any { it.contains("2 and 10 can appear") })
+        assertTrue(even.notes.none { it.contains("1 and 10 can appear") })
+        val odd = integers(big(1), big(10), count = 5, parity = RandomParity.Odd, seed = 11)
+        assertTrue(odd.notes.any { it.contains("1 and 9 can appear") })
+        assertTrue(odd.notes.none { it.contains("1 and 10 can appear") })
+        val any = integers(big(1), big(10), count = 5, seed = 11)
+        assertTrue(any.notes.any { it.contains("1 and 10 can appear") })
+    }
+
+    @Test
+    fun decimalNoteNamesAttainableEndpointsWhenTypedEndpointsAreOffGrid() {
+        // 03-7: 1.001 and 1.099 are not 2-decimal-place values, so the
+        // attainable endpoints are 1.01 and 1.09, not the typed ones.
+        val offGrid = decimals("1.001", "1.099", count = 3, places = 2, seed = 5)
+        assertTrue(offGrid.notes.any { it.contains("1.01") && it.contains("1.09") })
+        assertTrue(offGrid.notes.none { it.contains("both endpoints are inclusive") })
+        val onGrid = decimals("1", "2", count = 3, places = 2, seed = 5)
+        assertTrue(onGrid.notes.any { it.contains("both endpoints are inclusive") })
+    }
+    @Test
     fun parityWithoutAnyCandidateIsRejected() {
         assertEquals(
             ErrorKind.Domain,

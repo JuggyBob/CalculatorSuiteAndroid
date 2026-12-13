@@ -183,4 +183,12 @@
     <string name="explain_advanced_topology_region_disc">以 (%2$s, %3$s) 为圆心、半径为 %1$s 的圆盘</string>
     <string name="explain_advanced_topology_region_half_plane">半平面 %1$s</string>
     <string name="explain_advanced_topology_region_whole_plane">整个平面</string>
+    <string name="explain_advanced_programmer_definition">程序员计算器处理固定宽度的位模式而非普通数值。每个结果都保持在所选字长内，因此运算就像计算机寄存器一样回绕。</string>
+    <string name="explain_advanced_programmer_method">表达式按程序员优先级求值——最松的是 |，其次是 ^、&amp;、移位、+ 与 −、× ÷ %%，最紧的是单目运算 ~ − +。十六进制模式下十六进制字母 a–f 算作数字，0x、0o、0b 前缀可在任何模式下固定字面量的基数。</string>
+    <string name="explain_advanced_programmer_condition_0">除法和取余使用有符号补码读法并向零截断；除以零会报错。</string>
+    <string name="explain_advanced_programmer_condition_1">&gt;&gt; 为算术移位（符号扩展），&gt;&gt;&gt; 为逻辑移位；移位计数按字长取模。</string>
+    <string name="explain_advanced_programmer_step_result">结果模式为 %1$s。</string>
+    <string name="explain_advanced_programmer_step_signed">按有符号 %1$d 位十进制读取为 %2$s。</string>
+    <string name="explain_advanced_programmer_interpretation">同一组比特在不同进制下读法不同：模式是计算机存储的内容，有符号十进制是带符号变量的解释方式。</string>
+    <string name="explain_advanced_programmer_limitations">这里没有分数或浮点数：每个字面量和中间结果都会按字长掩码，因此宽于字长的值会回绕，而不是溢出报错。</string>
 </resources>

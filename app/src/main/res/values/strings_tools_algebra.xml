@@ -142,6 +142,7 @@
     <string name="tools_algebra_prime_step_divisor_found">Divisor found: %1$s</string>
     <string name="tools_algebra_prime_select_note">Select any long number to copy it; the result box also has a copy button.</string>
     <string name="tools_algebra_prime_formula_explanation">Small factors are found by trial division; Miller-Rabin then proves primality below 3.3 × 10^24 and gives a very strong probable-prime answer above it.</string>
+    <string name="tools_algebra_prime_formula">n is prime ⇔ it has exactly two divisors: 1 and n</string>
     <string name="tools_algebra_prime_var_miller_rabin">tests witnesses a^d mod n to rule composites out</string>
     <string name="tools_algebra_prime_var_proven">true when the test is exact for the given size</string>
     <string name="tools_algebra_prime_trial_note">Factorization uses trial division by primes up to 1000 followed by Pollard\'s rho with exact checks; the product of the reported factors is verified against the input.</string>
@@ -179,6 +180,7 @@
     <string name="tools_algebra_random_caption_insecure">java.util.Random — not cryptographically secure</string>
     <string name="tools_algebra_random_all_values">All values</string>
     <string name="tools_algebra_random_formula_explanation">Integers are drawn uniformly from the (optionally parity-filtered) range; decimals are drawn uniformly from the grid of the chosen number of decimal places.</string>
+    <string name="tools_algebra_random_formula">value ⊆ [min, max], both endpoints inclusive</string>
     <string name="tools_algebra_random_var_seed">reproduces the same list for java.util.Random</string>
     <string name="tools_algebra_random_var_secure">java.security.SecureRandom, suitable for secrets</string>
 
@@ -301,6 +303,11 @@
     <string name="tools_algebra_modes">Modes</string>
     <string name="tools_algebra_none_unique">none (all values unique)</string>
     <string name="tools_algebra_value_weight_row">Value %1$d × weight</string>
+    <string name="tools_algebra_average_formula_mean">mean = Σxᵢ ÷ n</string>
+    <string name="tools_algebra_average_formula_weighted">weighted mean = Σ(xᵢ·wᵢ) ÷ Σwᵢ</string>
+    <string name="tools_algebra_average_formula_median">median = middle value of the sorted list (mean of the two middles when n is even)</string>
+    <string name="tools_algebra_average_formula_mode">mode = value(s) with the highest frequency</string>
+    <string name="tools_algebra_average_formula_geometric">geometric mean = (x₁ × x₂ × … × xₙ)^(1/n)</string>
     <string name="tools_algebra_average_note">Separate numbers with commas, semicolons or new lines. Spaces inside a number are treated as digit grouping (1 234 = 1234).</string>
     <plurals name="tools_algebra_average_saved">
         <item quantity="one">%1$s of %2$d value</item>

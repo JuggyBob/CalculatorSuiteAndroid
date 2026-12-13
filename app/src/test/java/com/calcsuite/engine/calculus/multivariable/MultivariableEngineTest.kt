@@ -114,6 +114,22 @@ class MultivariableEngineTest {
         assertEquals(2.0, MultivariableEngine.evaluate(curl!![2], listOf("x", "y", "z"), doubleArrayOf(0.0, 0.0, 0.0))!!, 1e-12)
     }
 
+    @Test fun theCurlDistinguishesAllThreeComponents() {
+        // 08-21: F = (y^2, z^2, x^2) has curl (-2z, -2x, -2y); at (1, 2, 3)
+        // that is (-6, -2, -4). All three components are nonzero and
+        // distinct, so a sign or component-order swap cannot hide behind
+        // the rotation-field case above (whose first two components are 0).
+        val curl = MultivariableEngine.curl(
+            listOf(parse("y^2"), parse("z^2"), parse("x^2")), listOf("x", "y", "z"),
+        ).valueOrNull()
+        assertNotNull(curl)
+        val vars = listOf("x", "y", "z")
+        val at = doubleArrayOf(1.0, 2.0, 3.0)
+        assertEquals(-6.0, MultivariableEngine.evaluate(curl!![0], vars, at)!!, 1e-12)
+        assertEquals(-2.0, MultivariableEngine.evaluate(curl[1], vars, at)!!, 1e-12)
+        assertEquals(-4.0, MultivariableEngine.evaluate(curl[2], vars, at)!!, 1e-12)
+    }
+
     @Test fun theCurlNeedsThreeDimensions() {
         val curl = MultivariableEngine.curl(
             listOf(parse("x"), parse("y")), listOf("x", "y"),

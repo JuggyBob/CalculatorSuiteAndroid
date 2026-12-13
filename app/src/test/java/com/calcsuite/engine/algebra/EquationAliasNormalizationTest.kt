@@ -69,6 +69,23 @@ class EquationAliasNormalizationTest {
 
     // ------------------------------------------------------------------ solving
 
+    @Test fun fractionalRadicandsWithExactRationalRootsAreFolded() {
+        // 04-18: the radicand need not be an integer when the root is an
+        // exact rational.
+        assertEquals(polynomial("1.5"), polynomial("root(27/8, 3)"))
+        assertEquals(polynomial("0.5"), polynomial("cbrt(0.125)"))
+    }
+
+    @Test fun nonTerminatingNegativeDegreeRootsAreRejectedNotRounded() {
+        // 04-18: root(27, -1) = 1/27 does not terminate, so it must be
+        // rejected like pow(3, -1), not silently rounded to 34 digits.
+        // (The terminating root(32, -5) = 0.5 still folds; see above.)
+        val error = failure("root(27, -1)")
+        assertEquals(
+            EngineErrorKeysAlgebra.EQUATION_UNSUPPORTED_FUNCTION,
+            error.error.l10n?.key,
+        )
+    }
     @Test fun quadraticSolvingWorksThroughTheAlias() {
         val canonical = EquationEngine.solveQuadraticEquation("x^2 - 3x + 2 = 0")
         val alias = EquationEngine.solveQuadraticEquation("sqr(x) - 3x + 2 = 0")

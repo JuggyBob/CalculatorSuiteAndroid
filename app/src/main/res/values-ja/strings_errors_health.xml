@@ -27,7 +27,8 @@
     <!-- カロリー -->
     <string name="error_health_calorie_unknown_activity">活動が不明です。</string>
     <string name="error_health_calorie_body_mass_not_positive">体重は 0 より大きくなければなりません。</string>
-    <string name="error_health_calorie_body_mass_out_of_range">体重は 20 kg から 400 kg の間でなければなりません。</string>
+    <string name="error_health_calorie_body_mass_out_of_range">体重は 1 kg から 500 kg の間である必要があります</string>
     <string name="error_health_calorie_duration_not_positive">継続時間は 0 より大きくなければなりません。</string>
     <string name="error_health_calorie_met_not_positive">MET 値は 0 より大きくなければなりません。</string>
+    <string name="error_health_bmi_inches_under_twelve">インチは12未満である必要があります</string>
 </resources>

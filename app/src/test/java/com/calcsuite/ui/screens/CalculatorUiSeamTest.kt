@@ -27,6 +27,22 @@ class CalculatorUiSeamTest {
     private fun screens(name: String): String = File(sourceRoot(), "ui/screens/$name").readText()
 
     @Test
+    fun statusChipDoesNotConsumeTheToolbarRow() {
+        // Device regression (18-8 follow-up): widthIn(min) on the Surface plus
+        // a fillMaxWidth content Box let the DEG/RAD chip expand to the full
+        // toolbar width, pushing the History and fx controls offscreen.
+        val source = screens("CalculatorPanel.kt")
+        val start = source.indexOf("private fun StatusChip(")
+        assertTrue("StatusChip missing", start >= 0)
+        val nextFn = source.indexOf("\nprivate fun ", start + 10)
+        val body = source.substring(start, if (nextFn < 0) source.length else nextFn)
+        assertTrue("chip keeps its 64.dp minimum width", body.contains(".widthIn(min = 64.dp)"))
+        assertFalse(
+            "chip content must not fill the available width",
+            body.contains(".fillMaxWidth()")
+        )
+    }
+    @Test
     fun displayFieldIsFullWidthRightAlignedAndTagged() {
         val source = screens("CalculatorPanel.kt")
         assertTrue("the inner text node must fill the field", source.contains("inner(Modifier.fillMaxWidth())"))
@@ -218,5 +234,96 @@ class CalculatorUiSeamTest {
         assertTrue("expand motion kept", source.contains("expandVertically("))
         assertTrue("slide motion kept", source.contains("slideInVertically("))
         assertTrue("spacer still above the display", source.indexOf("Spacer(Modifier.weight(1f))") < source.indexOf("calc_expr_field"))
+    }
+
+    @Test
+    fun longResultsAndExpressionsShrinkInsteadOfClipping() {
+        val source = screens("CalculatorPanel.kt")
+        // 18-7: the answer is measured and shrunk to one line (ellipsis floor),
+        // and long expressions shrink toward the three-line budget.
+        assertTrue("answer shrink seam", source.contains("CalculatorUiLogic.fitFontScale("))
+        assertTrue("expression shrink seam", source.contains("CalculatorUiLogic.fitFontScaleForLines("))
+        assertTrue("answer stays on one line", source.contains("maxLines = 1"))
+        assertTrue("ellipsis floor instead of a hard clip", source.contains("TextOverflow.Ellipsis"))
+        assertTrue("no mid-value wrap", source.contains("softWrap = false"))
+        assertTrue("measurer is shared with the panel", source.contains("rememberTextMeasurer()"))
+    }
+
+    @Test
+    fun fxAndChipLabelsShrinkOrGrowInsteadOfClipping() {
+        val source = screens("CalculatorPanel.kt")
+        // 18-8: key labels are measured against each key's own width...
+        assertTrue("key label shrink seam", source.contains("MIN_KEY_FONT_SCALE"))
+        assertTrue("key labels measured in a bounded box", source.contains("BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center)"))
+        // ...and the angle chip wraps its content instead of a fixed width.
+        assertTrue("chip grows past 64.dp at large font scales", source.contains("widthIn(min = 64.dp)"))
+        assertFalse("fixed chip width is gone", source.contains(".width(64.dp)"))
+    }
+
+    @Test
+    fun batchFSlice18SeamsHold() {
+        val source = screens("CalculatorPanel.kt")
+        val keyLogic = screens("CalculatorKeyLogic.kt")
+        // 18-2: every expr-mutating path routes through clearTransientAfterInput,
+        // which must drop committedCopy so Copy cannot copy a stale answer.
+        val clearRegion = source.substring(
+            source.indexOf("fun clearTransientAfterInput"),
+            source.indexOf("fun inputPoint"),
+        )
+        assertTrue("18-2 clearTransient drops committedCopy", clearRegion.contains("committedCopy = null"))
+        // 18-11: angle change drops committed result and error.
+        val angleRegion = source.substring(source.indexOf("LaunchedEffect(settings.angleMode)"))
+        assertTrue("18-11 angle effect", angleRegion.contains("committedCopy = null"))
+        assertTrue("18-11 angle effect clears error", angleRegion.contains("errorText = null"))
+        // 18-14: preview is debounced in a LaunchedEffect off the Default dispatcher.
+        assertTrue("18-14 preview effect", source.contains("LaunchedEffect("))
+        assertTrue("18-14 keep-last-preview seam", source.contains("CalculatorUiLogic.isIncompleteExpression"))
+        assertTrue("18-14 off-main evaluation", source.contains("withContext(Dispatchers.Default)"))
+        assertFalse("18-14 synchronous remember preview is gone", source.contains("val livePreview: String? = remember("))
+        // 18-13: selection and IME composition are preserved through the field value.
+        assertTrue("18-13 selection kept", source.contains("selStart = it.selection.min"))
+        assertTrue("18-13 composition kept", source.contains("compStart = it.composition"))
+        assertTrue("18-13 composition rebuilt", source.contains("composition = if (compStart"))
+        // 18-15/18-12/18-16 key behaviours are wired in the panel.
+        assertTrue("18-15 paired insert wired", source.contains("CalculatorKeyLogic.pairedInsert("))
+        assertTrue("18-15 close paren wired", source.contains("CalculatorKeyLogic.closeParen("))
+        assertTrue("18-12 euler wired", source.contains("CalculatorKeyLogic.eulerSnippet("))
+        assertTrue("18-16 unlatch wired", source.contains("CalculatorKeyLogic.shouldUnlatchSecond("))
+        // 18-17: repeated "=" neither records nor re-evaluates; history shows ≈.
+        assertTrue("18-17 record guard wired", source.contains("CalculatorUiLogic.shouldRecordHistory("))
+        assertTrue("18-17 history records the displayed string", source.contains("onRecord(expr, committed"))
+        // 18-18/18-10: memory feedback and bounded storage.
+        assertTrue("18-18 M± feedback", source.contains("addToMemory("))
+        assertTrue("18-18 MR dimmed when empty", source.contains("enabled = memory != \"0\""))
+        assertTrue("18-10 bounded memory store", source.contains("CalculatorUiLogic.formatMemory("))
+        assertTrue("18-10 memory parse", source.contains("CalculatorUiLogic.parseMemory("))
+        assertTrue("18-10 readout ellipsizes", source.contains("overflow = TextOverflow.Ellipsis"))
+        // 18-4: decimal key face matches the inserted engine-syntax dot.
+        assertTrue("18-4 decimal label is the inserted char", source.contains("basicRows(\".\")"))
+        // 18-21: root long-press is announced; the previously unused string is wired.
+        assertTrue("18-21 root cd wired", source.contains("R.string.sci_root_cd"))
+        assertTrue("18-21 long-click label wired", source.contains("onLongClickLabel"))
+        // KeyLogic helpers exist (pure logic behind the seams above).
+        for (helper in listOf("fun backspace(", "fun decimal(", "fun pairedInsert(", "fun closeParen(", "fun eulerSnippet(", "fun shouldUnlatchSecond(")) {
+            assertTrue("missing KeyLogic helper $helper", keyLogic.contains(helper))
+        }
+    }
+
+    @Test
+    fun panelScrollsWhenItsContentExceedsTheWindowHeight() {
+        val source = screens("CalculatorPanel.kt")
+        // 18-9: the below-toolbar content lives in a bounded, bottom-packed
+        // viewport that scrolls instead of clipping the bottom rows.
+        assertTrue("bounded viewport", source.contains("BoxWithConstraints(Modifier.weight(1f).fillMaxWidth())"))
+        assertTrue("viewport scrolls", source.contains("verticalScroll(panelScrollState)"))
+        assertTrue("content bottom-packs when it fits", source.contains("verticalArrangement = Arrangement.Bottom"))
+        assertTrue("viewport at least fills the window when it fits", source.contains("heightIn(min = if (boundedHeight) maxHeight else 0.dp)"))
+        assertTrue("unbounded hosts keep the page scroll", source.contains("maxHeight.value.isFinite()"))
+        // MainScreen applies no imePadding of its own, so the panel must.
+        assertTrue("panel shrinks for the IME", source.contains(".imePadding()"))
+        assertTrue(
+            "the viewport wraps the display",
+            source.indexOf("BoxWithConstraints(Modifier.weight(1f).fillMaxWidth())") < source.indexOf("calc_expr_field"),
+        )
     }
 }

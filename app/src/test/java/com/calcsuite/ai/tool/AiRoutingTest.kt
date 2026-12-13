@@ -169,14 +169,73 @@ class AiRoutingTest {
                 "Find the partial derivative of x^2 + y^2 with respect to x",
             ),
         )
+        // 08-2: secondVariable=y makes this the MIXED partial
+        // d2/dxdy (x^2 + y^2) = 0, not the pure partial 2x.
         assertTrue(
-            "the partial derivative should be 2x but was: ${outcome.headline}",
-            outcome.headline.replace(" ", "").contains("2x"),
+            "the mixed partial derivative should be 0 but was: ${outcome.headline}",
+            outcome.headline.replace(" ", "").contains("0"),
+        )
+    }
+
+    // Batch B AI regressions (25-F1..F4).
+
+    @Test fun aVectorAngleIsReportedInDegreesNotRadians() {
+        val outcome = answer(
+            ready(
+                "advanced.linear_algebra",
+                """{"operation": "angle", "firstVector": "1, 0", "secondVector": "0, 1"}""",
+                "What is the angle between 1, 0 and 0, 1?",
+            ),
+        )
+        assertTrue(
+            "perpendicular vectors should give 90 degrees but was: ${outcome.headline}",
+            outcome.headline.contains("90"),
+        )
+    }
+
+    @Test fun aSystemWithRepeatingDecimalSolutionIsAccepted() {
+        val outcome = answer(
+            ready(
+                "algebra.system",
+                """{"a1": "3", "b1": "0", "c1": "1", "a2": "0", "b2": "1", "c2": "2"}""",
+                "Solve 3x = 1 and y = 2",
+            ),
+        )
+        assertTrue(
+            "the repeating-decimal solution should be accepted but was: ${outcome.headline}",
+            outcome.headline.contains("x ="),
+        )
+    }
+
+    @Test fun leastSquaresUsesThePointsArgument() {
+        val outcome = answer(
+            ready(
+                "advanced.linear_algebra",
+                """{"operation": "least_squares", "points": "0,1; 1,3; 2,5"}""",
+                "Fit a line to the points 0,1; 1,3; 2,5",
+            ),
+        )
+        assertTrue(
+            "the fit through (0,1) (1,3) (2,5) should be y = 2x + 1 but was: ${outcome.headline}",
+            outcome.headline.contains("y = 2x + 1"),
+        )
+    }
+
+    @Test fun anOdeHeadlineStatesItsEvaluationPoint() {
+        val outcome = answer(
+            ready(
+                "calculus.ode",
+                """{"equation": "dy/dx = 2y", "variable": "x", "initialPoint": "0", "initialValue": "1"}""",
+                "Solve dy/dx = 2y with y(0) = 1",
+            ),
+        )
+        assertTrue(
+            "the headline should state where it evaluated but was: ${outcome.headline}",
+            outcome.headline.contains("starting from"),
         )
     }
 
     // -------------------------------------------------------- the algebra
-
     @Test fun aLinearEquationIsWorkedOutByTheEngine() {
         val outcome = answer(
             ready(

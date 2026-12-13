@@ -127,11 +127,64 @@ class GcfLcmEngineTest {
         assertTrue(report.notes.any { it.contains("LCM is 0") })
     }
 
+    // ---- finding 03-4: steps stay truthful when a zero is present -------
+
+    @Test
+    fun analyzeZeroAndOneValueStepsDoNotClaimLcmEqualsValue() {
+        val report = okValue(GcfLcmEngine.analyze(listOf(big("0"), big("12"))))
+        assertEquals(big("12"), report.gcf)
+        assertEquals(BigInteger.ZERO, report.lcm)
+        assertTrue(report.steps.none { it.contains("GCF = LCM") })
+        assertTrue(report.steps.any { it.contains("LCM is 0 by convention") })
+    }
+
+    @Test
+    fun analyzeZeroWithTwoValuesStepsShowSubsetLcmThenConvention() {
+        val report = okValue(GcfLcmEngine.analyze(listOf(big("0"), big("12"), big("18"))))
+        assertEquals(big("6"), report.gcf)
+        assertEquals(BigInteger.ZERO, report.lcm)
+        assertTrue(report.steps.any { it.contains("216 ÷ 6 = 36") })
+        assertTrue(report.steps.none { it.contains("216 ÷ 6 = 0") })
+        assertTrue(
+            report.steps.any {
+                it.contains("All prime powers of the non-zero values") && it.contains("= 36")
+            },
+        )
+        assertTrue(report.steps.none { it.contains("All prime powers") && it.contains("= 0") })
+        assertTrue(report.steps.any { it.contains("LCM is 0 by convention") })
+    }
+
+    @Test
+    fun analyzeZeroWithThreeValuesStepsShowSubsetLcmThenConvention() {
+        val report = okValue(GcfLcmEngine.analyze(listOf(big("0"), big("12"), big("18"), big("24"))))
+        assertEquals(big("6"), report.gcf)
+        assertEquals(BigInteger.ZERO, report.lcm)
+        assertTrue(report.steps.any { it.contains("= 72") })
+        assertTrue(report.steps.none { it.contains("prime powers") && it.contains("= 0") })
+        assertTrue(report.steps.any { it.contains("LCM is 0 by convention") })
+    }
+
+    @Test
+    fun euclidStepsForZeroAndZeroAreUndefinedNotZero() {
+        val steps = GcfLcmEngine.euclidSteps(big("0"), big("0"))
+        assertTrue(steps.none { it.contains("greatest common factor is 0") })
+        assertTrue(steps.any { it.contains("undefined") })
+    }
+
     @Test
     fun analyzeAllZerosIsUndefined() {
         val result = GcfLcmEngine.analyze(listOf(big("0"), big("0")))
         assertEquals(ErrorKind.Undefined, kind(result))
         assertEquals("GCF of 0 and 0 is undefined", message(result))
+    }
+
+    @Test
+    fun analyzeRunningGcfLabelUsesTheRunningValue() {
+        // 03-8: at the second fold the running GCF is gcd(12, 18) = 6, so
+        // the step must read GCF(6, 24), not GCF(18, 24) (whose gcd is 12).
+        val report = okValue(GcfLcmEngine.analyze(listOf(big("12"), big("18"), big("24"))))
+        assertTrue(report.steps.any { it == "GCF(6, 24) folded in: running GCF = 6" })
+        assertTrue(report.steps.none { it == "GCF(18, 24) folded in: running GCF = 6" })
     }
 
     // ---- parsing ------------------------------------------------------------

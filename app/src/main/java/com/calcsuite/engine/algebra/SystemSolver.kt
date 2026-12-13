@@ -2,6 +2,7 @@ package com.calcsuite.engine.algebra
 
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
+import com.calcsuite.core.Num
 import com.calcsuite.core.err
 import com.calcsuite.core.ok
 import java.math.BigDecimal
@@ -276,8 +277,10 @@ object SystemSolver {
         val steps = mutableListOf<String>()
         steps.add("The system: $equation1  and  $equation2")
 
-        val solveFirstForY = first.degreeInY == 1 && first.y.signum() != 0
-        val solveSecondForY = second.degreeInY == 1 && second.y.signum() != 0
+        // An xy term makes the coefficient of y depend on x, so rearranging
+        // such an equation does not give y written in terms of x alone.
+        val solveFirstForY = first.degreeInY == 1 && first.y.signum() != 0 && first.xy.signum() == 0
+        val solveSecondForY = second.degreeInY == 1 && second.y.signum() != 0 && second.xy.signum() == 0
         if (!solveFirstForY && !solveSecondForY) {
             steps.add(
                 "Neither equation can be solved for $variableY on its own, so this " +
@@ -625,66 +628,181 @@ object SystemSolver {
                 ),
             )
         }
-        // Recover the other unknown from an original equation that is linear in
-        // it. The reduced polynomial may be in y when x was eliminated.
-        val linear = if (eliminatedX) {
-            when {
-                first.x.signum() != 0 -> first
-                second.x.signum() != 0 -> second
-                else -> null
-            }
-        } else {
-            when {
-                first.y.signum() != 0 -> first
-                second.y.signum() != 0 -> second
-                else -> null
+        // Recover the other unknown from an original equation. The equation
+        // must be linear in that unknown (no square of it), but a cross term
+        // is allowed: at a known root it only changes the coefficient of the
+        // unknown, worked out for that root below. Setting the unknown to
+        // zero to evaluate the rest would silently drop such a cross term.
+        val recoveryEquations = listOf(first, second).filter { equation ->
+            if (eliminatedX) {
+                equation.x.signum() != 0 && equation.x2.signum() == 0
+            } else {
+                equation.y.signum() != 0 && equation.y2.signum() == 0
             }
         }
-        if (linear == null) {
-            steps.add("Neither equation contains $otherVariable, so $otherVariable is not determined")
+        if (recoveryEquations.isEmpty()) {
+            val hasLinearTerm = if (eliminatedX) {
+                first.x.signum() != 0 || second.x.signum() != 0
+            } else {
+                first.y.signum() != 0 || second.y.signum() != 0
+            }
+            if (!hasLinearTerm) {
+                // 04-4: "no linear term" is not the same as "the other unknown
+                // is absent". It may still appear squared or in a cross term,
+                // in which case it is present (e.g. x^2 + y^2 = 25, y^2 = 9)
+                // and infinitely many solutions must not be claimed. Only when
+                // it is genuinely absent from both equations, and a root of
+                // the reduced equation satisfies both originals, does every
+                // value of it work.
+                val otherAbsent = if (eliminatedX) {
+                    first.x.signum() == 0 && first.x2.signum() == 0 && first.xy.signum() == 0 &&
+                        second.x.signum() == 0 && second.x2.signum() == 0 && second.xy.signum() == 0
+                } else {
+                    first.y.signum() == 0 && first.y2.signum() == 0 && first.xy.signum() == 0 &&
+                        second.y.signum() == 0 && second.y2.signum() == 0 && second.xy.signum() == 0
+                }
+                if (otherAbsent) {
+                    val anyRootWorks = roots.any { root ->
+                        if (eliminatedX) {
+                            satisfiesBoth(first, second, BigDecimal.ZERO, root)
+                        } else {
+                            satisfiesBoth(first, second, root, BigDecimal.ZERO)
+                        }
+                    }
+                    if (!anyRootWorks) {
+                        steps.add(
+                            "No root of the reduced equation satisfies both original equations, " +
+                                "so the system has no real solution",
+                        )
+                        return ok(
+                            SystemAnswer(
+                                method = method,
+                                available = available,
+                                outcome = SystemOutcome.NoRealSolution,
+                                solutions = emptyList(),
+                                steps = steps,
+                                verification = emptyList(),
+                                notes = emptyList(),
+                                message = "No real solution",
+                                equation1 = equation1,
+                                equation2 = equation2,
+                            ),
+                        )
+                    }
+                    steps.add("Neither equation contains $otherVariable, so $otherVariable is not determined")
+                    return ok(
+                        SystemAnswer(
+                            method = method,
+                            available = available,
+                            outcome = SystemOutcome.Infinite,
+                            solutions = emptyList(),
+                            steps = steps,
+                            verification = emptyList(),
+                            notes = listOf("Each root of the reduced equation works for every $otherVariable"),
+                            message = "Infinitely many solutions ($otherVariable is not determined)",
+                            equation1 = equation1,
+                            equation2 = equation2,
+                        ),
+                    )
+                }
+                // The other unknown is present only through a square or a
+                // cross term: fall through to the Unsupported outcome below
+                // instead of claiming it is free.
+            }
+            steps.add(
+                "Neither equation can be solved for $otherVariable on its own, " +
+                    "so this method does not reach the system",
+            )
             return ok(
                 SystemAnswer(
                     method = method,
                     available = available,
-                    outcome = SystemOutcome.Infinite,
+                    outcome = SystemOutcome.Unsupported,
                     solutions = emptyList(),
                     steps = steps,
                     verification = emptyList(),
-                    notes = listOf("Each root of the reduced equation works for every $otherVariable"),
-                    message = "Infinitely many solutions ($otherVariable is not determined)",
+                    notes = emptyList(),
+                    message = "This system is not one the solver reaches",
                     equation1 = equation1,
                     equation2 = equation2,
                 ),
             )
         }
-        val coefficient = if (eliminatedX) linear.x else linear.y
-        val removedTerm = if (eliminatedX) {
-            BivariatePolynomial(x = coefficient)
-        } else {
-            BivariatePolynomial(y = coefficient)
-        }
-        val numerator = linear.minus(removedTerm).negate()
         val solutions = mutableListOf<Pair<BigDecimal, BigDecimal>>()
         for (root in roots) {
-            if (eliminatedX) {
-                val x = numerator.evaluate(BigDecimal.ZERO, root).divide(coefficient, CTX)
-                solutions.add(x to root)
-                steps.add("$variableY = ${plain(round(root))} gives $variableX = ${plain(round(x))}")
-            } else {
-                val y = numerator.evaluate(root, BigDecimal.ZERO).divide(coefficient, CTX)
-                solutions.add(root to y)
-                steps.add("$variableX = ${plain(round(root))} gives $variableY = ${plain(round(y))}")
+            for (equation in recoveryEquations) {
+                if (eliminatedX) {
+                    val coefficient = equation.xy.multiply(root, CTX).add(equation.x, CTX)
+                    if (coefficient.signum() == 0) continue
+                    val rest = equation.y2.multiply(root, CTX).multiply(root, CTX)
+                        .add(equation.y.multiply(root, CTX), CTX)
+                        .add(equation.constant, CTX)
+                    val x = rest.negate().divide(coefficient, CTX)
+                    solutions.add(x to root)
+                    steps.add("$variableY = ${plain(round(root))} gives $variableX = ${plain(round(x))}")
+                } else {
+                    val coefficient = equation.xy.multiply(root, CTX).add(equation.y, CTX)
+                    if (coefficient.signum() == 0) continue
+                    val rest = equation.x2.multiply(root, CTX).multiply(root, CTX)
+                        .add(equation.x.multiply(root, CTX), CTX)
+                        .add(equation.constant, CTX)
+                    val y = rest.negate().divide(coefficient, CTX)
+                    solutions.add(root to y)
+                    steps.add("$variableX = ${plain(round(root))} gives $variableY = ${plain(round(y))}")
+                }
+                break
             }
         }
-        val verification = verify(first, second, solutions, variableX, variableY)
-        steps.addAll(verification)
-        val distinct = solutions.distinct()
+        if (solutions.isEmpty()) {
+            steps.add(
+                "Neither equation can be solved for $otherVariable on its own, " +
+                    "so this method does not reach the system",
+            )
+            return ok(
+                SystemAnswer(
+                    method = method,
+                    available = available,
+                    outcome = SystemOutcome.Unsupported,
+                    solutions = emptyList(),
+                    steps = steps,
+                    verification = emptyList(),
+                    notes = emptyList(),
+                    message = "This system is not one the solver reaches",
+                    equation1 = equation1,
+                    equation2 = equation2,
+                ),
+            )
+        }
+        val candidateVerification = verify(first, second, solutions, variableX, variableY)
+        steps.addAll(candidateVerification)
+        // Never return a pair that putting it back into the equations refutes.
+        val distinct = solutions.filter { (x, y) -> satisfiesBoth(first, second, x, y) }.distinct()
+        if (distinct.isEmpty()) {
+            steps.add(
+                "Neither equation can be solved for $otherVariable on its own, " +
+                    "so this method does not reach the system",
+            )
+            return ok(
+                SystemAnswer(
+                    method = method,
+                    available = available,
+                    outcome = SystemOutcome.Unsupported,
+                    solutions = emptyList(),
+                    steps = steps,
+                    verification = emptyList(),
+                    notes = emptyList(),
+                    message = "This system is not one the solver reaches",
+                    equation1 = equation1,
+                    equation2 = equation2,
+                ),
+            )
+        }
+        val verification = verify(first, second, distinct, variableX, variableY)
         return ok(
             SystemAnswer(
                 method = method,
                 available = available,
                 outcome = when (distinct.size) {
-                    0 -> SystemOutcome.NoRealSolution
                     1 -> SystemOutcome.Unique
                     else -> SystemOutcome.Multiple
                 },
@@ -721,11 +839,41 @@ object SystemSolver {
         "Check $variableX = ${plain(round(x))}, $variableY = ${plain(round(y))}: " +
             "the first equation reads ${plain(round(left))} and the second " +
             "${plain(round(right))}, so " +
-            if (left.abs().max(right.abs()).compareTo(BigDecimal("0.0000001")) < 0) {
+            if (satisfiesBoth(first, second, x, y)) {
                 "both sides agree"
             } else {
                 "the values differ, so the root is rounded"
             }
+    }
+
+    /**
+     * True when putting the pair back into both equations gives (within a
+     * tolerance scaled to the size of the terms) zero in each.
+     */
+    private fun satisfiesBoth(
+        first: BivariatePolynomial,
+        second: BivariatePolynomial,
+        x: BigDecimal,
+        y: BigDecimal,
+    ): Boolean = satisfies(first, x, y) && satisfies(second, x, y)
+
+    private fun satisfies(equation: BivariatePolynomial, x: BigDecimal, y: BigDecimal): Boolean {
+        val tolerance = termMagnitude(equation, x, y)
+            .max(BigDecimal.ONE)
+            .multiply(BigDecimal("0.0000001"), CTX)
+        return equation.evaluate(x, y).abs().compareTo(tolerance) < 0
+    }
+
+    /** The sum of the absolute values of the terms at a point, used to scale [satisfies]. */
+    private fun termMagnitude(equation: BivariatePolynomial, x: BigDecimal, y: BigDecimal): BigDecimal {
+        val xAbs = x.abs()
+        val yAbs = y.abs()
+        return equation.x2.abs().multiply(xAbs, CTX).multiply(xAbs, CTX)
+            .add(equation.xy.abs().multiply(xAbs, CTX).multiply(yAbs, CTX), CTX)
+            .add(equation.y2.abs().multiply(yAbs, CTX).multiply(yAbs, CTX), CTX)
+            .add(equation.x.abs().multiply(xAbs, CTX), CTX)
+            .add(equation.y.abs().multiply(yAbs, CTX), CTX)
+            .add(equation.constant.abs(), CTX)
     }
 
     /**
@@ -851,16 +999,16 @@ internal class BivariateParser(
     }
 
     private fun parseProduct(): BivariatePolynomial {
-        var result = parsePower()
+        var result = parseUnary()
         while (true) {
             when (peek()) {
                 is EqToken.Star -> {
                     advance()
-                    result = multiplyOrFail(result, parsePower())
+                    result = multiplyOrFail(result, parseUnary())
                 }
                 is EqToken.Slash -> {
                     advance()
-                    val right = parsePower()
+                    val right = parseUnary()
                     if (!right.isConstant) {
                         throw EqParseException("Only a number can be divided by", errorKey = EngineErrorKeysAlgebra.SYSTEM_ONLY_NUMBER_DIVIDED_BY)
                     }
@@ -869,7 +1017,7 @@ internal class BivariateParser(
                 else -> {
                     // An implicit multiplication, such as 2x or x(y + 1).
                     if (startsFactor(peek())) {
-                        result = multiplyOrFail(result, parsePower())
+                        result = multiplyOrFail(result, parseUnary())
                     } else {
                         return result
                     }
@@ -883,8 +1031,22 @@ internal class BivariateParser(
         else -> false
     }
 
+    // A leading sign applies after any power: -x^2 is -(x^2), while a
+    // parenthesised (-x)^2 squares the negative. This mirrors EqParser.
+    private fun parseUnary(): BivariatePolynomial = when (peek()) {
+        is EqToken.Plus -> {
+            advance()
+            deeper { parseUnary() }
+        }
+        is EqToken.Minus -> {
+            advance()
+            deeper { parseUnary() }.negate()
+        }
+        else -> parsePower()
+    }
+
     private fun parsePower(): BivariatePolynomial {
-        val base = parseFactor()
+        val base = parsePrimary()
         if (peek() is EqToken.Caret) {
             advance()
             val exponent = when (val token = advance()) {
@@ -902,20 +1064,23 @@ internal class BivariateParser(
         return base
     }
 
-    private fun parseFactor(): BivariatePolynomial {
+    private fun parsePrimary(): BivariatePolynomial {
         return when (val token = advance()) {
             is EqToken.Number -> {
-                val value = token.text.replace(",", "").toBigDecimalOrNull()
+                // 04-10: a comma between digits is a decimal comma (2,5 = 2.5),
+                // as in EqParser; deleting it would read 25 instead.
+                val value = Num.parseOrNull(token.text)
                     ?: throw EqParseException("\"${token.text}\" is not a number", errorKey = EngineErrorKeysAlgebra.SYSTEM_NUMBER_NOT_NUMBER, errorArgs = listOf(token.text))
                 BivariatePolynomial(constant = value)
             }
-            is EqToken.Name -> when (token.text) {
-                variableX -> BivariatePolynomial(x = BigDecimal.ONE)
-                variableY -> BivariatePolynomial(y = BigDecimal.ONE)
+            is EqToken.Name -> when {
+                token.text == variableX -> BivariatePolynomial(x = BigDecimal.ONE)
+                token.text == variableY -> BivariatePolynomial(y = BigDecimal.ONE)
+                // 04-2: the lexer reads xy as one name; it is x*y, not an unknown.
+                token.text == variableX + variableY || token.text == variableY + variableX ->
+                    BivariatePolynomial(xy = BigDecimal.ONE)
                 else -> throw EqParseException("\"${token.text}\" is not an unknown", errorKey = EngineErrorKeysAlgebra.SYSTEM_NAME_NOT_UNKNOWN, errorArgs = listOf(token.text))
             }
-            is EqToken.Plus -> deeper { parseFactor() }
-            is EqToken.Minus -> deeper { parseFactor() }.negate()
             is EqToken.LParen -> {
                 val result = deeper { parseSum() }
                 if (peek() !is EqToken.RParen) throw EqParseException("A bracket is not closed", errorKey = EngineErrorKeysAlgebra.SYSTEM_BRACKET_NOT_CLOSED)

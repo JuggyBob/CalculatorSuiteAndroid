@@ -341,8 +341,14 @@ object InequalitySolver {
                 } else {
                     Rel.Or(
                         listOf(
-                            Rel.Simple(inner, CompareOp.LT, minusA),
-                            Rel.Simple(inner, CompareOp.GT, a),
+                            // |g| > a is strict, but |g| >= a includes the
+                            // endpoints where |g| is exactly a.
+                            Rel.Simple(
+                                inner,
+                                if (op == CompareOp.GE) CompareOp.LE else CompareOp.LT,
+                                minusA,
+                            ),
+                            Rel.Simple(inner, op, a),
                         ),
                     )
                 }
@@ -383,7 +389,13 @@ object InequalitySolver {
     private fun solveSimple(relation: Rel.Simple, variable: String): Outcome {
         // Includes the domain-carrying tautology generated for |g| ≥ 0 and
         // |g| > negative thresholds. It is also the correct reading of g = g.
-        if (relation.lhs == relation.rhs) return solveDomain(relation.lhs, variable)
+        // 04-8: the shortcut is only valid when equality is accepted. For a
+        // strict self-comparison (x < x) the difference is the zero function
+        // on its domain and the normal path correctly yields the empty set;
+        // returning the domain there would present x < x as everywhere true.
+        if (relation.lhs == relation.rhs && relation.op.acceptsEquality) {
+            return solveDomain(relation.lhs, variable)
+        }
         val difference = IExpr.Sub(relation.lhs, relation.rhs)
         val rational = difference.toRationalFunction(variable)
         return if (rational != null) {
@@ -462,8 +474,9 @@ object InequalitySolver {
             when {
                 delta.isZero() -> {
                     steps.add(
+                        // 04-17: show the actual substitution (−b) ÷ (2a), not b ÷ a.
                         "Δ = 0, so the quadratic touches the axis at one point: it has one " +
-                            "repeated root, x = −b ÷ 2a = ${b.display()} ÷ ${a.display()}.",
+                            "repeated root, x = −b ÷ 2a = ${(-b).display()} ÷ ${(Rat.of(2) * a).display()}.",
                     )
                     steps.add(
                         "The sign does not change at a repeated root: the quadratic keeps the " +
@@ -755,7 +768,6 @@ object InequalitySolver {
         // undefined point can never be restored by the root at the same place.
         val points = (scan.poles + scan.roots).distinctBy { it.value }.sortedBy { it.value }
         var previous: Bound? = null
-        var firstAccepted: Boolean? = null
         for ((index, point) in points.withIndex()) {
             val open = scan.signIn(previous?.value, point.value, relation.op)
             // A rational pole where the sign flips is an exact domain point:
@@ -767,7 +779,6 @@ object InequalitySolver {
             val exactPole = point.isPole && signFlips &&
                 abs(point.value - Math.rint(point.value)) < 1e-9
             val bound = Bound(point.value, point.display, exactPole)
-            if (previous == null) firstAccepted = open.second
             signChart.add(
                 SignRow(
                     interval = openIntervalText(previous, bound),
@@ -799,23 +810,35 @@ object InequalitySolver {
         )
         if (last.second) segments.add(Segment.open(previous, null))
 
-        // A fixed scan cannot justify extending an accepted interval beyond its
-        // outer edge. With no observed zero there is no evidence that the
-        // interval ends, so fail explicitly instead of returning a truncated
-        // set as if it were global (for example ln(x) < 1000).
+        // A fixed scan cannot justify extending an outer interval beyond its
+        // edge. With no observed zero there is no evidence that the interval
+        // ends, so fail explicitly instead of returning a truncated set as if
+        // it were global (for example ln(x) < 1000).
         // A domain edge itself bounds an accepted run (for example the hole
-        // of (1/(x−2))⁻¹ at 2), so only an accepted *unbounded* run with no
-        // limiting point is suspect. Where the whole scan is defined and has
-        // no zero — an absolute value above a negative threshold, say — the
-        // constant sign is a complete answer, not a truncated one.
+        // of (1/(x−2))⁻¹ at 2), so a run with no limiting point is suspect
+        // only when it is actually defined at the scan edge. Where the whole
+        // scan is defined and has no zero — an absolute value above a
+        // negative threshold, say — the constant sign is a complete answer,
+        // not a truncated one.
+        // 04-13: this is symmetric in accepted/rejected. ln(x) > 7 is
+        // negative on the whole grid (no zero, a pole at 0) and resolves to
+        // the empty set under an accepted-only guard, even though it is
+        // positive past the edge; a rejected outer run whose defined samples
+        // reach the edge is exactly as undetermined as an accepted one. An
+        // outer interval with no defined sample at all (asin(x) > 2, defined
+        // only on [-1, 1]) is not reaching the edge, so it keeps its answer.
         val observedSigns = signChart.map { it.sign }.filter { it != "zero" }.toSet()
         val signChangedAtAnExcludedPoint = observedSigns.size > 1
+        val firstPoint = points.firstOrNull()
+        val outerRunDefined =
+            (firstPoint != null && scan.sampleBetween(null, firstPoint.value) != null) ||
+                (points.isNotEmpty() && scan.sampleBetween(points.last().value, null) != null)
         if (scan.roots.isEmpty() && scan.poles.isNotEmpty() && !signChangedAtAnExcludedPoint &&
-            (firstAccepted == true || last.second)
+            outerRunDefined
         ) {
             return Outcome.Failure(
-                "The numerical scan reached the edge of its search range while the inequality was still " +
-                    "satisfied, so it cannot determine the complete solution set.",
+                "The numerical scan reached the edge of its search range without finding a zero, " +
+                    "so it cannot determine the complete solution set.",
             )
         }
 
@@ -897,7 +920,9 @@ object InequalitySolver {
             val parsed = bound.display.toRationalOrNull()
             if (parsed != null) return parsed
         }
-        return Rat.approximate(bound.value)
+        // Rat.approximate defaults to 1e6 scale and collapses tiny roots (1e-10 -> 0),
+        // which merges distinct critical points. Use the double's decimal text exactly.
+        return Rat.ofDecimalOrNull(bound.value.toString()) ?: Rat.approximate(bound.value, 1_000_000_000_000L)
     }
 
     private fun absOf(r: Rat): Rat = if (r.signum() < 0) -r else r
@@ -975,11 +1000,32 @@ private fun mergeRoots(
     numeratorRoots: List<CriticalRoot>,
     denominatorRoots: List<CriticalRoot>,
 ): List<CriticalRoot> {
+    // 04-15: two exact roots are the same point only when their rationals
+    // are equal. The old absolute 1e-9 tolerance merged distinct critical
+    // points (e.g. 0 and 10^-10), deleting the tiny interval between them.
+    // Approximate roots (exact == null) keep a relative tolerance, and a
+    // merged denominator root replaces the numerator copy so the result
+    // still carries the pole's own Double value for the isPole test below.
+    fun samePoint(a: CriticalRoot, b: CriticalRoot): Boolean {
+        if (a.exact != null && b.exact != null) return a.exact == b.exact
+        if (a.exact != null || b.exact != null) return false
+        val scale = maxOf(1.0, kotlin.math.abs(a.value), kotlin.math.abs(b.value))
+        return kotlin.math.abs(a.value - b.value) <= 1e-9 * scale
+    }
     val merged = mutableListOf<CriticalRoot>()
-    for (root in (numeratorRoots + denominatorRoots).sortedBy { it.value }) {
+    val mergedIsPole = mutableListOf<Boolean>()
+    val tagged = numeratorRoots.map { it to false } + denominatorRoots.map { it to true }
+    for ((root, isPole) in tagged.sortedBy { it.first.value }) {
         val previous = merged.lastOrNull()
-        if (previous != null && kotlin.math.abs(previous.value - root.value) < 1e-9) continue
+        if (previous != null && samePoint(previous, root)) {
+            if (isPole && !mergedIsPole.last()) {
+                merged[merged.lastIndex] = root
+                mergedIsPole[merged.lastIndex] = true
+            }
+            continue
+        }
         merged.add(root)
+        mergedIsPole.add(isPole)
     }
     return merged
 }

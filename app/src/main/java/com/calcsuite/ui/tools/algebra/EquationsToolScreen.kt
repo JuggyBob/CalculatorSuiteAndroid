@@ -226,8 +226,10 @@ fun EquationsToolScreen(args: ToolArgs) {
 
     val variableName = variable.trim().ifBlank { "x" }
 
+    // systemMethod is a remember key (20-F05): without it, changing the
+    // method updated the dropdown but left the Automatic/Cramer result.
     val outcome: EquationOutcome = remember(
-        fmt, mode, equation, quadraticEquation, variable, a1, b1, c1, a2, b2, c2, context,
+        fmt, mode, equation, quadraticEquation, variable, a1, b1, c1, a2, b2, c2, systemMethod, context,
     ) {
         when (mode) {
             EquationMode.Linear -> {
@@ -588,6 +590,9 @@ fun EquationsToolScreen(args: ToolArgs) {
                         // The values are kept, so that the saved calculation
                         // opens this tool with the same problem in it.
                         mapOf(
+                            // 27-F7: the mode is part of the saved problem;
+                            // without it a Quadratic/System entry reopened Linear.
+                            "mode" to modeName,
                             "equation" to equation,
                             "quadraticEquation" to quadraticEquation,
                             "variable" to variable,

@@ -287,4 +287,5 @@
         <item quantity="other">le réseau comporte %1$d résistances</item>
         <item quantity="many">le réseau comporte %1$d résistances</item>
     </plurals>
+    <string name="explain_electrical_ac_step_phase_in_phase">"Le courant est en phase avec la tension."</string>
 </resources>

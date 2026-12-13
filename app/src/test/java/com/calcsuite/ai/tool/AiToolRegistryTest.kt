@@ -102,8 +102,9 @@ class AiToolRegistryTest {
         val spec = AiToolRegistry.byId("calculus.ode")!!
         val defaults = spec.arguments.associate { it.name to it.defaultText }
         assertEquals("x", defaults["variable"])
-        assertEquals("0", defaults["initialPoint"])
-        assertEquals("1", defaults["initialValue"])
+        // 25-F4: initial conditions are required, never defaulted/invented.
+        assertEquals(null, defaults["initialPoint"])
+        assertEquals(null, defaults["initialValue"])
         assertTrue(
             "the grammar must say the equation uses the declared variable",
             spec.grammar.contains("variable"),
@@ -212,10 +213,11 @@ class AiToolRegistryTest {
         )
     }
 
-    @Test fun aSystemThatDoesNotAddUpIsRefused() {
-        // The six coefficients are put back into the two equations, so a set
-        // of coefficients that does not describe the equations is refused
-        // rather than answered.
+    @Test fun aSystemWithRepeatingDecimalSolutionIsAccepted() {
+        // 2x + y = 5, x - y = 9 has the repeating-decimal solution
+        // x = 14/3, y = -13/3. 25-F2: verification uses a scaled tolerance,
+        // so a correct answer is not refused for 34-digit rounding (the old
+        // exact compareTo rejected it, which this test previously encoded).
         val result = AiToolExecutor.run(
             "algebra.system",
             mapOf(
@@ -224,9 +226,12 @@ class AiToolRegistryTest {
             ),
         )
         assertTrue(
-            "the answer did not satisfy the equations but was given anyway",
-            result is com.calcsuite.core.CalcResult.Err,
+            "the repeating-decimal solution should be accepted but was: " +
+                (result as? com.calcsuite.core.CalcResult.Err)?.error?.message,
+            result is com.calcsuite.core.CalcResult.Ok,
         )
+        val headline = (result as com.calcsuite.core.CalcResult.Ok).value.headline
+        assertTrue("x = 14/3 should be shown, was: $headline", headline.contains("4.6666666667"))
     }
 
     @Test fun theSearchFindsTheTools() {
@@ -249,7 +254,7 @@ class AiToolRegistryTest {
         "calculus.series" -> mapOf("expression" to "1/n^2", "firstTerm" to "1", "lastTerm" to "100")
         "calculus.roots" -> mapOf("expression" to "x^2 - 4", "from" to "-10", "to" to "10")
         "calculus.extrema" -> mapOf("expression" to "x^3 - 3x", "from" to "-5", "to" to "5")
-        "calculus.ode" -> mapOf("equation" to "dy/dx = 2y")
+        "calculus.ode" -> mapOf("equation" to "dy/dx = 2y", "initialPoint" to "0", "initialValue" to "1")
         "calculus.partial" -> mapOf("expression" to "x^2 + y^2", "variable" to "x", "secondVariable" to "y")
         "algebra.linear" -> mapOf("equation" to "2x + 4 = 10")
         "algebra.quadratic" -> mapOf("equation" to "x^2 - 5x + 6 = 0")

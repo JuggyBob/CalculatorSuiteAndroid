@@ -4,6 +4,7 @@ import com.calcsuite.engine.advanced.ExplanationL10n
 import com.calcsuite.engine.advanced.LocalizedText
 import com.calcsuite.engine.calculus.Node
 import com.calcsuite.engine.calculus.NodePrinter
+import com.calcsuite.engine.calculus.multivariable.PointClass
 
 /**
  * Calculus's localisation carriers. Pure Kotlin: stable keys and already
@@ -393,23 +394,26 @@ object CalculusExplanationL10n {
         limitations = cal("fourier_series", "limitations"),
     )
 
+    // amplitudeText is FrequencyBin.magnitude, which since 09-13 carries the
+    // single-sided amplitude (|X_k|/n at DC/Nyquist, 2|X_k|/n elsewhere);
+    // the step templates say "amplitude", never a bare magnitude.
     fun fourierTransform(
         sampleCount: Int,
         intervalText: String,
         strongestIndex: Int?,
         frequencyText: String?,
-        magnitudeText: String?,
+        amplitudeText: String?,
         spacingText: String,
     ): ExplanationL10n {
         val steps = mutableListOf<LocalizedText>(
             cal("fourier_transform", "step_samples", sampleCount, intervalText),
             cal("fourier_transform", "step_formula"),
         )
-        if (strongestIndex != null && frequencyText != null && magnitudeText != null) {
+        if (strongestIndex != null && frequencyText != null && amplitudeText != null) {
             steps.add(
                 cal(
                     "fourier_transform", "step_largest",
-                    strongestIndex, frequencyText, magnitudeText,
+                    strongestIndex, frequencyText, amplitudeText,
                 ),
             )
         }
@@ -456,6 +460,50 @@ object CalculusExplanationL10n {
             interpretation = cal("multi_partial", "interpretation", variable),
             verification = pointText?.let { cal("multi_partial", "verification", it) },
             limitations = cal("multi_partial", "limitations"),
+        )
+    }
+
+    /**
+     * Mixed-partial variant (08-2): [order] differentiations with respect to
+     * [variable] first, then one with respect to [secondVariable]. Steps stay
+     * positional with the engine's English list: prose, the notation line
+     * (null, stays English), then the optional value line.
+     */
+    fun multiMixedPartial(
+        variable: String,
+        secondVariable: String,
+        order: Int,
+        pointText: String?,
+        valueText: String?,
+    ): ExplanationL10n {
+        val steps = mutableListOf<LocalizedText?>(
+            if (order == 1) {
+                cal("multi_partial_mixed", "step_mixed_hold", variable, secondVariable)
+            } else {
+                cal(
+                    "multi_partial_mixed", "step_mixed_hold_repeated",
+                    variable, order, secondVariable,
+                )
+            },
+            null,
+        )
+        if (pointText != null && valueText != null) {
+            steps.add(cal("multi_partial_mixed", "step_value", pointText, valueText))
+        }
+        return ExplanationL10n(
+            key = "calc.multi.partial_mixed",
+            definition = cal("multi_partial_mixed", "definition"),
+            symbols = (0..3).map { cal("multi_partial_mixed", "symbol_$it") },
+            conditions = (0..1).map { cal("multi_partial_mixed", "condition_$it") },
+            method = cal("multi_partial_mixed", "method", variable, secondVariable),
+            steps = steps,
+            interpretation = cal(
+                "multi_partial_mixed", "interpretation", variable, secondVariable,
+            ),
+            verification = pointText?.let {
+                cal("multi_partial_mixed", "verification", it)
+            },
+            limitations = cal("multi_partial_mixed", "limitations"),
         )
     }
 
@@ -605,7 +653,53 @@ object CalculusExplanationL10n {
             limitations = cal("multi_laplacian", "limitations"),
         )
 
-    fun multiCritical(regionText: String, noPoints: Boolean): ExplanationL10n =
+    /** One classified critical point, formatted for the carriers below. */
+    data class CriticalPointText(
+        val pointText: String,
+        val valueText: String,
+        val classification: PointClass,
+    )
+
+    /**
+     * Carrier for one result row "(x, y), f = v — Local minimum" etc. The
+     * values list itself stays canonical English in the engine; screens that
+     * render MultiResult classifications resolve this carrier with the
+     * English row as fallback, the same pattern as ComplexSingularityL10n.label.
+     */
+    fun criticalPointRow(
+        pointText: String,
+        valueText: String,
+        classification: PointClass,
+    ): LocalizedText = cal(
+        "multi_critical",
+        "row_" + classification.name.lowercase(),
+        pointText, valueText,
+    )
+
+    /** Carrier for the "No critical point found" result row. */
+    fun multiCriticalEmptyRow(): LocalizedText = cal("multi_critical", "row_empty")
+
+    // The second-derivative-test reasons are fixed sentences per class in
+    // MultivariableEngine.classify(); DEGENERATE has no such reason today,
+    // so its step keeps the English fallback (null).
+    // The leading indent is an argument, as in PdeL10n: aapt trims leading
+    // whitespace from string resources, so a template cannot carry it.
+    private fun criticalReason(classification: PointClass): LocalizedText? = when (
+        classification
+    ) {
+        PointClass.MINIMUM -> cal("multi_critical", "step_reason_minimum", "    ")
+        PointClass.MAXIMUM -> cal("multi_critical", "step_reason_maximum", "    ")
+        PointClass.SADDLE -> cal("multi_critical", "step_reason_saddle", "    ")
+        PointClass.INCONCLUSIVE ->
+            cal("multi_critical", "step_reason_inconclusive", "    ")
+        PointClass.DEGENERATE -> null
+    }
+
+    fun multiCritical(
+        regionText: String,
+        noPoints: Boolean,
+        points: List<CriticalPointText> = emptyList(),
+    ): ExplanationL10n =
         ExplanationL10n(
             key = "calc.multi.critical",
             definition = cal("multi_critical", "definition"),
@@ -614,7 +708,21 @@ object CalculusExplanationL10n {
             steps = buildList {
                 add(cal("multi_critical", "step_intro"))
                 add(cal("multi_critical", "step_region", regionText))
-                if (noPoints) add(cal("multi_critical", "step_empty"))
+                if (noPoints) {
+                    add(cal("multi_critical", "step_empty"))
+                } else {
+                    // Positional with the engine steps: point line, reason line.
+                    for (point in points) {
+                        add(
+                            cal(
+                                "multi_critical",
+                                "step_point_" + point.classification.name.lowercase(),
+                                "  ", point.pointText, point.valueText,
+                            ),
+                        )
+                        add(criticalReason(point.classification))
+                    }
+                }
             },
             interpretation = cal("multi_critical", "interpretation"),
             verification = cal(

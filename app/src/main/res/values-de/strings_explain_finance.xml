@@ -80,4 +80,5 @@
     <string name="explain_finance_unit_price_explanation">Jedes Produkt wird vor dem Vergleich auf eine gemeinsame Einheit umgerechnet (pro kg, pro L, pro Stück oder pro m). Rabatte werden zuerst angewendet, und die Kennzeichnung als „Günstigster“ folgt dem normierten Stückpreis, nie dem Packungspreis.</string>
     <string name="explain_finance_tip_formula" formatted="false">Trinkgeld = Basis × Trinkgeld% ÷ 100 · Gesamtbetrag = Rechnung + Steuer + Trinkgeld</string>
     <string name="explain_finance_currency_formula">Umgerechneter Betrag = Betrag × Kurs(nach) ÷ Kurs(von)</string>
+    <string name="explain_finance_loan_payoff_less_than_month">Weniger als ein Monat</string>
 </resources>

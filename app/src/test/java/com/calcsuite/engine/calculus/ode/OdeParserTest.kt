@@ -92,13 +92,18 @@ class OdeParserTest {
     }
 
     @Test
-    fun anEquationWithYOnTheRightIsNotConstantCoefficient() {
+    fun anEquationWithYOnTheRightIsStandardisedToConstantCoefficients() {
+        // Batch F (08-7): y' = x + y is read in standard form y' - y = x,
+        // so it is first-order linear with constant coefficients. This
+        // replaces the old assertion that y on the right made the
+        // characteristic form inapplicable.
         val parsed = OdeParser.parse("y' = x + y").valueOrNull()!!
         val classification = OdeClassifier.classify(parsed)
         assertTrue(
-            "the characteristic equation does not apply when y is on the right",
-            !classification.hasConstantCoefficients,
+            "the equation should be first-order linear after standardisation",
+            classification.isFirstOrderLinear,
         )
+        assertTrue("the coefficients are constant", classification.hasConstantCoefficients)
     }
 
     // ---------------------------------------------------------- conditions

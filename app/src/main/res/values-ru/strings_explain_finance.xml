@@ -75,4 +75,5 @@
     <string name="explain_finance_unit_price_explanation">Перед сравнением каждый товар приводится к общей единице (за кг, за L, за штуку или за м). Сначала применяются скидки, и отметка «самый дешёвый» выставляется по нормализованной цене за единицу, а не по цене упаковки.</string>
     <string name="explain_finance_tip_formula" formatted="false">чаевые = база × процент чаевых ÷ 100 · итого = счёт + налог + чаевые</string>
     <string name="explain_finance_currency_formula">сумма после перевода = сумма × курс(to) ÷ курс(from)</string>
+    <string name="explain_finance_loan_payoff_less_than_month">Меньше месяца</string>
 </resources>

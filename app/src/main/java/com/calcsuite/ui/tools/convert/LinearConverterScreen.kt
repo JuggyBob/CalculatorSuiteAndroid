@@ -37,6 +37,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.ConvertExplanationProse
 import com.calcsuite.ui.i18n.ConvertExplanations
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -63,13 +64,19 @@ fun LinearConverterScreen(
     val copy = rememberCopyAction()
     val resultLabel = stringResource(R.string.tools_convert_result)
 
-    var fromId by rememberSaveable { mutableStateOf(defaultFrom ?: family.baseUnitId) }
-    var toId by rememberSaveable {
+    var fromId by rememberSaveable {
         mutableStateOf(
-            defaultTo ?: family.units.firstOrNull { it.id != family.baseUnitId }?.id ?: family.baseUnitId,
+            args.prefill("fromId")?.takeIf { family.unit(it) != null }
+                ?: defaultFrom ?: family.baseUnitId,
         )
     }
-    var input by rememberSaveable { mutableStateOf("1") }
+    var toId by rememberSaveable {
+        mutableStateOf(
+            args.prefill("toId")?.takeIf { family.unit(it) != null }
+                ?: defaultTo ?: family.units.firstOrNull { it.id != family.baseUnitId }?.id ?: family.baseUnitId,
+        )
+    }
+    var input by rememberSaveable { mutableStateOf(args.prefill("input") ?: "1") }
 
     val from = family.requireUnit(fromId)
     val to = family.requireUnit(toId)
@@ -150,9 +157,14 @@ fun LinearConverterScreen(
             copyValue = resultValue?.let { Num.formatForCopy(it) },
             onSave = resultValue?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         "${Num.formatForCopy(parsed!!)} ${from.symbol} → ${to.symbol}",
                         "${Num.formatForCopy(it)} ${to.symbol}",
+                        mapOf(
+                            "fromId" to fromId,
+                            "toId" to toId,
+                            "input" to input,
+                        ),
                     )
                 }
             },

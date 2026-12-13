@@ -44,9 +44,12 @@ internal object Lexer {
                         throw parseError(EngineErrorKeysCalculator.PARSE_MALFORMED_NUMBER, "Malformed number \"$mantissa\"", mantissa)
                     }
                     // Scientific notation: e / E followed by digits or a sign+digits.
+                    // The keypad's minus is U+2212 (see the Minus token below), so
+                    // accept it here too; it is normalised to '-' in the Num text
+                    // below before BigDecimal ever sees it.
                     if (i < n && (input[i] == 'e' || input[i] == 'E')) {
                         var j = i + 1
-                        if (j < n && (input[j] == '+' || input[j] == '-')) j++
+                        if (j < n && (input[j] == '+' || input[j] == '-' || input[j] == '\u2212')) j++
                         if (j < n && input[j].isDigit()) {
                             // Accumulate in a Long and reject as soon as the
                             // magnitude passes the limit. This also stops a
@@ -61,7 +64,7 @@ internal object Lexer {
                                 }
                                 j++
                             }
-                            tokens.add(Token.Num(input.substring(start, j)))
+                            tokens.add(Token.Num(input.substring(start, j).replace('\u2212', '-')))
                             i = j
                             continue
                         }
@@ -70,6 +73,12 @@ internal object Lexer {
                 }
 
                 c.isLetter() || c == 'π' || c == 'τ' || c == 'φ' -> {
+                  if (i + 3 < n && input.substring(i, i + 3).equals("mod", ignoreCase = true) && input[i + 3].isDigit()) {
+                      // 02-16: "10mod3" / "10 mod3" - mod before a digit is the
+                      // operator; leave the digit for the next token.
+                      tokens.add(Token.Mod)
+                      i += 3
+                  } else {
                     val start = i
                     i++
                     // Identifiers may contain digits and a decimal point after the
@@ -81,6 +90,7 @@ internal object Lexer {
                     val word = input.substring(start, i)
                     if (word.equals("mod", ignoreCase = true)) tokens.add(Token.Mod)
                     else tokens.add(Token.Ident(word))
+                  }
                 }
 
                 c == '+' -> { tokens.add(Token.Plus); i++ }
@@ -139,7 +149,9 @@ internal class ExpressionParser(input: String) {
     private fun peek(): Token = tokens[pos]
     private fun next(): Token = tokens[pos++]
     private fun expect(token: Token) {
-        if (peek() != token) throw parseError(EngineErrorKeysCalculator.PARSE_EXPECTED, "Expected \"$token\"", token.toString())
+        // 02-18: describe() the expected token (")"), never its internal
+        // data-class name ("RParen") in a user-facing message.
+        if (peek() != token) throw parseError(EngineErrorKeysCalculator.PARSE_EXPECTED, "Expected \"${describe(token)}\"", describe(token))
         pos++
     }
 
@@ -173,7 +185,6 @@ internal class ExpressionParser(input: String) {
             left = when (peek()) {
                 Token.Plus -> { pos++; Expr.Binary(BinOp.Add, left, parseMultiplicative()) }
                 Token.Minus -> { pos++; Expr.Binary(BinOp.Sub, left, parseMultiplicative()) }
-                Token.Mod -> { pos++; Expr.Binary(BinOp.Mod, left, parseMultiplicative()) }
                 else -> return left
             }
         }
@@ -185,6 +196,8 @@ internal class ExpressionParser(input: String) {
             left = when {
                 peek() == Token.Star -> { pos++; Expr.Binary(BinOp.Mul, left, parseUnary()) }
                 peek() == Token.Slash -> { pos++; Expr.Binary(BinOp.Div, left, parseUnary()) }
+                // 02-5: mod binds at multiplicative precedence, left-associative with × and ÷.
+                peek() == Token.Mod -> { pos++; Expr.Binary(BinOp.Mod, left, parseUnary()) }
                 startsPrimary(peek()) -> Expr.Binary(BinOp.Mul, left, parseUnary())
                 else -> return left
             }
@@ -260,22 +273,30 @@ internal class ExpressionParser(input: String) {
 
         // "sin30", "sin30.5", "pi3", "e5" …: split a known name from a numeric tail.
         if (fn == null && const == null) {
-            val splitIdx = name.indexOfFirst { it.isDigit() || it == '.' }
-            if (splitIdx > 0) {
-                val prefix = name.substring(0, splitIdx)
+            // 02-16: try prefixes longest-first, so "log10100" reads as
+            // log10(100) and "log28" as log2(8), not log(10100) / log(28).
+            // Only names usable bare qualify (single-argument functions or
+            // constants): a multi-argument prefix such as atan2 in
+            // "atan230" would leave atan(230) as the only viable reading.
+            for (splitIdx in name.length - 1 downTo 1) {
                 val digits = name.substring(splitIdx)
+                if (digits.isEmpty() || !(digits[0].isDigit() || digits[0] == '.')) continue
+                val prefix = name.substring(0, splitIdx)
                 val prefixFn = Functions.find(prefix)
                 val prefixConst = Consts.find(prefix)
+                if (prefixFn == null && prefixConst == null) continue
+                if (prefixFn != null && prefixFn.minArgs != 1) continue
                 val trailing = try {
                     if (digits.endsWith(".")) null else BigDecimal(digits)
                 } catch (_: NumberFormatException) {
                     null
                 }
-                if (trailing != null && (prefixFn != null || prefixConst != null)) {
+                if (trailing != null) {
                     name = prefix
                     fn = prefixFn
                     const = prefixConst
                     trailingNumber = trailing
+                    break
                 }
             }
         }

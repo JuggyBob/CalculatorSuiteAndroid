@@ -188,4 +188,12 @@
     <string name="explain_advanced_topology_region_disc">die Scheibe mit Radius %1$s um (%2$s, %3$s)</string>
     <string name="explain_advanced_topology_region_half_plane">die Halbebene %1$s</string>
     <string name="explain_advanced_topology_region_whole_plane">die ganze Ebene</string>
+    <string name="explain_advanced_programmer_definition">Ein Programmierer-Rechner arbeitet mit Bitmustern fester Breite statt mit gewöhnlichen Zahlen. Jedes Ergebnis wird auf die gewählte Wortgröße begrenzt, sodass die Arithmetik genau wie in den Registern eines Computers überläuft.</string>
+    <string name="explain_advanced_programmer_method">Der Ausdruck wird mit Programmierer-Präzedenz ausgewertet — | am lockersten, dann ^, &amp;, die Verschiebungen, + und −, dann × ÷ %%, mit unärem ~ − + am engsten. Hex-Buchstaben a–f zählen im Hex-Modus als Ziffern, und die Präfixe 0x, 0o und 0b legen die Basis eines Literals in jedem Modus fest.</string>
+    <string name="explain_advanced_programmer_condition_0">Division und Rest verwenden die vorzeichenbehaftete Zweierkomplement-Lesart und schneiden gegen null ab; Division durch null ist ein Fehler.</string>
+    <string name="explain_advanced_programmer_condition_1">&gt;&gt; verschiebt arithmetisch (mit Vorzeichenerweiterung), während &gt;&gt;&gt; logisch verschiebt; Verschiebezahlen werden modulo der Wortgröße genommen.</string>
+    <string name="explain_advanced_programmer_step_result">Das Ergebnismuster ist %1$s.</string>
+    <string name="explain_advanced_programmer_step_signed">Als vorzeichenbehaftete Dezimalzahl mit %1$d Bit gelesen ist das %2$s.</string>
+    <string name="explain_advanced_programmer_interpretation">Dieselben Bits lesen sich in jeder Basis anders: Das Muster ist das, was der Computer speichert, die vorzeichenbehaftete Dezimalzahl ist die Interpretation einer signierten Variablen.</string>
+    <string name="explain_advanced_programmer_limitations">Es gibt hier keine Brüche oder Gleitkommawerte: Jedes Literal und jedes Zwischenergebnis wird auf die Wortgröße maskiert, sodass Werte über der Wortbreite umlaufen, statt mit einem Fehler zu überlaufen.</string>
 </resources>

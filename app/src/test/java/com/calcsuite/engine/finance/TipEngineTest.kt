@@ -110,6 +110,48 @@ class TipEngineTest {
     }
 
     @Test
+    fun roundingDownBelowBillRoundsUpToTheNextStep() {
+        // 10.40 rounded to the nearest 1.00 would be 10.00, below the bill:
+        // the total must round UP to 11.00 (tip 0.60) instead of silently
+        // abandoning the rounding and reporting a zero adjustment.
+        val result = ok(
+            TipEngine.calculate(
+                TipEngine.TipInput(
+                    bill = BigDecimal("10.40"),
+                    tax = BigDecimal.ZERO,
+                    tipPct = BigDecimal.ZERO,
+                    people = 1,
+                    tipOnPreTax = true,
+                    rounding = TipEngine.RoundingOption.NEAREST_100,
+                ),
+            ),
+        )
+        assertMoney("11.00", result.total)
+        assertMoney("0.60", result.tip)
+        assertMoney("0.60", result.roundingAdjustment)
+    }
+
+    @Test
+    fun roundingDownBelowBillWithFiveCentStepRoundsUp() {
+        // 10.01 to the nearest 0.05 is 10.00, below the bill: up to 10.05.
+        val result = ok(
+            TipEngine.calculate(
+                TipEngine.TipInput(
+                    bill = BigDecimal("10.01"),
+                    tax = BigDecimal.ZERO,
+                    tipPct = BigDecimal.ZERO,
+                    people = 1,
+                    tipOnPreTax = true,
+                    rounding = TipEngine.RoundingOption.NEAREST_005,
+                ),
+            ),
+        )
+        assertMoney("10.05", result.total)
+        assertMoney("0.04", result.tip)
+        assertMoney("0.04", result.roundingAdjustment)
+    }
+
+    @Test
     fun threeWaySplitOf115AllocatesEveryCent() {
         val result = ok(
             TipEngine.calculate(
@@ -306,5 +348,89 @@ class TipEngineTest {
         assertMoney("17.50", result.tip)
         assertMoney(result.tip.toPlainString(), sum(result.tipShares), "tip shares sum to the tip")
         assertMoney(result.total.toPlainString(), sum(result.shares), "total shares sum to the total")
+    }
+
+    @Test
+    fun groupAmountsSummarises999WaySplit() {
+        val result = ok(
+            TipEngine.calculate(
+                TipEngine.TipInput(
+                    bill = BigDecimal("100"),
+                    tipPct = BigDecimal("15"),
+                    people = TipEngine.MAX_PEOPLE,
+                    tipOnPreTax = true,
+                    rounding = TipEngine.RoundingOption.NONE,
+                ),
+            ),
+        )
+        assertEquals(TipEngine.MAX_PEOPLE, result.shares.size)
+
+        // 11500 cents / 999 = 11 remainder 511; 1500 cents / 999 = 1 remainder 501.
+        val shareGroups = TipEngine.groupAmounts(result.shares)
+        assertEquals(2, shareGroups.size)
+        assertMoney("0.12", shareGroups[0].amount)
+        assertEquals(511, shareGroups[0].count)
+        assertMoney("0.11", shareGroups[1].amount)
+        assertEquals(488, shareGroups[1].count)
+
+        val tipGroups = TipEngine.groupAmounts(result.tipShares)
+        assertEquals(2, tipGroups.size)
+        assertMoney("0.02", tipGroups[0].amount)
+        assertEquals(501, tipGroups[0].count)
+        assertMoney("0.01", tipGroups[1].amount)
+        assertEquals(498, tipGroups[1].count)
+
+        val groupedTotal = shareGroups.fold(BigDecimal.ZERO) { acc, group ->
+            acc.add(group.amount.multiply(BigDecimal(group.count)))
+        }
+        assertMoney(result.total.toPlainString(), groupedTotal, "grouped shares still sum to the total")
+    }
+
+    @Test
+    fun groupAmountsMergesNonAdjacentAndKeepsFirstAppearanceOrder() {
+        val groups = TipEngine.groupAmounts(
+            listOf("3.34", "3.33", "3.34", "3.33", "3.33").map { BigDecimal(it) },
+        )
+        assertEquals(2, groups.size)
+        assertMoney("3.34", groups[0].amount)
+        assertEquals(2, groups[0].count)
+        assertMoney("3.33", groups[1].amount)
+        assertEquals(3, groups[1].count)
+    }
+
+    @Test
+    fun groupAmountsUsesNumericEqualityAcrossScales() {
+        val groups = TipEngine.groupAmounts(
+            listOf(BigDecimal("1.0"), BigDecimal("1.00"), BigDecimal("2.5")),
+        )
+        assertEquals(2, groups.size)
+        assertMoney("1", groups[0].amount)
+        assertEquals(2, groups[0].count)
+        assertEquals(1, groups[1].count)
+    }
+
+    @Test
+    fun groupAmountsEmptyReturnsEmpty() {
+        assertTrue(TipEngine.groupAmounts(emptyList()).isEmpty())
+    }
+
+    @Test
+    fun detailedPeopleCapBoundsRenderingNotCalculation() {
+        assertEquals(20, TipEngine.MAX_DETAILED_PEOPLE)
+        assertTrue(TipEngine.MAX_DETAILED_PEOPLE < TipEngine.MAX_PEOPLE)
+
+        val atCap = ok(
+            TipEngine.calculate(
+                TipEngine.TipInput(
+                    bill = BigDecimal("100"),
+                    tipPct = BigDecimal("15"),
+                    people = TipEngine.MAX_DETAILED_PEOPLE,
+                    tipOnPreTax = true,
+                    rounding = TipEngine.RoundingOption.NONE,
+                ),
+            ),
+        )
+        assertEquals(TipEngine.MAX_DETAILED_PEOPLE, atCap.shares.size)
+        assertEquals(1, TipEngine.groupAmounts(atCap.shares).size)
     }
 }

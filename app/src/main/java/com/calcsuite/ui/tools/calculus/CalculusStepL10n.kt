@@ -58,6 +58,10 @@ object CalculusStepL10n {
         Regex("""^Scanned \[(.+), (.+)\] for sign changes of (.+) = 0\.$""")
     private val rootsFound =
         Regex("""^Found (\d+) root\(s\)\.$""")
+    private val rootsNoneResolution =
+        Regex("""^No root was found in this interval at a scan resolution of (\S+) \u2014 try a wider range, or a narrower interval around a suspected tangent root\.$""")
+    private val rootsZeroSegment =
+        Regex("""^(.+) is zero at every sampled point between (\S+) and (\S+) \(identically zero there\), so it is reported by those endpoints, not once per sample\.$""")
 
     private val extremaDerivative =
         Regex("""^Differentiate: f'\(x\) = (.+)\.$""")
@@ -65,6 +69,8 @@ object CalculusStepL10n {
         Regex("""^Stationary points satisfy f'\(x\) = 0 inside \[(.+), (.+)\]\.$""")
     private val extremaFound =
         Regex("""^Found (\d+) stationary point\(s\)\.$""")
+    private val extremaFoundEndpoints =
+        Regex("""^Found (\d+) point\(s\), including endpoint extrema\.$""")
 
     fun step(english: String): LocalizedText? {
         when (english) {
@@ -104,6 +110,12 @@ object CalculusStepL10n {
             "The result is a numerical accumulation." -> return key("sum_numerical")
 
             "Each bracket is refined by bisection." -> return key("roots_bisection")
+            "Each bracket is refined by bisection, and a candidate is only kept when the function is actually near zero there \u2014 a pole that merely changes sign is not a root." ->
+                return key("roots_verified")
+            "Tangent roots (where the graph touches zero without crossing) and roots on a domain edge are looked for separately." ->
+                return key("roots_tangent")
+            "Convergence of the infinite series was not determined." ->
+                return key("series_convergence_unknown")
             "No root was found in this interval — try a wider range." -> return key("roots_none")
 
             "Each is classified with the second derivative f''(x)." ->
@@ -112,6 +124,8 @@ object CalculusStepL10n {
                 "and the sign change of f'(x) are checked." ->
                 return key("extrema_classification_detail")
             "No stationary point was found in this interval." -> return key("extrema_none")
+            "The interval endpoints are also tested and reported when they give the largest or smallest value found." ->
+                return key("extrema_endpoints_tested")
         }
 
         integralDefiniteRange.matchEntire(english)?.let {
@@ -213,6 +227,12 @@ object CalculusStepL10n {
         rootsFound.matchEntire(english)?.let {
             return key("roots_found", it.groupValues[1].toInt())
         }
+        rootsNoneResolution.matchEntire(english)?.let {
+            return key("roots_none_resolution", it.groupValues[1])
+        }
+        rootsZeroSegment.matchEntire(english)?.let {
+            return key("roots_zero_segment", it.groupValues[1], it.groupValues[2], it.groupValues[3])
+        }
 
         extremaDerivative.matchEntire(english)?.let {
             return key("extrema_derivative", it.groupValues[1])
@@ -225,6 +245,9 @@ object CalculusStepL10n {
         }
         extremaFound.matchEntire(english)?.let {
             return key("extrema_found", it.groupValues[1].toInt())
+        }
+        extremaFoundEndpoints.matchEntire(english)?.let {
+            return key("extrema_found_endpoints", it.groupValues[1].toInt())
         }
         return null
     }

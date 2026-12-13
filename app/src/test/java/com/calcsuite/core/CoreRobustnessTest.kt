@@ -109,4 +109,197 @@ class CoreRobustnessTest {
         assertEquals(1, negativeRoots.size)
         assertEquals(-1.0, negativeRoots[0].value, 1e-18)
     }
+
+    // ---- slice 01 finding 3: Poly.toString signs ---------------------------
+
+    @Test fun polyToStringWritesEachSignExactlyOnce() {
+        fun poly(vararg coeffs: Long): Poly = Poly.of(coeffs.map { Rat.of(it) })
+        // Leading negative coefficient keeps its minus.
+        assertEquals("−2·x + 3", poly(3, -2).toString())
+        // A -1 coefficient after the separator does not print a second minus.
+        assertEquals("x^2 − x", poly(0, -1, 1).toString())
+        assertEquals("−x^2 + 2·x − 1", poly(-1, 2, -1).toString())
+        assertEquals("−x", poly(0, -1).toString())
+        assertEquals("−5", poly(-5).toString())
+        // Positive cases already covered elsewhere stay unchanged.
+        assertEquals("x + 1", poly(1, 1).toString())
+        assertEquals("2·x − 5", poly(-5, 2).toString())
+        val halfLeading = Poly.of(listOf(Rat.ZERO, Rat.ZERO, Rat.of(-1L, 2L)))
+        assertEquals("−1/2·x^2", halfLeading.toString())
+    }
+
+    // ---- slice 01 finding 4: repeated roots reported once ------------------
+
+    @Test fun repeatedRationalRootsAreReportedOnce() {
+        fun poly(vararg coeffs: Long): Poly = Poly.of(coeffs.map { Rat.of(it) })
+        // (x - 2)^2
+        val square = PolynomialRoots.realRoots(poly(4, -4, 1))
+        assertEquals(1, square.size)
+        assertEquals(listOf("2"), square.map { it.display })
+        // (x - 2)^3 = x^3 - 6x^2 + 12x - 8
+        val cube = PolynomialRoots.realRoots(poly(-8, 12, -6, 1))
+        assertEquals(1, cube.size)
+        assertEquals(listOf("2"), cube.map { it.display })
+    }
+
+    @Test fun repeatedQuadraticRootsAreReportedOnce() {
+        fun poly(vararg coeffs: Long): Poly = Poly.of(coeffs.map { Rat.of(it) })
+        // Zero discriminant through the perfect-square branch directly.
+        val direct = PolynomialRoots.quadraticRoots(poly(4, -4, 1))
+        assertEquals(1, direct.size)
+        assertEquals("2", direct[0].display)
+        // (1000001x - 1)^2: the divisor scan is skipped at this leading
+        // coefficient, so the root arrives via the quadratic branch with
+        // discriminant 0 and must still be reported once.
+        val p = Poly.of(
+            listOf(Rat.of(1L), Rat.of(-2_000_002L), Rat.of(BigInteger("1000002000001"))),
+        )
+        val roots = PolynomialRoots.realRoots(p)
+        assertEquals(1, roots.size)
+        assertEquals("1/1000001", roots[0].display)
+        assertEquals(1.0 / 1_000_001, roots[0].value, 1e-18)
+    }
+
+    // ---- slice 01 finding 2: Cauchy bound at extreme magnitudes ------------
+
+    @Test fun cauchyBoundOverflowDoesNotDiscardRootsOutsideUnitInterval() {
+        // x^3 - 10^309: the constant overflows Double, but the root 10^103
+        // must still be found (expected root computed independently).
+        val p = Poly.of(
+            listOf(Rat.of(BigInteger.TEN.pow(309).negate()), Rat.ZERO, Rat.ZERO, Rat.ONE),
+        )
+        val roots = PolynomialRoots.realRoots(p)
+        assertEquals(1, roots.size)
+        val expected = 1e103
+        assertTrue(roots[0].value > 0 && roots[0].value.isFinite())
+        assertTrue(
+            "root ${roots[0].value} must be within 1e-9 relative of $expected",
+            kotlin.math.abs(roots[0].value - expected) <= expected * 1e-9,
+        )
+    }
+
+    @Test fun cauchyBoundUnderflowDoesNotDiscardRootsOutsideUnitInterval() {
+        // 10^-400 x^3 - 1: the leading coefficient underflows Double to 0,
+        // but the root 10^(400/3) must still be found.
+        val p = Poly.of(
+            listOf(Rat.of(-1L), Rat.ZERO, Rat.ZERO, Rat.of(BigInteger.ONE, BigInteger.TEN.pow(400))),
+        )
+        val roots = PolynomialRoots.realRoots(p)
+        assertEquals(1, roots.size)
+        val expected = Math.pow(10.0, 400.0 / 3.0)
+        assertTrue(roots[0].value > 0 && roots[0].value.isFinite())
+        assertTrue(
+            "root ${roots[0].value} must be within 1e-9 relative of $expected",
+            kotlin.math.abs(roots[0].value - expected) <= expected * 1e-9,
+        )
+    }
+
+    // ---- Batch L, slice 01 findings 5, 7-13, 16-18 ----
+
+    @Test fun formatNumberNeverPrintsMinusZeroOrHugePlainExpansions() {
+        assertEquals("0", formatNumber(0.0))
+        assertEquals("0", formatNumber(-0.0))
+        assertEquals("1e-12", formatNumber(1e-12))
+        assertEquals("-1e-12", formatNumber(-1e-12))
+        assertEquals("NaN", formatNumber(Double.NaN))
+        assertEquals("∞", formatNumber(Double.POSITIVE_INFINITY))
+        assertEquals("−∞", formatNumber(Double.NEGATIVE_INFINITY))
+        val huge = formatNumber(1e300)
+        assertTrue(huge, huge.contains("e"))
+        assertTrue(huge, huge.length < 20)
+        assertEquals("2.5", formatNumber(2.5))
+    }
+
+    @Test fun ratToDoubleHandlesHugeReducedFractions() {
+        // (10^400 + 1)/10^400 is about 1, but num/den separately overflow.
+        val both = Rat.of(BigInteger.TEN.pow(400).add(BigInteger.ONE), BigInteger.TEN.pow(400))
+        assertEquals(1.0, both.toDouble(), 1e-12)
+        assertEquals(1.0, both.squareRootAsDouble(), 1e-12)
+        val huge = Rat.of(BigInteger.TEN.pow(400))
+        assertEquals(Double.POSITIVE_INFINITY, huge.toDouble(), 0.0)
+        assertEquals(1e200, huge.squareRootAsDouble(), 1e185)
+    }
+
+    @Test fun quadraticSmallRootSurvivesCancellation() {
+        // x^2 - 10^12 x + 1: centre-spread in Double loses the 10^-12 root.
+        val p = Poly.of(listOf(Rat.ONE, Rat.of(-1_000_000_000_000L), Rat.ONE))
+        val roots = PolynomialRoots.quadraticRoots(p)
+        assertEquals(2, roots.size)
+        assertEquals(1e-12, roots[0].value, 1e-21)
+        assertEquals(1e12, roots[1].value, 1e-3)
+        val numeric = PolynomialRoots.numericalRoots(p)
+        assertEquals(2, numeric.size)
+        assertEquals(1e-12, numeric[0], 1e-21)
+        // Mirrored sign: x^2 + 10^12 x + 1.
+        val q = Poly.of(listOf(Rat.ONE, Rat.of(1_000_000_000_000L), Rat.ONE))
+        val qRoots = PolynomialRoots.quadraticRoots(q)
+        assertEquals(-1e12, qRoots[0].value, 1e-3)
+        assertEquals(-1e-12, qRoots[1].value, 1e-21)
+    }
+
+    @Test fun clusteredRootsAreNotLostByIsolateTerminalTest() {
+        // (x+5)(x-1)(x-1.00000000002): two roots 2e-11 apart, inside the
+        // 1e-10 tolerance window where isolate used to bisect only once.
+        val p = Poly.of(listOf(Rat.of(5L), Rat.ONE)) *
+            Poly.of(listOf(Rat.of(-1L), Rat.ONE)) *
+            Poly.of(listOf(Rat.ofDecimal("-1.00000000002"), Rat.ONE))
+        val roots = PolynomialRoots.numericalRoots(p)
+        assertEquals(3, roots.size)
+        assertEquals(-5.0, roots[0], 1e-9)
+        assertEquals(1.0, roots[1], 1e-12)
+        assertEquals(1.00000000002, roots[2], 1e-12)
+    }
+
+    @Test fun tinyRootKeepsRelativeAccuracyInBisect() {
+        // Root at 10^-12 from (x-10^-12)(x-2)(x+3): the old absolute 1e-15
+        // bisection stop allowed roughly 5e-16 absolute error there.
+        val p = Poly.of(listOf(Rat.ofDecimal("-0.000000000001"), Rat.ONE)) *
+            Poly.of(listOf(Rat.of(-2L), Rat.ONE)) *
+            Poly.of(listOf(Rat.of(3L), Rat.ONE))
+        val roots = PolynomialRoots.numericalRoots(p)
+        assertEquals(3, roots.size)
+        assertEquals(1e-12, roots[1], 2e-18)
+    }
+
+    @Test fun ratApproximateGridSemanticsAndGuards() {
+        // Documented grid semantics: nearest multiple of 1/limit.
+        assertEquals(Rat.of(3L, 10L), Rat.approximate(1.0 / 3.0, 10L))
+        assertEquals(Rat.ZERO, Rat.approximate(Double.NaN))
+        var threw = false
+        try {
+            Rat.approximate(1.5, 0L)
+        } catch (e: IllegalArgumentException) {
+            threw = true
+        }
+        assertTrue(threw)
+    }
+
+    @Test fun ofDecimalAcceptsLongTrailingZeroLiteral() {
+        assertEquals(Rat.ONE, Rat.ofDecimal("1." + "0".repeat(20_000)))
+        assertEquals(Rat.of(3L, 2L), Rat.ofDecimalOrNull("1.5000" + "0".repeat(20_000)))
+        assertNull(Rat.ofDecimalOrNull("1e20000"))
+    }
+
+    @Test fun polyContentUsesLcmOfDenominators() {
+        val p = Poly.of(listOf(Rat.of(2L, 3L), Rat.of(4L, 5L)))
+        assertEquals(Rat.of(2L, 15L), p.content())
+        assertEquals(listOf(Rat.of(5L), Rat.of(6L)), p.primitive().coeffs)
+    }
+
+    @Test fun withoutZeroRootRemovesAllXFactors() {
+        val xSquared = Poly.of(listOf(Rat.ZERO, Rat.ZERO, Rat.ONE))
+        assertEquals(Poly.ONE.coeffs, xSquared.withoutZeroRoot().coeffs)
+        val shifted = Poly.of(listOf(Rat.ZERO, Rat.ONE, Rat.ONE))
+        assertEquals(listOf(Rat.ONE, Rat.ONE), shifted.withoutZeroRoot().coeffs)
+        val noZero = Poly.of(listOf(Rat.of(1L), Rat.ONE))
+        assertEquals(noZero.coeffs, noZero.withoutZeroRoot().coeffs)
+        assertTrue(Poly.ZERO.withoutZeroRoot().isZero())
+    }
+
+    @Test fun polyOfCopiesCallerList() {
+        val source = mutableListOf(Rat.ONE, Rat.of(2L))
+        val p = Poly.of(source)
+        source[1] = Rat.of(99L)
+        assertEquals(Rat.of(2L), p.coefficient(1))
+    }
 }

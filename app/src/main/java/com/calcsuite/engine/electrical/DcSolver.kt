@@ -347,7 +347,12 @@ object DcSolver {
         } else {
             null
         }
-        if (equivalent != null && !equivalent.isFinite()) return numericOverflow()
+        // A non-finite derived equivalent (e.g. V/I with I = 6e-309 making
+        // R_eq = 2e308) must not fail a solve whose voltages, currents and
+        // powers are all finite: report the circuit with no equivalent,
+        // exactly like the open-circuit case above. Genuinely non-finite
+        // V/I/P results are still refused earlier.
+        val safeEquivalent = if (equivalent != null && equivalent.isFinite()) equivalent else null
         val powerBalance = supplied - dissipated
         if (!powerBalance.isFinite()) return numericOverflow()
 
@@ -359,7 +364,7 @@ object DcSolver {
                 totalSourceCurrent = totalSourceCurrent,
                 totalPowerSupplied = supplied,
                 totalPowerDissipated = dissipated,
-                equivalentResistance = equivalent,
+                equivalentResistance = safeEquivalent,
                 // The power the sources deliver is the power the parts take
                 // in, so the balance is the difference between them and it
                 // has to come out at nothing.

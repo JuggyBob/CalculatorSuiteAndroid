@@ -136,6 +136,34 @@ class LocalizedSearchTest {
     }
 
     @Test
+    fun unaccentedQueryMatchesAccentedTitle() {
+        // 27-F4: French labels searched without typing the accent.
+        val french = mapOf(
+            "calculus.integrals" to LocalizedSearch.Labels(
+                title = "Int\u00E9grales", description = "Calcul int\u00E9gral", category = "Calcul",
+            ),
+        )
+        val result = LocalizedSearch.search(
+            query = "integrale", emptyList(), listOf("calculus.integrals"), french,
+        )
+        assertEquals(listOf("calculus.integrals"), result)
+    }
+
+    @Test
+    fun multiWordQueryGivesPartialCredit() {
+        // 27-F3: the filler word calculatrice must not veto the IMC match.
+        val french = mapOf(
+            "health.bmi" to LocalizedSearch.Labels(
+                title = "IMC", description = "Indice de masse corporelle", category = "Sant\u00E9",
+            ),
+        )
+        val result = LocalizedSearch.search(
+            query = "imc calculatrice", emptyList(), listOf("health.bmi"), french,
+        )
+        assertEquals(listOf("health.bmi"), result)
+    }
+
+    @Test
     fun idsWithoutLabelsAreIgnoredUnlessCanonicallyMatched() {
         val result = LocalizedSearch.search(
             query = "pourcentage",

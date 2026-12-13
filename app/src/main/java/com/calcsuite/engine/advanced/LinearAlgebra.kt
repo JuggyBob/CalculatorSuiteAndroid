@@ -144,19 +144,71 @@ object LinearAlgebra {
      * The least-squares solution of `A·x ≈ b`.
      *
      * The normal equations are solved, so the result is the vector that
-     * makes the residual as small as possible.
+     * makes the residual as small as possible. When A is rank-deficient or
+     * wide (more columns than rows) the normal equations are singular and
+     * have no unique solution, but minimisers still exist: then the
+     * minimum-norm minimiser is returned instead of null, and
+     * [LeastSquaresResult.minimiserIsUnique] is false (10-8).
      */
     fun leastSquares(A: Matrix, b: DoubleArray): LeastSquaresResult? {
         if (A.rows != b.size) return null
+        if (A.data.any { !it.isFinite() } || b.any { !it.isFinite() }) return null
         val normal = A.transpose() * A
         val rhs = A.transpose() * b
-        val x = normal.solve(rhs) ?: return null
+        val direct = normal.solve(rhs)
+        val x = direct ?: minimumNormLeastSquares(A, b) ?: return null
         val residual = DoubleArray(b.size) { i ->
             var sum = -b[i]
             for (c in 0 until A.cols) sum += A[i, c] * x[c]
             sum
         }
-        return LeastSquaresResult(x, residual, norm(residual))
+        return LeastSquaresResult(
+            x,
+            residual,
+            norm(residual),
+            minimiserIsUnique = direct != null,
+        )
+    }
+
+    /**
+     * The minimum-norm least-squares solution, (AᵀA)⁺Aᵀb, for a matrix whose
+     * normal equations are singular (10-8). The pseudoinverse is formed from
+     * the symmetric eigendecomposition of the scaled Gram matrix AᵀA (the
+     * Jacobi path in Matrix.eigen()): eigenvalues at working-precision zero
+     * are dropped, which is exactly the null space of A, so the result is
+     * orthogonal to that null space and is therefore the shortest of all
+     * minimisers. Returns null only for non-finite intermediate results.
+     */
+    private fun minimumNormLeastSquares(A: Matrix, b: DoubleArray): DoubleArray? {
+        val scale = A.data.maxOf { abs(it) }
+        if (!scale.isFinite()) return null
+        if (scale == 0.0) return DoubleArray(A.cols)
+        // Scale A first so forming AᵀA cannot overflow on large entries.
+        val scaled = Matrix(A.rows, A.cols, DoubleArray(A.data.size) { A.data[it] / scale })
+        val gram = scaled.transpose() * scaled
+        val rhs = scaled.transpose() * b
+        if (gram.data.any { !it.isFinite() } || rhs.any { !it.isFinite() }) return null
+        val eigen = gram.eigen()
+        val largest = eigen.values.maxOfOrNull { it } ?: return null
+        if (!largest.isFinite()) return null
+        if (largest <= 0.0) return DoubleArray(A.cols)
+        // Gram eigenvalues are squared singular values. Dropping those below
+        // 1e-12 of the largest (singular values below 1e-6 relative) treats
+        // as zero only directions this fallback was reached for because the
+        // normal equations already failed to solve at working precision.
+        val tolerance = largest * 1e-12
+        val x = DoubleArray(A.cols)
+        for (k in 0 until eigen.size) {
+            val lambda = eigen.values[k]
+            if (lambda <= tolerance) continue
+            val vector = eigen.vector(k)
+            var component = 0.0
+            for (i in vector.indices) component += vector[i] * rhs[i]
+            // Undo the A scaling: Gs⁺·(Asᵀb) / scale is (AᵀA)⁺Aᵀb.
+            val factor = component / lambda / scale
+            for (i in x.indices) x[i] += factor * vector[i]
+        }
+        return if (x.all { it.isFinite() }) x else null
     }
 
     /**
@@ -179,13 +231,41 @@ object LinearAlgebra {
         return best
     }
 
-    /** True when every eigenvalue has modulus below one. */
-    fun isContraction(matrix: Matrix, tolerance: Double = 1e-9): Boolean =
-        spectralRadius(matrix) < 1.0 - tolerance
+    /**
+     * The operator (2-)norm of a matrix: the largest factor by which it can
+     * stretch a vector, sqrt of the largest eigenvalue of AᵀA (10-2).
+     */
+    fun operatorNorm(matrix: Matrix): Double = matrix.operatorNorm()
 
-    /** [isContraction] from an eigen decomposition that was already computed. */
-    fun isContraction(eigen: EigenResult, tolerance: Double = 1e-9): Boolean =
-        spectralRadius(eigen) < 1.0 - tolerance
+    /**
+     * True when the map x ↦ A·x shrinks every distance, i.e. ‖A·u − A·v‖ is
+     * below ‖u − v‖ for every u ≠ v.
+     *
+     * That is decided by the operator norm, not by the eigenvalues: every
+     * eigenvalue below one (a spectral radius below one) only says
+     * that Aⁿ → 0, and for a non-normal matrix the map can still expand
+     * some distances in one step — [[0, 2], [0, 0]] has eigenvalues 0, 0
+     * but sends e₂ to a vector twice as long (10-2). The tolerance keeps a
+     * norm indistinguishable from one at working precision on the
+     * non-contracting side.
+     */
+    fun isContraction(matrix: Matrix, tolerance: Double = 1e-9): Boolean =
+        operatorNorm(matrix) < 1.0 - tolerance
+
+    /**
+     * [isContraction] from an eigen decomposition that was already computed.
+     *
+     * Uses the operator norm recorded in [EigenResult.operatorNorm] by
+     * Matrix.eigen(), which the eigenvalues alone cannot supply. A
+     * decomposition assembled by hand carries NaN there; for that case the
+     * spectral radius is used, which is exact for normal (e.g. symmetric)
+     * matrices but only an approximation in general.
+     */
+    fun isContraction(eigen: EigenResult, tolerance: Double = 1e-9): Boolean {
+        val norm = eigen.operatorNorm
+        val criterion = if (norm.isNaN()) spectralRadius(eigen) else norm
+        return criterion < 1.0 - tolerance
+    }
 }
 
 /** The result of a least-squares fit. */
@@ -196,4 +276,10 @@ data class LeastSquaresResult(
     val residual: DoubleArray,
     /** The length of the residual, `‖Ax − b‖`. */
     val residualNorm: Double,
+    /**
+     * False when the minimiser is not unique (rank-deficient or wide A):
+     * [coefficients] is then the minimum-norm minimiser (10-8). Defaults to
+     * true for results built by hand.
+     */
+    val minimiserIsUnique: Boolean = true,
 )

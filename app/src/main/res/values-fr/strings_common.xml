@@ -19,7 +19,6 @@
     <string name="common_selected_cd">Sélectionné</string>
     <string name="common_close">Fermer</string>
     <string name="common_invalid_number">Saisissez un nombre valide</string>
-    <string name="common_number_out_of_range">Le nombre est hors de la plage prise en charge</string>
     <string name="common_storage_error">Les paramètres n\'ont pas pu être enregistrés ou lus. Vérifiez l\'espace libre ; des valeurs par défaut peuvent être utilisées.</string>
     <string name="common_history_corrupt">L\'historique enregistré n\'a pas pu être lu. Une copie lisible a été conservée comme sauvegarde avant le remplacement ; un nouveau calcul démarrera un historique vide.</string>
 

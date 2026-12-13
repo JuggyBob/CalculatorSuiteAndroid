@@ -37,7 +37,7 @@ class PdeEngineTest {
             variable = "x",
             length = 1.0,
             spaceSteps = 60,
-            timeSteps = 60,
+            timeSteps = 160, // 08-13: r = 0.225 (stable); 60 steps gave r = 0.6
             timeEnd = 0.2,
             left = 0.0,
             right = 0.0,
@@ -85,7 +85,7 @@ class PdeEngineTest {
             variable = "x",
             length = 1.0,
             spaceSteps = 60,
-            timeSteps = 60,
+            timeSteps = 160, // 08-13: r = 0.225 (stable); 60 steps gave r = 0.6
             timeEnd = 0.2,
             left = 0.0,
             right = 0.0,
@@ -116,7 +116,7 @@ class PdeEngineTest {
             variable = "x",
             length = 1.0,
             spaceSteps = 60,
-            timeSteps = 60,
+            timeSteps = 160, // 08-13: r = 0.225 (stable); 60 steps gave r = 0.6
             timeEnd = 0.2,
             left = 0.0,
             right = 0.0,
@@ -173,8 +173,12 @@ class PdeEngineTest {
     }
 
     @Test fun theStabilityConditionIsChecked() {
-        // A large step in time breaks the stability condition.
-        val unstable = PdeEngine.solve1D(
+        // Batch F (08-13): a large step in time breaks the stability
+        // condition (r = 10 > 1/2), and the unstable scheme is now refused
+        // instead of returning a full field that would blow up. This
+        // replaces the old assertions that pinned the non-null unstable
+        // return and its "blow up" step.
+        val result = PdeEngine.solve1DResult(
             kind = PdeKind.HEAT,
             initial = parse("sin(pi*x)"),
             variable = "x",
@@ -186,12 +190,52 @@ class PdeEngineTest {
             right = 0.0,
             alpha = 1.0,
             speed = 1.0,
-        )!!
-        assertTrue("the scheme should be unstable", !unstable.stability.stable)
-        assertTrue("the reason should be given", unstable.stability.explanation.isNotBlank())
+        )
+        assertTrue("an unstable scheme must be refused, but got " + result, result is CalcResult.Err)
+        val message = (result as CalcResult.Err).error.message
+        assertTrue("the reason should say the scheme is unstable: " + message, message.contains("unstable"))
         assertTrue(
-            "the steps should say the numbers would blow up",
-            unstable.steps.any { it.contains("blow up") },
+            "the message should say how to fix the steps: " + message,
+            message.contains("time step"),
+        )
+        assertNull(
+            "the legacy wrapper must not hand back an unstable field",
+            PdeEngine.solve1D(
+                kind = PdeKind.HEAT,
+                initial = parse("sin(pi*x)"),
+                variable = "x",
+                length = 1.0,
+                spaceSteps = 10,
+                timeSteps = 10,
+                timeEnd = 1.0,
+                left = 0.0,
+                right = 0.0,
+                alpha = 1.0,
+                speed = 1.0,
+            ),
+        )
+    }
+
+    @Test fun anUnstableWaveSchemeIsRefused() {
+        // Batch F (08-13): s = c*dt/dx = 1 * 0.2 / 0.1 = 2 > 1 for the wave
+        // equation, so the three-level scheme must be refused too.
+        val result = PdeEngine.solve1DResult(
+            kind = PdeKind.WAVE,
+            initial = parse("sin(pi*x)"),
+            variable = "x",
+            length = 1.0,
+            spaceSteps = 10,
+            timeSteps = 5,
+            timeEnd = 1.0,
+            left = 0.0,
+            right = 0.0,
+            alpha = 1.0,
+            speed = 1.0,
+        )
+        assertTrue("an unstable wave scheme must be refused, but got " + result, result is CalcResult.Err)
+        assertTrue(
+            "the reason should say the scheme is unstable",
+            (result as CalcResult.Err).error.message.contains("unstable"),
         )
     }
 

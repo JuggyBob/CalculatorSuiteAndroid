@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_empty">Noch keine Berechnungen</string>
+    <string name="widget_btn_calculator">Rechner</string>
+    <string name="widget_btn_tip">Trinkgeld</string>
+    <string name="widget_btn_currency">Währung</string>
+    <string name="widget_description">Letztes Ergebnis und schnelle Rechneraktionen</string>
+    <string name="widget_edit_cd">Widget-Verknüpfungen bearbeiten</string>
+</resources>

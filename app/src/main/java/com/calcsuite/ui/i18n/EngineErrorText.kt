@@ -44,7 +44,8 @@ fun localizedEngineErrorWithTokens(carrier: EngineErrorMessage?, fallback: Strin
             val parts = arg.split(" and ")
             val mapped = StringBuilder()
             for (partIndex in parts.indices) {
-                if (partIndex > 0) mapped.append(" and ")
+                // 24-4 (Low): the connector is localized too, not just the parts.
+                if (partIndex > 0) mapped.append(' ').append(localizedToken("and")).append(' ')
                 mapped.append(localizedToken(parts[partIndex]))
             }
             args.add(mapped.toString())

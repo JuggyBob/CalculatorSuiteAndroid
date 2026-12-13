@@ -152,7 +152,6 @@
     <string name="tools_finance_loan_total_interest_unit">利息の合計</string>
     <string name="tools_finance_loan_step_rate">i = %1$s%% ÷ 100 ÷ %2$d = %3$s（1 期あたり）</string>
     <string name="tools_finance_loan_step_payments">n = %1$d 回の返済</string>
-    <string name="tools_finance_loan_step_payment">payment = P × i ÷ (1 − (1 + i)^−n) = %1$s %2$s</string>
     <plurals name="tools_finance_loan_schedule_title">
         <item quantity="other">償却表（%1$d 行を表示）</item>
     </plurals>
@@ -192,7 +191,6 @@
     <string name="tools_finance_tax_component_row_label">%1$s（%2$s%%）</string>
     <string name="tools_finance_tax_total_tax">税の合計</string>
     <string name="tools_finance_tax_combined_rate">合計税率</string>
-    <string name="tools_finance_tax_extract_note">入力金額を税込として扱い、net = gross ÷ (1 + rate) で税抜を求めます。税は価格にすでに含まれています。</string>
     <string name="tools_finance_tax_disclaimer_note">税の規則、免除、丸め方は国や店によって異なります。このツールは計算のみを行い、税務上の助言ではありません。</string>
     <string name="tools_finance_tax_saved_single">%1$s、税率 %2$s%% %3$s</string>
     <string name="tools_finance_tax_saved_added">税を加算</string>

@@ -27,6 +27,7 @@ import com.calcsuite.ui.components.SelectField
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import java.math.BigDecimal
 
 @Composable
@@ -61,9 +62,15 @@ private fun FlowTimePanels(args: ToolArgs) {
     }
 
     ExpandablePanel(title = stringResource(R.string.tools_convert_flow_volume_panel_title)) {
-        var rateText by rememberSaveable { mutableStateOf("10") }
-        var flowUnitId by rememberSaveable { mutableStateOf("L_min") }
-        var secondsText by rememberSaveable { mutableStateOf("60") }
+        var rateText by rememberSaveable { mutableStateOf(args.prefill("flowRateText") ?: "10") }
+        var flowUnitId by rememberSaveable {
+            mutableStateOf(
+                args.prefill("flowUnitId")?.takeIf { FlowFamily.unit(it) != null } ?: "L_min",
+            )
+        }
+        var secondsText by rememberSaveable {
+            mutableStateOf(args.prefill("flowSecondsText") ?: "60")
+        }
 
         val rate = Num.parseOrNull(rateText)
         val seconds = Num.parseOrNull(secondsText)
@@ -120,12 +127,17 @@ private fun FlowTimePanels(args: ToolArgs) {
             copyValue = volume?.let { Num.formatForCopy(it) },
             onSave = volume?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         volumeRecord.format(
                             Num.formatForCopy(rate!!), FlowFamily.requireUnit(flowUnitId).symbol,
                             Num.formatForCopy(seconds!!),
                         ),
                         "${Num.formatForCopy(it)} $volumeUnitSymbol",
+                        mapOf(
+                            "flowRateText" to rateText,
+                            "flowUnitId" to flowUnitId,
+                            "flowSecondsText" to secondsText,
+                        ),
                     )
                 }
             },
@@ -134,10 +146,20 @@ private fun FlowTimePanels(args: ToolArgs) {
     }
 
     ExpandablePanel(title = stringResource(R.string.tools_convert_flow_time_panel_title)) {
-        var volumeText by rememberSaveable { mutableStateOf("100") }
-        var volumeUnitId by rememberSaveable { mutableStateOf("L") }
-        var rateText by rememberSaveable { mutableStateOf("10") }
-        var flowUnitId by rememberSaveable { mutableStateOf("L_min") }
+        var volumeText by rememberSaveable {
+            mutableStateOf(args.prefill("timeVolumeText") ?: "100")
+        }
+        var volumeUnitId by rememberSaveable {
+            mutableStateOf(
+                args.prefill("timeVolumeUnitId")?.takeIf { VolumeFamily.unit(it) != null } ?: "L",
+            )
+        }
+        var rateText by rememberSaveable { mutableStateOf(args.prefill("timeRateText") ?: "10") }
+        var flowUnitId by rememberSaveable {
+            mutableStateOf(
+                args.prefill("timeFlowUnitId")?.takeIf { FlowFamily.unit(it) != null } ?: "L_min",
+            )
+        }
 
         val volumeOptions = remember {
             VolumeFamily.units.map { Option(it.id, it.label, it.group, it.symbol) }
@@ -201,12 +223,18 @@ private fun FlowTimePanels(args: ToolArgs) {
             copyValue = seconds?.let { Num.formatForCopy(it) },
             onSave = seconds?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         timeRecord.format(
                             Num.formatForCopy(volume!!), VolumeFamily.requireUnit(volumeUnitId).symbol,
                             Num.formatForCopy(rate!!), FlowFamily.requireUnit(flowUnitId).symbol,
                         ),
                         "${Num.formatForCopy(it)} s",
+                        mapOf(
+                            "timeVolumeText" to volumeText,
+                            "timeVolumeUnitId" to volumeUnitId,
+                            "timeRateText" to rateText,
+                            "timeFlowUnitId" to flowUnitId,
+                        ),
                     )
                 }
             },

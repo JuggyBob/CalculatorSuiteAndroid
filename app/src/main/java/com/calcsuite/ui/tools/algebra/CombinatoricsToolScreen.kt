@@ -50,14 +50,14 @@ fun CombinatoricsToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
 
-    var modeName by rememberSaveable { mutableStateOf(ComboMode.Combination.name) }
+    var modeName by rememberSaveable { mutableStateOf(ComboMode.entries.firstOrNull { it.name == args.prefill("mode") }?.name ?: ComboMode.Combination.name) }
     val mode = ComboMode.valueOf(modeName)
     var nText by rememberSaveable { mutableStateOf(args.prefill("nText", "n") ?: "5") }
     var rText by rememberSaveable { mutableStateOf(args.prefill("rText", "r") ?: "2") }
-    var populationText by rememberSaveable { mutableStateOf("49") }
-    var specialText by rememberSaveable { mutableStateOf("6") }
-    var drawsText by rememberSaveable { mutableStateOf("6") }
-    var matchesText by rememberSaveable { mutableStateOf("6") }
+    var populationText by rememberSaveable { mutableStateOf(args.prefill("populationText") ?: "49") }
+    var specialText by rememberSaveable { mutableStateOf(args.prefill("specialText") ?: "6") }
+    var drawsText by rememberSaveable { mutableStateOf(args.prefill("drawsText") ?: "6") }
+    var matchesText by rememberSaveable { mutableStateOf(args.prefill("matchesText") ?: "6") }
 
     fun num(v: BigDecimal) = fmt.num(v, precision = maxOf(fmt.precision, 10))
 
@@ -236,7 +236,19 @@ fun CombinatoricsToolScreen(args: ToolArgs) {
             onCopy = { copy(it, resultLabel) },
             copyValue = selection?.value?.toString() ?: probability?.probability?.let { Num.formatForCopy(it) },
             onSave = resultText?.let { text ->
-                { args.onRecord(savedTitle, text) }
+                { args.onRecord.record(
+                    savedTitle,
+                    text,
+                    mapOf(
+                        "mode" to modeName,
+                        "nText" to nText,
+                        "rText" to rText,
+                        "populationText" to populationText,
+                        "specialText" to specialText,
+                        "drawsText" to drawsText,
+                        "matchesText" to matchesText,
+                    ),
+                ) }
             },
         )
 

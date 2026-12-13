@@ -8,6 +8,7 @@ import java.math.BigDecimal
 import kotlin.math.PI
 import kotlin.math.atan
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -304,7 +305,7 @@ object ElectricalExtras {
                 rows = listOf(
                     "Bands" to bands.joinToString(" – ") { it.colour },
                     "Value" to "${value2.stripTrailingZeros().toPlainString()} Ω",
-                    "Closest standard value" to "${resistance.stripTrailingZeros().toPlainString()} Ω",
+                    "Closest standard value" to "${value2.stripTrailingZeros().toPlainString()} Ω",
                 ),
                 variables = listOf(
                     FormulaVariable("R", "the resistance", value2.stripTrailingZeros().toPlainString(), "Ω"),
@@ -628,7 +629,11 @@ object ElectricalExtras {
         val reactanceInductive = if (l != null) omega * l else 0.0
         val reactanceCapacitive = if (c != null) 1.0 / (omega * c) else 0.0
         val reactance = reactanceInductive - reactanceCapacitive
-        val impedance = sqrt(r * r + reactance * reactance)
+        // hypot, not sqrt(R-squared + X-squared): the squares overflow long
+        // before the true impedance does (R = 1e200 must give Z = 1e200,
+        // not an error).
+        val impedance = hypot(r, reactance)
+        val impedanceSquared = r * r + reactance * reactance
         val current = if (impedance == 0.0) 0.0 else v / impedance
         val phase = if (r == 0.0) 0.0 else atan(reactance / r) * 180 / PI
         val powerFactor = cos(phase * PI / 180)
@@ -690,7 +695,11 @@ object ElectricalExtras {
                 substitution = "= √(${CircuitExplainer.number(r)}² + " +
                     "(${CircuitExplainer.number(reactanceInductive)} − " +
                     "${CircuitExplainer.number(reactanceCapacitive)})²)",
-                calculation = "= √(${CircuitExplainer.number(r * r + reactance * reactance)})",
+                calculation = if (impedanceSquared.isFinite()) {
+                    "= √(${CircuitExplainer.number(impedanceSquared)})"
+                } else {
+                    "= ${CircuitExplainer.number(impedance)} Ω"
+                },
                 result = "Z = ${CircuitExplainer.number(impedance)} Ω",
             ),
         )
@@ -710,12 +719,16 @@ object ElectricalExtras {
                 substitution = "= arctan((${CircuitExplainer.number(reactanceInductive)} − " +
                     "${CircuitExplainer.number(reactanceCapacitive)}) ÷ ${CircuitExplainer.number(r)})",
                 result = "φ = ${CircuitExplainer.number(phase)}°",
-                note = if (phase >= 0) {
-                    "The current lags the voltage, because the circuit is more " +
-                        "inductive than capacitive."
-                } else {
-                    "The current leads the voltage, because the circuit is more " +
-                        "capacitive than inductive."
+                note = when {
+                    phase > 0 ->
+                        "The current lags the voltage, because the circuit is more " +
+                            "inductive than capacitive."
+                    phase < 0 ->
+                        "The current leads the voltage, because the circuit is more " +
+                            "capacitive than inductive."
+                    else ->
+                        "The current is in phase with the voltage, because the reactive " +
+                            "parts cancel (or there are none)."
                 },
             ),
         )
@@ -751,9 +764,18 @@ object ElectricalExtras {
                     ExplanationStep(
                         title = "The impedance follows from the resistance and the reactance",
                         formula = "Z² = R² + X²",
-                        substitution = "= ${CircuitExplainer.number(r * r + reactance * reactance)} Ω² " +
-                            "and ${CircuitExplainer.number(r * r)} + ${CircuitExplainer.number(reactance * reactance)}",
-                        result = "the difference is ${CircuitExplainer.number(impedance * impedance - (r * r + reactance * reactance))} Ω²",
+                        substitution = if (impedanceSquared.isFinite()) {
+                            "= ${CircuitExplainer.number(impedanceSquared)} Ω² " +
+                                "and ${CircuitExplainer.number(r * r)} + ${CircuitExplainer.number(reactance * reactance)}"
+                        } else {
+                            "= ${CircuitExplainer.number(impedance)} Ω and " +
+                                "${CircuitExplainer.number(hypot(r, reactance))} Ω"
+                        },
+                        result = if (impedanceSquared.isFinite()) {
+                            "the difference is ${CircuitExplainer.number(impedance * impedance - impedanceSquared)} Ω²"
+                        } else {
+                            "the difference is 0 Ω (the squared value is outside the numeric range)"
+                        },
                     ),
                     ExplanationStep(
                         title = "The real power cannot be more than the total",

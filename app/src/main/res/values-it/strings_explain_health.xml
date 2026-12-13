@@ -11,11 +11,11 @@
     <string name="explain_health_bodyfat_explanation">Regressioni delle circonferenze della US Navy (Hodgdon–Beckett). Le costanti pubblicate sono definite con misure in pollici, quindi i valori in centimetri vengono convertiti (%1$s) prima di valutare la formula.</string>
 
     <!-- Testi generati dal motore, risolti nel layer Compose con fallback inglese per singola voce -->
-    <string name="explain_health_bmi_note_who" formatted="false">Classificazione OMS per gli adulti: sottopeso sotto 18,5, intervallo sano 18,5 – 24,9, sovrappeso 25,0 – 29,9, obesità di classe 1 a 30,0 – 34,9, classe 2 a 35,0 – 39,9, classe 3 a 40,0 e oltre.</string>
+    <string name="explain_health_bmi_note_who" formatted="false">Classificazione OMS per gli adulti: sottopeso sotto 18,5, intervallo sano 18,5 – sotto 25,0, sovrappeso 25,0 – sotto 30,0, obesità di classe 1 a 30,0 – sotto 35,0, classe 2 a 35,0 – sotto 40,0, classe 3 a 40,0 e oltre.</string>
     <string name="explain_health_bmi_note_screening" formatted="false">L\'IMC è una misura di screening basata solo su altezza e massa; non è una diagnosi e non descrive la composizione corporea.</string>
     <string name="explain_health_bmi_note_minor" formatted="false">La classificazione del peso valida solo per gli adulti non si applica alle persone sotto i 18 anni. L\'IMC di bambini e adolescenti va interpretato con le curve di crescita specifiche per età e sesso, che questo strumento non implementa. Il valore mostrato è lo stesso rapporto altezza/massa, senza una categoria.</string>
     <string name="explain_health_bmi_note_band">Questo valore rientra nella fascia "%1$s" (%2$s).</string>
-    <string name="explain_health_bmi_note_boundaries" formatted="false">I limiti delle categorie si applicano all\'IMC arrotondato a una cifra decimale.</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">"I limiti delle categorie si applicano all'IMC non arrotondato."</string>
     <string name="explain_health_body_fat_method" formatted="false">Metodo delle circonferenze della US Navy (regressioni Hodgdon–Beckett)</string>
     <string name="explain_health_body_fat_limitation_0" formatted="false">Le stime basate sulle circonferenze hanno un errore di misura di circa ±3–4 punti percentuali.</string>
     <string name="explain_health_body_fat_limitation_1" formatted="false">La precisione varia in base a sesso, età ed etnia; le regressioni sono state calibrate su popolazioni specifiche.</string>
@@ -32,6 +32,6 @@
     <!-- Validazione IMC, formula del grasso corporeo e token delle calorie -->
     <string name="explain_health_bmi_validation_height_range">L\'altezza deve essere tra 50 cm e 250 cm</string>
     <string name="explain_health_bmi_validation_height_positive">L\'altezza deve essere maggiore di zero</string>
-    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(abdomen − neck) − 70.041·log₁₀(height) + 36.76\n%2$s: %%BF = 163.205·log₁₀(waist + hip − neck) − 97.684·log₁₀(height) − 78.387</string>
+    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(addome − collo) − 70.041·log₁₀(altezza) + 36.76\n%2$s: %%BF = 163.205·log₁₀(vita + fianchi − collo) − 97.684·log₁₀(altezza) − 78.387</string>
     <string name="explain_health_calorie_var_energy">energia</string>
 </resources>

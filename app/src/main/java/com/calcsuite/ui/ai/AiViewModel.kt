@@ -40,8 +40,9 @@ import kotlinx.coroutines.withContext
 data class AiUiState(
     /** True while a request is running. */
     val working: Boolean = false,
-    /** What the screen is doing. */
-    val stage: AiStage = AiStage.PICK,
+    // 25-F34 (Low): the former stage field was written at every transition
+    // but never read by any screen, and cancel() never reset it. It has
+    // been deleted instead of kept as dead state that can drift.
     /** The picture the user chose, held while the picture is shown. */
     val image: AiImage? = null,
     /** Where the picture came from, so it can be shown again. */
@@ -65,18 +66,6 @@ data class AiUiState(
     /** The error to show, if there is one. */
     val error: String? = null,
 )
-
-/** The steps of the feature. */
-enum class AiStage {
-    /** Choosing or taking the picture. */
-    PICK,
-
-    /** The picture is shown and the question is being asked. */
-    ANALYSING,
-
-    /** The problem was read and the tool chosen; the answer is ready. */
-    DONE,
-}
 
 /**
  * Drives the AI feature.
@@ -162,7 +151,7 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                 is AiImageLoader.Result.Ready -> _state.update {
                     // The bytes belong to this picture, and only to this one.
                     if (mine != generation || it.imageUri != uri) it
-                    else it.copy(image = result.image, stage = AiStage.PICK)
+                    else it.copy(image = result.image)
                 }
                 is AiImageLoader.Result.Failed -> _state.update {
                     if (mine != generation || it.imageUri != uri) it
@@ -196,7 +185,6 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
         _state.update {
             it.copy(
                 working = true,
-                stage = AiStage.ANALYSING,
                 error = null,
                 outcome = null,
                 interpretation = null,
@@ -227,7 +215,7 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
             when (outcome) {
                 is Result.Failure -> _state.update {
                     if (mine != generation) it
-                    else it.copy(working = false, error = outcome.message, stage = AiStage.PICK)
+                    else it.copy(working = false, error = outcome.message)
                 }
                 is Result.Read -> {
                     val interpretation = outcome.interpretation
@@ -252,7 +240,6 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                                     interpretation = interpretation,
                                     confirmed = null,
                                     toolId = interpretation.toolId,
-                                    stage = AiStage.DONE,
                                 )
                             }
                             is com.calcsuite.core.CalcResult.Ok -> _state.update {
@@ -266,7 +253,6 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                                     confirmed = answer.value.input,
                                     outcome = answer.value,
                                     toolId = interpretation.toolId,
-                                    stage = AiStage.DONE,
                                 )
                             }
                         }
@@ -276,7 +262,6 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
                             else it.copy(
                                 working = false,
                                 interpretation = interpretation,
-                                stage = AiStage.DONE,
                             )
                         }
                     }
@@ -296,7 +281,12 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
         // outstanding: only the latest generation may publish an answer.
         abortOldWork()
         val mine = generation
-        _state.update { it.copy(working = true, error = null) }
+        // 25-F34 (Low): the previous answer is cleared at the start of the
+        // re-run. It used to stay rendered under the spinner, so the screen
+        // showed the old problem, the old answer and "working" at once. The
+        // reading (interpretation) is kept, so a failed correction keeps its
+        // edits in the dialog; a failed run then shows the error alone.
+        _state.update { it.copy(working = true, error = null, outcome = null, confirmed = null) }
         request = viewModelScope.launch {
             val outcome = withContext(Dispatchers.IO) {
                 checkActive()
@@ -308,9 +298,9 @@ class AiViewModel(application: Application) : AndroidViewModel(application) {
             when (outcome) {
                 is com.calcsuite.core.CalcResult.Err -> _state.update {
                     if (mine != generation) it
-                    // A run that fails leaves the last good answer alone, and
-                    // says what went wrong; it never falls back to the
-                    // expression the model first gave.
+                    // A run that fails says what went wrong; it never falls
+                    // back to the expression the model first gave. (25-F34:
+                    // the previous answer was already cleared at run start.)
                     else it.copy(working = false, error = outcome.error.message)
                 }
                 is com.calcsuite.core.CalcResult.Ok -> _state.update {

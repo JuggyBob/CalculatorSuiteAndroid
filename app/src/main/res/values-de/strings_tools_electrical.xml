@@ -33,9 +33,6 @@
     <string name="tools_electrical_circuit_caption">Berechnet mit den eigenen Gleichungen der Schaltung</string>
     <string name="tools_electrical_calculate_circuit">Schaltung berechnen</string>
     <string name="tools_electrical_stale_notice">Die Schaltung wurde seit der letzten Berechnung geändert. Berechnen Sie sie erneut, um die neuen Werte zu sehen.</string>
-    <string name="tools_electrical_parts_title">Bauteile</string>
-    <string name="tools_electrical_palette_instructions">Wählen Sie ein Bauteil und tippen Sie auf die Arbeitsfläche, um es zu platzieren. Tippen Sie auf einen Anschluss, um eine Leitung zu beginnen, und dann auf den Zielanschluss.</string>
-    <string name="tools_electrical_every_part_title">Alle Bauteile</string>
     <string name="tools_electrical_hide_values">Werte ausblenden</string>
     <string name="tools_electrical_show_values">Werte einblenden</string>
     <string name="tools_electrical_press_calculate">Drücken Sie auf „Schaltung berechnen“, um das Ergebnis zu sehen.</string>
@@ -139,21 +136,14 @@
     <string name="tools_electrical_ac_with_capacitor">Mit einem Kondensator</string>
 
     <!-- Bauteilbearbeitung -->
-    <string name="tools_electrical_error_resistance_positive">Der Widerstandswert muss größer als null sein</string>
-    <string name="tools_electrical_name_label">Name</string>
-    <string name="tools_electrical_switch_label">Der Schalter</string>
     <string name="tools_electrical_switch_closed">Geschlossen</string>
     <string name="tools_electrical_switch_open">Offen</string>
-    <string name="tools_electrical_value_label">Wert (%1$s)</string>
-    <string name="tools_electrical_power_rating_label">Nennleistung (W)</string>
     <string name="tools_electrical_now_values">Jetzt: %1$s V, %2$s A, %3$s W</string>
     <string name="tools_electrical_apply">Anwenden</string>
-    <string name="tools_electrical_turn">Drehen</string>
     <string name="tools_electrical_delete">Löschen</string>
     <string name="tools_electrical_cancel">Abbrechen</string>
 
     <!-- Gerätebezogen: Meldung zum Multiplikatorstreifen und Farben der Widerstandsstreifen -->
-    <string name="tools_electrical_error_third_band_multiplier">Der dritte Streifen ist der Multiplikator.</string>
     <string name="tools_electrical_band_black">Schwarz</string>
     <string name="tools_electrical_band_brown">Braun</string>
     <string name="tools_electrical_band_red">Rot</string>
@@ -188,6 +178,10 @@
     <string name="tools_electrical_component_info_cd">Informationen über %1$s</string>
     <string name="tools_electrical_action_info">Info</string>
     <string name="tools_electrical_action_edit">Bearbeiten</string>
+    <string name="tools_electrical_a11y_move_left">Nach links verschieben</string>
+    <string name="tools_electrical_a11y_move_right">Nach rechts verschieben</string>
+    <string name="tools_electrical_a11y_move_up">Nach oben verschieben</string>
+    <string name="tools_electrical_a11y_move_down">Nach unten verschieben</string>
     <string name="tools_electrical_rotate_45">Um +45° drehen</string>
     <string name="tools_electrical_circuit_canvas_cd">Interaktive Arbeitsfläche des Schaltungseditors</string>
     <string name="tools_electrical_wire_editor_title">Leitung %1$s bearbeiten</string>

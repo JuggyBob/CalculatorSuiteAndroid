@@ -186,4 +186,12 @@
     <string name="explain_advanced_topology_region_disc">le disque de rayon %1$s centré en (%2$s, %3$s)</string>
     <string name="explain_advanced_topology_region_half_plane">le demi-plan %1$s</string>
     <string name="explain_advanced_topology_region_whole_plane">le plan entier</string>
+    <string name="explain_advanced_programmer_definition">"Une calculatrice programmeur travaille sur des motifs de bits de largeur fixe plutôt que sur des nombres ordinaires. Chaque résultat est limité à la taille de mot choisie, de sorte que l'arithmétique déborde exactement comme dans les registres d'un ordinateur."</string>
+    <string name="explain_advanced_programmer_method">"L'expression est évaluée avec la précédence programmeur — | le plus lâche, puis ^, &amp;, les décalages, + et −, puis × ÷ %%, avec les unaires ~ − + les plus prioritaires. Les lettres hexadécimales a–f comptent comme des chiffres en mode hexadécimal, et les préfixes 0x, 0o et 0b fixent la base d'un littéral dans tous les modes."</string>
+    <string name="explain_advanced_programmer_condition_0">La division et le reste utilisent la lecture signée en complément à deux et tronquent vers zéro ; la division par zéro est une erreur.</string>
+    <string name="explain_advanced_programmer_condition_1">&gt;&gt; décale arithmétiquement (extension de signe) tandis que &gt;&gt;&gt; décale logiquement ; les nombres de décalage sont pris modulo la taille de mot.</string>
+    <string name="explain_advanced_programmer_step_result">Le motif résultat est %1$s.</string>
+    <string name="explain_advanced_programmer_step_signed">"Lu comme un décimal signé sur %1$d bits, c'est %2$s."</string>
+    <string name="explain_advanced_programmer_interpretation">"Les mêmes bits se lisent différemment dans chaque base : le motif est ce que l'ordinateur stocke, le décimal signé est la façon dont une variable signée l'interpréterait."</string>
+    <string name="explain_advanced_programmer_limitations">"Il n'y a ici ni fractions ni virgule flottante : chaque littéral et chaque résultat intermédiaire est masqué à la taille de mot, de sorte que les valeurs plus larges que le mot se replient au lieu de provoquer un débordement en erreur."</string>
 </resources>

@@ -58,13 +58,30 @@ class NumTest {
         assertParse("0.0000000015", "1.5e-9")
         assertParse("250", "2.5E2")
         assertParse("1000", "1e3")
+        assertParse("1000", "1e+3")
         assertParse("123450", "1,234.5e2")
+    }
+
+    @Test fun nonAsciiDigitsUnicodeMinusAndThinSpacesParse() {
+        // Arabic-Indic digits with the Arabic decimal separator.
+        assertParse("1.5", "\u0661\u066B\u0665")
+        // Devanagari digits.
+        assertParse("1.5", "\u0967.\u096B")
+        assertParse("1234.56", "\u0661\u0662\u0663\u0664.\u0665\u0666")
+        // U+2212 minus as displayed by Rat.display / Poly.toString.
+        assertParse("-1.5", "\u22121.5")
+        assertParse("-42", "\u221242")
+        assertParse("0.001", "1e\u22123")
+        // Thin space and ideographic space grouping.
+        assertParse("1234.56", "1\u2009234,56")
+        assertParse("1234567", "1\u3000234\u3000567")
     }
 
     @Test fun invalidInputs() {
         val bad = listOf(
             "", "   ", "abc", "1,23,456", "1..5", "1,5,", "12,345,67",
             "e5", "1e", "1e+", "--5", "1.2.3", ".",
+            "1e++3", "1e+-3", "1e--3",
         )
         for (raw in bad) {
             assertNull("Expected \"$raw\" to be rejected", parse(raw))
@@ -136,9 +153,42 @@ class NumTest {
         val value = BigDecimal("1234567")
         fun fmt(sep: ThousandsSeparator) = Num.format(value, 12, Locale.US, true, sep)
         assertEquals("1,234,567", fmt(ThousandsSeparator.Comma))
-        assertEquals("1.234.567", fmt(ThousandsSeparator.Period))
+        // Period conflicts with the US decimal mark ".", so resolve()
+        // falls back to the locale grouping "," (slice 01 finding 1).
+        assertEquals("1,234,567", fmt(ThousandsSeparator.Period))
         assertEquals("1'234'567", fmt(ThousandsSeparator.Apostrophe))
         assertEquals("1\u00A0234\u00A0567", fmt(ThousandsSeparator.Space))
+    }
+
+    @Test fun conflictingSeparatorFallsBackAndFormattedOutputRoundTrips() {
+        // Slice 01 finding 1: a thousands separator equal to the decimal
+        // mark must never produce text that re-parses to a different value.
+        assertEquals(',', ThousandsSeparator.Period.resolve('.'))
+        assertEquals(' ', ThousandsSeparator.Comma.resolve(','))
+        assertEquals('.', ThousandsSeparator.Period.resolve(','))
+        assertEquals(',', ThousandsSeparator.Comma.resolve('.'))
+        assertEquals(
+            "1,234,567.891",
+            Num.format(BigDecimal("1234567.891"), 12, Locale.US, true, ThousandsSeparator.Period),
+        )
+        assertEquals(
+            "1 234 567,891",
+            Num.format(BigDecimal("1234567.891"), 12, Locale.GERMANY, true, ThousandsSeparator.Comma),
+        )
+        // Every separator x locale combination round-trips to the same value.
+        for (sep in ThousandsSeparator.entries) {
+            for (locale in listOf(Locale.US, Locale.GERMANY)) {
+                for (raw in listOf("1234567.891", "1234567.89", "-1234567.891", "1234567")) {
+                    val formatted = Num.format(BigDecimal(raw), 12, locale, true, sep)
+                    val reparsed = Num.parseOrNull(formatted)
+                    assertNotNull("\"$formatted\" must re-parse", reparsed)
+                    assertTrue(
+                        "\"$formatted\" ($locale, $sep) must re-parse to $raw",
+                        BigDecimal(raw).compareTo(reparsed!!) == 0,
+                    )
+                }
+            }
+        }
     }
 
     @Test fun separatorStyleDoesNotAffectTheDecimalMark() {

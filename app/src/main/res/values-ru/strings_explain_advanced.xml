@@ -186,4 +186,12 @@
     <string name="explain_advanced_topology_region_disc">диск радиуса %1$s с центром (%2$s, %3$s)</string>
     <string name="explain_advanced_topology_region_half_plane">полуплоскость %1$s</string>
     <string name="explain_advanced_topology_region_whole_plane">вся плоскость</string>
+    <string name="explain_advanced_programmer_definition">Калькулятор программиста работает с битовыми шаблонами фиксированной ширины вместо обычных чисел. Каждый результат укладывается в выбранную разрядность, поэтому арифметика переполняется точно так же, как в регистрах компьютера.</string>
+    <string name="explain_advanced_programmer_method">Выражение вычисляется с программистским приоритетом: | — самый слабый, затем ^, &amp;, сдвиги, + и −, затем × ÷ %%, а унарные ~ − + — самые сильные. Шестнадцатеричные буквы a–f в шестнадцатеричном режиме считаются цифрами, а префиксы 0x, 0o и 0b фиксируют основание литерала в любом режиме.</string>
+    <string name="explain_advanced_programmer_condition_0">Деление и остаток используют знаковое дополнение до двух и усекают к нулю; деление на ноль — ошибка.</string>
+    <string name="explain_advanced_programmer_condition_1">&gt;&gt; выполняет арифметический сдвиг (с расширением знака), а &gt;&gt;&gt; — логический; количества сдвигов берутся по модулю разрядности.</string>
+    <string name="explain_advanced_programmer_step_result">Итоговый шаблон: %1$s.</string>
+    <string name="explain_advanced_programmer_step_signed">В знаковом десятичном виде (%1$d бит) это %2$s.</string>
+    <string name="explain_advanced_programmer_interpretation">Одни и те же биты читаются по-разному в разных основаниях: шаблон — это то, что хранит компьютер, а знаковое десятичное значение — то, как его интерпретировала бы знаковая переменная.</string>
+    <string name="explain_advanced_programmer_limitations">Здесь нет дробей и чисел с плавающей точкой: каждый литерал и промежуточный результат маскируется по разрядности, поэтому значения шире слова переполняются с поворотом, а не с ошибкой.</string>
 </resources>

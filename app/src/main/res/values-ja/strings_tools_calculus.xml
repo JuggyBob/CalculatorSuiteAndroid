@@ -33,8 +33,8 @@
     <string name="tools_calculus_function_at_point">f(%1$s)（%2$s での値）</string>
     <string name="tools_calculus_derivative_at_point">f′(%1$s)（%2$s での値）</string>
     <string name="tools_calculus_central_difference_check">中心差分による確認</string>
-    <string name="tools_calculus_check_agrees">  — 一致します</string>
-    <string name="tools_calculus_check_differs">  — 不一致。この点で微分可能でない可能性があります</string>
+    <string name="tools_calculus_check_agrees">"  — 一致します"</string>
+    <string name="tools_calculus_check_differs">"  — 不一致。この点で微分可能でない可能性があります"</string>
     <string name="tools_calculus_numeric_check_note">数値確認は元の関数を数値的に微分するため、記号的な答えを繰り返すのではなく、その答えを確かめるものです。</string>
     <string name="tools_calculus_partial_derivatives_title">偏導関数</string>
     <string name="tools_calculus_partial_note">偏導関数では、微分する変数以外をすべて定数として扱います。</string>
@@ -161,17 +161,18 @@
     <!-- グラフの読み上げ用説明 -->
 
     <string name="tools_calculus_graph_cd_prefix">%1$s のグラフ</string>
-    <string name="tools_calculus_graph_cd_derivative"> とその導関数</string>
+    <string name="tools_calculus_graph_cd_derivative">" とその導関数"</string>
     <string name="tools_calculus_graph_cd_area">、%1$s から %2$s までの塗られた面積</string>
     <string name="tools_calculus_graph_cd_range">. x は %1$s から %2$s まで</string>
     <string name="tools_calculus_complex_plane_cd_centre">%1$s と %2$s を中心とする複素平面</string>
-    <string name="tools_calculus_complex_plane_cd_span">、両側に %1$s ずつ広がっています。 </string>
+    <string name="tools_calculus_complex_plane_cd_span">"、両側に %1$s ずつ広がっています。 "</string>
     <plurals name="tools_calculus_complex_plane_cd_points">
         <item quantity="other">%1$d 個の点が示されています。</item>
     </plurals>
     <string name="tools_calculus_surface_cd_prefix">%1$s の 3 次元プロットです。ドラッグで曲面を回転、下方向へのドラッグで傾け、ピンチで拡大縮小します。</string>
+    <string name="tools_calculus_surface_z_label">z: %1$s .. %2$s（高さを自動スケール）</string>
     <string name="tools_calculus_ode_graph_cd_prefix">微分方程式の傾き場</string>
-    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <string name="tools_calculus_ode_graph_cd_rhs">" y\' = %1$s"</string>
     <plurals name="tools_calculus_ode_graph_cd_curves">
         <item quantity="other">. %1$d 本の解曲線を表示中</item>
     </plurals>
@@ -243,7 +244,6 @@
     <plurals name="tools_calculus_fourier_samples_limit">
         <item quantity="other">サンプルは %1$d 個です。変換には最大 %2$d 個まで使用してください。</item>
     </plurals>
-    <string name="tools_calculus_fourier_samples_finite_error">サンプルは有限の数値でなければなりません。</string>
     <string name="tools_calculus_fourier_samples_note">値は測定した順番に、時間間隔を等しくして入力してください。記録の長さはサンプルが覆う時間です。最大 %1$d 個のサンプルを受け付けます。</string>
     <string name="tools_calculus_fourier_series_label">フーリエ級数</string>
     <plurals name="tools_calculus_fourier_harmonics_caption">

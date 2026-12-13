@@ -284,4 +284,5 @@
     <plurals name="explain_electrical_network_check_parts_count">
         <item quantity="other">回路網には抵抗が %1$d 個あります</item>
     </plurals>
+    <string name="explain_electrical_ac_step_phase_in_phase">電流は電壨と同相です。</string>
 </resources>

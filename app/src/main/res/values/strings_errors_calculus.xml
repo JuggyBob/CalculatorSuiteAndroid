@@ -79,6 +79,7 @@
     <string name="error_calculus_multi_give_two_bounds">Give two pairs of bounds.</string>
     <string name="error_calculus_multi_give_three_bounds">Give three pairs of bounds.</string>
     <string name="error_calculus_multi_give_curve">Give the curve as two functions of the parameter t.</string>
+    <string name="error_calculus_multi_second_variable_unknown">The second variable \"%1$s\" is not one of the variables (%2$s).</string>
     <string name="error_calculus_ode_enter_equation">Enter a differential equation.</string>
     <string name="error_calculus_ode_equation_too_long">The equation is too long</string>
     <string name="error_calculus_complex_no_value_at_point">The function has no value at that point.</string>
@@ -92,4 +93,5 @@
     <string name="error_calculus_pde_numbers_unacceptable_1d">The numbers were not acceptable. Check the length, the number of steps and the time.</string>
     <string name="error_calculus_pde_boundary_unreadable">The boundary values could not be read.</string>
     <string name="error_calculus_pde_numbers_unacceptable_2d">The numbers were not acceptable. Check the size of the square and the number of grid points.</string>
+    <string name="error_calculus_pde_unstable_scheme">The explicit scheme is unstable for these steps: %1$s is above the stability limit %2$s. %3$s Reduce the time step by using more time steps for the same final time, and try again.</string>
 </resources>

@@ -145,4 +145,6 @@
     <string name="tool_advanced_functional_description">Нормы, скалярные произведения, операторы и проекции</string>
     <string name="tool_other_mileage_description">Расстояние поездки, расход топлива и стоимость поездки</string>
     <string name="tool_other_electrical_circuits_description">Соберите цепь, соедините элементы и рассчитайте напряжения, токи и мощность</string>
+    <string name="tool_advanced_programmer_title">Режим программиста</string>
+    <string name="tool_advanced_programmer_description">Битовые операции, основания и разрядность</string>
 </resources>

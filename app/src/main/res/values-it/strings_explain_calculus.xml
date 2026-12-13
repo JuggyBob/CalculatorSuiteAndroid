@@ -208,7 +208,7 @@
     <string name="explain_calculus_pde_1d_condition_1">Devono essere forniti la condizione iniziale e i due valori al bordo.</string>
     <string name="explain_calculus_pde_1d_interpretation">Ogni riga dell\'immagine è la forma dell\'asta in un dato istante, e le righe insieme mostrano come cambia quella forma.</string>
     <string name="explain_calculus_pde_1d_verification">I valori al bordo vengono imposti a ogni passo, quindi sono soddisfatti esattamente dalla soluzione numerica.</string>
-    <string name="explain_calculus_pde_1d_limitations">Questa è un\'approssimazione numerica con un errore di troncamento di ordine Δx² nello spazio. Non è la soluzione esatta dell\'equazione.</string>
+    <string name="explain_calculus_pde_1d_limitations">"Questa è un'approssimazione numerica con un errore di troncamento di ordine Δt nel tempo e Δx² nello spazio (ordine Δt² nel tempo per l'equazione d'onda). Non è la soluzione esatta dell'equazione."</string>
 
     <!-- PDE: due dimensioni -->
     <string name="explain_calculus_pde_2d_definition">L\'equazione di Laplace dice che il valore è una media dei suoi vicini, e l\'equazione di Poisson aggiunge un termine sorgente.</string>
@@ -230,11 +230,11 @@
     <string name="explain_calculus_fourier_series_method">Ogni coefficiente è l\'integrale della funzione moltiplicata per la funzione di base, diviso per il periodo. Gli integrali usano una regola composita fissa di Simpson con abbastanza pannelli per risolvere l\'armonica più alta conservata.</string>
     <string name="explain_calculus_fourier_series_step_basis">La funzione viene sviluppata nella base cos(2πnx/T) e sin(2πnx/T), che si ripete con il periodo T = %1$s.</string>
     <string name="explain_calculus_fourier_series_step_constant">Il termine costante è</string>
-    <string name="explain_calculus_fourier_series_step_a0">  a₀ = (2/T)·∫ f(x) dx = %1$s</string>
-    <string name="explain_calculus_fourier_series_step_a">  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s</string>
-    <string name="explain_calculus_fourier_series_step_b">  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_a0">"  a₀ = (2/T)·∫ f(x) dx = %1$s"</string>
+    <string name="explain_calculus_fourier_series_step_a">"  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s"</string>
+    <string name="explain_calculus_fourier_series_step_b">"  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s"</string>
     <string name="explain_calculus_fourier_series_step_truncated">La serie troncata è</string>
-    <string name="explain_calculus_fourier_series_step_rendered">  %1$s</string>
+    <string name="explain_calculus_fourier_series_step_rendered">"  %1$s"</string>
     <string name="explain_calculus_fourier_series_step_rms">La differenza quadratica media tra la funzione e la serie troncata su un periodo è %1$s.</string>
     <string name="explain_calculus_fourier_series_interpretation">Il termine costante è la media della funzione su un periodo, e la prima armonica è la più grande oscillazione della forma. Ogni armonica successiva aggiunge un dettaglio più fine.</string>
     <string name="explain_calculus_fourier_series_verification">La differenza tra la funzione e la serie troncata è stata misurata su un periodo ed è %1$s.</string>
@@ -250,7 +250,7 @@
     <string name="explain_calculus_fourier_transform_condition_2">Il numero di campioni deve essere una potenza di due per l\'algoritmo veloce; altrimenti viene usata la trasformata diretta, che dà la stessa risposta.</string>
     <string name="explain_calculus_fourier_transform_method">La trasformata viene calcolata con l\'algoritmo veloce quando il numero di campioni lo consente, e con la somma diretta altrimenti.</string>
     <string name="explain_calculus_fourier_transform_step_samples">I %1$d campioni vengono trattati come un periodo di lunghezza %2$s.</string>
-    <string name="explain_calculus_fourier_transform_step_formula">La trasformata è Xₖ = Σⱼ yⱼ·e^(−2πijk/n), che dà l\'ampiezza e la fase di ciascuna frequenza.</string>
+    <string name="explain_calculus_fourier_transform_step_formula">La trasformata è Xₖ = Σⱼ yⱼ·e^(−2πijk/n), che dà l\'ampiezza e la fase di ciascuna frequenza. L\'ampiezza è l\'ampiezza unilaterale: |X_k|/n a DC e alla frequenza di Nyquist, e 2|X_k|/n altrove, così una sinusoide riporta la sua vera ampiezza.</string>
     <string name="explain_calculus_fourier_transform_step_largest">Il bin più grande è il bin %1$d, a una frequenza di %2$s con un\'ampiezza di %3$s.</string>
     <string name="explain_calculus_fourier_transform_step_spacing">La spaziatura dei bin di frequenza è %1$s.</string>
     <string name="explain_calculus_fourier_transform_interpretation">Un\'ampiezza grande a una particolare frequenza significa che il segnale ha una componente forte a quella frequenza.</string>
@@ -262,7 +262,7 @@
     <string name="explain_calculus_multi_partial_symbol_1">la variabile rispetto a cui si deriva</string>
     <string name="explain_calculus_multi_partial_symbol_2">una piccola variazione di quella variabile</string>
     <string name="explain_calculus_multi_partial_condition_0">La funzione deve essere definita in un intorno del punto.</string>
-    <string name="explain_calculus_multi_partial_condition_1">Le altre variabili sono tenute fisse, quindi la risposta è funzione solo della variabile rispetto a cui si deriva.</string>
+    <string name="explain_calculus_multi_partial_condition_1">Le altre variabili sono tenute fisse, quindi il risultato può ancora dipendere dalle altre variabili.</string>
     <string name="explain_calculus_multi_partial_method">Il motore deriva l\'albero dell\'espressione ponendo uguale a uno la variabile rispetto a cui si deriva e a zero le altre, che è esattamente la regola per una derivata parziale.</string>
     <string name="explain_calculus_multi_partial_step_hold_single">La derivata parziale rispetto a %1$s si calcola tenendo ferma l\'altra variabile.</string>
     <string name="explain_calculus_multi_partial_step_hold_plural">La derivata parziale rispetto a %1$s si calcola tenendo ferme le altre variabili.</string>
@@ -270,6 +270,21 @@
     <string name="explain_calculus_multi_partial_interpretation">Il risultato dice quanto velocemente f cambia con la sola %1$s, con le altre variabili congelate.</string>
     <string name="explain_calculus_multi_partial_verification">La derivata è stata valutata in %1$s.</string>
     <string name="explain_calculus_multi_partial_limitations">Il risultato è esatto quando la funzione è una combinazione delle operazioni che il motore sa derivare. Una funzione che il motore non sa derivare simbolicamente viene segnalata come tale, invece di essere indovinata.</string>
+
+    <string name="explain_calculus_multi_partial_mixed_definition">Una derivata parziale mista misura come varia il tasso di variazione rispetto a una variabile al variare di un\'altra variabile.</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_0">la funzione</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_1">la prima variabile rispetto a cui si deriva</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_2">la seconda variabile rispetto a cui si deriva</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_3">una piccola variazione di quella variabile</string>
+    <string name="explain_calculus_multi_partial_mixed_condition_0">La funzione deve essere definita in un intorno del punto.</string>
+    <string name="explain_calculus_multi_partial_mixed_condition_1">Le altre variabili sono tenute fisse in ogni fase, quindi il risultato può ancora dipendere dalle altre variabili.</string>
+    <string name="explain_calculus_multi_partial_mixed_method">Il motore deriva l\'albero dell\'espressione prima rispetto a %1$s e poi rispetto a %2$s, tenendo ferme le altre variabili in ogni fase.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_mixed_hold">La derivata parziale mista è presa prima rispetto a %1$s, tenendo ferme le altre variabili, e poi rispetto a %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_mixed_hold_repeated">La derivata parziale mista è presa prima %2$d volte rispetto a %1$s, tenendo ferme le altre variabili, e poi una volta rispetto a %3$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_value">In %1$s il valore è %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_interpretation">Il risultato dice quanto velocemente cambia il tasso di variazione rispetto a %1$s stesso al variare di %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_verification">La derivata è stata valutata in %1$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_limitations">Il risultato è esatto quando la funzione è una combinazione delle operazioni che il motore sa derivare. Una funzione che il motore non sa derivare simbolicamente viene segnalata come tale, invece di essere indovinata.</string>
 
     <!-- Multivariabile: gradiente -->
     <string name="explain_calculus_multi_gradient_definition">Il gradiente raccoglie le derivate parziali in un unico vettore. La sua direzione è quella in cui la funzione cresce più velocemente, e la sua lunghezza dice quanto velocemente.</string>
@@ -366,6 +381,22 @@
     <string name="explain_calculus_multi_critical_verification_none">La ricerca non ha trovato alcun punto critico nella regione, il che è un\'affermazione valida solo per la regione.</string>
     <string name="explain_calculus_multi_critical_verification_classified">Ogni punto è stato classificato dall\'hessiana valutata in quel punto.</string>
     <string name="explain_calculus_multi_critical_limitations">La scansione può mancare un punto critico che la griglia non riesce a vicinare, quindi la regione va scelta con cura. Quando il criterio dell\'hessiana non è conclusivo, il punto viene segnalato come non conclusivo.</string>
+
+    <string name="explain_calculus_multi_critical_step_point_minimum">%1$s(%2$s) con f = %3$s — minimo locale</string>
+    <string name="explain_calculus_multi_critical_step_point_maximum">%1$s(%2$s) con f = %3$s — massimo locale</string>
+    <string name="explain_calculus_multi_critical_step_point_saddle">%1$s(%2$s) con f = %3$s — punto di sella</string>
+    <string name="explain_calculus_multi_critical_step_point_inconclusive">%1$s(%2$s) con f = %3$s — non conclusivo</string>
+    <string name="explain_calculus_multi_critical_step_point_degenerate">%1$s(%2$s) con f = %3$s — punto critico degenere</string>
+    <string name="explain_calculus_multi_critical_step_reason_minimum">%1$sIl determinante è positivo e la traccia è positiva, quindi l\'hessiana è definita positiva e il punto è un minimo locale.</string>
+    <string name="explain_calculus_multi_critical_step_reason_maximum">%1$sIl determinante è positivo e la traccia è negativa, quindi l\'hessiana è definita negativa e il punto è un massimo locale.</string>
+    <string name="explain_calculus_multi_critical_step_reason_saddle">%1$sIl determinante dell\'hessiana è negativo, quindi l\'hessiana è indefinita e il punto è un punto di sella.</string>
+    <string name="explain_calculus_multi_critical_step_reason_inconclusive">%1$sIl determinante dell\'hessiana è zero, quindi il criterio delle derivate seconde non dice nulla su questo punto. Servirebbe un criterio di ordine superiore.</string>
+    <string name="explain_calculus_multi_critical_row_minimum">(%1$s), f = %2$s — Minimo locale</string>
+    <string name="explain_calculus_multi_critical_row_maximum">(%1$s), f = %2$s — Massimo locale</string>
+    <string name="explain_calculus_multi_critical_row_saddle">(%1$s), f = %2$s — Punto di sella</string>
+    <string name="explain_calculus_multi_critical_row_inconclusive">(%1$s), f = %2$s — Non conclusivo</string>
+    <string name="explain_calculus_multi_critical_row_degenerate">(%1$s), f = %2$s — Punto critico degenere</string>
+    <string name="explain_calculus_multi_critical_row_empty">Nessun punto critico trovato</string>
 
     <!-- Multivariabile: integrale doppio -->
     <string name="explain_calculus_multi_double_integral_definition">Un integrale doppio somma i valori di una funzione su una regione, con l\'area di ogni piccolo pezzo come peso.</string>
@@ -491,7 +522,7 @@
     <string name="explain_calculus_ode_numerical_step_first">Il primo passo, da x = %1$s con y = %2$s:</string>
     <string name="explain_calculus_ode_numerical_step_k1">%1$sk₁ = f(%2$s, %3$s) = %4$s</string>
     <string name="explain_calculus_ode_numerical_step_euler_y1">%1$sy₁ = %2$s + %3$s·%4$s = %5$s</string>
-    <string name="explain_calculus_ode_numerical_step_predicted">  y previsto = %1$s dà k₂ = %2$s</string>
+    <string name="explain_calculus_ode_numerical_step_predicted">"  y previsto = %1$s dà k₂ = %2$s"</string>
     <string name="explain_calculus_ode_numerical_step_heun_y1">%1$sy₁ = %2$s + %3$s·(%4$s + %5$s)/2 = %6$s</string>
     <string name="explain_calculus_ode_numerical_step_rk4_k">%1$sk₁ = %2$s, k₂ = %3$s, k₃ = %4$s, k₄ = %5$s</string>
     <string name="explain_calculus_ode_numerical_step_rk4_y1">%1$sy₁ = %2$s + %3$s/6·(k₁ + 2k₂ + 2k₃ + k₄) = %4$s</string>

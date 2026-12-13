@@ -37,7 +37,13 @@ class ToolHandoff {
      */
     fun take(toolId: String): Map<String, String> {
         val waiting = pending ?: return emptyMap()
-        if (waiting.toolId != toolId) return emptyMap()
+        if (waiting.toolId != toolId) {
+            // 19-16 / 27-F19: the host opened a different tool, so the
+            // waiting problem was abandoned. Clear it instead of keeping
+            // it alive to prefill a later visit unexpectedly.
+            pending = null
+            return emptyMap()
+        }
         pending = null
         return waiting.values
     }

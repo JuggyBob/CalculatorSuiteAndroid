@@ -27,6 +27,12 @@ import java.util.Locale
  * common year; this engine counts their birthday on **1 March** of common
  * years (see [birthdayInYear]), which is the convention used by many civil
  * registries. The convention is repeated in the returned notes.
+ *
+ * Month-end convention: completed months follow [Period] day-of-month
+ * counting, so a month starting on the 29th-31st completes only when that
+ * day-of-month is reached again (31 January -> 28 February is 0 completed
+ * months), even though adding one month to 31 January lands on 28 February
+ * in the date-math tool. A note says so whenever the birth day is 29-31.
  */
 object AgeEngine {
 
@@ -81,19 +87,31 @@ object AgeEngine {
         val totalDays = ChronoUnit.DAYS.between(birthDate, effectiveReferenceDate)
         val totalMonths = completedYears.toLong() * 12L + period.months
 
-        val next = nextBirthday(birthDate, reference.toLocalDate())
-        val daysToNext = ChronoUnit.DAYS.between(reference.toLocalDate(), next)
+        // Next-birthday fields follow the same completed-instant semantics
+        // as the period above: when the reference time of day precedes the
+        // birth time of day, the birthday date itself is still a day away
+        // in completed terms, so it must not read as "today, 0 days" while
+        // the age has not yet incremented.
+        val next = nextBirthday(birthDate, effectiveReferenceDate)
+        val daysToNext = ChronoUnit.DAYS.between(effectiveReferenceDate, next)
 
         val notes = buildList {
             add("Years, months and days are a calendar period (completed units), not a sum of fixed-length months.")
             add("Total days/weeks/months are exact elapsed counts; calendar months vary from 28 to 31 days.")
+            if (birthDate.dayOfMonth >= 29) {
+                add(
+                    "Months are counted by the day of month: a month starting on the 29th, 30th or " +
+                        "31st completes only when that day-of-month is reached again, so 31 January " +
+                        "to 28 February is 0 completed months (28 days).",
+                )
+            }
             if (birth.toLocalDate().monthValue == 2 && birth.toLocalDate().dayOfMonth == 29) {
                 add(
                     "Born on 29 February: in common years the next birthday is counted on 1 March " +
                         "(this engine's documented convention).",
                 )
             }
-            if (next.year > reference.toLocalDate().year) {
+            if (next.year > effectiveReferenceDate.year) {
                 add("The next birthday falls in ${next.year}.")
             }
         }

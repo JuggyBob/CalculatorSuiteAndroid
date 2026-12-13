@@ -139,4 +139,5 @@
     <string name="sci_fn_desc_pow">x 的 y 次幂（规则与 ^ 相同）</string>
     <!-- 计算结果的无障碍标签 -->
     <string name="calc_answer_cd">计算结果</string>
+    <string name="calc_preview_too_large">太大了</string>
 </resources>

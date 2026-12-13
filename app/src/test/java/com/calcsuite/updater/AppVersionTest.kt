@@ -75,16 +75,72 @@ class AppVersionTest {
         assertTrue("rc.10 is newer than rc.2", second.isNewerThan(first))
     }
 
-    @Test fun preReleasePartsThatAreWordsAreComparedAsText() {
-        // The rule of the version scheme: a part that is a number is compared
-        // as a number, any other part as text.
-        val first = AppVersion.parse("3.1.0-beta2")!!
-        val second = AppVersion.parse("3.1.0-beta10")!!
-        assertTrue("beta2 comes after beta10 as text", first.isNewerThan(second))
+    // 28-F3 (Low): word segments compare in alpha/numeric runs, so a
+    // trailing number inside the word is compared as a number — beta10 is
+    // newer than beta2 instead of sorting before it as plain text (the
+    // former pin asserted the lexical bug).
+    @Test fun preReleaseWordsWithTrailingNumbersCompareNaturally() {
+        val beta2 = AppVersion.parse("3.1.0-beta2")!!
+        val beta10 = AppVersion.parse("3.1.0-beta10")!!
+        assertTrue("beta10 is newer than beta2", beta10.isNewerThan(beta2))
+        assertTrue("beta2 is older than beta10", beta2 < beta10)
+        val alpha = AppVersion.parse("3.1.0-alpha")!!
+        val alpha1 = AppVersion.parse("3.1.0-alpha1")!!
+        assertTrue("alpha1 is newer than alpha", alpha1.isNewerThan(alpha))
+        // A leading-zero spelling of the same run compares equal.
+        assertEquals(0, AppVersion.parse("3.1.0-beta02")!!.compareTo(beta2))
+    }
+
+    // 28-F3 (Low): digit runs inside a word segment are normalised in the
+    // suppression key too, so beta02 and beta2 are the same release.
+    @Test fun canonicalKeyNormalisesDigitRunsInsidePreReleaseWords() {
+        assertEquals(
+            AppVersion.parse("4.1.0-beta2")!!.canonicalKey(),
+            AppVersion.parse("4.1.0-beta02")!!.canonicalKey(),
+        )
+        assertEquals("4.1-beta10", AppVersion.parse("4.1.0-beta10")!!.canonicalKey())
     }
 
     @Test fun aVersionWithTextKeepsItsText() {
         val version = AppVersion.parse("3.0.1")!!
         assertEquals("the version reads as itself", "3.0.1", version.text)
+    }
+
+    // 28-F2: the pre-release suffix survives into the displayed text, so a
+    // beta never displays as the finished version of the same number.
+    @Test fun preReleaseSuffixIsKeptInText() {
+        assertEquals("4.1.0-beta2", AppVersion.parse("4.1.0-beta2")!!.text)
+        assertEquals("4.1.0-beta2", AppVersion.parse("v4.1.0-beta2")!!.text)
+        assertEquals("3.1.0-rc.2", AppVersion.parse("3.1.0-rc.2")!!.text)
+    }
+
+    // 28-F2: leading zeros are canonicalised in the displayed text.
+    @Test fun leadingZerosAreCanonicalisedInText() {
+        assertEquals("4.0.1", AppVersion.parse("04.00.01")!!.text)
+        assertEquals("4.0.1-beta.1", AppVersion.parse("v04.0.1-beta.1+build.7")!!.text)
+    }
+
+    // 28-F2: one suppression identity per version, however it was written,
+    // with the pre-release suffix kept so beta and final never collide.
+    @Test fun canonicalKeyTrimsTrailingZeroParts() {
+        assertEquals("3", AppVersion.parse("3.0")!!.canonicalKey())
+        assertEquals("3", AppVersion.parse("3.0.0")!!.canonicalKey())
+        assertEquals("3", AppVersion.parse("03.00.0")!!.canonicalKey())
+        assertEquals("0", AppVersion.parse("0.0.0")!!.canonicalKey())
+        assertEquals("3.0.3", AppVersion.parse("3.0.3")!!.canonicalKey())
+        assertEquals("3.0.3", AppVersion.parse("v3.0.3+build.7")!!.canonicalKey())
+    }
+
+    @Test fun canonicalKeyKeepsPreReleaseDistinctFromFinal() {
+        assertEquals("4.1-beta1", AppVersion.parse("4.1.0-beta1")!!.canonicalKey())
+        assertEquals("4.1", AppVersion.parse("4.1.0")!!.canonicalKey())
+        assertFalse(
+            AppVersion.parse("4.1.0-beta1")!!.canonicalKey() ==
+                AppVersion.parse("4.1.0")!!.canonicalKey(),
+        )
+        assertEquals(
+            AppVersion.parse("4.1.0-rc.2")!!.canonicalKey(),
+            AppVersion.parse("4.1.0-rc.02")!!.canonicalKey(),
+        )
     }
 }

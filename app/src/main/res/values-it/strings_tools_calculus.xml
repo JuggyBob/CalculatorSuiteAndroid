@@ -36,8 +36,8 @@
     <string name="tools_calculus_function_at_point">f(%1$s) in %2$s</string>
     <string name="tools_calculus_derivative_at_point">f′(%1$s) in %2$s</string>
     <string name="tools_calculus_central_difference_check">Verifica con differenza centrale</string>
-    <string name="tools_calculus_check_agrees">  — concorda</string>
-    <string name="tools_calculus_check_differs">  — differisce, la funzione potrebbe non essere derivabile qui</string>
+    <string name="tools_calculus_check_agrees">"  — concorda"</string>
+    <string name="tools_calculus_check_differs">"  — differisce, la funzione potrebbe non essere derivabile qui"</string>
     <string name="tools_calculus_numeric_check_note">La verifica numerica deriva la funzione originale numericamente, quindi conferma la risposta simbolica invece di ripeterla.</string>
     <string name="tools_calculus_partial_derivatives_title">Derivate parziali</string>
     <string name="tools_calculus_partial_note">Una derivata parziale tratta come costanti tutte le variabili tranne quella rispetto a cui si deriva.</string>
@@ -168,19 +168,20 @@
 
     <!-- Descrizioni vocali dei grafici -->
     <string name="tools_calculus_graph_cd_prefix">Grafico di %1$s</string>
-    <string name="tools_calculus_graph_cd_derivative"> e della sua derivata</string>
+    <string name="tools_calculus_graph_cd_derivative">" e della sua derivata"</string>
     <string name="tools_calculus_graph_cd_area">, area ombreggiata da %1$s a %2$s</string>
     <string name="tools_calculus_graph_cd_range">. x da %1$s a %2$s</string>
     <string name="tools_calculus_complex_plane_cd_centre">Il piano complesso, centrato in %1$s e %2$s</string>
-    <string name="tools_calculus_complex_plane_cd_span">, esteso per %1$s su ogni lato. </string>
+    <string name="tools_calculus_complex_plane_cd_span">", esteso per %1$s su ogni lato. "</string>
     <plurals name="tools_calculus_complex_plane_cd_points">
         <item quantity="one">%1$d punto è segnato.</item>
         <item quantity="many">%1$d punti sono segnati.</item>
         <item quantity="other">%1$d punti sono segnati.</item>
     </plurals>
     <string name="tools_calculus_surface_cd_prefix">Grafico tridimensionale di %1$s. Trascina per ruotare la superficie, trascina verso il basso per inclinarla e pizzica per ingrandire.</string>
+    <string name="tools_calculus_surface_z_label">z: %1$s .. %2$s (altezza riscalata automaticamente)</string>
     <string name="tools_calculus_ode_graph_cd_prefix">Il campo di pendenze dell\'equazione differenziale</string>
-    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <string name="tools_calculus_ode_graph_cd_rhs">" y\' = %1$s"</string>
     <plurals name="tools_calculus_ode_graph_cd_curves">
         <item quantity="one">. Mostro %1$d curva soluzione</item>
         <item quantity="many">. Mostro %1$d curve soluzione</item>
@@ -258,7 +259,6 @@
         <item quantity="many">Ci sono %1$d campioni. Usane al massimo %2$d per la trasformata.</item>
         <item quantity="other">Ci sono %1$d campioni. Usane al massimo %2$d per la trasformata.</item>
     </plurals>
-    <string name="tools_calculus_fourier_samples_finite_error">I campioni devono essere numeri finiti.</string>
     <string name="tools_calculus_fourier_samples_note">Fornisci i valori nell\'ordine in cui sono stati misurati, equamente distanziati nel tempo. La durata della registrazione è il tempo coperto dai campioni. Sono accettati al massimo %1$d campioni.</string>
     <string name="tools_calculus_fourier_series_label">Serie di Fourier</string>
     <plurals name="tools_calculus_fourier_harmonics_caption">

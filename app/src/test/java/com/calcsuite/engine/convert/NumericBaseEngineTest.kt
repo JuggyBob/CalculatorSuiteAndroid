@@ -102,6 +102,22 @@ class NumericBaseEngineTest {
     }
 
     @Test
+    fun separatorOnlyInputIsRejected() {
+        expectError(ErrorKind.InvalidInput, NumericBaseEngine.parse("_", 10), "Enter a value")
+        expectError(ErrorKind.InvalidInput, NumericBaseEngine.parse("_ _", 2), "Enter a value")
+        expectError(ErrorKind.InvalidInput, NumericBaseEngine.parse("0x_", 16), "Enter a value")
+        expectError(ErrorKind.InvalidInput, NumericBaseEngine.parse("-_", 2), "Enter a value")
+    }
+
+    @Test
+    fun zeroRendersWithPrefix() {
+        assertEquals("0x0", NumericBaseEngine.render(BigInteger.ZERO, 16, prefix = true))
+        assertEquals("0b0", NumericBaseEngine.render(BigInteger.ZERO, 2, prefix = true))
+        assertEquals("0o0", NumericBaseEngine.render(BigInteger.ZERO, 8, prefix = true))
+        assertEquals("0b0", NumericBaseEngine.render(BigInteger.ZERO, 2, prefix = true, groupBinary = true))
+    }
+
+    @Test
     fun emptyInputIsRejected() {
         expectError(ErrorKind.InvalidInput, NumericBaseEngine.parse("   ", 10), "Enter a value")
     }

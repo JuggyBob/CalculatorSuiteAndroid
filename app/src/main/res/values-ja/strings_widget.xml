@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_empty">まだ計算はありません</string>
+    <string name="widget_btn_calculator">計算機</string>
+    <string name="widget_btn_tip">チップ</string>
+    <string name="widget_btn_currency">通貨</string>
+    <string name="widget_description">最新の結果とクイックアクション</string>
+    <string name="widget_edit_cd">ウィジェットのショートカットを編集</string>
+</resources>

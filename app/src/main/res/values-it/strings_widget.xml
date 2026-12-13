@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_empty">Nessun calcolo ancora</string>
+    <string name="widget_btn_calculator">Calcolatrice</string>
+    <string name="widget_btn_tip">Mancia</string>
+    <string name="widget_btn_currency">Valuta</string>
+    <string name="widget_description">Ultimo risultato e azioni rapide</string>
+    <string name="widget_edit_cd">Modifica scorciatoie widget</string>
+</resources>

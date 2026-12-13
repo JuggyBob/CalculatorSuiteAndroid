@@ -50,4 +50,16 @@
     <string name="screen_tools_unavailable_history_note">计算记录仍保留在历史记录中。</string>
     <string name="screen_tools_unavailable_dispatch_body">此版本中未注册 \"%1$s\" 对应的页面。</string>
     <!-- 补充：箭头为记号，不参与翻译（与 values/ 一致） -->
+    <string name="history_search_placeholder">搜索历史记录</string>
+    <string name="history_search_no_results">没有与 "%1$s" 匹配的记录</string>
+    <string name="settings_backup_section">备份与恢复</string>
+    <string name="settings_backup_note">一个包含设置、收藏、历史记录和电路的 zip 文件。您的 AI 密钥从未包含在内。</string>
+    <string name="settings_backup_export">导出备份</string>
+    <string name="settings_backup_import">导入备份</string>
+    <string name="settings_backup_import_title">导入此备份？</string>
+    <string name="settings_backup_replace">替换当前数据</string>
+    <string name="settings_backup_merge">与当前数据合并</string>
+    <string name="settings_backup_export_done">备份已导出：%1$d 条历史记录，%2$d 个电路。</string>
+    <string name="settings_backup_import_done">备份已导入：%1$d 条历史记录，%2$d 个电路。</string>
+    <string name="settings_backup_error">备份失败：%1$s</string>
 </resources>

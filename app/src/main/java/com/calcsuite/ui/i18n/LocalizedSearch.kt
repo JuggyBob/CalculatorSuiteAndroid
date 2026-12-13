@@ -31,6 +31,17 @@ object LocalizedSearch {
 
     private val WHITESPACE = Regex("\\s+")
 
+    /** Filler appended to tool names in several locales; never required (27-F3). */
+    private val FILLER_WORDS = setOf(
+        "calculator", "calculators", "converter", "tool", "tools", "app",
+        "calculatrice", "calculadora", "calcolatrice", "rechner",
+    )
+
+    /** Lowercases and strips diacritics (27-F4). */
+    private fun fold(text: String): String =
+        java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}+"), "")
+
     private class Hit(
         val tier: Int,
         /** Ordering inside a tier: 0 = title, 1 = description, 2 = category. */
@@ -62,7 +73,7 @@ object LocalizedSearch {
         allIds: List<String>,
         labels: Map<String, Labels>,
     ): List<String> {
-        val q = query.trim().lowercase()
+        val q = fold(query.trim())
         if (q.isEmpty()) return emptyList()
 
         val canonicalOrder = LinkedHashMap<String, Int>()
@@ -79,10 +90,10 @@ object LocalizedSearch {
 
         allIds.forEach { id ->
             val label = labels[id] ?: return@forEach
-            val title = label.title.lowercase()
-            val description = label.description.lowercase()
-            val category = label.category.lowercase()
-            val keywords = label.keywords.map { it.lowercase() }
+            val title = fold(label.title)
+            val description = fold(label.description)
+            val category = fold(label.category)
+            val keywords = label.keywords.map { fold(it) }
             // Multi-word localized queries are searched the same way as
             // ToolRegistry.search: the whole phrase is tried first, then every
             // whitespace-separated word must appear somewhere in the localized
@@ -95,8 +106,17 @@ object LocalizedSearch {
                 description.contains(q) -> TIER_CONTAINS to 1
                 category.contains(q) -> TIER_CONTAINS to 2
                 keywords.any { it.contains(q) } -> TIER_CONTAINS to SUB_KEYWORD
-                words.size > 1 && words.all {
-                    title.contains(it) || description.contains(it) || category.contains(it)
+                words.size > 1 && run {
+                    // 27-F3: partial credit instead of the all-words veto.
+                    // Filler words never count as required; at least half of
+                    // the remaining words (and at least one) must appear.
+                    val content = words.filter { it !in FILLER_WORDS }
+                    val needed = content.ifEmpty { words }
+                    val matched = needed.count { w ->
+                        title.contains(w) || description.contains(w) ||
+                            category.contains(w) || keywords.any { it.contains(w) }
+                    }
+                    matched >= 1 && matched * 2 >= needed.size
                 } -> TIER_CONTAINS to SUB_ALL_WORDS
                 else -> return@forEach
             }

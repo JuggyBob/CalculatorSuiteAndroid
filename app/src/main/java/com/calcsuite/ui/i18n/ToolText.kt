@@ -94,6 +94,7 @@ private val TOOL_TEXT: Map<String, ToolTextRes> = mapOf(
     "advanced.measure" to ToolTextRes(R.string.tool_advanced_measure_title, R.string.tool_advanced_measure_description),
     "advanced.topology" to ToolTextRes(R.string.tool_advanced_topology_title, R.string.tool_advanced_topology_description),
     "advanced.functional" to ToolTextRes(R.string.tool_advanced_functional_title, R.string.tool_advanced_functional_description),
+    "advanced.programmer" to ToolTextRes(R.string.tool_advanced_programmer_title, R.string.tool_advanced_programmer_description),
     "other.mileage" to ToolTextRes(R.string.tool_other_mileage_title, R.string.tool_other_mileage_description),
     "other.electrical_circuits" to ToolTextRes(R.string.tool_other_electrical_circuits_title, R.string.tool_other_electrical_circuits_description),
 )
@@ -111,6 +112,9 @@ private val CATEGORY_TEXT: Map<String, Int> = mapOf(
 )
 
 /** The localized title of a tool, falling back to its canonical English title. */
+/** Resource id for a tool's localized title (plain bridge for the widget). */
+fun toolTitleResId(toolId: String): Int? = TOOL_TEXT[toolId]?.title
+
 @Composable
 fun toolTitle(tool: ToolDef): String {
     val resId = TOOL_TEXT[tool.id]?.title ?: return tool.title
@@ -167,6 +171,21 @@ fun localizedSearchLabels(): Map<String, LocalizedSearch.Labels> = buildMap {
         stringResource(R.string.tools_misc_shape_ellipse),
         stringResource(R.string.tools_misc_shape_regular_polygon),
     )
+    // 24-7 / 30-F3 (Low): the same treatment for the 3D Bodies tool, whose
+    // localized solid names are not words a user would find in its title or
+    // description either. Other tools still rely on title/description plus
+    // the canonical English synonyms (a recall gap, not wrong text).
+    val bodyKeywords = listOf(
+        stringResource(R.string.tools_misc_body_cube),
+        stringResource(R.string.tools_misc_body_rectangular_prism),
+        stringResource(R.string.tools_misc_body_sphere),
+        stringResource(R.string.tools_misc_body_hemisphere),
+        stringResource(R.string.tools_misc_body_cylinder),
+        stringResource(R.string.tools_misc_body_cone),
+        stringResource(R.string.tools_misc_body_square_pyramid),
+        stringResource(R.string.tools_misc_body_triangular_prism),
+        stringResource(R.string.tools_misc_body_triangular_pyramid),
+    )
     ToolRegistry.all.forEach { tool ->
         put(
             tool.id,
@@ -174,7 +193,11 @@ fun localizedSearchLabels(): Map<String, LocalizedSearch.Labels> = buildMap {
                 title = toolTitle(tool),
                 description = toolDescription(tool),
                 category = categoryLabel(tool.category),
-                keywords = if (tool.id == "geometry.shapes") shapeKeywords else emptyList(),
+                keywords = when (tool.id) {
+                    "geometry.shapes" -> shapeKeywords
+                    "geometry.bodies" -> bodyKeywords
+                    else -> emptyList()
+                },
             ),
         )
     }
@@ -195,6 +218,7 @@ fun historyToolTitle(entry: HistoryEntry): String {
     return when (HistoryOpenTarget.forToolId(entry.toolId)) {
         HistoryOpenTarget.Calculator -> stringResource(R.string.nav_calculator)
         HistoryOpenTarget.Scientific -> stringResource(R.string.sci_title)
+        HistoryOpenTarget.AiSolver -> stringResource(R.string.ai_solve_title)
         is HistoryOpenTarget.Tool -> if (entry.toolId == "ai.solve") {
             stringResource(R.string.ai_solve_title)
         } else {
@@ -209,7 +233,7 @@ fun historyCategory(entry: HistoryEntry): String {
     val tool = ToolRegistry.byId(entry.toolId)
     if (tool != null) return categoryLabel(tool.category)
     return when (HistoryOpenTarget.forToolId(entry.toolId)) {
-        HistoryOpenTarget.Calculator, HistoryOpenTarget.Scientific ->
+        HistoryOpenTarget.Calculator, HistoryOpenTarget.Scientific, HistoryOpenTarget.AiSolver ->
             stringResource(R.string.nav_calculator)
         is HistoryOpenTarget.Tool -> if (entry.toolId == "ai.solve") {
             stringResource(R.string.nav_calculator)
@@ -237,10 +261,39 @@ private fun randomSuffixLabel(suffix: String): Int? = when (suffix) {
     else -> null
 }
 
+/**
+ * 24-6 (Low): the stable recipe-mode token stored in a ratio entry's values
+ * ("mode"), mapped to the same saved-label resources RatioToolScreen used at
+ * record time. Unknown tokens have no label and keep the stored summary.
+ */
+internal fun ratioSavedLabelRes(modeName: String): Int? = when (modeName) {
+    "Simplify" -> R.string.tools_algebra_ratio_saved_simplify
+    "Scale" -> R.string.tools_algebra_ratio_saved_scale
+    "Split" -> R.string.tools_algebra_ratio_saved_split
+    "UnknownPart" -> R.string.tools_algebra_ratio_saved_unknown
+    "Combine" -> R.string.tools_algebra_ratio_saved_combine
+    "Compare" -> R.string.tools_algebra_ratio_saved_compare
+    else -> null
+}
+
 @Composable
 fun historyInput(entry: HistoryEntry): String {
     if (entry.toolId == "ai.solve" && entry.input == "Problem solved from a picture") {
         return stringResource(R.string.history_input_ai_picture)
+    }
+    // 24-6 (Low): a ratio entry's input is "<mode label>: <ratios>" with the
+    // label resolved in the record-time locale. The stable mode token in
+    // values lets the label be re-resolved in the current locale; the rest
+    // after the first ": " is numeric notation and is kept verbatim.
+    // Entries saved without values keep their stored text. Other tools with
+    // the same pattern (percentage, average, equations, tax, interest)
+    // still keep the recording language: their saved titles embed formatted
+    // numbers, so re-deriving them here would duplicate screen formatting.
+    if (entry.toolId == "algebra.ratio") {
+        val labelRes = ratioSavedLabelRes(entry.values["mode"].orEmpty()) ?: return entry.input
+        val separator = entry.input.indexOf(": ")
+        if (separator < 0) return entry.input
+        return stringResource(labelRes) + ": " + entry.input.substring(separator + 2)
     }
     if (entry.toolId == "algebra.random") {
         val integerMatch = RANDOM_INTEGER_INPUT.matchEntire(entry.input)

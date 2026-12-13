@@ -242,6 +242,21 @@ object AdvancedExplanationL10n {
 
     fun topologyExampleTo(index: Int): LocalizedText =
         adv("topology_example_$index", "to")
+// ------------------------------------------------------ programmer mode
+
+    fun programmer(resultText: String, wordBits: Int, signedText: String): ExplanationL10n =
+        ExplanationL10n(
+            key = "adv.programmer.expression",
+            definition = adv("programmer", "definition"),
+            conditions = (0..1).map { adv("programmer", "condition_$it") },
+            method = adv("programmer", "method"),
+            steps = listOf(
+                adv("programmer", "step_result", resultText),
+                adv("programmer", "step_signed", wordBits, signedText),
+            ),
+            interpretation = adv("programmer", "interpretation"),
+            limitations = adv("programmer", "limitations"),
+        )
 }
 
 /**
@@ -288,4 +303,5 @@ object AdvancedRegionL10n {
             else -> null
         }
     }
+
 }

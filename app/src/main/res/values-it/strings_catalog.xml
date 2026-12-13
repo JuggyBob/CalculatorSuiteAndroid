@@ -149,4 +149,6 @@
     <string name="tool_advanced_functional_description">Norme, prodotti interni, operatori e proiezioni</string>
     <string name="tool_other_mileage_description">Distanza del viaggio, consumi e costo del viaggio</string>
     <string name="tool_other_electrical_circuits_description">Crea un circuito, collega i componenti e calcola tensioni, correnti e potenza</string>
+    <string name="tool_advanced_programmer_title">Modalità programmatore</string>
+    <string name="tool_advanced_programmer_description">Operazioni bitwise, basi e dimensioni parola</string>
 </resources>

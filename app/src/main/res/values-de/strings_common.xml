@@ -18,7 +18,6 @@
     <string name="common_selected_cd">Ausgewählt</string>
     <string name="common_close">Schließen</string>
     <string name="common_invalid_number">Geben Sie eine gültige Zahl ein</string>
-    <string name="common_number_out_of_range">Die Zahl liegt außerhalb des unterstützten Bereichs</string>
     <string name="common_storage_error">Einstellungen konnten nicht gespeichert oder gelesen werden. Prüfen Sie den freien Speicher; möglicherweise werden Standardwerte verwendet.</string>
     <string name="common_history_corrupt">Der gespeicherte Verlauf konnte nicht gelesen werden. Eine lesbare Kopie wurde vor dem Ersetzen als Sicherung aufbewahrt; eine neue Berechnung beginnt einen leeren Verlauf.</string>
 

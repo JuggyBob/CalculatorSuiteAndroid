@@ -82,12 +82,19 @@ data class InterestComparison(
  * - Simple: `A = P·(1 + r·t)`.
  * - Compound: `A = P·(1 + r/n)^(n·t)`; continuous `A = P·e^(r·t)`.
  * - Contributions (end of period): `FV = PMT·((1+j)^m − 1)/j`;
- *   beginning of period: `FV·(1+j)`, with `m = k·t` whole contribution
- *   periods. When compounding is periodic, `j = (1 + r/n)^(n/k) − 1` is the
+ *   beginning of period: `FV·(1+j)`, where `m` counts the payment times
+ *   inside the horizon (see `contributionCount`): end-of-period payments at
+ *   1, 2, ... periods give `floor(k·t)`; beginning-of-period payments at
+ *   0, 1, ... give `floor(k·t) + 1` for fractional `k·t` and `k·t` for
+ *   whole `k·t`. When compounding is periodic, `j = (1 + r/n)^(n/k) − 1` is the
  *   effective rate per contribution period (`n` = compounding periods/year,
  *   `k` = contribution periods/year). When the base compounds continuously the
  *   per-period rate is the equivalent effective rate `j = e^(r/k) − 1`.
- * - EAR: `(1 + r/n)^n − 1`, continuous `e^r − 1`.
+ * - EAR: `(1 + r/n)^n − 1`, continuous `e^r − 1`. For simple interest the
+ *   reported rate is the horizon-equivalent annual rate `((1 + r·t)^(1/t) − 1)`
+ *   (t in years): it equals the nominal rate at t = 1 and falls below it for
+ *   longer horizons, because the same nominal rate is spread over the whole
+ *   term. A zero duration has no horizon to annualise and reports the nominal rate.
  *
  * ## Precision
  * Integer exponents use [BigDecimal.pow] and stay decimal. A **fractional**
@@ -102,6 +109,8 @@ object InterestEngine {
 
     private val HUNDRED = BigDecimal("100")
     private val TWELVE_MONTHS = BigDecimal("12")
+    private val COUNT_SNAP_ABSOLUTE = BigDecimal("1E-9")
+    private val COUNT_SNAP_RELATIVE = BigDecimal("1E-12")
 
     /** Simple interest: `A = P·(1 + r·t)`. Contributions are compound-only. */
     fun simple(
@@ -114,6 +123,25 @@ object InterestEngine {
         val growth = BigDecimal.ONE.add(rate.multiply(durationYears, MC), MC)
         val finalAmount = principal.multiply(growth, MC)
         val interest = finalAmount.subtract(principal, MC)
+        // Horizon-equivalent annual rate: the constantly-compounded annual
+        // rate that would produce the same growth factor over this horizon.
+        // At t = 1 it is exactly the nominal rate; for other horizons it is
+        // computed from the actual growth factor via decimalPow, whose
+        // fractional-exponent fallback flags the result approximate.
+        val equivalentEar: Pair<BigDecimal, Boolean> =
+            if (durationYears.signum() == 0) {
+                annualRatePct to false
+            } else {
+                val exponent = BigDecimal.ONE.divide(durationYears, MC)
+                val annualGrowth = decimalPow(growth, exponent, MC)
+                    ?: return errLocalized(
+                        ErrorKind.Overflow,
+                        "The effective rate is not representable",
+                        EngineErrorKeysFinance.INTEREST_EFFECTIVE_RATE_OVERFLOW,
+                    )
+                annualGrowth.first.subtract(BigDecimal.ONE, MC)
+                    .multiply(HUNDRED, MC) to annualGrowth.second
+            }
         return ok(
             InterestResult(
                 mode = InterestMode.SIMPLE,
@@ -122,10 +150,8 @@ object InterestEngine {
                 interestEarned = interest,
                 contributionsTotal = BigDecimal.ZERO,
                 totalContributed = principal,
-                // Simple interest has no compounding: the effective rate equals
-                // the nominal rate exactly.
-                effectiveAnnualRatePct = annualRatePct,
-                effectiveRateApproximate = false,
+                effectiveAnnualRatePct = equivalentEar.first,
+                effectiveRateApproximate = equivalentEar.second,
                 periods = null,
                 approximate = false,
             ),
@@ -217,7 +243,10 @@ object InterestEngine {
                 approximate = approximate || growth.second
                 growth.first.subtract(BigDecimal.ONE, MC)
             }
-            val count = durationYears.multiply(perYear, MC).setScale(0, RoundingMode.HALF_UP)
+            val count = contributionCount(
+                durationYears.multiply(perYear, MC),
+                contributions.atBeginning,
+            )
             if (count.signum() > 0) {
                 val futureValue = if (perPeriod.signum() == 0) {
                     contributions.amount.multiply(count, MC)
@@ -317,6 +346,46 @@ object InterestEngine {
     fun monthsToYears(months: BigDecimal): BigDecimal = months.divide(TWELVE_MONTHS, MC)
 
     // -------------------------------------------------------------- internals
+
+    /**
+     * Number of contributions whose payment time falls inside the horizon.
+     *
+     * End-of-period payments fall at 1, 2, ... contribution periods, so a
+     * horizon of [raw] periods (durationYears times periodsPerYear) contains
+     * floor(raw) of them (exactly that number when raw is whole).
+     * Beginning-of-period payments fall at 0, 1, ..., so a fractional
+     * horizon contains floor(raw) + 1 (the payment at time 0 plus one per
+     * whole period started) and a whole horizon of raw periods contains raw
+     * of them (times 0..raw-1, preserving the standard annuity-due over
+     * whole periods; a zero horizon contains none). [raw] must not be
+     * negative (callers validate the duration first).
+     */
+    private fun contributionCount(raw: BigDecimal, atBeginning: Boolean): BigDecimal {
+        val periods = snapToWholePeriods(raw)
+        val whole = periods.setScale(0, RoundingMode.FLOOR)
+        return if (!atBeginning || periods.compareTo(whole) == 0) {
+            whole
+        } else {
+            whole.add(BigDecimal.ONE)
+        }
+    }
+
+    /**
+     * Snaps [raw] to the nearest whole number when it is within division
+     * noise of it, so a duration entered as whole months (converted to
+     * years at 20 digits, e.g. 1 month = 0.08333... years) counts as the
+     * whole number of periods it names instead of just under it. The
+     * tolerance is the larger of an absolute 1E-9 periods and a relative
+     * 1E-12 of [raw]; a horizon genuinely that close to a whole number of
+     * periods is indistinguishable from one that names it.
+     */
+    private fun snapToWholePeriods(raw: BigDecimal): BigDecimal {
+        val nearest = raw.setScale(0, RoundingMode.HALF_UP)
+        val difference = raw.subtract(nearest).abs()
+        val relative = raw.abs().multiply(COUNT_SNAP_RELATIVE, MC)
+        val tolerance = if (relative > COUNT_SNAP_ABSOLUTE) relative else COUNT_SNAP_ABSOLUTE
+        return if (difference <= tolerance) nearest else raw
+    }
 
     private fun validate(
         principal: BigDecimal,

@@ -32,4 +32,7 @@
     <string name="explain_datetime_age_formula">età esatta = anni, mesi e giorni compiuti tra le due date\ntotali = giorni / settimane / mesi esatti trascorsi</string>
     <string name="explain_datetime_interval_formula">intervallo di calendario = anni / mesi / giorni interi tra le date\ntotale trascorso = giorni / ore / minuti / secondi esatti</string>
     <string name="explain_datetime_datemath_formula">calendario: aggiungi prima anni/mesi, poi settimane/giorni/orari\nlimite giorno/mese: min(giorno, ultimo giorno del mese di destinazione)</string>
+    <string name="explain_datetime_month_end_note">I mesi sono conteggiati per giorno del mese: un mese che inizia il 29, 30 o 31 si completa solo quando quel giorno del mese viene raggiunto di nuovo, quindi dal 31 gennaio al 28 febbraio sono 0 mesi completati (28 giorni).</string>
+    <string name="explain_datetime_interval_note_dst">"Gli orari sono trattati come valori locali senza fuso orario, quindi un cambio di ora legale all'interno dell'intervallo non viene applicato (un giorno di primavera conta come 24 ore, non 23)."</string>
+    <string name="explain_datetime_datemath_note_start_gap">"L'ora locale di inizio %1$s non esiste in %2$s durante il salto primaverile; è stata risolta in avanti nel calcolo del confronto tra tempo trascorso e durata fissa."</string>
 </resources>

@@ -57,4 +57,16 @@
     <string name="screen_tools_unavailable_body">There is no tool called \"%1$s\" in this version of the app.</string>
     <string name="screen_tools_unavailable_history_note">The calculation itself is still in your history.</string>
     <string name="screen_tools_unavailable_dispatch_body">No screen is registered for \"%1$s\" in this build.</string>
+    <string name="history_search_placeholder">Search history</string>
+    <string name="history_search_no_results">No entries match "%1$s"</string>
+    <string name="settings_backup_section">Backup &amp; restore</string>
+    <string name="settings_backup_note">One zip file with your settings, favourites, history and circuits. Your AI key is never included.</string>
+    <string name="settings_backup_export">Export backup</string>
+    <string name="settings_backup_import">Import backup</string>
+    <string name="settings_backup_import_title">Import this backup?</string>
+    <string name="settings_backup_replace">Replace current data</string>
+    <string name="settings_backup_merge">Merge with current data</string>
+    <string name="settings_backup_export_done">Backup exported: %1$d history entries, %2$d circuits.</string>
+    <string name="settings_backup_import_done">Backup imported: %1$d history entries, %2$d circuits.</string>
+    <string name="settings_backup_error">Backup failed: %1$s</string>
 </resources>

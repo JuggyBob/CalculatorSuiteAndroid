@@ -128,7 +128,7 @@
     <string name="tools_advanced_topology_result_isolated_points">Its isolated points</string>
     <string name="tools_advanced_topology_result_limit_points">Its limit points</string>
     <string name="tools_advanced_topology_section_on_line">On the line</string>
-    <string name="tools_advanced_topology_line_legend">The thick bar is the set, the filled dots are the interior and the hollow rings the boundary.</string>
+    <string name="tools_advanced_topology_line_legend">The thick bar is the set. A filled dot is an included endpoint, a hollow ring an excluded endpoint.</string>
     <string name="tools_advanced_topology_label_point_neighbourhood">Point: the points in its smallest open neighbourhood</string>
     <string name="tools_advanced_topology_note_finite_space_format">Give each point, a colon, and the points of its smallest open neighbourhood, separated by semicolons. At most %1$d points are accepted, because every union of neighbourhoods has to be listed.</string>
     <string name="tools_advanced_topology_error_too_many_points">This space has %1$d points. Remove %2$d so that at most %3$d remain.</string>
@@ -145,8 +145,14 @@
     <string name="tools_advanced_topology_caption_plane">in ℝ², with the usual topology</string>
     <string name="tools_advanced_topology_result_area">Its area</string>
     <string name="tools_advanced_topology_section_in_plane">In the plane</string>
-    <string name="tools_advanced_topology_plane_legend">The filled disc is the region and the ring around it is its boundary.</string>
+    <string name="tools_advanced_topology_plane_legend">The filled shape is the region. A solid rim is included boundary, a dashed rim is boundary that is not included. A half plane fills only its half.</string>
     <string name="tools_advanced_topology_label_from">From</string>
     <string name="tools_advanced_topology_label_to">To</string>
     <string name="tools_advanced_topology_label_map">The map</string>
+    <string name="tools_advanced_programmer_expression">Expression</string>
+    <string name="tools_advanced_programmer_base">Base</string>
+    <string name="tools_advanced_programmer_word_size">Word size</string>
+    <string name="tools_advanced_programmer_result_in">Result in %1$s</string>
+    <string name="tools_advanced_programmer_all_bases">All bases</string>
+    <string name="tools_advanced_programmer_signed_decimal">Signed decimal</string>
 </resources>

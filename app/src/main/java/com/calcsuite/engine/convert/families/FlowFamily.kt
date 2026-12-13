@@ -19,6 +19,8 @@ import java.math.BigDecimal
  * 1 mL/s = 1e-6 m³/s. 1 US gallon per minute = 3.785411784 L/min
  * = 6.30901964e-5 m³/s exactly; 1 Imperial gallon per minute =
  * 4.54609 L/min (computed exactly as 4.54609e-3/60); 1 ft³/s = 0.028316846592 m³/s.
+ * Per-hour ratings (L/h, gal/h) and cubic feet per minute (CFM) are included
+ * because pumps, filters and HVAC units are usually quoted that way.
  */
 val FlowFamily = UnitFamily(
     id = "flow",
@@ -29,10 +31,14 @@ val FlowFamily = UnitFamily(
         linear("m3_h", "Cubic metres per hour", "m³/h", BigDecimal.ONE.divide(bd("3600"), CTX), "Metric (SI)"),
         linear("L_s", "Litres per second", "L/s", bd("0.001"), "Metric (SI)"),
         linear("L_min", "Litres per minute", "L/min", bd("0.001").divide(bd("60"), CTX), "Metric (SI)"),
+        linear("L_h", "Litres per hour", "L/h", bd("0.001").divide(bd("3600"), CTX), "Metric (SI)"),
         linear("mL_s", "Millilitres per second", "mL/s", pow10(-6), "Metric (SI)"),
         linear("us_gpm", "US gallons per minute", "gpm (US)", bd("0.003785411784").divide(bd("60"), CTX), "US customary"),
         linear("imp_gpm", "Imperial gallons per minute", "gpm (Imp)", bd("0.00454609").divide(bd("60"), CTX), "Imperial (UK)"),
+        linear("us_gph", "US gallons per hour", "gal/h (US)", bd("0.003785411784").divide(bd("3600"), CTX), "US customary"),
+        linear("imp_gph", "Imperial gallons per hour", "gal/h (Imp)", bd("0.00454609").divide(bd("3600"), CTX), "Imperial (UK)"),
         linear("ft3_s", "Cubic feet per second", "ft³/s", bd("0.028316846592"), "Imperial / US"),
+        linear("ft3_min", "Cubic feet per minute (CFM)", "ft³/min", bd("0.028316846592").divide(bd("60"), CTX), "Imperial / US"),
     ),
     notes = listOf(
         "1 US gpm = 3.785411784 L/min = 6.30901964e-5 m³/s exactly; the Imperial gpm is larger (4.54609 L/min).",
@@ -55,11 +61,11 @@ object FlowTimeEngine {
     /** Volume unit of [VolumeFamily] that pairs naturally with a flow unit. */
     fun volumeUnitFor(flowUnitId: String): String? = when (flowUnitId) {
         "m3_s", "m3_h" -> "m3"
-        "L_s", "L_min" -> "L"
+        "L_s", "L_min", "L_h" -> "L"
         "mL_s" -> "mL"
-        "us_gpm" -> "us_gal"
-        "imp_gpm" -> "imp_gal"
-        "ft3_s" -> "ft3"
+        "us_gpm", "us_gph" -> "us_gal"
+        "imp_gpm", "imp_gph" -> "imp_gal"
+        "ft3_s", "ft3_min" -> "ft3"
         else -> null
     }
 

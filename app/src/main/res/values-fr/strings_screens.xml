@@ -59,4 +59,16 @@
     <string name="screen_tools_unavailable_body">Aucun outil nommé \"%1$s\" n\'existe dans cette version de l\'application.</string>
     <string name="screen_tools_unavailable_history_note">Le calcul lui-même est toujours dans votre historique.</string>
     <string name="screen_tools_unavailable_dispatch_body">Aucun écran n\'est enregistré pour \"%1$s\" dans cette version.</string>
+    <string name="history_search_placeholder">"Rechercher dans l'historique"</string>
+    <string name="history_search_no_results">Aucune entrée pour "%1$s"</string>
+    <string name="settings_backup_section">Sauvegarde et restauration</string>
+    <string name="settings_backup_note">"Un fichier zip avec vos réglages, favoris, historique et circuits. Votre clé IA n'est jamais incluse."</string>
+    <string name="settings_backup_export">Exporter la sauvegarde</string>
+    <string name="settings_backup_import">Importer la sauvegarde</string>
+    <string name="settings_backup_import_title">Importer cette sauvegarde ?</string>
+    <string name="settings_backup_replace">Remplacer les données actuelles</string>
+    <string name="settings_backup_merge">Fusionner avec les données actuelles</string>
+    <string name="settings_backup_export_done">"Sauvegarde exportée : %1$d entrées d'historique, %2$d circuits."</string>
+    <string name="settings_backup_import_done">"Sauvegarde importée : %1$d entrées d'historique, %2$d circuits."</string>
+    <string name="settings_backup_error">Échec de la sauvegarde : %1$s</string>
 </resources>

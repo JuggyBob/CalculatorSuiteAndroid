@@ -30,6 +30,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.core.EngineErrorMessage
 import com.calcsuite.ui.i18n.AlgebraVerdictL10n
 import com.calcsuite.ui.i18n.localizedDeviceString
@@ -40,15 +41,15 @@ fun ProportionToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
 
-    var modeName by rememberSaveable { mutableStateOf(ProportionMode.Direct.name) }
+    var modeName by rememberSaveable { mutableStateOf(ProportionMode.entries.firstOrNull { it.name == args.prefill("mode") }?.name ?: ProportionMode.Direct.name) }
     val mode = ProportionMode.valueOf(modeName)
-    var unknownName by rememberSaveable { mutableStateOf(ProportionSlot.D.name) }
+    var unknownName by rememberSaveable { mutableStateOf(ProportionSlot.entries.firstOrNull { it.name == args.prefill("unknown") }?.name ?: ProportionSlot.D.name) }
     val unknown = ProportionSlot.valueOf(unknownName)
 
-    var aText by rememberSaveable { mutableStateOf("2") }
-    var bText by rememberSaveable { mutableStateOf("3") }
-    var cText by rememberSaveable { mutableStateOf("8") }
-    var dText by rememberSaveable { mutableStateOf("") }
+    var aText by rememberSaveable { mutableStateOf(args.prefill("aText") ?: "2") }
+    var bText by rememberSaveable { mutableStateOf(args.prefill("bText") ?: "3") }
+    var cText by rememberSaveable { mutableStateOf(args.prefill("cText") ?: "8") }
+    var dText by rememberSaveable { mutableStateOf(args.prefill("dText") ?: "") }
 
     fun num(v: java.math.BigDecimal) = fmt.num(v, precision = maxOf(fmt.precision, 10))
 
@@ -198,7 +199,18 @@ fun ProportionToolScreen(args: ToolArgs) {
             copyValue = solved?.value?.let { Num.formatForCopy(it) },
             onSave = savedTitle?.let { title ->
                 solved?.let { result ->
-                    { args.onRecord(title, Num.formatForCopy(result.value)) }
+                    { args.onRecord.record(
+                            title,
+                            Num.formatForCopy(result.value),
+                            mapOf(
+                                "mode" to modeName,
+                                "unknown" to unknownName,
+                                "aText" to aText,
+                                "bText" to bText,
+                                "cText" to cText,
+                                "dText" to dText,
+                            ),
+                        ) }
                 }
             },
         )

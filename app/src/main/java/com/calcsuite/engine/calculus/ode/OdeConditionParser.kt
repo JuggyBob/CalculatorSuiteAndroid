@@ -32,7 +32,9 @@ object OdeConditionParser {
         val left = trimmed.substring(0, equals).trim()
         val right = trimmed.substring(equals + 1).trim()
 
-        val value = right.toDoubleOrNull() ?: return null
+        // 08-20: toDoubleOrNull also accepts NaN, Infinity and overflows
+        // such as 1e999; a condition needs a finite number.
+        val value = right.toDoubleOrNull()?.takeIf { it.isFinite() } ?: return null
 
         // The left-hand side is y, y′, y″ … followed by a point in brackets.
         val open = left.indexOf('(')
@@ -52,7 +54,7 @@ object OdeConditionParser {
         }
 
         val pointText = left.substring(open + 1, close).trim()
-        val at = pointText.toDoubleOrNull() ?: return null
+        val at = pointText.toDoubleOrNull()?.takeIf { it.isFinite() } ?: return null
 
         return OdeCondition(
             order = order,

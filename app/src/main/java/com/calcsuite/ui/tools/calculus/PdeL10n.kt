@@ -43,7 +43,7 @@ object PdeL10n {
     private val squareGrid =
         Regex("""^The square \[0, (.+)\]² is divided into (\d+) equal parts in each direction, so h = (.+)\.$""")
     private val relaxation =
-        Regex("""^The relaxation was repeated until the largest change between successive sweeps fell below (.+), after (\d+) sweeps\.$""")
+        Regex("""^The relaxation was repeated until the largest single-point update in a sweep fell below (.+), after (\d+) sweeps\.$""")
 
     fun step(english: String): LocalizedText? {
         when (english) {
@@ -58,12 +58,13 @@ object PdeL10n {
             "The initial velocity is used in the first step, through the second-order " +
                 "expansion of the solution." -> return key("step_wave_velocity")
             "The result is a numerical approximation; the finite-difference scheme " +
-                "carries a truncation error of order Δx² in space." ->
+                "carries a truncation error of order Δt in time and Δx² in space " +
+                "(order Δt² in time for the wave equation)." ->
                 return key("step_approximation")
             "At each interior point the equation says the value is the average of " +
                 "the four neighbours." -> return key("step_average_laplace")
             "At each interior point the equation says the value is the average of " +
-                "the four neighbours, less the source at that point." ->
+                "the four neighbours, less h²·f/4 there (f is the source at that point)." ->
                 return key("step_average_poisson")
             "The result is a numerical approximation of the steady state." ->
                 return key("step_steady_approximation")

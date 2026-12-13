@@ -100,15 +100,19 @@ class DockAutoHideTest {
     }
 
     @Test
-    fun tapAwayHidesEvenDuringGesture() {
+    fun tapAwayIgnoredDuringGestureButHidesAfterItEnds() {
+        // 19-12: a second-finger page tap during a lens hold must not hide the
+        // bar or disturb the active gesture; tap-away hides once it has ended.
         val state = DockAutoHideState()
         state.onGestureStart(0L)
         state.onTapAway(50L)
 
+        assertTrue(state.isVisible)
+        assertFalse(state.isHandleVisible)
+        state.onGestureEnd(100L)
+        state.onTapAway(150L)
         assertFalse(state.isVisible)
         assertTrue(state.isHandleVisible)
-        state.onTick(5_000L)
-        assertFalse(state.isVisible)
     }
 
     @Test

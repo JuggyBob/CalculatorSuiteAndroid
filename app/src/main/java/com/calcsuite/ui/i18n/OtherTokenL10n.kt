@@ -68,9 +68,27 @@ fun localizedOtherText(text: LocalizedText?, fallback: String?): String? {
     return localizedText(mapped, fallback)
 }
 
-/** Per-item fallback for indexed engine lists whose arguments may be tokens. */
+/**
+ * Resolve an engine-registry explanation note after mapping its string
+ * arguments. Mileage notes live in [EngineExplanationRes], unlike the
+ * Ohm's-law notes above, which live in [ExplanationRes].
+ */
+@Composable
+fun localizedOtherEngineText(text: LocalizedText?, fallback: String?): String? {
+    if (text == null) return fallback
+    val mapped = text.copy(
+        args = text.args.map { if (it is String) localizedOtherToken(it) else it },
+    )
+    return localizedEngineText(mapped, fallback)
+}
+
+/**
+ * Per-item fallback for indexed engine lists whose arguments may be tokens.
+ * Used for mileage notes, whose keys are in [EngineExplanationRes], so this
+ * resolves through [localizedOtherEngineText] rather than [localizedOtherText].
+ */
 @Composable
 fun localizedOtherNotes(english: List<String>, resolve: (String) -> LocalizedText?): List<String> {
-    val resolved = english.map { localizedOtherText(resolve(it), null) }
+    val resolved = english.map { localizedOtherEngineText(resolve(it), null) }
     return ExplanationFallback.mergeResolved(english, resolved)
 }

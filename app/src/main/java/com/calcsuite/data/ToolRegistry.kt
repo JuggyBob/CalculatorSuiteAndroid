@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.ChangeHistory
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.CurrencyExchange
 import androidx.compose.material.icons.filled.DirectionsCar
@@ -549,6 +550,15 @@ object ToolRegistry {
             Icons.Filled.Hub,
         ),
         ToolDef(
+            "advanced.programmer", "Programmer", ToolCategory.ADVANCED,
+            "Bitwise operations, bases and word sizes",
+            listOf(
+                "programmer", "bitwise", "binary calculator", "hex calculator",
+                "bits", "word size", "two's complement", "hexadecimal",
+            ),
+            Icons.Filled.Code,
+        ),
+        ToolDef(
             "advanced.functional", "Functional Analysis", ToolCategory.ADVANCED,
             "Norms, inner products, operators and projections",
             listOf(
@@ -622,30 +632,61 @@ object ToolRegistry {
             .map { it.first }
     }
 
-    private fun score(tool: ToolDef, q: String): Int {
-        val title = tool.title.lowercase()
+    /** Lowercases and strips diacritics, so unaccented queries match accented text (27-F4). */
+    private fun fold(text: String): String =
+        java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}+"), "")
+
+    /** Words users append to a tool name; they must not veto a match (27-F3). */
+    private val FILLER_WORDS = setOf("calculator", "calculators", "converter", "converters", "tool", "tools", "app")
+
+    /** Light stemming: numbers->number, roller->roll, solver->solve (prefix rule). */
+    private fun wordMatchesWord(word: String, queryWord: String): Boolean {
+        if (word == queryWord) return true
+        val stemmedQuery = queryWord.removeSuffix("s").removeSuffix("er")
+        if (word == stemmedQuery) return true
+        if (word.startsWith(queryWord)) return true
+        return word.length >= 4 && queryWord.startsWith(word)
+    }
+
+    private fun score(tool: ToolDef, rawQuery: String): Int {
+        val q = fold(rawQuery)
+        val title = fold(tool.title)
         var score = 0
         if (title == q) score = 100
         else if (title.startsWith(q)) score = 80
         else if (title.contains(q)) score = 60
 
-        for (syn in tool.synonyms) {
-            val s = syn.lowercase()
+        val foldedSynonyms = tool.synonyms.map { fold(it) }
+        for (s in foldedSynonyms) {
             if (s == q) score = maxOf(score, 55)
             else if (s.startsWith(q)) score = maxOf(score, 45)
             else if (s.contains(q)) score = maxOf(score, 30)
         }
-        if (tool.description.lowercase().contains(q)) score = maxOf(score, 20)
-        if (tool.category.label.lowercase().contains(q)) score = maxOf(score, 15)
+        val description = fold(tool.description)
+        if (description.contains(q)) score = maxOf(score, 20)
+        if (fold(tool.category.label).contains(q)) score = maxOf(score, 15)
 
-        // All whitespace-separated words must match somewhere.
+        // 27-F3: score words independently with partial credit. The old
+        // all-words gate discarded strong matches whenever one word (often
+        // the filler "calculator") was missing from the haystack.
         val words = q.split(Regex("\\s+")).filter { it.isNotEmpty() }
-        if (words.size > 1) {
-            val haystack = (title + " " + tool.synonyms.joinToString(" ") + " " + tool.description).lowercase()
-            if (words.any { w -> !haystack.contains(w) }) return 0
-            // Every word was found (even if only separately): keep a modest
-            // score so multi-word queries like "ohms law" still find the tool.
-            if (score == 0) score = 10
+        val contentWords = words.filter { it !in FILLER_WORDS }
+        if (contentWords.isNotEmpty()) {
+            val titleWords = title.split(Regex("[^\\p{L}0-9]+"))
+            var wordScore = 0
+            for (w in contentWords) {
+                wordScore += when {
+                    titleWords.any { wordMatchesWord(it, w) } -> 40
+                    title.contains(w) -> 25
+                    foldedSynonyms.any { syn ->
+                        syn.split(Regex("[^\\p{L}0-9]+")).any { wordMatchesWord(it, w) } || syn.contains(w)
+                    } -> 20
+                    description.contains(w) -> 8
+                    else -> 0
+                }
+            }
+            score = maxOf(score, wordScore)
         }
         return score
     }

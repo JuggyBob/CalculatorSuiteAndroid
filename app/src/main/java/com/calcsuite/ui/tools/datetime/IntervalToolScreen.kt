@@ -22,6 +22,7 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.DateTimeExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineNotes
@@ -43,17 +44,17 @@ fun IntervalToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val context = LocalContext.current
 
-    var startDay by rememberSaveable { mutableStateOf("") }
-    var startMonth by rememberSaveable { mutableStateOf("") }
-    var startYear by rememberSaveable { mutableStateOf("") }
-    var endDay by rememberSaveable { mutableStateOf("") }
-    var endMonth by rememberSaveable { mutableStateOf("") }
-    var endYear by rememberSaveable { mutableStateOf("") }
-    var includeTime by rememberSaveable { mutableStateOf(false) }
-    var startHour by rememberSaveable { mutableStateOf("0") }
-    var startMinute by rememberSaveable { mutableStateOf("0") }
-    var endHour by rememberSaveable { mutableStateOf("0") }
-    var endMinute by rememberSaveable { mutableStateOf("0") }
+    var startDay by rememberSaveable { mutableStateOf(args.prefill("startDay") ?: "") }
+    var startMonth by rememberSaveable { mutableStateOf(args.prefill("startMonth") ?: "") }
+    var startYear by rememberSaveable { mutableStateOf(args.prefill("startYear") ?: "") }
+    var endDay by rememberSaveable { mutableStateOf(args.prefill("endDay") ?: "") }
+    var endMonth by rememberSaveable { mutableStateOf(args.prefill("endMonth") ?: "") }
+    var endYear by rememberSaveable { mutableStateOf(args.prefill("endYear") ?: "") }
+    var includeTime by rememberSaveable { mutableStateOf(args.prefill("includeTime")?.toBooleanStrictOrNull() ?: false) }
+    var startHour by rememberSaveable { mutableStateOf(args.prefill("startHour") ?: "0") }
+    var startMinute by rememberSaveable { mutableStateOf(args.prefill("startMinute") ?: "0") }
+    var endHour by rememberSaveable { mutableStateOf(args.prefill("endHour") ?: "0") }
+    var endMinute by rememberSaveable { mutableStateOf(args.prefill("endMinute") ?: "0") }
 
     val startDate = parseDateFields(startDay, startMonth, startYear, stringResource(R.string.tools_misc_start_date))
     val endDate = parseDateFields(endDay, endMonth, endYear, stringResource(R.string.tools_misc_end_date))
@@ -116,7 +117,7 @@ fun IntervalToolScreen(args: ToolArgs) {
             onYear = { startYear = it },
             dayError = intFieldError(startDay, stringResource(R.string.tools_misc_day), 1, 31),
             monthError = intFieldError(startMonth, stringResource(R.string.tools_misc_month), 1, 12),
-            yearError = intFieldError(startYear, stringResource(R.string.tools_misc_year), 1, 9999),
+            yearError = intFieldError(startYear, stringResource(R.string.tools_misc_year), DATE_YEAR_MIN, DATE_YEAR_MAX),
         )
         DateTripleField(
             label = stringResource(R.string.tools_misc_end),
@@ -128,7 +129,7 @@ fun IntervalToolScreen(args: ToolArgs) {
             onYear = { endYear = it },
             dayError = intFieldError(endDay, stringResource(R.string.tools_misc_day), 1, 31),
             monthError = intFieldError(endMonth, stringResource(R.string.tools_misc_month), 1, 12),
-            yearError = intFieldError(endYear, stringResource(R.string.tools_misc_year), 1, 9999),
+            yearError = intFieldError(endYear, stringResource(R.string.tools_misc_year), DATE_YEAR_MIN, DATE_YEAR_MAX),
         )
 
         ToggleRow(
@@ -182,7 +183,7 @@ fun IntervalToolScreen(args: ToolArgs) {
                 {
                     val start = "$startYear-$startMonth-$startDay" + if (includeTime) " $startHour:$startMinute" else ""
                     val end = "$endYear-$endMonth-$endDay" + if (includeTime) " $endHour:$endMinute" else ""
-                    args.onRecord(
+                    args.onRecord.record(
                         str(context, R.string.tools_misc_record_interval, start, end),
                         str(context, 
                             R.string.tools_misc_record_interval_value,
@@ -191,6 +192,19 @@ fun IntervalToolScreen(args: ToolArgs) {
                             r.months,
                             r.days,
                             totalDaysText.orEmpty(),
+                        ),
+                        mapOf(
+                            "startDay" to startDay,
+                            "startMonth" to startMonth,
+                            "startYear" to startYear,
+                            "endDay" to endDay,
+                            "endMonth" to endMonth,
+                            "endYear" to endYear,
+                            "includeTime" to includeTime.toString(),
+                            "startHour" to startHour,
+                            "startMinute" to startMinute,
+                            "endHour" to endHour,
+                            "endMinute" to endMinute,
                         ),
                     )
                 }

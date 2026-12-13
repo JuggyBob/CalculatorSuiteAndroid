@@ -229,4 +229,12 @@
     <string name="ai_runtime_value_not_number">&quot;%1$s&quot; 不是数字。</string>
     <string name="ai_runtime_bound_order">上界不得小于下界。</string>
     <string name="ai_runtime_vector_minimum">向量至少需要两个数字。</string>
+    <string name="ai_runtime_picture_too_large_resized">这张图片即使调整大小后仍过大，无法发送。</string>
+    <string name="ai_runtime_vectors_same_length">两个向量的长度必须相同。</string>
+    <string name="ai_runtime_matrix_minimum">矩阵至少需要一行和一列。</string>
+    <string name="ai_runtime_matrix_too_large">矩阵尺寸过大。</string>
+    <string name="ai_runtime_matrix_determinant_square">只有方阵才有行列式。</string>
+    <string name="ai_runtime_matrix_charpoly_square">只有方阵才有特征多项式。</string>
+    <string name="ai_runtime_matrix_eigenvalues_square">只有方阵才有特征值。</string>
+    <string name="ai_runtime_variable_mismatch">给定的变量是“%1$s”，但不等式关于 %2$s。</string>
 </resources>

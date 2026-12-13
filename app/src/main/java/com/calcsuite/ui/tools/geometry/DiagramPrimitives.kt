@@ -96,6 +96,17 @@ internal class DiagramCtx(
     fun int(id: String, fallback: Int): Int =
         raw(id)?.let { Num.parseOrNull(it)?.toInt() }?.takeIf { it >= 3 } ?: fallback
 
+    /** An entered angle in degrees, converting when the angle unit is radians. */
+    fun angleDegrees(id: String): Float? {
+        val value = number(id) ?: return null
+        val degrees = if (angleUnit.contains("rad", ignoreCase = true)) {
+            value * (180f / PI.toFloat())
+        } else {
+            value
+        }
+        return degrees.coerceIn(2f, 178f)
+    }
+
     /** Aspect ratio a : b of two fields, clamped so extreme inputs stay drawable. */
     fun ratio(idA: String, idB: String, fallback: Float, min: Float = 0.3f, max: Float = 3.2f): Float {
         val a = number(idA) ?: return fallback

@@ -138,6 +138,44 @@ class AgeEngineTest {
     }
 
     @Test
+    fun dateTimeOnBirthdayBeforeBirthTimeNextBirthdayIsNotToday() {
+        // Completed-instant semantics: at 09:00 on the birthday of someone
+        // born at 12:00, the age has not incremented yet, so the next
+        // birthday is still a day away — not "today, 0 days".
+        val result = value(
+            AgeEngine.compute(
+                LocalDateTime.of(1990, 5, 15, 12, 0),
+                LocalDateTime.of(2024, 5, 15, 9, 0),
+            ),
+        )
+        assertEquals(33, result.years)
+        assertEquals(11, result.months)
+        assertEquals(29, result.days)
+        assertEquals(LocalDate.of(2024, 5, 15), result.nextBirthday)
+        assertEquals(1L, result.daysToNextBirthday)
+
+        val leap = value(
+            AgeEngine.compute(
+                LocalDateTime.of(2000, 2, 29, 12, 0),
+                LocalDateTime.of(2023, 3, 1, 9, 0),
+            ),
+        )
+        assertEquals(22, leap.years)
+        assertEquals(LocalDate.of(2023, 3, 1), leap.nextBirthday)
+        assertEquals(1L, leap.daysToNextBirthday)
+    }
+
+    @Test
+    fun monthEndAgeExplainsTheDayOfMonthConvention() {
+        // Period counting: 31 Jan -> 28 Feb is 0 completed months, and the
+        // ride-along note says why that differs from adding one month.
+        val result = value(AgeEngine.compute(LocalDate.of(2023, 1, 31), LocalDate.of(2023, 2, 28)))
+        assertEquals(0, result.months)
+        assertEquals(28, result.days)
+        assertTrue(result.notes.any { it.contains("0 completed months") })
+    }
+
+    @Test
     fun invalidTimeIsReported() {
         val bad = AgeEngine.timeOf(24, 0)
         assertTrue(bad is CalcResult.Err)

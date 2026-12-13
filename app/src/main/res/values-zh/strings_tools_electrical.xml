@@ -33,9 +33,6 @@
     <string name="tools_electrical_circuit_caption">根据电路自身的方程计算</string>
     <string name="tools_electrical_calculate_circuit">计算电路</string>
     <string name="tools_electrical_stale_notice">电路自上次计算后已更改。请重新计算以查看新的数值。</string>
-    <string name="tools_electrical_parts_title">元件</string>
-    <string name="tools_electrical_palette_instructions">选择一个元件，然后点击画布将其放置。点击接线端开始连线，再点击目标接线端完成连接。</string>
-    <string name="tools_electrical_every_part_title">所有元件</string>
     <string name="tools_electrical_hide_values">隐藏数值</string>
     <string name="tools_electrical_show_values">显示数值</string>
     <string name="tools_electrical_press_calculate">点击“计算电路”查看计算结果。</string>
@@ -134,21 +131,14 @@
     <string name="tools_electrical_ac_with_capacitor">含电容</string>
 
     <!-- Component editor sheet -->
-    <string name="tools_electrical_error_resistance_positive">电阻值必须大于零</string>
-    <string name="tools_electrical_name_label">名称</string>
-    <string name="tools_electrical_switch_label">开关</string>
     <string name="tools_electrical_switch_closed">闭合</string>
     <string name="tools_electrical_switch_open">断开</string>
-    <string name="tools_electrical_value_label">数值 (%1$s)</string>
-    <string name="tools_electrical_power_rating_label">额定功率 (W)</string>
     <string name="tools_electrical_now_values">当前：%1$s V、%2$s A、%3$s W</string>
     <string name="tools_electrical_apply">应用</string>
-    <string name="tools_electrical_turn">旋转</string>
     <string name="tools_electrical_delete">删除</string>
     <string name="tools_electrical_cancel">取消</string>
 
     <!-- 设备限定 A/D：未本地化的引擎错误与色环词元 -->
-    <string name="tools_electrical_error_third_band_multiplier">第三条色环是倍率环。</string>
     <string name="tools_electrical_band_black">黑</string>
     <string name="tools_electrical_band_brown">棕</string>
     <string name="tools_electrical_band_red">红</string>
@@ -185,6 +175,10 @@
     <string name="tools_electrical_component_info_cd">%1$s 的信息</string>
     <string name="tools_electrical_action_info">信息</string>
     <string name="tools_electrical_action_edit">编辑</string>
+    <string name="tools_electrical_a11y_move_left">左移</string>
+    <string name="tools_electrical_a11y_move_right">右移</string>
+    <string name="tools_electrical_a11y_move_up">上移</string>
+    <string name="tools_electrical_a11y_move_down">下移</string>
     <string name="tools_electrical_rotate_45">旋转 +45°</string>
     <string name="tools_electrical_circuit_canvas_cd">交互式电路编辑画布</string>
     <string name="tools_electrical_wire_editor_title">编辑导线 %1$s</string>

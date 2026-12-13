@@ -160,16 +160,13 @@ class CalculusRuntimeL10nTest {
         val heat = PdeEngine.solve1D(
             PdeKind.HEAT, initial, "x", 1.0, 4, 2, 0.01, 0.0, 0.0, 0.1, 1.0,
         )!!
-        val unstable = PdeEngine.solve1D(
-            PdeKind.HEAT, initial, "x", 1.0, 4, 2, 0.01, 0.0, 0.0, 10.0, 1.0,
-        )!!
         val waveAtRest = PdeEngine.solve1D(
             PdeKind.WAVE, initial, "x", 1.0, 4, 2, 0.01, 0.0, 0.0, 0.0, 0.1,
         )!!
         val waveMoving = PdeEngine.solve1D(
             PdeKind.WAVE, initial, "x", 1.0, 4, 2, 0.01, 0.0, 0.0, 0.0, 0.1, zero,
         )!!
-        for (solution in listOf(heat, unstable, waveAtRest, waveMoving)) {
+        for (solution in listOf(heat, waveAtRest, waveMoving)) {
             assertCarrier(PdeL10n.method(solution.method), solution.method)
             assertSteps(solution.steps, PdeL10n::step)
         }

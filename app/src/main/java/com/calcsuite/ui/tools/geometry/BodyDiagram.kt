@@ -41,9 +41,9 @@ internal fun BodyDiagram(
     Canvas(modifier.fillMaxWidth().height(204.dp)) {
         val ctx = DiagramCtx(palette, measurer, unit, values)
         when (kind) {
-            BodyKind.CUBE -> drawBox(ctx, depthFraction = 0.50f, labelA = "a", idA = "a")
+            BodyKind.CUBE -> drawBox(ctx, labelA = "a", idA = "a")
             BodyKind.RECTANGULAR_PRISM ->
-                drawBox(ctx, depthFraction = 0.42f, labelA = "a", idA = "a", labelB = "b", idB = "b", labelC = "c", idC = "c")
+                drawBox(ctx, labelA = "a", idA = "a", labelB = "b", idB = "b", labelC = "c", idC = "c")
             BodyKind.SPHERE -> drawSphere(ctx)
             BodyKind.HEMISPHERE -> drawHemisphere(ctx)
             BodyKind.CYLINDER -> drawCylinder(ctx)
@@ -68,11 +68,129 @@ private fun DrawScope.face(ctx: DiagramCtx, points: List<Offset>) {
     drawPath(path, color = ctx.palette.outline, style = Stroke(width = dpScaled(1.8f)))
 }
 
+// ---------------------------------------------------------------------------
+// 29-6: entered proportions drive the drawing. World points are fitted into
+// the frame at one uniform scale (the fitWorldPoints pattern from
+// ShapeDiagram), so no entered ratio is clamped; the only constants are the
+// fixed pseudo-3D foreshortening factors for depth edges, disclosed in the
+// batch-G report (depth edges are proportional to the entered depth).
+// ---------------------------------------------------------------------------
+
+/** Uniform-fit size for a world width/height pair inside the available box. */
+internal fun fittedBodySize(
+    worldWidth: Double,
+    worldHeight: Double,
+    availWidth: Float,
+    availHeight: Float,
+): Pair<Float, Float> {
+    val w = if (worldWidth.isFinite() && worldWidth > 0.0) worldWidth else 1.0
+    val h = if (worldHeight.isFinite() && worldHeight > 0.0) worldHeight else 1.0
+    val scale = minOf(availWidth.toDouble() / w, availHeight.toDouble() / h)
+    return (w * scale).toFloat() to (h * scale).toFloat()
+}
+
+/** Front-face size and the (dx, dy) depth offset of a box, all in pixels. */
+internal data class BodyBoxLayout(
+    val frontWidth: Float,
+    val frontHeight: Float,
+    val depthX: Float,
+    val depthY: Float,
+)
+
+/**
+ * Depth edges run at 45 degrees with length 0.55 x the entered depth at the
+ * front-face scale, so the depth edge grows in proportion to c (and a cube's
+ * depth edge is proportional to its edge). The whole box (front + depth) is
+ * fitted into the available box, so nothing is clamped.
+ */
+internal fun bodyBoxLayout(
+    a: Double,
+    b: Double,
+    c: Double,
+    availWidth: Float,
+    availHeight: Float,
+): BodyBoxLayout {
+    val comp = 0.55 / kotlin.math.sqrt(2.0) // per-axis component per unit depth
+    val totalW = (a + c * comp).takeIf { it.isFinite() && it > 0.0 } ?: 1.0
+    val totalH = (b + c * comp).takeIf { it.isFinite() && it > 0.0 } ?: 1.0
+    val scale = minOf(availWidth.toDouble() / totalW, availHeight.toDouble() / totalH)
+    return BodyBoxLayout(
+        frontWidth = (a * scale).toFloat(),
+        frontHeight = (b * scale).toFloat(),
+        depthX = (c * comp * scale).toFloat(),
+        depthY = (c * comp * scale).toFloat(),
+    )
+}
+
+/**
+ * Square pyramid in screen-world units (y up): front base edge [0, a], back
+ * edge shifted by the fixed oblique-projection vector (0.26 a, 0.34 a), apex
+ * over the base centre at the entered height h above it.
+ */
+internal fun squarePyramidWorld(a: Double, h: Double): List<Pair<Double, Double>> {
+    val skew = 0.26 * a
+    val depth = 0.34 * a
+    return listOf(
+        0.0 to 0.0,
+        a to 0.0,
+        a + skew to depth,
+        skew to depth,
+        (a + skew) / 2.0 to depth / 2.0 + h,
+    )
+}
+
+/**
+ * Triangular prism: equilateral front triangle of side a, extruded along the
+ * fixed oblique direction (0.38 h, 0.28 h) so the extrusion grows with the
+ * entered prism length h. Order: front L/R/top, back L/R/top.
+ */
+internal fun triangularPrismWorld(a: Double, h: Double): List<Pair<Double, Double>> {
+    val topY = a * kotlin.math.sqrt(3.0) / 2.0
+    val dx = 0.38 * h
+    val dy = 0.28 * h
+    val mid = a / 2.0
+    return listOf(
+        0.0 to 0.0,
+        a to 0.0,
+        mid to topY,
+        dx to dy,
+        a + dx to dy,
+        mid + dx to topY + dy,
+    )
+}
+
+/**
+ * Triangular pyramid: base triangle FL-FR-BACK with sides a (front), b
+ * (FR-BACK) and c (BACK-FL) laid out in the base plane, then projected
+ * obliquely (plane depth direction -> screen (0.25, 0.40) per unit). The apex
+ * sits over the base centroid at the entered height h (screen-vertical).
+ * Order: frontLeft, frontRight, back, apex.
+ */
+internal fun triangularPyramidWorld(
+    a: Double,
+    b: Double,
+    c: Double,
+    h: Double,
+): List<Pair<Double, Double>> {
+    val x = (a * a + c * c - b * b) / (2.0 * a)
+    val rem = c * c - x * x
+    val yPlane = if (rem > 0.0) kotlin.math.sqrt(rem) else 0.0
+    val backX = x + 0.25 * yPlane
+    val backY = 0.40 * yPlane
+    val centroidX = (a + backX) / 3.0
+    val centroidY = backY / 3.0
+    return listOf(
+        0.0 to 0.0,
+        a to 0.0,
+        backX to backY,
+        centroidX to centroidY + h,
+    )
+}
+
 // -------------------------------------------------------------------- box
 
 private fun DrawScope.drawBox(
     ctx: DiagramCtx,
-    depthFraction: Float,
     labelA: String,
     idA: String,
     labelB: String? = null,
@@ -81,17 +199,18 @@ private fun DrawScope.drawBox(
     idC: String? = null,
 ) {
     val f = DiagramFrame.of(size)
-    val frontHeight = minOf(f.height * 0.62f, f.width * 0.55f)
-    val frontWidth = if (labelB != null && idB != null) {
-        frontHeight * ctx.ratio(idA, idB, 1.4f, 0.5f, 2.2f).coerceIn(0.8f, 2.0f)
-    } else {
-        frontHeight
-    }
-    val depth = minOf(frontWidth, frontHeight) * depthFraction
-    val left = f.cx - frontWidth / 2f - depth * 0.2f
-    val top = f.cy - frontHeight / 2f + depth * 0.28f
-    val front = Rect(left, top, left + frontWidth, top + frontHeight)
-    val back = front.translate(Offset(depth, -depth))
+    // 29-6: front a x b and depth c all come from the entered values (cube:
+    // b = c = a); the layout fits front + depth into the frame at one scale.
+    val aW = ctx.number(idA)?.toDouble() ?: 1.4
+    val bW = if (idB != null) ctx.number(idB)?.toDouble() ?: (aW / 1.4) else aW
+    val cW = if (idC != null) ctx.number(idC)?.toDouble() ?: aW else aW
+    val layout = bodyBoxLayout(aW, bW, cW, f.width * 0.90f, f.height * 0.78f)
+    val totalW = layout.frontWidth + layout.depthX
+    val totalH = layout.frontHeight + layout.depthY
+    val left = f.cx - totalW / 2f
+    val top = f.cy - totalH / 2f + layout.depthY
+    val front = Rect(left, top, left + layout.frontWidth, top + layout.frontHeight)
+    val back = front.translate(Offset(layout.depthX, -layout.depthY))
     face(
         ctx,
         listOf(
@@ -199,11 +318,22 @@ private fun DrawScope.drawHemisphere(ctx: DiagramCtx) {
 
 private fun DrawScope.drawCylinder(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val topY = f.top + 26f
-    val bottomY = f.bottom - 24f
-    val radius = minOf(f.width * 0.30f, (bottomY - topY) * 0.72f)
-    val ry = radius * 0.28f
-    val centerX = f.cx
+    // 29-6: drawn diameter:height is the entered 2r:h (fitted, not clamped);
+    // the ellipse allowance sits outside the body height. Missing values
+    // fall back to a representative 2 x 1.4 drum.
+    val r = ctx.number("radius")?.toDouble()
+    val h = ctx.number("height")?.toDouble()
+    val fitted = if (r != null && h != null) {
+        fittedBodySize(2.0 * r, h, f.width * 0.72f, f.height * 0.66f)
+    } else {
+        fittedBodySize(2.0, 1.4, f.width * 0.72f, f.height * 0.66f)
+    }
+    val radius = fitted.first / 2f
+    val ry = minOf(radius * 0.28f, f.height * 0.14f)
+    val totalH = fitted.second + 2f * ry
+    val topY = f.cy - totalH / 2f + ry
+    val bottomY = topY + fitted.second
+    val centerX = f.cx + f.width * 0.05f
     drawRect(
         color = ctx.palette.fill,
         topLeft = Offset(centerX - radius, topY),
@@ -264,10 +394,19 @@ private fun DrawScope.drawCylinder(ctx: DiagramCtx) {
 
 private fun DrawScope.drawCone(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val apex = Offset(f.cx, f.top + 22f)
-    val baseY = f.bottom - 26f
-    val radius = minOf(f.width * 0.32f, (baseY - apex.y) * 0.72f)
-    val ry = radius * 0.28f
+    // 29-6: drawn diameter:height is the entered 2r:h (fitted, not clamped).
+    val r = ctx.number("radius")?.toDouble()
+    val h = ctx.number("height")?.toDouble()
+    val fitted = if (r != null && h != null) {
+        fittedBodySize(2.0 * r, h, f.width * 0.84f, f.height * 0.72f)
+    } else {
+        fittedBodySize(2.0, 1.4, f.width * 0.84f, f.height * 0.72f)
+    }
+    val radius = fitted.first / 2f
+    val ry = minOf(radius * 0.28f, f.height * 0.12f)
+    val totalH = fitted.second + ry
+    val apex = Offset(f.cx, f.cy - totalH / 2f)
+    val baseY = apex.y + fitted.second
     val left = Offset(f.cx - radius, baseY)
     val right = Offset(f.cx + radius, baseY)
     val body = Path().apply {
@@ -310,17 +449,36 @@ private fun DrawScope.drawCone(ctx: DiagramCtx) {
 
 private fun DrawScope.drawSquarePyramid(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val baseWidth = f.width * 0.56f
-    val depth = baseWidth * 0.34f
-    val skew = baseWidth * 0.26f
-    val frontY = f.bottom - 30f
-    val backY = frontY - depth
-    val frontLeft = Offset(f.cx - baseWidth / 2f - skew / 2f, frontY)
-    val frontRight = Offset(frontLeft.x + baseWidth, frontY)
-    val backLeft = Offset(frontLeft.x + skew, backY)
-    val backRight = Offset(frontRight.x + skew, backY)
-    val center = Offset((frontLeft.x + backRight.x) / 2f, (frontY + backY) / 2f)
-    val apex = Offset(center.x, f.top + 16f)
+    // 29-6: base edge a and apex height h from the fields, fitted at one
+    // scale; the old frame-constant layout is the missing-value fallback.
+    val a = ctx.number("baseEdge")?.toDouble()
+    val h = ctx.number("height")?.toDouble()
+    val frontLeft: Offset
+    val frontRight: Offset
+    val backLeft: Offset
+    val backRight: Offset
+    val center: Offset
+    val apex: Offset
+    if (a != null && h != null) {
+        val pts = fitWorldPoints(
+            f, squarePyramidWorld(a, h),
+            availWidth = f.width * 0.90f, availHeight = f.height * 0.82f,
+        )
+        frontLeft = pts[0]; frontRight = pts[1]; backRight = pts[2]; backLeft = pts[3]; apex = pts[4]
+        center = Offset((frontLeft.x + backRight.x) / 2f, (frontLeft.y + backRight.y) / 2f)
+    } else {
+        val baseWidth = f.width * 0.56f
+        val depth = baseWidth * 0.34f
+        val skew = baseWidth * 0.26f
+        val frontY = f.bottom - 30f
+        val backY = frontY - depth
+        frontLeft = Offset(f.cx - baseWidth / 2f - skew / 2f, frontY)
+        frontRight = Offset(frontLeft.x + baseWidth, frontY)
+        backLeft = Offset(frontLeft.x + skew, backY)
+        backRight = Offset(frontRight.x + skew, backY)
+        center = Offset((frontLeft.x + backRight.x) / 2f, (frontY + backY) / 2f)
+        apex = Offset(center.x, f.top + 16f)
+    }
     face(ctx, listOf(frontLeft, frontRight, backRight, backLeft))
     drawLine(ctx.palette.outline, apex, frontLeft, strokeWidth = dpScaled(2f))
     drawLine(ctx.palette.outline, apex, frontRight, strokeWidth = dpScaled(2f))
@@ -336,17 +494,37 @@ private fun DrawScope.drawSquarePyramid(ctx: DiagramCtx) {
 
 private fun DrawScope.drawTriangularPrism(ctx: DiagramCtx) {
     val f = DiagramFrame.of(size)
-    val edge = f.width * 0.42f
-    val triHeight = edge * 0.87f
-    val baseY = f.bottom - 24f
-    val left = Offset(f.left + 34f, baseY)
-    val right = Offset(left.x + edge, baseY)
-    val top = Offset((left.x + right.x) / 2f, baseY - triHeight)
-    val shift = Offset(f.width * 0.16f, -f.height * 0.22f)
+    // 29-6: equilateral triangle of the entered base edge a, extruded by the
+    // entered length h along the oblique direction (see triangularPrismWorld).
+    val a = ctx.number("baseEdge")?.toDouble()
+    val h = ctx.number("height")?.toDouble()
+    val left: Offset
+    val right: Offset
+    val top: Offset
+    val backLeft: Offset
+    val backRight: Offset
+    val backTop: Offset
+    if (a != null && h != null) {
+        val pts = fitWorldPoints(
+            f, triangularPrismWorld(a, h),
+            availWidth = f.width * 0.88f, availHeight = f.height * 0.80f,
+        )
+        left = pts[0]; right = pts[1]; top = pts[2]
+        backLeft = pts[3]; backRight = pts[4]; backTop = pts[5]
+    } else {
+        val edge = f.width * 0.42f
+        val triHeight = edge * 0.87f
+        val baseY = f.bottom - 24f
+        val l = Offset(f.left + 34f, baseY)
+        left = l
+        right = Offset(l.x + edge, baseY)
+        top = Offset((l.x + right.x) / 2f, baseY - triHeight)
+        val shift = Offset(f.width * 0.16f, -f.height * 0.22f)
+        backLeft = left + shift
+        backRight = right + shift
+        backTop = top + shift
+    }
     face(ctx, listOf(left, right, top))
-    val backLeft = left + shift
-    val backRight = right + shift
-    val backTop = top + shift
     drawPath(boxPath(listOf(backLeft, backRight, backTop)), color = ctx.palette.outline, style = Stroke(width = dpScaled(1.4f)))
     drawLine(ctx.palette.outline, left, backLeft, strokeWidth = dpScaled(2f))
     drawLine(ctx.palette.outline, right, backRight, strokeWidth = dpScaled(2f))
@@ -359,15 +537,55 @@ private fun DrawScope.drawTriangularPrism(ctx: DiagramCtx) {
 
 private fun DrawScope.drawTriangularPyramid(ctx: DiagramCtx, mode: TriangularPyramidMode) {
     val f = DiagramFrame.of(size)
-    val baseWidth = f.width * 0.50f
-    val depth = baseWidth * 0.34f
-    val skew = baseWidth * 0.22f
-    val frontY = f.bottom - 32f
-    val frontLeft = Offset(f.cx - baseWidth / 2f - skew / 2f, frontY)
-    val frontRight = Offset(frontLeft.x + baseWidth, frontY)
-    val back = Offset((frontLeft.x + frontRight.x) / 2f + skew, frontY - depth)
-    val center = Offset((frontLeft.x + frontRight.x + back.x) / 3f, (frontY + frontY + back.y) / 3f)
-    val apex = Offset(center.x, f.top + 18f)
+    // 29-6: base sides and apex height from the fields (regular tetrahedron:
+    // a = b = c with apex height a*sqrt(2/3)); old layout is the fallback.
+    val sideA = ctx.number("a")?.toDouble() ?: ctx.number("sideA")?.toDouble()
+    val sideB = ctx.number("sideB")?.toDouble()
+    val sideC = ctx.number("sideC")?.toDouble()
+    val height = ctx.number("height")?.toDouble()
+    val fitted: List<Offset>? = when (mode) {
+        TriangularPyramidMode.REGULAR_TETRAHEDRON -> sideA?.let { edge ->
+            fitWorldPoints(
+                f,
+                triangularPyramidWorld(edge, edge, edge, edge * kotlin.math.sqrt(2.0 / 3.0)),
+                availWidth = f.width * 0.84f, availHeight = f.height * 0.82f,
+            )
+        }
+        TriangularPyramidMode.GENERAL -> {
+            val valid = sideA != null && sideB != null && sideC != null && height != null &&
+                sideA + sideB > sideC && sideB + sideC > sideA && sideC + sideA > sideB
+            if (valid) {
+                fitWorldPoints(
+                    f, triangularPyramidWorld(sideA!!, sideB!!, sideC!!, height!!),
+                    availWidth = f.width * 0.84f, availHeight = f.height * 0.82f,
+                )
+            } else {
+                null
+            }
+        }
+    }
+    val frontLeft: Offset
+    val frontRight: Offset
+    val back: Offset
+    val center: Offset
+    val apex: Offset
+    if (fitted != null) {
+        frontLeft = fitted[0]; frontRight = fitted[1]; back = fitted[2]; apex = fitted[3]
+        center = Offset(
+            (frontLeft.x + frontRight.x + back.x) / 3f,
+            (frontLeft.y + frontRight.y + back.y) / 3f,
+        )
+    } else {
+        val baseWidth = f.width * 0.50f
+        val depth = baseWidth * 0.34f
+        val skew = baseWidth * 0.22f
+        val frontY = f.bottom - 32f
+        frontLeft = Offset(f.cx - baseWidth / 2f - skew / 2f, frontY)
+        frontRight = Offset(frontLeft.x + baseWidth, frontY)
+        back = Offset((frontLeft.x + frontRight.x) / 2f + skew, frontY - depth)
+        center = Offset((frontLeft.x + frontRight.x + back.x) / 3f, (frontY + frontY + back.y) / 3f)
+        apex = Offset(center.x, f.top + 18f)
+    }
     face(ctx, listOf(frontLeft, frontRight, back))
     drawLine(ctx.palette.outline, apex, frontLeft, strokeWidth = dpScaled(2f))
     drawLine(ctx.palette.outline, apex, frontRight, strokeWidth = dpScaled(2f))

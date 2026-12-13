@@ -6,7 +6,7 @@
     <string name="update_check">Vérifier</string>
     <string name="update_checking">Vérification en cours…</string>
     <string name="update_check_on_start">Vérifier au démarrage</string>
-    <string name="update_check_on_start_description">Vérifiez automatiquement la disponibilité de mises à jour au démarrage de CalcSuite.</string>
+    <string name="update_check_on_start_description" formatted="false">Recherche une version plus récente au démarrage, au plus toutes les trois heures.</string>
     <string name="update_startup_title">Mise à jour disponible</string>
     <string name="update_startup_update">Mettre à jour</string>
     <string name="update_startup_dont_show_again">Ne plus afficher pour cette version</string>
@@ -36,7 +36,6 @@
     <string name="update_no_notes">Cette version n\'a pas de notes.</string>
     <string name="update_release_page">Page de la version</string>
     <string name="update_download">Télécharger</string>
-    <string name="update_download_install_now">Télécharger et installer maintenant</string>
     <string name="update_cancel">Annuler</string>
     <string name="update_install">Installer</string>
     <string name="update_never_show_again">Ne plus afficher</string>
@@ -52,8 +51,6 @@
     <string name="update_status_no_package_unknown">Une version plus récente est publiée, mais elle ne contient aucun paquet installable depuis ici.</string>
 
     <!-- Problems reported by the updater -->
-    <string name="update_installer_unavailable">L\'installateur n\'a pas pu être ouvert sur ce téléphone.</string>
-    <string name="update_settings_unavailable">Les paramètres du téléphone n\'ont pas pu être ouverts.</string>
     <string name="update_version_unreadable">La version de l\'application installée n\'a pas pu être lue.</string>
     <string name="update_download_failed">Le téléchargement a échoué.</string>
     <string name="update_wrong_package">Le fichier téléchargé concerne une autre application ; il n\'a donc pas été ouvert.</string>

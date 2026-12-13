@@ -30,6 +30,10 @@ enum class Measure(val id: String, val label: String, val baseSymbol: String, va
  * The factors are exact definitions:
  * 1 oz = 28.349523125 g, 1 lb = 0.45359237 kg, 1 US fl oz = 29.5735295625 mL,
  * 1 metric cup = 250 mL, 1 in = 25.4 mm, 1 ft = 0.3048 m.
+ *
+ * PACK is the exception: a pack's factor is 1 pack, and converting packs
+ * to items needs the contents of one pack, supplied per product as
+ * [ProductInput.itemsPerPack].
  */
 enum class PriceUnit(
     val id: String,
@@ -67,6 +71,13 @@ data class ProductInput(
     val unit: PriceUnit,
     /** 0..99.x; applied as `price × (1 − d/100)` before normalisation. */
     val discountPercent: BigDecimal = BigDecimal.ZERO,
+    /**
+     * Number of items in one pack. Required (and must be greater than zero)
+     * when [unit] is [PriceUnit.PACK]; ignored for every other unit. A pack
+     * without it cannot be priced per item, so [UnitPriceEngine.normalise]
+     * rejects it instead of silently treating one pack as one item.
+     */
+    val itemsPerPack: BigDecimal? = null,
 )
 
 /**
@@ -115,9 +126,11 @@ data class UnitPriceComparison(
  *
  * A product is never ranked by its package price; a bigger pack only wins when
  * its normalised price is lower. Discounts are applied to the price before
- * normalising. Products whose units belong to another dimension are rejected
- * with an explicit message instead of being silently converted, because mass,
- * volume, count and length cannot be compared with each other.
+ * normalising. A PACK product is converted to items with its items-per-pack
+ * count and is rejected when that count is missing or not positive, because
+ * a pack is not one item. Products whose units belong to another dimension
+ * are rejected with an explicit message instead of being silently converted,
+ * because mass, volume, count and length cannot be compared with each other.
  */
 object UnitPriceEngine {
 
@@ -152,8 +165,22 @@ object UnitPriceEngine {
                 EngineErrorKeysFinance.UNIT_PRICE_DISCOUNT_RANGE,
             )
         }
+        if (product.unit == PriceUnit.PACK) {
+            val perPack = product.itemsPerPack
+            if (perPack == null || perPack.signum() <= 0) {
+                return err(
+                    ErrorKind.InvalidInput,
+                    "A pack needs the number of items per pack",
+                )
+            }
+        }
         val effective = applyDiscount(product.price, product.discountPercent)
-        val quantityInBase = product.quantity.multiply(product.unit.factor, MC)
+        val factor = if (product.unit == PriceUnit.PACK) {
+            product.itemsPerPack!!
+        } else {
+            product.unit.factor
+        }
+        val quantityInBase = product.quantity.multiply(factor, MC)
         val unitPrice = effective.divide(quantityInBase, MC)
         return ok(
             UnitPriceRow(

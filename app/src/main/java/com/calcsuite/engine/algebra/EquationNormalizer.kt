@@ -213,19 +213,41 @@ internal object EquationNormalizer {
         if (degree == 0) return null
         val negative = value.signum() < 0
         if (negative && degree % 2 == 0) return null
-        val magnitude = try {
-            value.abs().toBigIntegerExact()
-        } catch (_: ArithmeticException) {
-            return null
-        }
-        if (magnitude.signum() == 0) return if (degree > 0) BigDecimal.ZERO else null
-        if (magnitude.bitLength() > MAX_ROOT_BITS) return null
-        val root = integerRoot(magnitude, kotlin.math.abs(degree)) ?: return null
-        val signed = if (negative) root.negate() else root
-        return if (degree > 0) {
-            BigDecimal(signed)
+        if (value.signum() == 0) return if (degree > 0) BigDecimal.ZERO else null
+        val absDegree = kotlin.math.abs(degree)
+        // 04-18: work on the reduced rational magnitude, so fractional
+        // radicands with an exact rational root (27/8 -> 3/2, 0.125 -> 1/2)
+        // fold too, instead of being rejected for not being integers.
+        val stripped = value.abs().stripTrailingZeros()
+        if (stripped.scale() > 4096 || stripped.scale() < -4096) return null
+        var numerator = stripped.unscaledValue()
+        var denominator = BigInteger.ONE
+        if (stripped.scale() >= 0) {
+            denominator = BigInteger.TEN.pow(stripped.scale())
         } else {
-            BigDecimal.ONE.divide(BigDecimal(signed), ALG_CTX)
+            numerator = numerator.multiply(BigInteger.TEN.pow(-stripped.scale()))
+        }
+        val gcd = numerator.gcd(denominator)
+        if (gcd > BigInteger.ONE) {
+            numerator = numerator.divide(gcd)
+            denominator = denominator.divide(gcd)
+        }
+        if (numerator.bitLength() > MAX_ROOT_BITS || denominator.bitLength() > MAX_ROOT_BITS) return null
+        val rootNumerator = integerRoot(numerator, absDegree) ?: return null
+        val rootDenominator = integerRoot(denominator, absDegree) ?: return null
+        val signed = if (negative) rootNumerator.negate() else rootNumerator
+        // 04-18: fold only when the decimal result terminates. Dividing
+        // without a rounding context throws ArithmeticException otherwise
+        // (e.g. root(27, -1) = 1/27), and such roots are rejected rather
+        // than silently rounded, matching powerResult above.
+        return try {
+            if (degree > 0) {
+                BigDecimal(signed).divide(BigDecimal(rootDenominator))
+            } else {
+                BigDecimal(rootDenominator).divide(BigDecimal(signed))
+            }
+        } catch (_: ArithmeticException) {
+            null
         }
     }
 

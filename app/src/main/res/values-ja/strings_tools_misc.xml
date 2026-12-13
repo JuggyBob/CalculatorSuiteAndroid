@@ -25,7 +25,7 @@
     <string name="tools_misc_optional_suffix">%1$s（任意）</string>
     <string name="tools_misc_summary_field">%1$s = %2$s</string>
     <string name="tools_misc_summary_shape">%1$s: %2$s%3$s</string>
-    <string name="tools_misc_summary_unit_suffix"> (%1$s)</string>
+    <string name="tools_misc_summary_unit_suffix">" (%1$s)"</string>
 
     <!-- 画面側の入力確認・エラー -->
     <string name="tools_misc_error_enter_valid_number">有効な数値を入力してください</string>
@@ -221,8 +221,8 @@
     <string name="tools_misc_record_bmi_imperial">BMI：%1$s lb、%2$s ft %3$s in%4$s</string>
     <string name="tools_misc_record_minor_suffix">、18 歳未満</string>
     <string name="tools_misc_record_bmi_value">BMI %1$s</string>
-    <string name="tools_misc_record_bmi_category_suffix"> — %1$s</string>
-    <string name="tools_misc_record_bmi_no_classification"> （区分なし：18 歳未満）</string>
+    <string name="tools_misc_record_bmi_category_suffix">" — %1$s"</string>
+    <string name="tools_misc_record_bmi_no_classification">" （区分なし：18 歳未満）"</string>
     <string name="tools_misc_category_who">区分（WHO 成人）</string>
     <string name="tools_misc_not_applied_minor">適用なし（18 歳未満）</string>
     <string name="tools_misc_healthy_weight_range">適正体重の範囲</string>
@@ -297,7 +297,7 @@
     <string name="tools_misc_exact_age">正確な年齢（年 · 月 · 日）</string>
     <string name="tools_misc_caption_age">生年月日から基準日までの経過した暦の単位</string>
     <string name="tools_misc_record_age">年齢：%1$s 生まれ、%2$s 時点%3$s</string>
-    <string name="tools_misc_record_time_suffix"> %1$s:%2$s</string>
+    <string name="tools_misc_record_time_suffix">" %1$s:%2$s"</string>
     <string name="tools_misc_record_age_value">%1$s 年 %2$s か月 %3$s 日（%4$s）</string>
     <string name="tools_misc_total_days">総日数</string>
     <string name="tools_misc_total_weeks">総週数</string>

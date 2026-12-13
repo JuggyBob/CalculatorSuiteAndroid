@@ -63,6 +63,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.calcsuite.R
@@ -74,13 +75,16 @@ import kotlin.math.cos
 /*
  * Glass comes from the port in ui/components/LiquidGlass.kt: liquidGlass(shape, colors),
  * drawLiquidGlassLens(center, radiusPx, progress, colors) and the x-only release hit test
- * lensItemIndexAt(x, bounds). The lens itself is the focus: a release at a different y, or even
- * outside the pill, still selects the page the lens is over.
+ * lensItemIndexAt(x, bounds). The lens itself is the focus: a release a little above or below
+ * the pill still selects the page the lens is over, but releasing more than a lens radius off
+ * the pill band is a drag-off abort and selects nothing (see lensReleaseIndexAt).
  *
  * The dock uses the port's low-level PointerInputScope detector, not its high-level Modifier
  * wrapper: only the low-level overload reports the finger position needed to place the lens and
  * to drive the per-icon magnification falloff. It also reports press start/end, which the host
- * uses to pause auto-hide for the whole gesture.
+ * uses to pause auto-hide for the whole gesture. The dock passes
+ * toleratePreHoldMovement = true: it has no scroll parent to protect, so a press that slides
+ * to another slot and then holds still activates the lens there instead of dying silently.
  *
  * Slot bounds are captured with boundsInParent() on the item slots, whose direct parent is the
  * Row that owns the pointerInput. Both the bounds and the detector's Offset are therefore in
@@ -159,6 +163,42 @@ private fun lensFalloff(distancePx: Float, radiusPx: Float): Float {
     return 0.5f * (1f + cos(PI.toFloat() * normalised))
 }
 
+/** Clamp a lens centre x so the lens stays fully inside the row horizontally. */
+internal fun clampedLensCentreX(positionX: Float, rowWidthPx: Float, lensRadiusPx: Float): Float {
+    val maxCentre = (rowWidthPx - lensRadiusPx).coerceAtLeast(lensRadiusPx)
+    return positionX.coerceIn(lensRadiusPx, maxCentre)
+}
+
+/**
+ * Which slot a lens release selects (findings 19-5/19-6), or -1 for no selection.
+ *
+ * The release position itself is hit-tested, never the last move position: the release x is
+ * clamped exactly as clampedLensCentreX clamps the visible lens, then matched against the
+ * slots by x alone (see lensItemIndexAt in LiquidGlass.kt). Vertically, a release more than
+ * one lens radius above the topmost or below the bottommost slot is a drag-off abort and
+ * selects nothing; smaller excursions above/below the pill keep the lens-focus behaviour.
+ * Degenerate (zero-width or zero-height) slots never form the abort band.
+ */
+internal fun lensReleaseIndexAt(
+    releasePosition: Offset,
+    rowWidthPx: Float,
+    lensRadiusPx: Float,
+    bounds: List<Rect>,
+): Int {
+    val usable = bounds.filter { it.right > it.left && it.bottom > it.top }
+    if (usable.isEmpty()) return -1
+    val marginPx = lensRadiusPx.coerceAtLeast(0f)
+    val bandTopPx = usable.minOf { it.top }
+    val bandBottomPx = usable.maxOf { it.bottom }
+    if (releasePosition.y < bandTopPx - marginPx ||
+        releasePosition.y > bandBottomPx + marginPx
+    ) {
+        return -1
+    }
+    val centreX = clampedLensCentreX(releasePosition.x, rowWidthPx, lensRadiusPx)
+    return lensItemIndexAt(centreX, bounds)
+}
+
 /** System "animator duration scale" of zero means the user asked for no motion. */
 @Composable
 private fun rememberDockReducedMotion(): Boolean {
@@ -174,8 +214,9 @@ private fun rememberDockReducedMotion(): Boolean {
  * a large accent circle centred exactly on its icon, with the icon in pure white (dark/AMOLED) or
  * pure black (light). Quick taps select through [selectable] and never wait for the lens; a press
  * held for the detector's activation delay brings up the glass lens, which magnifies nearby icons
- * as it follows the finger. The destination changes exactly once, on release, and follows the lens
- * position rather than the raw lift point; a cancelled gesture does nothing.
+ * as it follows the finger. The destination changes exactly once, on release, from the release
+ * position clamped as the lens centre; a cancelled gesture, or a release dragged more than a
+ * lens radius off the pill, does nothing.
  *
  * Hosts own visibility and auto-hide; this composable never hides itself. [onGestureStart] is
  * called on every press and [onGestureEnd] when it ends, so the host can keep the bar open while
@@ -237,8 +278,7 @@ fun BottomDockBar(
     // Keep the lens fully inside the row horizontally so its centre and the magnified icon stay
     // aligned, while the vertical overflow above the pill is deliberately allowed.
     fun placeLens(position: Offset) {
-        val maxCentre = (rowWidthPx.floatValue - lensRadiusPx).coerceAtLeast(lensRadiusPx)
-        lensX.floatValue = position.x.coerceIn(lensRadiusPx, maxCentre)
+        lensX.floatValue = clampedLensCentreX(position.x, rowWidthPx.floatValue, lensRadiusPx)
     }
 
     fun dismissLens() {
@@ -320,6 +360,9 @@ fun BottomDockBar(
                         detectLiquidGlassLensGesture(
                             onPressStart = { latestGestureStart.value() },
                             onPressEnd = { latestGestureEnd.value() },
+                            // No scroll parent here: slide-then-hold must activate the lens at
+                            // the slid-to slot, not cancel silently (finding 19-4).
+                            toleratePreHoldMovement = true,
                             onStart = { position ->
                                 placeLens(position)
                                 lensActive = true
@@ -328,11 +371,19 @@ fun BottomDockBar(
                                 placeLens(position)
                                 lensActive = true
                             },
-                            onRelease = {
-                                // The lens is the focus, not the lift point. A finger that
-                                // travelled above or below the pill still selects the page the
-                                // lens is showing.
-                                val index = lensItemIndexAt(lensX.floatValue, bounds())
+                            onRelease = { position ->
+                                // Hit-test the release itself (findings 19-5/19-6): a fast
+                                // flick can lift well past the last move event, so place the
+                                // lens from the up position first. Releasing more than a lens
+                                // radius off the pill band aborts (drag-off-to-cancel); a
+                                // smaller excursion still selects the page the lens shows.
+                                placeLens(position)
+                                val index = lensReleaseIndexAt(
+                                    releasePosition = position,
+                                    rowWidthPx = rowWidthPx.floatValue,
+                                    lensRadiusPx = lensRadiusPx,
+                                    bounds = bounds(),
+                                )
                                 dismissLens()
                                 if (index in items.indices) {
                                     latestOnSelect.value(index)
@@ -429,6 +480,9 @@ fun BottomDockBar(
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             ),
                             maxLines = 1,
+                            // 19-24: long locales at large font scales
+                            // ellipsise visibly instead of hard-clipping.
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }

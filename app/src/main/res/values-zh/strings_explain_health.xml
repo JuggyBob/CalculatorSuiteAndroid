@@ -9,11 +9,11 @@
     <string name="explain_health_bodyfat_explanation">美国海军围度回归公式（Hodgdon–Beckett）。已公布的常数以英寸为测量单位定义，因此厘米输入在计算前会先换算（%1$s）。</string>
 
     <!-- 引擎生成的说明文本，在 Compose 层按条目回退到英文 -->
-    <string name="explain_health_bmi_note_who" formatted="false">世界卫生组织成人分级：体重过低低于 18.5，正常范围 18.5 – 24.9，超重 25.0 – 29.9，肥胖一级 30.0 – 34.9，二级 35.0 – 39.9，三级 40.0 及以上。</string>
+    <string name="explain_health_bmi_note_who" formatted="false">WHO 成人分类：体重过轻低于 18.5，健康范围 18.5 – 低于 25.0，超重 25.0 – 低于 30.0，1 级肥胖 30.0 – 低于 35.0，2 级 35.0 – 低于 40.0，3 级 40.0 及以上。</string>
     <string name="explain_health_bmi_note_screening" formatted="false">BMI 仅依据身高和体重进行筛查；它不是诊断，也不能反映身体成分。</string>
     <string name="explain_health_bmi_note_minor" formatted="false">仅适用于成人的体重分级不适用于 18 岁以下人群。儿童和青少年的 BMI 需按年龄和性别特异的生长曲线解读，本工具未实现该曲线。所示数值仍为同样的身高与体重关系，但不附带分级。</string>
     <string name="explain_health_bmi_note_band">该数值落在“%1$s”区间（%2$s）。</string>
-    <string name="explain_health_bmi_note_boundaries" formatted="false">分级边界按四舍五入到一位小数的 BMI 判定。</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">类别边界应用于未四舍五入的 BMI。</string>
     <string name="explain_health_body_fat_method" formatted="false">美国海军围度法（Hodgdon–Beckett 回归公式）</string>
     <string name="explain_health_body_fat_limitation_0" formatted="false">围度估算存在约 ±3–4 个百分点的测量误差。</string>
     <string name="explain_health_body_fat_limitation_1" formatted="false">准确度因性别、年龄和人种而异；回归公式基于特定人群拟合。</string>

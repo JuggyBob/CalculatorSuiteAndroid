@@ -145,6 +145,7 @@
     <string name="tools_algebra_prime_step_divisor_found">Diviseur trouvé : %1$s</string>
     <string name="tools_algebra_prime_select_note">Sélectionnez un long nombre pour le copier ; la zone de résultat comporte aussi un bouton de copie.</string>
     <string name="tools_algebra_prime_formula_explanation">Les petits facteurs sont trouvés par essais de division ; Miller–Rabin prouve ensuite la primalité en dessous de 3.3 × 10^24 et donne une réponse de nombre fortement probablement premier au-dessus.</string>
+    <string name="tools_algebra_prime_formula">n est premier ⇔ il a exactement deux diviseurs : 1 et n</string>
     <string name="tools_algebra_prime_var_miller_rabin">teste les témoins a^d mod n pour écarter les composés</string>
     <string name="tools_algebra_prime_var_proven">vrai lorsque le test est exact pour la taille donnée</string>
     <string name="tools_algebra_prime_trial_note">La factorisation utilise la division par les nombres premiers jusqu\'à 1000, puis la méthode rho de Pollard avec des vérifications exactes ; le produit des facteurs annoncés est comparé à l\'entrée.</string>
@@ -183,6 +184,7 @@
     <string name="tools_algebra_random_caption_insecure">java.util.Random — non sécurisé cryptographiquement</string>
     <string name="tools_algebra_random_all_values">Toutes les valeurs</string>
     <string name="tools_algebra_random_formula_explanation">Les entiers sont tirés uniformément dans la plage (éventuellement filtrée par parité) ; les décimaux sont tirés uniformément sur la grille correspondant au nombre de décimales choisi.</string>
+    <string name="tools_algebra_random_formula">valeur ⊆ [min, max], les deux bornes incluses</string>
     <string name="tools_algebra_random_var_seed">reproduit la même liste pour java.util.Random</string>
     <string name="tools_algebra_random_var_secure">java.security.SecureRandom, adapté aux secrets</string>
 
@@ -309,6 +311,11 @@
     <string name="tools_algebra_modes">Modes</string>
     <string name="tools_algebra_none_unique">aucun (toutes les valeurs sont uniques)</string>
     <string name="tools_algebra_value_weight_row">Valeur %1$d × poids</string>
+    <string name="tools_algebra_average_formula_mean">moyenne = Σxᵢ ÷ n</string>
+    <string name="tools_algebra_average_formula_weighted">moyenne pondérée = Σ(xᵢ·wᵢ) ÷ Σwᵢ</string>
+    <string name="tools_algebra_average_formula_median">médiane = valeur centrale de la liste triée (moyenne des deux valeurs centrales lorsque n est pair)</string>
+    <string name="tools_algebra_average_formula_mode">mode = valeur(s) de fréquence la plus élevée</string>
+    <string name="tools_algebra_average_formula_geometric">moyenne géométrique = (x₁ × x₂ × … × xₙ)^(1/n)</string>
     <string name="tools_algebra_average_note">Séparez les nombres par des virgules, des points-virgules ou des retours à la ligne. Les espaces dans un nombre sont traités comme des regroupements de chiffres (1 234 = 1234).</string>
     <plurals name="tools_algebra_average_saved">
         <item quantity="one">%1$s de %2$d valeur</item>
@@ -451,18 +458,18 @@
     <string name="tools_algebra_percentage_step_write_fraction">Écrivez le pourcentage sous forme de fraction : %1$s%% = %1$s ÷ 100</string>
     <string name="tools_algebra_percentage_step_multiply_value">Multipliez par la valeur : %1$s × %2$s ÷ 100</string>
     <string name="tools_algebra_percentage_step_result">Résultat : %1$s</string>
-    <string name="tools_algebra_percentage_step_part_formula">part = whole × p ÷ 100</string>
-    <string name="tools_algebra_percentage_step_rearrange">Réarrangez : whole = part × 100 ÷ p</string>
-    <string name="tools_algebra_percentage_step_whole_calc">whole = %1$s × 100 ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_part_formula">partie = tout × p ÷ 100</string>
+    <string name="tools_algebra_percentage_step_rearrange">Réarrangez : tout = partie × 100 ÷ p</string>
+    <string name="tools_algebra_percentage_step_whole_calc">tout = %1$s × 100 ÷ %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_divide_part">Divisez la partie par le tout : %1$s ÷ %2$s</string>
     <string name="tools_algebra_percentage_step_multiply_hundred">Multipliez par 100 pour obtenir un pourcentage : × 100</string>
     <string name="tools_algebra_percentage_step_result_percent">Résultat : %1$s%%</string>
     <string name="tools_algebra_percentage_step_subtract">Soustrayez la valeur de départ de la valeur finale : %1$s − %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_divide_start">Divisez par la valeur de départ : %1$s ÷ %2$s</string>
     <string name="tools_algebra_percentage_step_multiply_percent">Multipliez par 100 : %1$s%%</string>
-    <string name="tools_algebra_percentage_step_final_formula">final = original × (1 %1$s %2$s ÷ 100)</string>
-    <string name="tools_algebra_percentage_step_original_formula">original = final ÷ (1 %1$s %2$s ÷ 100)</string>
-    <string name="tools_algebra_percentage_step_original_calc">original = %1$s ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_final_formula">finale = initiale × (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_formula">initiale = finale ÷ (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_calc">initiale = %1$s ÷ %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_start">Partez de %1$s</string>
     <string name="tools_algebra_percentage_step_apply">Appliquez %1$s%% : multipliez par %2$s</string>
     <string name="tools_algebra_percentage_step_final">Valeur finale : %1$s</string>

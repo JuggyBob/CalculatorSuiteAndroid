@@ -71,6 +71,7 @@
     <string name="error_algebra_prime_next_beyond_limit">下一个素数超出 %1$s 位的搜索上限</string>
     <string name="error_algebra_proportion_three_values_needed">四个值中需提供三个；当前仅提供 %1$s 个</string>
     <string name="error_algebra_proportion_divisor_zero">%1$s 为零，因此无法通过除法求出 %2$s</string>
+    <string name="error_algebra_proportion_denominator_zero">%1$s 为零，因此该比例无定义</string>
     <string name="error_algebra_random_count_at_least_one">个数至少为 1</string>
     <string name="error_algebra_random_count_limit">一次最多生成 %1$s 个数值</string>
     <string name="error_algebra_random_no_even">所选范围内没有偶数</string>

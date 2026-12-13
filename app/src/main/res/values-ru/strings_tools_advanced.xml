@@ -119,7 +119,7 @@
     <string name="tools_advanced_topology_result_isolated_points">Его изолированные точки</string>
     <string name="tools_advanced_topology_result_limit_points">Его предельные точки</string>
     <string name="tools_advanced_topology_section_on_line">На прямой</string>
-    <string name="tools_advanced_topology_line_legend">Толстая полоса — множество, залитые точки — внутренность, пустые кольца — граница.</string>
+    <string name="tools_advanced_topology_line_legend">Толстая полоса — множество. Залитая точка — включённый конец, пустое кольцо — исключённый конец.</string>
     <string name="tools_advanced_topology_label_point_neighbourhood">Точка: точки её наименьшей открытой окрестности</string>
     <string name="tools_advanced_topology_note_finite_space_format">Укажите каждую точку, двоеточие и точки её наименьшей открытой окрестности, разделяя записи точками с запятой. Принимается не более %1$d точек, поскольку нужно перечислить все объединения окрестностей.</string>
     <string name="tools_advanced_topology_error_too_many_points">В этом пространстве %1$d точек. Удалите %2$d, чтобы осталось не более %3$d точек.</string>
@@ -136,7 +136,7 @@
     <string name="tools_advanced_topology_caption_plane">в ℝ² с обычной топологией</string>
     <string name="tools_advanced_topology_result_area">Её площадь</string>
     <string name="tools_advanced_topology_section_in_plane">На плоскости</string>
-    <string name="tools_advanced_topology_plane_legend">Залитый диск — область, кольцо вокруг него — её граница.</string>
+    <string name="tools_advanced_topology_plane_legend">Залитая фигура — область. Сплошная окантовка — включённая граница, пунктирная окантовка — граница, которая не включена. Полуплоскость заполняет только свою половину.</string>
     <string name="tools_advanced_topology_label_from">От</string>
     <string name="tools_advanced_topology_label_to">До</string>
     <string name="tools_advanced_topology_label_map">Отображение</string>
@@ -146,4 +146,10 @@
     <string name="tools_advanced_functional_space_continuous_value">непрерывные функции на интервале</string>
     <string name="tools_advanced_functional_space_l2_value">квадратично интегрируемые функции со скалярным произведением ∫ f·g</string>
     <string name="tools_advanced_functional_space_lseq_value">квадратично суммируемые последовательности со скалярным произведением Σ aₖbₖ</string>
+    <string name="tools_advanced_programmer_expression">Выражение</string>
+    <string name="tools_advanced_programmer_base">Основание</string>
+    <string name="tools_advanced_programmer_word_size">Разрядность</string>
+    <string name="tools_advanced_programmer_result_in">Результат в %1$s</string>
+    <string name="tools_advanced_programmer_all_bases">Все основания</string>
+    <string name="tools_advanced_programmer_signed_decimal">Знаковая десятичная</string>
 </resources>

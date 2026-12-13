@@ -39,13 +39,16 @@ object TransferEngine {
         TransferUnit("kbit_s", "Kilobits per second", "kbit/s", "Bits", bd("1000")),
         TransferUnit("Mbit_s", "Megabits per second", "Mbit/s", "Bits", bd("1000000")),
         TransferUnit("Gbit_s", "Gigabits per second", "Gbit/s", "Bits", bd("1000000000")),
+        TransferUnit("Tbit_s", "Terabits per second", "Tbit/s", "Bits", bd("1000000000000")),
         TransferUnit("B_s", "Bytes per second", "B/s", "Bytes (decimal)", bd("8")),
         TransferUnit("kB_s", "Kilobytes per second", "kB/s", "Bytes (decimal)", bd("8000")),
         TransferUnit("MB_s", "Megabytes per second", "MB/s", "Bytes (decimal)", bd("8000000")),
         TransferUnit("GB_s", "Gigabytes per second", "GB/s", "Bytes (decimal)", bd("8000000000")),
+        TransferUnit("TB_s", "Terabytes per second", "TB/s", "Bytes (decimal)", bd("8000000000000")),
         TransferUnit("KiB_s", "Kibibytes per second", "KiB/s", "Bytes (binary)", bd("8192")),
         TransferUnit("MiB_s", "Mebibytes per second", "MiB/s", "Bytes (binary)", bd("8388608")),
         TransferUnit("GiB_s", "Gibibytes per second", "GiB/s", "Bytes (binary)", bd("8589934592")),
+        TransferUnit("TiB_s", "Tebibytes per second", "TiB/s", "Bytes (binary)", bd("8796093022208")),
     )
 
     val allUnits: List<TransferUnit> get() = units
@@ -59,6 +62,12 @@ object TransferEngine {
         name = "Data transfer",
         baseUnitId = "bit_s",
         units = units.map { linear(it.id, it.label, it.symbol, it.bitsPerSecond, it.group) },
+        // The generic converter screen goes through UnitFamily.convert, bypassing
+        // the negative check in convert() below; reject negative base rates here too.
+        baseValidator = { base ->
+            if (base.signum() < 0) "Transfer rate must not be negative" else null
+        },
+        baseValidatorKey = EngineErrorKeysConvert.CONVERT_TRANSFER_RATE_NEGATIVE,
     )
 
     val notes: List<String> = listOf(

@@ -22,6 +22,7 @@ import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.ConvertExplanationProse
 import com.calcsuite.ui.i18n.ConvertExplanations
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -37,9 +38,14 @@ fun RomanToolScreen(args: ToolArgs) {
     val numeralLabel = stringResource(R.string.tools_convert_roman_numeral)
     val numberLabel = stringResource(R.string.tools_convert_roman_number)
 
-    var mode by rememberSaveable { mutableStateOf(MODE_NUMBER_TO_ROMAN) }
-    var numberText by rememberSaveable { mutableStateOf("1994") }
-    var romanText by rememberSaveable { mutableStateOf("MCMXCIV") }
+    var mode by rememberSaveable {
+        mutableStateOf(
+            args.prefill("mode")?.takeIf { it == MODE_NUMBER_TO_ROMAN || it == MODE_ROMAN_TO_NUMBER }
+                ?: MODE_NUMBER_TO_ROMAN,
+        )
+    }
+    var numberText by rememberSaveable { mutableStateOf(args.prefill("numberText") ?: "1994") }
+    var romanText by rememberSaveable { mutableStateOf(args.prefill("romanText") ?: "MCMXCIV") }
 
     ToolScaffold(
         title = args.tool.title,
@@ -103,7 +109,15 @@ fun RomanToolScreen(args: ToolArgs) {
                 copyValue = roman,
                 onSave = roman?.let {
                     {
-                        args.onRecord("Roman($parsed)", it)
+                        args.onRecord.record(
+                            "Roman($parsed)",
+                            it,
+                            mapOf(
+                                "mode" to mode,
+                                "numberText" to numberText,
+                                "romanText" to romanText,
+                            ),
+                        )
                     }
                 },
             )
@@ -151,7 +165,15 @@ fun RomanToolScreen(args: ToolArgs) {
                 copyValue = parsed?.toString(),
                 onSave = parsed?.let {
                     {
-                        args.onRecord(it.toString().uppercase(), RomanEngine.canonical(it) ?: "$it")
+                        args.onRecord.record(
+                            it.toString().uppercase(),
+                            RomanEngine.canonical(it) ?: "$it",
+                            mapOf(
+                                "mode" to mode,
+                                "numberText" to numberText,
+                                "romanText" to romanText,
+                            ),
+                        )
                     }
                 },
             )

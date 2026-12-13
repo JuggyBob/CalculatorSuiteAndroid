@@ -69,10 +69,26 @@ fun ComplexToolScreen(args: ToolArgs) {
     }
 }
 
+/**
+ * The mode a handed-over AI `operation` opens on (Batch F slice 25,
+ * 25-F18). The executor's two operations both belong to the Function
+ * section: it evaluates the function at the point and, on the same pass,
+ * recomputes the Cauchy-Riemann check, so a `cauchy_riemann` hand-over
+ * lands on the section that shows that check instead of the arithmetic
+ * calculator. Anything else (or nothing) keeps the Calculator default.
+ */
+internal fun complexModeForOperationPrefill(operation: String?): String =
+    when (operation?.trim()?.lowercase()?.replace("-", "_")) {
+        "evaluate", "cauchy_riemann" -> "Function"
+        else -> "Calculator"
+    }
+
 /** The content of the tool, without the scaffold. */
 @Composable
 fun ComplexToolContent(args: ToolArgs) {
-    var modeName by rememberSaveable { mutableStateOf("Calculator") }
+    var modeName by rememberSaveable {
+        mutableStateOf(complexModeForOperationPrefill(args.prefill("operation")))
+    }
     val mode = modeName
 
     FormulaCard(
@@ -457,27 +473,30 @@ private fun FunctionSection(args: ToolArgs) {
 
     // The picture: the image of a circle under the function.
     SectionCard(title = stringResource(R.string.tools_calculus_complex_plane_title)) {
-        // The circle that is mapped is fixed: it is the circle of radius two
-        // about the origin, so that moving the picture only shows a different
+        // The circle that is mapped is fixed: it is the unit circle about
+        // the origin, so that moving the picture only shows a different
         // part of the same image and never changes the function.
+        // 29-4: keep failed samples in the sequence and split into pieces
+        // at them, so no chord is drawn across a pole or branch jump.
         val image = remember(parsed) {
             if (parsed == null) {
                 emptyList()
             } else {
                 val steps = 160
-                (0..steps).mapNotNull { i ->
+                val samples = (0..steps).map { i ->
                     val angle = 2 * Math.PI * i / steps
                     // The unit circle, which is the standard curve to map.
                     val z = ComplexNum(Math.cos(angle), Math.sin(angle))
                     ComplexAnalysis.evaluate(parsed, "z", z)
                 }
+                splitComplexPieces(samples)
             }
         }
         ComplexPlaneView(
             points = listOf(
                 ComplexNum(0.0, 0.0) to Color(0xFFFFC46B),
             ),
-            curves = listOf(image),
+            curves = image,
             view = view,
             onViewChange = { view = it },
             // A square picture, so the complex plane is not stretched.
@@ -646,25 +665,33 @@ private fun ContourSection(args: ToolArgs) {
     }
 
     SectionCard(title = stringResource(R.string.tools_calculus_complex_contour_title)) {
-        val points = remember(curveX, curveY, from, to) {
+        // 29-4: keep failed samples in the sequence and split into pieces
+        // at them, so an undefined stretch of the contour is a gap in the
+        // picture, not a chord joining its two ends.
+        val pieces = remember(curveX, curveY, from, to) {
             if (curveX == null || curveY == null) {
                 emptyList()
             } else {
                 val steps = 90
-                (0..steps).mapNotNull { i ->
+                val samples = (0..steps).map { i ->
                     val t = (from.trim().toDoubleOrNull() ?: 0.0) +
                         ((to.trim().toDoubleOrNull() ?: 0.0) - (from.trim().toDoubleOrNull() ?: 0.0)) * i / steps
                     val x = com.calcsuite.engine.calculus.Evaluator.eval(curveX, mapOf("t" to t))
-                        .valueOrNull() ?: return@mapNotNull null
+                        .valueOrNull()
                     val y = com.calcsuite.engine.calculus.Evaluator.eval(curveY, mapOf("t" to t))
-                        .valueOrNull() ?: return@mapNotNull null
-                    ComplexNum(x, y)
+                        .valueOrNull()
+                    if (x == null || y == null || !x.isFinite() || !y.isFinite()) {
+                        null
+                    } else {
+                        ComplexNum(x, y)
+                    }
                 }
+                splitComplexPieces(samples)
             }
         }
         ComplexPlaneView(
             points = emptyList(),
-            curves = listOf(points),
+            curves = pieces,
             view = view,
             onViewChange = { view = it },
             // A square picture, so the complex plane is not stretched.

@@ -280,4 +280,5 @@
     <plurals name="explain_electrical_network_check_parts_count">
         <item quantity="other">网络中有 %1$d 个电阻</item>
     </plurals>
+    <string name="explain_electrical_ac_step_phase_in_phase">电流与电压同相。</string>
 </resources>

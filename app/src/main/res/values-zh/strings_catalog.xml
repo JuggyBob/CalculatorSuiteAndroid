@@ -148,4 +148,6 @@
     <string name="tool_advanced_functional_description">范数、内积、算子和投影</string>
     <string name="tool_other_mileage_description">行程距离、油耗和行程费用</string>
     <string name="tool_other_electrical_circuits_description">搭建电路并接线，计算电压、电流和功率</string>
+    <string name="tool_advanced_programmer_title">程序员模式</string>
+    <string name="tool_advanced_programmer_description">位运算、进制与字长</string>
 </resources>

@@ -33,9 +33,6 @@
     <string name="tools_electrical_circuit_caption">Worked out with the circuit\'s own equations</string>
     <string name="tools_electrical_calculate_circuit">Calculate the circuit</string>
     <string name="tools_electrical_stale_notice">The circuit has been changed since it was last worked out. Calculate it again to see the new numbers.</string>
-    <string name="tools_electrical_parts_title">Parts</string>
-    <string name="tools_electrical_palette_instructions">Choose a part, then tap the canvas to put it down. Tap a terminal to start a wire, and tap the terminal it goes to.</string>
-    <string name="tools_electrical_every_part_title">Every part</string>
     <string name="tools_electrical_hide_values">Hide the values</string>
     <string name="tools_electrical_show_values">Show the values</string>
     <string name="tools_electrical_press_calculate">Press Calculate the circuit to see how it works out.</string>
@@ -139,21 +136,14 @@
     <string name="tools_electrical_ac_with_capacitor">With a capacitor</string>
 
     <!-- Component editor sheet -->
-    <string name="tools_electrical_error_resistance_positive">A resistor must have a resistance greater than zero</string>
-    <string name="tools_electrical_name_label">Name</string>
-    <string name="tools_electrical_switch_label">The switch</string>
     <string name="tools_electrical_switch_closed">Closed</string>
     <string name="tools_electrical_switch_open">Open</string>
-    <string name="tools_electrical_value_label">Value (%1$s)</string>
-    <string name="tools_electrical_power_rating_label">Power rating (W)</string>
     <string name="tools_electrical_now_values">Now: %1$s V, %2$s A, %3$s W</string>
     <string name="tools_electrical_apply">Apply</string>
-    <string name="tools_electrical_turn">Turn</string>
     <string name="tools_electrical_delete">Delete</string>
     <string name="tools_electrical_cancel">Cancel</string>
 
     <!-- Device-scoped A/D: unlocalized engine error and resistor band tokens -->
-    <string name="tools_electrical_error_third_band_multiplier">The third band is the multiplier.</string>
     <string name="tools_electrical_band_black">Black</string>
     <string name="tools_electrical_band_brown">Brown</string>
     <string name="tools_electrical_band_red">Red</string>
@@ -188,6 +178,10 @@
     <string name="tools_electrical_component_info_cd">Information about %1$s</string>
     <string name="tools_electrical_action_info">Info</string>
     <string name="tools_electrical_action_edit">Edit</string>
+    <string name="tools_electrical_a11y_move_left">Move left</string>
+    <string name="tools_electrical_a11y_move_right">Move right</string>
+    <string name="tools_electrical_a11y_move_up">Move up</string>
+    <string name="tools_electrical_a11y_move_down">Move down</string>
     <string name="tools_electrical_rotate_45">Rotate +45°</string>
     <string name="tools_electrical_circuit_canvas_cd">Interactive circuit editor canvas</string>
     <string name="tools_electrical_wire_editor_title">Edit wire %1$s</string>

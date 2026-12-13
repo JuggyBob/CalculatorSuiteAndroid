@@ -1,7 +1,5 @@
 package com.calcsuite.updater
 
-import com.calcsuite.ui.update.UpdateUiState
-
 /**
  * The platform-free decisions behind the automatic update check.
  *
@@ -75,16 +73,16 @@ object UpdatePromptPolicy {
      * variants share one key. A non-version tag is retained as a fallback.
      */
     fun releaseKey(tag: String?, version: AppVersion?): String? {
-        val normalized = version?.text?.let { AppVersion.parse(it)?.text }
-        if (normalized != null) return normalized
+        // 28-F2: identity comes from the parsed parts through
+        // [AppVersion.canonicalKey], not from re-reading the displayed text.
+        // Trailing zero parts and leading zeros therefore cannot split one
+        // version into two keys, and a pre-release suffix is kept, so a beta
+        // and its finished release never share a suppression key.
+        val parsed = version ?: tag?.trim()?.let { AppVersion.parse(it) }
+        if (parsed != null) return parsed.canonicalKey()
         val clean = tag?.trim().orEmpty()
-        if (clean.isEmpty()) return null
-        return AppVersion.parse(clean)?.text ?: clean
+        return clean.ifEmpty { null }
     }
-
-    /** Adds one already-normalized release identity after Cancel. */
-    fun suppressionAfterCancel(key: String?, suppressedTags: Set<String>): Set<String> =
-        suppressionAfterNeverShow(key, suppressedTags)
 
     /**
      * The suppression set after Cancel with "Don't show again" checked.
@@ -108,17 +106,11 @@ object UpdatePromptPolicy {
         }
     }
 
-    /**
-     * The set of suppressed tags after "Never show again" for [tag].
-     *
-     * Only the given tag is added: a newer release keeps its own tag and is
-     * therefore free to prompt again. Blank tags change nothing.
-     */
-    fun suppressionAfterNeverShow(tag: String?, suppressedTags: Set<String>): Set<String> {
-        val clean = tag?.trim().orEmpty()
-        if (clean.isEmpty()) return suppressedTags
-        return suppressedTags + clean
-    }
+    // 28-F9 (Low): the former single-tag suppressionAfterNeverShow helper
+    // and its only delegating caller were deleted with the unreachable
+    // AboutDialog "Never show again" button (UpdateUi.kt). The startup
+    // dialog's durable suppression goes through suppressionAfterCancel
+    // above, which stores both the raw tag and the normalized key.
 
     /**
      * True when the release prompt should be shown.
@@ -139,7 +131,7 @@ object UpdatePromptPolicy {
         val tag = latestTag?.trim().orEmpty()
         if (tag.isEmpty()) return false
         val key = releaseKey(tag, latestVersion) ?: return false
-        val legacyVersionSuppressed = suppressedTags.any { AppVersion.parse(it)?.text == key }
+        val legacyVersionSuppressed = suppressedTags.any { AppVersion.parse(it)?.canonicalKey() == key }
         if (tag in suppressedTags || key in suppressedTags || legacyVersionSuppressed) return false
         val installed = AppVersion.parse(installedVersion.orEmpty()) ?: return false
         val latest = latestVersion ?: AppVersion.parse(tag) ?: return false
@@ -159,28 +151,9 @@ object UpdatePromptPolicy {
         dismissedStartupKey: String?,
     ): Boolean = eligible && !releaseKey.isNullOrEmpty() && releaseKey != dismissedStartupKey
 
-    /** A release read earlier and kept on the device for offline use. */
-    data class CachedCandidate(val release: ReleaseInfo)
-
-    /**
-     * The state the prompt should render.
-     *
-     * A live state — including a failure — is passed through unchanged, so an
-     * error is never replaced by a make-believe "available" message. Only when
-     * the view model has nothing better than Idle/Checking and a cached
-     * release exists do we shape that release into an Available/NoPackage
-     * state, so the prompt can still offer the download action.
-     */
-    fun dialogStateFor(realState: UpdateUiState, cached: CachedCandidate?): UpdateUiState {
-        if (cached == null) return realState
-        if (realState !is UpdateUiState.Idle && realState !is UpdateUiState.Checking) {
-            return realState
-        }
-        val asset = cached.release.preferredApk() ?: cached.release.assets.firstOrNull()
-        return if (asset != null) {
-            UpdateUiState.Available(cached.release, asset)
-        } else {
-            UpdateUiState.NoPackage(cached.release)
-        }
-    }
+    // 28-F10 (Low): dialogStateFor/CachedCandidate were deleted. They had
+    // no production caller, and the synthesis rule was unsafe if ever wired:
+    // any cached release became Available with preferredApk() or the first
+    // asset (possibly not an APK), with no newer-than-installed, suppression
+    // or version-readability check — a downgrade offer from stale cache.
 }

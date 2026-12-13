@@ -78,8 +78,10 @@ class UpdatePromptPolicyTest {
 
     @Test
     fun newerTagAfterSuppressionPromptsAgain() {
-        val suppressed = UpdatePromptPolicy.suppressionAfterNeverShow("v3.0.3", none)
-        assertEquals(setOf("v3.0.3"), suppressed)
+        val suppressed = UpdatePromptPolicy.suppressionAfterCancel(
+            tag = "v3.0.3", version = AppVersion.parse("v3.0.3"), suppressedTags = none,
+        )
+        assertEquals(setOf("v3.0.3", "3.0.3"), suppressed)
         assertFalse(
             UpdatePromptPolicy.shouldPrompt("3.0.2", "v3.0.3", suppressed, UpdatePromptState.Available),
         )
@@ -179,11 +181,11 @@ class UpdatePromptPolicyTest {
         val existing = setOf("3.0.2")
         assertEquals(
             existing + "3.0.3",
-            UpdatePromptPolicy.suppressionAfterCancel(" 3.0.3 ", existing),
+            UpdatePromptPolicy.suppressionAfterCancel(" 3.0.3 ", null, existing),
         )
         assertEquals(
             existing,
-            UpdatePromptPolicy.suppressionAfterCancel("3.0.2", existing),
+            UpdatePromptPolicy.suppressionAfterCancel("3.0.2", null, existing),
         )
     }
 
@@ -233,101 +235,68 @@ class UpdatePromptPolicyTest {
         assertFalse(UpdatePromptPolicy.shouldPrompt("not a version", "v3.0.3", none, UpdatePromptState.Available))
         assertFalse(UpdatePromptPolicy.shouldPrompt("3.0.2", "not a version", none, UpdatePromptState.Available))
         assertFalse(UpdatePromptPolicy.shouldPrompt("3.0.2", "v3.0.3", none, UpdatePromptState.Inert))
-        assertEquals(none, UpdatePromptPolicy.suppressionAfterNeverShow(null, none))
-        assertEquals(none, UpdatePromptPolicy.suppressionAfterNeverShow("  ", none))
     }
 
+
+    // 28-F10 (Low): the dialogStateFor tests that pinned the deleted
+    // synthesis rule were removed with the function.
+
+    // 28-F2: equivalent spellings of one version share a suppression key.
     @Test
-    fun suppressionAfterNeverShowOnlyAddsGivenTag() {
-        val existing = setOf("v3.0.1", "v3.0.2")
+    fun releaseKeyUnifiesEquivalentSpellings() {
+        assertEquals("3", UpdatePromptPolicy.releaseKey("v3.0", null))
+        assertEquals("3", UpdatePromptPolicy.releaseKey("3.0.0", AppVersion.parse("3.0.0")))
         assertEquals(
-            existing + "v3.0.3",
-            UpdatePromptPolicy.suppressionAfterNeverShow(" v3.0.3 ", existing),
-        )
-        assertEquals(
-            existing,
-            UpdatePromptPolicy.suppressionAfterNeverShow("v3.0.1", existing),
+            UpdatePromptPolicy.releaseKey("v3.0", null),
+            UpdatePromptPolicy.releaseKey("03.00.0", AppVersion.parse("03.00.0")),
         )
     }
 
-    private fun testRelease(withApk: Boolean = true): ReleaseInfo {
-        val assets = if (withApk) {
-            listOf(
-                ReleaseAsset(
-                    name = "CalcSuite-3.0.4.apk",
-                    downloadUrl = "https://example.invalid/CalcSuite-3.0.4.apk",
-                    sizeBytes = 1024L,
-                    contentType = "application/vnd.android.package-archive",
-                ),
-            )
-        } else {
-            emptyList()
-        }
-        return ReleaseInfo(
-            name = "Calc Suite 3.0.4",
-            tagName = "v3.0.4",
-            version = AppVersion.parse("v3.0.4"),
-            body = "New things",
-            publishedAt = null,
-            htmlUrl = "https://example.invalid/release",
-            assets = assets,
+    // 28-F2: suppressing a beta must not suppress its finished release,
+    // and suppressing the finished release must not suppress the beta.
+    @Test
+    fun betaAndFinalSuppressionStayIsolated() {
+        val betaSuppression = UpdatePromptPolicy.suppressionAfterCancel(
+            tag = "v4.1.0-beta1",
+            version = AppVersion.parse("v4.1.0-beta1"),
+            suppressedTags = none,
+        )
+        assertTrue(
+            UpdatePromptPolicy.shouldPrompt(
+                installedVersion = "4.0.0",
+                latestTag = "v4.1.0",
+                suppressedTags = betaSuppression,
+                state = UpdatePromptState.Available,
+                latestVersion = AppVersion.parse("4.1.0"),
+            ),
+        )
+        val finalSuppression = UpdatePromptPolicy.suppressionAfterCancel(
+            tag = "v4.1.0",
+            version = AppVersion.parse("v4.1.0"),
+            suppressedTags = none,
+        )
+        assertTrue(
+            UpdatePromptPolicy.shouldPrompt(
+                installedVersion = "4.0.0",
+                latestTag = "v4.1.0-beta1",
+                suppressedTags = finalSuppression,
+                state = UpdatePromptState.Available,
+                latestVersion = AppVersion.parse("4.1.0-beta1"),
+            ),
         )
     }
 
-    private fun cached(withApk: Boolean = true) =
-        UpdatePromptPolicy.CachedCandidate(testRelease(withApk))
-
+    // 28-F2 scenario C: a legacy stored "3.0.0" still suppresses "v3.0".
     @Test
-    fun failedStatePassesThroughEvenWithCachedCandidate() {
-        val failed = UpdateUiState.Failed("The download failed. Try again.")
-        assertSame(failed, UpdatePromptPolicy.dialogStateFor(failed, cached()))
-        val shown = UpdatePromptPolicy.dialogStateFor(failed, cached())
-        assertTrue(shown is UpdateUiState.Failed)
-        assertEquals("The download failed. Try again.", (shown as UpdateUiState.Failed).message)
-    }
-
-    @Test
-    fun availableDownloadingAndReadyStatesPassThrough() {
-        val release = testRelease()
-        val asset = release.preferredApk()!!
-        val available = UpdateUiState.Available(release, asset)
-        val downloading = UpdateUiState.Downloading(release, asset, 10L, 20L)
-        val ready = UpdateUiState.Ready(release, java.io.File("update.apk"))
-        assertSame(available, UpdatePromptPolicy.dialogStateFor(available, cached()))
-        assertSame(downloading, UpdatePromptPolicy.dialogStateFor(downloading, cached()))
-        assertSame(ready, UpdatePromptPolicy.dialogStateFor(ready, cached()))
-    }
-
-    @Test
-    fun noPackageAndUpToDateStatesPassThrough() {
-        val release = testRelease()
-        val noPackage = UpdateUiState.NoPackage(release)
-        val upToDate = UpdateUiState.UpToDate("3.0.4", release)
-        assertSame(noPackage, UpdatePromptPolicy.dialogStateFor(noPackage, cached(false)))
-        assertSame(upToDate, UpdatePromptPolicy.dialogStateFor(upToDate, cached()))
-    }
-
-    @Test
-    fun idleAndCheckingWithCachedCandidateSynthesizeAvailable() {
-        for (real in listOf(UpdateUiState.Idle, UpdateUiState.Checking)) {
-            val shown = UpdatePromptPolicy.dialogStateFor(real, cached())
-            assertTrue(shown is UpdateUiState.Available)
-            assertEquals("v3.0.4", (shown as UpdateUiState.Available).release.tagName)
-        }
-    }
-
-    @Test
-    fun idleAndCheckingWithCachedCandidateWithoutFileSynthesizeNoPackage() {
-        for (real in listOf(UpdateUiState.Idle, UpdateUiState.Checking)) {
-            val shown = UpdatePromptPolicy.dialogStateFor(real, cached(false))
-            assertTrue(shown is UpdateUiState.NoPackage)
-            assertEquals("v3.0.4", (shown as UpdateUiState.NoPackage).release.tagName)
-        }
-    }
-
-    @Test
-    fun noCachedCandidateKeepsRealState() {
-        assertSame(UpdateUiState.Idle, UpdatePromptPolicy.dialogStateFor(UpdateUiState.Idle, null))
-        assertSame(UpdateUiState.Checking, UpdatePromptPolicy.dialogStateFor(UpdateUiState.Checking, null))
+    fun legacySuppressedSpellingSuppressesEquivalentVersion() {
+        assertFalse(
+            UpdatePromptPolicy.shouldPrompt(
+                installedVersion = "2.0.0",
+                latestTag = "v3.0",
+                suppressedTags = setOf("3.0.0"),
+                state = UpdatePromptState.Available,
+                latestVersion = AppVersion.parse("3.0"),
+            ),
+        )
     }
 }

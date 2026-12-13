@@ -113,11 +113,11 @@ class EngineExplanationProseTest {
         }
 
         val healthExplanationProse = listOf(
-            """WHO adult classification: underweight below 18.5, healthy range 18.5 – 24.9, overweight 25.0 – 29.9, obesity class 1 at 30.0 – 34.9, class 2 at 35.0 – 39.9, class 3 at 40.0 and above.""" to """explain_health_bmi_note_who""",
+            """WHO adult classification: underweight below 18.5, healthy range 18.5 – under 25.0, overweight 25.0 – under 30.0, obesity class 1 at 30.0 – under 35.0, class 2 at 35.0 – under 40.0, class 3 at 40.0 and above.""" to """explain_health_bmi_note_who""",
             """BMI is a screening measure based on height and mass only; it is not a diagnosis and does not describe body composition.""" to """explain_health_bmi_note_screening""",
             """The adults-only weight classification does not apply to people under 18. BMI for children and adolescents is interpreted against age- and sex-specific growth charts, which this tool does not implement. The value shown is the same height/mass relationship, without a category.""" to """explain_health_bmi_note_minor""",
             """This value falls in the "Healthy range" band (18.5 – 24.9).""" to """explain_health_bmi_note_band""",
-            """Category boundaries are applied to the BMI rounded to one decimal place.""" to """explain_health_bmi_note_boundaries""",
+            """Category boundaries are applied to the unrounded BMI.""" to """explain_health_bmi_note_boundaries""",
             """US Navy circumference method (Hodgdon–Beckett regressions)""" to """explain_health_body_fat_method""",
             """Circumference estimates carry a measurement error of roughly ±3–4 percentage points.""" to """explain_health_body_fat_limitation_0""",
             """Accuracy differs by sex, age and ethnicity; the regressions were fitted on specific populations.""" to """explain_health_body_fat_limitation_1""",

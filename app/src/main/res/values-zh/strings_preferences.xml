@@ -58,6 +58,7 @@
     <string name="pref_font_search_placeholder">搜索字体</string>
     <string name="pref_search_clear_cd">清除搜索</string>
     <string name="pref_font_no_results">未找到字体</string>
+    <string name="pref_font_coverage_note">某些字体可能不包含此语言使用的字符，因此部分文本可能会使用其他字体显示。</string>
     <string name="pref_selected_cd">已选中</string>
 
     <!-- 偏好设置：主题、系统颜色和强调色 -->
@@ -89,7 +90,6 @@
     <string name="pref_separator_style">分隔符样式</string>
     <string name="pref_large_numbers">大数字现在显示为 %1$s</string>
     <string name="pref_separator_note">仅影响结果的显示方式。你仍可随意输入、粘贴并计算 1,234.56 或 1 234,56 —— 小数点始终遵循设备的区域设置。</string>
-    <string name="pref_separator_conflict">你所在区域使用 &quot;%1$s&quot; 作为小数点，而这也正是你选择的分隔符。像 1%1$s234%1$s56 这样带分组的小数无法无歧义地重新输入 —— 如果你经常重新输入结果，请选择其他分隔符。</string>
     <string name="pref_haptics">触觉反馈</string>
     <string name="pref_haptics_description">按下计算器按键时轻微振动</string>
 
@@ -120,4 +120,10 @@
     <string name="font_system_serif">系统衬线字体</string>
     <string name="font_system_monospace">系统等宽字体</string>
     <string name="font_system_cursive">系统手写体</string>
+    <string name="settings_open_page_failed">没有应用可以打开此页面。</string>
+    <string name="settings_widget_title">主屏幕小部件</string>
+    <string name="settings_widget_description">选择小部件上显示的三个快捷方式。</string>
+    <string name="settings_widget_button_1">第一个快捷方式</string>
+    <string name="settings_widget_button_2">第二个快捷方式</string>
+    <string name="settings_widget_button_3">第三个快捷方式</string>
 </resources>

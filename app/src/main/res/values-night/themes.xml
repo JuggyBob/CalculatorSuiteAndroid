@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 22-9a: matches DarkBackground (#0F1512) so a Dark cold start does
+         not step true-black -> dark-grey. AMOLED true-black is applied
+         synchronously via the window drawable in MainActivity.onCreate;
+         one night theme cannot distinguish Dark from AMOLED. -->
     <style name="Theme.CalcSuite" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#000000</item>
+        <item name="android:windowBackground">#0F1512</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <!-- Home-screen widget palette (dark). -->
+    <color name="widget_surface">#121B16</color>
+    <color name="widget_outline">#2A3B32</color>
+    <color name="widget_on_surface">#E2EFE6</color>
+    <color name="widget_on_surface_variant">#9DB4A7</color>
+    <color name="widget_btn_surface">#22352B</color>
+    <color name="widget_btn_text">#CFE8D8</color>
+    <color name="widget_accent">#6FD3A7</color>
 </resources>

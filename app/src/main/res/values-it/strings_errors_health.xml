@@ -30,7 +30,8 @@
     <!-- Calorie -->
     <string name="error_health_calorie_unknown_activity">Attività sconosciuta</string>
     <string name="error_health_calorie_body_mass_not_positive">La massa corporea deve essere maggiore di zero</string>
-    <string name="error_health_calorie_body_mass_out_of_range">La massa corporea deve essere tra 20 kg e 400 kg</string>
+    <string name="error_health_calorie_body_mass_out_of_range">La massa corporea deve essere tra 1 kg e 500 kg</string>
     <string name="error_health_calorie_duration_not_positive">La durata deve essere maggiore di zero</string>
     <string name="error_health_calorie_met_not_positive">Il valore MET deve essere maggiore di zero</string>
+    <string name="error_health_bmi_inches_under_twelve">Le pollici devono essere meno di 12</string>
 </resources>

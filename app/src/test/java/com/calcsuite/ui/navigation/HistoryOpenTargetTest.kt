@@ -31,12 +31,18 @@ class HistoryOpenTargetTest {
     @Test fun otherIdsKeepTheToolHostRouteAndTheExactStoredId() {
         for (id in listOf(
             "finance.tip", "convert.temperature", "algebra.calculus", "other.ohms_law",
-            "ai.solve", "not.in.this.build", "", "calc.derivative",
+            "not.in.this.build", "", "calc.derivative",
         )) {
             val target = HistoryOpenTarget.forToolId(id)
             assertTrue("'$id' must stay a tool", target is HistoryOpenTarget.Tool)
             assertEquals(id, (target as HistoryOpenTarget.Tool).toolId)
         }
+    }
+
+    @Test fun aiSolveEntriesOpenTheAiSolver() {
+        // 27-F1: ai.solve history entries must not dead-end at the tool host.
+        assertEquals(HistoryOpenTarget.AiSolver, HistoryOpenTarget.forToolId("ai.solve"))
+        assertEquals(HistoryOpenTarget.AiSolver, HistoryOpenTarget.forToolId("AI.SOLVE"))
     }
 
     @Test fun noRegisteredToolIsRedirectedToACalculatorScreen() {

@@ -23,6 +23,7 @@ object EngineErrorResConvert : EngineErrorCategoryRegistry {
         // Cooking.
         EngineErrorKeysConvert.CONVERT_COOKING_CROSS_DIMENSION to R.string.error_convert_cooking_cross_dimension,
         EngineErrorKeysConvert.CONVERT_COOKING_DENSITY_NOT_POSITIVE to R.string.error_convert_cooking_density_not_positive,
+        EngineErrorKeysConvert.CONVERT_COOKING_AMOUNT_NEGATIVE to R.string.error_convert_cooking_amount_negative,
 
         // Fuel consumption.
         EngineErrorKeysConvert.CONVERT_FUEL_ZERO_L_PER_100KM to R.string.error_convert_fuel_zero_l_per_100km,
@@ -37,6 +38,9 @@ object EngineErrorResConvert : EngineErrorCategoryRegistry {
         EngineErrorKeysConvert.CONVERT_BASE_INPUT_TOO_LONG to R.string.error_convert_base_input_too_long,
         EngineErrorKeysConvert.CONVERT_BASE_EMPTY to R.string.error_convert_base_empty,
         EngineErrorKeysConvert.CONVERT_BASE_INVALID_DIGIT to R.string.error_convert_base_invalid_digit,
+        EngineErrorKeysConvert.CONVERT_PROGRAMMER_EMPTY to R.string.error_convert_programmer_empty,
+        EngineErrorKeysConvert.CONVERT_PROGRAMMER_DIVISION_BY_ZERO to R.string.error_convert_programmer_division_by_zero,
+        EngineErrorKeysConvert.CONVERT_PROGRAMMER_INVALID_EXPRESSION to R.string.error_convert_programmer_invalid_expression,
         EngineErrorKeysConvert.CONVERT_BASE_FIXED_WIDTH to R.string.error_convert_base_fixed_width,
         EngineErrorKeysConvert.CONVERT_BASE_SIGNED_OVERFLOW to R.string.error_convert_base_signed_overflow,
         EngineErrorKeysConvert.CONVERT_BASE_UNSIGNED_NEGATIVE to R.string.error_convert_base_unsigned_negative,

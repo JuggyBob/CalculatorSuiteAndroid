@@ -30,8 +30,19 @@ enum class ThousandsSeparator(
     Apostrophe("'", R.string.sep_apostrophe),
     ;
 
-    /** The separator to actually use for a locale whose decimal mark is [decimal]. */
-    fun resolve(decimal: Char): Char = glyph?.firstOrNull() ?: if (decimal == ',') ' ' else ','
+    /**
+     * The separator to actually use for a locale whose decimal mark is [decimal].
+     *
+     * An explicit glyph equal to [decimal] falls back to the locale grouping:
+     * using it would produce text such as `1.234.567.891` (US locale, period
+     * grouping) that re-parses as a grouped integer, silently changing the
+     * value (slice 01 finding 1).
+     */
+    fun resolve(decimal: Char): Char {
+        val explicit = glyph?.firstOrNull()
+        if (explicit != null && explicit != decimal) return explicit
+        return if (decimal == ',') ' ' else ','
+    }
 
     companion object {
         val DEFAULT = Locale

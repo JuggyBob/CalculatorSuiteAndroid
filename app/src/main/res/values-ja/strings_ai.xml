@@ -225,4 +225,12 @@
     <string name="ai_runtime_value_not_number">&quot;%1$s&quot; は数値ではありません。</string>
     <string name="ai_runtime_bound_order">上限を下限より小さくすることはできません。</string>
     <string name="ai_runtime_vector_minimum">ベクトルには少なくとも 2 つの数値が必要です。</string>
+    <string name="ai_runtime_picture_too_large_resized">サイズを変更しても大きすぎて送信できません。</string>
+    <string name="ai_runtime_vectors_same_length">ベクトルの長さは同じでなければなりません。</string>
+    <string name="ai_runtime_matrix_minimum">行列には少なくとも1行1列が必要です。</string>
+    <string name="ai_runtime_matrix_too_large">行列のサイズが大きすぎます。</string>
+    <string name="ai_runtime_matrix_determinant_square">行列式を持つのは正方行列だけです。</string>
+    <string name="ai_runtime_matrix_charpoly_square">特性多項式を持つのは正方行列だけです。</string>
+    <string name="ai_runtime_matrix_eigenvalues_square">固有値を持つのは正方行列だけです。</string>
+    <string name="ai_runtime_variable_mismatch">指定された変数は「%1$s」でしたが、不等式は %2$s についてです。</string>
 </resources>

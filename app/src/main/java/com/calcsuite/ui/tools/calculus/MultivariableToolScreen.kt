@@ -49,6 +49,7 @@ import com.calcsuite.ui.components.ResultRow
 import com.calcsuite.ui.components.SectionCard
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.clickableRow
+import com.calcsuite.ui.i18n.localizedText
 import com.calcsuite.ui.i18n.localizedToken
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.tools.ToolArgs
@@ -96,9 +97,16 @@ fun MultivariableToolContent(args: ToolArgs) {
     var pointText by rememberSaveable {
         mutableStateOf(args.prefill("pointText", "point") ?: "1, 2")
     }
-    var operationName by rememberSaveable { mutableStateOf(MultiOperation.GRADIENT.name) }
+    // 25-F10: an AI partial hand-over opens in the PARTIAL operation.
+    var operationName by rememberSaveable {
+        mutableStateOf(
+            args.prefill("operation")
+                ?.let { runCatching { MultiOperation.valueOf(it.uppercase()) }.getOrNull()?.name }
+                ?: MultiOperation.GRADIENT.name,
+        )
+    }
     var orderText by rememberSaveable { mutableStateOf(args.prefill("orderText", "order") ?: "1") }
-    var secondVariable by rememberSaveable { mutableStateOf("") }
+    var secondVariable by rememberSaveable { mutableStateOf(args.prefill("secondVariable") ?: "") }
     var directionText by rememberSaveable { mutableStateOf("1, 0") }
     var normalise by rememberSaveable { mutableStateOf(true) }
     var fieldText by rememberSaveable { mutableStateOf("") }
@@ -461,10 +469,33 @@ fun MultivariableToolContent(args: ToolArgs) {
             // tools_calculus_operation_* resources resolve it for the current
             // locale through localizedToken.
             val operationLabel = localizedToken(answer.operation.label)
+            // Batch I: critical-point rows localise via the explanation carriers;
+            // other operations keep the engine's canonical English values.
+            val displayValues = if (answer.operation == MultiOperation.CRITICAL) {
+                if (answer.classifications.isEmpty()) {
+                    listOf(
+                        localizedText(
+                            CalculusExplanationL10n.multiCriticalEmptyRow(),
+                            answer.values.firstOrNull(),
+                        ) ?: answer.values.firstOrNull().orEmpty(),
+                    )
+                } else {
+                    answer.classifications.mapIndexed { index, point ->
+                        val pointText = point.point.joinToString(", ") { formatReal(it) }
+                        val carrier = CalculusExplanationL10n.criticalPointRow(
+                            pointText, formatReal(point.value), point.classification,
+                        )
+                        localizedText(carrier, answer.values.getOrNull(index))
+                            ?: answer.values.getOrNull(index).orEmpty()
+                    }
+                }
+            } else {
+                answer.values
+            }
             ResultCard(
                 label = operationLabel,
-                value = answer.values.firstOrNull(),
-                caption = answer.values.drop(1).takeIf { it.isNotEmpty() }?.joinToString("   "),
+                value = displayValues.firstOrNull(),
+                caption = displayValues.drop(1).takeIf { it.isNotEmpty() }?.joinToString("   "),
                 onCopy = {
                     args.onRecord.record(
                         operationLabel,
@@ -477,9 +508,9 @@ fun MultivariableToolContent(args: ToolArgs) {
                         ),
                     )
                 },
-                copyValue = answer.values.firstOrNull(),
+                copyValue = displayValues.firstOrNull(),
             )
-            for (extra in answer.values.drop(1)) {
+            for (extra in displayValues.drop(1)) {
                 ResultRow(label = "", value = extra)
             }
             ExplanationCards(answer.explanation)

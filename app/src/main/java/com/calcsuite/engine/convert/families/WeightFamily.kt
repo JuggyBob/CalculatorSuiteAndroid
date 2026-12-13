@@ -24,7 +24,10 @@ val WeightFamily = UnitFamily(
         linear("g", "Grams", "g", bd("0.001"), "Metric"),
         linear("kg", "Kilograms", "kg", bd("1"), "Metric"),
         linear("t", "Tonnes", "t", bd("1000"), "Metric"),
-        linear("oz", "Ounces", "oz", bd("0.028349523125"), "Imperial / US"),
+        linear("carat", "Carats", "ct", bd("0.0002"), "Metric"),
+        linear("grain", "Grains", "gr", bd("0.00006479891"), "Imperial / US"),
+        linear("oz", "Ounces (avoirdupois)", "oz", bd("0.028349523125"), "Imperial / US"),
+        linear("ozt", "Troy ounces", "ozt", bd("0.0311034768"), "Imperial / US"),
         linear("lb", "Pounds", "lb", bd("0.45359237"), "Imperial / US"),
         linear("st", "Stones", "st", bd("6.35029318"), "Imperial / US"),
         linear("ton_us", "US short tons", "ton (US)", bd("907.18474"), "Imperial / US"),
@@ -34,5 +37,6 @@ val WeightFamily = UnitFamily(
         "These units measure mass, not force; \"weight\" here means mass in everyday language.",
         "1 lb = 0.45359237 kg exactly and 1 oz = 1/16 lb = 0.028349523125 kg exactly.",
         "1 stone = 14 lb and 1 US short ton = 2000 lb; the long ton (UK) is 2240 lb.",
+        "The troy ounce (ozt = 31.1034768 g, precious metals) is larger than the avoirdupois ounce (oz = 28.349523125 g) and is not interchangeable with it; 1 grain = 64.79891 mg and 1 carat = 200 mg exactly.",
     ),
 )

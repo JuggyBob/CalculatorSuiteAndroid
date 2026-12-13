@@ -9,11 +9,11 @@
     <string name="explain_health_bodyfat_explanation">米海軍の周径推定式（ホドグドン＝ベケット式）です。公表された定数はインチ単位の測定値で定義されているため、センチメートルの入力は式を計算する前に変換されます（%1$s）。</string>
 
     <!-- エンジン生成のテキスト（Compose 層で解決し、項目ごとに英語フォールバックを保持） -->
-    <string name="explain_health_bmi_note_who" formatted="false">WHO の成人分類：18.5 未満は低体重、18.5 – 24.9 は標準範囲、25.0 – 29.9 は過体重、30.0 – 34.9 は肥満度 1、35.0 – 39.9 は肥満度 2、40.0 以上は肥満度 3 です。</string>
+    <string name="explain_health_bmi_note_who" formatted="false">WHO 成人分類：18.5 未満の低体重、18.5 – 25.0 未満の正常範囲、25.0 – 30.0 未満の過体重、30.0 – 35.0 未満の肥満クラス1、35.0 – 40.0 未満のクラス2、40.0 以上のクラス3。</string>
     <string name="explain_health_bmi_note_screening" formatted="false">BMI は身長と質量のみに基づくスクリーニング指標です。診断ではなく、体組成を表すものでもありません。</string>
     <string name="explain_health_bmi_note_minor" formatted="false">成人のみを対象とする体重区分は 18 歳未満には適用されません。小児・青少年の BMI は年齢と性別ごとの成長曲線で解釈しますが、このツールには実装されていません。表示される値は同じ身長と質量の関係を示したもので、区分は付きません。</string>
     <string name="explain_health_bmi_note_band">この値は「%1$s」の区分（%2$s）に該当します。</string>
-    <string name="explain_health_bmi_note_boundaries" formatted="false">区分の境界は、小数点第 1 位に丸めた BMI に適用されます。</string>
+    <string name="explain_health_bmi_note_boundaries" formatted="false">カテゴリ境界は四舍五入されていない BMI に適用されます。</string>
     <string name="explain_health_body_fat_method" formatted="false">米海軍の周径推定法（ホドグドン＝ベケット回帰式）</string>
     <string name="explain_health_body_fat_limitation_0" formatted="false">周径による推定には約 ±3–4 パーセントポイントの測定誤差があります。</string>
     <string name="explain_health_body_fat_limitation_1" formatted="false">精度は性別、年齢、人種によって異なります。回帰式は特定の集団を対象に適合されています。</string>
@@ -30,6 +30,6 @@
     <!-- デバイス固有 A/C/D：BMI の検証、体脂肪率の数式、トークン -->
     <string name="explain_health_bmi_validation_height_range">身長は 50 cm から 250 cm の間でなければなりません。</string>
     <string name="explain_health_bmi_validation_height_positive">身長はゼロより大きくなければなりません。</string>
-    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(abdomen − neck) − 70.041·log₁₀(height) + 36.76\n%2$s: %%BF = 163.205·log₁₀(waist + hip − neck) − 97.684·log₁₀(height) − 78.387</string>
+    <string name="explain_health_body_fat_formula">%1$s:   %%BF = 86.010·log₁₀(腹囲 − 首囲) − 70.041·log₁₀(身長) + 36.76\n%2$s: %%BF = 163.205·log₁₀(腰囲 + 臀囲 − 首囲) − 97.684·log₁₀(身長) − 78.387</string>
     <string name="explain_health_calorie_var_energy">エネルギー</string>
 </resources>

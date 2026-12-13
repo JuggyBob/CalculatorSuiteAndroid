@@ -116,7 +116,10 @@ enum class AiProvider(
     fun urlFor(model: String): String = when (format) {
         AiWireFormat.OPENAI_CHAT -> "$baseUrl/chat/completions"
         AiWireFormat.ANTHROPIC_MESSAGES -> "$baseUrl/messages"
-        AiWireFormat.GEMINI_CONTENT -> "$baseUrl/models/$model:generateContent"
+        // 25-F27 (Low): the model name is user-entered, so it is percent-
+        // encoded as one path segment; a space or slash in it used to
+        // produce a malformed URL and a generic unreachable error.
+        AiWireFormat.GEMINI_CONTENT -> "$baseUrl/models/${encodeModelPathSegment(model)}:generateContent"
     }
 
     companion object {
@@ -134,4 +137,25 @@ enum class AiWireFormat {
 
     /** The Google Gemini generateContent shape. */
     GEMINI_CONTENT,
+}
+
+/**
+ * 25-F27 (Low): percent-encodes [model] as a single URL path segment.
+ * Only the unreserved characters A-Z a-z 0-9 - . _ ~ pass through; every
+ * other UTF-8 byte (spaces, slashes, "?", "#", non-ASCII) becomes %XX.
+ * Pure Kotlin (no android.net.Uri) so AiProvider stays JVM-testable.
+ */
+internal fun encodeModelPathSegment(model: String): String = buildString {
+    for (byte in model.toByteArray(Charsets.UTF_8)) {
+        val value = byte.toInt() and 0xFF
+        val ch = value.toChar()
+        if (ch in 'A'..'Z' || ch in 'a'..'z' || ch in '0'..'9' ||
+            ch == '-' || ch == '.' || ch == '_' || ch == '~'
+        ) {
+            append(ch)
+        } else {
+            append('%')
+            append(value.toString(16).uppercase().padStart(2, '0'))
+        }
+    }
 }

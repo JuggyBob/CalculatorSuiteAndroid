@@ -27,6 +27,13 @@ import java.time.Period
  * Business days count Monday–Friday calendar dates from the start (inclusive)
  * to the end (exclusive). There is **no holiday calendar**: public and
  * company holidays are not modelled, so the count is an upper bound.
+ *
+ * There is **no time zone**: the elapsed figures are wall-clock durations,
+ * so a daylight-saving transition inside the interval is not applied (a
+ * spring-forward day counts as 24 hours, not 23). A note says so whenever
+ * times of day are involved. Completed months follow [Period] day-of-month
+ * counting (a month starting on the 29th-31st completes only when that
+ * day-of-month is reached again), likewise noted when it can bite.
  */
 object IntervalEngine {
 
@@ -84,6 +91,20 @@ object IntervalEngine {
             }
             val timesInvolved = from.toLocalTime() != java.time.LocalTime.MIDNIGHT ||
                 to.toLocalTime() != java.time.LocalTime.MIDNIGHT
+            if (from.dayOfMonth >= 29) {
+                add(
+                    "Months are counted by the day of month: a month starting on the 29th, 30th or " +
+                        "31st completes only when that day-of-month is reached again, so 31 January " +
+                        "to 28 February is 0 completed months (28 days).",
+                )
+            }
+            if (timesInvolved) {
+                add(
+                    "Times are treated as local wall-clock values with no time zone, so a " +
+                        "daylight-saving change inside the interval is not applied (a " +
+                        "spring-forward day counts as 24 hours, not 23).",
+                )
+            }
             if (timesInvolved && period.days.toLong() != totalDays) {
                 add(
                     "The calendar interval and the total elapsed days differ here because the " +

@@ -70,8 +70,17 @@ object BodyFatEngine {
 
     const val METHOD_NAME = "US Navy circumference method (Hodgdon–Beckett regressions)"
 
-    /** Floor below which the regression is not considered reliable. */
+    /** Male floor below which the regression is not considered reliable. */
     val MIN_RELIABLE_PERCENT = BigDecimal("3.0")
+
+    /**
+     * Female floor below which the regression is not considered reliable.
+     * Female essential fat is typically about 10-13%, so a female estimate
+     * of e.g. 5% is in the same unreliable-extreme territory the male floor
+     * flags, and clamping it to the 10% floor (with the extreme-value note)
+     * is more honest than reporting it silently.
+     */
+    val MIN_RELIABLE_PERCENT_FEMALE = BigDecimal("10.0")
 
     private const val CM_PER_INCH = 2.54
     private val HUNDRED = BigDecimal("100")
@@ -122,6 +131,12 @@ object BodyFatEngine {
                         EngineErrorKeysHealth.BODYFAT_ABDOMEN_NOT_GREATER_THAN_NECK,
                     )
                 }
+                if (outOfPlausibleRange(input.heightCm, HEIGHT_MIN_CM, HEIGHT_MAX_CM) ||
+                    outOfPlausibleRange(input.neckCm, NECK_MIN_CM, NECK_MAX_CM) ||
+                    outOfPlausibleRange(abdomen, CIRCUMFERENCE_MIN_CM, CIRCUMFERENCE_MAX_CM)
+                ) {
+                    return measurementsOutOfRange()
+                }
                 malePercent(input.heightCm, input.neckCm, abdomen)
             }
             FormulaVariant.FEMALE -> {
@@ -158,6 +173,13 @@ object BodyFatEngine {
                         EngineErrorKeysHealth.BODYFAT_WAIST_PLUS_HIP_NOT_GREATER_THAN_NECK,
                     )
                 }
+                if (outOfPlausibleRange(input.heightCm, HEIGHT_MIN_CM, HEIGHT_MAX_CM) ||
+                    outOfPlausibleRange(input.neckCm, NECK_MIN_CM, NECK_MAX_CM) ||
+                    outOfPlausibleRange(waist, CIRCUMFERENCE_MIN_CM, CIRCUMFERENCE_MAX_CM) ||
+                    outOfPlausibleRange(hip, CIRCUMFERENCE_MIN_CM, CIRCUMFERENCE_MAX_CM)
+                ) {
+                    return measurementsOutOfRange()
+                }
                 femalePercent(input.heightCm, input.neckCm, waist, hip)
             }
         }
@@ -180,8 +202,13 @@ object BodyFatEngine {
                 EngineErrorKeysHealth.BODYFAT_MEASUREMENTS_OUT_OF_RANGE,
             )
         }
-        val clamped = rawValue < MIN_RELIABLE_PERCENT
-        val percent = (if (clamped) MIN_RELIABLE_PERCENT else rawValue).setScale(1, RoundingMode.HALF_UP)
+        val reliableFloor = if (input.variant == FormulaVariant.FEMALE) {
+            MIN_RELIABLE_PERCENT_FEMALE
+        } else {
+            MIN_RELIABLE_PERCENT
+        }
+        val clamped = rawValue < reliableFloor
+        val percent = (if (clamped) reliableFloor else rawValue).setScale(1, RoundingMode.HALF_UP)
 
         var fatMass: BigDecimal? = null
         var leanMass: BigDecimal? = null
@@ -192,6 +219,9 @@ object BodyFatEngine {
                     "Body mass must be greater than zero",
                     EngineErrorKeysHealth.BODYFAT_BODY_MASS_NOT_POSITIVE,
                 )
+            }
+            if (mass < MASS_MIN_KG || mass > MASS_MAX_KG) {
+                return measurementsOutOfRange()
             }
             fatMass = mass.multiply(percent).divide(BigDecimal("100"), java.math.MathContext.DECIMAL64)
                 .setScale(2, RoundingMode.HALF_UP)
@@ -228,20 +258,66 @@ object BodyFatEngine {
         )
     }
 
-    /** Male regression, centimetres in, percentage out. */
+    // Plausible human ranges for the regressions (generous, in the style of
+    // BmiEngine's height/mass bounds). Values outside them are extrapolated
+    // regressions, not estimates, and are refused with the same Domain error
+    // as an out-of-range regression output — after the existing > 0 and
+    // relational checks, whose messages those checks keep.
+    private val HEIGHT_MIN_CM = BigDecimal("50")
+    private val HEIGHT_MAX_CM = BigDecimal("250")
+    private val NECK_MIN_CM = BigDecimal("20")
+    private val NECK_MAX_CM = BigDecimal("80")
+    private val CIRCUMFERENCE_MIN_CM = BigDecimal("30")
+    private val CIRCUMFERENCE_MAX_CM = BigDecimal("300")
+    private val MASS_MIN_KG = BigDecimal.ONE
+    private val MASS_MAX_KG = BigDecimal("500")
+
+    private fun outOfPlausibleRange(value: BigDecimal, min: BigDecimal, max: BigDecimal): Boolean =
+        value < min || value > max
+
+    private fun measurementsOutOfRange(): CalcResult<Nothing> = errLocalized(
+        ErrorKind.Domain,
+        "Measurements are outside the supported range",
+        EngineErrorKeysHealth.BODYFAT_MEASUREMENTS_OUT_OF_RANGE,
+    )
+
+    /**
+     * Male regression, centimetres in, percentage out.
+     *
+     * Precondition: all measurements positive with abdomen greater than
+     * neck (the [estimate] entry point enforces this and the plausible
+     * ranges above). Standalone callers violating it get a loud failure
+     * instead of a NaN or negative-infinity "percentage".
+     */
     fun malePercent(heightCm: BigDecimal, neckCm: BigDecimal, abdomenCm: BigDecimal): Double {
+        require(heightCm.signum() > 0 && neckCm.signum() > 0 && abdomenCm.signum() > 0) {
+            "Measurements must be greater than zero"
+        }
+        require(abdomenCm > neckCm) { "Abdomen circumference must be greater than the neck circumference" }
         val abdomenMinusNeck = (abdomenCm.toDouble() - neckCm.toDouble()) / CM_PER_INCH
         val heightIn = heightCm.toDouble() / CM_PER_INCH
         return 86.010 * Math.log10(abdomenMinusNeck) - 70.041 * Math.log10(heightIn) + 36.76
     }
 
-    /** Female regression, centimetres in, percentage out. */
+    /**
+     * Female regression, centimetres in, percentage out.
+     *
+     * Precondition: all measurements positive with waist plus hip greater
+     * than neck (enforced by [estimate]); standalone callers violating it
+     * get a loud failure instead of NaN or negative infinity.
+     */
     fun femalePercent(
         heightCm: BigDecimal,
         neckCm: BigDecimal,
         waistCm: BigDecimal,
         hipCm: BigDecimal,
     ): Double {
+        require(heightCm.signum() > 0 && neckCm.signum() > 0 && waistCm.signum() > 0 && hipCm.signum() > 0) {
+            "Measurements must be greater than zero"
+        }
+        require(waistCm.add(hipCm) > neckCm) {
+            "Waist plus hip circumference must exceed the neck circumference"
+        }
         val waistPlusHipMinusNeck =
             (waistCm.toDouble() + hipCm.toDouble() - neckCm.toDouble()) / CM_PER_INCH
         val heightIn = heightCm.toDouble() / CM_PER_INCH

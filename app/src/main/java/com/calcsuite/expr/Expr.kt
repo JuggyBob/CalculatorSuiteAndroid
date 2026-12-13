@@ -99,7 +99,7 @@ object Functions {
     val OPERATORS: List<Triple<String, String, String>> = listOf(
         Triple("+ − × ÷", "a + b, a − b, a × b, a ÷ b", "Arithmetic"),
         Triple("^", "a^b", "Power, right-associative: 2^3^2 = 2^9"),
-        Triple("mod", "a mod b", "Remainder of the integer division (mod key)"),
+        Triple("mod", "a mod b", "Remainder (sign of the dividend); binds like × and ÷ (mod key)"),
         Triple("±", "(±)5 or 5(±)", "Toggle the sign of the number at the cursor"),
         Triple("!", "5!", "Postfix factorial, exact for integers up to 10000!"),
         Triple("%", "200 + 10%", "Percent of the left term: 200 + 10% = 220"),

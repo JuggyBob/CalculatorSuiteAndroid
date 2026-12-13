@@ -41,8 +41,8 @@ class ToolRegistryTest {
         "calculus.roots", "calculus.extrema", "calculus.graph",
         "calculus.differential_equations", "calculus.multivariable",
         "calculus.fourier", "calculus.complex", "calculus.pde",
-        // Advanced mathematics (3)
-        "advanced.measure", "advanced.topology", "advanced.functional",
+        // Advanced mathematics (4)
+        "advanced.measure", "advanced.topology", "advanced.functional", "advanced.programmer",
         // Other
         "other.mileage", "other.electrical_circuits",
     )
@@ -146,10 +146,11 @@ class ToolRegistryTest {
 
     @Test fun theAdvancedMathematicsCategoryHoldsItsTools() {
         val advanced = ToolRegistry.inCategory(ToolCategory.ADVANCED)
-        assertEquals(3, advanced.size)
+        assertEquals(4, advanced.size)
         assertTrue(advanced.any { it.id == "advanced.measure" })
         assertTrue(advanced.any { it.id == "advanced.topology" })
         assertTrue(advanced.any { it.id == "advanced.functional" })
+        assertTrue(advanced.any { it.id == "advanced.programmer" })
         for (tool in advanced) {
             assertTrue("${tool.id} should have synonyms", tool.synonyms.isNotEmpty())
         }
@@ -186,12 +187,29 @@ class ToolRegistryTest {
         assertEquals("convert.time", ToolRegistry.search("time").first().id)
     }
 
-    @Test fun multiWordQueriesRequireEveryWord() {
+    @Test fun multiWordQueriesGivePartialCredit() {
+        // 27-F3: words score independently; a missing filler word must not
+        // veto a strong match, and unrelated words match nothing.
         val results = ToolRegistry.search("fuel economy")
         assertTrue(results.any { it.id == "convert.fuel" })
         assertTrue(results.any { it.id == "other.mileage" })
-        assertTrue("Unrelated combination must not match", ToolRegistry.search("prime hex").isEmpty())
+        val primeHex = ToolRegistry.search("prime hex").map { it.id }
+        assertTrue("prime should match", primeHex.contains("algebra.primes"))
+        assertTrue("hex should match", primeHex.contains("convert.numeric_base"))
         assertTrue(ToolRegistry.search("zzyzx quux").isEmpty())
+    }
+
+    @Test fun fillerCalculatorDoesNotVetoAMatch() {
+        // 27-F3: users routinely append "calculator" to the tool name.
+        assertEquals("health.bmi", ToolRegistry.search("bmi calculator").first().id)
+        assertEquals("finance.loan", ToolRegistry.search("loan calculator").first().id)
+        assertTrue(ToolRegistry.search("tip calculator").any { it.id == "finance.tip" })
+        assertTrue(ToolRegistry.search("equation solver").any { it.id == "algebra.equations" })
+    }
+
+    @Test fun unaccentedQueriesMatchAccentedTitles() {
+        // 27-F4.
+        assertTrue(ToolRegistry.search("integrale").any { it.id == "calculus.integrals" })
     }
 
     @Test fun blankQueriesReturnNothing() {

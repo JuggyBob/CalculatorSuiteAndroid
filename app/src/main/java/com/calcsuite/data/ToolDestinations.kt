@@ -89,7 +89,14 @@ object ToolDestinations {
         ),
         "advanced.complex" to mapOf("expression" to "functionText", "point" to "pointReal"),
         "advanced.fourier" to mapOf("expression" to "functionText"),
-        "advanced.pde" to mapOf("initial" to "initialText"),
+        "calculus.roots" to mapOf("from" to "lowerLimit", "to" to "upperLimit"),
+        "calculus.extrema" to mapOf("from" to "lowerLimit", "to" to "upperLimit"),
+        "advanced.pde" to mapOf(
+            "initial" to "initialText",
+            "boundary" to "boundaryText",
+            "source" to "sourceText",
+            "equation" to "kindName",
+        ),
     )
 
     /**
@@ -115,13 +122,95 @@ object ToolDestinations {
         EQUATION_MODE[aiToolId]?.let { values["mode"] = it }
 
         // The differential equations tool wants its initial condition as one
-        // expression, and the AI gives it as two numbers.
+        // expression, and the AI gives it as two numbers. 25-F6: the left-hand
+        // side is the DEPENDENT variable y, never the independent variable.
         if (aiToolId == "calculus.ode") {
             val from = arguments["initialPoint"]
             val initial = arguments["initialValue"]
             if (from != null && initial != null) {
-                val variable = arguments["variable"] ?: "y"
-                values["condition"] = "$variable($from) = $initial"
+                values["condition"] = "y($from) = $initial"
+            }
+        }
+
+        // 25-F7: the GCF/LCM screen reads one input field "a, b".
+        if (aiToolId == "algebra.gcf" || aiToolId == "algebra.lcm") {
+            val first = arguments["first"]
+            val second = arguments["second"]
+            if (first != null && second != null) {
+                values["input"] = "$first, $second"
+                values.remove("first")
+                values.remove("second")
+            }
+        }
+
+        // 25-F9: the AI gives the complex point as a pair "re, im"; the
+        // screen has separate real/imaginary fields.
+        if (aiToolId == "advanced.complex") {
+            val parts = arguments["point"]?.split(",")?.map { it.trim() }
+            if (parts != null && parts.size == 2) {
+                values["pointReal"] = parts[0]
+                values["pointImag"] = parts[1]
+            }
+        }
+
+        // 25-F10: a partial with a second variable is a mixed partial on the
+        // multivariable tool, opened in its PARTIAL operation with both variables.
+        if (aiToolId == "calculus.partial") {
+            val vars = listOfNotNull(arguments["variable"] ?: "x", arguments["secondVariable"])
+                .joinToString(", ")
+            values["variablesText"] = vars
+            values["operation"] = "PARTIAL"
+        }
+
+        // 25-F14: the limit screen names its sides in words ("From right");
+        // the AI side argument is both/right/left. (The screen reads this
+        // "side" prefill only once CalculusToolScreen initialises its side
+        // state from it - spec'd in batch-F-slice25.md.)
+        if (aiToolId == "calculus.limit") {
+            values["side"] = when (arguments["side"]?.trim()?.lowercase()) {
+                "right", "from_right", "fromright" -> "From right"
+                "left", "from_left", "fromleft" -> "From left"
+                else -> "Both sides"
+            }
+        }
+
+        // 25-F11: the Fourier screen recomputes with its own period/harmonics
+        // unless they are handed over (the executor used period = to - from, 8).
+        if (aiToolId == "advanced.fourier") {
+            val from = arguments["from"]?.toDoubleOrNull()
+            val to = arguments["to"]?.toDoubleOrNull()
+            if (from != null && to != null && to > from) {
+                values["period"] = (to - from).toString()
+            }
+            values["harmonics"] = "8"
+        }
+
+        // 25-F12: carry the operation's section and vector fields into the
+        // functional-analysis tool instead of dropping them on the Norms tab.
+        if (aiToolId == "advanced.linear_algebra") {
+            val op = arguments["operation"]?.lowercase()
+            when (op) {
+                "projection" -> {
+                    values["section"] = "Projections and least squares"
+                    arguments["firstVector"]?.let { values["target"] = it }
+                    val basis = arguments["vectors"] ?: arguments["secondVector"]
+                    basis?.let { values["basis"] = it }
+                }
+                "gram_schmidt" -> {
+                    values["section"] = "Projections and least squares"
+                    val basis = arguments["vectors"]
+                        ?: listOfNotNull(arguments["firstVector"], arguments["secondVector"])
+                            .joinToString("; ")
+                    if (basis.isNotBlank()) values["basis"] = basis
+                }
+                "least_squares" -> {
+                    values["section"] = "Projections and least squares"
+                    arguments["points"]?.let { pts ->
+                        values["data"] = pts
+                        val ys = pts.split(";").mapNotNull { it.split(",").getOrNull(1)?.trim() }
+                        if (ys.isNotEmpty()) values["right"] = ys.joinToString(", ")
+                    }
+                }
             }
         }
 

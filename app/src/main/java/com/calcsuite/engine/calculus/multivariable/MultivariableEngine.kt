@@ -489,8 +489,9 @@ object MultivariableEngine {
             val determinant = h[0][0] * h[1][1] - h[0][1] * h[1][0]
             val determinantScale = maxOf(1.0, abs(h[0][0] * h[1][1]), abs(h[0][1] * h[1][0]))
             if (!determinant.isFinite() || abs(determinant) <= 1e-14 * determinantScale) return null
+            // 08-16: the second component of H^-1 g uses h[1][0], not h[0][1].
             val dx = (-g[0] * h[1][1] + g[1] * h[0][1]) / determinant
-            val dy = (-h[0][0] * g[1] + h[0][1] * g[0]) / determinant
+            val dy = (-h[0][0] * g[1] + h[1][0] * g[0]) / determinant
             if (!dx.isFinite() || !dy.isFinite()) return null
 
             // Trust-region cap followed by backtracking. A Newton proposal is
@@ -529,9 +530,13 @@ object MultivariableEngine {
      */
     fun classify(hessian: List<DoubleArray>): Pair<PointClass, String> {
         val a = hessian[0][0]
+        // 08-16: the determinant uses both off-diagonal entries, exactly
+        // as determinantOf does. Squaring h[0][1] assumed a symmetry the
+        // two differentiation orders do not guarantee at singular points.
         val b = hessian[0][1]
+        val d = hessian[1][0]
         val c = hessian[1][1]
-        val determinant = a * c - b * b
+        val determinant = a * c - b * d
         val trace = a + c
         if (abs(determinant) < 1e-10) {
             return PointClass.INCONCLUSIVE to

@@ -70,7 +70,9 @@ object FourierOperations {
             ),
             method = "Each coefficient is the integral of the function against the basis " +
                 "function, divided by the period. The integrals use a fixed composite " +
-                "Simpson rule with enough panels to resolve the highest harmonic kept.",
+                "Simpson rule, refined by panel doubling until successive resolutions " +
+                "agree, so content faster than the highest harmonic kept is resolved " +
+                "rather than aliased.",
             steps = steps,
             interpretation = "The constant term is the average of the function over one " +
                 "period, and the first harmonic is the biggest swing of the shape. Each " +
@@ -118,12 +120,14 @@ object FourierOperations {
         steps.add("The ${transform.sampleCount} samples are treated as one period of " +
             "length ${formatReal(transform.interval)}.")
         steps.add("The transform is Xₖ = Σⱼ yⱼ·e^(−2πijk/n), which gives the amplitude " +
-            "and the phase of each frequency.")
-        val strongest = transform.bins.maxByOrNull { it.magnitude }
+            "and the phase of each frequency. The amplitude is the single-sided " +
+            "amplitude: |X_k|/n at DC and at Nyquist, and 2|X_k|/n elsewhere, so a " +
+            "sinusoid reports its true amplitude.")
+        val strongest = transform.bins.maxByOrNull { it.amplitude }
         if (strongest != null) {
             steps.add("The largest bin is bin ${strongest.index}, at a frequency of " +
-                "${formatReal(strongest.frequency)} with a magnitude of " +
-                "${formatReal(strongest.magnitude)}.")
+                "${formatReal(strongest.frequency)} with an amplitude of " +
+                "${formatReal(strongest.amplitude)}.")
         }
         steps.add("The spacing of the frequency bins is ${formatReal(transform.frequencyResolution)}.")
         return TransformResult(transform, Explanation(
@@ -155,7 +159,7 @@ object FourierOperations {
             l10n = CalculusExplanationL10n.fourierTransform(
                 transform.sampleCount, formatReal(transform.interval),
                 strongest?.index, strongest?.let { formatReal(it.frequency) },
-                strongest?.let { formatReal(it.magnitude) },
+                strongest?.let { formatReal(it.amplitude) },
                 formatReal(transform.frequencyResolution),
             ),
         ))

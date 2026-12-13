@@ -20,6 +20,7 @@ import com.calcsuite.ui.components.SegmentedChoice
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.ConvertExplanationProse
 import com.calcsuite.ui.i18n.ConvertExplanations
 import com.calcsuite.ui.i18n.localizedEngineErrorWithTokens
@@ -40,11 +41,27 @@ fun ShoeSizeToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val shoeSizeLabel = stringResource(R.string.tools_convert_shoe_shoe_size)
 
-    var audience by rememberSaveable { mutableStateOf(ShoeSizeEngine.Audience.MEN) }
-    var mode by rememberSaveable { mutableStateOf(MODE_SIZE) }
-    var system by rememberSaveable { mutableStateOf("eu") }
-    var sizeText by rememberSaveable { mutableStateOf("42") }
-    var lengthText by rememberSaveable { mutableStateOf("265") }
+    var audience by rememberSaveable {
+        mutableStateOf(
+            args.prefill("audience")?.let { name ->
+                ShoeSizeEngine.Audience.entries.firstOrNull { it.name == name }
+            } ?: ShoeSizeEngine.Audience.MEN,
+        )
+    }
+    var mode by rememberSaveable {
+        mutableStateOf(
+            args.prefill("mode")?.takeIf { it == MODE_SIZE || it == MODE_LENGTH } ?: MODE_SIZE,
+        )
+    }
+    var system by rememberSaveable {
+        mutableStateOf(
+            args.prefill("system")?.takeIf { candidate ->
+                ShoeSizeEngine.systems.any { it.first == candidate }
+            } ?: "eu",
+        )
+    }
+    var sizeText by rememberSaveable { mutableStateOf(args.prefill("sizeText") ?: "42") }
+    var lengthText by rememberSaveable { mutableStateOf(args.prefill("lengthText") ?: "265") }
 
     val attempt: CalcResult<ShoeSizeEngine.ShoeMatch>? = when {
         mode == MODE_SIZE && sizeText.isBlank() -> null
@@ -149,13 +166,20 @@ fun ShoeSizeToolScreen(args: ToolArgs) {
                 onCopy = { copy(it, shoeSizeLabel) },
                 copyValue = "EU ${row.eu}, US ${row.us}, UK ${row.uk}, JP ${row.jp}",
                 onSave = {
-                    args.onRecord(
+                    args.onRecord.record(
                         if (mode == MODE_SIZE) {
                             "${audience.label} $system ${sizeText.trim()}"
                         } else {
                             "${audience.label} foot ${lengthText.trim()} mm"
                         },
                         "EU ${row.eu} / US ${row.us} / UK ${row.uk} / JP ${row.jp}",
+                        mapOf(
+                            "audience" to audience.name,
+                            "mode" to mode,
+                            "system" to system,
+                            "sizeText" to sizeText,
+                            "lengthText" to lengthText,
+                        ),
                     )
                 },
             )

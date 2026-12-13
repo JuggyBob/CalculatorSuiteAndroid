@@ -55,7 +55,10 @@ object LoanEngine {
      * @param termYears term expressed in years; converted with
      *        `round(termYears × paymentsPerYear)` unless [numberOfPayments]
      *        is set.
-     * @param numberOfPayments explicit period count; wins over [termYears].
+     * @param numberOfPayments explicit period count; wins over [termYears]
+     *        when deriving the term. A negative [termYears] is still
+     *        rejected as invalid input even when this is set (13-8: strict
+     *        validation is intentional).
      * @param extraPerPeriod added to every payment (0 = none).
      * @param oneOffExtra a single extra payment made in period
      *        [oneOffAtPeriod] (1-based); ignored when the loan pays off earlier.
@@ -96,6 +99,16 @@ object LoanEngine {
         /** Empty unless [LoanInput.includeSchedule] was set. */
         val schedule: List<ScheduleRow>,
         val scheduleTruncated: Boolean,
+        /**
+         * The amount actually paid in the final period. Equal to
+         * [scheduledPayment] plus any extra in ordinary cases, but larger
+         * whenever the level payment rounded down leaves a residue for the
+         * contractual last instalment to absorb (see the rounding policy
+         * above). Always populated, even when the schedule is omitted or
+         * truncated before the final row. Zero only in results constructed
+         * without running [compute].
+         */
+        val finalPayment: BigDecimal = BigDecimal.ZERO,
     )
 
     fun compute(input: LoanInput): CalcResult<LoanResult> {
@@ -141,6 +154,9 @@ object LoanEngine {
                 "Enter a term or a number of payments",
                 EngineErrorKeysFinance.LOAN_TERM_OR_PAYMENTS,
             )
+        // A negative term is invalid input whenever it is supplied, even
+        // alongside an explicit payment count (pre-existing engine contract);
+        // silently ignoring it would mask a bad field value.
         if (input.termYears != null && input.termYears.signum() < 0) {
             return errLocalized(
                 ErrorKind.InvalidInput,
@@ -207,6 +223,7 @@ object LoanEngine {
         var balance = principal
         var totalPaid = BigDecimal.ZERO
         var totalInterest = BigDecimal.ZERO
+        var finalPayment = BigDecimal.ZERO
         val rows = ArrayList<ScheduleRow>()
         var period = 0
 
@@ -241,6 +258,7 @@ object LoanEngine {
             balance = balance.subtract(principalPart)
             totalPaid = totalPaid.add(payment)
             totalInterest = totalInterest.add(interest)
+            finalPayment = payment
             if (input.includeSchedule && rows.size < MAX_SCHEDULE_ROWS) {
                 rows += ScheduleRow(
                     period = period,
@@ -272,6 +290,7 @@ object LoanEngine {
                 zeroInterest = ratePerPeriod.signum() == 0,
                 schedule = rows,
                 scheduleTruncated = input.includeSchedule && period > rows.size,
+                finalPayment = finalPayment,
             ),
         )
     }
@@ -327,6 +346,10 @@ object LoanEngine {
             .multiply(BigDecimal("12"))
             .divide(BigDecimal.valueOf(paymentsPerYear.toLong()), 0, RoundingMode.HALF_UP)
             .toLong()
+        // A positive number of periods that rounds to zero months is a
+        // sub-month payoff (reachable with weekly/daily frequencies), never
+        // a zero duration; only an actual zero period count reads as such.
+        if (periods > 0 && months == 0L) return "Less than a month"
         val years = months / 12
         val rest = months % 12
         return when {

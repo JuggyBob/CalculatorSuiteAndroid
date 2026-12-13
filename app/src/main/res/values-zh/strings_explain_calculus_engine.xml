@@ -96,7 +96,7 @@
     <string name="explain_calculus_pde_kind_heat_description">热量沿细杆传播。更新使用空间上的二阶差分和时间上的一阶差分。</string>
     <string name="explain_calculus_pde_kind_wave_description">弦上的波沿直线传播。更新使用当前值、左右两个相邻值以及前一时间步的值。</string>
     <string name="explain_calculus_pde_kind_laplace_description">无源的稳态。每个内部点的值等于其四个相邻点值的平均值。</string>
-    <string name="explain_calculus_pde_kind_poisson_description">有源的稳态。每个内部点的值等于其四个相邻点值的平均值减去源项。</string>
+    <string name="explain_calculus_pde_kind_poisson_description">带源项的稳态。每个内点的值等于其四个邻居的平均值减去 h²·f/4，其中 f 是该点的源项，h 是网格间距。</string>
 
     <!-- 偏微分方程分类标签与含义。 -->
     <string name="explain_calculus_pde_class_elliptic_label">椭圆型</string>
@@ -127,12 +127,19 @@
     <string name="explain_calculus_pde_step_wave_rest">未给出初始速度，因此波从静止开始。</string>
     <string name="explain_calculus_pde_step_wave_velocity">第一步使用初始速度，通过对解的二阶展开计算。</string>
     <string name="explain_calculus_pde_step_boundary">每一步都将边界值 %1$s 和 %2$s 固定在两端，因此精确满足边界条件。</string>
-    <string name="explain_calculus_pde_step_approximation">结果是数值近似；有限差分格式的空间截断误差为 Δx² 阶。</string>
+    <string name="explain_calculus_pde_step_approximation">结果为数值近似；有限差分格式的截断误差在时间上为 Δt 阶、在空间上为 Δx² 阶（波方程在时间上为 Δt² 阶）。</string>
 
     <!-- 二维偏微分方程计算过程。 -->
     <string name="explain_calculus_pde_step_square_grid">将正方形 [0, %1$s]² 在每个方向上分成 %2$d 个相等部分，因此 h = %3$s。</string>
     <string name="explain_calculus_pde_step_average_laplace">在每个内部点，方程要求该点的值等于其四个相邻点值的平均值。</string>
-    <string name="explain_calculus_pde_step_average_poisson">在每个内部点，方程要求该点的值等于其四个相邻点值的平均值减去该点的源项。</string>
-    <string name="explain_calculus_pde_step_relaxation">反复松弛，直到相邻两次迭代的最大变化小于 %1$s；共进行了 %2$d 次迭代。</string>
+    <string name="explain_calculus_pde_step_average_poisson">在每个内点，方程表明该值等于四个邻居的平均值减去该点的 h²·f/4（f 为该点源项）。</string>
+    <string name="explain_calculus_pde_step_relaxation">松弛迭代重复进行，直到一次扫描中单点最大更新量低于 %1$s，共进行了 %2$d 次扫描。</string>
     <string name="explain_calculus_pde_step_steady_approximation">结果是稳态的数值近似。</string>
+    <string name="explain_calculus_work_roots_verified">每个区间都用二分法细化，只有当函数在该点确实接近零时才保留候选值—仅仅变号的极点不是根。</string>
+    <string name="explain_calculus_work_roots_tangent">切线根（图像接触零点但不穿过）和定义域边界上的根会单独查找。</string>
+    <string name="explain_calculus_work_roots_none_resolution">在扫描分辨率 %1$s 下，该区间内未找到根—请尝试更大范围，或在疑似切线根附近使用更窄的区间。</string>
+    <string name="explain_calculus_work_roots_zero_segment">%1$s 在 %2$s 与 %3$s 之间的每个采样点处都为零（在该区间恒为零），因此用这些端点报告，而不是每个采样点报一次。</string>
+    <string name="explain_calculus_work_series_convergence_unknown">无法确定无穷级数的收敛性。</string>
+    <string name="explain_calculus_work_extrema_endpoints_tested">当区间端点给出最大值或最小值时，也会测试并报告端点。</string>
+    <string name="explain_calculus_work_extrema_found_endpoints">找到 %1$d 个点，包括端点极值。</string>
 </resources>

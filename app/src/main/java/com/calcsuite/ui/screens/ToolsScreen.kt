@@ -74,6 +74,59 @@ import com.calcsuite.ui.i18n.toolTitle
 private val ToolCatalogueCardHeight = 120.dp
 
 /**
+ * Synthetic search ids for the two destinations that live outside
+ * [ToolRegistry] (27-F5): the scientific calculator and the AI solver.
+ * They are cards on the Tools home, but a search only ever merged registry
+ * ids, so neither destination could be found by typing its name.
+ */
+internal const val SCIENTIFIC_DESTINATION_ID = "destination.scientific"
+internal const val AI_DESTINATION_ID = "destination.ai"
+
+/**
+ * The searchable labels of the two synthetic destinations, in the current
+ * locale plus their canonical English names as keywords, so they are found
+ * by typing either. Shared by Tools search and the legacy search screen.
+ */
+@Composable
+internal fun destinationSearchLabels(): Map<String, LocalizedSearch.Labels> {
+    val scientificTitle = stringResource(R.string.screen_tools_scientific_title)
+    val scientificDescription = stringResource(R.string.screen_tools_scientific_description)
+    val aiTitle = stringResource(R.string.screen_tools_ai_title)
+    val aiDescription = stringResource(
+        R.string.screen_tools_ai_description,
+        stringResource(R.string.screen_tools_ai_arrow),
+    )
+    return mapOf(
+        SCIENTIFIC_DESTINATION_ID to LocalizedSearch.Labels(
+            title = scientificTitle,
+            description = scientificDescription,
+            category = "",
+            keywords = listOf("scientific", "scientific calculator"),
+        ),
+        AI_DESTINATION_ID to LocalizedSearch.Labels(
+            title = aiTitle,
+            description = aiDescription,
+            category = "",
+            keywords = listOf("ai", "ai solver", "ai problem solver", "photo solver", "solve photo"),
+        ),
+    )
+}
+
+/**
+ * The favourites in catalogue order (27-F14). Favourites are stored as an
+ * unordered DataStore string set, so iterating the set directly gave a
+ * strip order nobody chose; the catalogue order is the one stable order
+ * the UI can offer without changing storage. Unknown ids are dropped.
+ */
+internal fun favouritesInCatalogueOrder(
+    favouriteIds: Set<String>,
+    catalogueIds: List<String>,
+): List<String> {
+    if (favouriteIds.isEmpty()) return emptyList()
+    return catalogueIds.filter { it in favouriteIds }
+}
+
+/**
  * The catalogue screen: a permanent search field over either the home sections
  * (favourites, recents, scientific and the nine categories) or the ranked
  * results of [ToolRegistry.search].
@@ -123,7 +176,8 @@ fun ToolsScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 16.dp, end = 16.dp, top = 4.dp)
-                .heightIn(min = 48.dp, max = 52.dp),
+                // 27-F22: no max — grows with font scale (was clipped at 52dp).
+                .heightIn(min = 48.dp),
             placeholder = { Text(stringResource(R.string.screen_tools_search_placeholder)) },
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             trailingIcon = {
@@ -145,6 +199,8 @@ fun ToolsScreen(
                 query = query,
                 onQueryChange = { query = it },
                 onOpenTool = onOpenTool,
+                onOpenScientific = onOpenScientific,
+                onOpenAi = onOpenAi,
                 bottomContentPadding = dockBottom + 24.dp,
             )
         } else {
@@ -176,8 +232,11 @@ private fun ToolCatalogue(
     onOpenCategory: (String) -> Unit,
     bottomContentPadding: Dp,
 ) {
+    // 27-F14: catalogue order, not raw set-iteration order (storage is an
+    // unordered set; SettingsRepository storage is unchanged).
     val favoriteTools = remember(favorites) {
-        favorites.mapNotNull { ToolRegistry.byId(it) }.distinctBy { it.id }
+        favouritesInCatalogueOrder(favorites, ToolRegistry.all.map { it.id })
+            .mapNotNull { ToolRegistry.byId(it) }
     }
     val recentTools = remember(recents) {
         recents.mapNotNull { ToolRegistry.byId(it) }.distinctBy { it.id }.take(8)
@@ -373,7 +432,9 @@ private fun AiToolCard(
 ) {
     Surface(
         modifier = modifier
-            .height(ToolCatalogueCardHeight)
+            // 27-F16: minimum height, so large font scales grow the card
+            // instead of clipping the count line at a fixed 120dp.
+            .heightIn(min = ToolCatalogueCardHeight)
             .clickableRow(onClick),
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -389,6 +450,8 @@ private fun AiToolCard(
             Text(
                 stringResource(R.string.screen_tools_ai_title),
                 style = MaterialTheme.typography.titleSmall,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.heightIn(min = 40.dp),
             )
             Text(
@@ -418,7 +481,9 @@ private fun ToolCategoryCard(
     val count = remember(category) { ToolRegistry.inCategory(category).size }
     Surface(
         modifier = modifier
-            .height(ToolCatalogueCardHeight)
+            // 27-F16: minimum height, so large font scales grow the card
+            // instead of clipping the count line at a fixed 120dp.
+            .heightIn(min = ToolCatalogueCardHeight)
             .clickableRow(onClick),
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -436,6 +501,8 @@ private fun ToolCategoryCard(
             Text(
                 categoryLabel(category),
                 style = MaterialTheme.typography.titleSmall,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.heightIn(min = 40.dp),
             )
             Text(
@@ -451,12 +518,19 @@ private fun ToolCategoryCard(
 private sealed interface ToolsRow {
     val key: String
 
-    data class Header(val category: ToolCategory) : ToolsRow {
-        override val key: String get() = "tools_header:${category.id}"
+    data class Header(val category: ToolCategory, val occurrence: Int = 0) : ToolsRow {
+        // Ranked order can revisit a category, so the key carries the
+        // occurrence index to stay unique per header (27-F6).
+        override val key: String get() = "tools_header:${category.id}:$occurrence"
     }
 
     data class Tool(val tool: ToolDef) : ToolsRow {
         override val key: String get() = tool.id
+    }
+
+    /** A synthetic destination (scientific / AI), not a registry tool (27-F5). */
+    data class Destination(val destinationId: String) : ToolsRow {
+        override val key: String get() = "destination:$destinationId"
     }
 }
 
@@ -487,28 +561,49 @@ private fun ToolResults(
     query: String,
     onQueryChange: (String) -> Unit,
     onOpenTool: (String) -> Unit,
+    onOpenScientific: () -> Unit,
+    onOpenAi: () -> Unit,
     bottomContentPadding: Dp,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val labels = localizedSearchLabels()
-    val results = remember(query, locale) {
+    // 27-F5: the scientific and AI destinations join the same merged,
+    // ranked search under synthetic ids; their clicks route through the
+    // existing host callbacks instead of onOpenTool.
+    val destinationLabels = destinationSearchLabels()
+    val resultIds = remember(query, locale) {
         LocalizedSearch.search(
             query = query,
             canonicalIds = ToolRegistry.search(query).map { it.id },
-            allIds = ToolRegistry.all.map { it.id },
-            labels = labels,
-        ).mapNotNull(ToolRegistry::byId)
+            allIds = ToolRegistry.all.map { it.id } +
+                listOf(SCIENTIFIC_DESTINATION_ID, AI_DESTINATION_ID),
+            labels = labels + destinationLabels,
+        )
     }
-    // Hoist the group boundaries into keys the lazy list can see. Mutating a
-    // captured "last category" from item content is unreliable during lazy
-    // composition and can duplicate or drop headers. Grouping keeps the order
-    // ToolRegistry.search returned inside each category, and the order of the
-    // categories themselves is the order of their first result.
-    val rows = remember(results) {
+    // 27-F6: keep the ranked order exactly as merged, inserting a header
+    // whenever the category changes (the SearchScreen pattern), instead
+    // of groupBy(category), which demoted higher-ranked tools below every
+    // lower-ranked tool of an earlier category. A category can reappear,
+    // so headers are keyed by occurrence index. A synthetic destination
+    // has no category and resets the run, so the next tool gets a header.
+    val rows = remember(resultIds) {
         buildList<ToolsRow> {
-            results.groupBy { it.category }.forEach { (category, tools) ->
-                add(ToolsRow.Header(category))
-                tools.forEach { add(ToolsRow.Tool(it)) }
+            var lastCategory: ToolCategory? = null
+            val headerOccurrences = mutableMapOf<String, Int>()
+            for (id in resultIds) {
+                if (id == SCIENTIFIC_DESTINATION_ID || id == AI_DESTINATION_ID) {
+                    lastCategory = null
+                    add(ToolsRow.Destination(id))
+                    continue
+                }
+                val tool = ToolRegistry.byId(id) ?: continue
+                if (tool.category != lastCategory) {
+                    lastCategory = tool.category
+                    val occurrence = headerOccurrences.getOrDefault(tool.category.id, 0)
+                    headerOccurrences[tool.category.id] = occurrence + 1
+                    add(ToolsRow.Header(tool.category, occurrence))
+                }
+                add(ToolsRow.Tool(tool))
             }
         }
     }
@@ -595,6 +690,79 @@ private fun ToolResults(
                     modifier = animated.testTag("tools_result_${row.tool.id}"),
                     onClick = { onOpenTool(row.tool.id) },
                 )
+
+                is ToolsRow.Destination -> DestinationResultRow(
+                    destinationId = row.destinationId,
+                    modifier = animated.testTag("tools_result_${row.destinationId}"),
+                    onClick = {
+                        if (row.destinationId == SCIENTIFIC_DESTINATION_ID) {
+                            onOpenScientific()
+                        } else {
+                            onOpenAi()
+                        }
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DestinationResultRow(
+    destinationId: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val isScientific = destinationId == SCIENTIFIC_DESTINATION_ID
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clickableRow(onClick),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        Row(
+            Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ) {
+                Icon(
+                    if (isScientific) Icons.Filled.Functions else Icons.Filled.Psychology,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(8.dp).size(18.dp),
+                )
+            }
+            Column(Modifier.weight(1f)) {
+                Text(
+                    stringResource(
+                        if (isScientific) {
+                            R.string.screen_tools_scientific_title
+                        } else {
+                            R.string.screen_tools_ai_title
+                        },
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    if (isScientific) {
+                        stringResource(R.string.screen_tools_scientific_description)
+                    } else {
+                        stringResource(
+                            R.string.screen_tools_ai_description,
+                            stringResource(R.string.screen_tools_ai_arrow),
+                        )
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -637,6 +805,7 @@ private fun ToolResultRow(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

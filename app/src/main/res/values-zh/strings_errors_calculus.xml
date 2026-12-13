@@ -76,6 +76,7 @@
     <string name="error_calculus_multi_give_two_bounds">请给出两组积分限。</string>
     <string name="error_calculus_multi_give_three_bounds">请给出三组积分限。</string>
     <string name="error_calculus_multi_give_curve">请以参数 t 的两个函数形式给出曲线。</string>
+    <string name="error_calculus_multi_second_variable_unknown">第二个变量“%1$s”不在变量列表 (%2$s) 中。</string>
     <string name="error_calculus_ode_enter_equation">请输入微分方程。</string>
     <string name="error_calculus_ode_equation_too_long">方程过长</string>
     <string name="error_calculus_complex_no_value_at_point">该函数在该点没有取值。</string>
@@ -90,4 +91,5 @@
     <string name="error_calculus_pde_numbers_unacceptable_1d">这些数值不合规。请检查长度、步数和时间。</string>
     <string name="error_calculus_pde_boundary_unreadable">无法读取边界值。</string>
     <string name="error_calculus_pde_numbers_unacceptable_2d">这些数值不合规。请检查正方形的大小和网格点数。</string>
+    <string name="error_calculus_pde_unstable_scheme">此步长下显式格式不稳定：%1$s 超过了稳定性上限 %2$s。%3$s请通过在相同最终时间内使用更多时间步来减小时间步长，然后重试。</string>
 </resources>

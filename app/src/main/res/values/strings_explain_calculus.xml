@@ -210,7 +210,7 @@
     <string name="explain_calculus_pde_1d_condition_1">The initial condition and the two boundary values have to be given.</string>
     <string name="explain_calculus_pde_1d_interpretation">Each row of the picture is the shape of the rod at one moment, and the rows together show how that shape changes.</string>
     <string name="explain_calculus_pde_1d_verification">The boundary values are imposed at every step, so they are satisfied exactly by the numerical solution.</string>
-    <string name="explain_calculus_pde_1d_limitations">This is a numerical approximation with a truncation error of order Δx² in space. It is not the exact solution of the equation.</string>
+    <string name="explain_calculus_pde_1d_limitations">This is a numerical approximation with a truncation error of order Δt in time and Δx² in space (order Δt² in time for the wave equation). It is not the exact solution of the equation.</string>
 
     <!-- PDE: two dimensions -->
     <string name="explain_calculus_pde_2d_definition">Laplace\'s equation says the value is an average of its neighbours, and Poisson\'s equation adds a source term.</string>
@@ -232,11 +232,11 @@
     <string name="explain_calculus_fourier_series_method">Each coefficient is the integral of the function against the basis function, divided by the period. The integrals use a fixed composite Simpson rule with enough panels to resolve the highest harmonic kept.</string>
     <string name="explain_calculus_fourier_series_step_basis">The function is expanded in the basis cos(2πnx/T) and sin(2πnx/T), which repeats with the period T = %1$s.</string>
     <string name="explain_calculus_fourier_series_step_constant">The constant term is</string>
-    <string name="explain_calculus_fourier_series_step_a0">  a₀ = (2/T)·∫ f(x) dx = %1$s</string>
-    <string name="explain_calculus_fourier_series_step_a">  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s</string>
-    <string name="explain_calculus_fourier_series_step_b">  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_a0">"  a₀ = (2/T)·∫ f(x) dx = %1$s"</string>
+    <string name="explain_calculus_fourier_series_step_a">"  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s"</string>
+    <string name="explain_calculus_fourier_series_step_b">"  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s"</string>
     <string name="explain_calculus_fourier_series_step_truncated">The truncated series is</string>
-    <string name="explain_calculus_fourier_series_step_rendered">  %1$s</string>
+    <string name="explain_calculus_fourier_series_step_rendered">"  %1$s"</string>
     <string name="explain_calculus_fourier_series_step_rms">The root-mean-square difference between the function and the truncated series over one period is %1$s.</string>
     <string name="explain_calculus_fourier_series_interpretation">The constant term is the average of the function over one period, and the first harmonic is the biggest swing of the shape. Each further harmonic adds a finer detail.</string>
     <string name="explain_calculus_fourier_series_verification">The difference between the function and the truncated series was measured over one period and is %1$s.</string>
@@ -252,8 +252,8 @@
     <string name="explain_calculus_fourier_transform_condition_2">The number of samples has to be a power of two for the fast algorithm; otherwise the direct transform is used, which gives the same answer.</string>
     <string name="explain_calculus_fourier_transform_method">The transform is computed with the fast algorithm when the number of samples allows it, and with the direct sum otherwise.</string>
     <string name="explain_calculus_fourier_transform_step_samples">The %1$d samples are treated as one period of length %2$s.</string>
-    <string name="explain_calculus_fourier_transform_step_formula">The transform is Xₖ = Σⱼ yⱼ·e^(−2πijk/n), which gives the amplitude and the phase of each frequency.</string>
-    <string name="explain_calculus_fourier_transform_step_largest">The largest bin is bin %1$d, at a frequency of %2$s with a magnitude of %3$s.</string>
+    <string name="explain_calculus_fourier_transform_step_formula">The transform is Xₖ = Σⱼ yⱼ·e^(−2πijk/n), which gives the amplitude and the phase of each frequency. The amplitude is the single-sided amplitude: |X_k|/n at DC and at Nyquist, and 2|X_k|/n elsewhere, so a sinusoid reports its true amplitude.</string>
+    <string name="explain_calculus_fourier_transform_step_largest">The largest bin is bin %1$d, at a frequency of %2$s with an amplitude of %3$s.</string>
     <string name="explain_calculus_fourier_transform_step_spacing">The spacing of the frequency bins is %1$s.</string>
     <string name="explain_calculus_fourier_transform_interpretation">A large amplitude at a particular frequency means the signal has a strong component at that frequency.</string>
     <string name="explain_calculus_fourier_transform_limitations">This is the discrete transform, not the continuous Fourier transform. The samples do not determine the function between them, and the frequency resolution is limited by the length of the record.</string>
@@ -264,7 +264,7 @@
     <string name="explain_calculus_multi_partial_symbol_1">the variable being differentiated</string>
     <string name="explain_calculus_multi_partial_symbol_2">a small change in that variable</string>
     <string name="explain_calculus_multi_partial_condition_0">The function has to be defined in a neighbourhood of the point.</string>
-    <string name="explain_calculus_multi_partial_condition_1">The other variables are held fixed, so the answer is a function of the variable being differentiated alone.</string>
+    <string name="explain_calculus_multi_partial_condition_1">The other variables are held fixed, so the result may still depend on the other variables.</string>
     <string name="explain_calculus_multi_partial_method">The engine differentiates the expression tree with the variable being differentiated set to one and the others set to zero, which is exactly the rule for a partial derivative.</string>
     <string name="explain_calculus_multi_partial_step_hold_single">The partial derivative with respect to %1$s is taken by holding the other variable still.</string>
     <string name="explain_calculus_multi_partial_step_hold_plural">The partial derivative with respect to %1$s is taken by holding the other variables still.</string>
@@ -272,6 +272,21 @@
     <string name="explain_calculus_multi_partial_interpretation">The result says how fast f changes with %1$s alone, with the other variables frozen.</string>
     <string name="explain_calculus_multi_partial_verification">The derivative was evaluated at %1$s.</string>
     <string name="explain_calculus_multi_partial_limitations">The result is exact where the function is a combination of the operations the engine can differentiate. A function the engine cannot differentiate symbolically is reported as such rather than guessed at.</string>
+
+    <string name="explain_calculus_multi_partial_mixed_definition">A mixed partial derivative measures how the rate of change with respect to one variable itself changes with another variable.</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_0">the function</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_1">the first variable being differentiated</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_2">the second variable being differentiated</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_3">a small change in that variable</string>
+    <string name="explain_calculus_multi_partial_mixed_condition_0">The function has to be defined in a neighbourhood of the point.</string>
+    <string name="explain_calculus_multi_partial_mixed_condition_1">The other variables are held fixed at each stage, so the result may still depend on the other variables.</string>
+    <string name="explain_calculus_multi_partial_mixed_method">The engine differentiates the expression tree with respect to %1$s first and then with respect to %2$s, holding the other variables still at each stage.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_mixed_hold">The mixed partial derivative is taken first with respect to %1$s, holding the other variables still, and then with respect to %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_mixed_hold_repeated">The mixed partial derivative is taken first with respect to %1$s %2$d times, holding the other variables still, and then once with respect to %3$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_value">At %1$s the value is %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_interpretation">The result says how fast the rate of change with respect to %1$s itself changes with %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_verification">The derivative was evaluated at %1$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_limitations">The result is exact where the function is a combination of the operations the engine can differentiate. A function the engine cannot differentiate symbolically is reported as such rather than guessed at.</string>
 
     <!-- Multivariable: gradient -->
     <string name="explain_calculus_multi_gradient_definition">The gradient collects the partial derivatives into one vector. Its direction is the direction in which the function grows fastest, and its length says how fast.</string>
@@ -368,6 +383,22 @@
     <string name="explain_calculus_multi_critical_verification_none">The search found no critical point in the region, which is a statement about the region only.</string>
     <string name="explain_calculus_multi_critical_verification_classified">Each point was classified from the Hessian evaluated at that point.</string>
     <string name="explain_calculus_multi_critical_limitations">The scan can miss a critical point that the grid does not land near, so the region should be chosen carefully. When the Hessian test is inconclusive the point is reported as inconclusive.</string>
+
+    <string name="explain_calculus_multi_critical_step_point_minimum">%1$s(%2$s) with f = %3$s — local minimum</string>
+    <string name="explain_calculus_multi_critical_step_point_maximum">%1$s(%2$s) with f = %3$s — local maximum</string>
+    <string name="explain_calculus_multi_critical_step_point_saddle">%1$s(%2$s) with f = %3$s — saddle point</string>
+    <string name="explain_calculus_multi_critical_step_point_inconclusive">%1$s(%2$s) with f = %3$s — inconclusive</string>
+    <string name="explain_calculus_multi_critical_step_point_degenerate">%1$s(%2$s) with f = %3$s — degenerate critical point</string>
+    <string name="explain_calculus_multi_critical_step_reason_minimum">%1$sThe determinant is positive and the trace is positive, so the Hessian is positive definite and the point is a local minimum.</string>
+    <string name="explain_calculus_multi_critical_step_reason_maximum">%1$sThe determinant is positive and the trace is negative, so the Hessian is negative definite and the point is a local maximum.</string>
+    <string name="explain_calculus_multi_critical_step_reason_saddle">%1$sThe determinant of the Hessian is negative, so the Hessian is indefinite and the point is a saddle point.</string>
+    <string name="explain_calculus_multi_critical_step_reason_inconclusive">%1$sThe determinant of the Hessian is zero, so the second-derivative test says nothing about this point. A higher-order test would be needed.</string>
+    <string name="explain_calculus_multi_critical_row_minimum">(%1$s), f = %2$s — Local minimum</string>
+    <string name="explain_calculus_multi_critical_row_maximum">(%1$s), f = %2$s — Local maximum</string>
+    <string name="explain_calculus_multi_critical_row_saddle">(%1$s), f = %2$s — Saddle point</string>
+    <string name="explain_calculus_multi_critical_row_inconclusive">(%1$s), f = %2$s — Inconclusive</string>
+    <string name="explain_calculus_multi_critical_row_degenerate">(%1$s), f = %2$s — Degenerate critical point</string>
+    <string name="explain_calculus_multi_critical_row_empty">No critical point found</string>
 
     <!-- Multivariable: double integral -->
     <string name="explain_calculus_multi_double_integral_definition">A double integral adds up the values of a function over a region, with the area of each little piece as its weight.</string>
@@ -497,7 +528,7 @@
     <string name="explain_calculus_ode_numerical_step_first">The first step, from x = %1$s with y = %2$s:</string>
     <string name="explain_calculus_ode_numerical_step_k1">%1$sk₁ = f(%2$s, %3$s) = %4$s</string>
     <string name="explain_calculus_ode_numerical_step_euler_y1">%1$sy₁ = %2$s + %3$s·%4$s = %5$s</string>
-    <string name="explain_calculus_ode_numerical_step_predicted">  predicted y = %1$s gives k₂ = %2$s</string>
+    <string name="explain_calculus_ode_numerical_step_predicted">"  predicted y = %1$s gives k₂ = %2$s"</string>
     <string name="explain_calculus_ode_numerical_step_heun_y1">%1$sy₁ = %2$s + %3$s·(%4$s + %5$s)/2 = %6$s</string>
     <string name="explain_calculus_ode_numerical_step_rk4_k">%1$sk₁ = %2$s, k₂ = %3$s, k₃ = %4$s, k₄ = %5$s</string>
     <string name="explain_calculus_ode_numerical_step_rk4_y1">%1$sy₁ = %2$s + %3$s/6·(k₁ + 2k₂ + 2k₃ + k₄) = %4$s</string>

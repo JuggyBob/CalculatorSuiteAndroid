@@ -112,6 +112,18 @@ class ElectricalExtrasTest {
         assertTrue("the reason is given: $message", message.contains("at least three"))
     }
 
+    @Test fun theClosestStandardValueRowShowsTheBandValueNotTheInput() {
+        val result = value(ElectricalExtras.toBands(dec("1049")))
+        assertEquals("the bands read back as 1000", "1000 Ω", row(result, "Value"))
+        assertEquals(
+            "the closest standard value is the band value",
+            "1000 Ω",
+            row(result, "Closest standard value"),
+        )
+        val carried = value(ElectricalExtras.toBands(dec("99.6")))
+        assertEquals("99.6 rounds to the 100 ohm bands", "100 Ω", row(carried, "Closest standard value"))
+    }
+
     @Test fun theBandsOfAValueAreWritten() {
         val result = value(ElectricalExtras.toBands(dec("4700")))
         assertEquals("the value is named", "4700 Ω", result.headline)
@@ -279,6 +291,37 @@ class ElectricalExtrasTest {
             assertTrue("expected a finite-input error, was $result", result is CalcResult.Err)
             assertEquals(ErrorKind.InvalidInput, (result as CalcResult.Err).error.kind)
         }
+    }
+
+    @Test fun aPurelyResistiveAcCircuitIsInPhase() {
+        val result = value(
+            ElectricalExtras.ac(dec("50"), dec("230"), dec("100"), null, null),
+        )
+        val phase = result.steps.first { it.title == "The phase of the current" }
+        assertTrue(
+            "pure resistance is in phase: " + phase.note,
+            phase.note!!.contains("in phase"),
+        )
+        val inductive = value(
+            ElectricalExtras.ac(dec("50"), dec("230"), dec("100"), dec("0.1"), null),
+        )
+        assertTrue(
+            inductive.steps.first { it.title == "The phase of the current" }.note!!.contains("lags"),
+        )
+        val capacitive = value(
+            ElectricalExtras.ac(dec("50"), dec("230"), dec("100"), null, dec("0.001")),
+        )
+        assertTrue(
+            capacitive.steps.first { it.title == "The phase of the current" }.note!!.contains("leads"),
+        )
+    }
+
+    @Test fun aHugeAcResistanceDoesNotOverflowTheImpedance() {
+        // hypot(1e200, 0) is a finite 1e200; squaring first overflowed.
+        val result = value(
+            ElectricalExtras.ac(dec("50"), dec("230"), dec("1e200"), null, null),
+        )
+        assertEquals("the impedance is named", "1.000000E+200 Ω", row(result, "Impedance"))
     }
 
     @Test fun extrasRefuseOverflowingIntermediateResults() {

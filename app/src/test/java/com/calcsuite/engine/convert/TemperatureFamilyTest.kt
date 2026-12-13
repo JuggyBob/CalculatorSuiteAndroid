@@ -125,7 +125,23 @@ class TemperatureFamilyTest {
     }
 
     @Test
+    fun rankineConvertsToKelvin() {
+        assertClose("373.15", TemperatureFamily.convert(BigDecimal("671.67"), "R", "K").valueOrNull()!!, "1e-9")
+        assertClose("212", TemperatureFamily.convert(BigDecimal("671.67"), "R", "F").valueOrNull()!!, "1e-9")
+    }
+
+    @Test
+    fun zeroRankineIsAbsoluteZero() {
+        assertExact("0", TemperatureFamily.convert(BigDecimal.ZERO, "R", "K").valueOrNull()!!)
+    }
+
+    @Test
+    fun negativeRankineIsRejected() {
+        assertTrue(TemperatureFamily.convert(BigDecimal("-1"), "R", "K") is CalcResult.Err)
+    }
+
+    @Test
     fun unknownUnitIsRejected() {
-        assertTrue(TemperatureFamily.convert(BigDecimal.ONE, "C", "R") is CalcResult.Err)
+        assertTrue(TemperatureFamily.convert(BigDecimal.ONE, "C", "X") is CalcResult.Err)
     }
 }

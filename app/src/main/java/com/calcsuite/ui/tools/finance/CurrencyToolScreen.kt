@@ -53,6 +53,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.FinanceExplanationProse
 import com.calcsuite.ui.i18n.localizedCurrencyName
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -92,9 +93,9 @@ fun CurrencyToolScreen(args: ToolArgs) {
     val repository = LocalApp.current.currency
     val scope = rememberCoroutineScope()
 
-    var amount by rememberSaveable { mutableStateOf("1") }
-    var fromCode by rememberSaveable { mutableStateOf("USD") }
-    var toCode by rememberSaveable { mutableStateOf("EUR") }
+    var amount by rememberSaveable { mutableStateOf(args.prefill("amount") ?: "1") }
+    var fromCode by rememberSaveable { mutableStateOf(args.prefill("fromCode") ?: "USD") }
+    var toCode by rememberSaveable { mutableStateOf(args.prefill("toCode") ?: "EUR") }
 
     val cached by repository.cached.collectAsState(initial = null)
     var snapshot by remember { mutableStateOf<RatesSnapshot?>(null) }
@@ -259,9 +260,14 @@ fun CurrencyToolScreen(args: ToolArgs) {
             copyValue = value?.exactResult?.let { Num.formatForCopy(it) },
             onSave = value?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         "${Num.formatForCopy(it.amount)} ${it.from.code} → ${it.to.code}",
                         "${fmt.num(it.displayResult, precision = maxOf(fmt.precision, 10))} ${it.to.code}",
+                        mapOf(
+                            "amount" to amount,
+                            "fromCode" to fromCode,
+                            "toCode" to toCode,
+                        ),
                     )
                 }
             },

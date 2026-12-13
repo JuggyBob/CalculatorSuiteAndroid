@@ -33,4 +33,7 @@
     <string name="explain_datetime_age_formula">Genaues Alter = abgeschlossene Jahre, Monate und Tage zwischen den beiden Datumsangaben\nGesamtwerte = exakt verstrichene Tage / Wochen / Monate</string>
     <string name="explain_datetime_interval_formula">Kalenderintervall = ganze Jahre / Monate / Tage zwischen den Datumsangaben\nInsgesamt verstrichen = exakte Tage / Stunden / Minuten / Sekunden</string>
     <string name="explain_datetime_datemath_formula">Kalender: zuerst Jahre/Monate addieren, dann Wochen/Tage/Uhrzeit\nTag/Monat-Begrenzung: min(Tag, letzter Tag des Zielmonats)</string>
+    <string name="explain_datetime_month_end_note">Monate werden nach dem Kalendertag gezählt: Ein Monat, der am 29., 30. oder 31. beginnt, ist erst abgeschlossen, wenn dieser Kalendertag wieder erreicht ist, sodass der 31. Januar bis zum 28. Februar 0 abgeschlossene Monate (28 Tage) sind.</string>
+    <string name="explain_datetime_interval_note_dst">Zeiten werden als lokale Uhrzeiten ohne Zeitzone behandelt, sodass eine Sommerzeitumstellung innerhalb des Intervalls nicht angewendet wird (ein Frühlingstag zählt als 24 Stunden, nicht 23).</string>
+    <string name="explain_datetime_datemath_note_start_gap">Die lokale Startzeit %1$s existiert in %2$s während der Frühjahrsumstellung nicht; sie wurde bei der Berechnung des verstrichenen und des festen Vergleichs nach vorne aufgelöst.</string>
 </resources>

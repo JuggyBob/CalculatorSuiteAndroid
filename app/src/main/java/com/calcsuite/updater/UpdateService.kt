@@ -29,8 +29,14 @@ sealed interface UpdateCheck {
      */
     data class NoInstallableAsset(val release: ReleaseInfo) : UpdateCheck
 
-    /** The check could not be finished. The message says why. */
-    data class Unreadable(val message: String) : UpdateCheck
+    /**
+     * The check could not be finished. The message says why.
+     *
+     * [release] is the release that was read when it is known (28-F8), so
+     * the screen can still offer its release page; it is null when the
+     * failure happened before any release was read.
+     */
+    data class Unreadable(val message: String, val release: ReleaseInfo? = null) : UpdateCheck
 }
 
 /**
@@ -47,12 +53,20 @@ class UpdateService(private val source: ReleaseSource) {
     suspend fun check(installed: AppVersion): UpdateCheck {
         val release = try {
             source.latestRelease()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: ReleaseUnavailableException) {
             return UpdateCheck.Unreadable(e.message ?: "The newest release could not be read.")
+        } catch (e: Exception) {
+            // 28-F5: a source that fails before wrapping its error (for
+            // example while opening the connection) must fail safe here,
+            // not escape into the caller as an uncaught exception.
+            return UpdateCheck.Unreadable("The newest release could not be read.")
         }
         val version = release.version
             ?: return UpdateCheck.Unreadable(
                 "The version of the newest release could not be read. Open the release page to see it.",
+                release,
             )
         if (version <= installed) return UpdateCheck.UpToDate(installed, release)
         val asset = release.preferredApk()
@@ -128,17 +142,22 @@ class ApkDownloader(private val folder: File) {
             if (!SafeLinks.isAllowedReleaseHost(asset.downloadUrl)) {
                 throw DownloadFailure("The download does not come from GitHub.")
             }
-            val connection = (URL(asset.downloadUrl).openConnection() as HttpURLConnection).apply {
-                requestMethod = "GET"
-                connectTimeout = 20_000
-                readTimeout = 30_000
-                setRequestProperty("User-Agent", "CalcSuite-Android")
-            }
+            // 28-F5: connection creation sits inside the try below, so a URL
+            // or openConnection failure before the guarded region is mapped
+            // to a DownloadFailure instead of escaping unwrapped.
+            var connection: HttpURLConnection? = null
             try {
-                val status = connection.responseCode
+                val conn = (URL(asset.downloadUrl).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 20_000
+                    readTimeout = 30_000
+                    setRequestProperty("User-Agent", "CalcSuite-Android")
+                }
+                connection = conn
+                val status = conn.responseCode
                 // responseCode follows redirects; refuse a redirected address
                 // that is no longer one of GitHub's hosts.
-                if (!SafeLinks.isAllowedReleaseHost(connection.url.toString())) {
+                if (!SafeLinks.isAllowedReleaseHost(conn.url.toString())) {
                     throw DownloadFailure("The download was redirected away from GitHub.")
                 }
                 if (status !in 200..299) {
@@ -146,11 +165,11 @@ class ApkDownloader(private val folder: File) {
                         "The download could not be started (the server answered with $status).",
                     )
                 }
-                val total = connection.contentLengthLong
+                val total = conn.contentLengthLong
                 if (total > MAX_DOWNLOAD_BYTES) {
                     throw DownloadFailure("The download is too large to save on this phone.")
                 }
-                connection.inputStream.use { input ->
+                conn.inputStream.use { input ->
                     partial.outputStream().use { output ->
                         val chunk = ByteArray(64 * 1024)
                         var written = 0L
@@ -220,8 +239,15 @@ class ApkDownloader(private val folder: File) {
             } catch (e: IOException) {
                 partial.delete()
                 throw DownloadFailure("The download failed. Try again.")
+            } catch (e: Exception) {
+                // 28-F5: anything else thrown while opening the connection
+                // (a non-HTTP connection, a malformed address that slipped
+                // past the host check) also becomes a plain download
+                // failure the caller already handles.
+                partial.delete()
+                throw DownloadFailure("The download failed. Try again.")
             } finally {
-                connection.disconnect()
+                connection?.disconnect()
             }
         }
 

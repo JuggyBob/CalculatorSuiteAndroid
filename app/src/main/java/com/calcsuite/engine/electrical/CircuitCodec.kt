@@ -30,6 +30,13 @@ object CircuitCodec {
     /** The largest number of route points persisted across a circuit. */
     const val MAX_TOTAL_ROUTE_POINTS = WireRouting.MAX_TOTAL_ROUTE_POINTS
 
+    /**
+     * The largest encoded text this format will read, mirroring the
+     * persistence layer's 200,000-character cap without coupling the codec
+     * to it (the same pattern as MAX_COMPONENTS above).
+     */
+    const val MAX_ENCODED_LENGTH = 200_000
+
     /** The largest absolute scale of a number this format will read. */
     private const val MAX_ABS_SCALE = 10_000
 
@@ -83,6 +90,7 @@ object CircuitCodec {
 
     /** The circuit, read back from version 1 or version 2 text. */
     fun decode(text: String): Circuit? {
+        if (text.length > MAX_ENCODED_LENGTH) return null
         if (text.isBlank()) return null
         val lines = text.lines().filter { it.isNotBlank() }
         if (lines.isEmpty()) return null
@@ -91,6 +99,10 @@ object CircuitCodec {
 
         val components = mutableListOf<CircuitComponent>()
         val wires = mutableListOf<CircuitWire>()
+        // One shared id space for parts and wires, as CircuitIntegrity
+        // enforces: a duplicated or blank id in a hand-damaged save is
+        // refused whole rather than restored into a merged editor state.
+        val ids = HashSet<String>()
         var totalRoutePoints = 0
         for (line in lines.drop(1)) {
             val parts = split(line)
@@ -130,12 +142,16 @@ object CircuitCodec {
                     val y = parts[5].decodeFiniteDoubleOrNull() ?: return null
                     val rotationDegrees = if (version == 1) {
                         // Preserve the v1 reader's historical fallback for a
-                        // missing/legacy malformed quarter-turn field.
+                        // missing/legacy malformed quarter-turn field. Counts
+                        // outside one turn (e.g. 4) normalize into [0, 360)
+                        // instead of migrating to a rotation the integrity
+                        // check then rejects.
                         val quarterTurns = parts[6].toIntOrNull() ?: 0
-                        quarterTurns.toDouble() * 90.0
+                        (((quarterTurns % 4) + 4) % 4).toDouble() * 90.0
                     } else {
                         parts[6].decodeFiniteDoubleOrNull() ?: return null
                     }
+                    if (rotationDegrees < 0.0 || rotationDegrees >= 360.0) return null
                     val switchClosed = if (version == 1) {
                         // Preserve the v1 reader's historical fallback for an
                         // absent/legacy malformed switch-state field.
@@ -143,6 +159,7 @@ object CircuitCodec {
                     } else {
                         parts[10].toBooleanStrictOrNull() ?: return null
                     }
+                    if (parts[1].isBlank() || !ids.add(parts[1])) return null
                     components.add(
                         CircuitComponent(
                             id = parts[1],
@@ -177,6 +194,7 @@ object CircuitCodec {
                     if (!route.valid) return null
                     totalRoutePoints += route.value?.points?.size ?: 0
                     if (totalRoutePoints > MAX_TOTAL_ROUTE_POINTS) return null
+                    if (parts[1].isBlank() || !ids.add(parts[1])) return null
                     wires.add(
                         CircuitWire(
                             id = parts[1],
@@ -188,6 +206,17 @@ object CircuitCodec {
                 }
                 else -> return null
             }
+        }
+        // Every wire endpoint must name a parsed component and one of its
+        // terminals; a dangling reference or an out-of-range terminal index
+        // is a damaged save, refused whole (the solver would reject it too,
+        // but the canvas layer must never see it first).
+        val byId = components.associateBy { it.id }
+        for (wire in wires) {
+            val fromComponent = byId[wire.from.componentId] ?: return null
+            val toComponent = byId[wire.to.componentId] ?: return null
+            if (wire.from.index !in 0 until fromComponent.terminalCount) return null
+            if (wire.to.index !in 0 until toComponent.terminalCount) return null
         }
         return Circuit(components = components, wires = wires)
     }
@@ -236,6 +265,7 @@ object CircuitCodec {
         text.replace(ESCAPE.toString(), "$ESCAPE$ESCAPE")
             .replace(FIELD.toString(), "$ESCAPE" + "p")
             .replace("\n", "$ESCAPE" + "n")
+            .replace("\r", "$ESCAPE" + "r")
 
     /** Splits a line into its parts, keeping the separators that were escaped. */
     private fun split(line: String): List<String> {
@@ -251,6 +281,7 @@ object CircuitCodec {
                         when (next) {
                             'p' -> FIELD.toString()
                             'n' -> "\n"
+                            'r' -> "\r"
                             ESCAPE -> ESCAPE.toString()
                             else -> next.toString()
                         },

@@ -15,6 +15,7 @@
     <!-- Kochen. -->
     <string name="error_convert_cooking_cross_dimension">Für die Umrechnung zwischen Volumen und Masse ist die Dichte der Zutat erforderlich</string>
     <string name="error_convert_cooking_density_not_positive">Die Dichte muss größer als null sein</string>
+    <string name="error_convert_cooking_amount_negative">Die Menge darf nicht negativ sein</string>
 
     <!-- Kraftstoffverbrauch. -->
     <string name="error_convert_fuel_zero_l_per_100km">Ein Verbrauch von null kann nicht umgerechnet werden; 0 L/100 km würde bedeuten, dass nie Kraftstoff benötigt wird</string>
@@ -86,4 +87,7 @@
     <string name="error_convert_flow_unknown_volume_unit">Unbekannte Volumeneinheit</string>
     <string name="error_convert_flow_volume_negative">Das Volumen darf nicht negativ sein</string>
     <string name="error_convert_flow_rate_not_positive">Der Durchfluss muss größer als null sein</string>
+    <string name="error_convert_programmer_empty">Geben Sie einen Ausdruck ein</string>
+    <string name="error_convert_programmer_division_by_zero">Division durch null</string>
+    <string name="error_convert_programmer_invalid_expression">Ungültiger Ausdruck: %1$s</string>
 </resources>

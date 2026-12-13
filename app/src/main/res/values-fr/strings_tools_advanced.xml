@@ -129,7 +129,7 @@
     <string name="tools_advanced_topology_result_isolated_points">Ses points isolés</string>
     <string name="tools_advanced_topology_result_limit_points">Ses points d\'accumulation</string>
     <string name="tools_advanced_topology_section_on_line">Sur la droite</string>
-    <string name="tools_advanced_topology_line_legend">La barre épaisse représente l\'ensemble, les points pleins l\'intérieur et les anneaux creux la frontière.</string>
+    <string name="tools_advanced_topology_line_legend">La barre épaisse représente l\'ensemble. Un point plein est une extrémité incluse, un anneau creux est une extrémité exclue.</string>
     <string name="tools_advanced_topology_label_point_neighbourhood">Point : les points de son plus petit voisinage ouvert</string>
     <string name="tools_advanced_topology_note_finite_space_format">Saisissez chaque point, un deux-points, puis les points de son plus petit voisinage ouvert, séparés par des points-virgules. Au plus %1$d points sont acceptés, car toute union de voisinages doit être énumérée.</string>
     <string name="tools_advanced_topology_error_too_many_points">Cet espace a %1$d points. Retirez-en %2$d pour qu\'il n\'en reste au plus %3$d.</string>
@@ -146,8 +146,14 @@
     <string name="tools_advanced_topology_caption_plane">dans ℝ², avec la topologie usuelle</string>
     <string name="tools_advanced_topology_result_area">Son aire</string>
     <string name="tools_advanced_topology_section_in_plane">Dans le plan</string>
-    <string name="tools_advanced_topology_plane_legend">Le disque plein est la région et l\'anneau qui l\'entoure est sa frontière.</string>
+    <string name="tools_advanced_topology_plane_legend">La forme pleine est la région. Une bordure pleine est une frontière incluse, une bordure en tirets est une frontière non incluse. Un demi-plan ne remplit que sa moitié.</string>
     <string name="tools_advanced_topology_label_from">De</string>
     <string name="tools_advanced_topology_label_to">À</string>
     <string name="tools_advanced_topology_label_map">L\'application</string>
+    <string name="tools_advanced_programmer_expression">Expression</string>
+    <string name="tools_advanced_programmer_base">Base</string>
+    <string name="tools_advanced_programmer_word_size">Taille de mot</string>
+    <string name="tools_advanced_programmer_result_in">Résultat en %1$s</string>
+    <string name="tools_advanced_programmer_all_bases">Toutes les bases</string>
+    <string name="tools_advanced_programmer_signed_decimal">Décimal signé</string>
 </resources>

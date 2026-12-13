@@ -82,6 +82,7 @@ object EngineErrorKeysCalculus {
     const val MULTI_GIVE_TWO_BOUNDS = "error_calculus_multi_give_two_bounds"
     const val MULTI_GIVE_THREE_BOUNDS = "error_calculus_multi_give_three_bounds"
     const val MULTI_GIVE_CURVE = "error_calculus_multi_give_curve"
+    const val MULTI_SECOND_VARIABLE_UNKNOWN = "error_calculus_multi_second_variable_unknown"
     const val ODE_ENTER_EQUATION = "error_calculus_ode_enter_equation"
     const val ODE_EQUATION_TOO_LONG = "error_calculus_ode_equation_too_long"
     const val COMPLEX_NO_VALUE_AT_POINT = "error_calculus_complex_no_value_at_point"
@@ -94,4 +95,5 @@ object EngineErrorKeysCalculus {
     const val PDE_NUMBERS_UNACCEPTABLE_1D = "error_calculus_pde_numbers_unacceptable_1d"
     const val PDE_BOUNDARY_UNREADABLE = "error_calculus_pde_boundary_unreadable"
     const val PDE_NUMBERS_UNACCEPTABLE_2D = "error_calculus_pde_numbers_unacceptable_2d"
+    const val PDE_UNSTABLE_SCHEME = "error_calculus_pde_unstable_scheme"
 }

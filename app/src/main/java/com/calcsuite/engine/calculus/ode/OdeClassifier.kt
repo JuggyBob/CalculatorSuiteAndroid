@@ -30,7 +30,9 @@ object OdeClassifier {
 
         // The characteristic equation describes the homogeneous part, so the
         // forcing term must not bring y back in.
-        val hasConstantCoefficients = (1..order).all { k ->
+        // 08-7: the y coefficient (k = 0) counts too; skipping it called
+        // y'' + x*y = 1 constant-coefficient.
+        val hasConstantCoefficients = (0..order).all { k ->
             // A missing coefficient is zero, which is a constant.
             val c = ode.coefficient(k) ?: return@all true
             OdeParser.numericValue(c) != null
@@ -149,13 +151,20 @@ object OdeClassifier {
      */
     fun detectHomogeneousFirstOrder(ode: ParsedOde): Boolean {
         if (ode.order != 1) return false
-        val a0 = ode.coefficient(0) ?: return false
-        val a0Value = OdeParser.numberValue(a0) ?: return false
+        // 08-5: in the normal form dy/dx = ... there is no y term on the
+        // left, so an absent a0 means a0 = 0 rather than "not applicable".
+        // A present but non-constant a0 (or a non-constant a1) still rules
+        // this method out, which numericValue returning null captures.
+        val a0 = ode.coefficient(0)
+        val a0Value = if (a0 == null) 0.0 else OdeParser.numericValue(a0) ?: return false
         if (a0Value != 0.0) return false
         val a1 = ode.coefficient(1) ?: return false
-        val a1Value = OdeParser.numberValue(a1) ?: return false
+        val a1Value = OdeParser.numericValue(a1) ?: return false
         if (a1Value == 0.0) return false
-        val rhs = ode.rhs
+        // The equation in the form y' = ... is what has to be a function of
+        // the ratio alone, so look at the normalised right-hand side. This
+        // also keeps a non-unit a1 from distorting the test.
+        val rhs = ode.normalisedRhs
         // The ratio is the only combination of x and y the right-hand side may
         // use, so it must mention y and x together and nothing else.
         val variables = OdeParser.variables(rhs)
@@ -163,16 +172,45 @@ object OdeClassifier {
         if (plain.size != 2) return false
         if (!plain.contains(ode.dependent.lowercase())) return false
         if (!plain.contains(ode.independent.lowercase())) return false
-        // Both must appear only as a ratio: check that the tree is a function of
-        // y/x by confirming that x and y always occur together.
+        // Both must appear only as a ratio: check that the tree is built from
+        // y/x subterms (08-5), not merely that x and y both occur somewhere.
         return mentionsOnlyRatio(rhs, ode.independent, ode.dependent)
     }
 
-    /** True when x and y only ever occur together, as y/x. */
+    /**
+     * True when the tree is a function of the ratio y/x alone: every
+     * occurrence of x or y sits inside a y/x (or x/y) subterm, or in a
+     * matching pair of powers such as y^k/x^k. A bare x or y anywhere
+     * outside such a subterm makes the whole tree not a function of the
+     * ratio, so e.g. x + y is rejected.
+     */
     private fun mentionsOnlyRatio(node: Node, x: String, y: String): Boolean {
-        val variables = OdeParser.variables(node)
-        val plain = variables.filter { !it.startsWith(OdeParser.DERIVATIVE_PREFIX) }
-        return plain.size == 2 && plain.contains(x.lowercase()) && plain.contains(y.lowercase())
+        fun isVar(candidate: Node, name: String): Boolean =
+            candidate is Node.Var && candidate.name.equals(name, ignoreCase = true)
+        fun isRatio(candidate: Node): Boolean = candidate is Node.Div &&
+            ((isVar(candidate.a, y) && isVar(candidate.b, x)) ||
+                (isVar(candidate.a, x) && isVar(candidate.b, y)))
+        fun isSamePowerRatio(candidate: Node): Boolean {
+            if (candidate !is Node.Div) return false
+            val numerator = candidate.a as? Node.Pow ?: return false
+            val denominator = candidate.b as? Node.Pow ?: return false
+            val exponent = (numerator.b as? Node.Num)?.value ?: return false
+            if (exponent != (denominator.b as? Node.Num)?.value) return false
+            return (isVar(numerator.a, y) && isVar(denominator.a, x)) ||
+                (isVar(numerator.a, x) && isVar(denominator.a, y))
+        }
+        return when (node) {
+            is Node.Num, is Node.Const -> true
+            is Node.Var -> false
+            is Node.Neg -> mentionsOnlyRatio(node.a, x, y)
+            is Node.Add -> mentionsOnlyRatio(node.a, x, y) && mentionsOnlyRatio(node.b, x, y)
+            is Node.Sub -> mentionsOnlyRatio(node.a, x, y) && mentionsOnlyRatio(node.b, x, y)
+            is Node.Mul -> mentionsOnlyRatio(node.a, x, y) && mentionsOnlyRatio(node.b, x, y)
+            is Node.Div -> isRatio(node) || isSamePowerRatio(node) ||
+                (mentionsOnlyRatio(node.a, x, y) && mentionsOnlyRatio(node.b, x, y))
+            is Node.Pow -> mentionsOnlyRatio(node.a, x, y) && mentionsOnlyRatio(node.b, x, y)
+            is Node.Fun -> node.args.all { mentionsOnlyRatio(it, x, y) }
+        }
     }
 
     /** The partial derivative of a tree with respect to a variable. */
@@ -192,12 +230,35 @@ object OdeClassifier {
     }
 
     private fun numericallyEqual(a: Node, b: Node): Boolean {
-        for (x in listOf(0.37, 1.0, 2.0, -1.25)) {
-            val va = com.calcsuite.engine.calculus.Evaluator.eval(a, mapOf("x" to x)).valueOrNull()
-            val vb = com.calcsuite.engine.calculus.Evaluator.eval(b, mapOf("x" to x)).valueOrNull()
+        // 08-6: sample every variable the trees actually mention (the old
+        // sampler bound only a literal "x", so partials in y never evaluated
+        // and the loop fell through to a vacuous true), and require at
+        // least one successful comparison before calling the trees equal.
+        val names = (OdeParser.variables(a) + OdeParser.variables(b))
+            .filterNot { it.startsWith(OdeParser.DERIVATIVE_PREFIX) }
+            .sorted()
+        val samples = listOf(
+            0.37 to 1.3,
+            1.0 to 2.0,
+            2.0 to -0.7,
+            -1.25 to 0.9,
+            0.5 to -1.7,
+        )
+        var compared = 0
+        for ((first, second) in samples) {
+            val env = if (names.isEmpty()) {
+                emptyMap()
+            } else {
+                names.mapIndexed { index, name ->
+                    name to if (index % 2 == 0) first else second
+                }.toMap()
+            }
+            val va = com.calcsuite.engine.calculus.Evaluator.eval(a, env).valueOrNull()
+            val vb = com.calcsuite.engine.calculus.Evaluator.eval(b, env).valueOrNull()
             if (va == null || vb == null) continue
+            compared++
             if (abs(va - vb) > 1e-9 * maxOf(1.0, abs(va))) return false
         }
-        return true
+        return compared > 0
     }
 }

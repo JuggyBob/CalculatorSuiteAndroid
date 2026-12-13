@@ -3,11 +3,14 @@ package com.calcsuite.ui.tools.finance
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -34,6 +37,7 @@ import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedRounding
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import java.math.BigDecimal
 
 /**
@@ -50,12 +54,12 @@ fun TipToolScreen(args: ToolArgs) {
     val copyTaxLabel = stringResource(R.string.tools_finance_tax_tax)
     val copyTipLabel = stringResource(R.string.tools_finance_tip_tip)
 
-    var bill by rememberSaveable { mutableStateOf("100") }
-    var tax by rememberSaveable { mutableStateOf("") }
-    var tipPct by rememberSaveable { mutableStateOf("15") }
-    var people by rememberSaveable { mutableStateOf("1") }
-    var tipOnPreTax by rememberSaveable { mutableStateOf(true) }
-    var roundingId by rememberSaveable { mutableStateOf(TipEngine.RoundingOption.NONE.id) }
+    var bill by rememberSaveable { mutableStateOf(args.prefill("bill") ?: "100") }
+    var tax by rememberSaveable { mutableStateOf(args.prefill("tax") ?: "") }
+    var tipPct by rememberSaveable { mutableStateOf(args.prefill("tipPct") ?: "15") }
+    var people by rememberSaveable { mutableStateOf(args.prefill("people") ?: "1") }
+    var tipOnPreTax by rememberSaveable { mutableStateOf(args.prefill("tipOnPreTax")?.toBooleanStrictOrNull() ?: true) }
+    var roundingId by rememberSaveable { mutableStateOf(args.prefill("roundingId") ?: TipEngine.RoundingOption.NONE.id) }
 
     val billValue = Num.parseOrNull(bill)
     val taxValue = if (tax.isBlank()) BigDecimal.ZERO else Num.parseOrNull(tax)
@@ -211,9 +215,17 @@ fun TipToolScreen(args: ToolArgs) {
             copyValue = value?.let { Num.formatForCopy(it.total) },
             onSave = value?.let { saved ->
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         savedTitle,
                         fmt.num(saved.total, precision = maxOf(fmt.precision, 10)),
+                        mapOf(
+                            "bill" to bill,
+                            "tax" to tax,
+                            "tipPct" to tipPct,
+                            "people" to people,
+                            "tipOnPreTax" to tipOnPreTax.toString(),
+                            "roundingId" to roundingId,
+                        ),
                     )
                 }
             },
@@ -285,12 +297,41 @@ fun TipToolScreen(args: ToolArgs) {
                 SectionCard(
                     title = stringResource(R.string.tools_finance_tip_split_title, value.shares.size),
                 ) {
+                    // Above MAX_DETAILED_PEOPLE the summary rows carry the
+                    // grouped distinct amounts (a largest-remainder split has
+                    // at most two) and the person rows are capped, instead of
+                    // composing one row and one mega joined string per person.
+                    // The grouped strings are memoised on the result so a
+                    // recomposition does not re-format every share.
+                    val detailed = value.shares.size <= TipEngine.MAX_DETAILED_PEOPLE
+                    val groupedShares = remember(value, fmt) {
+                        if (detailed) {
+                            ""
+                        } else {
+                            TipEngine.groupAmounts(value.shares)
+                                .joinToString(" / ") { group ->
+                                    "${fmt.num(group.amount, precision = 10)} ×${group.count}"
+                                }
+                        }
+                    }
+                    val groupedTipShares = remember(value, fmt) {
+                        if (detailed) {
+                            ""
+                        } else {
+                            TipEngine.groupAmounts(value.tipShares)
+                                .joinToString(" / ") { group ->
+                                    "${fmt.num(group.amount, precision = 10)} ×${group.count}"
+                                }
+                        }
+                    }
                     ResultRow(
                         label = stringResource(R.string.tools_finance_tip_per_person),
                         value = if (value.evenSplit) {
                             fmt.num(value.shares.first(), precision = 10)
-                        } else {
+                        } else if (detailed) {
                             value.shares.joinToString(" / ") { fmt.num(it, precision = 10) }
+                        } else {
+                            groupedShares
                         },
                         emphasis = true,
                     )
@@ -298,11 +339,18 @@ fun TipToolScreen(args: ToolArgs) {
                         label = stringResource(R.string.tools_finance_tip_tip_per_person),
                         value = if (value.evenSplit) {
                             fmt.num(value.tipShares.first(), precision = 10)
-                        } else {
+                        } else if (detailed) {
                             value.tipShares.joinToString(" / ") { fmt.num(it, precision = 10) }
+                        } else {
+                            groupedTipShares
                         },
                     )
-                    value.shares.forEachIndexed { index, share ->
+                    val visibleShares = if (detailed) {
+                        value.shares
+                    } else {
+                        value.shares.take(TipEngine.MAX_DETAILED_PEOPLE)
+                    }
+                    visibleShares.forEachIndexed { index, share ->
                         val personCopyLabel = stringResource(
                             R.string.tools_finance_tip_person_clipboard_label,
                             index + 1,
@@ -315,6 +363,15 @@ fun TipToolScreen(args: ToolArgs) {
                             ),
                             value = fmt.num(share, precision = 10),
                             onCopy = { copy(Num.formatForCopy(share), personCopyLabel) },
+                        )
+                    }
+                    if (!detailed) {
+                        val hiddenCount = value.shares.size - TipEngine.MAX_DETAILED_PEOPLE
+                        Text(
+                            pluralStringResource(R.plurals.common_more_count, hiddenCount, hiddenCount),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 30.dp),
                         )
                     }
                 }

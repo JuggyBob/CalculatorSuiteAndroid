@@ -9,6 +9,7 @@ import com.calcsuite.R
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * The accent colours the user can choose from.
@@ -93,7 +94,12 @@ data class Accent(
  */
 fun colourToHex(colour: Color): String {
     fun part(value: Float): String {
-        val scaled = (value * 255f).toInt().coerceIn(0, 255)
+        // 22-17: round to nearest instead of truncating - a parsed
+        // channel k/255f can multiply back to k-epsilon in float and
+        // used to truncate to k-1, drifting on every restart. Alpha
+        // is preserved by this encoding (and parseColour); the accent
+        // pipeline applies the colour opaquely through tonal palettes.
+        val scaled = (value * 255f).roundToInt().coerceIn(0, 255)
         return scaled.toString(16).padStart(2, '0').uppercase()
     }
     val alpha = if (colour.alpha >= 1f) "" else part(colour.alpha)
@@ -198,6 +204,11 @@ fun fromHsl(hue: Float, saturation: Float, lightness: Float): Color {
  *
  * The accent is adjusted so that it can be read: light in the dark theme and
  * deep in the light one, whatever colour the user chose.
+ *
+ * Callers that offer wallpaper dynamic colour must not run a dynamic
+ * scheme through here: when dynamic colour is in effect the dynamic scheme
+ * is used untouched (see resolveColourScheme in Theme.kt), and this
+ * function is only for the app's own schemes carrying an accent.
  */
 fun accentScheme(base: ColorScheme, accent: Color, dark: Boolean): ColorScheme {
     val hsl = accent.toHsl()

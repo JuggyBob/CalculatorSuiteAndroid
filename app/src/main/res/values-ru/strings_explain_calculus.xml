@@ -207,7 +207,7 @@
     <string name="explain_calculus_pde_1d_condition_1">Должны быть заданы начальное условие и оба граничных значения.</string>
     <string name="explain_calculus_pde_1d_interpretation">Каждая строка рисунка — форма стержня в один момент времени; вместе строки показывают, как эта форма меняется.</string>
     <string name="explain_calculus_pde_1d_verification">Граничные значения накладываются на каждом шаге, поэтому численное решение удовлетворяет им точно.</string>
-    <string name="explain_calculus_pde_1d_limitations">Это численная аппроксимация с погрешностью усечения порядка Δx² по пространству. Это не точное решение уравнения.</string>
+    <string name="explain_calculus_pde_1d_limitations">Это численное приближение с погрешностью усечения порядка Δt по вхемени и Δx² по пространству (порядка Δt² по вхемени для волнового ухавнения). Это не точное решение уравнения.</string>
 
     <!-- Уравнения в частных производных: два измерения -->
     <string name="explain_calculus_pde_2d_definition">Уравнение Лапласа говорит, что значение равно среднему значений в соседних точках, а уравнение Пуассона добавляет источник.</string>
@@ -229,11 +229,11 @@
     <string name="explain_calculus_fourier_series_method">Каждый коэффициент — это интеграл функции, умноженный на базисную функцию и делённый на период. Интегралы вычисляются по фиксированному составному правилу Симпсона с числом отрезков, достаточным для сохранённой высшей гармоники.</string>
     <string name="explain_calculus_fourier_series_step_basis">Функция разлагается по базису cos(2πnx/T) и sin(2πnx/T), который повторяется с периодом T = %1$s.</string>
     <string name="explain_calculus_fourier_series_step_constant">Постоянный член:</string>
-    <string name="explain_calculus_fourier_series_step_a0">  a₀ = (2/T)·∫ f(x) dx = %1$s</string>
-    <string name="explain_calculus_fourier_series_step_a">  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s</string>
-    <string name="explain_calculus_fourier_series_step_b">  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s</string>
+    <string name="explain_calculus_fourier_series_step_a0">"  a₀ = (2/T)·∫ f(x) dx = %1$s"</string>
+    <string name="explain_calculus_fourier_series_step_a">"  a%1$d = (2/T)·∫ f(x)·cos(2π·%1$d·x/T) dx = %2$s"</string>
+    <string name="explain_calculus_fourier_series_step_b">"  b%1$d = (2/T)·∫ f(x)·sin(2π·%1$d·x/T) dx = %2$s"</string>
     <string name="explain_calculus_fourier_series_step_truncated">Усечённый ряд:</string>
-    <string name="explain_calculus_fourier_series_step_rendered">  %1$s</string>
+    <string name="explain_calculus_fourier_series_step_rendered">"  %1$s"</string>
     <string name="explain_calculus_fourier_series_step_rms">Среднеквадратичная разность между функцией и усечённым рядом за один период равна %1$s.</string>
     <string name="explain_calculus_fourier_series_interpretation">Постоянный член — это среднее значение функции за один период, а первая гармоника — наибольший размах формы. Каждая следующая гармоника добавляет более мелкие детали.</string>
     <string name="explain_calculus_fourier_series_verification">Разность между функцией и усечённым рядом измерена за один период и равна %1$s.</string>
@@ -249,8 +249,8 @@
     <string name="explain_calculus_fourier_transform_condition_2">Для быстрого алгоритма число отсчётов должно быть степенью двойки; иначе используется прямое преобразование, дающее тот же ответ.</string>
     <string name="explain_calculus_fourier_transform_method">Преобразование вычисляется быстрым алгоритмом, если число отсчётов это позволяет, и прямой суммой в остальных случаях.</string>
     <string name="explain_calculus_fourier_transform_step_samples">Число отсчётов: %1$d; они рассматриваются как один период длины %2$s.</string>
-    <string name="explain_calculus_fourier_transform_step_formula">Преобразование имеет вид Xₖ = Σⱼ yⱼ·e^(−2πijk/n), что даёт амплитуду и фазу каждой частоты.</string>
-    <string name="explain_calculus_fourier_transform_step_largest">Наибольший спектральный отсчёт — %1$d, на частоте %2$s с величиной %3$s.</string>
+    <string name="explain_calculus_fourier_transform_step_formula">Преобразование имеет вид Xₖ = Σⱼ yⱼ·e^(−2πijk/n), что даёт амплитуду и фазу каждой частоты. Амплитуда является односторонней амплитудой: |X_k|/n на постоянной составляющей и на частоте Найквиста и 2|X_k|/n в остальных случаях, поэтому синусоида сообщает свою истинную амплитуду.</string>
+    <string name="explain_calculus_fourier_transform_step_largest">Наибольший спектральный отсчёт — %1$d, на частоте %2$s с амплитудой %3$s.</string>
     <string name="explain_calculus_fourier_transform_step_spacing">Шаг частотных отсчётов равен %1$s.</string>
     <string name="explain_calculus_fourier_transform_interpretation">Большая амплитуда на определённой частоте означает, что у сигнала есть сильная составляющая на этой частоте.</string>
     <string name="explain_calculus_fourier_transform_limitations">Это дискретное, а не непрерывное преобразование Фурье. Отсчёты не определяют функцию между ними, а разрешение по частоте ограничено длиной записи.</string>
@@ -261,7 +261,7 @@
     <string name="explain_calculus_multi_partial_symbol_1">переменная, по которой берётся производная</string>
     <string name="explain_calculus_multi_partial_symbol_2">малое изменение этой переменной</string>
     <string name="explain_calculus_multi_partial_condition_0">Функция должна быть определена в окрестности точки.</string>
-    <string name="explain_calculus_multi_partial_condition_1">Остальные переменные фиксированы, поэтому ответ — функция только той переменной, по которой берётся производная.</string>
+    <string name="explain_calculus_multi_partial_condition_1">Остальные яеременные фиксируются, поэтому результат всё ещё может зависеть от остальных переменных.</string>
     <string name="explain_calculus_multi_partial_method">Движок дифференцирует дерево выражения, полагая переменную дифференцирования равной единице, а остальные — нулю; это в точности правило для частной производной.</string>
     <string name="explain_calculus_multi_partial_step_hold_single">Частная производная по %1$s берётся при фиксированной другой переменной.</string>
     <string name="explain_calculus_multi_partial_step_hold_plural">Частная производная по %1$s берётся при фиксированных остальных переменных.</string>
@@ -269,6 +269,21 @@
     <string name="explain_calculus_multi_partial_interpretation">Результат показывает, как быстро меняется f только с %1$s, когда остальные переменные заморожены.</string>
     <string name="explain_calculus_multi_partial_verification">Производная вычислена в точке %1$s.</string>
     <string name="explain_calculus_multi_partial_limitations">Результат точен, когда функция — комбинация операций, которые движок умеет дифференцировать. Функцию, которую он не может продифференцировать символически, он сообщает как таковую, а не угадывает.</string>
+
+    <string name="explain_calculus_multi_partial_mixed_definition">Смешанная частная производная показывает, как сама скорость изменения по одной переменной меняется с другой переменной.</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_0">функция</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_1">первая переменная, по которой производится дифференцирование</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_2">вторая переменная, по которой производится дифференцирование</string>
+    <string name="explain_calculus_multi_partial_mixed_symbol_3">малое изменение этой переменной</string>
+    <string name="explain_calculus_multi_partial_mixed_condition_0">Функция должна быть определена в окрестности точки.</string>
+    <string name="explain_calculus_multi_partial_mixed_condition_1">Остальные переменные фиксируются на каждом этапе, поэтому результат может по-прежнему зависеть от остальных переменных.</string>
+    <string name="explain_calculus_multi_partial_mixed_method">Движок сначала дифференцирует дерево выражения по %1$s, а затем по %2$s, фиксируя остальные переменные на каждом этапе.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_mixed_hold">Смешанная частная производная берётся сначала по %1$s при фиксированных остальных переменных, а затем по %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_mixed_hold_repeated">Смешанная частная производная берётся сначала %2$d раза по %1$s при фиксированных остальных переменных, а затем один раз по %3$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_step_value">В точке %1$s значение равно %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_interpretation">Результат показывает, как быстро сама скорость изменения по %1$s меняется с %2$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_verification">Производная вычислена в точке %1$s.</string>
+    <string name="explain_calculus_multi_partial_mixed_limitations">Результат точен, когда функция — комбинация операций, которые движок умеет дифференцировать. Функцию, которую он не может продифференцировать символически, он сообщает как таковую, а не угадывает.</string>
 
     <!-- Многомерный анализ: градиент -->
     <string name="explain_calculus_multi_gradient_definition">Градиент собирает частные производные в один вектор. Его направление — направление наиболее быстрого роста функции, а длина показывает, насколько быстро.</string>
@@ -365,6 +380,22 @@
     <string name="explain_calculus_multi_critical_verification_none">Поиск не нашёл критических точек в области — это утверждение относится только к этой области.</string>
     <string name="explain_calculus_multi_critical_verification_classified">Каждая точка классифицирована по матрице Гессе, вычисленной в этой точке.</string>
     <string name="explain_calculus_multi_critical_limitations">Просмотр может пропустить критическую точку, рядом с которой сетка не попала, поэтому область следует выбирать внимательно. Когда признак Гессе не даёт ответа, точка сообщается как неопределённая.</string>
+
+    <string name="explain_calculus_multi_critical_step_point_minimum">%1$s(%2$s), f = %3$s — локальный минимум</string>
+    <string name="explain_calculus_multi_critical_step_point_maximum">%1$s(%2$s), f = %3$s — локальный максимум</string>
+    <string name="explain_calculus_multi_critical_step_point_saddle">%1$s(%2$s), f = %3$s — седловая точка</string>
+    <string name="explain_calculus_multi_critical_step_point_inconclusive">%1$s(%2$s), f = %3$s — неопределённая точка</string>
+    <string name="explain_calculus_multi_critical_step_point_degenerate">%1$s(%2$s), f = %3$s — вырожденная критическая точка</string>
+    <string name="explain_calculus_multi_critical_step_reason_minimum">%1$sОпределитель положителен, а след положителен, поэтому матрица Гессе положительно определена, и точка является локальным минимумом.</string>
+    <string name="explain_calculus_multi_critical_step_reason_maximum">%1$sОпределитель положителен, а след отрицателен, поэтому матрица Гессе отрицательно определена, и точка является локальным максимумом.</string>
+    <string name="explain_calculus_multi_critical_step_reason_saddle">%1$sОпределитель матрицы Гессе отрицателен, поэтому матрица Гессе неопределённая, и точка является седловой точкой.</string>
+    <string name="explain_calculus_multi_critical_step_reason_inconclusive">%1$sОпределитель матрицы Гессе равен нулю, поэтому тест второй производной ничего не говорит об этой точке. Потребуется тест более высокого порядка.</string>
+    <string name="explain_calculus_multi_critical_row_minimum">(%1$s), f = %2$s — Локальный минимум</string>
+    <string name="explain_calculus_multi_critical_row_maximum">(%1$s), f = %2$s — Локальный максимум</string>
+    <string name="explain_calculus_multi_critical_row_saddle">(%1$s), f = %2$s — Седловая точка</string>
+    <string name="explain_calculus_multi_critical_row_inconclusive">(%1$s), f = %2$s — Неопределённая точка</string>
+    <string name="explain_calculus_multi_critical_row_degenerate">(%1$s), f = %2$s — Вырожденная критическая точка</string>
+    <string name="explain_calculus_multi_critical_row_empty">Критическая точка не найдена</string>
 
     <!-- Многомерный анализ: двойной интеграл -->
     <string name="explain_calculus_multi_double_integral_definition">Двойной интеграл суммирует значения функции по области, используя площадь каждого малого участка как вес.</string>
@@ -493,7 +524,7 @@
     <string name="explain_calculus_ode_numerical_step_first">Первый шаг: от x = %1$s при y = %2$s:</string>
     <string name="explain_calculus_ode_numerical_step_k1">%1$sk₁ = f(%2$s, %3$s) = %4$s</string>
     <string name="explain_calculus_ode_numerical_step_euler_y1">%1$sy₁ = %2$s + %3$s·%4$s = %5$s</string>
-    <string name="explain_calculus_ode_numerical_step_predicted">  предсказанное y = %1$s даёт k₂ = %2$s</string>
+    <string name="explain_calculus_ode_numerical_step_predicted">"  предсказанное y = %1$s даёт k₂ = %2$s"</string>
     <string name="explain_calculus_ode_numerical_step_heun_y1">%1$sy₁ = %2$s + %3$s·(%4$s + %5$s)/2 = %6$s</string>
     <string name="explain_calculus_ode_numerical_step_rk4_k">%1$sk₁ = %2$s, k₂ = %3$s, k₃ = %4$s, k₄ = %5$s</string>
     <string name="explain_calculus_ode_numerical_step_rk4_y1">%1$sy₁ = %2$s + %3$s/6·(k₁ + 2k₂ + 2k₃ + k₄) = %4$s</string>

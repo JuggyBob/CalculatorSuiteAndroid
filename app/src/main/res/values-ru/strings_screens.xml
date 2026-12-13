@@ -53,4 +53,16 @@
     <string name="screen_tools_unavailable_history_note">Само вычисление осталось в вашей истории.</string>
     <string name="screen_tools_unavailable_dispatch_body">Для \"%1$s\" в этой сборке не зарегистрирован экран.</string>
     <!-- Стрелка — обозначение, а не текст: переносится дословно -->
+    <string name="history_search_placeholder">Поиск по истории</string>
+    <string name="history_search_no_results">Нет записей для "%1$s"</string>
+    <string name="settings_backup_section">Резервная копия и восстановление</string>
+    <string name="settings_backup_note">Один zip-файл с настройками, избранным, историей и схемами. Ваш ИИ-ключ никогда не включается.</string>
+    <string name="settings_backup_export">Экспорт резервной копии</string>
+    <string name="settings_backup_import">Импорт резервной копии</string>
+    <string name="settings_backup_import_title">Импортировать эту резервную копию?</string>
+    <string name="settings_backup_replace">Заменить текущие данные</string>
+    <string name="settings_backup_merge">Объединить с текущими данными</string>
+    <string name="settings_backup_export_done">Резервная копия экспортирована: записей истории %1$d, схем %2$d.</string>
+    <string name="settings_backup_import_done">Резервная копия импортирована: записей истории %1$d, схем %2$d.</string>
+    <string name="settings_backup_error">Ошибка резервного копирования: %1$s</string>
 </resources>

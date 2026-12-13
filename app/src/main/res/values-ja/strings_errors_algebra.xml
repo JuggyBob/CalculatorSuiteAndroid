@@ -70,6 +70,7 @@
     <string name="error_algebra_prime_next_beyond_limit">次の素数は %1$s 桁の検索限界を超えています。</string>
     <string name="error_algebra_proportion_three_values_needed">4 つの値のうち 3 つが必要です。入力されたのは %1$s 個だけです。</string>
     <string name="error_algebra_proportion_divisor_zero">%1$s が 0 のため、%2$s を割り算で求めることはできません。</string>
+    <string name="error_algebra_proportion_denominator_zero">%1$s が 0 のため、比例は定義されません。</string>
     <string name="error_algebra_random_count_at_least_one">個数は 1 以上でなければなりません。</string>
     <string name="error_algebra_random_count_limit">一度に生成できるのは最大 %1$s 個です。</string>
     <string name="error_algebra_random_no_even">選択した範囲に偶数がありません。</string>

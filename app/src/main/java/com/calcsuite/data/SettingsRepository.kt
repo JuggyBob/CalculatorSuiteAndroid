@@ -65,6 +65,12 @@ suspend fun readLanguageTag(context: Context): String = try {
     AppLanguage.DEFAULT.tag
 }
 
+/** Sentinel widget-button target for the built-in Calculator destination. */
+const val WIDGET_TOOL_CALCULATOR_ID = "calc.main"
+
+/** Default home-screen widget quick-button targets, left to right. */
+val WIDGET_DEFAULT_BUTTONS: List<String> = listOf(WIDGET_TOOL_CALCULATOR_ID, "finance.tip", "finance.currency")
+
 /** User-visible application settings. */
 data class Settings(
     val themeMode: ThemeMode = ThemeMode.System,
@@ -84,7 +90,14 @@ data class Settings(
     val fontId: String = "system_sans",
     /** The language tag applied in MainActivity's attachBaseContext. */
     val languageTag: String = "en",
+    /** Home-screen widget quick-button targets (tool ids or [WIDGET_TOOL_CALCULATOR_ID]). */
+    val widgetButton1: String = WIDGET_DEFAULT_BUTTONS[0],
+    val widgetButton2: String = WIDGET_DEFAULT_BUTTONS[1],
+    val widgetButton3: String = WIDGET_DEFAULT_BUTTONS[2],
 ) {
+    /** The three widget quick-button targets, left to right. */
+    val widgetButtons: List<String> get() = listOf(widgetButton1, widgetButton2, widgetButton3)
+
     companion object {
         val DEFAULT = Settings()
     }
@@ -120,6 +133,9 @@ class SettingsRepository(context: Context) {
             accent = prefs[KEY_ACCENT] ?: Accent.DEFAULT.encode(),
             fontId = prefs[KEY_FONT] ?: "system_sans",
             languageTag = AppLanguage.fromTag(prefs[KEY_LANGUAGE]).tag,
+            widgetButton1 = sanitizeWidgetToolId(prefs[KEY_WIDGET_BUTTON_1], 0),
+            widgetButton2 = sanitizeWidgetToolId(prefs[KEY_WIDGET_BUTTON_2], 1),
+            widgetButton3 = sanitizeWidgetToolId(prefs[KEY_WIDGET_BUTTON_3], 2),
         )
     }.catch { e ->
         if (e is CancellationException) throw e
@@ -194,6 +210,16 @@ class SettingsRepository(context: Context) {
     suspend fun setLanguage(tag: String) =
         editSafely { it[KEY_LANGUAGE] = AppLanguage.normalize(tag) }
 
+    /** Stores one home-screen widget quick-button target (index 0..2). */
+    suspend fun setWidgetButton(index: Int, toolId: String) = editSafely { prefs ->
+        val key = when (index) {
+            0 -> KEY_WIDGET_BUTTON_1
+            1 -> KEY_WIDGET_BUTTON_2
+            else -> KEY_WIDGET_BUTTON_3
+        }
+        prefs[key] = sanitizeWidgetToolId(toolId, index.coerceIn(0, 2))
+    }
+
     suspend fun toggleFavorite(toolId: String) = editSafely { prefs ->
         val canonical = ToolRegistry.canonicalId(toolId)
         val current = (prefs[KEY_FAVORITES] ?: emptySet())
@@ -212,7 +238,34 @@ class SettingsRepository(context: Context) {
         prefs[KEY_RECENTS] = updated.joinToString("|")
     }
 
+    /** Backup restore: replaces favourites with the given ids, sanitised. */
+    suspend fun replaceFavorites(ids: Collection<String>) = editSafely { prefs ->
+        prefs[KEY_FAVORITES] = ids
+            .map { ToolRegistry.canonicalId(it) }
+            .filter { ToolRegistry.byId(it) != null }
+            .toSet()
+    }
+
+    /** Backup restore: replaces recents (most-recent-first, max 8), sanitised. */
+    suspend fun replaceRecents(ids: List<String>) = editSafely { prefs ->
+        val cleaned = ids
+            .map { ToolRegistry.canonicalId(it) }
+            .filter { ToolRegistry.byId(it) != null }
+            .distinct()
+            .take(8)
+        prefs[KEY_RECENTS] = cleaned.joinToString("|")
+    }
+
     private companion object {
+        /** Maps a stored widget target to a live tool id or the slot default. */
+        fun sanitizeWidgetToolId(toolId: String?, index: Int): String {
+            val fallback = WIDGET_DEFAULT_BUTTONS[index.coerceIn(0, 2)]
+            if (toolId.isNullOrBlank()) return fallback
+            if (toolId == WIDGET_TOOL_CALCULATOR_ID) return toolId
+            val canonical = ToolRegistry.canonicalId(toolId)
+            return if (ToolRegistry.byId(canonical) != null) canonical else fallback
+        }
+
         val KEY_ANGLE = stringPreferencesKey("angle_mode")
         val KEY_PRECISION = intPreferencesKey("precision")
         val KEY_GROUPING = booleanPreferencesKey("grouping")
@@ -225,5 +278,8 @@ class SettingsRepository(context: Context) {
         val KEY_FONT = stringPreferencesKey("font_id")
         val KEY_FAVORITES = stringSetPreferencesKey("favorites")
         val KEY_RECENTS = stringPreferencesKey("recents")
+        val KEY_WIDGET_BUTTON_1 = stringPreferencesKey("widget_button_1")
+        val KEY_WIDGET_BUTTON_2 = stringPreferencesKey("widget_button_2")
+        val KEY_WIDGET_BUTTON_3 = stringPreferencesKey("widget_button_3")
     }
 }

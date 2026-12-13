@@ -71,15 +71,11 @@ data class ReleaseInfo(
         }
         if (installable.isEmpty()) return null
         if (installable.size == 1) return installable.first()
-        // Several remain: prefer the one that names the version of the
-        // release, then the one that says it is a release build.
-        val versionText = version?.text
-        val named = versionText?.let { text ->
-            installable.firstOrNull { it.name.contains(text, ignoreCase = true) }
-        }
-        if (named != null) return named
-        val releaseNamed = installable.firstOrNull { it.name.contains("release", ignoreCase = true) }
-        if (releaseNamed != null) return releaseNamed
+        // 28-F4: several installable APKs remain (for example per-ABI splits
+        // that all name the version, or several builds called "release").
+        // Refuse to guess: the first match in API order can be the wrong
+        // split, so the release is reported with no package and the release
+        // page is the way out, exactly as the doc comment above promises.
         return null
     }
 

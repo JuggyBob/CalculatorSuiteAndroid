@@ -88,7 +88,11 @@ object IExprPrinter {
         is IExpr.Add -> operand(e.a, 1) + " + " + operand(e.b, 1)
         is IExpr.Sub -> operand(e.a, 2) + " − " + operand(e.b, 2)
         is IExpr.Mul -> joinFactors(operand(e.a, 3), operand(e.b, 3))
-        is IExpr.Div -> operand(e.a, 3) + " ÷ " + operand(e.b, 3)
+        // 04-16: a Mul (or Div) right operand of ÷ needs parentheses,
+        // because ÷ and · are read strictly left to right: 1 ÷ 2x would
+        // re-read as (1 ÷ 2)·x, not 1 ÷ (2x). Neg binds tighter than ÷,
+        // so it needs none.
+        is IExpr.Div -> operand(e.a, 3) + " ÷ " + operand(e.b, 4)
         is IExpr.Pow -> operand(e.a, 6) + "^" + operand(e.b, 5)
         is IExpr.Call -> e.name + "(" + e.args.joinToString(", ") { print(it) } + ")"
     }
@@ -103,6 +107,9 @@ object IExprPrinter {
         val digitRun = l.isDigit() && (r.isDigit() || r == '.')
         val identifierRun = (l.isLetter() && r.isLetterOrDigit()) ||
             (l == ')' && r.isLetterOrDigit())
-        return if (digitRun || identifierRun) "$left·$right" else "$left$right"
+        // 04-16: a leading minus on the right factor must not read as a
+        // subtraction (x·(−y) printed as x−y).
+        val minusRun = r == '\u2212' || r == '-'
+        return if (digitRun || identifierRun || minusRun) "$left·$right" else "$left$right"
     }
 }

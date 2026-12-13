@@ -42,6 +42,26 @@ class AverageEngineTest {
     }
 
     @Test
+    fun f07_commaDecimalDatasetIsOneNumberPerSemicolonToken() {
+        // 20-F07: with a comma decimal mark, "1,5" is a single value, not two.
+        val single = (AverageEngine.parseDataset("1,5", decimalComma = true) as CalcResult.Ok).value
+        assertEquals(1, single.size)
+        assertEquals(0, single[0].compareTo(BigDecimal("1.5")))
+
+        val pair = (AverageEngine.parseDataset("1,5; 2,5", decimalComma = true) as CalcResult.Ok).value
+        assertEquals(2, pair.size)
+        assertEquals(0, pair[0].compareTo(BigDecimal("1.5")))
+        assertEquals(0, pair[1].compareTo(BigDecimal("2.5")))
+    }
+
+    @Test
+    fun f07_dotDecimalDatasetKeepsCommaSeparators() {
+        // 20-F07: the dot-decimal behaviour is unchanged.
+        val values = (AverageEngine.parseDataset("1,5", decimalComma = false) as CalcResult.Ok).value
+        assertEquals(2, values.size)
+    }
+
+    @Test
     fun datasetKeepsGroupingSpacesInsideANumber() {
         val values = (AverageEngine.parseDataset("1 234, 5") as CalcResult.Ok).value
         assertEquals(2, values.size)
@@ -169,5 +189,38 @@ class AverageEngineTest {
         val result = value(AverageEngine.geometricMean(listOf(bd("2"), bd("8"), bd("4"))))
         // (2 × 8 × 4)^(1/3) = 64^(1/3) = 4
         assertExact("4", result)
+    }
+
+    // ---- geometric mean overflow (finding 03-1) -----------------------------
+
+    @Test
+    fun geometricMeanOf1000CopiesOf9Finding03_1() {
+        // Product 9^1000 overflows Double; the old power-of-ten Newton seed
+        // lost the mantissa and silently returned ~10^951 instead of 9.
+        val values = List(1000) { bd("9") }
+        assertExact("9", value(AverageEngine.geometricMean(values)))
+    }
+
+    @Test
+    fun geometricMeanOf100CopiesOf9999Finding03_1() {
+        val values = List(100) { bd("9999") }
+        assertExact("9999", value(AverageEngine.geometricMean(values)))
+    }
+
+    @Test
+    fun geometricMeanOf1000TinyValuesFinding03_1() {
+        // Product 0.0011^1000 underflows Double to zero.
+        val values = List(1000) { bd("0.0011") }
+        assertExact("0.0011", value(AverageEngine.geometricMean(values)))
+    }
+
+    @Test
+    fun geometricMeanMixedMagnitudesFinding03_1() {
+        // (1e20 * 1e-20 * 9 * 9)^250 overflows Double; the geometric mean is
+        // 81^(1/4) = 3.
+        val pattern = listOf(bd("1e20"), bd("1e-20"), bd("9"), bd("9"))
+        val values = List(250) { pattern }.flatten()
+        assertEquals(1000, values.size)
+        assertExact("3", value(AverageEngine.geometricMean(values)))
     }
 }

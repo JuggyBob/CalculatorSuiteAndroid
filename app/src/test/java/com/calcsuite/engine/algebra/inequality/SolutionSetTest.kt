@@ -45,6 +45,25 @@ class SolutionSetTest {
         assertFalse("the gap must stay out", merged.any { it.contains(1.5) })
     }
 
+    // 04-7: merging in an unbounded interval must keep it unbounded.
+    @Test fun unionKeepsAnUnboundedUpperEndFromTheMergedInterval() {
+        val a = listOf(Interval(closed(0.0), closed(1.0)))
+        val b = listOf(Interval(closed(0.5), null))
+        val merged = unionOf(a, b)
+        assertEquals(1, merged.size)
+        assertEquals("[0, ∞)", SolutionSet(merged).toIntervalNotation())
+        assertTrue(merged.single().contains(10.0))
+    }
+
+    @Test fun unionKeepsAnUnboundedLowerEndFromTheMergedInterval() {
+        val a = listOf(Interval(closed(0.0), closed(1.0)))
+        val b = listOf(Interval(null, closed(0.5)))
+        val merged = unionOf(a, b)
+        assertEquals(1, merged.size)
+        assertEquals("(−∞, 1]", SolutionSet(merged).toIntervalNotation())
+        assertTrue(merged.single().contains(-10.0))
+    }
+
     @Test fun intersectionKeepsOnlyWhatIsCommon() {
         val a = listOf(Interval(closed(0.0), closed(5.0)))
         val b = listOf(Interval(closed(3.0), closed(9.0)))
@@ -75,12 +94,31 @@ class SolutionSetTest {
         assertFalse(common.single().contains(1.0))
     }
 
-    @Test fun intersectionWithEqualLowerEndsAcceptsEitherClosedEnd() {
+    // 04-6: an intersection endpoint at a tie is included only when BOTH
+    // inputs include it (this test previously asserted the wrong [1, ∞)).
+    @Test fun intersectionWithEqualLowerEndsRequiresBothToBeClosed() {
         val a = listOf(Interval(open(1.0), null))
         val b = listOf(Interval(closed(1.0), null))
         val common = intersectOf(a, b)
-        assertEquals("[1, ∞)", SolutionSet(common).toIntervalNotation())
-        assertTrue(common.single().contains(1.0))
+        assertEquals("(1, ∞)", SolutionSet(common).toIntervalNotation())
+        assertFalse("(1, ∞) excludes 1", common.single().contains(1.0))
+    }
+
+    // 04-6: the same tie rule in the opposite operand order, both ends.
+    @Test fun intersectionTiesAreOpenInEitherOrder() {
+        val lower = intersectOf(
+            listOf(Interval(closed(1.0), null)),
+            listOf(Interval(open(1.0), null)),
+        )
+        assertEquals("(1, ∞)", SolutionSet(lower).toIntervalNotation())
+        assertFalse(lower.single().contains(1.0))
+
+        val upper = intersectOf(
+            listOf(Interval(null, open(1.0))),
+            listOf(Interval(null, closed(1.0))),
+        )
+        assertEquals("(−∞, 1)", SolutionSet(upper).toIntervalNotation())
+        assertFalse(upper.single().contains(1.0))
     }
 
     @Test fun theSetBuilderFormReadsAsAnInequality() {

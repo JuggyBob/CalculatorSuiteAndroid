@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.calcsuite.R
 import com.calcsuite.data.ToolCategory
@@ -41,6 +42,10 @@ import com.calcsuite.ui.i18n.categoryLabel
 import com.calcsuite.ui.i18n.toolDescription
 import com.calcsuite.ui.i18n.toolTitle
 
+/** 27-F20: the category for [categoryId], or null (no silent Algebra fallback). */
+internal fun categoryForId(categoryId: String): ToolCategory? =
+    ToolCategory.entries.firstOrNull { it.id == categoryId }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CategoryScreen(
@@ -50,7 +55,13 @@ fun CategoryScreen(
     onOpenTool: (String) -> Unit,
     onToggleFavorite: (String) -> Unit,
 ) {
-    val category = ToolCategory.entries.firstOrNull { it.id == categoryId } ?: ToolCategory.ALGEBRA
+    // 27-F20: unknown ids render the unavailable notice below instead of
+    // silently substituting Algebra.
+    val category = categoryForId(categoryId)
+    if (category == null) {
+        MissingToolRoute(toolId = categoryId, onBack = onBack)
+        return
+    }
     val tools = remember(category) { ToolRegistry.inCategory(category) }
 
     Scaffold(
@@ -123,6 +134,7 @@ fun CategoryScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                         IconButton(onClick = { onToggleFavorite(tool.id) }) {

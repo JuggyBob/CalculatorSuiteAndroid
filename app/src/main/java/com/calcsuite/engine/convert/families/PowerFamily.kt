@@ -22,6 +22,7 @@ val PowerFamily = UnitFamily(
         linear("W", "Watts", "W", bd("1"), "Metric (SI)"),
         linear("kW", "Kilowatts", "kW", bd("1000"), "Metric (SI)"),
         linear("MW", "Megawatts", "MW", pow10(6), "Metric (SI)"),
+        linear("GW", "Gigawatts", "GW", pow10(9), "Metric (SI)"),
         linear("hp", "Mechanical horsepower", "hp", bd("745.69987158227022"), "Imperial / US"),
         linear("PS", "Metric horsepower", "PS", bd("735.49875"), "Metric (SI)"),
         linear("BTU_h", "BTU per hour (IT)", "BTU/h", bd("1055.05585262").divide(bd("3600"), CTX), "Imperial / US"),

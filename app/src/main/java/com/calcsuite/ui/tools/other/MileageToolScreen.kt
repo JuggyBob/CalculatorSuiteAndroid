@@ -32,6 +32,7 @@ import com.calcsuite.ui.components.SelectField
 import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.OtherExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedFuelUnit
@@ -50,14 +51,14 @@ fun MileageToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val context = LocalContext.current
 
-    var useOdometer by rememberSaveable { mutableStateOf(true) }
-    var startOdometer by rememberSaveable { mutableStateOf("") }
-    var endOdometer by rememberSaveable { mutableStateOf("") }
-    var distanceText by rememberSaveable { mutableStateOf("") }
-    var distanceUnit by rememberSaveable { mutableStateOf(DistanceUnit.KILOMETRES) }
-    var fuelText by rememberSaveable { mutableStateOf("") }
-    var fuelUnit by rememberSaveable { mutableStateOf(FuelUnit.LITRES) }
-    var priceText by rememberSaveable { mutableStateOf("") }
+    var useOdometer by rememberSaveable { mutableStateOf(args.prefill("useOdometer")?.toBooleanStrictOrNull() ?: true) }
+    var startOdometer by rememberSaveable { mutableStateOf(args.prefill("startOdometer") ?: "") }
+    var endOdometer by rememberSaveable { mutableStateOf(args.prefill("endOdometer") ?: "") }
+    var distanceText by rememberSaveable { mutableStateOf(args.prefill("distanceText") ?: "") }
+    var distanceUnit by rememberSaveable { mutableStateOf(DistanceUnit.entries.firstOrNull { it.name == args.prefill("distanceUnit") } ?: DistanceUnit.KILOMETRES) }
+    var fuelText by rememberSaveable { mutableStateOf(args.prefill("fuelText") ?: "") }
+    var fuelUnit by rememberSaveable { mutableStateOf(FuelUnit.entries.firstOrNull { it.name == args.prefill("fuelUnit") } ?: FuelUnit.LITRES) }
+    var priceText by rememberSaveable { mutableStateOf(args.prefill("priceText") ?: "") }
 
     val start = Num.parseOrNull(startOdometer)
     val end = Num.parseOrNull(endOdometer)
@@ -215,13 +216,23 @@ fun MileageToolScreen(args: ToolArgs) {
                             fmt.num(it, precision = maxOf(fmt.precision, 10)),
                         )
                     }.orEmpty()
-                    args.onRecord(
+                    args.onRecord.record(
                         summary,
                         str(context, 
                             R.string.tools_misc_record_mileage_result,
                             fmt.num(r.litresPer100Km, precision = maxOf(fmt.precision, 10)),
                             fmt.num(r.kmPerLitre, precision = maxOf(fmt.precision, 10)),
                             costSuffix,
+                        ),
+                        mapOf(
+                            "useOdometer" to useOdometer.toString(),
+                            "startOdometer" to startOdometer,
+                            "endOdometer" to endOdometer,
+                            "distanceText" to distanceText,
+                            "distanceUnit" to distanceUnit.name,
+                            "fuelText" to fuelText,
+                            "fuelUnit" to fuelUnit.name,
+                            "priceText" to priceText,
                         ),
                     )
                 }

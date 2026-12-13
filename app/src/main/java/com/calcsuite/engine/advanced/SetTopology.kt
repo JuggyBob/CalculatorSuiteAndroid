@@ -1,6 +1,7 @@
 package com.calcsuite.engine.advanced
 
 import kotlin.math.abs
+import kotlin.math.hypot
 
 /**
  * An interval of real numbers, with each end either included or not.
@@ -104,16 +105,26 @@ data class RealSet(val intervals: List<Interval>) {
         return RealSet.fromIntervals(points)
     }
 
-    /** True when the set is open, that is, equal to its interior. */
+    /**
+     * True when the set is open, that is, equal to its interior.
+     *
+     * Only finite ends decide: ±∞ are not points of the real line, so their
+     * flags are a representation convention (10-10: the whole line is
+     * clopen, but WHOLE stores both infinite ends as open).
+     */
     fun isOpen(): Boolean {
         if (isEmpty) return true
-        return intervals.all { it.openFrom && it.openTo }
+        return intervals.all {
+            (!it.from.isFinite() || it.openFrom) && (!it.to.isFinite() || it.openTo)
+        }
     }
 
     /** True when the set is closed, that is, equal to its closure. */
     fun isClosed(): Boolean {
         if (isEmpty) return true
-        return intervals.all { !it.openFrom && !it.openTo }
+        return intervals.all {
+            (!it.from.isFinite() || !it.openFrom) && (!it.to.isFinite() || !it.openTo)
+        }
     }
 
     /**
@@ -434,9 +445,19 @@ data class PlaneRegion(
         WHOLE_PLANE("The whole plane"),
     }
 
+    /**
+     * Whether this spec is the empty set although isEmptyRegion is false:
+     * a disc or square with a negative radius contains no points, and a
+     * radius-0 disc or square with its edge off is empty too (10-11). A
+     * radius-0 closed disc or square is the centre point, not empty.
+     */
+    private val isDegenerateEmpty: Boolean
+        get() = (kind == Kind.DISC || kind == Kind.RECTANGLE) &&
+            (radius < 0.0 || (radius == 0.0 && !includeBoundary && !boundaryOnly))
+
     /** The interior: the shape with its edge taken off. */
     fun interior(): PlaneRegion = when {
-        isEmptyRegion -> this
+        isEmptyRegion || isDegenerateEmpty -> this
         boundaryOnly -> copy(isEmptyRegion = true, boundaryOnly = false, includeBoundary = false)
         kind == Kind.WHOLE_PLANE -> this
         else -> copy(includeBoundary = false, boundaryOnly = false)
@@ -444,28 +465,28 @@ data class PlaneRegion(
 
     /** The closure: the shape with its edge included. */
     fun closure(): PlaneRegion = when {
-        isEmptyRegion -> this
+        isEmptyRegion || isDegenerateEmpty -> this
         kind == Kind.WHOLE_PLANE -> this
         else -> copy(includeBoundary = true)
     }
 
     /** The boundary: the edge of the shape, not a filled copy of it. */
     fun boundary(): PlaneRegion = when {
-        isEmptyRegion || kind == Kind.WHOLE_PLANE ->
+        isEmptyRegion || isDegenerateEmpty || kind == Kind.WHOLE_PLANE ->
             copy(isEmptyRegion = true, boundaryOnly = false, includeBoundary = false)
         else -> copy(includeBoundary = true, boundaryOnly = true)
     }
 
     /** True when the region is open. */
     fun isOpen(): Boolean = when {
-        isEmptyRegion || kind == Kind.WHOLE_PLANE -> true
+        isEmptyRegion || isDegenerateEmpty || kind == Kind.WHOLE_PLANE -> true
         boundaryOnly -> false
         else -> !includeBoundary
     }
 
     /** True when the region is closed. */
     fun isClosed(): Boolean = when {
-        isEmptyRegion || kind == Kind.WHOLE_PLANE -> true
+        isEmptyRegion || isDegenerateEmpty || kind == Kind.WHOLE_PLANE -> true
         boundaryOnly -> true
         else -> includeBoundary
     }
@@ -476,7 +497,7 @@ data class PlaneRegion(
     /** The area of the region. */
     val area: Double
         get() = when {
-            isEmptyRegion || boundaryOnly -> 0.0
+            isEmptyRegion || isDegenerateEmpty || boundaryOnly -> 0.0
             kind == Kind.RECTANGLE -> 4 * radius * radius
             kind == Kind.DISC -> Math.PI * radius * radius
             else -> Double.POSITIVE_INFINITY
@@ -484,7 +505,7 @@ data class PlaneRegion(
 
     /** The region written out. */
     fun render(): String = when {
-        isEmptyRegion -> "∅"
+        isEmptyRegion || isDegenerateEmpty -> "∅"
         boundaryOnly -> when (kind) {
             Kind.RECTANGLE -> "the boundary of the square " +
                 "[${formatReal(centreX - radius)}, ${formatReal(centreX + radius)}] × " +
@@ -524,12 +545,21 @@ object Homeomorphism {
         val from: String,
         val to: String,
         val formula: String,
-        /** The map itself, for checking. */
-        val map: (Double) -> Double,
-        /** The inverse map. */
-        val inverse: (Double) -> Double,
+        /**
+         * The one-dimensional map itself, for checking, or null for the
+         * two-dimensional example, whose map is [mapPoint] instead. A
+         * one-dimensional lambda cannot represent a map of the plane, so
+         * null is stated rather than an identity placeholder (10-9).
+         */
+        val map: ((Double) -> Double)?,
+        /** The one-dimensional inverse map, or null with [map]. */
+        val inverse: ((Double) -> Double)?,
         /** What the example shows. */
         val note: String,
+        /** The two-dimensional map, or null for the one-dimensional examples. */
+        val mapPoint: ((Double, Double) -> Pair<Double, Double>)? = null,
+        /** The inverse of [mapPoint], or null with it. */
+        val inversePoint: ((Double, Double) -> Pair<Double, Double>)? = null,
     )
 
     /** The examples on offer. */
@@ -561,14 +591,46 @@ object Homeomorphism {
                 "undone continuously, not what the formula looks like.",
         ),
         Example(
-            name = "A circle and a square",
-            from = "the unit circle",
-            to = "the square [−1, 1]²",
-            formula = "(x, y) ↦ (x·max(|x|, |y|) ÷ |(x, y)|, y·max(|x|, |y|) ÷ |(x, y)|)",
-            map = { x -> x },
-            inverse = { x -> x },
-            note = "A square and a disc are the same space up to shape: you can " +
-                "stretch one continuously into the other and back.",
+            // The filled disc and the filled square: both are two-dimensional,
+            // unlike a circle (one-dimensional) and a filled square. The
+            // previous version multiplied by max(|x|, |y|) instead of
+            // dividing, which sent the circle point (√2/2, √2/2) to the
+            // interior point (0.5, 0.5), not onto the square boundary, and
+            // its stated target conflated the circle, the square boundary
+            // and the filled shapes (10-9).
+            name = "A disc and a square",
+            from = "the filled unit disc",
+            to = "the filled square [−1, 1]²",
+            formula = "(x, y) ↦ (x·r ÷ max(|x|, |y|), y·r ÷ max(|x|, |y|)), " +
+                "where r = |(x, y)|; (0, 0) ↦ (0, 0)",
+            map = null,
+            inverse = null,
+            note = "A filled disc and a filled square are the same space up to " +
+                "shape: along each ray from the centre, one can be stretched " +
+                "continuously onto the other and back.",
+            // Radial map disc -> square: keep the direction, and rescale the
+            // radius so a point at distance r from the centre lands at the
+            // point of the square boundary in the same direction scaled by
+            // the same fraction r of the way out.
+            mapPoint = { x, y ->
+                val r = hypot(x, y)
+                if (r == 0.0) {
+                    0.0 to 0.0
+                } else {
+                    val m = maxOf(abs(x), abs(y))
+                    (x * r / m) to (y * r / m)
+                }
+            },
+            inversePoint = { x, y ->
+                val r = hypot(x, y)
+                if (r == 0.0) {
+                    0.0 to 0.0
+                } else {
+                    val m = maxOf(abs(x), abs(y))
+                    val factor = m / r
+                    (x * factor) to (y * factor)
+                }
+            },
         ),
     )
 }

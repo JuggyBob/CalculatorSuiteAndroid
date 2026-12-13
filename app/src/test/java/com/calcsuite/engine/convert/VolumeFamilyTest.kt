@@ -115,6 +115,17 @@ class VolumeFamilyTest {
     }
 
     @Test
+    fun twoHundredFiftyMillilitresIsTwoAndAHalfDecilitres() {
+        assertExact("2.5", VolumeFamily.convert(BigDecimal("250"), "mL", "dL").valueOrNull()!!)
+        assertExact("25", VolumeFamily.convert(BigDecimal("250"), "mL", "cL").valueOrNull()!!)
+    }
+
+    @Test
+    fun fiveHectolitresIsFiveHundredLitres() {
+        assertExact("500", VolumeFamily.convert(BigDecimal("5"), "hL", "L").valueOrNull()!!)
+    }
+
+    @Test
     fun unknownUnitIsRejected() {
         assertTrue(VolumeFamily.convert(BigDecimal.ONE, "L", "hogshead") is com.calcsuite.core.CalcResult.Err)
     }

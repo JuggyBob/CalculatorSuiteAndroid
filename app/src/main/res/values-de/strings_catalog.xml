@@ -150,4 +150,6 @@
     <string name="tool_advanced_functional_description">Normen, Skalarprodukte, Operatoren und Projektionen</string>
     <string name="tool_other_mileage_description">Fahrstrecke, Kraftstoffverbrauch und Fahrtkosten</string>
     <string name="tool_other_electrical_circuits_description">Schaltung aufbauen, verdrahten und Spannungen, Ströme und Leistung berechnen</string>
+    <string name="tool_advanced_programmer_title">Programmiermodus</string>
+    <string name="tool_advanced_programmer_description">Bitweise Operationen, Basen und Wortgrößen</string>
 </resources>

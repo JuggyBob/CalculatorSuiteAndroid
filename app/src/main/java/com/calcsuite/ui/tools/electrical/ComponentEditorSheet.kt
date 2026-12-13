@@ -54,9 +54,10 @@ fun ComponentEditorSheet(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 for (field in metadata.fields) {
+                    // 16-F18: every invalid field carries its own error.
                     val errorRes = (validation as? ComponentDraftResult.Invalid)
-                        ?.takeIf { it.field == field.id }
-                        ?.messageRes
+                        ?.errors?.firstOrNull { it.first == field.id }
+                        ?.second
                     val error = errorRes?.let { stringResource(it) }
                     when (field.id) {
                         ComponentFieldId.LABEL -> PlainField(

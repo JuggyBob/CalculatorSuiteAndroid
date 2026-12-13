@@ -40,6 +40,12 @@ class InequalityExplanationTest {
         )
     }
 
+    @Test fun repeatedRootStepShowsTheActualSubstitution() {
+        // 04-17: for x^2 - 2x + 1 the root is (\u2212b) \u00f7 (2a) = 2 \u00f7 2, not b \u00f7 a.
+        val text = joined("x^2 - 2x + 1 <= 0")
+        assertTrue("the substituted values should be 2 \u00f7 2: $text", text.contains("= 2 \u00f7 2"))
+        assertTrue("the wrong b \u00f7 a values must not appear: $text", !text.contains("= \u22122 \u00f7 1"))
+    }
     @Test fun aQuadraticWithNoRealRootsSaysSo() {
         val text = joined("x^2 + 1 > 0")
         assertTrue("the discriminant should be shown: $text", text.contains("discriminant"))

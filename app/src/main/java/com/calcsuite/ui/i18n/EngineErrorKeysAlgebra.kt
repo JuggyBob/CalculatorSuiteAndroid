@@ -72,6 +72,7 @@ object EngineErrorKeysAlgebra {
     const val PRIME_NEXT_BEYOND_LIMIT = "error_algebra_prime_next_beyond_limit"
     const val PROPORTION_THREE_VALUES_NEEDED = "error_algebra_proportion_three_values_needed"
     const val PROPORTION_DIVISOR_ZERO = "error_algebra_proportion_divisor_zero"
+    const val PROPORTION_DENOMINATOR_ZERO = "error_algebra_proportion_denominator_zero"
     const val RANDOM_COUNT_AT_LEAST_ONE = "error_algebra_random_count_at_least_one"
     const val RANDOM_COUNT_LIMIT = "error_algebra_random_count_limit"
     const val RANDOM_NO_EVEN = "error_algebra_random_no_even"

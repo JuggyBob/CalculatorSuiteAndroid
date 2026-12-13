@@ -6,7 +6,7 @@
     <string name="update_check">確認</string>
     <string name="update_checking">確認中…</string>
     <string name="update_check_on_start">起動時に確認</string>
-    <string name="update_check_on_start_description">CalcSuite の起動時に更新を自動的に確認します。</string>
+    <string name="update_check_on_start_description" formatted="false">起動時に新しいバージョンを確認します（最大3時間に1回）。</string>
     <string name="update_startup_title">更新があります</string>
     <string name="update_startup_update">更新</string>
     <string name="update_startup_dont_show_again">このバージョンは今後表示しない</string>
@@ -36,7 +36,6 @@
     <string name="update_no_notes">このリリースにはノートがありません。</string>
     <string name="update_release_page">リリースページ</string>
     <string name="update_download">ダウンロード</string>
-    <string name="update_download_install_now">今すぐダウンロードしてインストール</string>
     <string name="update_cancel">キャンセル</string>
     <string name="update_install">インストール</string>
     <string name="update_never_show_again">今後表示しない</string>
@@ -52,8 +51,6 @@
     <string name="update_status_no_package_unknown">新しいバージョンは公開されていますが、ここからインストールできるパッケージがありません。</string>
 
     <!-- アップデーターから報告される問題 -->
-    <string name="update_installer_unavailable">この端末ではインストーラーを開けませんでした。</string>
-    <string name="update_settings_unavailable">端末の設定画面を開けませんでした。</string>
     <string name="update_version_unreadable">インストール済みアプリのバージョンを読み取れませんでした。</string>
     <string name="update_download_failed">ダウンロードに失敗しました。</string>
     <string name="update_wrong_package">ダウンロードしたファイルは別のアプリ用のため、開きませんでした。</string>

@@ -169,6 +169,15 @@ class AlgebraEngineErrorMigrationTest {
             ),
             "Three of the four values are needed; only 2 given",
         )
+        // Batch I (from batch-F-slice03): a zero denominator in direct mode
+        // carries its own key now, not the divisor-zero wording.
+        verify(
+            ProportionEngine.solveDirect(
+                b = BigDecimal.ZERO, c = BigDecimal.ONE, d = BigDecimal.ONE,
+                unknown = ProportionSlot.A,
+            ),
+            "b is zero, so the proportion is undefined",
+        )
         verify(
             EquationEngine.parseExpression("x @ 1"),
             "Unexpected character '@'",

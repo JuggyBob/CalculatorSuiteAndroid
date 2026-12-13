@@ -28,6 +28,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.ConvertExplanationProse
 import com.calcsuite.ui.i18n.ConvertExplanations
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -40,9 +41,17 @@ fun FuelToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val resultLabel = stringResource(R.string.tools_convert_result)
 
-    var fromId by rememberSaveable { mutableStateOf("l_100km") }
-    var toId by rememberSaveable { mutableStateOf("mpg_us") }
-    var input by rememberSaveable { mutableStateOf("7.84") }
+    var fromId by rememberSaveable {
+        mutableStateOf(
+            args.prefill("fromId")?.takeIf { it in FuelFamily.unitIds } ?: "l_100km",
+        )
+    }
+    var toId by rememberSaveable {
+        mutableStateOf(
+            args.prefill("toId")?.takeIf { it in FuelFamily.unitIds } ?: "mpg_us",
+        )
+    }
+    var input by rememberSaveable { mutableStateOf(args.prefill("input") ?: "7.84") }
 
     val options = remember {
         FuelFamily.unitIds.map { Option(it, FuelFamily.label(it), null, FuelFamily.symbol(it)) }
@@ -104,9 +113,14 @@ fun FuelToolScreen(args: ToolArgs) {
             copyValue = resultValue?.let { Num.formatForCopy(it) },
             onSave = resultValue?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         "${Num.formatForCopy(parsed!!)} ${FuelFamily.symbol(fromId)} → ${FuelFamily.symbol(toId)}",
                         "${Num.formatForCopy(it)} ${FuelFamily.symbol(toId)}",
+                        mapOf(
+                            "fromId" to fromId,
+                            "toId" to toId,
+                            "input" to input,
+                        ),
                     )
                 }
             },
@@ -146,10 +160,16 @@ private fun FuelTripPanel(args: ToolArgs, fmt: Fmt) {
     val fuelNeededLabel = stringResource(R.string.tools_convert_fuel_needed)
     val fuelCostLabel = stringResource(R.string.tools_convert_fuel_cost)
     ExpandablePanel(title = stringResource(R.string.tools_convert_fuel_trip_panel_title)) {
-        var distanceText by rememberSaveable { mutableStateOf("450") }
-        var consumptionText by rememberSaveable { mutableStateOf("7.84") }
-        var consumptionUnit by rememberSaveable { mutableStateOf("l_100km") }
-        var priceText by rememberSaveable { mutableStateOf("1.75") }
+        var distanceText by rememberSaveable { mutableStateOf(args.prefill("distanceText") ?: "450") }
+        var consumptionText by rememberSaveable {
+            mutableStateOf(args.prefill("consumptionText") ?: "7.84")
+        }
+        var consumptionUnit by rememberSaveable {
+            mutableStateOf(
+                args.prefill("consumptionUnit")?.takeIf { it in FuelFamily.unitIds } ?: "l_100km",
+            )
+        }
+        var priceText by rememberSaveable { mutableStateOf(args.prefill("priceText") ?: "1.75") }
 
         val options = remember {
             FuelFamily.unitIds.map { Option(it, FuelFamily.label(it), null, FuelFamily.symbol(it)) }
@@ -220,7 +240,7 @@ private fun FuelTripPanel(args: ToolArgs, fmt: Fmt) {
             copyValue = tripValue?.let { Num.formatForCopy(it.fuelLitres) },
             onSave = tripValue?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         tripRecord.format(
                             Num.formatForCopy(distance!!), Num.formatForCopy(consumption!!),
                             FuelFamily.symbol(consumptionUnit),
@@ -228,6 +248,12 @@ private fun FuelTripPanel(args: ToolArgs, fmt: Fmt) {
                         tripValueRecord.format(
                             Num.formatForCopy(it.fuelLitres),
                             Num.formatForCopy(Num.roundTo(it.cost, 2)),
+                        ),
+                        mapOf(
+                            "distanceText" to distanceText,
+                            "consumptionText" to consumptionText,
+                            "consumptionUnit" to consumptionUnit,
+                            "priceText" to priceText,
                         ),
                     )
                 }

@@ -131,7 +131,7 @@ class FourierRobustnessTest {
         val transform = FourierEngine.transformOrNull(samples)
         assertNotNull(transform)
         assertEquals(FourierEngine.MAX_SAMPLES, transform!!.sampleCount)
-        assertTrue(transform.bins.all { it.magnitude.isFinite() })
+        assertTrue(transform.bins.all { it.amplitude.isFinite() })
         val restored = FourierEngine.inverseTransformOrNull(transform.values)
         assertNotNull(restored)
         for (i in samples.indices step 128) {

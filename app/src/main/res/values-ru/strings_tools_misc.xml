@@ -20,7 +20,7 @@
     <string name="tools_misc_optional_suffix">%1$s (необязательно)</string>
     <string name="tools_misc_summary_field">%1$s = %2$s</string>
     <string name="tools_misc_summary_shape">%1$s: %2$s%3$s</string>
-    <string name="tools_misc_summary_unit_suffix"> (%1$s)</string>
+    <string name="tools_misc_summary_unit_suffix">" (%1$s)"</string>
 
     <!-- Validation and error messages authored by the screens -->
     <string name="tools_misc_error_enter_valid_number">Введите корректное число</string>
@@ -216,8 +216,8 @@
     <string name="tools_misc_record_bmi_imperial">ИМТ: %1$s lb, %2$s ft %3$s in%4$s</string>
     <string name="tools_misc_record_minor_suffix">, до 18 лет</string>
     <string name="tools_misc_record_bmi_value">ИМТ %1$s</string>
-    <string name="tools_misc_record_bmi_category_suffix"> — %1$s</string>
-    <string name="tools_misc_record_bmi_no_classification"> (без классификации: до 18 лет)</string>
+    <string name="tools_misc_record_bmi_category_suffix">" — %1$s"</string>
+    <string name="tools_misc_record_bmi_no_classification">" (без классификации: до 18 лет)"</string>
     <string name="tools_misc_category_who">Категория (WHO, взрослые)</string>
     <string name="tools_misc_not_applied_minor">Не применяется (до 18 лет)</string>
     <string name="tools_misc_healthy_weight_range">Здоровый диапазон массы</string>
@@ -292,7 +292,7 @@
     <string name="tools_misc_exact_age">Точный возраст (годы · месяцы · дни)</string>
     <string name="tools_misc_caption_age">Полные календарные единицы от даты рождения до даты отсчёта</string>
     <string name="tools_misc_record_age">Возраст: рождение %1$s, на дату %2$s%3$s</string>
-    <string name="tools_misc_record_time_suffix"> %1$s:%2$s</string>
+    <string name="tools_misc_record_time_suffix">" %1$s:%2$s"</string>
     <string name="tools_misc_record_age_value">%1$s г %2$s мес %3$s д (%4$s)</string>
     <string name="tools_misc_total_days">Всего дней</string>
     <string name="tools_misc_total_weeks">Всего недель</string>

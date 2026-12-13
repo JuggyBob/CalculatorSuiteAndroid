@@ -1,6 +1,9 @@
 package com.calcsuite.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.catch
@@ -37,7 +40,8 @@ data class HistoryEntry(
  * then silently overwrite recoverable data.
  */
 sealed interface HistoryDecode {
-    data class Valid(val entries: List<HistoryEntry>) : HistoryDecode
+    /** [skipped] counts entries and values dropped while decoding. */
+    data class Valid(val entries: List<HistoryEntry>, val skipped: Int = 0) : HistoryDecode
     data object Empty : HistoryDecode
     data object Corrupt : HistoryDecode
 }
@@ -46,9 +50,9 @@ sealed interface HistoryDecode {
  * Persists the calculation history as a JSON array inside DataStore so that it
  * survives restarts. Capped at [MAX_ENTRIES]; oldest entries are dropped first.
  */
-class HistoryRepository(context: Context) {
+class HistoryRepository internal constructor(private val store: DataStore<Preferences>) {
 
-    private val store = context.appDataStore
+    constructor(context: Context) : this(context.appDataStore)
 
     val history: Flow<List<HistoryEntry>> = store.data.map { prefs ->
         when (val decoded = decodeChecked(prefs[KEY_HISTORY] ?: "")) {
@@ -62,26 +66,37 @@ class HistoryRepository(context: Context) {
 
     /** True when the stored history document is present but cannot be read. */
     val corruptHistory: Flow<Boolean> = store.data.map { prefs ->
-        decodeChecked(prefs[KEY_HISTORY] ?: "") is HistoryDecode.Corrupt
+        needsQuarantine(decodeChecked(prefs[KEY_HISTORY] ?: ""))
     }.catch { e ->
         if (e is CancellationException) throw e
         emit(false)
     }
 
-    suspend fun add(entry: HistoryEntry) = store.edit { prefs ->
-        val raw = prefs[KEY_HISTORY] ?: ""
-        val current = when (val decoded = decodeChecked(raw)) {
-            is HistoryDecode.Valid -> decoded.entries
-            is HistoryDecode.Corrupt -> {
-                // Quarantine the damaged document before replacing it, so the
-                // data is still there if the person wants it recovered.
-                if (raw.length <= HistoryLimits.MAX_STORED_JSON_LENGTH * 4) {
-                    prefs[KEY_HISTORY_BACKUP] = raw
-                }
-                emptyList()
-            }
-            HistoryDecode.Empty -> emptyList()
+    /**
+     * Runs one history write. A storage failure loses that write but must not
+     * crash the caller; cancellation always propagates.
+     */
+    private suspend fun editSafely(block: (MutablePreferences) -> Unit) {
+        try {
+            store.edit { prefs -> block(prefs) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Degrade: keep the app running with the history it already has.
         }
+    }
+
+    suspend fun add(entry: HistoryEntry) = editSafely { prefs ->
+        val raw = prefs[KEY_HISTORY] ?: ""
+        val decoded = decodeChecked(raw)
+        // 26-F5 (Low): a damaged document too large to quarantine is left
+        // untouched instead of being overwritten with no copy at all. The
+        // next write (or the explicit clear) can still deal with it.
+        if (blocksReplacement(decoded, raw)) return@editSafely
+        // Quarantine a lossy/corrupt document before replacing it, so dropped
+        // records stay recoverable instead of being silently erased.
+        quarantineFor(decoded, raw)?.let { prefs[KEY_HISTORY_BACKUP] = it }
+        val current = (decoded as? HistoryDecode.Valid)?.entries.orEmpty()
         // Bound the new entry before it is written, so nothing oversized can
         // accumulate even if a tool passes a very long summary or result.
         val bounded = entry.copy(
@@ -113,28 +128,41 @@ class HistoryRepository(context: Context) {
         ),
     )
 
-    suspend fun remove(id: Long) = store.edit { prefs ->
+    suspend fun remove(id: Long) = editSafely { prefs ->
         val raw = prefs[KEY_HISTORY] ?: ""
-        val current = when (val decoded = decodeChecked(raw)) {
-            is HistoryDecode.Valid -> decoded.entries
-            is HistoryDecode.Corrupt -> {
-                if (raw.length <= HistoryLimits.MAX_STORED_JSON_LENGTH * 4) {
-                    prefs[KEY_HISTORY_BACKUP] = raw
-                }
-                emptyList()
-            }
-            HistoryDecode.Empty -> emptyList()
-        }
+        val decoded = decodeChecked(raw)
+        // 26-F5 (Low): see add() — never replace an unquarantinable document.
+        if (blocksReplacement(decoded, raw)) return@editSafely
+        quarantineFor(decoded, raw)?.let { prefs[KEY_HISTORY_BACKUP] = it }
+        val current = (decoded as? HistoryDecode.Valid)?.entries.orEmpty()
         prefs[KEY_HISTORY] = encodeWithinLimit(current.filterNot { it.id == id })
     }
 
-    suspend fun clear() = store.edit { prefs ->
+    suspend fun clear() = editSafely { prefs ->
         prefs.remove(KEY_HISTORY)
         prefs.remove(KEY_HISTORY_BACKUP)
     }
 
+    /** Backup restore: replaces the whole history with sanitised entries. */
+    suspend fun replaceAll(entries: List<HistoryEntry>) = editSafely { prefs ->
+        val raw = prefs[KEY_HISTORY] ?: ""
+        quarantineFor(decodeChecked(raw), raw)?.let { prefs[KEY_HISTORY_BACKUP] = it }
+        val bounded = HistoryLimits.limitEntries(
+            entries.map { entry ->
+                entry.copy(
+                    toolTitle = HistoryLimits.limitText(entry.toolTitle),
+                    category = HistoryLimits.limitText(entry.category),
+                    input = HistoryLimits.limitText(entry.input),
+                    result = HistoryLimits.limitText(entry.result),
+                    values = HistoryLimits.limitValues(entry.values),
+                )
+            },
+        )
+        prefs[KEY_HISTORY] = encodeWithinLimit(bounded)
+    }
+
     /** Discards the quarantined copy after the person has been warned. */
-    suspend fun discardBackup() = store.edit { prefs -> prefs.remove(KEY_HISTORY_BACKUP) }
+    suspend fun discardBackup() = editSafely { prefs -> prefs.remove(KEY_HISTORY_BACKUP) }
 
     companion object {
         const val MAX_ENTRIES = HistoryLimits.MAX_ENTRIES
@@ -188,18 +216,21 @@ class HistoryRepository(context: Context) {
          * An entry that was saved before the values were kept has none, and
          * opens its tool with that tool's own defaults.
          */
-        private fun readValues(obj: JSONObject?): Map<String, String> {
-            if (obj == null) return emptyMap()
+        private fun readValues(obj: JSONObject?): Pair<Map<String, String>, Int> {
+            if (obj == null) return emptyMap<String, String>() to 0
             val out = LinkedHashMap<String, String>(HistoryLimits.MAX_VALUES_PER_ENTRY)
+            var dropped = 0
             val keys = obj.keys()
-            while (keys.hasNext() && out.size < HistoryLimits.MAX_VALUES_PER_ENTRY) {
+            while (keys.hasNext()) {
                 val name = keys.next()
                 val value = obj.opt(name)
-                if (value is String && value.isNotBlank()) {
+                if (out.size >= HistoryLimits.MAX_VALUES_PER_ENTRY || value !is String || value.isBlank()) {
+                    dropped++
+                } else {
                     out[name] = HistoryLimits.limitValue(value)
                 }
             }
-            return out
+            return out to dropped
         }
 
         /**
@@ -215,20 +246,30 @@ class HistoryRepository(context: Context) {
                 val array = JSONArray(json)
                 // A hostile document may contain far more entries than the cap.
                 val count = minOf(array.length(), HistoryLimits.MAX_ENTRIES)
-                val entries = (0 until count).mapNotNull { i ->
-                    val obj = array.optJSONObject(i) ?: return@mapNotNull null
-                    HistoryEntry(
-                        id = obj.optLong("id"),
-                        toolId = obj.optString("toolId"),
-                        toolTitle = obj.optString("toolTitle"),
-                        category = obj.optString("category"),
-                        input = HistoryLimits.limitText(obj.optString("input")),
-                        result = HistoryLimits.limitText(obj.optString("result")),
-                        timestamp = obj.optLong("timestamp"),
-                        values = readValues(obj.optJSONObject("values")),
+                var skipped = array.length() - count
+                val entries = ArrayList<HistoryEntry>(count)
+                for (i in 0 until count) {
+                    val obj = array.optJSONObject(i)
+                    if (obj == null) {
+                        skipped++
+                        continue
+                    }
+                    val (values, droppedValues) = readValues(obj.optJSONObject("values"))
+                    skipped += droppedValues
+                    entries.add(
+                        HistoryEntry(
+                            id = obj.optLong("id"),
+                            toolId = obj.optString("toolId"),
+                            toolTitle = obj.optString("toolTitle"),
+                            category = obj.optString("category"),
+                            input = HistoryLimits.limitText(obj.optString("input")),
+                            result = HistoryLimits.limitText(obj.optString("result")),
+                            timestamp = obj.optLong("timestamp"),
+                            values = values,
+                        ),
                     )
                 }
-                HistoryDecode.Valid(entries)
+                HistoryDecode.Valid(entries, skipped)
                 // Deeply nested JSON can recurse until the stack is exhausted;
                 // that is just as unreadable as malformed JSON.
             } catch (_: StackOverflowError) {
@@ -237,6 +278,36 @@ class HistoryRepository(context: Context) {
                 HistoryDecode.Corrupt
             }
         }
+
+        /** A raw document worth keeping, or null when it is blank or too large. */
+        fun quarantineRaw(raw: String): String? =
+            raw.takeIf { it.isNotBlank() && it.length <= HistoryLimits.MAX_BACKUP_RAW_LENGTH }
+
+        /**
+         * Whether a decoded document must be copied to the backup key before a
+         * write can replace it. A decode that dropped records is as damaged as
+         * a wholly corrupt one: the raw text still holds data the readable
+         * list no longer contains. A healthy decode needs no copy, so repeated
+         * writes cannot overwrite an earlier backup with a cleaned document.
+         */
+        fun needsQuarantine(decoded: HistoryDecode): Boolean = when (decoded) {
+            HistoryDecode.Corrupt -> true
+            is HistoryDecode.Valid -> decoded.skipped > 0
+            HistoryDecode.Empty -> false
+        }
+
+        /** The backup copy a write must commit, or null when the document is healthy. */
+        fun quarantineFor(decoded: HistoryDecode, raw: String): String? =
+            quarantineRaw(raw).takeIf { needsQuarantine(decoded) }
+
+        /**
+         * 26-F5 (Low): true when [decoded] is damaged but [raw] is too large
+         * to quarantine ([MAX_BACKUP_RAW_LENGTH]). A write that replaced the
+         * main key anyway would destroy the oversized document with no copy
+         * anywhere, so callers must leave the main key untouched instead.
+         */
+        fun blocksReplacement(decoded: HistoryDecode, raw: String): Boolean =
+            needsQuarantine(decoded) && raw.isNotBlank() && quarantineRaw(raw) == null
 
         /** Entries for callers that only need the list; damage is an empty list. */
         fun decode(json: String): List<HistoryEntry> =

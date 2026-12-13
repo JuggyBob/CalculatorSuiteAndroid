@@ -4,6 +4,7 @@ import com.calcsuite.core.CalcError
 import com.calcsuite.core.CalcResult
 import com.calcsuite.core.ErrorKind
 import com.calcsuite.core.Num
+import com.calcsuite.core.Rat
 import com.calcsuite.core.err
 import com.calcsuite.core.flatMap
 import com.calcsuite.core.map
@@ -27,7 +28,7 @@ object RatioEngine {
     /** A ratio after scaling decimals away and dividing by the greatest common divisor. */
     data class SimplifiedRatio(
         val input: List<BigDecimal>,
-        /** 10^maxScale used to turn the decimal terms into integers. */
+        /** Factor used to turn the terms into integers: 10^maxScale, or the least common multiple of the denominators on the exact-fraction path. */
         val scaleFactor: BigInteger,
         /** The integer terms before the common divisor is removed. */
         val scaled: List<BigInteger>,
@@ -184,12 +185,39 @@ object RatioEngine {
 
     // --------------------------------------------------------------- simplify
 
-    fun simplify(text: String): CalcResult<SimplifiedRatio> = parse(text).flatMap { simplify(it) }
+    fun simplify(text: String): CalcResult<SimplifiedRatio> {
+        val parsed = parse(text)
+        val decimals = parsed.valueOrNull() ?: return parsed as CalcResult.Err
+        val direct = simplify(decimals)
+        if (direct is CalcResult.Ok) return direct
+        // Repeating fraction terms (1/3) arrive at the decimal path as
+        // rounded decimals. When that path cannot simplify them, re-read
+        // the text exactly as rationals instead of reporting failure
+        // (finding 03-2); any other failure keeps its original error.
+        val rationals = parseRationalsOrNull(text) ?: return direct
+        return simplifyRationals(rationals, decimals)
+    }
 
     fun simplify(terms: List<BigDecimal>): CalcResult<SimplifiedRatio> {
         validate(terms)?.let { return CalcResult.Err(it) }
         val maxScale = terms.maxOf { it.stripTrailingZeros().scale().coerceAtLeast(0) }
         if (maxScale > 30) {
+            // A fraction such as 1/3 is parsed to a 34-significant-digit
+            // rounded decimal, whose scale trips this limit even though
+            // the user typed no decimals. Recover the exact rational when
+            // the rounded decimal is exactly the 34-digit rounding of a
+            // rational with a modest denominator; a genuine long decimal
+            // does not round-trip and keeps the rejection below (03-2).
+            val rationals = terms.map { term ->
+                if (term.stripTrailingZeros().scale().coerceAtLeast(0) > 30) {
+                    snappedRat(term)
+                } else {
+                    decimalToRat(term)
+                }
+            }
+            if (rationals.none { it == null }) {
+                return simplifyRationals(rationals.filterNotNull(), terms)
+            }
             return errLocalized(
                 ErrorKind.InvalidInput,
                 "Terms with more than 30 decimal places cannot be simplified exactly",
@@ -213,6 +241,148 @@ object RatioEngine {
         }
         return ok(SimplifiedRatio(terms, scaleFactor, scaled, divisor, simplified, steps))
     }
+
+    // ------------------------------------------ exact rational helpers (03-2)
+
+    /** Largest denominator accepted when recovering a rounded fraction term. */
+    private val SNAP_DENOMINATOR_LIMIT: BigInteger = BigInteger.valueOf(1_000_000_000_000L)
+
+    /** The exact rational for a finite decimal, or null for absurd scales. */
+    private fun decimalToRat(value: BigDecimal): Rat? {
+        val stripped = value.stripTrailingZeros()
+        if (stripped.scale() > 4096 || stripped.scale() < -4096) return null
+        return if (stripped.scale() >= 0) {
+            Rat.ofOrNull(stripped.unscaledValue(), BigInteger.TEN.pow(stripped.scale()))
+        } else {
+            Rat.ofOrNull(
+                stripped.unscaledValue().multiply(BigInteger.TEN.pow(-stripped.scale())),
+                BigInteger.ONE,
+            )
+        }
+    }
+
+    /**
+     * Recovers a rational from a decimal that is its [ALG_CTX] rounding:
+     * the continued-fraction convergents of the exact decimal are tried in
+     * order, and the first whose 34-significant-digit rounding reproduces
+     * the term exactly wins. Terminating decimals recover themselves; a
+     * genuinely long decimal (for example thirty-one 3s) does not
+     * round-trip through any modest denominator and returns null.
+     */
+    private fun snappedRat(value: BigDecimal): Rat? {
+        if (value.signum() < 0) return null
+        if (value.stripTrailingZeros().precision() > 100) return null
+        val exact = decimalToRat(value) ?: return null
+        var n = exact.num
+        var d = exact.den
+        var p0 = BigInteger.ZERO
+        var p1 = BigInteger.ONE
+        var q0 = BigInteger.ONE
+        var q1 = BigInteger.ZERO
+        repeat(128) {
+            val quotient = n.divide(d)
+            val remainder = n.remainder(d)
+            val p = quotient.multiply(p1).add(p0)
+            val q = quotient.multiply(q1).add(q0)
+            if (q > SNAP_DENOMINATOR_LIMIT) return null
+            val candidate = Rat.of(p, q)
+            if (candidate.toBigDecimal(ALG_CTX).compareTo(value) == 0) return candidate
+            if (remainder.signum() == 0) return null
+            p0 = p1
+            p1 = p
+            q0 = q1
+            q1 = q
+            n = d
+            d = remainder
+        }
+        return null
+    }
+
+    /** Exact rational for comparison: recovered fraction if any, else the exact decimal. */
+    private fun ratForComparison(term: BigDecimal): Rat? = snappedRat(term) ?: decimalToRat(term)
+
+    /** Decimal text for an exact rational when it terminates, else "num/den". */
+    private fun ratText(rat: Rat): String {
+        if (rat.den == BigInteger.ONE) return rat.num.toString()
+        val exact = try {
+            BigDecimal(rat.num).divide(BigDecimal(rat.den))
+        } catch (ignored: ArithmeticException) {
+            null
+        }
+        return if (exact != null) plain(exact) else rat.num.toString() + "/" + rat.den.toString()
+    }
+
+    /** Re-reads ratio text as exact rationals (fractions stay fractions). Null on any unreadable term. */
+    private fun parseRationalsOrNull(text: String): List<Rat>? {
+        val tokens = text.trim().split(':').map { it.trim() }
+        if (tokens.size < 2 || tokens.any { it.isEmpty() }) return null
+        val values = ArrayList<Rat>(tokens.size)
+        for (token in tokens) {
+            val rat = if (token.contains('/')) {
+                val pieces = token.split('/')
+                if (pieces.size != 2 || pieces.any { it.isBlank() }) return null
+                val numerator = Num.parseOrNull(pieces[0]) ?: return null
+                val denominator = Num.parseOrNull(pieces[1]) ?: return null
+                if (denominator.signum() == 0) return null
+                val numeratorRat = decimalToRat(numerator) ?: return null
+                val denominatorRat = decimalToRat(denominator) ?: return null
+                numeratorRat.divOrNull(denominatorRat) ?: return null
+            } else {
+                val decimal = Num.parseOrNull(token) ?: return null
+                decimalToRat(decimal) ?: return null
+            }
+            values.add(rat)
+        }
+        return values
+    }
+
+    /** Simplifies exact rational terms by clearing denominators, as [simplify] does for decimals. */
+    private fun simplifyRationals(
+        rationals: List<Rat>,
+        input: List<BigDecimal>,
+    ): CalcResult<SimplifiedRatio> {
+        if (rationals.size < 2) return CalcResult.Err(
+            CalcError(
+                ErrorKind.InvalidInput,
+                "A ratio needs at least two terms",
+                EngineErrorMessage(EngineErrorKeysAlgebra.RATIO_NEEDS_TWO_TERMS),
+            ),
+        )
+        if (rationals.any { it.signum() < 0 }) return CalcResult.Err(
+            CalcError(
+                ErrorKind.Domain,
+                "Ratio terms must not be negative",
+                EngineErrorMessage(EngineErrorKeysAlgebra.RATIO_TERMS_NOT_NEGATIVE),
+            ),
+        )
+        if (rationals.any { it.signum() == 0 }) return CalcResult.Err(
+            CalcError(
+                ErrorKind.Domain,
+                "Ratio terms must be greater than zero",
+                EngineErrorMessage(EngineErrorKeysAlgebra.RATIO_TERMS_POSITIVE),
+            ),
+        )
+        val scaleFactor = rationals.fold(BigInteger.ONE) { acc, rat ->
+            acc.divide(acc.gcd(rat.den)).multiply(rat.den)
+        }
+        val scaled = rationals.map { it.num.multiply(scaleFactor.divide(it.den)) }
+        val divisor = scaled.reduce { acc, value -> acc.gcd(value) }
+        val simplified = scaled.map { it.divide(divisor) }
+        val steps = buildList {
+            if (scaleFactor != BigInteger.ONE) {
+                add(
+                    "Multiply every term by $scaleFactor (the least common multiple of the denominators) " +
+                        "to clear the fractions: ${scaled.joinToString(" : ")}",
+                )
+            } else {
+                add("The terms are already integers: ${scaled.joinToString(" : ")}")
+            }
+            add("Greatest common divisor of ${scaled.joinToString(", ")} is $divisor")
+            add("Divide every term by $divisor: ${simplified.joinToString(" : ")}")
+        }
+        return ok(SimplifiedRatio(input, scaleFactor, scaled, divisor, simplified, steps))
+    }
+
 
     // ------------------------------------------------------------------ scale
 
@@ -283,10 +453,29 @@ object RatioEngine {
                 )
             }
             if (!exactDivision) {
-                add(
-                    "Round each share down to $decimalPlaces decimal place(s) and hand out the " +
-                        "${plain(roundForText(distributed))} leftover one ${plain(unit)} at a time",
-                )
+                // 03-5: the amount actually handed out is what the loop added.
+                // Any sub-unit residue (remainder < unit) cannot be represented
+                // at this precision and stays unallocated.
+                val handedOut = distributed.subtract(remainder)
+                if (handedOut.signum() == 0) {
+                    add(
+                        "Round each share down to $decimalPlaces decimal place(s); the " +
+                            "${plain(roundForText(distributed))} leftover is smaller than one ${plain(unit)} unit, " +
+                            "so nothing can be handed out at this precision and it stays unallocated",
+                    )
+                } else if (remainder.signum() == 0) {
+                    add(
+                        "Round each share down to $decimalPlaces decimal place(s) and hand out the " +
+                            "${plain(roundForText(distributed))} leftover one ${plain(unit)} at a time",
+                    )
+                } else {
+                    add(
+                        "Round each share down to $decimalPlaces decimal place(s) and hand out " +
+                            "${plain(roundForText(handedOut))} of the ${plain(roundForText(distributed))} leftover " +
+                            "one ${plain(unit)} at a time; the remaining ${plain(roundForText(remainder))} is smaller " +
+                            "than one unit and stays unallocated",
+                    )
+                }
             }
             add("Shares: ${shares.joinToString(" + ") { plain(it) }}")
         }
@@ -297,7 +486,7 @@ object RatioEngine {
                 shares = shares,
                 decimalPlaces = decimalPlaces,
                 exactDivision = exactDivision,
-                remainderDistributed = if (exactDivision) BigDecimal.ZERO else distributed,
+                remainderDistributed = if (exactDivision) BigDecimal.ZERO else distributed.subtract(remainder),
                 unallocatedRemainder = remainder,
                 steps = steps,
             ),
@@ -401,13 +590,32 @@ object RatioEngine {
             EngineErrorKeysAlgebra.RATIO_COMPARISON_NEEDS_TWO_TERMS,
         )
         }
+        // Cross-multiply exactly. Parsed fraction terms such as 1/3 arrive
+        // as rounded decimals, so each term is first recovered as a
+        // rational when it is exactly the 34-digit rounding of one
+        // (finding 03-2); otherwise its exact decimal rational is used.
+        // Falls back to decimal cross-multiplication if a term cannot
+        // be converted at all.
+        val firstRats = listOfNotNull(ratForComparison(first[0]), ratForComparison(first[1]))
+        val secondRats = listOfNotNull(ratForComparison(second[0]), ratForComparison(second[1]))
+        val useRats = firstRats.size == 2 && secondRats.size == 2
         val leftProduct = first[0].multiply(second[1])
         val rightProduct = second[0].multiply(first[1])
-        val relation = when (leftProduct.compareTo(rightProduct)) {
+        val leftProductRat = if (useRats) firstRats[0] * secondRats[1] else null
+        val rightProductRat = if (useRats) secondRats[0] * firstRats[1] else null
+        val relation = if (leftProductRat != null && rightProductRat != null) {
+            when (leftProductRat.compareTo(rightProductRat)) {
+                -1 -> RatioRelation.Less
+                0 -> RatioRelation.Equal
+                else -> RatioRelation.Greater
+            }
+        } else when (leftProduct.compareTo(rightProduct)) {
             -1 -> RatioRelation.Less
             0 -> RatioRelation.Equal
             else -> RatioRelation.Greater
         }
+        val leftProductText = leftProductRat?.let { ratText(it) } ?: plain(leftProduct)
+        val rightProductText = rightProductRat?.let { ratText(it) } ?: plain(rightProduct)
         val leftValue = first[0].divide(first[1], ALG_CTX)
         val rightValue = second[0].divide(second[1], ALG_CTX)
         val displayLeft = plain(roundForText(leftValue))
@@ -422,8 +630,8 @@ object RatioEngine {
         val steps = buildList {
             add("Compare the values as fractions: ${plain(first[0])}/${plain(first[1])} and ${plain(second[0])}/${plain(second[1])}")
             add(
-                "Cross multiply: ${plain(first[0])} × ${plain(second[1])} = ${plain(leftProduct)} and " +
-                    "${plain(second[0])} × ${plain(first[1])} = ${plain(rightProduct)}",
+                "Cross multiply: ${plain(first[0])} × ${plain(second[1])} = $leftProductText and " +
+                    "${plain(second[0])} × ${plain(first[1])} = $rightProductText",
             )
             add("The comparison is exact (no tolerance); the decimal values shown are rounded for display")
         }

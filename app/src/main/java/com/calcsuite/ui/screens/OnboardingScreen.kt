@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -74,6 +75,24 @@ private data class WelcomePage(
     val illustrationCaption: String?,
     val bullets: List<String>,
 )
+
+/** Height below which onboarding uses its compact (smaller hero) layout. */
+internal const val ONBOARDING_COMPACT_HEIGHT_DP = 640
+
+/**
+ * System font scale above which onboarding uses its compact layout
+ * (finding 27-F15): large text needs the smaller hero and tighter spacing
+ * just as much as a short viewport does.
+ */
+internal const val ONBOARDING_LARGE_FONT_SCALE = 1.15f
+
+/**
+ * True when onboarding must shrink its chrome: short viewports, or a
+ * large system font scale, which makes page 2's nine category bullets
+ * overflow a mid-height screen (27-F15). Pure so it is unit-testable.
+ */
+internal fun onboardingIsCompact(screenHeightDp: Int, fontScale: Float): Boolean =
+    screenHeightDp < ONBOARDING_COMPACT_HEIGHT_DP || fontScale > ONBOARDING_LARGE_FONT_SCALE
 
 /**
  * First-launch welcome experience.
@@ -108,10 +127,14 @@ fun OnboardingScreen(onFinish: () -> Unit) {
     // instead of dropping out of the app.
     BackHandler(onBack = ::goBack)
 
-    // Short viewports (or a large system font) get a scrollable page body so the
-    // footer controls stay reachable.
+    // Short viewports and large system fonts get the compact chrome (27-F15);
+    // the page body itself is always scrollable (see WelcomePageContent) so
+    // the footer controls and every bullet stay reachable.
     val configuration = LocalConfiguration.current
-    val shortViewport = configuration.screenHeightDp < 640
+    val compact = onboardingIsCompact(
+        configuration.screenHeightDp,
+        LocalDensity.current.fontScale,
+    )
 
     Column(
         modifier = Modifier
@@ -147,7 +170,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
             ) { index ->
                 WelcomePageContent(
                     page = pages[index],
-                    compact = shortViewport,
+                    compact = compact,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -210,9 +233,13 @@ private fun WelcomePageContent(
 ) {
     val illustrationSize by animateDpAsState(if (compact) 132.dp else 176.dp, label = "hero")
 
+    // Always scrollable (27-F15): on tall screens at normal font scale
+    // nothing scrolls, but on mid-height screens with large or wrapping
+    // text every bullet stays reachable instead of clipping below the
+    // footer. [compact] still shrinks the hero, type and spacing.
     Column(
         modifier = modifier
-            .then(if (compact) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+            .verticalScroll(rememberScrollState())
             .padding(top = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 20.dp),

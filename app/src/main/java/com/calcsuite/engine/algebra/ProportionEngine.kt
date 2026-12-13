@@ -104,6 +104,26 @@ object ProportionEngine {
         val solvedVc = solvedValues[2]
         val solvedVd = solvedValues[3]
 
+        // Direct mode displays a/b = c/d, so both denominators must be
+        // non-zero once the unknown is substituted - including a known zero
+        // denominator that was not the divisor used above, and a solved
+        // denominator of zero. Cross multiplication alone would bless 0/0.
+        if (mode == ProportionMode.Direct) {
+            val zeroDenominator = when {
+                solvedVb.signum() == 0 -> ProportionSlot.B
+                solvedVd.signum() == 0 -> ProportionSlot.D
+                else -> null
+            }
+            if (zeroDenominator != null) {
+                return errLocalized(
+                    ErrorKind.DivisionByZero,
+                    zeroDenominator.label + " is zero, so the proportion is undefined",
+                    EngineErrorKeysAlgebra.PROPORTION_DENOMINATOR_ZERO,
+                    zeroDenominator.label,
+                )
+            }
+        }
+
         val relation = if (mode == ProportionMode.Direct) "${
             ProportionSlot.A.label}/${ProportionSlot.B.label} = ${ProportionSlot.C.label}/${ProportionSlot.D.label}"
         else "${ProportionSlot.A.label} × ${ProportionSlot.B.label} = ${ProportionSlot.C.label} × ${ProportionSlot.D.label}"

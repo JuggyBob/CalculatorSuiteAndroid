@@ -31,4 +31,7 @@
     <string name="explain_datetime_age_formula">正確な年齢 = 2 つの日付の間の完了した年・月・日\n合計 = 正確な経過日数 / 週数 / 月数</string>
     <string name="explain_datetime_interval_formula">暦の間隔 = 2 つの日付の間の年 / 月 / 日の整数\n総経過時間 = 正確な日数 / 時間数 / 分数 / 秒数</string>
     <string name="explain_datetime_datemath_formula">暦：最初に年/月を加え、次に週/日/時刻を加える\n日/月の丸め：min(日, 対象月の末日)</string>
+    <string name="explain_datetime_month_end_note">月は日単位で数えます：29日、30日、または31日に始まる月は、その日付に再び到達したときに完了します。したがって、1月31日から2月28日までは0か月（28日）です。</string>
+    <string name="explain_datetime_interval_note_dst">時刻はタイムゾーンなしのローカル時刻として扱われるため、区間内の夏時間変更は適用されません（春の切り替え日は23時間ではなあ24時間として数えます）。</string>
+    <string name="explain_datetime_datemath_note_start_gap">開始ローカル時刻 %1$s は %2$s の春の移行時に存在しません。経過時間と固定時間の比較の計算時に前方に解決されました。</string>
 </resources>

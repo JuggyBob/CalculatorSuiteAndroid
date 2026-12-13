@@ -18,6 +18,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.ConvertExplanationProse
 import com.calcsuite.ui.i18n.ConvertExplanations
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -34,8 +35,12 @@ fun TemperatureToolScreen(args: ToolArgs) {
     val fmt = rememberFmt()
     val copy = rememberCopyAction()
 
-    var input by rememberSaveable { mutableStateOf("20") }
-    var fromId by rememberSaveable { mutableStateOf("C") }
+    var input by rememberSaveable { mutableStateOf(args.prefill("input") ?: "20") }
+    var fromId by rememberSaveable {
+        mutableStateOf(
+            args.prefill("fromId")?.takeIf { it in listOf("C", "F", "K") } ?: "C",
+        )
+    }
 
     val from: UnitDef = TemperatureFamily.requireUnit(fromId)
     val parsed = Num.parseOrNull(input)
@@ -96,9 +101,13 @@ fun TemperatureToolScreen(args: ToolArgs) {
                 copyValue = value?.let { Num.formatForCopy(it) },
                 onSave = value?.let {
                     {
-                        args.onRecord(
+                        args.onRecord.record(
                             "${Num.formatForCopy(parsed!!)} ${from.symbol} → ${unit.symbol}",
                             "${Num.formatForCopy(it)} ${unit.symbol}",
+                            mapOf(
+                                "input" to input,
+                                "fromId" to fromId,
+                            ),
                         )
                     }
                 },

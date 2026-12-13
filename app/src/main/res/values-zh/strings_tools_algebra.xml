@@ -139,6 +139,7 @@
     <string name="tools_algebra_prime_step_divisor_found">找到因数：%1$s</string>
     <string name="tools_algebra_prime_select_note">选中任意长数字即可复制；结果框中也有复制按钮。</string>
     <string name="tools_algebra_prime_formula_explanation">小因数通过试除法找出；Miller-Rabin 可证明 3.3 × 10^24 以下的数是否为质数，更大的数则给出极可信的可能质数结论。</string>
+    <string name="tools_algebra_prime_formula">n 是素数 ⇔ 它恰好有两个约数：1 和 n</string>
     <string name="tools_algebra_prime_var_miller_rabin">检验 a^d mod n 的证据以排除合数</string>
     <string name="tools_algebra_prime_var_proven">当检测对该量级精确时为真</string>
     <string name="tools_algebra_prime_trial_note">分解先用 1000 以内的质数试除，再用 Pollard rho 方法并精确校验；最后核对所列因数的乘积是否等于输入值。</string>
@@ -175,6 +176,7 @@
     <string name="tools_algebra_random_caption_insecure">java.util.Random——非密码学安全</string>
     <string name="tools_algebra_random_all_values">全部值</string>
     <string name="tools_algebra_random_formula_explanation">整数从（可按奇偶性筛选的）范围内均匀抽取；小数从所选小数位数对应的网格中均匀抽取。</string>
+    <string name="tools_algebra_random_formula">值 ⊆ [min, max]，两个端点均包含</string>
     <string name="tools_algebra_random_var_seed">对 java.util.Random 可复现同一列表</string>
     <string name="tools_algebra_random_var_secure">java.security.SecureRandom，适合生成密钥</string>
 
@@ -293,6 +295,11 @@
     <string name="tools_algebra_modes">众数</string>
     <string name="tools_algebra_none_unique">无（所有值均不重复）</string>
     <string name="tools_algebra_value_weight_row">值 %1$d × 权重</string>
+    <string name="tools_algebra_average_formula_mean">平均值 = Σxᵢ ÷ n</string>
+    <string name="tools_algebra_average_formula_weighted">加权平均值 = Σ(xᵢ·wᵢ) ÷ Σwᵢ</string>
+    <string name="tools_algebra_average_formula_median">中位数 = 排序列表的中间值（当 n 为偶数时取中间两个值的平均值）</string>
+    <string name="tools_algebra_average_formula_mode">众数 = 频率最高的值</string>
+    <string name="tools_algebra_average_formula_geometric">几何平均值 = (x₁ × x₂ × … × xₙ)^(1/n)</string>
     <string name="tools_algebra_average_note">请用逗号、分号或换行分隔数字。数字中的空格视为千位分组（1 234 = 1234）。</string>
     <plurals name="tools_algebra_average_saved">
         <item quantity="other">%1$s（%2$d 个值）</item>
@@ -429,18 +436,18 @@
     <string name="tools_algebra_percentage_step_write_fraction">将百分数写成分数：%1$s%% = %1$s ÷ 100</string>
     <string name="tools_algebra_percentage_step_multiply_value">乘以该值：%1$s × %2$s ÷ 100</string>
     <string name="tools_algebra_percentage_step_result">结果：%1$s</string>
-    <string name="tools_algebra_percentage_step_part_formula">part = whole × p ÷ 100</string>
-    <string name="tools_algebra_percentage_step_rearrange">变形：whole = part × 100 ÷ p</string>
-    <string name="tools_algebra_percentage_step_whole_calc">whole = %1$s × 100 ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_part_formula">部分值 = 整体 × p ÷ 100</string>
+    <string name="tools_algebra_percentage_step_rearrange">变形：整体 = 部分值 × 100 ÷ p</string>
+    <string name="tools_algebra_percentage_step_whole_calc">整体 = %1$s × 100 ÷ %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_divide_part">用部分值除以整体值：%1$s ÷ %2$s</string>
     <string name="tools_algebra_percentage_step_multiply_hundred">乘以 100 得到百分数：× 100</string>
     <string name="tools_algebra_percentage_step_result_percent">结果：%1$s%%</string>
     <string name="tools_algebra_percentage_step_subtract">用最终值减去起始值：%1$s − %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_divide_start">除以起始值：%1$s ÷ %2$s</string>
     <string name="tools_algebra_percentage_step_multiply_percent">乘以 100：%1$s%%</string>
-    <string name="tools_algebra_percentage_step_final_formula">final = original × (1 %1$s %2$s ÷ 100)</string>
-    <string name="tools_algebra_percentage_step_original_formula">original = final ÷ (1 %1$s %2$s ÷ 100)</string>
-    <string name="tools_algebra_percentage_step_original_calc">original = %1$s ÷ %2$s = %3$s</string>
+    <string name="tools_algebra_percentage_step_final_formula">最终值 = 原始值 × (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_formula">原始值 = 最终值 ÷ (1 %1$s %2$s ÷ 100)</string>
+    <string name="tools_algebra_percentage_step_original_calc">原始值 = %1$s ÷ %2$s = %3$s</string>
     <string name="tools_algebra_percentage_step_start">从 %1$s 开始</string>
     <string name="tools_algebra_percentage_step_apply">应用 %1$s%%：乘以 %2$s</string>
     <string name="tools_algebra_percentage_step_final">最终值：%1$s</string>
@@ -452,7 +459,7 @@
     <string name="tools_algebra_percentage_step_mean">参考平均值：(%1$s + %2$s) ÷ 2 = %3$s</string>
     <string name="tools_algebra_percentage_step_scale_hundred">相除并换算为 100：%1$s%%</string>
     <string name="tools_algebra_percentage_explanation_percent_of" formatted="false">百分比是分母为 100 的分数，因此一个值的 p% 就是 value × p ÷ 100。</string>
-    <string name="tools_algebra_percentage_explanation_find_whole" formatted="false">将 p% = part ÷ whole × 100 变形，即可由部分值及其百分比求出整体。</string>
+    <string name="tools_algebra_percentage_explanation_find_whole" formatted="false">将 p% = 部分值 ÷ 整体 × 100 变形，即可由部分值及其百分比求出整体。</string>
     <string name="tools_algebra_percentage_explanation_what_percent">将部分值表示为参考值的份额，并换算为以 100 为基准。</string>
     <string name="tools_algebra_percentage_explanation_change">结果为正表示增加，为负表示减少。起始值不得为零。</string>
     <string name="tools_algebra_percentage_explanation_original">除以产生最终值的乘数，即可撤销百分比变化。</string>

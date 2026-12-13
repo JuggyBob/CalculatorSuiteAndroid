@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_empty">No calculations yet</string>
+    <string name="widget_btn_calculator">Calculator</string>
+    <string name="widget_btn_tip">Tip</string>
+    <string name="widget_btn_currency">Currency</string>
+    <string name="widget_description">Last result and quick calculator actions</string>
+    <string name="widget_edit_cd">Edit widget shortcuts</string>
+</resources>

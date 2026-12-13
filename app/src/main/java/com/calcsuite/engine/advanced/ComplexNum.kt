@@ -120,7 +120,13 @@ data class ComplexNum(val re: Double, val im: Double = 0.0) {
             }
             return pow(exponent)
         }
-        if (isZero) return ComplexNum(0.0, 0.0)
+        if (isZero) {
+            // 09-2: 0^w is 0 only when Re(w) > 0. For Re(w) < 0 it blows
+            // up, and for Re(w) = 0 with Im(w) != 0 the phase has no limit.
+            // Both are undefined (NaN), so callers filter them out instead
+            // of presenting a fabricated 0.
+            return if (w.re > 0.0) ComplexNum(0.0, 0.0) else ComplexNum(Double.NaN, Double.NaN)
+        }
         return (ln() * w).exp()
     }
 
@@ -160,8 +166,11 @@ data class ComplexNum(val re: Double, val im: Double = 0.0) {
             val b = if (a == 0.0) 0.0 else scaledIm / (2.0 * a)
             ComplexNum(a * rootScale, b * rootScale)
         } else {
-            val b = sqrt((scaledModulus - scaledRe) / 2.0)
-            val a = if (b == 0.0) 0.0 else scaledIm / (2.0 * b)
+            val a = sqrt((scaledModulus + scaledRe) / 2.0)
+            val bMagnitude = sqrt((scaledModulus - scaledRe) / 2.0)
+            // The sign of the imaginary part follows scaledIm; scaledIm = -0.0
+            // is not < 0.0, so a negative real keeps its +i root (arg = pi).
+            val b = if (scaledIm < 0.0) -bMagnitude else bMagnitude
             ComplexNum(a * rootScale, b * rootScale)
         }
     }
@@ -219,7 +228,10 @@ data class ComplexNum(val re: Double, val im: Double = 0.0) {
     /** The Cartesian form, `a + bi`. */
     fun cartesian(): String {
         if (isZero) return "0"
-        if (isReal) return formatReal(re)
+        // 09-3: only an exactly-zero imaginary part is dropped. A tiny one
+        // is shown (formatReal writes it in scientific notation) instead of
+        // being silently swallowed by the 1e-12 isReal threshold.
+        if (im == 0.0) return formatReal(re)
         val imaginary = "${formatReal(abs(im))}i"
         if (re == 0.0) return if (im < 0) "−$imaginary" else imaginary
         return "${formatReal(re)} ${if (im < 0) "−" else "+"} $imaginary"
@@ -278,6 +290,14 @@ fun formatReal(value: Double): String {
     if (value.isNaN()) return "undefined"
     if (value.isInfinite()) return if (value > 0) "∞" else "−∞"
     if (value == Math.floor(value) && abs(value) < 1e15) return value.toLong().toString()
+    // 09-3: a nonzero value below the 6-decimal display resolution would
+    // otherwise print as "0" or "-0"; write it in scientific notation.
+    if (value != 0.0 && abs(value) < 5e-7) {
+        val scientific = String.format(java.util.Locale.ROOT, "%.6e", value)
+        val mantissa = scientific.substringBefore('e').trimEnd('0').trimEnd('.')
+        val exponent = scientific.substringAfter('e').toInt()
+        return "${if (mantissa.isEmpty() || mantissa == "-") "0" else mantissa}e$exponent"
+    }
     var text = String.format(java.util.Locale.ROOT, "%.6f", value)
     text = text.trimEnd('0').trimEnd('.')
     return if (text.isEmpty() || text == "-") "0" else text

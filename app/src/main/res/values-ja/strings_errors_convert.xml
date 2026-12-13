@@ -11,6 +11,7 @@
     <!-- 調理 -->
     <string name="error_convert_cooking_cross_dimension">容積と質量の変換には食材の密度が必要です。</string>
     <string name="error_convert_cooking_density_not_positive">密度はゼロより大きくしてください。</string>
+    <string name="error_convert_cooking_amount_negative">量は負の値にできません。</string>
 
     <!-- 燃費 -->
     <string name="error_convert_fuel_zero_l_per_100km">燃費がゼロの場合は変換できません。0 L/100 km は燃料がまったく必要ないことを意味します。</string>
@@ -82,4 +83,7 @@
     <string name="error_convert_flow_unknown_volume_unit">体積の単位が不明です。</string>
     <string name="error_convert_flow_volume_negative">体積は負の値にできません。</string>
     <string name="error_convert_flow_rate_not_positive">流量はゼロより大きくしてください。</string>
+    <string name="error_convert_programmer_empty">式を入力してください</string>
+    <string name="error_convert_programmer_division_by_zero">0除算</string>
+    <string name="error_convert_programmer_invalid_expression">無効な式：%1$s</string>
 </resources>

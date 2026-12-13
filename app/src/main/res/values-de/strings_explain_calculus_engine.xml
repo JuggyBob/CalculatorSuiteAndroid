@@ -99,7 +99,7 @@
     <string name="explain_calculus_pde_kind_heat_description">Wärme breitet sich entlang eines Stabs aus. Die zweite Differenz im Raum und die erste Differenz in der Zeit bestimmen den nächsten Wert.</string>
     <string name="explain_calculus_pde_kind_wave_description">Eine Saite oder eine Welle breitet sich entlang einer Linie aus. Die Aktualisierung verwendet den aktuellen Wert, seine beiden Nachbarn und den vorherigen Wert in der Zeit.</string>
     <string name="explain_calculus_pde_kind_laplace_description">Ein stationärer Zustand ohne Quelle. Der Wert an jedem inneren Punkt ist der Mittelwert seiner vier Nachbarn.</string>
-    <string name="explain_calculus_pde_kind_poisson_description">Ein stationärer Zustand mit einer Quelle. Der Wert an jedem inneren Punkt ist der Mittelwert seiner vier Nachbarn, abzüglich der Quelle.</string>
+    <string name="explain_calculus_pde_kind_poisson_description">Ein stationärer Zustand mit Quelle. Der Wert an jedem inneren Punkt ist der Durchschnitt seiner vier Nachbarn, weniger h²·f/4, wobei f die Quelle an diesem Punkt und h der Gitterabstand ist.</string>
 
     <!-- Klassifizierung von partiellen Differentialgleichungen und ihre Bedeutung. -->
     <string name="explain_calculus_pde_class_elliptic_label">Elliptisch</string>
@@ -130,12 +130,19 @@
     <string name="explain_calculus_pde_step_wave_rest">Es wurde keine Anfangsgeschwindigkeit angegeben, daher beginnt die Welle in Ruhe.</string>
     <string name="explain_calculus_pde_step_wave_velocity">Die Anfangsgeschwindigkeit wird im ersten Schritt über die Taylor-Entwicklung zweiter Ordnung der Lösung berücksichtigt.</string>
     <string name="explain_calculus_pde_step_boundary">Die Randwerte %1$s und %2$s werden bei jedem Schritt an den Enden festgehalten, sodass die Randbedingungen exakt erfüllt sind.</string>
-    <string name="explain_calculus_pde_step_approximation">Das Ergebnis ist eine numerische Näherung; das Finite-Differenzen-Verfahren hat einen Abbruchfehler der Ordnung Δx² im Raum.</string>
+    <string name="explain_calculus_pde_step_approximation">Das Ergebnis ist eine numerische Näherung; das Finite-Differenzen-Schema hat einen Abbruchfehler der Ordnung Δt in der Zeit und Δx² im Raum (Ordnung Δt² in der Zeit für die Wellengleichung).</string>
 
     <!-- Rechenweg für zweidimensionale partielle Differentialgleichungen. -->
     <string name="explain_calculus_pde_step_square_grid">Das Quadrat [0, %1$s]² wird in jeder Richtung in %2$d gleiche Teile geteilt, daher h = %3$s.</string>
     <string name="explain_calculus_pde_step_average_laplace">An jedem inneren Punkt besagt die Gleichung, dass der Wert der Mittelwert der vier Nachbarn ist.</string>
-    <string name="explain_calculus_pde_step_average_poisson">An jedem inneren Punkt besagt die Gleichung, dass der Wert der Mittelwert der vier Nachbarn abzüglich der Quelle an diesem Punkt ist.</string>
-    <string name="explain_calculus_pde_step_relaxation">Die Relaxation wurde wiederholt, bis die größte Änderung zwischen aufeinanderfolgenden Durchläufen unter %1$s fiel, nach %2$d Durchläufen.</string>
+    <string name="explain_calculus_pde_step_average_poisson">An jedem inneren Punkt sagt die Gleichung, dass der Wert der Durchschnitt der vier Nachbarn weniger h²·f/4 dort ist (f ist die Quelle an diesem Punkt).</string>
+    <string name="explain_calculus_pde_step_relaxation">Die Relaxation wurde wiederholt, bis die größte Änderung eines einzelnen Punktes in einem Durchlauf unter %1$s fiel, nach %2$d Durchläufen.</string>
     <string name="explain_calculus_pde_step_steady_approximation">Das Ergebnis ist eine numerische Näherung des stationären Zustands.</string>
+    <string name="explain_calculus_work_roots_verified">Jede Klammer wird durch Bisektion verfeinert, und ein Kandidat wird nur behalten, wenn die Funktion dort tatsächlich nahe null ist — ein Pol, der nur das Vorzeichen wechselt, ist keine Nullstelle.</string>
+    <string name="explain_calculus_work_roots_tangent">Tangenten-Nullstellen (wo der Graph die Null berührt, ohne zu kreuzen) und Nullstellen am Rand des Definitionsbereichs werden gesondert gesucht.</string>
+    <string name="explain_calculus_work_roots_none_resolution">In diesem Intervall wurde bei einer Scan-Auflösung von %1$s keine Nullstelle gefunden — versuchen Sie einen größeren Bereich oder ein engeres Intervall um eine vermutete Tangenten-Nullstelle.</string>
+    <string name="explain_calculus_work_roots_zero_segment">%1$s ist bei jedem abgetasteten Punkt zwischen %2$s und %3$s null (dort identisch null) und wird daher durch diese Endpunkte angegeben, nicht einmal pro Punkt.</string>
+    <string name="explain_calculus_work_series_convergence_unknown">Die Konvergenz der unendlichen Reihe wurde nicht bestimmt.</string>
+    <string name="explain_calculus_work_extrema_endpoints_tested">Die Intervallendpunkte werden ebenfalls geprüft und berichtet, wenn sie den größten oder kleinsten gefundenen Wert ergeben.</string>
+    <string name="explain_calculus_work_extrema_found_endpoints">Es wurden %1$d Punkt(e) gefunden, einschließlich Endpunkt-Extrema.</string>
 </resources>

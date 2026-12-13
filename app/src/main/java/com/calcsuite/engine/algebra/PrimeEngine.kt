@@ -232,7 +232,18 @@ object PrimeEngine {
         if (n == ONE) return ok(emptyList())
         checkCancelled()
         if (n.toString().length > MAX_FACTOR_DIGITS) {
-            if (isPrime(n, checkCancelled).isPrime) return ok(listOf(n))
+            // 03-10: above the deterministic Miller-Rabin bound a pass is
+            // only a strong probable prime. Returning [n] would present it
+            // as a proven prime factor, indistinguishable from a proven
+            // prime below the bound, so only proven primes are factored here.
+            val primality = isPrime(n, checkCancelled)
+            if (primality.isPrime && primality.proven) return ok(listOf(n))
+            if (primality.isPrime) {
+                return err(
+                    ErrorKind.Unavailable,
+                    "This number is a strong probable prime, not a proven prime, so it cannot be given as an exact factor",
+                )
+            }
             val (message, key) = if (exceedsPrimeLimit(n)) {
                 "This number is too large to factor or test primality here" to
                     EngineErrorKeysAlgebra.PRIME_TOO_LARGE_TO_FACTOR_OR_TEST
@@ -262,6 +273,16 @@ object PrimeEngine {
             "Internal factorization check failed; no result was produced",
             EngineErrorKeysAlgebra.PRIME_INTERNAL_CHECK_FAILED,
         )
+        }
+        // 03-10 (same reasoning as the >27-digit branch above): a factor at
+        // or above the deterministic bound was accepted by Miller-Rabin as
+        // a strong probable prime only. Presenting it as an exact prime
+        // factor would overclaim, so refuse instead.
+        if (factors.any { it >= DETERMINISTIC_LIMIT && !isPrime(it, checkCancelled).proven }) {
+            return err(
+                ErrorKind.Unavailable,
+                "A factor of this number is a strong probable prime, not a proven prime, so the factorization cannot be given as exact",
+            )
         }
         return ok(factors)
     }

@@ -76,6 +76,16 @@ object NumericalOdeSolver {
         val y = ode.dependent
         val f = ode.normalisedRhs
 
+        // 08-1: this stepper advances a single state y with y' = f(x, y). For
+        // a higher-order equation normalisedRhs is y⁽ⁿ⁾, so stepping it as
+        // y' would silently integrate the wrong equation and ignore the
+        // conditions on the intermediate derivatives.
+        if (ode.order != 1) {
+            val reason = "The numerical stepper only integrates first-order equations, " +
+                "but this equation has order ${ode.order}."
+            return refused(method, x0, y0, to, step, reason, reason)
+        }
+
         // Starting values and the requested interval must themselves be finite.
         if (!x0.isFinite() || !y0.isFinite() || !to.isFinite() || !step.isFinite()) {
             return refused(method, x0, y0, to, step, OVERFLOW_MESSAGE, OVERFLOW_MESSAGE)
@@ -102,6 +112,23 @@ object NumericalOdeSolver {
         var currentX = x0
         var currentY = y0
         var largestChange = 0.0
+        // 08-19: the error maxima are accumulated during stepping, before
+        // the stored point list is truncated to MAX_POINTS. Recomputing
+        // them afterwards over the stored list only ever saw roughly the
+        // first MAX_POINTS steps plus the endpoint.
+        var worstComparison = 0.0
+        var comparisonUnusable = false
+        fun recordComparison(pointX: Double, pointY: Double) {
+            val known = knownSolution ?: return
+            val exact = Evaluator.eval(known, mapOf(x to pointX)).valueOrNull()
+            if (exact == null) {
+                comparisonUnusable = true
+                return
+            }
+            val error = abs(exact - pointY)
+            if (error > worstComparison) worstComparison = error
+        }
+        recordComparison(currentX, currentY)
 
         for (i in 1..fullSteps) {
             when (val attempted = advance(f, x, y, method, currentX, currentY, step)) {
@@ -113,6 +140,7 @@ object NumericalOdeSolver {
                     if (change > largestChange) largestChange = change
                     currentX = if (i == fullSteps && !hasShortFinalStep) to else attempted.x
                     currentY = attempted.y
+                    recordComparison(currentX, currentY)
                     if (points.size < MAX_POINTS) {
                         points.add(NumericalPoint(currentX, currentY, i))
                     } else {
@@ -131,8 +159,11 @@ object NumericalOdeSolver {
                     is StepResult.Undefined -> return failed(method, x0, y0, to, step, points, undefinedMessage(attempted))
                     StepResult.Overflow -> return failed(method, x0, y0, to, step, points)
                     is StepResult.Value -> {
+                        val change = abs(attempted.y - currentY)
+                        if (change > largestChange) largestChange = change
                         currentX = attempted.x
                         currentY = attempted.y
+                        recordComparison(currentX, currentY)
                         if (points.size < MAX_POINTS) {
                             points.add(NumericalPoint(currentX, currentY, fullSteps + 1))
                         } else {
@@ -144,8 +175,8 @@ object NumericalOdeSolver {
         }
 
         val stepsText = buildSteps(method, f, x, y, x0, y0, firstStep)
-        val errorIndicator = buildErrorIndicator(points)
-        val comparison = buildComparison(knownSolution, x, points)
+        val errorIndicator = buildErrorIndicator(points, largestChange)
+        val comparison = buildComparison(knownSolution, worstComparison, comparisonUnusable)
         return NumericalResult(
             method = method,
             from = x0,
@@ -337,27 +368,25 @@ object NumericalOdeSolver {
         return steps
     }
 
-    /** A rough measure of the error: the largest step-to-step change. */
-    private fun buildErrorIndicator(points: List<NumericalPoint>): String? {
+    /**
+     * A rough measure of the error: the largest step-to-step change.
+     * [largestChange] is accumulated over every step taken, including the
+     * ones whose points were truncated from the stored list (08-19).
+     */
+    private fun buildErrorIndicator(points: List<NumericalPoint>, largestChange: Double): String? {
         if (points.size < 2) return null
-        var largest = 0.0
-        for (i in 1 until points.size) {
-            val change = abs(points[i].y - points[i - 1].y)
-            if (change > largest) largest = change
-        }
-        return "Largest change between consecutive steps: ${formatNumber(largest)}. " +
+        return "Largest change between consecutive steps: ${formatNumber(largestChange)}. " +
             "This is a rough guide to the resolution of the answer, not a guaranteed error bound."
     }
 
-    /** The error against a known solution, when one is available. */
-    private fun buildComparison(known: Node?, x: String, points: List<NumericalPoint>): String? {
-        if (known == null || points.isEmpty()) return null
-        var worst = 0.0
-        for (point in points) {
-            val exact = Evaluator.eval(known, mapOf(x to point.x)).valueOrNull() ?: return null
-            val error = abs(exact - point.y)
-            if (error > worst) worst = error
-        }
+    /**
+     * The error against a known solution, when one is available. [worst] is
+     * accumulated over every computed point during stepping (08-19), and
+     * [unusable] records that the known solution could not be evaluated at
+     * some computed point, in which case no maximum is claimed.
+     */
+    private fun buildComparison(known: Node?, worst: Double, unusable: Boolean): String? {
+        if (known == null || unusable) return null
         return "Compared with the known solution, the largest error over the interval is " +
             "${formatNumber(worst)}."
     }

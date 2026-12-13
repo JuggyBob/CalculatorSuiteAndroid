@@ -149,4 +149,5 @@
     <string name="sci_op_usage_sign">(±)5 or 5(±)</string>
     <!-- Calculator display. English fallback for the new result row; translations later. -->
     <string name="calc_answer_cd">Calculation result</string>
+    <string name="calc_preview_too_large">Too large</string>
 </resources>

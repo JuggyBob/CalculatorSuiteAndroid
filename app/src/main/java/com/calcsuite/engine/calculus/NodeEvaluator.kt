@@ -106,8 +106,12 @@ object Evaluator {
     }
 
     private fun callFunction(n: Node.Fun, env: Map<String, Double>): Double {
+        // 06-17: enforce the per-function arity before evaluating anything,
+        // so extra arguments are an error rather than silently ignored and
+        // a missing argument names the expected count (not the actual one).
+        CalculusFunctions.arityProblem(n.name, n.args.size)?.let { problem -> fail(problem) }
         val args = n.args.map { evalOrThrow(it, env) }
-        fun arg(i: Int): Double = args.getOrNull(i) ?: fail("${n.name} needs ${n.args.size} argument(s)")
+        fun arg(i: Int): Double = args.getOrNull(i) ?: fail("${n.name} needs an argument")
         return when (n.name) {
             "sin" -> finiteResult(sin(requireFinite(arg(0), "sin")), "sin")
             "cos" -> finiteResult(cos(requireFinite(arg(0), "cos")), "cos")

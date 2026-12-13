@@ -160,16 +160,35 @@ class ApkInstaller(private val context: Context) {
     private fun signaturesOf(info: PackageInfo): List<ByteArray> =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val signing = info.signingInfo
-            when {
-                signing == null -> emptyList()
-                signing.hasMultipleSigners() -> signing.apkContentsSigners.map { it.toByteArray() }
-                else -> signing.signingCertificateHistory.map { it.toByteArray() }
-            }
+            // 28-F14 (Low): the current signers only. The single-signer
+            // branch used signingCertificateHistory, so an APK signed with
+            // a superseded certificate that merely appears in the installed
+            // app's history passed this pre-check as Valid.
+            signing?.apkContentsSigners?.map { it.toByteArray() } ?: emptyList()
         } else {
             @Suppress("DEPRECATION")
             info.signatures?.map { it.toByteArray() } ?: emptyList()
         }
 
     private fun sameSignature(one: List<ByteArray>, other: List<ByteArray>): Boolean =
-        one.any { first -> other.any { second -> first.contentEquals(second) } }
+        sameSignatureSet(one, other)
+}
+
+/**
+ * 28-F14 (Low): true when both lists hold exactly the same signer
+ * certificates, order aside. The former any-any overlap accepted a
+ * downloaded APK sharing just one signer with the installed app, even when
+ * another signer differed. Android's installer remains the final authority;
+ * this only makes the pre-check mean "same signers" as its message claims.
+ * Kept free of Android types so the matching can be unit-tested.
+ */
+internal fun sameSignatureSet(one: List<ByteArray>, other: List<ByteArray>): Boolean {
+    if (one.size != other.size) return false
+    val remaining = other.toMutableList()
+    for (candidate in one) {
+        val match = remaining.indexOfFirst { it.contentEquals(candidate) }
+        if (match < 0) return false
+        remaining.removeAt(match)
+    }
+    return true
 }

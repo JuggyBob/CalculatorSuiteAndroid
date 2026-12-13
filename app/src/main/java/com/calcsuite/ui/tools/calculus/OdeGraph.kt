@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,6 +15,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -26,6 +28,7 @@ import com.calcsuite.engine.calculus.Evaluator
 import com.calcsuite.engine.calculus.Node
 import kotlin.math.abs
 import kotlin.math.floor
+import kotlin.math.hypot
 import kotlin.math.log10
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -71,7 +74,8 @@ fun OdeGraph(
     fieldColor: Color = Color(0xFF6FD3A8),
 ) {
     var liveView by remember { mutableStateOf(view) }
-    if (view != liveView) liveView = view
+    // 17-F20: sync via effect, not a state write during composition.
+    LaunchedEffect(view) { liveView = view }
 
     val prefix = stringResource(R.string.tools_calculus_ode_graph_cd_prefix)
     val rhsPart = rhs?.let {
@@ -165,8 +169,16 @@ private fun DrawScope.drawOdeGrid(view: PlotViewport) {
  */
 fun slopeDirection(slope: Double): Pair<Double, Double> {
     if (!slope.isFinite()) return 1.0 to 0.0
-    val length = sqrt(1.0 + slope * slope)
-    return 1.0 / length to (-slope / length)
+    // 29-22 (Low companion): scale down first so slope * slope cannot
+    // overflow to infinity for |slope| >~ 1.3e154, which used to return
+    // the zero vector (an invisible, zero-length segment) exactly where
+    // the field is most vertical. (1, slope) scaled by 1/scale is
+    // parallel to (1, slope), so the direction is unchanged.
+    val scale = maxOf(1.0, abs(slope))
+    val ux = 1.0 / scale
+    val uy = slope / scale
+    val length = sqrt(ux * ux + uy * uy)
+    return ux / length to (-uy / length)
 }
 
 /**
@@ -218,22 +230,80 @@ private fun DrawScope.drawSlopeField(
     }
 }
 
+/**
+ * 29-12: true when two consecutive screen points are further apart than
+ * [limitPx] (the pixel-jump guard ComplexPlaneView uses), or when either
+ * point is non-finite. Such a pair straddles a blow-up: the segment
+ * between them passes through points that are not on the solution.
+ */
+fun isPixelJump(
+    previousPx: Double,
+    previousPy: Double,
+    px: Double,
+    py: Double,
+    limitPx: Double,
+): Boolean {
+    if (!previousPx.isFinite() || !previousPy.isFinite() || !px.isFinite() || !py.isFinite()) {
+        return true
+    }
+    return hypot(px - previousPx, py - previousPy) > limitPx
+}
+
+/**
+ * 29-11: the dash effect for a curve, or null for a solid stroke.
+ * Mirrors the dashed derivative in CalculusGraph.drawCurve.
+ */
+fun odeCurveDashPathEffect(dashed: Boolean, density: Float): PathEffect? =
+    if (dashed) {
+        PathEffect.dashPathEffect(floatArrayOf(8f * density, 6f * density))
+    } else {
+        null
+    }
+
 /** Draws one solution curve, piece by piece. */
 private fun DrawScope.drawOdeCurve(curve: OdeCurve, view: PlotViewport) {
     if (curve.pointCount < 2) return
     val unitsPerPx = view.span / size.width
+    // 29-12: break the line wherever consecutive points jump further
+    // than the larger canvas dimension (a blow-up between samples),
+    // instead of drawing a finite chord through the singularity.
+    // Callers filter/drop non-finite points, so without this guard the
+    // neighbours across a blow-up would be joined here.
+    val jumpLimit = maxOf(size.width, size.height).toDouble()
     for (piece in curve.pieces) {
         if (piece.size < 2) continue
         val path = Path()
-        piece.forEachIndexed { index, (x, y) ->
-            val px = (size.width / 2 + ((x - view.centreX) / unitsPerPx)).toFloat()
-            val py = (size.height / 2 - ((y - view.centreY) / unitsPerPx)).toFloat()
-            if (index == 0) path.moveTo(px, py) else path.lineTo(px, py)
+        var penDown = false
+        var previousPx = 0.0
+        var previousPy = 0.0
+        for ((x, y) in piece) {
+            if (!x.isFinite() || !y.isFinite()) {
+                penDown = false
+                continue
+            }
+            val px = size.width / 2 + (x - view.centreX) / unitsPerPx
+            val py = size.height / 2 - (y - view.centreY) / unitsPerPx
+            if (!px.isFinite() || !py.isFinite()) {
+                penDown = false
+                continue
+            }
+            if (penDown && !isPixelJump(previousPx, previousPy, px, py, jumpLimit)) {
+                path.lineTo(px.toFloat(), py.toFloat())
+            } else {
+                path.moveTo(px.toFloat(), py.toFloat())
+            }
+            penDown = true
+            previousPx = px
+            previousPy = py
         }
         drawPath(
             path,
             curve.color,
-            style = Stroke(width = 2.4f * density),
+            // 29-11: honour OdeCurve.dashed (the numerical solution).
+            style = Stroke(
+                width = 2.4f * density,
+                pathEffect = odeCurveDashPathEffect(curve.dashed, density),
+            ),
         )
     }
 }

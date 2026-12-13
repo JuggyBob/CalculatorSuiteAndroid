@@ -34,6 +34,14 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Widget and external deep links: calcsuite://tool/<toolId> and calcsuite://settings/appearance (widget pencil) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="calcsuite" android:host="tool" />
+                <data android:scheme="calcsuite" android:host="settings" />
+            </intent-filter>
         </activity>
 
         <!-- The camera writes the photograph here, so the app can read it
@@ -47,6 +55,19 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+            <!-- Home-screen widget: last result plus quick-open buttons. -->
+        <receiver
+            android:name=".ui.widget.CalcSuiteWidgetProvider"
+            android:exported="false"
+            android:label="CalcSuite">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.calcsuite.widget.REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
     </application>
 
 </manifest>

@@ -21,6 +21,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.ConvertExplanationProse
 import com.calcsuite.ui.i18n.ConvertExplanations
 import com.calcsuite.ui.i18n.localizedEngineError
@@ -32,8 +33,14 @@ fun RingSizeToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val ringSizeLabel = stringResource(R.string.tools_convert_ring_size)
 
-    var system by rememberSaveable { mutableStateOf(RingSizeEngine.SYSTEM_CIRCUMFERENCE) }
-    var input by rememberSaveable { mutableStateOf("54.4") }
+    var system by rememberSaveable {
+        mutableStateOf(
+            args.prefill("system")?.takeIf { candidate ->
+                RingSizeEngine.systems.any { it.first == candidate }
+            } ?: RingSizeEngine.SYSTEM_CIRCUMFERENCE,
+        )
+    }
+    var input by rememberSaveable { mutableStateOf(args.prefill("input") ?: "54.4") }
 
     val options = remember {
         RingSizeEngine.systems.map { Option(it.first, it.second) }
@@ -112,9 +119,13 @@ fun RingSizeToolScreen(args: ToolArgs) {
                 onCopy = { copy(it, ringSizeLabel) },
                 copyValue = "US ${row.us}, UK ${row.uk}, EU ${row.eu}, JP ${row.jp}",
                 onSave = {
-                    args.onRecord(
+                    args.onRecord.record(
                         "${if (input.isNotBlank()) input.trim() else system} ($system)",
                         "US ${row.us} / UK ${row.uk} / EU ${row.eu} / JP ${row.jp}",
+                        mapOf(
+                            "system" to system,
+                            "input" to input,
+                        ),
                     )
                 },
             )

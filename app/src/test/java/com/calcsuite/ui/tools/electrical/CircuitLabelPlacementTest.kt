@@ -73,4 +73,93 @@ class CircuitLabelPlacementTest {
         assertFalse(overlaps(resolved["A:name"]!!, resolved["B:name"]!!))
         assertTrue("both names survive", resolved["A:name"]!!.visible && resolved["B:name"]!!.visible)
     }
+
+    @Test fun clampedToCanvasShiftsAnOverflowingBoxBackInside() {
+        val pastLeftAndBottom = box("R1:name", left = -20f, top = 90f, width = 40f, height = 12f)
+        val clamped = pastLeftAndBottom.clampedToCanvas(200f, 100f)
+        assertEquals(0f, clamped.left, 0.001f)
+        assertEquals(40f, clamped.right, 0.001f)
+        assertEquals(88f, clamped.top, 0.001f)
+        assertEquals(100f, clamped.bottom, 0.001f)
+
+        val pastRight = box("R1:value", left = 180f, top = 10f, width = 40f, height = 12f)
+        val clampedRight = pastRight.clampedToCanvas(200f, 100f)
+        assertEquals(160f, clampedRight.left, 0.001f)
+        assertEquals(200f, clampedRight.right, 0.001f)
+        assertEquals(10f, clampedRight.top, 0.001f)
+    }
+
+    @Test fun clampedToCanvasLeavesAnInsideBoxAndAZeroCanvasUnchanged() {
+        val inside = box("R1:name", left = 10f, top = 10f, width = 40f, height = 12f)
+        assertEquals(inside, inside.clampedToCanvas(200f, 100f))
+        assertEquals("a zero-sized canvas (pre-layout) must not collapse boxes to the origin", inside, inside.clampedToCanvas(0f, 0f))
+    }
+
+    @Test fun aWideReadoutNearTheRightEdgeIsShiftedBackInsideTheCanvas() {
+        val value = box("R1:value", left = 180f, top = 10f, width = 120f, height = 12f)
+        val resolved = resolveCircuitLabelBoxes(listOf(value), canvasWidth = 200f, canvasHeight = 100f).single()
+
+        assertTrue("the readout is kept", resolved.visible)
+        assertEquals(80f, resolved.left, 0.001f)
+        assertEquals(200f, resolved.right, 0.001f)
+        assertEquals(10f, resolved.top, 0.001f)
+    }
+
+    @Test fun labelsPastTheLeftTopAndBottomEdgesAreShiftedInsideTheCanvas() {
+        val name = box("R1:name", left = -30f, top = -5f, priority = CIRCUIT_LABEL_NAME_PRIORITY)
+        val value = box("R1:value", left = 10f, top = 95f)
+        val resolved = resolveCircuitLabelBoxes(listOf(name, value), canvasWidth = 200f, canvasHeight = 100f).associateBy { it.key }
+
+        assertEquals(0f, resolved.getValue("R1:name").left, 0.001f)
+        assertEquals(0f, resolved.getValue("R1:name").top, 0.001f)
+        assertEquals(88f, resolved.getValue("R1:value").top, 0.001f)
+        assertEquals(100f, resolved.getValue("R1:value").bottom, 0.001f)
+    }
+
+    @Test fun aLabelWiderThanTheCanvasIsPinnedToTheLeftEdge() {
+        val wide = box("R1:value", left = 50f, top = 10f, width = 300f, height = 12f)
+        val resolved = resolveCircuitLabelBoxes(listOf(wide), canvasWidth = 200f, canvasHeight = 100f).single()
+
+        assertTrue("the label is kept and starts at the left edge", resolved.visible)
+        assertEquals(0f, resolved.left, 0.001f)
+        assertEquals(300f, resolved.right, 0.001f)
+    }
+
+    @Test fun stackedLabelsAtTheBottomEdgeStayInsideAndDoNotOverlap() {
+        val boxes = List(3) { index -> box("R" + index + ":value", left = 10f, top = 95f, width = 120f) }
+        val resolved = resolveCircuitLabelBoxes(boxes, canvasWidth = 200f, canvasHeight = 100f)
+
+        assertEquals("every label is accounted for", boxes.size, resolved.size)
+        for (label in resolved) {
+            assertTrue("label is visible: " + label.key, label.visible)
+            assertTrue("label is inside the canvas: " + label.key, label.left >= 0f && label.right <= 200f && label.top >= 0f && label.bottom <= 100f)
+        }
+        for (first in resolved.indices) {
+            for (second in first + 1 until resolved.size) {
+                assertFalse("visible labels do not overlap", overlaps(resolved[first], resolved[second]))
+            }
+        }
+    }
+
+    @Test fun clampingBeforeOverlapResolutionKeepsEdgeLabelsApart() {
+        val boxes = listOf(
+            box("A:value", left = 180f, top = 10f, width = 40f),
+            box("B:value", left = 180f, top = 10f, width = 40f),
+        )
+        val resolved = resolveCircuitLabelBoxes(boxes, canvasWidth = 200f, canvasHeight = 100f).associateBy { it.key }
+
+        val first = resolved.getValue("A:value")
+        val second = resolved.getValue("B:value")
+        assertTrue("both labels survive", first.visible && second.visible)
+        assertEquals(200f, first.right, 0.001f)
+        assertEquals(200f, second.right, 0.001f)
+        assertFalse("clamped labels are not drawn on top of each other", overlaps(first, second))
+    }
+
+    @Test fun withoutCanvasBoundsPlacementIsUnchanged() {
+        val stray = box("R1:value", left = 500f, top = 500f, width = 120f)
+        val resolved = resolveCircuitLabelBoxes(listOf(stray)).single()
+
+        assertEquals(stray, resolved)
+    }
 }

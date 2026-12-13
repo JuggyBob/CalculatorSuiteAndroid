@@ -7,6 +7,7 @@ import com.calcsuite.ui.i18n.EngineErrorKeysCalculus
 import com.calcsuite.engine.advanced.Explanation
 import com.calcsuite.engine.advanced.formatReal
 import com.calcsuite.engine.calculus.Node
+import com.calcsuite.engine.calculus.Simplifier
 import com.calcsuite.ui.tools.calculus.CalculusExplanationL10n
 
 /**
@@ -78,19 +79,69 @@ object MultivariableOperations {
     ): CalcResult<MultiResult> {
         val variable = variables.firstOrNull()
             ?: return errLocalized(ErrorKind.InvalidInput, "Name at least one variable.", EngineErrorKeysCalculus.MULTI_NAME_VARIABLE)
+        // 08-2: a requested second variable used to be silently ignored, so a
+        // mixed partial came back as a pure one. It must name one of the
+        // variables; anything else is reported instead of guessed at.
+        val requestedSecond = extras.secondVariable?.trim()
+        val second = if (extras.secondVariable == null) {
+            null
+        } else {
+            val requested = requestedSecond.orEmpty()
+            variables.firstOrNull { it.equals(requested, ignoreCase = true) }
+                ?: return errLocalized(
+                    ErrorKind.InvalidInput,
+                    "The second variable \"$requested\" is not one of the variables " +
+                        "(${variables.joinToString(", ")}).",
+                    EngineErrorKeysCalculus.MULTI_SECOND_VARIABLE_UNKNOWN,
+                    requested, variables.joinToString(", "),
+                )
+        }
         val derivative = MultivariableEngine.partialDerivative(
             function, variable, extras.order, checkCancelled,
         )
         if (derivative is CalcResult.Err) return derivative
-        val node = (derivative as CalcResult.Ok).value
+        val firstNode = (derivative as CalcResult.Ok).value
+        // Semantics with a second variable: differentiate extras.order times
+        // with respect to the first variable, then once with respect to the
+        // second. For the usual order = 1 that is exactly the mixed partial
+        // ∂²f/∂second∂variable (MultivariableEngine.mixedPartial computes the
+        // same two steps), and neither input is dropped when order > 1.
+        val node = if (second == null) {
+            firstNode
+        } else {
+            val mixed = MultivariableEngine.partialDerivative(
+                firstNode, second, 1, checkCancelled,
+            )
+            if (mixed is CalcResult.Err) return mixed
+            Simplifier.simplify((mixed as CalcResult.Ok).value)
+        }
         val text = MultivariableEngine.render(node)
         val value = MultivariableEngine.evaluate(node, variables, point)
         val steps = mutableListOf<String>()
-        steps.add("The partial derivative with respect to $variable is taken by holding " +
-            "the other variable" + (if (variables.size > 1) "s" else "") + " still.")
-        steps.add("  ∂${if (extras.order > 1) "⁽${extras.order}⁾" else ""}f / ∂$variable = $text")
+        if (second == null) {
+            steps.add("The partial derivative with respect to $variable is taken by holding " +
+                "the other variable" + (if (variables.size > 1) "s" else "") + " still.")
+            steps.add("  ∂${if (extras.order > 1) "⁽${extras.order}⁾" else ""}f / ∂$variable = $text")
+        } else if (extras.order == 1) {
+            steps.add("The mixed partial derivative is taken first with respect to $variable, " +
+                "holding the other variables still, and then with respect to $second.")
+            steps.add("  ∂²f / ∂$second∂$variable = $text")
+        } else {
+            steps.add("The mixed partial derivative is taken first with respect to $variable " +
+                "${extras.order} times, holding the other variables still, and then once " +
+                "with respect to $second.")
+            steps.add("  ∂/∂$second (∂⁽${extras.order}⁾f / ∂$variable) = $text")
+        }
         if (value != null) {
             steps.add("At " + pointText(variables, point) + " the value is ${formatReal(value)}.")
+        }
+        val formula = when {
+            second == null ->
+                "∂f / ∂$variable = lim(h→0) [f(…, $variable + h, …) − f(…, $variable, …)] ÷ h"
+            extras.order == 1 ->
+                "∂²f / ∂$second∂$variable = ∂/∂$second (∂f / ∂$variable)"
+            else ->
+                "∂/∂$second (∂⁽${extras.order}⁾f / ∂$variable)"
         }
         return CalcResult.Ok(
             MultiResult(
@@ -98,26 +149,59 @@ object MultivariableOperations {
                 values = listOf(text),
                 valueAtPoint = value,
                 explanation = Explanation(
-                    definition = "A partial derivative measures how a function of several " +
-                        "variables changes when one of them changes and the others are held " +
-                        "still.",
-                    formula = "∂f / ∂${variable[0]} = lim(h→0) [f(…, ${variable[0]} + h, …) − f(…, ${variable[0]}, …)] ÷ h",
-                    symbols = listOf(
-                        "f" to "the function",
-                        variable to "the variable being differentiated",
-                        "h" to "a small change in that variable",
-                    ),
-                    conditions = listOf(
-                        "The function has to be defined in a neighbourhood of the point.",
-                        "The other variables are held fixed, so the answer is a function of " +
-                            "the variable being differentiated alone.",
-                    ),
-                    method = "The engine differentiates the expression tree with the " +
-                        "variable being differentiated set to one and the others set to zero, " +
-                        "which is exactly the rule for a partial derivative.",
+                    definition = if (second == null) {
+                        "A partial derivative measures how a function of several " +
+                            "variables changes when one of them changes and the others are held " +
+                            "still."
+                    } else {
+                        "A mixed partial derivative measures how the rate of change with " +
+                            "respect to one variable itself changes with another variable."
+                    },
+                    formula = formula,
+                    symbols = if (second == null) {
+                        listOf(
+                            "f" to "the function",
+                            variable to "the variable being differentiated",
+                            "h" to "a small change in that variable",
+                        )
+                    } else {
+                        listOf(
+                            "f" to "the function",
+                            variable to "the first variable being differentiated",
+                            second to "the second variable being differentiated",
+                            "h" to "a small change in that variable",
+                        )
+                    },
+                    conditions = if (second == null) {
+                        listOf(
+                            "The function has to be defined in a neighbourhood of the point.",
+                            "The other variables are held fixed, so the result " +
+                                "may still depend on the other variables.",
+                        )
+                    } else {
+                        listOf(
+                            "The function has to be defined in a neighbourhood of the point.",
+                            "The other variables are held fixed at each stage, so the result " +
+                                "may still depend on the other variables.",
+                        )
+                    },
+                    method = if (second == null) {
+                        "The engine differentiates the expression tree with the " +
+                            "variable being differentiated set to one and the others set to zero, " +
+                            "which is exactly the rule for a partial derivative."
+                    } else {
+                        "The engine differentiates the expression tree with respect to " +
+                            "$variable first and then with respect to $second, holding the " +
+                            "other variables still at each stage."
+                    },
                     steps = steps,
-                    interpretation = "The result says how fast f changes with $variable alone, " +
-                        "with the other variables frozen.",
+                    interpretation = if (second == null) {
+                        "The result says how fast f changes with $variable alone, " +
+                            "with the other variables frozen."
+                    } else {
+                        "The result says how fast the rate of change with respect to " +
+                            "$variable itself changes with $second."
+                    },
                     verification = value?.let {
                         "The derivative was evaluated at ${pointText(variables, point)}."
                     },
@@ -125,16 +209,23 @@ object MultivariableOperations {
                         "the operations the engine can differentiate. A function the engine " +
                         "cannot differentiate symbolically is reported as such rather than " +
                         "guessed at.",
-                    l10n = CalculusExplanationL10n.multiPartial(
-                        variable, variables.size > 1,
-                        value?.let { pointText(variables, point) },
-                        value?.let { formatReal(it) },
-                    ),
+                    l10n = if (second == null) {
+                        CalculusExplanationL10n.multiPartial(
+                            variable, variables.size > 1,
+                            value?.let { pointText(variables, point) },
+                            value?.let { formatReal(it) },
+                        )
+                    } else {
+                        CalculusExplanationL10n.multiMixedPartial(
+                            variable, second, extras.order,
+                            value?.let { pointText(variables, point) },
+                            value?.let { formatReal(it) },
+                        )
+                    },
                 ),
             ),
         )
     }
-
     // -------------------------------------------------------------- gradient
 
     private fun gradient(
@@ -358,7 +449,10 @@ object MultivariableOperations {
         steps.add("The Hessian holds the second partial derivatives.")
         for (r in variables.indices) {
             for (c in variables.indices) {
-                steps.add("  ∂²f / ∂${variables[r]}∂${variables[c]} = " +
+                // 08-16: entry [r][c] differentiates with respect to
+                // variables[r] first and variables[c] second, so it is
+                // labelled ∂²f/∂{c}∂{r}.
+                steps.add("  ∂²f / ∂${variables[c]}∂${variables[r]} = " +
                     MultivariableEngine.render(matrix[r][c]))
             }
         }
@@ -496,7 +590,7 @@ object MultivariableOperations {
         val components = (computed as CalcResult.Ok).value
         val steps = mutableListOf<String>()
         steps.add("The curl is")
-        steps.add("  ∇×F = (∂F₃/∂y − ∂F₂/∂z, ∂F₁/∂z − ∂F₃/∂x, ∂F₂/∂x − ∂F₁/∂y)")
+        steps.add("  ∇×F = (∂F₃/∂${variables[1]} − ∂F₂/∂${variables[2]}, ∂F₁/∂${variables[2]} − ∂F₃/∂${variables[0]}, ∂F₂/∂${variables[0]} − ∂F₁/∂${variables[1]})")
         for (i in components.indices) {
             steps.add("  component ${i + 1}: " + MultivariableEngine.render(components[i]))
         }
@@ -518,7 +612,7 @@ object MultivariableOperations {
                 explanation = Explanation(
                     definition = "The curl of a vector field measures how much it turns " +
                         "around a point.",
-                    formula = "∇×F = (∂F₃/∂y − ∂F₂/∂z, ∂F₁/∂z − ∂F₃/∂x, ∂F₂/∂x − ∂F₁/∂y)",
+                    formula = "∇×F = (∂F₃/∂${variables[1]} − ∂F₂/∂${variables[2]}, ∂F₁/∂${variables[2]} − ∂F₃/∂${variables[0]}, ∂F₂/∂${variables[0]} − ∂F₁/∂${variables[1]})",
                     symbols = listOf(
                         "F" to "the vector field, with components F₁, F₂, F₃",
                         "∇×F" to "the curl, a vector",
@@ -664,6 +758,13 @@ object MultivariableOperations {
                         "[" + formatReal(box[0][0]) + ", " + formatReal(box[0][1]) + "] × " +
                             "[" + formatReal(box[1][0]) + ", " + formatReal(box[1][1]) + "]",
                         points.isEmpty(),
+                        points.map { point ->
+                            CalculusExplanationL10n.CriticalPointText(
+                                point.point.joinToString(", ") { formatReal(it) },
+                                formatReal(point.value),
+                                point.classification,
+                            )
+                        },
                     ),
                 ),
                 classifications = points,
@@ -716,11 +817,18 @@ object MultivariableOperations {
                     interpretation = "The value is the total of the function over the region. " +
                         "When the function is positive everywhere the value is the volume " +
                         "under the surface and above the region.",
-                    verification = "The value was computed twice, once from each end, so the " +
-                        "two agree.",
+                    // 08-14: this used to claim the value was computed twice
+                    // and agreed, and that the error was far below the last
+                    // digit shown. Neither is true: the double integral
+                    // makes a single nested adaptive Simpson pass, and at
+                    // maximum refinement depth the estimate is returned
+                    // without a guaranteed number of correct digits.
+                    verification = "No independent second computation was made. The value " +
+                        "comes from the single adaptive Simpson pass described in the method.",
                     limitations = "The result is a numerical approximation, not a closed " +
-                        "form. The error is controlled by the adaptive rule and is far below " +
-                        "the last digit shown.",
+                        "form. The adaptive rule controls the error where it can refine " +
+                        "further, but the result carries no guaranteed number of correct " +
+                        "digits.",
                     l10n = CalculusExplanationL10n.multiDoubleIntegral(
                         formatReal(extras.bounds[0][0]), formatReal(extras.bounds[0][1]),
                         formatReal(extras.bounds[1][0]), formatReal(extras.bounds[1][1]),

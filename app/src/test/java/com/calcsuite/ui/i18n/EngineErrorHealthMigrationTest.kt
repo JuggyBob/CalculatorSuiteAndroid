@@ -26,6 +26,7 @@ class EngineErrorHealthMigrationTest {
         EngineErrorKeysHealth.BMI_HEIGHT_OUT_OF_RANGE,
         EngineErrorKeysHealth.BMI_BODY_MASS_NOT_POSITIVE,
         EngineErrorKeysHealth.BMI_BODY_MASS_OUT_OF_RANGE,
+        EngineErrorKeysHealth.BMI_INCHES_UNDER_TWELVE,
         EngineErrorKeysHealth.BODYFAT_HEIGHT_NOT_POSITIVE,
         EngineErrorKeysHealth.BODYFAT_NECK_NOT_POSITIVE,
         EngineErrorKeysHealth.BODYFAT_MALE_ABDOMEN_MISSING,
@@ -233,9 +234,9 @@ class EngineErrorHealthMigrationTest {
             "Body mass must be greater than zero",
         )
         assertMigrated(
-            CalorieEngine.compute(BigDecimal("10"), BigDecimal("30"), BigDecimal("8")),
+            CalorieEngine.compute(BigDecimal("0.5"), BigDecimal("30"), BigDecimal("8")),
             EngineErrorKeysHealth.CALORIE_BODY_MASS_OUT_OF_RANGE,
-            "Body mass must be between 20 kg and 400 kg",
+            "Body mass must be between 1 kg and 500 kg",
         )
         assertMigrated(
             CalorieEngine.compute(BigDecimal("70"), BigDecimal.ZERO, BigDecimal("8")),

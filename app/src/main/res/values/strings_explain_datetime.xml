@@ -32,4 +32,7 @@
     <string name="explain_datetime_age_formula">exact age = completed years, months and days between the two dates\ntotals = exact elapsed days / weeks / months</string>
     <string name="explain_datetime_interval_formula">calendar interval = whole years / months / days between the dates\ntotal elapsed = exact days / hours / minutes / seconds</string>
     <string name="explain_datetime_datemath_formula">calendar: add years/months first, then weeks/days/time\nday/month clamp: min(day, last day of target month)</string>
+    <string name="explain_datetime_month_end_note">Months are counted by the day of month: a month starting on the 29th, 30th or 31st completes only when that day-of-month is reached again, so 31 January to 28 February is 0 completed months (28 days).</string>
+    <string name="explain_datetime_interval_note_dst">Times are treated as local wall-clock values with no time zone, so a daylight-saving change inside the interval is not applied (a spring-forward day counts as 24 hours, not 23).</string>
+    <string name="explain_datetime_datemath_note_start_gap">The start local time %1$s does not exist in %2$s during the spring-forward gap; it was resolved forward when computing the elapsed and fixed-duration comparison.</string>
 </resources>

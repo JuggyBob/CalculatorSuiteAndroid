@@ -141,4 +141,5 @@
     <string name="sci_fn_desc_pow">x potenziert mit y (gleiche Regeln wie ^)</string>
     <!-- Neu hinzugefügte Beschriftung (übersetzt) -->
     <string name="calc_answer_cd">Berechnungsergebnis</string>
+    <string name="calc_preview_too_large">Zu groß</string>
 </resources>

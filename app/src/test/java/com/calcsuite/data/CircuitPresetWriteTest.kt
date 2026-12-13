@@ -1,6 +1,7 @@
 package com.calcsuite.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -101,5 +102,37 @@ class CircuitPresetWriteTest {
         val decoded = PresetDocument.decodeChecked(raw)
         assertEquals(PresetDecode.Corrupt, decoded)
         assertEquals(raw, PresetDocument.quarantineFor(decoded, raw))
+    }
+
+    // 26-F5 (Low): oversized damage cannot be quarantined, so a write must
+    // refuse (DECODE) instead of overwriting the presets with no copy.
+    @Test fun oversizedCorruptDocumentBlocksReplacement() {
+        val oversized = "x".repeat(PresetLimits.MAX_BACKUP_RAW_LENGTH + 1)
+        val decoded = PresetDocument.decodeChecked(oversized)
+        assertEquals(PresetDecode.Corrupt, decoded)
+        assertTrue(PresetDocument.blocksReplacement(decoded, oversized))
+        assertEquals(null, PresetDocument.quarantineFor(decoded, oversized))
+        assertFalse(PresetDocument.blocksReplacement(PresetDecode.Corrupt, "not json"))
+        assertFalse(PresetDocument.blocksReplacement(PresetDecode.Empty, ""))
+    }
+
+    // 26-F14 (Low): renaming a missing preset is null (the repository maps
+    // it to Failed(DECODE)), never a silent no-op success.
+    @Test fun renamingAMissingPresetIsNullNotASilentSuccess() {
+        val existing = listOf(preset("v2", id = "keep"))
+        assertEquals(null, PresetDocument.renamed(existing, "gone", "New name", 3_000L))
+        assertEquals(null, PresetDocument.renamed(emptyList(), "gone", "New name", 3_000L))
+    }
+
+    @Test fun renamingAPresentPresetKeepsCircuitAndCreationTime() {
+        val other = preset("v9", id = "other")
+        val renamed = PresetDocument.renamed(listOf(preset("v2", id = "keep"), other), "keep", "  Lab 2  ", 3_000L)
+        assertEquals(2, renamed!!.size)
+        assertEquals("keep", renamed[0].id)
+        assertEquals("Lab 2", renamed[0].name)
+        assertEquals("v2", renamed[0].encoded)
+        assertEquals(1_000L, renamed[0].createdAt)
+        assertEquals(3_000L, renamed[0].updatedAt)
+        assertEquals(other, renamed[1])
     }
 }

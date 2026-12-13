@@ -147,6 +147,37 @@ class CookingEngineTest {
     }
 
     @Test
+    fun negativeAmountsAreRejected() {
+        expectError(ErrorKind.Domain, CookingEngine.convert(BigDecimal("-250"), "mL", "L"), "negative")
+        expectError(ErrorKind.Domain, CookingEngine.convert(BigDecimal("-1"), "cup_us", "tsp_us"), "negative")
+        expectError(ErrorKind.Domain, CookingEngine.convert(BigDecimal("-1"), "g", "kg"), "negative")
+    }
+
+    @Test
+    fun negativeAmountsAreRejectedWithDensity() {
+        expectError(
+            ErrorKind.Domain,
+            CookingEngine.convertWithDensity(BigDecimal("-1"), "cup_us", "g", BigDecimal.ONE),
+            "negative",
+        )
+        // Same-dimension pairs ignore the density, but not the sign.
+        expectError(
+            ErrorKind.Domain,
+            CookingEngine.convertWithDensity(BigDecimal("-5"), "mL", "L", BigDecimal.ZERO),
+            "negative",
+        )
+    }
+
+    @Test
+    fun zeroAmountsStayValid() {
+        assertExact("0", CookingEngine.convert(BigDecimal.ZERO, "mL", "L").valueOrNull()!!)
+        assertExact(
+            "0",
+            CookingEngine.convertWithDensity(BigDecimal.ZERO, "cup_us", "g", BigDecimal.ONE).valueOrNull()!!,
+        )
+    }
+
+    @Test
     fun unknownUnitsAreRejected() {
         expectError(ErrorKind.InvalidInput, CookingEngine.convert(BigDecimal.ONE, "cup_us", "smidgen"), "Unknown target")
         expectError(ErrorKind.InvalidInput, CookingEngine.convert(BigDecimal.ONE, "smidgen", "cup_us"), "Unknown source")
@@ -168,10 +199,23 @@ class CookingEngineTest {
 
     @Test
     fun theUnitListCoversBothDimensions() {
-        assertEquals(21, CookingEngine.units.size)
+        assertEquals(23, CookingEngine.units.size)
         assertEquals(CookingEngine.Dimension.VOLUME, CookingEngine.unit("cup_us")!!.dimension)
         assertEquals(CookingEngine.Dimension.MASS, CookingEngine.unit("g")!!.dimension)
         assertEquals(null, CookingEngine.unit("hogshead"))
+    }
+
+    @Test
+    fun imperialQuartAndGallonAreListed() {
+        assertExact("1136.5225", CookingEngine.convert(BigDecimal.ONE, "qt_imp", "mL").valueOrNull()!!)
+        assertExact("4546.09", CookingEngine.convert(BigDecimal.ONE, "gal_imp", "mL").valueOrNull()!!)
+    }
+
+    @Test
+    fun cocoaPowderCupWeighsAboutEightyFourGrams() {
+        val density = CookingEngine.ingredient("Cocoa powder")!!.densityGPerMl
+        val grams = CookingEngine.convertWithDensity(BigDecimal.ONE, "cup_us", "g", density).valueOrNull()!!
+        assertClose("83.9888", grams, "1e-3")
     }
 
     @Test

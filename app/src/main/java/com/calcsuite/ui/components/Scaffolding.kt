@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -47,18 +48,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.calcsuite.R
+
+/**
+ * 19-21: subtitle line budget for the fixed-height [ToolScaffold] app bar.
+ * At accessibility font scales (or with a wrapping title) a two-line
+ * subtitle overflows the bar and its second line clips, so cap it to one
+ * line there; otherwise keep the existing two.
+ */
+internal fun toolScaffoldSubtitleMaxLines(fontScale: Float, titleMaxLines: Int): Int =
+    if (fontScale >= 1.3f || titleMaxLines > 1) 1 else 2
 
 /**
  * Standard screen frame for every tool: title, short description, favourite
@@ -85,6 +98,7 @@ fun ToolScaffold(
     actions: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val subtitleMaxLines = toolScaffoldSubtitleMaxLines(LocalDensity.current.fontScale, titleMaxLines)
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -110,7 +124,7 @@ fun ToolScaffold(
                                     )
                                 },
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 2,
+                                maxLines = subtitleMaxLines,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
@@ -188,6 +202,9 @@ fun PageTopBar(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+            // 19-18: side safe insets too (landscape cutout if the portrait
+            // lock is ignored on large screens); zero-height in portrait.
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .height(56.dp)
             .padding(start = if (onBack != null) 4.dp else 16.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -283,7 +300,12 @@ fun ExpandablePanel(
     initiallyExpanded: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(initiallyExpanded) }
+    // 19-11: saveable, keyed by title, so expansion survives recreation
+    // and a reused slot cannot bleed another panel's state.
+    var expanded by rememberSaveable(title) { mutableStateOf(initiallyExpanded) }
+    val expandClickLabel = stringResource(
+        if (expanded) R.string.common_collapse_cd else R.string.common_expand_cd,
+    )
     val rotation by animateFloatAsState(if (expanded) 180f else 0f, label = "expand")
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -294,7 +316,11 @@ fun ExpandablePanel(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { expanded = !expanded }
+                    // 19-23: at least a 48dp touch target, and the
+                    // expanded/collapsed state is announced on the control
+                    // itself via its click label (the chevron is decorative).
+                    .heightIn(min = 48.dp)
+                    .clickable(onClickLabel = expandClickLabel, role = Role.Button) { expanded = !expanded }
                     .padding(horizontal = ContentIndent, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -305,9 +331,7 @@ fun ExpandablePanel(
                 )
                 Icon(
                     Icons.Filled.ExpandMore,
-                    contentDescription = stringResource(
-                        if (expanded) R.string.common_collapse_cd else R.string.common_expand_cd,
-                    ),
+                    contentDescription = null,
                     modifier = Modifier.rotate(rotation),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

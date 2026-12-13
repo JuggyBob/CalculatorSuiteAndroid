@@ -12,6 +12,7 @@ object FinanceExplanationProse {
     private val PATTERNS: List<Pair<Regex, (MatchResult) -> LocalizedText>> = listOf(
         Regex("""^(.+?)\ is\ measured\ in\ (.+?)\ \((.+?)\);\ it\ cannot\ be\ compared\ with\ (.+?)\ \((.+?)\)$""") to { LocalizedText("""explain_finance_unit_price_rejected""", listOf(it.groupValues[1], it.groupValues[2], it.groupValues[3], it.groupValues[4], it.groupValues[5])) },
         Regex("""^Showing\ the\ first\ (.+?)\ of\ (.+?)\ periods\.$""") to { LocalizedText("""explain_finance_loan_schedule_note""", listOf(it.groupValues[1], it.groupValues[2])) },
+        Regex("""^Less than a month$""") to { LocalizedText("""explain_finance_loan_payoff_less_than_month""") },
         Regex("""^(.+?)\ years\ (.+?)\ months$""") to { LocalizedText("""explain_finance_loan_payoff_years_months""", listOf(it.groupValues[1], it.groupValues[2])) },
         Regex("""^(.+?)\ years\ (.+?)\ month$""") to { LocalizedText("""explain_finance_loan_payoff_years_month""", listOf(it.groupValues[1], it.groupValues[2])) },
         Regex("""^(.+?)\ year\ (.+?)\ months$""") to { LocalizedText("""explain_finance_loan_payoff_year_months""", listOf(it.groupValues[1], it.groupValues[2])) },

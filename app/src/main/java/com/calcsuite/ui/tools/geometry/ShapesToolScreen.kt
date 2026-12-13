@@ -10,6 +10,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -47,6 +48,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.GeometryExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineNotes
@@ -76,13 +78,13 @@ fun ShapesToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val context = LocalContext.current
 
-    var kind by rememberSaveable { mutableStateOf(ShapeKind.SQUARE) }
-    var triangleMode by rememberSaveable { mutableStateOf(TriangleMode.THREE_SIDES) }
-    var circleMode by rememberSaveable { mutableStateOf(CircleMode.RADIUS) }
-    var rhombusMode by rememberSaveable { mutableStateOf(RhombusMode.DIAGONALS) }
-    var polygonMode by rememberSaveable { mutableStateOf(PolygonMode.SIDE) }
-    var unitText by rememberSaveable { mutableStateOf("cm") }
-    var inputs by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    var kind by rememberSaveable { mutableStateOf(ShapeKind.entries.firstOrNull { it.name == args.prefill("kind") } ?: ShapeKind.SQUARE) }
+    var triangleMode by rememberSaveable { mutableStateOf(TriangleMode.entries.firstOrNull { it.name == args.prefill("triangleMode") } ?: TriangleMode.THREE_SIDES) }
+    var circleMode by rememberSaveable { mutableStateOf(CircleMode.entries.firstOrNull { it.name == args.prefill("circleMode") } ?: CircleMode.RADIUS) }
+    var rhombusMode by rememberSaveable { mutableStateOf(RhombusMode.entries.firstOrNull { it.name == args.prefill("rhombusMode") } ?: RhombusMode.DIAGONALS) }
+    var polygonMode by rememberSaveable { mutableStateOf(PolygonMode.entries.firstOrNull { it.name == args.prefill("polygonMode") } ?: PolygonMode.SIDE) }
+    var unitText by rememberSaveable { mutableStateOf(args.prefill("unitText") ?: "cm") }
+    var inputs by rememberSaveable { mutableStateOf(args.prefillValues.filterKeys { it.startsWith("input_") }.mapKeys { it.key.removePrefix("input_") }) }
     var outcome by remember { mutableStateOf<ShapeOutcome?>(null) }
 
     val kindTitle = kind.title
@@ -146,9 +148,17 @@ fun ShapesToolScreen(args: ToolArgs) {
                 result = computed.value,
                 error = null,
                 inputSummary = summarize(context, fields, inputs, kindTitle, unitLabel),
+                // 20-F08: snapshot the unit so later edits cannot rewrite it.
+                unitLabel = unitLabel,
             )
             is CalcResult.Err -> ShapeOutcome(null, computed.error.message, "", computed.error.l10n)
         }
+    }
+
+    // Reopening a saved entry restores parameters; recompute once so the
+    // result matches the saved problem instead of a blank outcome.
+    LaunchedEffect(Unit) {
+        if (args.prefillValues.isNotEmpty()) calculate()
     }
 
     ToolScaffold(
@@ -291,10 +301,12 @@ fun ShapesToolScreen(args: ToolArgs) {
             val result = current.result
             val primary = result?.primary
             val areaLabel = stringResource(R.string.tools_misc_area)
+            // 20-F08: the result belongs to the unit at Calculate time.
+            val shownUnit = current.unitLabel.ifBlank { unitLabel }
             ResultCard(
                 label = areaLabel,
                 value = primary?.let { fmt.num(it, precision = resultPrecision) },
-                unit = "$unitLabel²",
+                unit = "$shownUnit²",
                 error = localizedEngineError(current.errorL10n, current.error),
                 onCopy = if (primary != null) {
                     { copy(Num.formatForCopy(primary), areaLabel) }
@@ -304,13 +316,21 @@ fun ShapesToolScreen(args: ToolArgs) {
                 copyValue = primary?.let { Num.formatForCopy(it) },
                 onSave = if (primary != null) {
                     {
-                        args.onRecord(
+                        args.onRecord.record(
                             current.inputSummary,
                             str(context, 
                                 R.string.tools_misc_record_area,
                                 Num.formatForCopy(primary),
-                                unitLabel,
+                                shownUnit,
                             ),
+                            (listOf(
+                                "kind" to kind.name,
+                                "triangleMode" to triangleMode.name,
+                                "circleMode" to circleMode.name,
+                                "rhombusMode" to rhombusMode.name,
+                                "polygonMode" to polygonMode.name,
+                                "unitText" to unitText,
+                            ) + inputs.entries.map { "input_${it.key}" to it.value }).toMap(),
                         )
                     }
                 } else {
@@ -319,7 +339,7 @@ fun ShapesToolScreen(args: ToolArgs) {
             )
             if (result != null) {
                 result.quantities.forEach { (label, value) ->
-                    val shownLabel = localizedGeometryQuantity(label, unitLabel)
+                    val shownLabel = localizedGeometryQuantity(label, shownUnit)
                     ResultRow(
                         label = shownLabel,
                         value = fmt.num(value, precision = resultPrecision),
@@ -337,7 +357,7 @@ fun ShapesToolScreen(args: ToolArgs) {
                             Text(
                                 stringResource(
                                     R.string.tools_misc_bullet_item,
-                                    localizedGeometryQuantity(item, unitLabel),
+                                    localizedGeometryQuantity(item, shownUnit),
                                 ),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
@@ -368,6 +388,8 @@ private class ShapeOutcome(
     val inputSummary: String,
     /** Optional additive carrier; the English [error] remains the fallback. */
     val errorL10n: EngineErrorMessage? = null,
+    /** Unit label captured at Calculate time (20-F08); "" on error outcomes. */
+    val unitLabel: String = "",
 )
 
 private class FormulaSpec(

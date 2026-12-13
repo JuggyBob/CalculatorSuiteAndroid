@@ -487,14 +487,10 @@ object DeviceExplanationProse {
 
     // ------------------------------------------------------------- health
 
-    /** BMI validation messages shown in ResultCard's error slot. */
-    fun validation(english: String): LocalizedText? = when (english) {
-        "Height must be between 50 cm and 250 cm" ->
-            key("explain_health_bmi_validation_height_range")
-        "Height must be greater than zero" ->
-            key("explain_health_bmi_validation_height_positive")
-        else -> null
-    }
+    // 24-8 (Info): the former BMI validation() mapper lived here with no
+    // caller — BmiEngine/BodyFatEngine attach error carriers that the
+    // screens resolve through localizedEngineError, so the mapper was a
+    // dead-code trap. It was deleted rather than rewired.
 }
 
 /**

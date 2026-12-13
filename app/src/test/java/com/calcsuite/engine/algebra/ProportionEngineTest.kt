@@ -87,6 +87,54 @@ class ProportionEngineTest {
         assertEquals(ErrorKind.DivisionByZero, kind(result))
     }
 
+    // ---- finding 03-3: zero denominators in direct mode -----------------
+
+    @Test
+    fun directRejectsKnownZeroDenominatorBWhenSolvingA() {
+        // a/b = c/d with b = 0 would display 0/0.
+        val result = ProportionEngine.solveDirect(
+            b = bd("0"), c = bd("1"), d = bd("1"), unknown = ProportionSlot.A,
+        )
+        assertEquals(ErrorKind.DivisionByZero, kind(result))
+    }
+
+    @Test
+    fun directRejectsKnownZeroDenominatorBWhenSolvingD() {
+        val result = ProportionEngine.solveDirect(
+            a = bd("1"), b = bd("0"), c = bd("5"), unknown = ProportionSlot.D,
+        )
+        assertEquals(ErrorKind.DivisionByZero, kind(result))
+    }
+
+    @Test
+    fun directRejectsSolvedZeroDenominatorB() {
+        // a = 0 forces the solved b to 0, again a 0/0 fraction.
+        val result = ProportionEngine.solveDirect(
+            a = bd("0"), c = bd("1"), d = bd("1"), unknown = ProportionSlot.B,
+        )
+        assertEquals(ErrorKind.DivisionByZero, kind(result))
+    }
+
+    @Test
+    fun directRejectsSolvedZeroDenominatorD() {
+        // c = 0 forces the solved d to 0, again a denominator of zero.
+        val result = ProportionEngine.solveDirect(
+            a = bd("1"), b = bd("2"), c = bd("0"), unknown = ProportionSlot.D,
+        )
+        assertEquals(ErrorKind.DivisionByZero, kind(result))
+    }
+
+    @Test
+    fun directZeroNumeratorWithNonZeroDenominatorsStaysValid() {
+        val solved = solution(
+            ProportionEngine.solveDirect(
+                b = bd("3"), c = bd("0"), d = bd("12"), unknown = ProportionSlot.A,
+            ),
+        )
+        assertExact("0", solved.value)
+        assertEquals("0/3 = 0/12", solved.equation)
+    }
+
     // ---- inverse proportions ------------------------------------------------
 
     @Test

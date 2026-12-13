@@ -302,7 +302,7 @@ object ConstantCoefficientSolver {
      * A polynomial written the way a person would: `x^2 - 3x + 2` rather than
      * `1x^2 + -3x^1 + 2`.
      */
-    fun renderPolynomial(polynomial: Poly): String {
+    fun renderPolynomial(polynomial: Poly, variable: String = "x"): String {
         val terms = mutableListOf<String>()
         for ((power, coefficient) in polynomial.coeffs.withIndex().reversed()) {
             if (coefficient.isZero()) continue
@@ -311,10 +311,10 @@ object ConstantCoefficientSolver {
             val magnitude = abs(value)
             val body = when {
                 power == 0 -> formatNumber(magnitude)
-                power == 1 && magnitude == 1.0 -> "x"
-                power == 1 -> "${formatNumber(magnitude)}x"
-                magnitude == 1.0 -> "x^$power"
-                else -> "${formatNumber(magnitude)}x^$power"
+                power == 1 && magnitude == 1.0 -> variable
+                power == 1 -> "${formatNumber(magnitude)}$variable"
+                magnitude == 1.0 -> "$variable^$power"
+                else -> "${formatNumber(magnitude)}$variable^$power"
             }
             if (terms.isEmpty()) {
                 terms.add((if (negative) "\u2212" else "") + body)
@@ -365,34 +365,36 @@ object ConstantCoefficientSolver {
         val degree = poly.degree
 
         // The multiplicity of zero as a characteristic root sets how far the
-        // trial has to be raised.
-        val shift = (0..order).count { k ->
-            // p(r) = Σ a_k r^k, so the multiplicity of zero is how many of the
-            // lowest coefficients vanish.
-            k == 0 && operator[0] == 0.0
-        }
+        // trial has to be raised: it is how many of the lowest operator
+        // coefficients vanish.
         var extra = 0
         for (k in 0..order) {
             if (operator[k] == 0.0) extra++ else break
         }
         val trialDegree = degree + extra
 
-        // The columns of the system: applying the operator to each basis term.
+        // 08-11: the first `extra` trial columns are identically zero (the
+        // operator annihilates x^k for k < extra), so the old square system
+        // over all trial powers was singular whenever 0 was a characteristic
+        // root. Solve only for the coefficients of x^k with k >= extra and
+        // rows up to the forcing degree; the lower coefficients are zero.
+        val unknowns = (extra..trialDegree).toList()
         val matrix = ArrayList<List<Rat>>()
         val rhs = ArrayList<Rat>()
-        for (i in 0..trialDegree) {
-            val row = MutableList<Rat>(trialDegree + 1) { Rat.ZERO }
-            for (k in 0..trialDegree) {
+        for (i in 0..degree) {
+            val row = MutableList<Rat>(unknowns.size) { Rat.ZERO }
+            for ((column, k) in unknowns.withIndex()) {
                 val applied = applyOperator(operator, x, k)
                     ?: return null
                 val appliedPoly = SeparableSolver.toPoly(applied, x) ?: return null
-                row[k] = appliedPoly.coeffs.getOrElse(i) { Rat.ZERO }
+                row[column] = appliedPoly.coeffs.getOrElse(i) { Rat.ZERO }
             }
             matrix.add(row)
             rhs.add(poly.coeffs.getOrElse(i) { Rat.ZERO })
         }
 
-        val solution = LinearSolve.solveExact(matrix, rhs) ?: return null
+        val reduced = LinearSolve.solveExact(matrix, rhs) ?: return null
+        val solution = List(extra) { Rat.ZERO } + reduced
         return Particular(
             node = LinearFirstOrderSolver.polynomialNode(solution, x),
             text = formatRationalPolynomial(solution, x),
@@ -435,9 +437,12 @@ object ConstantCoefficientSolver {
         var term: Node = Node.Pow(Node.Var(x), Node.Num(power.toDouble()))
         var acc: Node = Node.Num(0.0)
         for ((order, coefficient) in operator.withIndex()) {
-            if (coefficient == 0.0) continue
-            val weighted = Node.Mul(Node.Num(coefficient), term)
-            acc = if (acc is Node.Num && acc.value == 0.0) weighted else Node.Add(acc, weighted)
+            // 08-3: a zero coefficient contributes no term, but the trial term
+            // must still be differentiated for the next derivative order.
+            if (coefficient != 0.0) {
+                val weighted = Node.Mul(Node.Num(coefficient), term)
+                acc = if (acc is Node.Num && acc.value == 0.0) weighted else Node.Add(acc, weighted)
+            }
             term = DifferentiationEngine.differentiate(term, x).valueOrNull() ?: return null
         }
         return acc
@@ -456,21 +461,31 @@ object ConstantCoefficientSolver {
         roots: List<CharacteristicRoot>,
         x: String,
     ): Particular? {
+        // 08-10: the characteristic polynomial below is normalised by the
+        // leading coefficient, so its derivatives are too; the amplitude
+        // must be divided by the unnormalised value (see below).
+        val leadingValue = OdeParser.numericValue(ode.coefficient(ode.order)) ?: return null
+        if (leadingValue == 0.0) return null
         val rhs = ode.rhs
+
         var coefficient: Double? = null
         var exponent: Double? = null
+        val sign = if (rhs is Node.Neg) -1.0 else 1.0
+        val forcing = if (rhs is Node.Neg) rhs.a else rhs
         val exponential = when {
-            rhs is Node.Mul && rhs.a is Node.Num && rhs.b is Node.Fun && rhs.b.name == "exp" -> {
-                coefficient = rhs.a.value
-                exponentOf(rhs.b, x)
+            forcing is Node.Mul && forcing.b is Node.Fun && forcing.b.name == "exp" -> {
+                coefficient = sign * (OdeParser.numericValue(forcing.a) ?: return null)
+                exponentOf(forcing.b, x)
             }
-            rhs is Node.Fun && rhs.name == "exp" -> {
-                coefficient = 1.0
-                exponentOf(rhs, x)
+            forcing is Node.Fun && forcing.name == "exp" -> {
+                coefficient = sign
+                exponentOf(forcing, x)
             }
             else -> null
         } ?: return null
-        val b = exponent ?: return null
+        // The when-value IS the exponent (the old code read a never-assigned
+        // separate variable, so every exponential forcing returned null).
+        val b = exponential
         val c = coefficient ?: return null
 
         // How often is b a root of the characteristic equation?
@@ -488,7 +503,10 @@ object ConstantCoefficientSolver {
         }
         val value = Evaluator.eval(p, mapOf(x to b)).valueOrNull() ?: return null
         if (abs(value) < 1e-12) return null
-        val amplitude = c / value
+        // p here is the normalised characteristic polynomial; the operator
+        // actually applied to the trial uses the unnormalised one, which is
+        // leadingValue times larger, derivative for derivative.
+        val amplitude = c / (leadingValue * value)
 
         val exponentialNode = Node.Fun("exp", listOf(Node.Mul(Node.Num(b), Node.Var(x))))
         val node = if (multiplicity == 0) {
@@ -509,8 +527,11 @@ object ConstantCoefficientSolver {
     /** The exponent b of `e^(b·x)`, when the tree has that shape. */
     private fun exponentOf(node: Node.Fun, x: String): Double? {
         val argument = node.args.firstOrNull() ?: return null
+        if (argument is Node.Neg && argument.a is Node.Var && argument.a.name.equals(x, ignoreCase = true)) {
+            return -1.0
+        }
         if (argument is Node.Mul && argument.b is Node.Var && argument.b.name.equals(x, ignoreCase = true)) {
-            return (argument.a as? Node.Num)?.value
+            return OdeParser.numericValue(argument.a)
         }
         if (argument is Node.Var && argument.name.equals(x, ignoreCase = true)) return 1.0
         return null

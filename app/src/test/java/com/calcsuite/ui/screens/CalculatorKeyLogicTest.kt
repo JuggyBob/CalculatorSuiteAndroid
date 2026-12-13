@@ -2,6 +2,7 @@ package com.calcsuite.ui.screens
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -64,11 +65,101 @@ class CalculatorKeyLogicTest {
     }
 
     @Test
-    fun rootTapInsertsPrefixAtTheCaret() {
+    fun rootTapInsertsPairedPrefixAtTheCaret_18_15() {
         val edit = CalculatorKeyLogic.root("2+", 2, 2, null)
-        assertEquals("2+root(", edit.text)
+        assertEquals("2+root()", edit.text)
         assertEquals(7, edit.caret)
-        assertEquals(edit.text.length, edit.caret)
+        assertEquals('(', edit.text[edit.caret - 1])
+        assertEquals(')', edit.text[edit.caret])
+    }
+
+    @Test
+    fun backspaceDeletesLeftOfCaretOrSelectionNotStringEnd_18_3() {
+        // Caret after "1" in "2+16": deletes that char, not the string end.
+        val mid = CalculatorKeyLogic.backspace("2+16", 3, 3)!!
+        assertEquals("2+6", mid.text)
+        assertEquals(2, mid.caret)
+        // A selection is deleted as a range.
+        val sel = CalculatorKeyLogic.backspace("16+2", 0, 2)!!
+        assertEquals("+2", sel.text)
+        assertEquals(0, sel.caret)
+        // End of string still works; start of string is a no-op (null).
+        assertEquals("1", CalculatorKeyLogic.backspace("16", 2, 2)!!.text)
+        assertNull(CalculatorKeyLogic.backspace("16", 0, 0))
+    }
+
+    @Test
+    fun decimalKeyIsCaretAware_18_4() {
+        // "1.5+2" with caret after "1": the number already contains a dot.
+        assertNull(CalculatorKeyLogic.decimal("1.5+2", 1, 1))
+        // "sin(1.5)" at the end: a dot after ")" would dangle.
+        assertNull(CalculatorKeyLogic.decimal("sin(1.5)", 8, 8))
+        // Already-decimal number at the end: dead press.
+        assertNull(CalculatorKeyLogic.decimal("1.5+2.", 6, 6))
+        // Plain integer accepts the dot.
+        val appended = CalculatorKeyLogic.decimal("1.5+2", 5, 5)!!
+        assertEquals("1.5+2.", appended.text)
+        assertEquals(6, appended.caret)
+        // After an operator a leading ".3" is fine.
+        val afterOp = CalculatorKeyLogic.decimal("2+3", 2, 2)!!
+        assertEquals("2+.3", afterOp.text)
+        assertEquals(3, afterOp.caret)
+        // Replacing a whole selected number with ".".
+        val replaced = CalculatorKeyLogic.decimal("1.5", 0, 3)!!
+        assertEquals(".", replaced.text)
+        assertEquals(1, replaced.caret)
+    }
+
+    @Test
+    fun functionInsertsPairClosingParen_18_15() {
+        val fn = CalculatorKeyLogic.pairedInsert("2+", 2, 2, "sin(")
+        assertEquals("2+sin()", fn.text)
+        assertEquals(6, fn.caret)
+        assertEquals('(', fn.text[fn.caret - 1])
+        val digit = CalculatorKeyLogic.pairedInsert("2+", 2, 2, "3")
+        assertEquals("2+3", digit.text)
+        assertEquals(3, digit.caret)
+        val paren = CalculatorKeyLogic.pairedInsert("", 0, 0, "(")
+        assertEquals("()", paren.text)
+        assertEquals(1, paren.caret)
+    }
+
+    @Test
+    fun closeParenStepsOverAutoPairedParen_18_15() {
+        // Caret immediately before ")" in "sin(30)": step over, insert nothing.
+        val skip = CalculatorKeyLogic.closeParen("sin(30)", 6, 6)
+        assertEquals("sin(30)", skip.text)
+        assertEquals(7, skip.caret)
+        // No paren ahead: insert one.
+        val insert = CalculatorKeyLogic.closeParen("sin(30", 6, 6)
+        assertEquals("sin(30)", insert.text)
+        assertEquals(7, insert.caret)
+        // A selection is replaced by ")".
+        val replace = CalculatorKeyLogic.closeParen("sin(30", 4, 6)
+        assertEquals("sin()", replace.text)
+        assertEquals(5, replace.caret)
+    }
+
+    @Test
+    fun eulerKeyAfterValueInsertsTimesE_18_12() {
+        assertEquals("×e", CalculatorKeyLogic.eulerSnippet('2'))
+        assertEquals("×e", CalculatorKeyLogic.eulerSnippet('.'))
+        assertEquals("×e", CalculatorKeyLogic.eulerSnippet(')'))
+        assertEquals("×e", CalculatorKeyLogic.eulerSnippet('π'))
+        assertEquals("e", CalculatorKeyLogic.eulerSnippet('+'))
+        assertEquals("e", CalculatorKeyLogic.eulerSnippet('('))
+        assertEquals("e", CalculatorKeyLogic.eulerSnippet(null))
+    }
+
+    @Test
+    fun secondLayerUnlatchesAfterOneSecondFunction_18_16() {
+        assertTrue(CalculatorKeyLogic.shouldUnlatchSecond("sin", true))
+        assertTrue(CalculatorKeyLogic.shouldUnlatchSecond("sqrt", true))
+        assertTrue(CalculatorKeyLogic.shouldUnlatchSecond("x2", true))
+        // Layer-neutral keys keep the latch; the toggle itself flips it.
+        assertFalse(CalculatorKeyLogic.shouldUnlatchSecond("pi", true))
+        assertFalse(CalculatorKeyLogic.shouldUnlatchSecond("second", true))
+        assertFalse(CalculatorKeyLogic.shouldUnlatchSecond("sin", false))
     }
 
     @Test

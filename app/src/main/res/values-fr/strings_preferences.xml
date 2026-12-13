@@ -67,6 +67,7 @@
     <string name="pref_font_search_placeholder">Rechercher des polices</string>
     <string name="pref_search_clear_cd">Effacer la recherche</string>
     <string name="pref_font_no_results">Aucune police trouvée</string>
+    <string name="pref_font_coverage_note">Certaines polices peuvent ne pas inclure les caractères utilisés dans cette langue, si bien qu\'une partie du texte peut s\'afficher dans une autre police.</string>
     <string name="pref_selected_cd">Sélectionné</string>
 
     <!-- Preferences: theme, system colours and accent -->
@@ -100,7 +101,6 @@
     <string name="pref_separator_style">Style de séparateur</string>
     <string name="pref_large_numbers">Les grands nombres s\'affichent désormais comme %1$s</string>
     <string name="pref_separator_note">Cela ne concerne que l\'affichage des résultats. Vous pouvez toujours saisir, coller et calculer avec 1,234.56 ou 1 234,56 comme vous le souhaitez — le point décimal suit toujours la région de votre appareil.</string>
-    <string name="pref_separator_conflict">Votre région utilise &quot;%1$s&quot; comme point décimal, ce qui correspond aussi au séparateur que vous avez choisi. Un nombre décimal groupé tel que 1%1$s234%1$s56 ne peut pas être ressaisi sans ambiguïté — choisissez un autre séparateur si vous ressaisissez souvent vos résultats.</string>
     <string name="pref_haptics">Retour haptique</string>
     <string name="pref_haptics_description">Vibrer légèrement lors de l\'appui sur les touches de la calculatrice</string>
 
@@ -132,4 +132,10 @@
     <string name="font_system_serif">Sérif système</string>
     <string name="font_system_monospace">Monospace système</string>
     <string name="font_system_cursive">Cursive système</string>
+    <string name="settings_open_page_failed">"Aucune application ne peut ouvrir cette page."</string>
+    <string name="settings_widget_title">"Widget d'écran d'accueil"</string>
+    <string name="settings_widget_description">Choisissez les trois raccourcis affichés sur le widget.</string>
+    <string name="settings_widget_button_1">Premier raccourci</string>
+    <string name="settings_widget_button_2">Deuxième raccourci</string>
+    <string name="settings_widget_button_3">Troisième raccourci</string>
 </resources>

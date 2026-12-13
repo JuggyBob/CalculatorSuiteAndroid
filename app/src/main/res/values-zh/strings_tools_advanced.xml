@@ -127,7 +127,7 @@
     <string name="tools_advanced_topology_result_isolated_points">其孤立点</string>
     <string name="tools_advanced_topology_result_limit_points">其聚点</string>
     <string name="tools_advanced_topology_section_on_line">在直线上</string>
-    <string name="tools_advanced_topology_line_legend">粗线表示集合，实心点表示内部，空心圆圈表示边界。</string>
+    <string name="tools_advanced_topology_line_legend">粗线表示集合。实心点表示包含的端点，空心圆环表示不包含的端点。</string>
     <string name="tools_advanced_topology_label_point_neighbourhood">点：其最小开邻域中的点</string>
     <string name="tools_advanced_topology_note_finite_space_format">请依次给出每个点、冒号及其最小开邻域中的点，各项用分号分隔。最多接受 %1$d 个点，因为需要列出邻域的所有并集。</string>
     <string name="tools_advanced_topology_error_too_many_points">该空间有 %1$d 个点。请移除 %2$d 个，使剩余点数不超过 %3$d。</string>
@@ -144,8 +144,14 @@
     <string name="tools_advanced_topology_caption_plane">ℝ² 中，采用通常拓扑</string>
     <string name="tools_advanced_topology_result_area">其面积</string>
     <string name="tools_advanced_topology_section_in_plane">在平面内</string>
-    <string name="tools_advanced_topology_plane_legend">实心圆盘表示区域，周围的圆环表示其边界。</string>
+    <string name="tools_advanced_topology_plane_legend">实心形状表示区域。实线边框表示包含的边界，虚线边框表示不包含的边界。半平面只填充其一半。</string>
     <string name="tools_advanced_topology_label_from">起点</string>
     <string name="tools_advanced_topology_label_to">终点</string>
     <string name="tools_advanced_topology_label_map">映射</string>
+    <string name="tools_advanced_programmer_expression">表达式</string>
+    <string name="tools_advanced_programmer_base">基数</string>
+    <string name="tools_advanced_programmer_word_size">字长</string>
+    <string name="tools_advanced_programmer_result_in">%1$s结果</string>
+    <string name="tools_advanced_programmer_all_bases">所有进制</string>
+    <string name="tools_advanced_programmer_signed_decimal">有符号十进制</string>
 </resources>

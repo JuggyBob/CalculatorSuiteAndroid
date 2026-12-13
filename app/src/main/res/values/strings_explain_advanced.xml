@@ -191,4 +191,12 @@
     <string name="explain_advanced_topology_region_disc">the disc of radius %1$s about (%2$s, %3$s)</string>
     <string name="explain_advanced_topology_region_half_plane">the half plane %1$s</string>
     <string name="explain_advanced_topology_region_whole_plane">the whole plane</string>
+    <string name="explain_advanced_programmer_definition">A programmer calculator works on fixed-width bit patterns instead of ordinary numbers. Every result is kept to the chosen word size, so arithmetic wraps around exactly like a computer\'s registers.</string>
+    <string name="explain_advanced_programmer_method">The expression is evaluated with programmer precedence — | loosest, then ^, &amp;, the shifts, + and −, then × ÷ %%, with unary ~ − + tightest. Hex letters a–f count as digits in hex mode, and 0x, 0o and 0b prefixes fix a literal\'s base in any mode.</string>
+    <string name="explain_advanced_programmer_condition_0">Division and remainder use the signed two\'s-complement reading and truncate toward zero; division by zero is an error.</string>
+    <string name="explain_advanced_programmer_condition_1">&gt;&gt; shifts arithmetically (sign-extending) while &gt;&gt;&gt; shifts logically; shift counts are taken modulo the word size.</string>
+    <string name="explain_advanced_programmer_step_result">The result pattern is %1$s.</string>
+    <string name="explain_advanced_programmer_step_signed">Read as a signed %1$d-bit decimal that is %2$s.</string>
+    <string name="explain_advanced_programmer_interpretation">The same bits read differently in each base: the pattern is what the computer stores, the signed decimal is how a signed variable would interpret it.</string>
+    <string name="explain_advanced_programmer_limitations">There are no fractions or floating point here: every literal and intermediate result is masked to the word size, so values wider than the word wrap instead of overflowing with an error.</string>
 </resources>

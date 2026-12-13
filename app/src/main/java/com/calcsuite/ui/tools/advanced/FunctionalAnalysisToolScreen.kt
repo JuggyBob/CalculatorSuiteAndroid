@@ -60,7 +60,14 @@ fun FunctionalAnalysisToolScreen(args: ToolArgs) {
 /** The content of the tool, without the scaffold. */
 @Composable
 fun FunctionalAnalysisContent(args: ToolArgs) {
-    var section by rememberSaveable { mutableStateOf("Norms and inner products") }
+    // 25-F12: an AI hand-over names its section; unknown names keep the default.
+    val sectionNames = listOf(
+        "Norms and inner products", "Projections and least squares",
+        "Operators and eigenvalues", "The infinite-dimensional case",
+    )
+    var section by rememberSaveable {
+        mutableStateOf(args.prefill("section")?.takeIf { it in sectionNames } ?: sectionNames[0])
+    }
 
     FormulaCard(
         formula = "⟨u, v⟩ = Σ uᵏ·vᵏ\n" +
@@ -90,8 +97,8 @@ fun FunctionalAnalysisContent(args: ToolArgs) {
 
     when (section) {
         "Norms and inner products" -> NormsSection(args)
-        "Projections and least squares" -> ProjectionSection()
-        "Operators and eigenvalues" -> OperatorSection()
+        "Projections and least squares" -> ProjectionSection(args)
+        "Operators and eigenvalues" -> OperatorSection(args)
         else -> ConceptsSection()
     }
 }
@@ -128,9 +135,14 @@ private fun NormsSection(args: ToolArgs) {
     }
 
     val inner = LinearAlgebra.innerProduct(u, v)
+    val innerLabel = stringResource(R.string.tools_advanced_functional_result_inner_product)
+    val innerValue = formatReal(inner)
     ResultCard(
-        label = stringResource(R.string.tools_advanced_functional_result_inner_product),
-        value = formatReal(inner),
+        label = innerLabel,
+        value = innerValue,
+        onSave = {
+            args.onRecord.record(innerLabel, innerValue, mapOf("first" to first, "second" to second))
+        },
         caption = "⟨u, v⟩",
     )
     ResultRow(
@@ -204,11 +216,14 @@ private fun NormsSection(args: ToolArgs) {
  * The orthogonal projection and the least-squares fit.
  */
 @Composable
-private fun ProjectionSection() {
-    var target by rememberSaveable { mutableStateOf("3, 4") }
-    var basis by rememberSaveable { mutableStateOf("1, 0; 0, 1") }
-    var data by rememberSaveable { mutableStateOf("1, 2; 2, 3; 3, 5") }
-    var right by rememberSaveable { mutableStateOf("2, 3, 5") }
+private fun ProjectionSection(args: ToolArgs) {
+    // 25-F12: handed-over vectors/points prefill the fields.
+    var target by rememberSaveable { mutableStateOf(args.prefill("target", "firstVector") ?: "3, 4") }
+    var basis by rememberSaveable {
+        mutableStateOf(args.prefill("basis", "vectors", "secondVector") ?: "1, 0; 0, 1")
+    }
+    var data by rememberSaveable { mutableStateOf(args.prefill("data", "points") ?: "1, 2; 2, 3; 3, 5") }
+    var right by rememberSaveable { mutableStateOf(args.prefill("right") ?: "2, 3, 5") }
 
     val u = parseVector(target)
     val basisVectors = parseVectorList(basis)
@@ -232,9 +247,20 @@ private fun ProjectionSection() {
     val projection = LinearAlgebra.projectOntoSpan(u, basisVectors)
     val residual = DoubleArray(u.size) { u[it] - projection[it] }
 
+    val projectionLabel = stringResource(R.string.tools_advanced_functional_result_projection)
+    val projectionValue = projection.joinToString(", ") { formatReal(it) }
     ResultCard(
-        label = stringResource(R.string.tools_advanced_functional_result_projection),
-        value = projection.joinToString(", ") { formatReal(it) },
+        label = projectionLabel,
+        value = projectionValue,
+        onSave = {
+            args.onRecord.record(
+                projectionLabel, projectionValue,
+                mapOf(
+                    "target" to target, "basis" to basis,
+                    "data" to data, "right" to right,
+                ),
+            )
+        },
         caption = stringResource(R.string.tools_advanced_functional_projection_caption),
     )
     ResultRow(
@@ -345,9 +371,9 @@ private fun ProjectionSection() {
  * The eigenvalues and the eigenvectors of a matrix.
  */
 @Composable
-private fun OperatorSection() {
-    var matrixText by rememberSaveable { mutableStateOf("2, 1; 1, 2") }
-    var vectorText by rememberSaveable { mutableStateOf("1, 0") }
+private fun OperatorSection(args: ToolArgs) {
+    var matrixText by rememberSaveable { mutableStateOf(args.prefill("matrix") ?: "2, 1; 1, 2") }
+    var vectorText by rememberSaveable { mutableStateOf(args.prefill("vector") ?: "1, 0") }
 
     val rows = parseMatrix(matrixText)
     val vector = parseVector(vectorText)
@@ -397,9 +423,16 @@ private fun OperatorSection() {
         )
     }
 
+    val eigenvaluesLabel = stringResource(R.string.tools_advanced_functional_result_eigenvalues)
     ResultCard(
-        label = stringResource(R.string.tools_advanced_functional_result_eigenvalues),
+        label = eigenvaluesLabel,
         value = eigenvalueText,
+        onSave = {
+            args.onRecord.record(
+                eigenvaluesLabel, eigenvalueText,
+                mapOf("matrix" to matrixText, "vector" to vectorText),
+            )
+        },
         caption = stringResource(
             if (symmetric) R.string.tools_advanced_functional_eigenvalues_caption_jacobi
             else R.string.tools_advanced_functional_eigenvalues_caption_charpoly,

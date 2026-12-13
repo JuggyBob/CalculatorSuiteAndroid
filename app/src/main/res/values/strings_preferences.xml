@@ -63,6 +63,7 @@
     <string name="pref_font_search_placeholder">Search fonts</string>
     <string name="pref_search_clear_cd">Clear search</string>
     <string name="pref_font_no_results">No fonts found</string>
+    <string name="pref_font_coverage_note">Some fonts may not include the characters used in this language, so some text may fall back to another font.</string>
     <string name="pref_selected_cd">Selected</string>
 
     <!-- Preferences: theme, system colours and accent -->
@@ -95,7 +96,6 @@
     <string name="pref_separator_style">Separator style</string>
     <string name="pref_large_numbers">Large numbers now read %1$s</string>
     <string name="pref_separator_note">Affects how results are displayed only. You can still type, paste and calculate with 1,234.56 or 1 234,56 whichever way you like — the decimal point always follows your device\'s region.</string>
-    <string name="pref_separator_conflict">Your region uses &quot;%1$s&quot; as the decimal point, which is also the separator you picked. A grouped decimal such as 1%1$s234%1$s56 cannot be typed back in unambiguously — pick another separator if you retype results often.</string>
     <string name="pref_haptics">Haptic feedback</string>
     <string name="pref_haptics_description">Vibrate slightly when pressing calculator keys</string>
 
@@ -127,4 +127,10 @@
     <string name="font_system_serif">System serif</string>
     <string name="font_system_monospace">System monospace</string>
     <string name="font_system_cursive">System cursive</string>
+    <string name="settings_open_page_failed">No app can open this page.</string>
+    <string name="settings_widget_title">Home-screen widget</string>
+    <string name="settings_widget_description">Choose the three shortcuts shown on the widget.</string>
+    <string name="settings_widget_button_1">First shortcut</string>
+    <string name="settings_widget_button_2">Second shortcut</string>
+    <string name="settings_widget_button_3">Third shortcut</string>
 </resources>

@@ -10,6 +10,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -44,6 +45,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.GeometryExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineNotes
@@ -70,10 +72,10 @@ fun BodiesToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val context = LocalContext.current
 
-    var kind by rememberSaveable { mutableStateOf(BodyKind.CUBE) }
-    var pyramidMode by rememberSaveable { mutableStateOf(TriangularPyramidMode.REGULAR_TETRAHEDRON) }
-    var unitText by rememberSaveable { mutableStateOf("cm") }
-    var inputs by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    var kind by rememberSaveable { mutableStateOf(BodyKind.entries.firstOrNull { it.name == args.prefill("kind") } ?: BodyKind.CUBE) }
+    var pyramidMode by rememberSaveable { mutableStateOf(TriangularPyramidMode.entries.firstOrNull { it.name == args.prefill("pyramidMode") } ?: TriangularPyramidMode.REGULAR_TETRAHEDRON) }
+    var unitText by rememberSaveable { mutableStateOf(args.prefill("unitText") ?: "cm") }
+    var inputs by rememberSaveable { mutableStateOf(args.prefillValues.filterKeys { it.startsWith("input_") }.mapKeys { it.key.removePrefix("input_") }) }
     var outcome by remember { mutableStateOf<BodyOutcome?>(null) }
 
     val kindTitle = kind.title
@@ -120,9 +122,17 @@ fun BodiesToolScreen(args: ToolArgs) {
                 result = computed.value,
                 error = null,
                 inputSummary = summarize(context, fields, inputs, kindTitle, unitLabel),
+                // 20-F08: snapshot the unit so later edits cannot rewrite it.
+                unitLabel = unitLabel,
             )
             is CalcResult.Err -> BodyOutcome(null, computed.error.message, "", computed.error.l10n)
         }
+    }
+
+    // Reopening a saved entry restores parameters; recompute once so the
+    // result matches the saved problem instead of a blank outcome.
+    LaunchedEffect(Unit) {
+        if (args.prefillValues.isNotEmpty()) calculate()
     }
 
     ToolScaffold(
@@ -212,10 +222,12 @@ fun BodiesToolScreen(args: ToolArgs) {
             val result = current.result
             val primary = result?.primary
             val volumeLabel = stringResource(R.string.tools_misc_volume)
+            // 20-F08: the result belongs to the unit at Calculate time.
+            val shownUnit = current.unitLabel.ifBlank { unitLabel }
             ResultCard(
                 label = volumeLabel,
                 value = primary?.let { fmt.num(it, precision = resultPrecision) },
-                unit = "$unitLabel³",
+                unit = "$shownUnit³",
                 error = localizedEngineError(current.errorL10n, current.error),
                 onCopy = if (primary != null) {
                     { copy(Num.formatForCopy(primary), volumeLabel) }
@@ -225,13 +237,18 @@ fun BodiesToolScreen(args: ToolArgs) {
                 copyValue = primary?.let { Num.formatForCopy(it) },
                 onSave = if (primary != null) {
                     {
-                        args.onRecord(
+                        args.onRecord.record(
                             current.inputSummary,
                             str(context, 
                                 R.string.tools_misc_record_volume,
                                 Num.formatForCopy(primary),
-                                unitLabel,
+                                shownUnit,
                             ),
+                            (listOf(
+                                "kind" to kind.name,
+                                "pyramidMode" to pyramidMode.name,
+                                "unitText" to unitText,
+                            ) + inputs.entries.map { "input_${it.key}" to it.value }).toMap(),
                         )
                     }
                 } else {
@@ -240,7 +257,7 @@ fun BodiesToolScreen(args: ToolArgs) {
             )
             if (result != null) {
                 result.quantities.forEach { (label, value) ->
-                    val shownLabel = localizedGeometryQuantity(label, unitLabel)
+                    val shownLabel = localizedGeometryQuantity(label, shownUnit)
                     ResultRow(
                         label = shownLabel,
                         value = fmt.num(value, precision = resultPrecision),
@@ -258,7 +275,7 @@ fun BodiesToolScreen(args: ToolArgs) {
                             Text(
                                 stringResource(
                                     R.string.tools_misc_bullet_item,
-                                    localizedGeometryQuantity(item, unitLabel),
+                                    localizedGeometryQuantity(item, shownUnit),
                                 ),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
@@ -289,6 +306,8 @@ private class BodyOutcome(
     val inputSummary: String,
     /** Optional additive carrier; the English [error] remains the fallback. */
     val errorL10n: EngineErrorMessage? = null,
+    /** Unit label captured at Calculate time (20-F08); "" on error outcomes. */
+    val unitLabel: String = "",
 )
 
 // ------------------------------------------------------------------ inputs

@@ -57,8 +57,26 @@ class PressureFamilyTest {
     }
 
     @Test
-    fun torrAndMillimetresOfMercuryAgreeExactly() {
-        assertExact("1", PressureFamily.convert(BigDecimal.ONE, "torr", "mmHg").valueOrNull()!!)
+    fun torrAndMillimetresOfMercuryDifferSlightly() {
+        // Conventional mmHg (133.322387415 Pa) exceeds the torr (101325/760 Pa)
+        // by a relative ~1.4e-7, so 1 torr is slightly less than 1 mmHg.
+        assertClose("0.9999998575", PressureFamily.convert(BigDecimal.ONE, "torr", "mmHg").valueOrNull()!!, "1e-9")
+    }
+
+    @Test
+    fun oneMillimetreOfMercuryIsTheConventionalValue() {
+        assertExact("133.322387415", PressureFamily.convert(BigDecimal.ONE, "mmHg", "Pa").valueOrNull()!!)
+    }
+
+    @Test
+    fun oneInchOfMercuryIsTwentyFivePointFourMillimetresOfMercury() {
+        assertExact("3386.388640341", PressureFamily.convert(BigDecimal.ONE, "inHg", "Pa").valueOrNull()!!)
+        assertClose("1013.207", PressureFamily.convert(BigDecimal("29.92"), "inHg", "hPa").valueOrNull()!!, "1e-3")
+    }
+
+    @Test
+    fun onePsiEqualsTheExactQuotient() {
+        assertClose("6894.7572931683613", PressureFamily.convert(BigDecimal.ONE, "psi", "Pa").valueOrNull()!!, "1e-9")
     }
 
     @Test

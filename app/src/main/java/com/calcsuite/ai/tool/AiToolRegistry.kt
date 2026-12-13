@@ -81,13 +81,15 @@ object AiToolRegistry {
                 AiArgument(
                     name = "lowerBound",
                     kind = AiArgumentKind.EXPRESSION,
-                    description = "The lower limit. Leave it out for an indefinite integral.",
+                    description = "The lower limit. Give both bounds for a definite " +
+                        "integral, or neither for an indefinite integral.",
                     required = false,
                 ),
                 AiArgument(
                     name = "upperBound",
                     kind = AiArgumentKind.EXPRESSION,
-                    description = "The upper limit. Leave it out for an indefinite integral.",
+                    description = "The upper limit. Give both bounds for a definite " +
+                        "integral, or neither for an indefinite integral.",
                     required = false,
                 ),
             ),
@@ -119,9 +121,18 @@ object AiToolRegistry {
                     kind = AiArgumentKind.NUMBER,
                     description = "The value the variable approaches.",
                 ),
+                AiArgument(
+                    name = "side",
+                    kind = AiArgumentKind.VARIABLE,
+                    description = "Which side the limit is taken from: both, right " +
+                        "(from above, x -> point+) or left (from below).",
+                    required = false,
+                    defaultText = "both",
+                ),
             ),
             grammar = CALCULUS_GRAMMAR,
-            limitations = "The limit is taken from the right and from the left.",
+            limitations = "Taken from the side named in the side argument: " +
+                "both (the default), right, or left.",
             examples = listOf("(x^2 - 1)/(x - 1) at 1", "sin(x)/x at 0"),
         ),
         AiToolSpec(
@@ -302,16 +313,21 @@ object AiToolRegistry {
                 AiArgument(
                     name = "initialPoint",
                     kind = AiArgumentKind.NUMBER,
-                    description = "The value of the variable the solution starts at.",
-                    required = false,
-                    defaultText = "0",
+                    description = "The value of the variable the solution starts at. " +
+                        "Required: never invent a starting point.",
                 ),
                 AiArgument(
                     name = "initialValue",
                     kind = AiArgumentKind.NUMBER,
-                    description = "The value of y at the initial point.",
+                    description = "The value of y at the initial point. " +
+                        "Required: never invent a starting value.",
+                ),
+                AiArgument(
+                    name = "endPoint",
+                    kind = AiArgumentKind.NUMBER,
+                    description = "The value of the variable to evaluate the solution at. " +
+                        "Optional: defaults to the initial point plus five.",
                     required = false,
-                    defaultText = "1",
                 ),
             ),
             grammar = "The right-hand side may mention the variable and y: dy/dt = 2y with t, y' = x - y with x.",
@@ -548,7 +564,9 @@ object AiToolRegistry {
                     name = "firstVector",
                     kind = AiArgumentKind.EXPRESSION,
                     description = "The first vector, as numbers separated by commas, " +
-                        "for example 3, 4.",
+                        "for example 3, 4. Not needed for gram_schmidt (use vectors) " +
+                        "or least_squares (use points).",
+                    required = false,
                 ),
                 AiArgument(
                     name = "secondVector",
@@ -556,10 +574,30 @@ object AiToolRegistry {
                     description = "The second vector, where the operation needs one.",
                     required = false,
                 ),
+                AiArgument(
+                    name = "vectors",
+                    kind = AiArgumentKind.EXPRESSION,
+                    description = "The vectors for gram_schmidt: any number of vectors, " +
+                        "separated by semicolons, each written as numbers separated " +
+                        "by commas, for example 1,0; 1,1; 0,1.",
+                    required = false,
+                ),
+                AiArgument(
+                    name = "points",
+                    kind = AiArgumentKind.EXPRESSION,
+                    description = "The points for least_squares: x,y pairs separated " +
+                        "by semicolons, for example 0,1; 1,3; 2,5.",
+                    required = false,
+                ),
             ),
-            grammar = "A vector is written as its numbers separated by commas.",
-            limitations = "The vectors must have the same number of components.",
-            examples = listOf("norm of 3, 4", "angle between 1, 0 and 0, 1"),
+            grammar = "A vector is written as its numbers separated by commas. Several " +
+                "vectors or points are separated by semicolons.",
+            limitations = "The vectors must have the same number of components. " +
+                "Two vectors are not points: least_squares needs the points argument.",
+            examples = listOf(
+                "norm of 3, 4", "angle between 1, 0 and 0, 1",
+                "least squares through 0,1; 1,3; 2,5", "gram-schmidt of 1,0; 1,1; 0,1",
+            ),
         ),
         AiToolSpec(
             id = "advanced.measure",
@@ -601,6 +639,14 @@ object AiToolRegistry {
                     kind = AiArgumentKind.EXPRESSION,
                     description = "The point, as its real and imaginary parts separated by " +
                         "a comma, for example 1, 2.",
+                ),
+                AiArgument(
+                    name = "operation",
+                    kind = AiArgumentKind.VARIABLE,
+                    description = "One of evaluate (the value at the point) or " +
+                        "cauchy_riemann (check the Cauchy-Riemann conditions at the point).",
+                    required = false,
+                    defaultText = "evaluate",
                 ),
             ),
             grammar = CALCULUS_GRAMMAR,
@@ -660,18 +706,45 @@ object AiToolRegistry {
                     name = "initial",
                     kind = AiArgumentKind.EXPRESSION,
                     description = "The initial value along the rod, for the heat and " +
-                        "the wave equations.",
+                        "the wave equations. Required for those: never invent one.",
                     required = false,
-                    defaultText = "sin(pi*x)",
                 ),
                 AiArgument(
                     name = "boundary",
                     kind = AiArgumentKind.EXPRESSION,
                     description = "The value on the four sides of the square, for " +
                         "Laplace's and Poisson's equations. The same expression is " +
-                        "used on all four sides, and a constant gives a flat field.",
+                        "used on all four sides, and a constant gives a flat field. " +
+                        "Required for those: never invent one.",
                     required = false,
-                    defaultText = "sin(pi*x)",
+                ),
+                AiArgument(
+                    name = "source",
+                    kind = AiArgumentKind.EXPRESSION,
+                    description = "The source term f(x, y) for Poisson's equation, " +
+                        "for example 1 or x^2 + y. Required for poisson: never invent one.",
+                    required = false,
+                ),
+                AiArgument(
+                    name = "alpha",
+                    kind = AiArgumentKind.NUMBER,
+                    description = "The diffusivity for the heat equation.",
+                    required = false,
+                    defaultText = "0.1",
+                ),
+                AiArgument(
+                    name = "timeEnd",
+                    kind = AiArgumentKind.NUMBER,
+                    description = "The end time for the heat and wave equations.",
+                    required = false,
+                    defaultText = "0.5",
+                ),
+                AiArgument(
+                    name = "speed",
+                    kind = AiArgumentKind.NUMBER,
+                    description = "The wave speed for the wave equation.",
+                    required = false,
+                    defaultText = "1",
                 ),
                 AiArgument(
                     name = "length",

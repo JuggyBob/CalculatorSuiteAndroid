@@ -2,6 +2,7 @@ package com.calcsuite.engine.electrical
 
 import java.math.BigDecimal
 import java.math.RoundingMode
+import java.util.Locale
 
 /** Visible boundary of the circuit editor's calculation model. */
 const val STATIC_DC_SCOPE = "Static DC steady state — no transient or AC waveform simulation."
@@ -99,7 +100,10 @@ object CircuitExplainer {
         if (value == 0.0) return "0"
         val magnitude = kotlin.math.abs(value)
         if (magnitude >= 1e6 || magnitude < 1e-4) {
-            return "%.6E".format(value)
+            // Locale.ROOT like the plain-string branch below: the default
+            // locale would emit a comma decimal separator here (e.g. de-DE)
+            // while every other number in the working uses a point.
+            return "%.6E".format(Locale.ROOT, value)
         }
         val rounded = BigDecimal.valueOf(value).setScale(DIGITS, RoundingMode.HALF_UP)
         return rounded.stripTrailingZeros().toPlainString()
@@ -152,7 +156,16 @@ object CircuitExplainer {
                     substitution = "= ${number(voltage)} V ÷ ${number(equivalent)} Ω",
                     calculation = "= ${number(voltage)} ÷ ${number(equivalent)}",
                     result = "= ${number(current)} A",
-                    note = "This current flows through every part of the series path.",
+                    // In a purely series reduction the delivered current does
+                    // flow through every part; once a parallel step took part,
+                    // it only flows through the series parts and splits at
+                    // the parallel ones. (Wording matches the branches note
+                    // the electrical l10n layer already maps to.)
+                    note = if (reduction.steps.any { it.kind == ReductionKind.PARALLEL }) {
+                        "This is the current that is shared between the branches."
+                    } else {
+                        "This current flows through every part of the series path."
+                    },
                 ),
             )
         } else {
@@ -323,7 +336,7 @@ object CircuitExplainer {
                         formula = "P = V × I",
                         substitution = "= ${number(voltage)} V × ${number(delivered)} A",
                         calculation = "= ${number(voltage)} × ${number(delivered)}",
-                        result = "= ${number(solution.totalPowerSupplied)} W",
+                        result = "= ${number(-result.power)} W",
                     ),
                 )
                 note = "A source supplies power when the power it absorbs is negative."
@@ -350,7 +363,11 @@ object CircuitExplainer {
                         },
                     ),
                 )
-                note = "An open switch breaks the branch, so the current in it is zero."
+                note = if (component.switchClosed) {
+                    "A closed switch joins its terminals, so the current in it is the branch current."
+                } else {
+                    "An open switch breaks the branch, so the current in it is zero."
+                }
             }
             ComponentKind.CURRENT_SOURCE -> {
                 val current = component.current?.toDouble() ?: 0.0

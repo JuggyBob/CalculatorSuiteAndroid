@@ -36,8 +36,8 @@
     <string name="tools_calculus_function_at_point">f(%1$s) 在 %2$s 处</string>
     <string name="tools_calculus_derivative_at_point">f′(%1$s) 在 %2$s 处</string>
     <string name="tools_calculus_central_difference_check">中心差分检验</string>
-    <string name="tools_calculus_check_agrees">  ——一致</string>
-    <string name="tools_calculus_check_differs">  ——不一致，该表达式在此处可能不可导</string>
+    <string name="tools_calculus_check_agrees">"  ——一致"</string>
+    <string name="tools_calculus_check_differs">"  ——不一致，该表达式在此处可能不可导"</string>
     <string name="tools_calculus_numeric_check_note">数值检验会对原函数进行数值求导，因此是对符号答案的验证，而非重复计算。</string>
     <string name="tools_calculus_partial_derivatives_title">偏导数</string>
     <string name="tools_calculus_partial_note">求偏导数时，将求导变量以外的所有变量视为常数。</string>
@@ -164,17 +164,18 @@
 
     <!-- Chart content descriptions -->
     <string name="tools_calculus_graph_cd_prefix">%1$s 的图像</string>
-    <string name="tools_calculus_graph_cd_derivative"> 及其导数</string>
+    <string name="tools_calculus_graph_cd_derivative">" 及其导数"</string>
     <string name="tools_calculus_graph_cd_area">，%1$s 到 %2$s 的阴影面积</string>
     <string name="tools_calculus_graph_cd_range">。x 从 %1$s 到 %2$s</string>
     <string name="tools_calculus_complex_plane_cd_centre">复平面，中心为 %1$s 和 %2$s</string>
-    <string name="tools_calculus_complex_plane_cd_span">，每侧范围为 %1$s。 </string>
+    <string name="tools_calculus_complex_plane_cd_span">"，每侧范围为 %1$s。 "</string>
     <plurals name="tools_calculus_complex_plane_cd_points">
         <item quantity="other">已标记 %1$d 个点。</item>
     </plurals>
     <string name="tools_calculus_surface_cd_prefix">%1$s 的三维图像。拖动可旋转曲面，向下拖动可倾斜，双指可缩放。</string>
+    <string name="tools_calculus_surface_z_label">z：%1$s .. %2$s（高度自动缩放）</string>
     <string name="tools_calculus_ode_graph_cd_prefix">微分方程的斜率场</string>
-    <string name="tools_calculus_ode_graph_cd_rhs"> y\' = %1$s</string>
+    <string name="tools_calculus_ode_graph_cd_rhs">" y\' = %1$s"</string>
     <plurals name="tools_calculus_ode_graph_cd_curves">
         <item quantity="other">。显示 %1$d 条解曲线</item>
     </plurals>
@@ -246,7 +247,6 @@
     <plurals name="tools_calculus_fourier_samples_limit">
         <item quantity="other">共有 %1$d 个采样值。变换最多使用 %2$d 个。</item>
     </plurals>
-    <string name="tools_calculus_fourier_samples_finite_error">采样值必须是有限数。</string>
     <string name="tools_calculus_fourier_samples_note">请按测量顺序给出采样值，时间间隔均匀。记录长度是采样覆盖的时间。最多接受 %1$d 个采样值。</string>
     <string name="tools_calculus_fourier_series_label">傅里叶级数</string>
     <plurals name="tools_calculus_fourier_harmonics_caption">

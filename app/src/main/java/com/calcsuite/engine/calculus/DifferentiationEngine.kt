@@ -128,6 +128,49 @@ object DifferentiationEngine {
     }
 
     private fun functionDerivative(n: Node.Fun, v: String): CalcResult<Node> {
+        // 06-17: trees built in code bypass the parser's arity check; refuse
+        // here too instead of silently differentiating the first argument.
+        // The zero-argument case falls through to the localized
+        // DERIVATIVE_NEEDS_ARGUMENT error below.
+        if (n.args.isNotEmpty()) {
+            CalculusFunctions.arityProblem(n.name, n.args.size)?.let { problem ->
+                return err(ErrorKind.InvalidInput, problem)
+            }
+        }
+        // 06-7: two-argument atan/atan2 and log depend on BOTH arguments
+        // (NodeEvaluator: atan(Y,X) = atan2(Y,X), log(A,B) = ln A / ln B).
+        // Differentiating only the first argument silently gave wrong
+        // derivatives whenever the second argument varied with v.
+        if ((n.name == "atan" || n.name == "atan2") && n.args.size == 2) {
+            val y = n.args[0]
+            val x = n.args[1]
+            val dy = differentiateRaw(y, v)
+            if (dy is CalcResult.Err) return dy
+            val dx = differentiateRaw(x, v)
+            if (dx is CalcResult.Err) return dx
+            val dyValue = (dy as CalcResult.Ok).value
+            val dxValue = (dx as CalcResult.Ok).value
+            // atan2(Y,X): (Y'X - X'Y) / (X^2 + Y^2)
+            val numerator = Node.Sub(Node.Mul(dyValue, x), Node.Mul(dxValue, y))
+            val denominator = Node.Add(Node.Pow(x, Node.Num(2.0)), Node.Pow(y, Node.Num(2.0)))
+            return ok(Node.Div(numerator, denominator))
+        }
+        if (n.name == "log" && n.args.size == 2) {
+            val a = n.args[0]
+            val b = n.args[1]
+            val da = differentiateRaw(a, v)
+            if (da is CalcResult.Err) return da
+            val db = differentiateRaw(b, v)
+            if (db is CalcResult.Err) return db
+            val daValue = (da as CalcResult.Ok).value
+            val dbValue = (db as CalcResult.Ok).value
+            // log(A,B) = ln A / ln B, so by the quotient rule:
+            // A'/(A ln B) - log(A,B) * B'/(B ln B).
+            val lnB = Node.Fun("ln", listOf(b))
+            val first = Node.Div(daValue, Node.Mul(a, lnB))
+            val second = Node.Mul(n, Node.Div(dbValue, Node.Mul(b, lnB)))
+            return ok(Node.Sub(first, second))
+        }
         val arg = n.args.firstOrNull() ?: return errLocalized(ErrorKind.InvalidInput, "${n.name} needs an argument",
                 EngineErrorKeysCalculus.DERIVATIVE_NEEDS_ARGUMENT, n.name)
         val inner = differentiateRaw(arg, v)
@@ -139,6 +182,14 @@ object DifferentiationEngine {
             "sin" -> Node.Fun("cos", listOf(arg))
             "cos" -> Node.Mul(Node.Num(-1.0), Node.Fun("sin", listOf(arg)))
             "tan" -> Node.Add(Node.Num(1.0), Node.Pow(Node.Fun("tan", listOf(arg)), Node.Num(2.0)))
+            // 06-16 / 07-F14: reciprocal-trig derivatives (sec/csc/cot) and the
+            // inverse hyperbolic derivatives, previously refused outright.
+            "csc" -> Node.Mul(Node.Num(-1.0), Node.Mul(Node.Fun("csc", listOf(arg)), Node.Fun("cot", listOf(arg))))
+            "sec" -> Node.Mul(Node.Fun("sec", listOf(arg)), Node.Fun("tan", listOf(arg)))
+            "cot" -> Node.Neg(Node.Add(Node.Num(1.0), Node.Pow(Node.Fun("cot", listOf(arg)), Node.Num(2.0))))
+            "asinh" -> Node.Div(Node.Num(1.0), Node.Fun("sqrt", listOf(Node.Add(Node.Pow(arg, Node.Num(2.0)), Node.Num(1.0)))))
+            "acosh" -> Node.Div(Node.Num(1.0), Node.Fun("sqrt", listOf(Node.Sub(Node.Pow(arg, Node.Num(2.0)), Node.Num(1.0)))))
+            "atanh" -> Node.Div(Node.Num(1.0), Node.Sub(Node.Num(1.0), Node.Pow(arg, Node.Num(2.0))))
             "asin" -> Node.Div(Node.Num(1.0), Node.Fun("sqrt", listOf(Node.Sub(Node.Num(1.0), Node.Pow(arg, Node.Num(2.0))))))
             "acos" -> Node.Mul(Node.Num(-1.0), Node.Div(Node.Num(1.0), Node.Fun("sqrt", listOf(Node.Sub(Node.Num(1.0), Node.Pow(arg, Node.Num(2.0)))))))
             "atan" -> Node.Div(Node.Num(1.0), Node.Add(Node.Num(1.0), Node.Pow(arg, Node.Num(2.0))))
@@ -151,7 +202,7 @@ object DifferentiationEngine {
             } else {
                 Node.Div(Node.Num(1.0), arg)
             }
-            "log" -> if (n.args.size == 2) Node.Div(Node.Num(1.0), Node.Mul(arg, Node.Fun("ln", listOf(n.args[1])))) else Node.Div(Node.Num(1.0), Node.Mul(arg, Node.Fun("ln", listOf(Node.Num(10.0)))))
+            "log" -> Node.Div(Node.Num(1.0), Node.Mul(arg, Node.Fun("ln", listOf(Node.Num(10.0)))))
             "log2" -> Node.Div(Node.Num(1.0), Node.Mul(arg, Node.Fun("ln", listOf(Node.Num(2.0)))))
             "exp" -> Node.Fun("exp", listOf(arg))
             "sqrt" -> Node.Div(Node.Num(0.5), Node.Fun("sqrt", listOf(arg)))
@@ -159,13 +210,35 @@ object DifferentiationEngine {
             // root(u, k) = u^(1/k), so d/du = u^(1/k − 1)/k. Only a numeric,
             // non-zero degree can be differentiated symbolically; a variable
             // degree keeps the existing "no symbolic derivative" error.
+            // 06-8 / 07-F9: for an integer degree the derivative stays in root
+            // form, 1/(k·root(u,k)^(k−1)), so odd roots of negative values
+            // (where root() is real-valued) do not route through a fractional
+            // power of a negative base, which the evaluator rejects.
             "root" -> {
-                val degree = (n.args.getOrNull(1) as? Node.Num)?.value
-                if (degree != null && degree != 0.0 && degree.isFinite()) {
-                    Node.Mul(
-                        Node.Num(1.0 / degree),
-                        Node.Pow(arg, Node.Num(1.0 / degree - 1.0)),
-                    )
+                val degreeNode = n.args.getOrNull(1)
+                val degree = when (degreeNode) {
+                    is Node.Num -> degreeNode.value
+                    is Node.Neg -> (degreeNode.a as? Node.Num)?.value?.let { -it }
+                    else -> null
+                }
+                if (degree != null && degreeNode != null && degree != 0.0 && degree.isFinite()) {
+                    if (degree % 1.0 == 0.0) {
+                        Node.Div(
+                            Node.Num(1.0),
+                            Node.Mul(
+                                Node.Num(degree),
+                                Node.Pow(
+                                    Node.Fun("root", listOf(arg, degreeNode)),
+                                    Node.Num(degree - 1.0),
+                                ),
+                            ),
+                        )
+                    } else {
+                        Node.Mul(
+                            Node.Num(1.0 / degree),
+                            Node.Pow(arg, Node.Num(1.0 / degree - 1.0)),
+                        )
+                    }
                 } else {
                     null
                 }
@@ -237,14 +310,39 @@ object DifferentiationEngine {
         at: Double,
         h: Double = 1e-6,
     ): CalcResult<Double> = guarded {
-        val plus = Evaluator.eval(node, mapOf(varName.lowercase() to at + h)).valueOrNull()
-        val minus = Evaluator.eval(node, mapOf(varName.lowercase() to at - h)).valueOrNull()
+        // 06-18: a fixed absolute step returns 0 at large points (at 1e12
+        // the double spacing is ~1.2e-4, so at +/- 1e-6 == at). Scale the
+        // step with |at| and enlarge it until at +/- step are distinct.
+        var step = maxOf(abs(h), abs(at) * 1e-6)
+        if (!step.isFinite() || step == 0.0) step = 1e-6
+        var attempts = 0
+        while (attempts < 60 && ((at + step) == at || (at - step) == at ||
+                !(at + step).isFinite() || !(at - step).isFinite())) {
+            step *= 10.0
+            attempts++
+        }
+        val plus = Evaluator.eval(node, mapOf(varName.lowercase() to at + step)).valueOrNull()
+        val minus = Evaluator.eval(node, mapOf(varName.lowercase() to at - step)).valueOrNull()
         if (plus == null || minus == null) {
             return errLocalized(ErrorKind.Domain,
                 "The function is not defined near $varName = ${NodePrinter.format(at)}",
                 EngineErrorKeysCalculus.DERIVATIVE_NOT_DEFINED_NEAR, varName, NodePrinter.format(at))
         }
-        val derivative = (plus - minus) / (2 * h)
+        // 06-18: at a kink the central difference averages the one-sided
+        // slopes (abs(x) at 0 gave 0). When the function value at the point
+        // itself is available, refuse instead of inventing a derivative.
+        // A removable point (value undefined) keeps the central estimate.
+        val centre = Evaluator.eval(node, mapOf(varName.lowercase() to at)).valueOrNull()
+        if (centre != null) {
+            val leftSlope = (centre - minus) / step
+            val rightSlope = (plus - centre) / step
+            val slopeScale = maxOf(1.0, abs(leftSlope), abs(rightSlope))
+            if (abs(rightSlope - leftSlope) > 1e-3 * slopeScale) {
+                return err(ErrorKind.Domain,
+                    "The function has a kink at $varName = ${NodePrinter.format(at)} (the one-sided slopes disagree), so it has no derivative there")
+            }
+        }
+        val derivative = (plus - minus) / (2 * step)
         if (!derivative.isFinite()) {
             return errLocalized(ErrorKind.Overflow, "The numerical derivative is not representable",
                 EngineErrorKeysCalculus.DERIVATIVE_NUMERICAL_NOT_REPRESENTABLE)
@@ -285,9 +383,17 @@ object Simplifier {
             val a = simplify(n.a); val b = simplify(n.b)
             when {
                 a is Node.Num && b is Node.Num -> Node.Num(a.value * b.value)
-                isZero(a) || isZero(b) -> Node.Num(0.0)
+                // 06-19: 0 * (possibly undefined factor) must not collapse to 0,
+                // which would extend the domain (0 * (1/x) at x = 0).
+                (isZero(a) && isDefinedEverywhere(b)) || (isZero(b) && isDefinedEverywhere(a)) -> Node.Num(0.0)
                 isOne(a) -> b
                 isOne(b) -> a
+                // Reassociate nested constants: 3*(2*x) -> 6*x (repeated
+                // differentiation otherwise leaves 3\u00B72x unreadable).
+                a is Node.Num && b is Node.Mul -> {
+                    val ba = b.a
+                    if (ba is Node.Num) simplify(Node.Mul(Node.Num(a.value * ba.value), b.b)) else Node.Mul(a, b)
+                }
                 // Pull a leading negative coefficient out front so results read
                 // as −1 ÷ sqrt(1 − x²) rather than -1(1 ÷ sqrt(1 − x²)).
                 a is Node.Num && a.value < 0.0 ->
@@ -299,7 +405,9 @@ object Simplifier {
             val a = simplify(n.a); val b = simplify(n.b)
             when {
                 a is Node.Num && b is Node.Num && b.value != 0.0 -> Node.Num(a.value / b.value)
-                isZero(a) -> Node.Num(0.0)
+                // 06-19: 0/0 and 0/x must stay undefined at their singular points;
+                // collapse only over a known-nonzero constant denominator.
+                isZero(a) && isKnownNonzeroConstant(b) -> Node.Num(0.0)
                 isOne(b) -> a
                 else -> Node.Div(a, b)
             }
@@ -318,7 +426,9 @@ object Simplifier {
                 isZero(b) -> Node.Num(1.0)
                 isOne(b) -> a
                 isOne(a) -> Node.Num(1.0)
-                isZero(a) -> Node.Num(0.0)
+                // 06-19: 0^-1 is a division by zero, not 0; collapse only for a
+                // known positive constant exponent.
+                isZero(a) && (constantValue(b)?.let { it > 0.0 } == true) -> Node.Num(0.0)
                 // x^1 -> x, x^0 handled above
                 b is Node.Num && b.value == 1.0 -> a
                 // x^(n-1) / x^(n+1): fold the arithmetic back into a number
@@ -363,4 +473,40 @@ object Simplifier {
 
     fun isZero(n: Node): Boolean = n is Node.Num && n.value == 0.0
     fun isOne(n: Node): Boolean = n is Node.Num && n.value == 1.0
+
+    // 06-19 helpers. A subtree with a value under an empty environment is a
+    // known constant; anything mentioning a variable evaluates to null here.
+    private fun constantValue(n: Node): Double? =
+        Evaluator.eval(n, emptyMap()).valueOrNull()?.takeIf { it.isFinite() }
+
+    private fun isKnownNonzeroConstant(n: Node): Boolean =
+        constantValue(n)?.let { it != 0.0 } ?: false
+
+    /**
+     * True when [n] is defined for every finite variable assignment (so a
+     * factor of 0 times it really is 0 everywhere). Conservative: a Div needs
+     * a known-nonzero constant denominator, a Pow a known non-negative
+     * integer exponent, and a Fun must be one whose domain is all finite
+     * reals. Anything else may be singular and blocks the 0-collapse.
+     */
+    private fun isDefinedEverywhere(n: Node): Boolean = when (n) {
+        is Node.Num, is Node.Var, is Node.Const -> true
+        is Node.Neg -> isDefinedEverywhere(n.a)
+        is Node.Add -> isDefinedEverywhere(n.a) && isDefinedEverywhere(n.b)
+        is Node.Sub -> isDefinedEverywhere(n.a) && isDefinedEverywhere(n.b)
+        is Node.Mul -> isDefinedEverywhere(n.a) && isDefinedEverywhere(n.b)
+        is Node.Div -> isDefinedEverywhere(n.a) && isKnownNonzeroConstant(n.b)
+        is Node.Pow -> {
+            val exponent = constantValue(n.b)
+            isDefinedEverywhere(n.a) && exponent != null && exponent >= 0.0 && exponent % 1.0 == 0.0
+        }
+        is Node.Fun -> n.name in TOTAL_FUNCTIONS &&
+            CalculusFunctions.arityProblem(n.name, n.args.size) == null &&
+            n.args.all { isDefinedEverywhere(it) }
+    }
+
+    private val TOTAL_FUNCTIONS = setOf(
+        "sin", "cos", "atan", "sinh", "cosh", "tanh", "asinh", "exp",
+        "cbrt", "abs", "sign", "floor", "ceil",
+    )
 }

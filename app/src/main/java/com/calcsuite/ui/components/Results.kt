@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkAdd
@@ -30,6 +31,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -148,6 +152,9 @@ fun ResultCard(
                                 fontWeight = FontWeight.SemiBold,
                             ),
                             color = MaterialTheme.colorScheme.primary,
+                            // 21-F17: value yields to the unit instead of
+                            // pushing it off the card on extreme values.
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         if (unit != null) {
                             Spacer(Modifier.width(6.dp))
@@ -178,6 +185,50 @@ fun ResultCard(
     }
 }
 
+/** Below this width a [ResultRow] always stacks its label over its value. */
+internal const val RESULT_ROW_MIN_SIDE_BY_SIDE_WIDTH_DP = 340f
+
+/**
+ * Average glyph advance as a fraction of the font size, used only as a
+ * backstop estimate in [ResultRow] (finding 22-11): 0.55 of the effective
+ * (font-scale-adjusted) size is deliberately a little wider than typical
+ * text so wide chosen fonts stack instead of squeezing.
+ */
+internal const val RESULT_ROW_CHAR_WIDTH_FACTOR = 0.55f
+
+/**
+ * Estimated one-line width of [charCount] characters at [fontSizeSp] under
+ * the system [fontScale][androidx.compose.ui.platform.LocalDensity.fontScale].
+ * Pure so the stacking decision is unit-testable without Compose.
+ */
+internal fun estimatedResultTextWidthDp(charCount: Int, fontSizeSp: Float, fontScale: Float): Float {
+    if (charCount <= 0 || fontSizeSp <= 0f || fontScale <= 0f) return 0f
+    return charCount * fontSizeSp * fontScale * RESULT_ROW_CHAR_WIDTH_FACTOR
+}
+
+/**
+ * Pure side-by-side decision for [ResultRow] (finding 22-11). The widths are
+ * in dp and already reflect the effective text styles, the chosen font and
+ * the system font scale (measured by the caller, with
+ * [estimatedResultTextWidthDp] as a backstop). Side-by-side columns share
+ * the width left after [trailingWidthDp] (unit + copy button) in the
+ * 1 : 1.2 weights the row lays out with; if either text is wider than its
+ * column, the row stacks instead of clipping.
+ */
+internal fun resultRowShouldStack(
+    maxWidthDp: Float,
+    labelWidthDp: Float,
+    valueWidthDp: Float,
+    trailingWidthDp: Float,
+): Boolean {
+    if (maxWidthDp < RESULT_ROW_MIN_SIDE_BY_SIDE_WIDTH_DP) return true
+    val availableDp = maxWidthDp - trailingWidthDp
+    if (availableDp <= 0f) return true
+    val labelColumnDp = availableDp / 2.2f
+    val valueColumnDp = availableDp * 1.2f / 2.2f
+    return labelWidthDp > labelColumnDp || valueWidthDp > valueColumnDp
+}
+
 /** Compact label/value line for secondary results. */
 @Composable
 fun ResultRow(
@@ -191,16 +242,48 @@ fun ResultRow(
     BoxWithConstraints(
         modifier = modifier.fillMaxWidth().padding(vertical = 5.dp),
     ) {
-        // A long value would otherwise take nearly all the width and squeeze the
-        // weighted label into one-character-per-line wrapping. Estimate whether
-        // the two fit side by side; if not, stack them.
-        val charsPerLine = (maxWidth.value / 7.2f).toInt().coerceAtLeast(8)
-        val stack = maxWidth < 340.dp || (label.length + value.length) > charsPerLine
+        // 22-11: a long value would otherwise take nearly all the width and
+        // squeeze the weighted label into one-character-per-line wrapping (and
+        // the old fixed 7.2dp/char estimate ignored the system font scale and
+        // the chosen font, so large-text rows clipped). Measure both texts
+        // with their effective styles at the actual font scale -- the
+        // measurer uses the density, font scale and chosen font family -- and
+        // back the measurement up with a font-scale-aware estimate; stack
+        // when either text exceeds its side-by-side column.
+        val density = LocalDensity.current
+        val fontScale = density.fontScale
+        val textMeasurer = rememberTextMeasurer()
+        val labelStyle = MaterialTheme.typography.bodyMedium
+        val valueStyle = if (emphasis) {
+            LocalNumberTextStyle.current.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = MaterialTheme.typography.bodyLarge.fontSize,
+            )
+        } else {
+            LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize)
+        }
+        val unitStyle = MaterialTheme.typography.bodySmall
+        fun measuredWidthDp(text: String, style: TextStyle): Float {
+            val measured = with(density) { textMeasurer.measure(text, style).size.width.toDp().value }
+            val estimated = estimatedResultTextWidthDp(text.length, style.fontSize.value, fontScale)
+            return maxOf(measured, estimated)
+        }
+        val trailingWidthDp = 36f + if (unit != null) {
+            4f + measuredWidthDp(unit, unitStyle)
+        } else {
+            0f
+        }
+        val stack = resultRowShouldStack(
+            maxWidthDp = maxWidth.value,
+            labelWidthDp = measuredWidthDp(label, labelStyle),
+            valueWidthDp = measuredWidthDp(value, valueStyle),
+            trailingWidthDp = trailingWidthDp,
+        )
         if (stack) {
             Column(Modifier.fillMaxWidth()) {
                 Text(
                     label,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = labelStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -211,14 +294,14 @@ fun ResultRow(
                 ) {
                     Text(
                         value,
-                        style = if (emphasis) LocalNumberTextStyle.current.copy(fontWeight = FontWeight.SemiBold, fontSize = MaterialTheme.typography.bodyLarge.fontSize) else LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
+                        style = valueStyle,
                         color = if (emphasis) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f),
                     )
                     if (unit != null) {
                         Spacer(Modifier.width(4.dp))
-                        Text(unit, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(unit, style = unitStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (onCopy != null) {
                         CopyIconButton(
@@ -235,23 +318,24 @@ fun ResultRow(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                // No maxLines cap (22-11): a label that misses the stacking
+                // estimate wraps onto extra lines instead of clipping.
                 Text(
                     label,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = labelStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
-                    maxLines = 2,
                 )
                 Text(
                     value,
-                    style = if (emphasis) LocalNumberTextStyle.current.copy(fontWeight = FontWeight.SemiBold, fontSize = MaterialTheme.typography.bodyLarge.fontSize) else LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize),
+                    style = valueStyle,
                     color = if (emphasis) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.End,
                     modifier = Modifier.weight(1.2f),
                 )
                 if (unit != null) {
                     Spacer(Modifier.width(4.dp))
-                    Text(unit, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(unit, style = unitStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (onCopy != null) {
                     CopyIconButton(
@@ -292,7 +376,10 @@ fun StepsCard(
                     "${index + 1}.",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.width(20.dp),
+                    maxLines = 1,
+                    // 22-13: grow with font scale / wider fonts (was a
+                    // fixed 20dp that wrapped "200." per character).
+                    modifier = Modifier.widthIn(min = 20.dp),
                 )
                 Text(
                     step,
@@ -349,12 +436,16 @@ fun FormulaCard(
                         name,
                         style = LocalNumberTextStyle.current.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.width(70.dp),
+                        maxLines = 1,
+                        // 22-13: minimum only, so long names grow instead
+                        // of squeezing/clipping at wide fonts/scales.
+                        modifier = Modifier.widthIn(min = 70.dp),
                     )
                     Text(
                         meaning,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }

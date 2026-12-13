@@ -114,8 +114,13 @@ class ExactOdeRegressionTest {
         val parsed = OdeParser.parse(text) as CalcResult.Ok
         assertFalse("this equation is not exact", OdeClassifier.classify(parsed.value).isExact)
 
+        // 08-7 standardisation moves the RHS y term into the coefficients,
+        // so this now solves as first-order linear (still not via exact).
         val symbolic = OdeSolver.solve(OdeRequest(text))
-        assertTrue("no closed form applies, but got $symbolic", symbolic is OdeResult.Unsupported)
+        assertTrue(
+            "standardised form should solve as FIRST_ORDER_LINEAR, but got $symbolic",
+            symbolic is OdeResult.Solved && symbolic.solution.method == OdeMethod.FIRST_ORDER_LINEAR,
+        )
 
         val ivp = solve(
             OdeRequest(
@@ -125,6 +130,6 @@ class ExactOdeRegressionTest {
                 numerical = NumericalSettings(from = 1.0, to = 2.0, step = 0.1),
             ),
         )
-        assertEquals("the initial value problem must stay on the numeric path", OdeMethod.NUMERICAL, ivp.method)
+        assertEquals("the initial value problem solves in the standardised linear form", OdeMethod.FIRST_ORDER_LINEAR, ivp.method)
     }
 }

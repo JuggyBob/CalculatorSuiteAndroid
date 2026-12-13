@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_empty">Aucun calcul pour le moment</string>
+    <string name="widget_btn_calculator">Calculatrice</string>
+    <string name="widget_btn_tip">Pourboire</string>
+    <string name="widget_btn_currency">Devise</string>
+    <string name="widget_description">Dernier résultat et actions rapides</string>
+    <string name="widget_edit_cd">Modifier les raccourcis du widget</string>
+</resources>

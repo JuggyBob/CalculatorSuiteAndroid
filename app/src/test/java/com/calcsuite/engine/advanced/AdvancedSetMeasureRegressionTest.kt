@@ -62,6 +62,71 @@ class AdvancedSetMeasureRegressionTest {
         assertTrue(touching.contains(1.0))
     }
 
+    @Test fun intersectionTakesOpennessFromTheAttainingInterval() {
+        // Finding 10-6: (0, 10) ∩ [5, 6] is [5, 6]. The endpoints 5 and 6
+        // lie inside the open interval, so only the closed interval decides
+        // their openness; the old code OR-ed both intervals' flags and
+        // returned (5, 6).
+        val overlap = MeasureEngine.intersect(
+            RealSet.fromIntervals(listOf(Interval(0.0, 10.0, openFrom = true, openTo = true))),
+            RealSet.of(doubleArrayOf(5.0, 6.0)),
+        )
+        assertEquals("[5, 6]", overlap.render())
+        assertTrue(overlap.contains(5.0))
+        assertTrue(overlap.contains(6.0))
+        assertEquals(1.0, overlap.measure, 1e-12)
+
+        // A point inside an open interval survives (the old code killed it).
+        val point = MeasureEngine.intersect(
+            RealSet.fromIntervals(listOf(Interval(0.0, 2.0, openFrom = true, openTo = true))),
+            RealSet.of(doubleArrayOf(1.0, 1.0)),
+        )
+        assertEquals(1, point.intervals.size)
+        assertTrue(point.contains(1.0))
+    }
+
+    @Test fun complementKeepsSingletonPointsAtTheCursor() {
+        // Finding 10-7: complement of (0, 1) in [0, 3] is {0} ∪ [1, 3]; the
+        // old code dropped the singleton at the bounding interval's low end.
+        val atLow = MeasureEngine.complement(
+            RealSet.fromIntervals(listOf(Interval(0.0, 1.0, openFrom = true, openTo = true))),
+            doubleArrayOf(0.0, 3.0),
+        )
+        assertEquals(2, atLow.intervals.size)
+        assertTrue("0 is uncovered", atLow.contains(0.0))
+        assertFalse("1/2 is covered", atLow.contains(0.5))
+        assertTrue(atLow.contains(1.0))
+        assertEquals(2.0, atLow.measure, 1e-12)
+
+        // Complement of [0, 1) ∪ (1, 2] in [0, 3] is {1} ∪ (2, 3]: the point
+        // missed between the two touching-open ends survives.
+        val between = MeasureEngine.complement(
+            RealSet.fromIntervals(
+                listOf(
+                    Interval(0.0, 1.0, openTo = true),
+                    Interval(1.0, 2.0, openFrom = true),
+                ),
+            ),
+            doubleArrayOf(0.0, 3.0),
+        )
+        assertEquals(2, between.intervals.size)
+        assertTrue("1 is uncovered", between.contains(1.0))
+        assertFalse(between.contains(0.0))
+        assertFalse(between.contains(2.0))
+        assertTrue(between.contains(3.0))
+        assertEquals(1.0, between.measure, 1e-12)
+
+        // Complement of [0, 3) in [0, 3] is {3}.
+        val atHigh = MeasureEngine.complement(
+            RealSet.fromIntervals(listOf(Interval(0.0, 3.0, openTo = true))),
+            doubleArrayOf(0.0, 3.0),
+        )
+        assertEquals(1, atHigh.intervals.size)
+        assertTrue("3 is uncovered", atHigh.contains(3.0))
+        assertFalse(atHigh.contains(0.0))
+        assertEquals(0.0, atHigh.measure, 1e-12)
+    }
+
     @Test fun complementIsClippedToTheBoundingInterval() {
         val right = MeasureEngine.complement(
             RealSet.of(doubleArrayOf(2.0, 5.0)), doubleArrayOf(0.0, 3.0),

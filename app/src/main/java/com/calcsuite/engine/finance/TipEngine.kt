@@ -27,11 +27,22 @@ object TipEngine {
     const val MAX_PEOPLE = 999
 
     /**
+     * Above this many people the screen summarises the split (distinct
+     * amounts with counts, plus the first rows) instead of composing one
+     * row per person. The engine still calculates the exact share for
+     * every person up to [MAX_PEOPLE]; this only bounds rendering.
+     */
+    const val MAX_DETAILED_PEOPLE = 20
+
+    /**
      * How the grand total is rounded to a cash-friendly amount.
      *
      * Rounding is applied to the grand total only; the tip absorbs the
      * difference (it is recomputed as `total − bill − tax`). This matches how
-     * restaurants round a bill, and is documented in the UI.
+     * restaurants round a bill, and is documented in the UI. The rounded
+     * total is never taken below bill + tax: when rounding down would cross
+     * that floor, the total rounds up to the next step boundary instead, so
+     * the tip stays non-negative and the adjustment stays honest.
      */
     enum class RoundingOption(val id: String, val label: String, val step: BigDecimal?) {
         NONE("none", "No rounding", null),
@@ -73,6 +84,12 @@ object TipEngine {
         /** Split of [tip]; sums to [tip] exactly. */
         val tipShares: List<BigDecimal>,
         val evenSplit: Boolean,
+    )
+
+    /** One distinct amount within a split and how many people receive it. */
+    data class AmountGroup(
+        val amount: BigDecimal,
+        val count: Int,
     )
 
     fun calculate(input: TipInput): CalcResult<TipResult> {
@@ -120,7 +137,19 @@ object TipEngine {
         val tipBase = if (input.tipOnPreTax) bill else bill.add(tax, MC)
         val rawTip = tipBase.multiply(input.tipPct, MC).divide(HUNDRED, MC)
         val unroundedTotal = bill.add(tax, MC).add(rawTip, MC)
-        val total = applyRounding(unroundedTotal, input.rounding)
+        var total = applyRounding(unroundedTotal, input.rounding)
+        // Rounding the total down must never cross bill + tax (that would
+        // mean a negative tip, silently coerced away below with a zero
+        // adjustment). Round up to the next step boundary at or above the
+        // settled bill + tax instead.
+        val settledBillAndTax = bill.add(tax, MC)
+        val step = input.rounding.step
+        if (step != null && total.compareTo(settledBillAndTax) < 0) {
+            val shortfallSteps = settledBillAndTax.subtract(total, MC)
+                .divide(step, 0, RoundingMode.CEILING)
+            total = total.add(step.multiply(shortfallSteps), MC)
+                .setScale(2, RoundingMode.HALF_UP)
+        }
         val tip = total.subtract(bill, MC).subtract(tax, MC)
             .coerceAtLeastMin(BigDecimal.ZERO)
             .setScale(2, RoundingMode.HALF_UP)
@@ -180,6 +209,26 @@ object TipEngine {
         } catch (_: ArithmeticException) {
             emptyList()
         }
+    }
+
+    /**
+     * Groups [amounts] by numeric value in first-appearance order, so a
+     * largest-remainder split (at most two distinct amounts) summarises to
+     * at most two groups. Pure and allocation-light: one pass over the
+     * list comparing against the groups found so far.
+     */
+    fun groupAmounts(amounts: List<BigDecimal>): List<AmountGroup> {
+        val groups = mutableListOf<AmountGroup>()
+        amounts.forEach { amount ->
+            val index = groups.indexOfFirst { it.amount.compareTo(amount) == 0 }
+            if (index >= 0) {
+                val group = groups[index]
+                groups[index] = group.copy(count = group.count + 1)
+            } else {
+                groups.add(AmountGroup(amount, count = 1))
+            }
+        }
+        return groups
     }
 
     private fun splitCents(totalCents: BigInteger, people: Int): List<BigInteger> {

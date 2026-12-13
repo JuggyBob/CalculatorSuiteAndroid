@@ -43,6 +43,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.calcsuite.R
 import com.calcsuite.core.Num
@@ -114,6 +116,31 @@ fun PlainField(
     )
 }
 
+/**
+ * The rows a segmented selector lays its options out in.
+ *
+ * At most three options share a row, so every segment keeps enough width
+ * for its label: five options in one row on a narrow phone would get
+ * about 62dp each and clip mid-word with no ellipsis (finding 22-1).
+ * Extra options overflow onto further rows, spread as evenly as possible
+ * so no row is left holding a single wide segment (4 -> 2+2, 5 -> 3+2,
+ * 7 -> 3+2+2).
+ */
+internal fun <T> segmentedChoiceRows(options: List<T>): List<List<T>> {
+    if (options.size <= 3) return listOf(options)
+    val rowCount = (options.size + 2) / 3
+    val base = options.size / rowCount
+    val largerRows = options.size % rowCount
+    val rows = mutableListOf<List<T>>()
+    var start = 0
+    for (row in 0 until rowCount) {
+        val count = base + if (row < largerRows) 1 else 0
+        rows += options.subList(start, start + count)
+        start += count
+    }
+    return rows
+}
+
 /** Segmented selector for a small set of mutually exclusive options. */
 @Composable
 fun <T> SegmentedChoice(
@@ -127,35 +154,43 @@ fun <T> SegmentedChoice(
         if (label != null) {
             Text(label, style = MaterialTheme.typography.labelLarge)
         }
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .selectableGroup()
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.small)
                 .padding(3.dp),
-            horizontalArrangement = Arrangement.spacedBy(3.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            options.forEach { (value, text) ->
-                val isSelected = value == selected
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 38.dp)
-                        .background(
-                            if (isSelected) MaterialTheme.colorScheme.primaryContainer
-                            else MaterialTheme.colorScheme.surfaceContainerHigh,
-                            MaterialTheme.shapes.extraSmall,
-                        )
-                        .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(value) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                    )
+            segmentedChoiceRows(options).forEach { rowOptions ->
+                Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    rowOptions.forEach { (value, text) ->
+                        val isSelected = value == selected
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                // 22-15: 48dp minimum touch target.
+                                .heightIn(min = 48.dp)
+                                .background(
+                                    if (isSelected) MaterialTheme.colorScheme.primaryContainer
+                                    else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                    MaterialTheme.shapes.extraSmall,
+                                )
+                                .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(value) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
+                                else MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -207,6 +242,7 @@ fun <T> SelectField(
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 if (current?.symbol != null) {
                     Text(

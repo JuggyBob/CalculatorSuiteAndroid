@@ -102,6 +102,11 @@ object GcfLcmEngine {
             y = swap
         }
         steps.add("Euclid's algorithm on ${x} and ${y}")
+        if (x.signum() == 0 && y.signum() == 0) {
+            // Consistent with gcf(0, 0) being undefined: never conclude a GCF of 0 here.
+            steps.add("Both values are zero, so the greatest common factor is undefined")
+            return steps
+        }
         while (y.signum() != 0) {
             val quotient = x.divide(y)
             val remainder = x.mod(y)
@@ -125,11 +130,11 @@ object GcfLcmEngine {
         val abs = nonZero.map { it.abs() }
         val hasZero = values.any { it.signum() == 0 }
         val gcfValue = abs.reduce { acc, value -> acc.gcd(value) }
-        val lcmValue = if (hasZero) {
-            ZERO
-        } else {
-            abs.reduce { acc, value -> acc.divide(acc.gcd(value)).multiply(value) }
-        }
+        // LCM of the non-zero values alone. Explanation steps describe this subset;
+        // when a zero is present the reported LCM is 0, so steps must never present
+        // subsetLcm as the overall LCM (finding 03-4).
+        val subsetLcm = abs.reduce { acc, value -> acc.divide(acc.gcd(value)).multiply(value) }
+        val lcmValue = if (hasZero) ZERO else subsetLcm
 
         val notes = ArrayList<String>()
         if (hasZero) {
@@ -142,18 +147,28 @@ object GcfLcmEngine {
 
         val steps = ArrayList<String>()
         when (abs.size) {
-            1 -> steps.add("Only one non-zero value, so GCF = LCM = ${abs[0]}")
+            1 -> steps.add(
+                if (hasZero) {
+                    "Only one non-zero value, so the GCF of the non-zero values is ${abs[0]}"
+                } else {
+                    "Only one non-zero value, so GCF = LCM = ${abs[0]}"
+                },
+            )
             2 -> {
                 steps.addAll(euclidSteps(abs[0], abs[1]))
                 steps.add(
-                    "LCM = |${abs[0]} × ${abs[1]}| ÷ GCF = ${abs[0].multiply(abs[1])} ÷ $gcfValue = $lcmValue",
+                    "LCM = |${abs[0]} × ${abs[1]}| ÷ GCF = ${abs[0].multiply(abs[1])} ÷ $gcfValue = $subsetLcm",
                 )
             }
             else -> {
                 var runningGcf = abs[0]
                 for (index in 1 until abs.size) {
-                    runningGcf = runningGcf.gcd(abs[index])
-                    steps.add("GCF(${abs[index - 1]}, ${abs[index]}) folded in: running GCF = $runningGcf")
+                    // 03-8: label the fold with the running value, not the
+                    // previous raw term (gcd of all terms so far, not of the
+                    // last two raw terms).
+                    val previousGcf = runningGcf
+                    runningGcf = previousGcf.gcd(abs[index])
+                    steps.add("GCF($previousGcf, ${abs[index]}) folded in: running GCF = $runningGcf")
                 }
                 var runningLcm = abs[0]
                 for (index in 1 until abs.size) {
@@ -185,7 +200,12 @@ object GcfLcmEngine {
                         steps.add("Common prime powers (smallest exponent of each prime): ${common.joinToString(" × ")} = $gcfValue")
                     }
                     if (union.isNotEmpty()) {
-                        steps.add("All prime powers (largest exponent of each prime): ${union.joinToString(" × ")} = $lcmValue")
+                        val unionLabel = if (hasZero) {
+                            "All prime powers of the non-zero values (largest exponent of each prime)"
+                        } else {
+                            "All prime powers (largest exponent of each prime)"
+                        }
+                        steps.add("$unionLabel: ${union.joinToString(" × ")} = $subsetLcm")
                     }
                 }
             } else {
@@ -194,6 +214,10 @@ object GcfLcmEngine {
             }
         } else if (abs.size > 4) {
             notes.add("Prime factorizations are shown for up to four values")
+        }
+
+        if (hasZero) {
+            steps.add("A zero is present, so the LCM is 0 by convention (lcm(x, 0) = 0)")
         }
 
         return ok(

@@ -124,6 +124,26 @@ class RatioEngineTest {
     }
 
     @Test
+    fun splitSubUnitRemainderIsNotReportedAsDistributed() {
+        // 03-5: the total itself has more decimal places than the shares.
+        val split = okValue(RatioEngine.splitTotal(bd("10.005"), listOf(bd("1"), bd("1")), 2))
+        assertExact("5", split.shares[0])
+        assertExact("5", split.shares[1])
+        assertExact("0.005", split.unallocatedRemainder)
+        assertExact("0", split.remainderDistributed)
+        assertTrue(split.steps.none { it.contains("hand out the 0.005") })
+        assertTrue(split.steps.any { it.contains("stays unallocated") })
+    }
+
+    @Test
+    fun splitMixedRemainderDistributesOnlyWholeUnits() {
+        val split = okValue(RatioEngine.splitTotal(bd("10.015"), listOf(bd("1"), bd("1")), 2))
+        assertExact("5.01", split.shares[0])
+        assertExact("5", split.shares[1])
+        assertExact("0.01", split.remainderDistributed)
+        assertExact("0.005", split.unallocatedRemainder)
+    }
+    @Test
     fun splitAtZeroDecimalPlaces() {
         val split = okValue(RatioEngine.splitTotal(bd("10"), listOf(bd("1"), bd("1"), bd("1")), 0))
         assertEquals(listOf(4, 3, 3), split.shares.map { it.toInt() })
@@ -194,6 +214,68 @@ class RatioEngineTest {
         assertEquals(RatioEngine.RatioRelation.Greater, greater.relation)
         val smaller = okValue(RatioEngine.compare(listOf(bd("2"), bd("3")), listOf(bd("5"), bd("7"))))
         assertEquals(RatioEngine.RatioRelation.Less, smaller.relation)
+    }
+
+    // ---- finding 03-2: repeating fraction terms stay exact --------------
+
+    @Test
+    fun simplifyRepeatingFractionFromText() {
+        assertEquals("1 : 3", okValue(RatioEngine.simplify("1/3 : 1")).text)
+    }
+
+    @Test
+    fun simplifyRepeatingFractionFromParsedList() {
+        val terms = okValue(RatioEngine.parse("1/3 : 1"))
+        assertEquals("1 : 3", okValue(RatioEngine.simplify(terms)).text)
+    }
+
+    @Test
+    fun simplifyRepeatingFractionsScaleTogether() {
+        // (1/3) : (1/6) = 2 : 1.
+        assertEquals("2 : 1", okValue(RatioEngine.simplify("1/3 : 1/6")).text)
+    }
+
+    @Test
+    fun simplifyRejectsGenuineLongDecimalThatIsNotARoundedFraction() {
+        // Thirty-one typed 3s are a genuine long decimal, not 1/3 rounded:
+        // 1/3 rounds to thirty-four 3s at working precision.
+        val longDecimal = bd("0." + "3".repeat(31))
+        assertEquals(
+            ErrorKind.InvalidInput,
+            kind(RatioEngine.simplify(listOf(longDecimal, bd("1")))),
+        )
+    }
+
+    @Test
+    fun compareParsedRepeatingFractionEqualsIntegerRatio() {
+        val first = okValue(RatioEngine.parse("1/3 : 1"))
+        val second = okValue(RatioEngine.parse("1 : 3"))
+        val compared = okValue(RatioEngine.compare(first, second))
+        assertEquals(RatioEngine.RatioRelation.Equal, compared.relation)
+    }
+
+    @Test
+    fun compareParsedRepeatingFractionOrdering() {
+        val third = okValue(RatioEngine.parse("1/3 : 1"))
+        val half = okValue(RatioEngine.parse("1 : 2"))
+        assertEquals(RatioEngine.RatioRelation.Less, okValue(RatioEngine.compare(third, half)).relation)
+        assertEquals(RatioEngine.RatioRelation.Greater, okValue(RatioEngine.compare(half, third)).relation)
+    }
+
+    @Test
+    fun compareDoesNotSnapGenuineShortDecimalToFraction() {
+        // 0.3333333333 (ten typed 3s) is genuinely less than 1/3.
+        val compared = okValue(
+            RatioEngine.compare(listOf(bd("0.3333333333"), bd("1")), listOf(bd("1"), bd("3"))),
+        )
+        assertEquals(RatioEngine.RatioRelation.Less, compared.relation)
+    }
+
+    @Test
+    fun combineParsedRepeatingFractions() {
+        val first = okValue(RatioEngine.parse("1/3 : 1"))
+        val second = okValue(RatioEngine.parse("1 : 3"))
+        assertEquals("1 : 3 : 9", okValue(RatioEngine.combine(first, second)).text)
     }
 
     @Test

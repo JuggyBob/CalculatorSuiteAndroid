@@ -17,7 +17,6 @@
     <string name="common_selected_cd">選択済み</string>
     <string name="common_close">閉じる</string>
     <string name="common_invalid_number">有効な数値を入力してください</string>
-    <string name="common_number_out_of_range">数値がサポートされている範囲外です</string>
     <string name="common_storage_error">設定を保存または読み込めませんでした。空き容量を確認してください。既定値が使用されている可能性があります。</string>
     <string name="common_history_corrupt">保存済みの履歴を読み込めませんでした。置き換える前に読み取り可能なコピーをバックアップとして保存しました。新しい計算で履歴が作り直されます。</string>
 

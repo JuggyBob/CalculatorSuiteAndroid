@@ -231,4 +231,12 @@
     <string name="ai_runtime_value_not_number">&quot;%1$s&quot; ist keine Zahl.</string>
     <string name="ai_runtime_bound_order">Die obere Grenze darf nicht unter der unteren liegen.</string>
     <string name="ai_runtime_vector_minimum">Ein Vektor benötigt mindestens zwei Zahlen.</string>
+    <string name="ai_runtime_picture_too_large_resized">Dieses Bild ist selbst nach dem Verkleinern zu groß zum Senden.</string>
+    <string name="ai_runtime_vectors_same_length">Die Vektoren müssen gleich lang sein.</string>
+    <string name="ai_runtime_matrix_minimum">Eine Matrix braucht mindestens eine Zeile und eine Spalte.</string>
+    <string name="ai_runtime_matrix_too_large">Die Matrixdimensionen sind zu groß.</string>
+    <string name="ai_runtime_matrix_determinant_square">Nur eine quadratische Matrix hat eine Determinante.</string>
+    <string name="ai_runtime_matrix_charpoly_square">Nur eine quadratische Matrix hat ein charakteristisches Polynom.</string>
+    <string name="ai_runtime_matrix_eigenvalues_square">Nur eine quadratische Matrix hat Eigenwerte.</string>
+    <string name="ai_runtime_variable_mismatch">Die angegebene Variable war „%1$s“, aber die Ungleichung lautet in %2$s.</string>
 </resources>

@@ -73,6 +73,7 @@
     <string name="error_algebra_prime_next_beyond_limit">Il primo successivo è oltre il limite di ricerca di %1$s cifre</string>
     <string name="error_algebra_proportion_three_values_needed">Servono tre dei quattro valori; ne hai forniti solo %1$s</string>
     <string name="error_algebra_proportion_divisor_zero">%1$s è zero, quindi %2$s non si può trovare per divisione</string>
+    <string name="error_algebra_proportion_denominator_zero">%1$s è zero, quindi la proporzione non è definita</string>
     <string name="error_algebra_random_count_at_least_one">Il conteggio deve essere almeno 1</string>
     <string name="error_algebra_random_count_limit">Al massimo %1$s valori possono essere generati in una volta</string>
     <string name="error_algebra_random_no_even">Non ci sono numeri pari nell\'intervallo selezionato</string>

@@ -19,7 +19,10 @@ class Poly private constructor(val coeffs: List<Rat>) {
         fun of(coeffs: List<Rat>): Poly {
             var end = coeffs.size
             while (end > 0 && coeffs[end - 1].isZero()) end--
-            return if (end == 0) ZERO else Poly(coeffs.subList(0, end))
+            // Defensive copy: subList is a live view, so mutating the
+            // caller's list would otherwise rewrite this polynomial
+            // (slice 01 finding 18).
+            return if (end == 0) ZERO else Poly(coeffs.subList(0, end).toList())
         }
 
         fun constant(value: Rat): Poly = of(listOf(value))
@@ -118,14 +121,19 @@ class Poly private constructor(val coeffs: List<Rat>) {
         return acc
     }
 
-    /** The greatest common divisor of the coefficients, as a positive rational. */
+    /**
+     * The greatest common divisor of the coefficients, as a positive
+     * rational: gcd of the numerators over the *lcm* of the denominators
+     * (slice 01 finding 16; e.g. content([2/3, 4/5]) is 2/15, so
+     * [primitive] divides through to integer coefficients [5, 6]).
+     */
     fun content(): Rat {
         if (isZero()) return Rat.ONE
         var num = BigInteger.ZERO
         var den = BigInteger.ONE
         for (c in coeffs) {
             num = num.gcd(c.num)
-            den = den.gcd(c.den)
+            den = den.divide(den.gcd(c.den)).multiply(c.den)
         }
         return Rat.of(num, den)
     }
@@ -138,8 +146,14 @@ class Poly private constructor(val coeffs: List<Rat>) {
 
     /** Removes repeated factors of `x`, i.e. factors the root zero. */
     fun withoutZeroRoot(): Poly {
-        if (isZero() || constantTerm().isZero()) return this
-        return divmod(monomial(1)).first
+        // NOTE: the pre-fix guard here was inverted (it divided by x
+        // exactly when the constant term was non-zero); loop until the
+        // constant term is non-zero, as PolynomialRoots.realRoots does.
+        var result = this
+        while (!result.isZero() && result.constantTerm().isZero()) {
+            result = result.divmod(monomial(1)).first
+        }
+        return result
     }
 
     override fun toString(): String = buildString {
@@ -148,17 +162,20 @@ class Poly private constructor(val coeffs: List<Rat>) {
             val c = coeffs[i]
             if (c.isZero()) continue
             val negative = c.signum() < 0
-            // The separator carries the sign, so only the magnitude follows it.
-            if (!first) append(if (negative) " − " else " + ")
+            // The sign is written exactly once per term: by the separator for
+            // later terms, or by a leading "−" for the first term. Only the
+            // magnitude follows it (slice 01 finding 3).
+            if (!first) {
+                append(if (negative) " − " else " + ")
+            } else if (negative) {
+                append("−")
+            }
             val magnitude = if (negative) c.abs() else c
             if (i == 0) {
-                // The constant term carries its own sign when it comes first.
-                append(if (first && negative) c.display() else magnitude.display())
+                append(magnitude.display())
             } else if (magnitude != Rat.ONE) {
                 append(magnitude.display())
                 append("·")
-            } else if (negative) {
-                append("−")
             }
             if (i > 0) {
                 append("x")

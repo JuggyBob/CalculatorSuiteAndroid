@@ -286,6 +286,53 @@ class CircuitValidatorTest {
         assertEquals("VM1", voltmeter.componentId)
     }
 
+    @Test fun aVoltmeterWithAResistivePathBesideASwitchPathIsValid() {
+        // P reaches Q both through two closed switches (no resistance) and
+        // through three resistors. The resistive path makes the voltmeter a
+        // genuine parallel measurement, however short the switch path is.
+        val circuit = Circuit(
+            components = listOf(
+                component("V1", ComponentKind.VOLTAGE_SOURCE, voltage = "12"),
+                component("RL", ComponentKind.RESISTOR, resistance = "100"),
+                component("RQ", ComponentKind.RESISTOR, resistance = "100"),
+                component("RA", ComponentKind.RESISTOR, resistance = "10"),
+                component("RB", ComponentKind.RESISTOR, resistance = "10"),
+                component("RC", ComponentKind.RESISTOR, resistance = "10"),
+                component("S1", ComponentKind.SWITCH),
+                component("S2", ComponentKind.SWITCH),
+                component("VM", ComponentKind.VOLTMETER),
+                component("GND", ComponentKind.GROUND),
+            ),
+            wires = listOf(
+                wire("w1", "V1", 0, "RL", 0),
+                wire("w2", "V1", 0, "S1", 0),
+                wire("w3", "V1", 0, "RA", 0),
+                wire("w4", "V1", 0, "VM", 0),
+                wire("w5", "V1", 1, "GND", 0),
+                wire("w6", "V1", 1, "RL", 1),
+                wire("w7", "V1", 1, "RQ", 1),
+                wire("w8", "S1", 1, "S2", 0),
+                wire("w9", "S2", 1, "VM", 1),
+                wire("w10", "VM", 1, "RC", 1),
+                wire("w11", "VM", 1, "RQ", 0),
+                wire("w12", "RA", 1, "RB", 0),
+                wire("w13", "RB", 1, "RC", 0),
+            ),
+        )
+        val assessment = CircuitValidator.assess(circuit)
+        assertEquals(
+            "the voltmeter has a resistive path: " + assessment.message,
+            CircuitState.SOLVED,
+            assessment.state,
+        )
+        assertEquals(
+            "both ends sit on the 12 V node, so the meter reads zero",
+            0.0,
+            assessment.solution!!.components.getValue("VM").voltage,
+            1e-9,
+        )
+    }
+
     @Test fun integrityAndRouteFailuresAreInvalidBeforeSolving() {
         val duplicate = goodCircuit().copy(
             components = goodCircuit().components + component("R1", ComponentKind.RESISTOR, resistance = "50"),

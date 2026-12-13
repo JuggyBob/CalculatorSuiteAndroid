@@ -2,6 +2,7 @@ package com.calcsuite.ui.ai
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -17,9 +18,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.calcsuite.R
+import com.calcsuite.ai.tool.AiArgumentKind
 import com.calcsuite.ai.tool.AiToolRegistry
+import com.calcsuite.ui.components.ErrorNotice
 import com.calcsuite.ui.i18n.AiUiText
 
 /**
@@ -33,6 +37,10 @@ import com.calcsuite.ui.i18n.AiUiText
 fun CorrectInputsDialog(
     toolId: String,
     arguments: Map<String, String>,
+    // 25-F22: the last run's error and whether a run is in flight, so a
+    // failed correction stays in the dialog instead of vanishing with it.
+    error: String? = null,
+    running: Boolean = false,
     onDismiss: () -> Unit,
     onRun: (Map<String, String>) -> Unit,
 ) {
@@ -43,7 +51,7 @@ fun CorrectInputsDialog(
     }
 
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!running) onDismiss() },
         title = {
             Text(
                 if (spec != null) {
@@ -68,19 +76,32 @@ fun CorrectInputsDialog(
                         value = values[argument.name].orEmpty(),
                         onValueChange = { values = values + (argument.name to it) },
                         label = { Text(AiUiText.argumentLabel(argument.name)) },
-                        singleLine = true,
+                        // 25-F22: numbers get number keyboards; expressions may
+                        // wrap onto more than one line instead of scrolling away.
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = when (argument.kind) {
+                                AiArgumentKind.NUMBER -> KeyboardType.Decimal
+                                AiArgumentKind.INTEGER -> KeyboardType.Number
+                                else -> KeyboardType.Text
+                            },
+                        ),
+                        singleLine = argument.kind != AiArgumentKind.EXPRESSION,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
+                error?.let { ErrorNotice(it) }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onRun(values) }) {
+            TextButton(
+                onClick = { onRun(values) },
+                enabled = !running,
+            ) {
                 Text(stringResource(R.string.ai_run_inputs))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, enabled = !running) {
                 Text(stringResource(R.string.ai_cancel))
             }
         },

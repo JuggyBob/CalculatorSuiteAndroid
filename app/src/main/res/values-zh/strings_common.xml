@@ -17,7 +17,6 @@
     <string name="common_selected_cd">已选中</string>
     <string name="common_close">关闭</string>
     <string name="common_invalid_number">请输入有效数字</string>
-    <string name="common_number_out_of_range">数字超出支持范围</string>
     <string name="common_storage_error">无法保存或读取设置。请检查可用空间；可能正在使用默认值。</string>
     <string name="common_history_corrupt">无法读取已保存的历史记录。替换前已保留可读副本作为备份；新计算将重新开始记录。</string>
 

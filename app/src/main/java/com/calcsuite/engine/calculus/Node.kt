@@ -72,7 +72,9 @@ object NodePrinter {
         is Node.Add -> operand(n.a, 1) + " + " + operand(n.b, 1)
         is Node.Sub -> operand(n.a, 2) + " − " + operand(n.b, 2)
         is Node.Mul -> joinFactors(productFactor(n.a), productFactor(n.b))
-        is Node.Div -> operand(n.a, 3) + " ÷ " + operand(n.b, 3)
+        // Right operand needs precedence > 2 (Div) and >= Mul: a Mul denominator
+        // without parentheses would reparse as (a÷x)·y, not a÷(x·y).
+        is Node.Div -> operand(n.a, 3) + " ÷ " + operand(n.b, 4)
         is Node.Pow -> operand(n.a, 6) + "^" + operand(n.b, 5)
         is Node.Fun -> n.name + "(" + n.args.joinToString(", ") { print(it) } + ")"
     }
@@ -128,8 +130,19 @@ object NodePrinter {
         if (d == kotlin.math.floor(d) && kotlin.math.abs(d) < 1e15) {
             return d.toLong().toString()
         }
+        // 06-15 / 07-F10: "%.10f" maps every |d| < 5e-11 to "0" (and negatives
+        // to "-0"), destroying small results and derivative coefficients on
+        // reparse. Nonzero magnitudes below 1e-10 use scientific notation,
+        // which the parser reads back ("2e-11", "-5e-11").
+        if (d != 0.0 && kotlin.math.abs(d) < 1e-10) {
+            val sci = String.format(java.util.Locale.ROOT, "%.10e", d)
+            val eIndex = sci.indexOf('e')
+            val mantissa = sci.substring(0, eIndex).trimEnd('0').trimEnd('.')
+            val exponent = sci.substring(eIndex + 1).toInt()
+            return mantissa + "e" + exponent
+        }
         var s = String.format(java.util.Locale.ROOT, "%.10f", d)
         s = s.trimEnd('0').trimEnd('.')
-        return if (s.isEmpty() || s == "-") "0" else s
+        return if (s.isEmpty() || s == "-" || s == "-0") "0" else s
     }
 }

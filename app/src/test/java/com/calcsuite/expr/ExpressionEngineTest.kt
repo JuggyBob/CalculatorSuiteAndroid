@@ -213,6 +213,18 @@ class ExpressionEngineTest {
         assertExact("200000", "2e5")
     }
 
+    @Test fun finding02_2_scientificNotationWithKeypadMinus() {
+        // The keypad inserts U+2212 MINUS SIGN, not ASCII '-': 1e−3 must
+        // parse as scientific notation, not as 1 × e − 3.
+        assertExact("0.0015", "1.5e\u22123")
+        assertExact("0.001", "1e\u22123")
+        assertExact("0.02", "2E\u22122")
+        // The exponent bound applies to the U+2212 form as well.
+        assertEquals(ErrorKind.Syntax, evalError("1e\u2212999999"))
+        // U+2212 outside an exponent still works as the minus operator.
+        assertExact("-2", "1\u22123")
+    }
+
     @Test fun exactnessFlag() {
         val exact = (ExpressionEngine.evaluate("0.1+0.2") as CalcResult.Ok).value
         assertTrue(exact.exact)

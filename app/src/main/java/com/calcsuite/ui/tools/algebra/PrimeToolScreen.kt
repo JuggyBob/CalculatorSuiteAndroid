@@ -276,7 +276,7 @@ fun PrimeToolScreen(args: ToolArgs) {
         }
 
         FormulaCard(
-            formula = "n is prime ⇔ it has exactly two divisors: 1 and n",
+            formula = stringResource(R.string.tools_algebra_prime_formula),
             explanation = stringResource(R.string.tools_algebra_prime_formula_explanation),
             variables = listOf(
                 "Miller-Rabin" to stringResource(R.string.tools_algebra_prime_var_miller_rabin),

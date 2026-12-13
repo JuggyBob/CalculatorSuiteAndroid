@@ -24,6 +24,7 @@ import com.calcsuite.ui.components.ToggleRow
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.RoundingMode
@@ -64,11 +65,28 @@ private fun TransferPanels(args: ToolArgs) {
     }
 
     ExpandablePanel(title = stringResource(R.string.tools_convert_transfer_time_panel_title)) {
-        var sizeText by rememberSaveable { mutableStateOf("1") }
-        var sizeUnitId by rememberSaveable { mutableStateOf("GB") }
-        var binarySize by rememberSaveable { mutableStateOf(false) }
-        var rateText by rememberSaveable { mutableStateOf("100") }
-        var rateUnitId by rememberSaveable { mutableStateOf("Mbit_s") }
+        var sizeText by rememberSaveable {
+            mutableStateOf(args.prefill("transferSizeText") ?: "1")
+        }
+        var sizeUnitId by rememberSaveable {
+            mutableStateOf(
+                args.prefill("transferSizeUnitId")?.takeIf { candidate ->
+                    TransferEngine.fileSizeUnits.any { it.first == candidate }
+                } ?: "GB",
+            )
+        }
+        var binarySize by rememberSaveable {
+            mutableStateOf(args.prefill("transferBinarySize")?.toBooleanStrictOrNull() ?: false)
+        }
+        var rateText by rememberSaveable {
+            mutableStateOf(args.prefill("transferRateText") ?: "100")
+        }
+        var rateUnitId by rememberSaveable {
+            mutableStateOf(
+                args.prefill("transferRateUnitId")?.takeIf { TransferEngine.unit(it) != null }
+                    ?: "Mbit_s",
+            )
+        }
 
         val size = Num.parseOrNull(sizeText)
         val rate = Num.parseOrNull(rateText)
@@ -140,12 +158,19 @@ private fun TransferPanels(args: ToolArgs) {
             copyValue = seconds?.let { Num.formatForCopy(it) },
             onSave = seconds?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         transferRecord.format(
                             Num.formatForCopy(size!!), sizeUnitId, sizeKind,
                             Num.formatForCopy(rate!!), TransferEngine.unit(rateUnitId)?.symbol,
                         ),
                         "${Num.formatForCopy(it)} s",
+                        mapOf(
+                            "transferSizeText" to sizeText,
+                            "transferSizeUnitId" to sizeUnitId,
+                            "transferBinarySize" to binarySize.toString(),
+                            "transferRateText" to rateText,
+                            "transferRateUnitId" to rateUnitId,
+                        ),
                     )
                 }
             },
@@ -154,10 +179,22 @@ private fun TransferPanels(args: ToolArgs) {
     }
 
     ExpandablePanel(title = stringResource(R.string.tools_convert_transfer_deadline_panel_title)) {
-        var sizeText by rememberSaveable { mutableStateOf("10") }
-        var sizeUnitId by rememberSaveable { mutableStateOf("GB") }
-        var binarySize by rememberSaveable { mutableStateOf(false) }
-        var durationText by rememberSaveable { mutableStateOf("120") }
+        var sizeText by rememberSaveable {
+            mutableStateOf(args.prefill("deadlineSizeText") ?: "10")
+        }
+        var sizeUnitId by rememberSaveable {
+            mutableStateOf(
+                args.prefill("deadlineSizeUnitId")?.takeIf { candidate ->
+                    TransferEngine.fileSizeUnits.any { it.first == candidate }
+                } ?: "GB",
+            )
+        }
+        var binarySize by rememberSaveable {
+            mutableStateOf(args.prefill("deadlineBinarySize")?.toBooleanStrictOrNull() ?: false)
+        }
+        var durationText by rememberSaveable {
+            mutableStateOf(args.prefill("deadlineDurationText") ?: "120")
+        }
 
         val size = Num.parseOrNull(sizeText)
         val duration = Num.parseOrNull(durationText)
@@ -221,11 +258,17 @@ private fun TransferPanels(args: ToolArgs) {
             copyValue = bitsPerSecond?.let { Num.formatForCopy(it) },
             onSave = bitsPerSecond?.let {
                 {
-                    args.onRecord(
+                    args.onRecord.record(
                         requiredRecord.format(
                             Num.formatForCopy(size!!), sizeUnitId, Num.formatForCopy(duration!!),
                         ),
                         "${Num.formatForCopy(it)} bit/s",
+                        mapOf(
+                            "deadlineSizeText" to sizeText,
+                            "deadlineSizeUnitId" to sizeUnitId,
+                            "deadlineBinarySize" to binarySize.toString(),
+                            "deadlineDurationText" to durationText,
+                        ),
                     )
                 }
             },

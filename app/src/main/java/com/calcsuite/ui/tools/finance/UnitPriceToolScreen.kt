@@ -49,6 +49,7 @@ import com.calcsuite.ui.components.ToolScaffold
 import com.calcsuite.ui.components.rememberCopyAction
 import com.calcsuite.ui.components.rememberFmt
 import com.calcsuite.ui.tools.ToolArgs
+import com.calcsuite.ui.tools.prefill
 import com.calcsuite.ui.i18n.FinanceExplanationProse
 import com.calcsuite.ui.i18n.localizedEngineError
 import com.calcsuite.ui.i18n.localizedEngineString
@@ -58,7 +59,7 @@ import com.calcsuite.ui.i18n.localizedPriceUnit
 import java.math.BigDecimal
 
 /** One editable product line, serialised for [rememberSaveable]. */
-private data class ProductForm(
+internal data class ProductForm(
     val name: String = "",
     val price: String = "",
     val quantity: String = "1",
@@ -102,6 +103,24 @@ private fun defaultUnitFor(dimension: Measure): PriceUnit = when (dimension) {
     Measure.LENGTH -> PriceUnit.METRE
 }
 
+/**
+ * Remaps every product whose unit belongs to another dimension (or is
+ * unknown) to [dimension]'s default unit, keeping name/price/quantity/
+ * discount text untouched. Products already in [dimension] keep their
+ * chosen unit (e.g. grams), so switching dimension never orphans a form
+ * with a cross-dimension unit the engine would reject.
+ */
+internal fun remapProductFormsForDimension(
+    forms: List<ProductForm>,
+    dimension: Measure,
+): List<ProductForm> {
+    val fallbackId = defaultUnitFor(dimension).id
+    return forms.map { form ->
+        val unit = PriceUnit.byId(form.unitId)
+        if (unit != null && unit.measure == dimension) form else form.copy(unitId = fallbackId)
+    }
+}
+
 /** A practical cap on comparison rows so a pasted list cannot grow forever. */
 private const val MAX_PRODUCTS = 50
 
@@ -117,9 +136,18 @@ fun UnitPriceToolScreen(args: ToolArgs) {
     val copy = rememberCopyAction()
     val unitPriceCopyLabel = stringResource(R.string.tools_finance_unit_price_clipboard_label)
 
-    var dimensionId by rememberSaveable { mutableStateOf(Measure.MASS.id) }
+    var dimensionId by rememberSaveable { mutableStateOf(args.prefill("dimensionId") ?: Measure.MASS.id) }
     var forms by rememberSaveable(stateSaver = ProductListSaver) {
-        mutableStateOf(listOf(ProductForm(), ProductForm()))
+        mutableStateOf(
+            buildList {
+                var i = 0
+                while (true) {
+                    val raw = args.prefill("product$i") ?: break
+                    add(ProductForm.decode(raw))
+                    i++
+                }
+            }.takeIf { it.isNotEmpty() } ?: listOf(ProductForm(), ProductForm()),
+        )
     }
     val dimension = Measure.byId(dimensionId) ?: Measure.MASS
 
@@ -186,7 +214,11 @@ fun UnitPriceToolScreen(args: ToolArgs) {
         SegmentedChoice(
             options = Measure.entries.map { it.id to localizedMeasure(it) },
             selected = dimensionId,
-            onSelect = { dimensionId = it },
+            onSelect = { id ->
+                val newDimension = Measure.byId(id) ?: Measure.MASS
+                dimensionId = id
+                forms = remapProductFormsForDimension(forms, newDimension)
+            },
             label = stringResource(R.string.tools_finance_unit_price_compare_by),
         )
         InfoNote(stringResource(R.string.tools_finance_unit_price_dimension_note))
@@ -322,7 +354,12 @@ fun UnitPriceToolScreen(args: ToolArgs) {
                         onCopy = { copy(it, unitPriceCopyLabel) },
                         copyValue = Num.formatForCopy(best.unitPrice),
                         onSave = {
-                            args.onRecord(savedTitle, savedBest)
+                            args.onRecord.record(
+                                savedTitle,
+                                savedBest,
+                                (listOf("dimensionId" to dimensionId) +
+                                    forms.mapIndexed { i, form -> "product$i" to form.encode() }).toMap(),
+                            )
                         },
                     )
                 }
