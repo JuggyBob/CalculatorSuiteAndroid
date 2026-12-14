@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { title, description, current } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 const releaseApk = "https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/download/v4.1.0/CalculatorSuite-v4.1.0.apk";
 const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
 ---
@@ -25,6 +25,7 @@ const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="cursor-glow" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -92,6 +93,23 @@ const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
         });
       });
     }
+    var sx = -9999, sy = -9999, rafPending = false;
+    function applyPointer() {
+      rafPending = false;
+      document.documentElement.style.setProperty("--mx", sx + "px");
+      document.documentElement.style.setProperty("--my", sy + "px");
+    }
+    window.addEventListener("pointermove", function (e) {
+      sx = e.clientX; sy = e.clientY;
+      var card = e.target && e.target.closest ? e.target.closest(".card, .cat") : null;
+      if (card) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      }
+      if (!rafPending) { rafPending = true; requestAnimationFrame(applyPointer); }
+    }, { passive: true });
+
     var revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
