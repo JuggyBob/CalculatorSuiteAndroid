@@ -1,0 +1,109 @@
+---
+import Logo from "../components/Logo.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  current?: "home" | "docs";
+}
+
+const { title, description, current } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const releaseApk = "https://github.com/JuggyBob/CalculatorSuiteAndroid/releases/download/v4.1.0/CalculatorSuite-v4.1.0.apk";
+const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#050807" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2363e6c4'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='38' text-anchor='middle' fill='%2304241b'%3E%E2%88%AB%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <Logo />
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href={`${base}#features`}>Features</a>
+      <a href={`${base}#screenshots`}>Screenshots</a>
+      <a href={`${base}#tools`}>Tools</a>
+      <a href={`${base}docs/`} aria-current={current === "docs" ? "page" : undefined}>Docs</a>
+      <a href={repo} target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-primary btn-sm nav-cta" href={releaseApk}>Download 4.1.0</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <slot />
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:20rem">
+        <Logo />
+        <p style="margin-top:14px;font-size:0.92rem">67 calculators in one Android app — exact arithmetic, honest approximations, and explanations that show the working.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href={`${base}#features`}>Features</a>
+        <a href={`${base}#screenshots`}>Screenshots</a>
+        <a href={`${base}#tools`}>Tools</a>
+        <a href={`${base}docs/`}>Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href={repo} target="_blank" rel="noopener">GitHub repository</a>
+        <a href={`${repo}/releases/tag/v4.1.0`} target="_blank" rel="noopener">v4.1.0 release</a>
+        <a href={`${repo}/blob/main/PRIVACY.md`} target="_blank" rel="noopener">Privacy policy</a>
+        <a href={`${repo}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener">Changelog</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ivan Bizimoski · CalcSuite</span>
+      <span>Offline-first · No ads · No tracking · No sign-up</span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    var menuBtn = document.getElementById("menuBtn");
+    var navLinks = document.getElementById("navLinks");
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener("click", function () {
+        var open = navLinks.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.textContent = open ? "✕" : "☰";
+      });
+      navLinks.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          navLinks.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.textContent = "☰";
+        });
+      });
+    }
+    var revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add("in"); });
+    }
+  })();
+</script>
+</body>
+</html>

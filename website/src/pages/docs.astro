@@ -1,0 +1,181 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
+const blob = repo + "/blob/main/";
+
+const catalogue: Array<[string, string]> = [
+  ["Algebra", "Percentage, average, proportion, ratio, equations & systems, combinations, GCD/LCM, primes"],
+  ["Geometry", "Plane shapes and solids with proportional diagrams"],
+  ["Converters", "23 unit families, numeric bases (2–36) with two’s complement, currency (cached reference rates)"],
+  ["Finance", "Loans with schedules & extra payments, simple/compound interest, tax, tip, split bills"],
+  ["Health", "BMI, body fat, calories — with the caveats stated, not hidden"],
+  ["Date & Time", "Age, intervals and durations, DST-aware"],
+  ["Calculus", "Derivatives, integrals, limits, Taylor, series, roots, extrema, graphing, ODEs, multivariable, Fourier, complex, PDEs"],
+  ["Advanced Mathematics", "Measure theory, topology, functional analysis, Programmer mode"],
+  ["Other", "Electrical circuit editor & 11 electrical calculators, mileage, cooking measures"],
+];
+
+const side = [
+  ["getting-started", "Getting started"],
+  ["calculator", "Calculator & preview"],
+  ["catalogue", "Tool catalogue"],
+  ["history-backup", "History & backup"],
+  ["widget", "Home-screen widget"],
+  ["programmer", "Programmer mode"],
+  ["appearance", "Appearance & languages"],
+  ["privacy", "Privacy & permissions"],
+  ["building", "Building from source"],
+];
+---
+<BaseLayout
+  title="Docs — CalcSuite"
+  description="CalcSuite documentation: getting started, the calculator and live preview, the 67-tool catalogue, history and backup, the home-screen widget, and Programmer mode."
+  current="docs"
+>
+  <div class="docs-shell">
+    <div class="wrap docs-layout">
+      <aside class="docs-side" aria-label="Documentation sections">
+        {side.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </aside>
+
+      <article class="docs-body">
+        <h1>Documentation</h1>
+        <p class="lead">Everything you need to get the most out of CalcSuite — the short version. For the deep dives, the repository carries the full <a href={`${blob}docs/USER_GUIDE.md`} target="_blank" rel="noopener">User Guide</a>, <a href={`${blob}docs/FEATURES_AND_TOOLS.md`} target="_blank" rel="noopener">Features &amp; Tools</a> and <a href={`${blob}docs/FAQ.md`} target="_blank" rel="noopener">FAQ</a>.</p>
+
+        <section id="getting-started">
+          <h2>Getting started</h2>
+          <p>CalcSuite has three pages behind a floating dock — <b>Calculator</b>, <b>Tools</b> and <b>Settings</b>. The dock auto-hides after a few seconds; tap the thin handle at the bottom edge (or anywhere on the page) to bring it back.</p>
+          <ul>
+            <li><b>Tools</b> — browse all 67 tools by category, search by name or keyword, star favourites, and jump back into your recent tools.</li>
+            <li><b>Settings → Preferences</b> — theme (System/Light/Dark/Amoled), accent colour, 63 fonts and 7 languages, applied instantly without a restart.</li>
+            <li><b>Settings → History and data</b> — your calculation count, clear-history, and backup &amp; restore.</li>
+          </ul>
+          <div class="callout"><b>First launch:</b> a four-page welcome explains the shell. Tap <b>Skip</b> any time — everything works offline from the first tap.</div>
+        </section>
+
+        <section id="calculator">
+          <h2>Calculator &amp; live preview</h2>
+          <p>Type or tap to build an expression; the result previews live underneath it as you go. The preview is suppressed while it would merely repeat what you typed (e.g. a plain number), and appears as soon as the value genuinely differs — after an operator, or when grouping applies (<code>1234</code> → <code>1,234</code>).</p>
+          <ul>
+            <li><b>fx chip</b> opens the 18-key scientific layer (trig, logs, powers, roots, factorial, <code>mod</code>), with a <code>2nd</code> flip and <code>Ans</code> for your last answer.</li>
+            <li><b>DEG/RAD/GRAD</b> chip cycles the angle mode — trig functions respect it everywhere, including the AI solver.</li>
+            <li><b>Memory keys</b> (MC/MR/M+/M−) persist across restarts; <b>C</b> clears the expression but keeps your last answer for <code>Ans</code>.</li>
+            <li><code>=</code> commits the result (highlighted) and records it to history. Approximate results are prefixed <code>≈</code>.</li>
+            <li>Overflow shows <b>“Too large”</b> in the preview slot instead of vanishing — e.g. enormous powers or factorials beyond the engine’s bound.</li>
+          </ul>
+          <p>Numbers use exact decimal arithmetic (34 significant digits); integers stay exact at any size the engine accepts — try a 256-digit number or <code>2^256</code>: the preview tracks every keystroke in the same frame.</p>
+        </section>
+
+        <section id="catalogue">
+          <h2>Tool catalogue</h2>
+          <p>67 registered tools across 9 categories. Every tool follows the same contract: real computation, an explanation accordion (Definition, Formula, Conditions, Method, Step-by-step work, Interpretation, Limitations), and — where it applies — reopening from history with your inputs restored.</p>
+          <table class="docs-table">
+            <thead><tr><th>Category</th><th>Highlights</th></tr></thead>
+            <tbody>
+              {catalogue.map(([name, desc]) => (
+                <tr><td><b>{name}</b></td><td>{desc}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p>Search understands synonyms and keywords in all 7 languages — try “bmi”, “hex”, “loan” in the Tools search field.</p>
+        </section>
+
+        <section id="history-backup">
+          <h2>History &amp; backup</h2>
+          <h3>History</h3>
+          <p>Every <code>=</code>, tool calculation and AI result is recorded locally. History is searchable (expression or result, diacritic-insensitive), and tapping an entry reopens its tool with the original inputs restored.</p>
+          <h3>Backup &amp; restore</h3>
+          <p><b>Settings → History and data → Export backup</b> writes one zip:</p>
+          <ul>
+            <li><code>manifest.json</code> — schema version &amp; app version (newer schemas are refused, never guessed at)</li>
+            <li><code>settings.json</code>, <code>favourites.json</code>, <code>history.json</code>, <code>circuits.json</code></li>
+          </ul>
+          <p>Import offers <b>Replace current data</b> or <b>Merge with current data</b> (deduplicated). Your AI key is <b>never</b> included in backups. Files are size-guarded so a hostile or corrupt zip can’t exhaust memory.</p>
+        </section>
+
+        <section id="widget">
+          <h2>Home-screen widget</h2>
+          <p>The 4×2 widget shows your last calculation and three quick-open buttons. Tap the <b>✎ pencil</b> on the widget to jump straight to its settings:</p>
+          <ul>
+            <li><b>Settings → Preferences → Home-screen widget</b> — pick each button’s target: the built-in Calculator or any of the 67 tools.</li>
+            <li>Choices persist immediately, refresh the widget live, and are included in backup exports.</li>
+            <li>Deep links: <code>calcsuite://tool/&lt;toolId&gt;</code> opens a tool; <code>calcsuite://settings/appearance</code> opens the widget settings.</li>
+          </ul>
+          <div class="docs-phone-row">
+            <div class="phone" aria-hidden="true"><span class="side-btn power"></span><span class="side-btn vol"></span><span class="side-btn left"></span><div class="phone-screen"><img src={`${base}screenshots/01-calculator.png`} alt="" loading="lazy" /></div></div>
+            <div class="phone" aria-hidden="true"><span class="side-btn power"></span><span class="side-btn vol"></span><span class="side-btn left"></span><div class="phone-screen"><img src={`${base}screenshots/04-preferences.png`} alt="" loading="lazy" /></div></div>
+          </div>
+        </section>
+
+        <section id="programmer">
+          <h2>Programmer mode</h2>
+          <p>For bit-level work: pick a <b>base</b> (Hex/Dec/Oct/Bin) and a <b>word size</b> (64/32/16/8-bit), then write an expression. Every operation masks to the word size — overflow wraps like hardware.</p>
+          <ul>
+            <li>Operators with C-family precedence: <code>|</code> loosest, then <code>^</code>, <code>&amp;</code>, shifts, <code>+ −</code>, then <code>× ÷ %</code>, unary <code>~ − +</code> tightest.</li>
+            <li><code>&gt;&gt;</code> is arithmetic (sign-extending), <code>&gt;&gt;&gt;</code> logical; shift counts are taken modulo the word size.</li>
+            <li>Division/remainder use the signed two’s-complement reading and truncate toward zero.</li>
+            <li>Literals: unprefixed digits use the selected base (hex letters <code>a–f</code> count in hex mode); <code>0x</code>/<code>0o</code>/<code>0b</code> prefixes pin a literal’s base in any mode. Oversized literals wrap.</li>
+            <li>Results show in all bases with textbook subscripts (<code>F₁₆</code>, <code>17₈</code>, <code>1111₂</code>), a signed-decimal reading, and a copy button per row.</li>
+          </ul>
+        </section>
+
+        <section id="appearance">
+          <h2>Appearance &amp; languages</h2>
+          <ul>
+            <li><b>Themes:</b> System, Light, Dark and true-black <b>Amoled</b> (bypasses dynamic colour; black first frame).</li>
+            <li><b>Accents:</b> presets or a custom colour, applied throughout — including graphs and highlights.</li>
+            <li><b>Fonts:</b> 4 system faces + 59 bundled open-font families, searchable, live preview.</li>
+            <li><b>Languages:</b> English, Italiano, Français, Deutsch, 中文, 日本語, Русский — the whole UI follows instantly, no restart.</li>
+          </ul>
+        </section>
+
+        <section id="privacy">
+          <h2>Privacy &amp; permissions</h2>
+          <p>CalcSuite is offline-first: every tool works in aeroplane mode. Three features can use the network, only when invoked: currency reference rates (cached on-device), the opt-in AI solver (your provider, your key, only on button press), and the update check (at most every three hours, cached fallback).</p>
+          <table class="docs-table">
+            <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><code>INTERNET</code></td><td>Currency rates, opt-in AI, update checks</td></tr>
+              <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>Knowing whether a fetch is even possible</td></tr>
+              <tr><td><code>REQUEST_INSTALL_PACKAGES</code></td><td>Installing a downloaded update after your confirmation</td></tr>
+            </tbody>
+          </table>
+          <p>No account, no adverts, no analytics, no crash reporting. Full details in the <a href={`${blob}PRIVACY.md`} target="_blank" rel="noopener">Privacy Policy</a>.</p>
+        </section>
+
+        <section id="building">
+          <h2>Building from source</h2>
+          <p>Open the repository in Android Studio or build from the command line (JDK 21 required):</p>
+          <ul>
+            <li><code>./gradlew :app:testDebugUnitTest</code> — unit tests</li>
+            <li><code>./gradlew :app:lintDebug</code> — lint</li>
+            <li><code>./gradlew :app:assembleDebug</code> — debug APK</li>
+            <li><code>./gradlew :app:assembleRelease</code> — release APK (unsigned unless signing properties are provided)</li>
+          </ul>
+          <p>Release signing reads <code>RELEASE_STORE_FILE</code>, <code>RELEASE_STORE_PASSWORD</code>, <code>RELEASE_KEY_ALIAS</code> and <code>RELEASE_KEY_PASSWORD</code> from Gradle properties; without them the build falls back to unsigned so CI and contributors are unaffected. See <a href={`${blob}docs/BUILDING.md`} target="_blank" rel="noopener">BUILDING.md</a> and <a href={`${blob}CONTRIBUTING.md`} target="_blank" rel="noopener">CONTRIBUTING.md</a>.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var links = document.querySelectorAll(".docs-side a");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var link = byId[e.target.id];
+          if (link) link.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll(".docs-body section[id]").forEach(function (s) { io.observe(s); });
+  })();
+</script>

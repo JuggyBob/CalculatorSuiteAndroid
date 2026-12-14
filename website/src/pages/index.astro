@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroPhones from "../components/HeroPhones";
+import Gallery from "../components/Gallery";
+import Counter from "../components/Counter";
+
+const base = import.meta.env.BASE_URL;
+const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
+const releaseApk = repo + "/releases/download/v4.1.0/CalculatorSuite-v4.1.0.apk";
+
+const marquee = [
+  "Derivatives & integrals", "Circuit editor", "Programmer mode", "Live preview",
+  "Loan schedules", "Fourier analysis", "Currency converter", "Exact arithmetic",
+  "ODE solver", "Body fat %", "Graphing", "Tip & split", "AI photo solver",
+  "Backup & restore", "Searchable history", "7 languages",
+];
+
+const slides = [
+  { img: base + "screenshots/01-calculator.png", alt: "CalcSuite everyday calculator with live preview", label: "Calculator", title: "Everyday calculator", text: "Live preview as you type, memory keys, history and copy at a tap — with the floating dock switching between Calculator, Tools and Settings." },
+  { img: base + "screenshots/02-scientific-calculator.png", alt: "Scientific calculator layer with trigonometric functions", label: "Scientific", title: "Scientific layer", text: "One fx tap slides open trig, logs, powers, roots and factorials — with DEG/RAD/GRAD, a 2nd flip layer, Ans and shared functions throughout." },
+  { img: base + "screenshots/03-calculus-graph.png", alt: "Function graphing tool plotting sin(x) with view controls", label: "Graphing", title: "Function graphing", text: "Plot f(x), overlay f′, and shade the area under the curve between limits. Drag to pan, pinch to zoom about the point you touch." },
+  { img: base + "screenshots/08-circuit-editor.png", alt: "Electrical circuit editor with components and wiring", label: "Circuits", title: "Circuit editor", text: "Place parts from the shelf, rotate in 45° steps, wire with automatic obstacle-aware routing — the app solves the circuit and reports every part." },
+  { img: base + "screenshots/10-explanation-accordion.png", alt: "Explanation accordion with definition, formula and steps", label: "Explanations", title: "Explanations that teach", text: "Definition, formula, conditions, method, step-by-step work, interpretation and limitations — built from your actual numbers, never boilerplate." },
+  { img: base + "screenshots/12-finance-tool.png", alt: "Sales tax calculator with worked steps", label: "Finance", title: "Finance tools", text: "Loans with full amortisation schedules and extra payments, compound interest, tax, tips and bill splits — worked out loud, step by step." },
+  { img: base + "screenshots/13-converters.png", alt: "Unit converter tool with explanation", label: "Converters", title: "23 converter families", text: "Length to currency rates, energy to data sizes — every conversion with the same honest explanation format, and exact arithmetic where it counts." },
+  { img: base + "screenshots/04-preferences.png", alt: "Preferences page with theme, accent, font and language settings", label: "Preferences", title: "Make it yours", text: "Four themes including true-black Amoled, preset or custom accents, 63 fonts and 7 languages — all applied instantly, icon and all." },
+];
+
+const categories = [
+  { glyph: "x²", name: "Algebra", text: "Percentages, averages, proportions, equations, combinatorics, primes and number theory." },
+  { glyph: "△", name: "Geometry", text: "Shapes, bodies, areas, volumes and proportional diagrams drawn to your numbers." },
+  { glyph: "⇄", name: "Converters", text: "23 unit families with the same worked explanations — plus numeric bases and two’s complement." },
+  { glyph: "%", name: "Finance", text: "Loans with amortisation schedules, interest, tax, tips, splits and unit prices." },
+  { glyph: "♥", name: "Health", text: "BMI, body fat, calories and training calculations with honest caveats." },
+  { glyph: "◷", name: "Date & Time", text: "Age, intervals, durations and countdowns across DST transitions." },
+  { glyph: "∫", name: "Calculus", text: "Fourteen tools from limits to PDEs, Fourier and complex analysis." },
+  { glyph: "ƒ", name: "Advanced Mathematics", text: "Measure theory, topology, functional analysis — and the new Programmer mode." },
+  { glyph: "···", name: "Other", text: "Electrical circuit editor, mileage, cooking measures and everyday utilities." },
+];
+---
+<BaseLayout
+  title="CalcSuite — 67 calculators in one Android app"
+  description="CalcSuite is a free, offline-first Android app with 67 purpose-built tools: an everyday calculator with live preview, a calculus workbench, an electrical circuit editor, a programmer mode, and an opt-in AI problem solver. No ads, no tracking, no sign-up."
+  current="home"
+>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Android · Offline-first · v4.1.0 out now</span>
+        <h1>Every calculator you’ll ever need. <span class="grad">One beautiful app.</span></h1>
+        <p class="lede">A fast everyday keypad with live preview, a full scientific layer, 67 purpose-built tools — calculus, circuits, finance, health, converters, a programmer mode — and step-by-step explanations that show the working, not just the answer.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={releaseApk}>↓ Download for Android</a>
+          <a class="btn btn-ghost" href={`${base}docs/`}>Read the docs</a>
+        </div>
+        <p class="hero-note">Free · 31 MB · Android 8.0 and newer · No account, no ads</p>
+        <div class="hero-stats">
+          <div class="stat"><Counter client:visible value={67} /><span>Tools</span></div>
+          <div class="stat"><Counter client:visible value={3183} /><span>Tests passing</span></div>
+          <div class="stat"><Counter client:visible value={7} /><span>Languages</span></div>
+          <div class="stat"><b>0</b><span>Trackers</span></div>
+        </div>
+      </div>
+      <HeroPhones client:load base={base} />
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {marquee.map((w) => <span class="pill">{w}</span>)}
+      {marquee.map((w) => <span class="pill">{w}</span>)}
+    </div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Why CalcSuite</p>
+        <h2>Built like a workbench,<br />not a keypad with delusions.</h2>
+        <p>Every button does real mathematics with exact arithmetic where it matters, names its approximations honestly, and shows the working — so you can trust the answer and learn from it.</p>
+      </div>
+      <div class="bento">
+        <article class="card span3 reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M6 16l4-12 3 8 2.5-4L18 16" /></svg></div>
+          <h3>Exact where it counts</h3>
+          <p>Money and decimals use 34-significant-digit arithmetic; factorials, GCD, primes and combinatorics use arbitrary-precision integers. Rounding happens only at the very end — <span class="mini-eq">9999! = 2.84…e35655</span> computed exactly, displayed honestly.</p>
+        </article>
+        <article class="card span3 reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13" /><circle cx="20" cy="18" r="2" /></svg></div>
+          <h3>Shows its working</h3>
+          <p>Definition, formula, conditions, method, step-by-step work and limitations — the same explanation accordion across the catalogue, always computed from your actual numbers.</p>
+        </article>
+        <article class="card span2 reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20c4-1 5-13 9-13s5 9 9 8" /><path d="M3 20h18" /></svg></div>
+          <h3>Full calculus workbench</h3>
+          <p>Derivatives, integrals, limits, Taylor/Maclaurin, Σ/Π, series, roots, extrema, ODEs, PDEs, Fourier and complex analysis — plus an interactive grapher with derivative layer and shaded areas.</p>
+        </article>
+        <article class="card span2 reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" /></svg></div>
+          <h3>Circuit editor that solves</h3>
+          <p>Draw real schematics — parts shelf, 45° rotation, automatic or manual wire routing — then get voltage, current and power for every part. Save up to 24 presets.</p>
+        </article>
+        <article class="card span2 reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" /></svg></div>
+          <h3>Programmer mode</h3>
+          <p>Fixed-width bit patterns (8–64 bit) with hardware-style wrap, bitwise/shift operators, simultaneous hex/oct/dec/bin readouts in textbook subscript notation — F₁₆, 17₈, 1111₂.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section showcase" id="screenshots">
+    <div class="wrap">
+      <Gallery client:visible slides={slides} />
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">67 tools · 9 categories</p>
+        <h2>One app, every drawer<br />of the toolbox.</h2>
+      </div>
+      <div class="cat-grid">
+        {categories.map((c) => (
+          <a class="cat reveal" href={`${base}docs/#catalogue`}>
+            <span class="glyph" aria-hidden="true">{c.glyph}</span>
+            <span><h3>{c.name}</h3><p>{c.text}</p></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section showcase" id="privacy">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="kicker">Private by design</p>
+        <h2>Offline by default.<br />Yours by design.</h2>
+        <ul class="checklist">
+          <li><span class="check" aria-hidden="true">✓</span><span><b>Everything on-device.</b> Every tool works in aeroplane mode. No account, no ads, no trackers, no crash reporters.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><b>AI is opt-in.</b> Off until you add your own provider and key; photos go only to the provider you chose, only when you press the button.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><b>Backups stay yours.</b> Export everything to one zip — your AI key is never included — and restore or merge on any device.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><b>Three permissions.</b> Internet (rates, AI, update checks), network state, and install-packages for the in-app updater. That’s the whole list.</span></li>
+        </ul>
+      </div>
+      <div class="mini-phone-row reveal" aria-label="CalcSuite preferences and converter screenshots in phone frames">
+        <div class="phone" aria-hidden="true"><span class="side-btn power"></span><span class="side-btn vol"></span><span class="side-btn left"></span><div class="phone-screen"><img src={`${base}screenshots/04-preferences.png`} alt="" loading="lazy" /></div></div>
+        <div class="phone" aria-hidden="true"><span class="side-btn power"></span><span class="side-btn vol"></span><span class="side-btn left"></span><div class="phone-screen"><img src={`${base}screenshots/13-converters.png`} alt="" loading="lazy" /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="download-card reveal">
+        <div>
+          <h2>Get CalcSuite 4.1.0</h2>
+          <p>The bug-hunt release: 465 findings fixed end to end, a new Programmer mode, a redesigned configurable widget, full backup/restore and searchable history — all verified on-device.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href={releaseApk}>↓ Download APK (31.4 MB)</a>
+            <a class="btn btn-ghost" href={`${repo}/releases/tag/v4.1.0`} target="_blank" rel="noopener">Release notes</a>
+          </div>
+          <p class="hash-box">SHA-256 · CalculatorSuite-v4.1.0.apk<br />f3b4ea3f563905431f83dc051e0e1762247274ad2728762e502a4a8ffb44bdc9</p>
+        </div>
+        <dl class="spec-list">
+          <div><dt>Version</dt><dd>4.1.0 (11)</dd></div>
+          <div><dt>Size</dt><dd>31.4 MB</dd></div>
+          <div><dt>Android</dt><dd>8.0+ · target 16</dd></div>
+          <div><dt>Price</dt><dd>Free, no ads</dd></div>
+          <div><dt>License</dt><dd>PolyForm Noncommercial 1.0.0</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

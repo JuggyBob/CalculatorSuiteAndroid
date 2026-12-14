@@ -1,0 +1,9 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<!-- The app's real mark: the integral glyph from the launcher icon
+     (drawable-nodpi/ic_launcher_monochrome.png), tinted light here. -->
+<a class="brand" href={base} aria-label="CalcSuite home">
+  <span class="brand-mark" aria-hidden="true"><img src={`${base}icon-glyph.png`} alt="" width="40" height="40" /></span>
+  <span>CalcSuite<small>Calculator Suite</small></span>
+</a>
