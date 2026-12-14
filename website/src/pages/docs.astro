@@ -103,9 +103,11 @@ const side = [
             <li>Choices persist immediately, refresh the widget live, and are included in backup exports.</li>
             <li>Deep links: <code>calcsuite://tool/&lt;toolId&gt;</code> opens a tool; <code>calcsuite://settings/appearance</code> opens the widget settings.</li>
           </ul>
-          <div class="docs-phone-row">
-            <div class="phone" aria-hidden="true"><span class="side-btn power"></span><span class="side-btn vol"></span><span class="side-btn left"></span><div class="phone-screen"><img src={`${base}screenshots/01-calculator.png`} alt="" loading="lazy" /></div></div>
-            <div class="phone" aria-hidden="true"><span class="side-btn power"></span><span class="side-btn vol"></span><span class="side-btn left"></span><div class="phone-screen"><img src={`${base}screenshots/04-preferences.png`} alt="" loading="lazy" /></div></div>
+          <div class="widget-mock" role="img" aria-label="CalcSuite home-screen widget: last result with Calculator, Tip and Currency shortcuts and an edit pencil">
+            <div class="wm-head"><span>CALCSUITE</span><span class="wm-pen" aria-hidden="true">✎</span></div>
+            <div class="wm-last">123+456 = 579</div>
+            <div class="wm-row"><span>Calculator</span><span>Tip</span><span>Currency</span></div>
+          </div>
           </div>
         </section>
 
