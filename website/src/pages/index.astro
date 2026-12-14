@@ -169,7 +169,9 @@ const categories = [
         function go(i) {
           var c = cards[Math.max(0, Math.min(i, cards.length - 1))];
           if (!c) return;
-          var left = c.offsetLeft - strip.offsetLeft + c.clientWidth / 2 - strip.clientWidth / 2;
+          var maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
+          var left = c.offsetLeft - strip.offsetLeft - 12;
+          left = Math.max(0, Math.min(left, maxScroll));
           strip.scrollTo({ left: left, behavior: "smooth" });
         }
         document.getElementById("filmPrev").addEventListener("click", function () { go(current - 1); });

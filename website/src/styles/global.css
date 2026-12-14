@@ -461,7 +461,7 @@ main, footer { position: relative; z-index: 1; }
 /* filmstrip gallery */
 .filmstrip {
   display: flex; gap: 26px; overflow-x: auto; padding: 30px 12px 26px;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
+  scroll-snap-type: x proximity; scrollbar-width: none;
   cursor: grab; -webkit-overflow-scrolling: touch;
 }
 .filmstrip::-webkit-scrollbar { display: none; }
