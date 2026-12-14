@@ -460,14 +460,14 @@ main, footer { position: relative; z-index: 1; }
 
 /* filmstrip gallery */
 .filmstrip {
-  display: flex; gap: 26px; overflow-x: auto; padding: 30px 12px 26px;
+  display: flex; gap: 26px; overflow-x: auto; padding: 30px 12px 26px; scroll-padding-left: 12px;
   scroll-snap-type: x proximity; scrollbar-width: none;
   cursor: grab; -webkit-overflow-scrolling: touch;
 }
 .filmstrip::-webkit-scrollbar { display: none; }
 .filmstrip.dragging { cursor: grabbing; scroll-snap-type: none; }
 .film-card {
-  flex: 0 0 auto; width: 232px; scroll-snap-align: center; text-align: center;
+  flex: 0 0 auto; width: 232px; scroll-snap-align: start; text-align: center;
   opacity: 0.55; transform: scale(0.94); transition: opacity .35s ease, transform .35s var(--ease-out);
 }
 .film-card.active { opacity: 1; transform: none; }
