@@ -157,22 +157,37 @@ const categories = [
         var cards = Array.prototype.slice.call(strip.querySelectorAll(".film-card"));
         var titleEl = document.getElementById("filmTitle");
         var textEl = document.getElementById("filmText");
-        var current = 0, dragDist = 0;
+        var current = 0;
+        var dragDist = 0;
+        var lockUntil = 0;
         function activate(i) {
           current = Math.max(0, Math.min(i, cards.length - 1));
           cards.forEach(function (c, j) { c.classList.toggle("active", j === current); });
-          if (cards[current]) {
-            titleEl.textContent = cards[current].dataset.title || "";
-            textEl.textContent = cards[current].dataset.text || "";
+          var card = cards[current];
+          if (card) {
+            titleEl.textContent = card.dataset.title || "";
+            textEl.textContent = card.dataset.text || "";
           }
         }
         function go(i) {
-          var c = cards[Math.max(0, Math.min(i, cards.length - 1))];
+          var idx = Math.max(0, Math.min(i, cards.length - 1));
+          var c = cards[idx];
           if (!c) return;
+          activate(idx);
           var maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
           var left = c.offsetLeft - strip.offsetLeft - 12;
           left = Math.max(0, Math.min(left, maxScroll));
+          lockUntil = Date.now() + 800;
           strip.scrollTo({ left: left, behavior: "smooth" });
+        }
+        function nearestIdx() {
+          var edge = strip.getBoundingClientRect().left + 12;
+          var best = 0, bestD = Infinity;
+          cards.forEach(function (c, i) {
+            var d = Math.abs(c.getBoundingClientRect().left - edge);
+            if (d < bestD) { bestD = d; best = i; }
+          });
+          return best;
         }
         document.getElementById("filmPrev").addEventListener("click", function () { go(current - 1); });
         document.getElementById("filmNext").addEventListener("click", function () { go(current + 1); });
@@ -190,18 +205,24 @@ const categories = [
           dragDist = Math.abs(e.clientX - startX);
           if (dragDist > 4) strip.scrollLeft = startScroll - (e.clientX - startX);
         });
-        function endDrag() { down = false; strip.classList.remove("dragging"); }
+        function endDrag() {
+          var wasDrag = down && dragDist >= 6;
+          down = false;
+          strip.classList.remove("dragging");
+          if (wasDrag) go(nearestIdx());
+        }
         strip.addEventListener("pointerup", endDrag);
         strip.addEventListener("pointercancel", endDrag);
         strip.addEventListener("pointerleave", endDrag);
         var scrollTimer = null;
         strip.addEventListener("scroll", function () {
-          if (down) return;
+          if (down || Date.now() < lockUntil) return;
           if (scrollTimer) window.clearTimeout(scrollTimer);
           scrollTimer = window.setTimeout(function () {
-            var w = cards[0] ? cards[0].clientWidth + 26 : 260;
+            if (Date.now() < lockUntil) return;
+            var w = cards[0] ? cards[0].clientWidth + 26 : 258;
             activate(Math.round(strip.scrollLeft / w));
-          }, 120);
+          }, 140);
         }, { passive: true });
         activate(0);
       })();
