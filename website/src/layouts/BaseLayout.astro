@@ -21,7 +21,7 @@ const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="theme-color" content="#050807" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2363e6c4'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='38' text-anchor='middle' fill='%2304241b'%3E%E2%88%AB%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232fd39a'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='38' text-anchor='middle' fill='%2304241b'%3E%E2%88%AB%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -30,7 +30,7 @@ const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
 <header class="topbar">
   <div class="topbar-inner">
     <Logo />
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href={`${base}#features`}>Features</a>
       <a href={`${base}#screenshots`}>Screenshots</a>
@@ -53,7 +53,7 @@ const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
       <div class="footer-brand">
         <Logo />
         <p>67 calculators in one Android app — exact arithmetic, honest approximations, and explanations that show the working.</p>
-        <div class="footer-badges" aria-hidden="true"><span>Android 8+</span><span>31 MB</span><span>Open source</span><span>Offline-first</span></div>
+        <div class="footer-badges" aria-hidden="true"><span>Android 8+</span><span>Kotlin</span><span>31 MB</span><span>Open source</span><span>Offline-first</span></div>
         <div class="social-row">
           <a class="social-btn" href={repo} target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg></a>
           <a class="social-btn" href={releaseApk} aria-label="Download CalcSuite 4.1.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg></a>
@@ -84,7 +84,7 @@ const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
     </div>
     <div class="footer-wordmark" aria-hidden="true">CALCSUITE</div>
     <div class="footer-bottom">
-      <span>© 2026 Ivan Bizimoski · CalcSuite</span>
+      <span>© 2026 JuggyBob · CalcSuite</span>
       <span>Offline-first · No ads · No tracking · No sign-up</span>
     </div>
   </div>
@@ -100,13 +100,13 @@ const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
       menuBtn.addEventListener("click", function () {
         var open = navLinks.classList.toggle("open");
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        menuBtn.textContent = open ? "✕" : "☰";
+        menuBtn.classList.toggle("open", open); menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       });
       navLinks.querySelectorAll("a").forEach(function (a) {
         a.addEventListener("click", function () {
           navLinks.classList.remove("open");
           menuBtn.setAttribute("aria-expanded", "false");
-          menuBtn.textContent = "☰";
+          menuBtn.classList.remove("open"); menuBtn.setAttribute("aria-label", "Open menu");
         });
       });
     }
