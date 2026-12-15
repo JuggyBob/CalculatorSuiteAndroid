@@ -3,10 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroPhones from "../components/HeroPhones";
 import CalculatorDemo from "../components/CalculatorDemo";
 import Counter from "../components/Counter";
+import { apkName, apkSha256, releaseApk, releaseTag, releaseUrl, releaseVersion } from "../data/release";
 
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
-const repo = "https://github.com/JuggyBob/CalculatorSuiteAndroid";
-const releaseApk = repo + "/releases/download/v4.1.0/CalculatorSuite-v4.1.0.apk";
 
 const marquee = [
   "Derivatives & integrals", "Circuit editor", "Programmer mode", "Live preview",
@@ -47,7 +46,7 @@ const categories = [
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Android · Kotlin · Offline-first · v4.1.0 out now</span>
+        <span class="eyebrow">Android · Kotlin · Offline-first{releaseTag ? ` · ${releaseTag} out now` : ""}</span>
         <h1>Every calculator you’ll ever need. <span class="grad">One beautiful app.</span></h1>
         <p class="lede">A fast everyday keypad with live preview, a full scientific layer, 67 purpose-built tools — calculus, circuits, finance, health, converters, a programmer mode — and step-by-step explanations that show the working, not just the answer.</p>
         <div class="hero-ctas">
@@ -269,16 +268,20 @@ const categories = [
     <div class="wrap">
       <div class="download-card reveal">
         <div>
-          <h2>Get CalcSuite 4.1.0</h2>
+          <h2>Get CalcSuite{releaseVersion ? ` ${releaseVersion}` : ""}</h2>
           <p>The bug-hunt release: 465 findings fixed end to end, a new Programmer mode, a redesigned configurable widget, full backup/restore and searchable history — all verified on-device.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href={releaseApk}>↓ Download APK (31.4 MB)</a>
-            <a class="btn btn-ghost" href={`${repo}/releases/tag/v4.1.0`} target="_blank" rel="noopener">Release notes</a>
+            <a class="btn btn-ghost" href={releaseUrl} target="_blank" rel="noopener">Release notes</a>
           </div>
-          <p class="hash-box">SHA-256 · CalculatorSuite-v4.1.0.apk<br />f3b4ea3f563905431f83dc051e0e1762247274ad2728762e502a4a8ffb44bdc9</p>
+          {apkSha256 ? (
+            <p class="hash-box">SHA-256 · {apkName}<br />{apkSha256}</p>
+          ) : (
+            <p class="hash-box">SHA-256 · see the <a href={releaseUrl} target="_blank" rel="noopener">release page</a> for the latest APK checksum</p>
+          )}
         </div>
         <dl class="spec-list">
-          <div><dt>Version</dt><dd>4.1.0 (11)</dd></div>
+          <div><dt>Version</dt><dd>{releaseVersion || "Latest"}</dd></div>
           <div><dt>Size</dt><dd>31.4 MB</dd></div>
           <div><dt>Android</dt><dd>8.0+ · target 16</dd></div>
           <div><dt>Price</dt><dd>Free, no ads</dd></div>
