@@ -9,6 +9,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '29 5 * * *'
+  release:
+    types: [published]
 
 permissions:
   contents: read
